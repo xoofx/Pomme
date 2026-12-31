@@ -15,10 +15,10 @@ public static unsafe partial class PushKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public Foundation.NSString Type() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
         private static class Cache_Token { internal static nint Value; }
         public Foundation.NSData Token() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Token.Value, Native.Library, "token"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Token.Value, Native.Library, "token"u8)));
     }
     public readonly partial struct PKPushPayload(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -29,10 +29,10 @@ public static unsafe partial class PushKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public Foundation.NSString Type() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
         private static class Cache_DictionaryPayload { internal static nint Value; }
         public Foundation.NSDictionary DictionaryPayload() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DictionaryPayload.Value, Native.Library, "dictionaryPayload"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryPayload.Value, Native.Library, "dictionaryPayload"u8)));
     }
     public readonly partial struct PKPushRegistry(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -43,22 +43,22 @@ public static unsafe partial class PushKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PushTokenForType { internal static nint Value; }
         public Foundation.NSData PushTokenForType(Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushTokenForType.Value, Native.Library, "pushTokenForType:"u8), arg_type);
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PushTokenForType.Value, Native.Library, "pushTokenForType:"u8), arg_type.Handle));
         private static class Cache_InitWithQueue { internal static nint Value; }
         public PKPushRegistry InitWithQueue(ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, PKPushRegistry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueue.Value, Native.Library, "initWithQueue:"u8), arg_queue);
+            new PKPushRegistry(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueue.Value, Native.Library, "initWithQueue:"u8), arg_queue.Handle));
         private static class Cache_Delegate { internal static nint Value; }
         public PushKit.PKPushRegistryDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistryDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new PushKit.PKPushRegistryDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(PushKit.PKPushRegistryDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistryDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_DesiredPushTypes { internal static nint Value; }
         public Foundation.NSSet DesiredPushTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DesiredPushTypes.Value, Native.Library, "desiredPushTypes"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DesiredPushTypes.Value, Native.Library, "desiredPushTypes"u8)));
         private static class Cache_SetDesiredPushTypes { internal static nint Value; }
         public void SetDesiredPushTypes(Foundation.NSSet arg_desiredPushTypes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDesiredPushTypes.Value, Native.Library, "setDesiredPushTypes:"u8), arg_desiredPushTypes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDesiredPushTypes.Value, Native.Library, "setDesiredPushTypes:"u8), arg_desiredPushTypes.Handle);
     }
     public readonly partial struct PKPushRegistryDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -69,22 +69,22 @@ public static unsafe partial class PushKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PushRegistryDidUpdatePushCredentialsForType { internal static nint Value; }
         public void PushRegistryDidUpdatePushCredentialsForType(PushKit.PKPushRegistry arg_registry, PushKit.PKPushCredentials arg_pushCredentials, Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, PushKit.PKPushCredentials, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidUpdatePushCredentialsForType.Value, Native.Library, "pushRegistry:didUpdatePushCredentials:forType:"u8), arg_registry, arg_pushCredentials, arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidUpdatePushCredentialsForType.Value, Native.Library, "pushRegistry:didUpdatePushCredentials:forType:"u8), arg_registry.Handle, arg_pushCredentials.Handle, arg_type.Handle);
         private static class Cache_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler { internal static nint Value; }
         public bool CanInvoke_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingPushWithPayload:forType:withCompletionHandler:"u8)));
         public void PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler(PushKit.PKPushRegistry arg_registry, PushKit.PKPushPayload arg_payload, Foundation.NSString arg_type, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, PushKit.PKPushPayload, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingPushWithPayload:forType:withCompletionHandler:"u8), arg_registry, arg_payload, arg_type, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingPushWithPayload:forType:withCompletionHandler:"u8), arg_registry.Handle, arg_payload.Handle, arg_type.Handle, arg_completion);
         private static class Cache_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler { internal static nint Value; }
         public bool CanInvoke_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingVoIPPushWithPayload:metadata:withCompletionHandler:"u8)));
         public void PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler(PushKit.PKPushRegistry arg_registry, PushKit.PKPushPayload arg_payload, PushKit.PKVoIPPushMetadata arg_metadata, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, PushKit.PKPushPayload, PushKit.PKVoIPPushMetadata, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingVoIPPushWithPayload:metadata:withCompletionHandler:"u8), arg_registry, arg_payload, arg_metadata, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingVoIPPushWithPayload:metadata:withCompletionHandler:"u8), arg_registry.Handle, arg_payload.Handle, arg_metadata.Handle, arg_completion);
         private static class Cache_PushRegistryDidInvalidatePushTokenForType { internal static nint Value; }
         public bool CanInvoke_PushRegistryDidInvalidatePushTokenForType() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PushRegistryDidInvalidatePushTokenForType.Value, Native.Library, "pushRegistry:didInvalidatePushTokenForType:"u8)));
         public void PushRegistryDidInvalidatePushTokenForType(PushKit.PKPushRegistry arg_registry, Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidInvalidatePushTokenForType.Value, Native.Library, "pushRegistry:didInvalidatePushTokenForType:"u8), arg_registry, arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidInvalidatePushTokenForType.Value, Native.Library, "pushRegistry:didInvalidatePushTokenForType:"u8), arg_registry.Handle, arg_type.Handle);
     }
     public readonly partial struct PKVoIPPushMetadata(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -95,7 +95,7 @@ public static unsafe partial class PushKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MustReport { internal static nint Value; }
         public bool MustReport() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MustReport.Value, Native.Library, "mustReport"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MustReport.Value, Native.Library, "mustReport"u8));
     }
     private static class Cache_PKPushTypeFileProvider { internal static nint Value; }
     public static Foundation.NSString PKPushTypeFileProvider => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_PKPushTypeFileProvider.Value, Native.Library, "PKPushTypeFileProvider");

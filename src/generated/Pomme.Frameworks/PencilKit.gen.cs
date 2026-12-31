@@ -24,7 +24,7 @@ public static unsafe partial class PencilKit
         public PencilKit.PKTool AsPKTool => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public PKLassoTool Init() =>
-            ((delegate* unmanaged<nint, nint, PKLassoTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new PKLassoTool(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct PKEraserTool(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -35,25 +35,25 @@ public static unsafe partial class PencilKit
         public PencilKit.PKTool AsPKTool => new(Handle);
         private static class Cache_InitWithEraserType { internal static nint Value; }
         public PKEraserTool InitWithEraserType(PencilKit.PKEraserType arg_eraserType) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserType, PKEraserTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEraserType.Value, Native.Library, "initWithEraserType:"u8), arg_eraserType);
+            new PKEraserTool(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEraserType.Value, Native.Library, "initWithEraserType:"u8), (long)arg_eraserType));
         private static class Cache_InitWithEraserTypeWidth { internal static nint Value; }
         public PKEraserTool InitWithEraserTypeWidth(PencilKit.PKEraserType arg_eraserType, double arg_width) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserType, double, PKEraserTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEraserTypeWidth.Value, Native.Library, "initWithEraserType:width:"u8), arg_eraserType, arg_width);
+            new PKEraserTool(PommeFrameworksDispatch.msg_nint_nint_long_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEraserTypeWidth.Value, Native.Library, "initWithEraserType:width:"u8), (long)arg_eraserType, arg_width));
         private static class Cache_DefaultWidthForEraserType { internal static nint Value; }
         public static double DefaultWidthForEraserType(PencilKit.PKEraserType arg_eraserType) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserType, double>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultWidthForEraserType.Value, Native.Library, "defaultWidthForEraserType:"u8), arg_eraserType);
+            PommeFrameworksDispatch.msg_nint_nint_long_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultWidthForEraserType.Value, Native.Library, "defaultWidthForEraserType:"u8), (long)arg_eraserType);
         private static class Cache_MinimumWidthForEraserType { internal static nint Value; }
         public static double MinimumWidthForEraserType(PencilKit.PKEraserType arg_eraserType) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserType, double>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumWidthForEraserType.Value, Native.Library, "minimumWidthForEraserType:"u8), arg_eraserType);
+            PommeFrameworksDispatch.msg_nint_nint_long_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumWidthForEraserType.Value, Native.Library, "minimumWidthForEraserType:"u8), (long)arg_eraserType);
         private static class Cache_MaximumWidthForEraserType { internal static nint Value; }
         public static double MaximumWidthForEraserType(PencilKit.PKEraserType arg_eraserType) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserType, double>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumWidthForEraserType.Value, Native.Library, "maximumWidthForEraserType:"u8), arg_eraserType);
+            PommeFrameworksDispatch.msg_nint_nint_long_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumWidthForEraserType.Value, Native.Library, "maximumWidthForEraserType:"u8), (long)arg_eraserType);
         private static class Cache_EraserType { internal static nint Value; }
         public PencilKit.PKEraserType EraserType() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraserType.Value, Native.Library, "eraserType"u8));
+            (PencilKit.PKEraserType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_EraserType.Value, Native.Library, "eraserType"u8));
         private static class Cache_Width { internal static nint Value; }
         public double Width() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
     }
     public readonly partial struct PKInkingTool(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -64,46 +64,46 @@ public static unsafe partial class PencilKit
         public PencilKit.PKTool AsPKTool => new(Handle);
         private static class Cache_InitWithInkTypeColorWidth { internal static nint Value; }
         public PKInkingTool InitWithInkTypeColorWidth(Foundation.NSString arg_type, AppKit.NSColor arg_color, double arg_width) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSColor, double, PKInkingTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidth.Value, Native.Library, "initWithInkType:color:width:"u8), arg_type, arg_color, arg_width);
+            new PKInkingTool(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidth.Value, Native.Library, "initWithInkType:color:width:"u8), arg_type.Handle, arg_color.Handle, arg_width));
         private static class Cache_InitWithInkTypeColorWidthAzimuth { internal static nint Value; }
         public PKInkingTool InitWithInkTypeColorWidthAzimuth(Foundation.NSString arg_type, AppKit.NSColor arg_color, double arg_width, double arg_angle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSColor, double, double, PKInkingTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidthAzimuth.Value, Native.Library, "initWithInkType:color:width:azimuth:"u8), arg_type, arg_color, arg_width, arg_angle);
+            new PKInkingTool(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidthAzimuth.Value, Native.Library, "initWithInkType:color:width:azimuth:"u8), arg_type.Handle, arg_color.Handle, arg_width, arg_angle));
         private static class Cache_InitWithInkTypeColor { internal static nint Value; }
         public PKInkingTool InitWithInkTypeColor(Foundation.NSString arg_type, AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSColor, PKInkingTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColor.Value, Native.Library, "initWithInkType:color:"u8), arg_type, arg_color);
+            new PKInkingTool(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColor.Value, Native.Library, "initWithInkType:color:"u8), arg_type.Handle, arg_color.Handle));
         private static class Cache_InitWithInkWidth { internal static nint Value; }
         public PKInkingTool InitWithInkWidth(PencilKit.PKInk arg_ink, double arg_width) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKInk, double, PKInkingTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkWidth.Value, Native.Library, "initWithInk:width:"u8), arg_ink, arg_width);
+            new PKInkingTool(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkWidth.Value, Native.Library, "initWithInk:width:"u8), arg_ink.Handle, arg_width));
         private static class Cache_DefaultWidthForInkType { internal static nint Value; }
         public static double DefaultWidthForInkType(Foundation.NSString arg_inkType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultWidthForInkType.Value, Native.Library, "defaultWidthForInkType:"u8), arg_inkType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultWidthForInkType.Value, Native.Library, "defaultWidthForInkType:"u8), arg_inkType.Handle);
         private static class Cache_MinimumWidthForInkType { internal static nint Value; }
         public static double MinimumWidthForInkType(Foundation.NSString arg_inkType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumWidthForInkType.Value, Native.Library, "minimumWidthForInkType:"u8), arg_inkType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumWidthForInkType.Value, Native.Library, "minimumWidthForInkType:"u8), arg_inkType.Handle);
         private static class Cache_MaximumWidthForInkType { internal static nint Value; }
         public static double MaximumWidthForInkType(Foundation.NSString arg_inkType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumWidthForInkType.Value, Native.Library, "maximumWidthForInkType:"u8), arg_inkType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumWidthForInkType.Value, Native.Library, "maximumWidthForInkType:"u8), arg_inkType.Handle);
         private static class Cache_InvertColor { internal static nint Value; }
         public static void* InvertColor(void* arg_color) =>
-            ((delegate* unmanaged<nint, nint, void*, void*>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InvertColor.Value, Native.Library, "invertColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InvertColor.Value, Native.Library, "invertColor:"u8), arg_color);
         private static class Cache_InkType { internal static nint Value; }
         public Foundation.NSString InkType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InkType.Value, Native.Library, "inkType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InkType.Value, Native.Library, "inkType"u8)));
         private static class Cache_Color { internal static nint Value; }
         public AppKit.NSColor Color() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8)));
         private static class Cache_Width { internal static nint Value; }
         public double Width() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
         private static class Cache_Azimuth { internal static nint Value; }
         public double Azimuth() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Azimuth.Value, Native.Library, "azimuth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Azimuth.Value, Native.Library, "azimuth"u8));
         private static class Cache_Ink { internal static nint Value; }
         public PencilKit.PKInk Ink() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKInk>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ink.Value, Native.Library, "ink"u8));
+            new PencilKit.PKInk(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ink.Value, Native.Library, "ink"u8)));
         private static class Cache_RequiredContentVersion { internal static nint Value; }
         public PencilKit.PKContentVersion RequiredContentVersion() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKContentVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredContentVersion.Value, Native.Library, "requiredContentVersion"u8));
+            (PencilKit.PKContentVersion)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RequiredContentVersion.Value, Native.Library, "requiredContentVersion"u8));
     }
     public readonly partial struct PKInk(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -115,16 +115,16 @@ public static unsafe partial class PencilKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithInkTypeColor { internal static nint Value; }
         public PKInk InitWithInkTypeColor(Foundation.NSString arg_type, AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSColor, PKInk>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColor.Value, Native.Library, "initWithInkType:color:"u8), arg_type, arg_color);
+            new PKInk(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColor.Value, Native.Library, "initWithInkType:color:"u8), arg_type.Handle, arg_color.Handle));
         private static class Cache_InkType { internal static nint Value; }
         public Foundation.NSString InkType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InkType.Value, Native.Library, "inkType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InkType.Value, Native.Library, "inkType"u8)));
         private static class Cache_Color { internal static nint Value; }
         public AppKit.NSColor Color() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8)));
         private static class Cache_RequiredContentVersion { internal static nint Value; }
         public PencilKit.PKContentVersion RequiredContentVersion() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKContentVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredContentVersion.Value, Native.Library, "requiredContentVersion"u8));
+            (PencilKit.PKContentVersion)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RequiredContentVersion.Value, Native.Library, "requiredContentVersion"u8));
     }
     public readonly partial struct PKToolPickerItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -136,10 +136,10 @@ public static unsafe partial class PencilKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Tool { internal static nint Value; }
         public PencilKit.PKTool Tool() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tool.Value, Native.Library, "tool"u8));
+            new PencilKit.PKTool(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Tool.Value, Native.Library, "tool"u8)));
     }
     public readonly partial struct PKToolPickerEraserItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -150,13 +150,13 @@ public static unsafe partial class PencilKit
         public PencilKit.PKToolPickerItem AsPKToolPickerItem => new(Handle);
         private static class Cache_InitWithEraserType { internal static nint Value; }
         public PKToolPickerEraserItem InitWithEraserType(PencilKit.PKEraserType arg_eraserType) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserType, PKToolPickerEraserItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEraserType.Value, Native.Library, "initWithEraserType:"u8), arg_eraserType);
+            new PKToolPickerEraserItem(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEraserType.Value, Native.Library, "initWithEraserType:"u8), (long)arg_eraserType));
         private static class Cache_InitWithEraserTypeWidth { internal static nint Value; }
         public PKToolPickerEraserItem InitWithEraserTypeWidth(PencilKit.PKEraserType arg_eraserType, double arg_width) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserType, double, PKToolPickerEraserItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEraserTypeWidth.Value, Native.Library, "initWithEraserType:width:"u8), arg_eraserType, arg_width);
+            new PKToolPickerEraserItem(PommeFrameworksDispatch.msg_nint_nint_long_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEraserTypeWidth.Value, Native.Library, "initWithEraserType:width:"u8), (long)arg_eraserType, arg_width));
         private static class Cache_EraserTool { internal static nint Value; }
         public PencilKit.PKEraserTool EraserTool() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKEraserTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraserTool.Value, Native.Library, "eraserTool"u8));
+            new PencilKit.PKEraserTool(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EraserTool.Value, Native.Library, "eraserTool"u8)));
     }
     public readonly partial struct PKToolPickerInkingItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -167,31 +167,31 @@ public static unsafe partial class PencilKit
         public PencilKit.PKToolPickerItem AsPKToolPickerItem => new(Handle);
         private static class Cache_InitWithInkType { internal static nint Value; }
         public PKToolPickerInkingItem InitWithInkType(Foundation.NSString arg_inkType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PKToolPickerInkingItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkType.Value, Native.Library, "initWithInkType:"u8), arg_inkType);
+            new PKToolPickerInkingItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkType.Value, Native.Library, "initWithInkType:"u8), arg_inkType.Handle));
         private static class Cache_InitWithInkTypeColor { internal static nint Value; }
         public PKToolPickerInkingItem InitWithInkTypeColor(Foundation.NSString arg_inkType, AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSColor, PKToolPickerInkingItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColor.Value, Native.Library, "initWithInkType:color:"u8), arg_inkType, arg_color);
+            new PKToolPickerInkingItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColor.Value, Native.Library, "initWithInkType:color:"u8), arg_inkType.Handle, arg_color.Handle));
         private static class Cache_InitWithInkTypeWidth { internal static nint Value; }
         public PKToolPickerInkingItem InitWithInkTypeWidth(Foundation.NSString arg_inkType, double arg_width) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double, PKToolPickerInkingItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeWidth.Value, Native.Library, "initWithInkType:width:"u8), arg_inkType, arg_width);
+            new PKToolPickerInkingItem(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeWidth.Value, Native.Library, "initWithInkType:width:"u8), arg_inkType.Handle, arg_width));
         private static class Cache_InitWithInkTypeColorWidth { internal static nint Value; }
         public PKToolPickerInkingItem InitWithInkTypeColorWidth(Foundation.NSString arg_inkType, AppKit.NSColor arg_color, double arg_width) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSColor, double, PKToolPickerInkingItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidth.Value, Native.Library, "initWithInkType:color:width:"u8), arg_inkType, arg_color, arg_width);
+            new PKToolPickerInkingItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidth.Value, Native.Library, "initWithInkType:color:width:"u8), arg_inkType.Handle, arg_color.Handle, arg_width));
         private static class Cache_InitWithInkTypeColorWidthIdentifier { internal static nint Value; }
         public PKToolPickerInkingItem InitWithInkTypeColorWidthIdentifier(Foundation.NSString arg_inkType, AppKit.NSColor arg_color, double arg_width, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSColor, double, Foundation.NSString, PKToolPickerInkingItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidthIdentifier.Value, Native.Library, "initWithInkType:color:width:identifier:"u8), arg_inkType, arg_color, arg_width, arg_identifier);
+            new PKToolPickerInkingItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidthIdentifier.Value, Native.Library, "initWithInkType:color:width:identifier:"u8), arg_inkType.Handle, arg_color.Handle, arg_width, arg_identifier.Handle));
         private static class Cache_InitWithInkTypeColorWidthAzimuthIdentifier { internal static nint Value; }
         public PKToolPickerInkingItem InitWithInkTypeColorWidthAzimuthIdentifier(Foundation.NSString arg_inkType, AppKit.NSColor arg_color, double arg_width, double arg_azimuth, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSColor, double, double, Foundation.NSString, PKToolPickerInkingItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidthAzimuthIdentifier.Value, Native.Library, "initWithInkType:color:width:azimuth:identifier:"u8), arg_inkType, arg_color, arg_width, arg_azimuth, arg_identifier);
+            new PKToolPickerInkingItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkTypeColorWidthAzimuthIdentifier.Value, Native.Library, "initWithInkType:color:width:azimuth:identifier:"u8), arg_inkType.Handle, arg_color.Handle, arg_width, arg_azimuth, arg_identifier.Handle));
         private static class Cache_InkingTool { internal static nint Value; }
         public PencilKit.PKInkingTool InkingTool() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKInkingTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InkingTool.Value, Native.Library, "inkingTool"u8));
+            new PencilKit.PKInkingTool(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InkingTool.Value, Native.Library, "inkingTool"u8)));
         private static class Cache_AllowsColorSelection { internal static nint Value; }
         public bool AllowsColorSelection() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsColorSelection.Value, Native.Library, "allowsColorSelection"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsColorSelection.Value, Native.Library, "allowsColorSelection"u8));
         private static class Cache_SetAllowsColorSelection { internal static nint Value; }
         public void SetAllowsColorSelection(bool arg_allowsColorSelection) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsColorSelection.Value, Native.Library, "setAllowsColorSelection:"u8), arg_allowsColorSelection);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsColorSelection.Value, Native.Library, "setAllowsColorSelection:"u8), arg_allowsColorSelection);
     }
     public readonly partial struct PKDrawing(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -204,37 +204,37 @@ public static unsafe partial class PencilKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public PKDrawing Init() =>
-            ((delegate* unmanaged<nint, nint, PKDrawing>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new PKDrawing(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithStrokes { internal static nint Value; }
         public PKDrawing InitWithStrokes(Foundation.NSArray arg_strokes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, PKDrawing>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithStrokes.Value, Native.Library, "initWithStrokes:"u8), arg_strokes);
+            new PKDrawing(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithStrokes.Value, Native.Library, "initWithStrokes:"u8), arg_strokes.Handle));
         private static class Cache_InitWithDataError { internal static nint Value; }
         public PKDrawing InitWithDataError(Foundation.NSData arg_data, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, PKDrawing>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataError.Value, Native.Library, "initWithData:error:"u8), arg_data, arg_error);
+            new PKDrawing(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataError.Value, Native.Library, "initWithData:error:"u8), arg_data.Handle, arg_error));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
         private static class Cache_ImageFromRectScale { internal static nint Value; }
         public AppKit.NSImage ImageFromRectScale(CoreFoundation.CGRect arg_rect, double arg_scale) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, double, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageFromRectScale.Value, Native.Library, "imageFromRect:scale:"u8), arg_rect, arg_scale);
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_double_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageFromRectScale.Value, Native.Library, "imageFromRect:scale:"u8), arg_rect, arg_scale));
         private static class Cache_DrawingByApplyingTransform { internal static nint Value; }
         public PencilKit.PKDrawing DrawingByApplyingTransform(CoreFoundation.CGAffineTransform arg_transform) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGAffineTransform, PencilKit.PKDrawing>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DrawingByApplyingTransform.Value, Native.Library, "drawingByApplyingTransform:"u8), arg_transform);
+            new PencilKit.PKDrawing(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGAffineTransform_nint(Handle, ObjCRuntime.Selector(ref Cache_DrawingByApplyingTransform.Value, Native.Library, "drawingByApplyingTransform:"u8), arg_transform));
         private static class Cache_DrawingByAppendingDrawing { internal static nint Value; }
         public PencilKit.PKDrawing DrawingByAppendingDrawing(PencilKit.PKDrawing arg_drawing) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKDrawing, PencilKit.PKDrawing>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DrawingByAppendingDrawing.Value, Native.Library, "drawingByAppendingDrawing:"u8), arg_drawing);
+            new PencilKit.PKDrawing(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DrawingByAppendingDrawing.Value, Native.Library, "drawingByAppendingDrawing:"u8), arg_drawing.Handle));
         private static class Cache_DrawingByAppendingStrokes { internal static nint Value; }
         public PencilKit.PKDrawing DrawingByAppendingStrokes(Foundation.NSArray arg_strokes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, PencilKit.PKDrawing>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DrawingByAppendingStrokes.Value, Native.Library, "drawingByAppendingStrokes:"u8), arg_strokes);
+            new PencilKit.PKDrawing(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DrawingByAppendingStrokes.Value, Native.Library, "drawingByAppendingStrokes:"u8), arg_strokes.Handle));
         private static class Cache_Strokes { internal static nint Value; }
         public Foundation.NSArray Strokes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Strokes.Value, Native.Library, "strokes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Strokes.Value, Native.Library, "strokes"u8)));
         private static class Cache_Bounds { internal static nint Value; }
         public CoreFoundation.CGRect Bounds() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
         private static class Cache_RequiredContentVersion { internal static nint Value; }
         public PencilKit.PKContentVersion RequiredContentVersion() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKContentVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredContentVersion.Value, Native.Library, "requiredContentVersion"u8));
+            (PencilKit.PKContentVersion)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RequiredContentVersion.Value, Native.Library, "requiredContentVersion"u8));
     }
     public readonly partial struct PKStroke(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -246,34 +246,34 @@ public static unsafe partial class PencilKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithInkStrokePathTransformMask { internal static nint Value; }
         public PKStroke InitWithInkStrokePathTransformMask(PencilKit.PKInk arg_ink, PencilKit.PKStrokePath arg_strokePath, CoreFoundation.CGAffineTransform arg_transform, AppKit.NSBezierPath arg_mask) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKInk, PencilKit.PKStrokePath, CoreFoundation.CGAffineTransform, AppKit.NSBezierPath, PKStroke>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkStrokePathTransformMask.Value, Native.Library, "initWithInk:strokePath:transform:mask:"u8), arg_ink, arg_strokePath, arg_transform, arg_mask);
+            new PKStroke(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGAffineTransform_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkStrokePathTransformMask.Value, Native.Library, "initWithInk:strokePath:transform:mask:"u8), arg_ink.Handle, arg_strokePath.Handle, arg_transform, arg_mask.Handle));
         private static class Cache_InitWithInkStrokePathTransformMaskRandomSeed { internal static nint Value; }
         public PKStroke InitWithInkStrokePathTransformMaskRandomSeed(PencilKit.PKInk arg_ink, PencilKit.PKStrokePath arg_strokePath, CoreFoundation.CGAffineTransform arg_transform, AppKit.NSBezierPath arg_mask, uint arg_randomSeed) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKInk, PencilKit.PKStrokePath, CoreFoundation.CGAffineTransform, AppKit.NSBezierPath, uint, PKStroke>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkStrokePathTransformMaskRandomSeed.Value, Native.Library, "initWithInk:strokePath:transform:mask:randomSeed:"u8), arg_ink, arg_strokePath, arg_transform, arg_mask, arg_randomSeed);
+            new PKStroke(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGAffineTransform_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInkStrokePathTransformMaskRandomSeed.Value, Native.Library, "initWithInk:strokePath:transform:mask:randomSeed:"u8), arg_ink.Handle, arg_strokePath.Handle, arg_transform, arg_mask.Handle, arg_randomSeed));
         private static class Cache_Ink { internal static nint Value; }
         public PencilKit.PKInk Ink() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKInk>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ink.Value, Native.Library, "ink"u8));
+            new PencilKit.PKInk(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ink.Value, Native.Library, "ink"u8)));
         private static class Cache_Transform { internal static nint Value; }
         public CoreFoundation.CGAffineTransform Transform() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGAffineTransform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGAffineTransform(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8));
         private static class Cache_Path { internal static nint Value; }
         public PencilKit.PKStrokePath Path() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKStrokePath>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+            new PencilKit.PKStrokePath(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8)));
         private static class Cache_Mask { internal static nint Value; }
         public AppKit.NSBezierPath Mask() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSBezierPath>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mask.Value, Native.Library, "mask"u8));
+            new AppKit.NSBezierPath(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Mask.Value, Native.Library, "mask"u8)));
         private static class Cache_RenderBounds { internal static nint Value; }
         public CoreFoundation.CGRect RenderBounds() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderBounds.Value, Native.Library, "renderBounds"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_RenderBounds.Value, Native.Library, "renderBounds"u8));
         private static class Cache_MaskedPathRanges { internal static nint Value; }
         public Foundation.NSArray MaskedPathRanges() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaskedPathRanges.Value, Native.Library, "maskedPathRanges"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaskedPathRanges.Value, Native.Library, "maskedPathRanges"u8)));
         private static class Cache_RandomSeed { internal static nint Value; }
         public uint RandomSeed() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RandomSeed.Value, Native.Library, "randomSeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_RandomSeed.Value, Native.Library, "randomSeed"u8));
         private static class Cache_RequiredContentVersion { internal static nint Value; }
         public PencilKit.PKContentVersion RequiredContentVersion() =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKContentVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredContentVersion.Value, Native.Library, "requiredContentVersion"u8));
+            (PencilKit.PKContentVersion)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RequiredContentVersion.Value, Native.Library, "requiredContentVersion"u8));
     }
     public readonly partial struct PKStrokePath(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -285,40 +285,40 @@ public static unsafe partial class PencilKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithControlPointsCreationDate { internal static nint Value; }
         public PKStrokePath InitWithControlPointsCreationDate(Foundation.NSArray arg_controlPoints, Foundation.NSDate arg_creationDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDate, PKStrokePath>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithControlPointsCreationDate.Value, Native.Library, "initWithControlPoints:creationDate:"u8), arg_controlPoints, arg_creationDate);
+            new PKStrokePath(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithControlPointsCreationDate.Value, Native.Library, "initWithControlPoints:creationDate:"u8), arg_controlPoints.Handle, arg_creationDate.Handle));
         private static class Cache_PointAtIndex { internal static nint Value; }
         public PencilKit.PKStrokePoint PointAtIndex(nuint arg_i) =>
-            ((delegate* unmanaged<nint, nint, nuint, PencilKit.PKStrokePoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PointAtIndex.Value, Native.Library, "pointAtIndex:"u8), arg_i);
+            new PencilKit.PKStrokePoint(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_PointAtIndex.Value, Native.Library, "pointAtIndex:"u8), arg_i));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public PencilKit.PKStrokePoint ObjectAtIndexedSubscript(nuint arg_i) =>
-            ((delegate* unmanaged<nint, nint, nuint, PencilKit.PKStrokePoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), arg_i);
+            new PencilKit.PKStrokePoint(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), arg_i));
         private static class Cache_InterpolatedLocationAt { internal static nint Value; }
         public CoreFoundation.CGPoint InterpolatedLocationAt(double arg_parametricValue) =>
-            ((delegate* unmanaged<nint, nint, double, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterpolatedLocationAt.Value, Native.Library, "interpolatedLocationAt:"u8), arg_parametricValue);
+            PommeFrameworksDispatch.msg_nint_nint_double_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_InterpolatedLocationAt.Value, Native.Library, "interpolatedLocationAt:"u8), arg_parametricValue);
         private static class Cache_InterpolatedPointAt { internal static nint Value; }
         public PencilKit.PKStrokePoint InterpolatedPointAt(double arg_parametricValue) =>
-            ((delegate* unmanaged<nint, nint, double, PencilKit.PKStrokePoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterpolatedPointAt.Value, Native.Library, "interpolatedPointAt:"u8), arg_parametricValue);
+            new PencilKit.PKStrokePoint(PommeFrameworksDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InterpolatedPointAt.Value, Native.Library, "interpolatedPointAt:"u8), arg_parametricValue));
         private static class Cache_EnumerateInterpolatedPointsInRangeStrideByDistanceUsingBlock { internal static nint Value; }
         public void EnumerateInterpolatedPointsInRangeStrideByDistanceUsingBlock(PencilKit.PKFloatRange arg_range, double arg_distanceStep, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKFloatRange, double, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateInterpolatedPointsInRangeStrideByDistanceUsingBlock.Value, Native.Library, "enumerateInterpolatedPointsInRange:strideByDistance:usingBlock:"u8), arg_range, arg_distanceStep, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateInterpolatedPointsInRangeStrideByDistanceUsingBlock.Value, Native.Library, "enumerateInterpolatedPointsInRange:strideByDistance:usingBlock:"u8), arg_range.Handle, arg_distanceStep, arg_block);
         private static class Cache_EnumerateInterpolatedPointsInRangeStrideByTimeUsingBlock { internal static nint Value; }
         public void EnumerateInterpolatedPointsInRangeStrideByTimeUsingBlock(PencilKit.PKFloatRange arg_range, double arg_timeStep, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKFloatRange, double, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateInterpolatedPointsInRangeStrideByTimeUsingBlock.Value, Native.Library, "enumerateInterpolatedPointsInRange:strideByTime:usingBlock:"u8), arg_range, arg_timeStep, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateInterpolatedPointsInRangeStrideByTimeUsingBlock.Value, Native.Library, "enumerateInterpolatedPointsInRange:strideByTime:usingBlock:"u8), arg_range.Handle, arg_timeStep, arg_block);
         private static class Cache_EnumerateInterpolatedPointsInRangeStrideByParametricStepUsingBlock { internal static nint Value; }
         public void EnumerateInterpolatedPointsInRangeStrideByParametricStepUsingBlock(PencilKit.PKFloatRange arg_range, double arg_parametricStep, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, PencilKit.PKFloatRange, double, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateInterpolatedPointsInRangeStrideByParametricStepUsingBlock.Value, Native.Library, "enumerateInterpolatedPointsInRange:strideByParametricStep:usingBlock:"u8), arg_range, arg_parametricStep, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateInterpolatedPointsInRangeStrideByParametricStepUsingBlock.Value, Native.Library, "enumerateInterpolatedPointsInRange:strideByParametricStep:usingBlock:"u8), arg_range.Handle, arg_parametricStep, arg_block);
         private static class Cache_ParametricValueOffsetByDistance { internal static nint Value; }
         public double ParametricValueOffsetByDistance(double arg_parametricValue, double arg_distanceStep) =>
-            ((delegate* unmanaged<nint, nint, double, double, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParametricValueOffsetByDistance.Value, Native.Library, "parametricValue:offsetByDistance:"u8), arg_parametricValue, arg_distanceStep);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_double(Handle, ObjCRuntime.Selector(ref Cache_ParametricValueOffsetByDistance.Value, Native.Library, "parametricValue:offsetByDistance:"u8), arg_parametricValue, arg_distanceStep);
         private static class Cache_ParametricValueOffsetByTime { internal static nint Value; }
         public double ParametricValueOffsetByTime(double arg_parametricValue, double arg_timeStep) =>
-            ((delegate* unmanaged<nint, nint, double, double, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParametricValueOffsetByTime.Value, Native.Library, "parametricValue:offsetByTime:"u8), arg_parametricValue, arg_timeStep);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_double(Handle, ObjCRuntime.Selector(ref Cache_ParametricValueOffsetByTime.Value, Native.Library, "parametricValue:offsetByTime:"u8), arg_parametricValue, arg_timeStep);
         private static class Cache_Count { internal static nint Value; }
         public nuint Count() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
         private static class Cache_CreationDate { internal static nint Value; }
         public Foundation.NSDate CreationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8)));
     }
     public readonly partial struct PKStrokePoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -330,40 +330,40 @@ public static unsafe partial class PencilKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude { internal static nint Value; }
         public PKStrokePoint InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude(CoreFoundation.CGPoint arg_location, double arg_timeOffset, CoreFoundation.CGSize arg_size, double arg_opacity, double arg_force, double arg_azimuth, double arg_altitude) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, double, CoreFoundation.CGSize, double, double, double, double, PKStrokePoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude.Value, Native.Library, "initWithLocation:timeOffset:size:opacity:force:azimuth:altitude:"u8), arg_location, arg_timeOffset, arg_size, arg_opacity, arg_force, arg_azimuth, arg_altitude);
+            new PKStrokePoint(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_double_CoreFoundation_CGSize_double_double_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude.Value, Native.Library, "initWithLocation:timeOffset:size:opacity:force:azimuth:altitude:"u8), arg_location, arg_timeOffset, arg_size, arg_opacity, arg_force, arg_azimuth, arg_altitude));
         private static class Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitudeSecondaryScale { internal static nint Value; }
         public PKStrokePoint InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitudeSecondaryScale(CoreFoundation.CGPoint arg_location, double arg_timeOffset, CoreFoundation.CGSize arg_size, double arg_opacity, double arg_force, double arg_azimuth, double arg_altitude, double arg_secondaryScale) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, double, CoreFoundation.CGSize, double, double, double, double, double, PKStrokePoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitudeSecondaryScale.Value, Native.Library, "initWithLocation:timeOffset:size:opacity:force:azimuth:altitude:secondaryScale:"u8), arg_location, arg_timeOffset, arg_size, arg_opacity, arg_force, arg_azimuth, arg_altitude, arg_secondaryScale);
+            new PKStrokePoint(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_double_CoreFoundation_CGSize_double_double_double_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitudeSecondaryScale.Value, Native.Library, "initWithLocation:timeOffset:size:opacity:force:azimuth:altitude:secondaryScale:"u8), arg_location, arg_timeOffset, arg_size, arg_opacity, arg_force, arg_azimuth, arg_altitude, arg_secondaryScale));
         private static class Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitudeSecondaryScaleThreshold { internal static nint Value; }
         public PKStrokePoint InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitudeSecondaryScaleThreshold(CoreFoundation.CGPoint arg_location, double arg_timeOffset, CoreFoundation.CGSize arg_size, double arg_opacity, double arg_force, double arg_azimuth, double arg_altitude, double arg_secondaryScale, double arg_threshold) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, double, CoreFoundation.CGSize, double, double, double, double, double, double, PKStrokePoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitudeSecondaryScaleThreshold.Value, Native.Library, "initWithLocation:timeOffset:size:opacity:force:azimuth:altitude:secondaryScale:threshold:"u8), arg_location, arg_timeOffset, arg_size, arg_opacity, arg_force, arg_azimuth, arg_altitude, arg_secondaryScale, arg_threshold);
+            new PKStrokePoint(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_double_CoreFoundation_CGSize_double_double_double_double_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitudeSecondaryScaleThreshold.Value, Native.Library, "initWithLocation:timeOffset:size:opacity:force:azimuth:altitude:secondaryScale:threshold:"u8), arg_location, arg_timeOffset, arg_size, arg_opacity, arg_force, arg_azimuth, arg_altitude, arg_secondaryScale, arg_threshold));
         private static class Cache_Location { internal static nint Value; }
         public CoreFoundation.CGPoint Location() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
         private static class Cache_TimeOffset { internal static nint Value; }
         public double TimeOffset() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeOffset.Value, Native.Library, "timeOffset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimeOffset.Value, Native.Library, "timeOffset"u8));
         private static class Cache_Size { internal static nint Value; }
         public CoreFoundation.CGSize Size() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_Opacity { internal static nint Value; }
         public double Opacity() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Opacity.Value, Native.Library, "opacity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Opacity.Value, Native.Library, "opacity"u8));
         private static class Cache_Azimuth { internal static nint Value; }
         public double Azimuth() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Azimuth.Value, Native.Library, "azimuth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Azimuth.Value, Native.Library, "azimuth"u8));
         private static class Cache_Force { internal static nint Value; }
         public double Force() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Force.Value, Native.Library, "force"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Force.Value, Native.Library, "force"u8));
         private static class Cache_Altitude { internal static nint Value; }
         public double Altitude() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Altitude.Value, Native.Library, "altitude"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Altitude.Value, Native.Library, "altitude"u8));
         private static class Cache_SecondaryScale { internal static nint Value; }
         public double SecondaryScale() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondaryScale.Value, Native.Library, "secondaryScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SecondaryScale.Value, Native.Library, "secondaryScale"u8));
         private static class Cache_Threshold { internal static nint Value; }
         public double Threshold() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Threshold.Value, Native.Library, "threshold"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Threshold.Value, Native.Library, "threshold"u8));
     }
     public readonly partial struct PKFloatRange(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -375,13 +375,13 @@ public static unsafe partial class PencilKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithLowerBoundUpperBound { internal static nint Value; }
         public PKFloatRange InitWithLowerBoundUpperBound(double arg_lowerBound, double arg_upperBound) =>
-            ((delegate* unmanaged<nint, nint, double, double, PKFloatRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLowerBoundUpperBound.Value, Native.Library, "initWithLowerBound:upperBound:"u8), arg_lowerBound, arg_upperBound);
+            new PKFloatRange(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLowerBoundUpperBound.Value, Native.Library, "initWithLowerBound:upperBound:"u8), arg_lowerBound, arg_upperBound));
         private static class Cache_LowerBound { internal static nint Value; }
         public double LowerBound() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowerBound.Value, Native.Library, "lowerBound"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LowerBound.Value, Native.Library, "lowerBound"u8));
         private static class Cache_UpperBound { internal static nint Value; }
         public double UpperBound() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpperBound.Value, Native.Library, "upperBound"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UpperBound.Value, Native.Library, "upperBound"u8));
     }
     public enum PKEraserType : long
     {

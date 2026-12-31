@@ -17,79 +17,79 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DateComponentsForCalendar { internal static nint Value; }
         public Foundation.NSDateComponents DateComponentsForCalendar(Foundation.NSCalendar arg_calendar) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCalendar, Foundation.NSDateComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateComponentsForCalendar.Value, Native.Library, "dateComponentsForCalendar:"u8), arg_calendar);
+            new Foundation.NSDateComponents(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DateComponentsForCalendar.Value, Native.Library, "dateComponentsForCalendar:"u8), arg_calendar.Handle));
         private static class Cache_ActivityMoveMode { internal static nint Value; }
         public HealthKit.HKActivityMoveMode ActivityMoveMode() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKActivityMoveMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityMoveMode.Value, Native.Library, "activityMoveMode"u8));
+            (HealthKit.HKActivityMoveMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ActivityMoveMode.Value, Native.Library, "activityMoveMode"u8));
         private static class Cache_SetActivityMoveMode { internal static nint Value; }
         public void SetActivityMoveMode(HealthKit.HKActivityMoveMode arg_activityMoveMode) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKActivityMoveMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActivityMoveMode.Value, Native.Library, "setActivityMoveMode:"u8), arg_activityMoveMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetActivityMoveMode.Value, Native.Library, "setActivityMoveMode:"u8), (long)arg_activityMoveMode);
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
         private static class Cache_SetPaused { internal static nint Value; }
         public void SetPaused(bool arg_paused) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), arg_paused);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), arg_paused);
         private static class Cache_ActiveEnergyBurned { internal static nint Value; }
         public HealthKit.HKQuantity ActiveEnergyBurned() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveEnergyBurned.Value, Native.Library, "activeEnergyBurned"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActiveEnergyBurned.Value, Native.Library, "activeEnergyBurned"u8)));
         private static class Cache_SetActiveEnergyBurned { internal static nint Value; }
         public void SetActiveEnergyBurned(HealthKit.HKQuantity arg_activeEnergyBurned) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveEnergyBurned.Value, Native.Library, "setActiveEnergyBurned:"u8), arg_activeEnergyBurned);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetActiveEnergyBurned.Value, Native.Library, "setActiveEnergyBurned:"u8), arg_activeEnergyBurned.Handle);
         private static class Cache_AppleMoveTime { internal static nint Value; }
         public HealthKit.HKQuantity AppleMoveTime() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppleMoveTime.Value, Native.Library, "appleMoveTime"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppleMoveTime.Value, Native.Library, "appleMoveTime"u8)));
         private static class Cache_SetAppleMoveTime { internal static nint Value; }
         public void SetAppleMoveTime(HealthKit.HKQuantity arg_appleMoveTime) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppleMoveTime.Value, Native.Library, "setAppleMoveTime:"u8), arg_appleMoveTime);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppleMoveTime.Value, Native.Library, "setAppleMoveTime:"u8), arg_appleMoveTime.Handle);
         private static class Cache_AppleExerciseTime { internal static nint Value; }
         public HealthKit.HKQuantity AppleExerciseTime() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppleExerciseTime.Value, Native.Library, "appleExerciseTime"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppleExerciseTime.Value, Native.Library, "appleExerciseTime"u8)));
         private static class Cache_SetAppleExerciseTime { internal static nint Value; }
         public void SetAppleExerciseTime(HealthKit.HKQuantity arg_appleExerciseTime) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppleExerciseTime.Value, Native.Library, "setAppleExerciseTime:"u8), arg_appleExerciseTime);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppleExerciseTime.Value, Native.Library, "setAppleExerciseTime:"u8), arg_appleExerciseTime.Handle);
         private static class Cache_AppleStandHours { internal static nint Value; }
         public HealthKit.HKQuantity AppleStandHours() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppleStandHours.Value, Native.Library, "appleStandHours"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppleStandHours.Value, Native.Library, "appleStandHours"u8)));
         private static class Cache_SetAppleStandHours { internal static nint Value; }
         public void SetAppleStandHours(HealthKit.HKQuantity arg_appleStandHours) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppleStandHours.Value, Native.Library, "setAppleStandHours:"u8), arg_appleStandHours);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppleStandHours.Value, Native.Library, "setAppleStandHours:"u8), arg_appleStandHours.Handle);
         private static class Cache_ActiveEnergyBurnedGoal { internal static nint Value; }
         public HealthKit.HKQuantity ActiveEnergyBurnedGoal() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveEnergyBurnedGoal.Value, Native.Library, "activeEnergyBurnedGoal"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActiveEnergyBurnedGoal.Value, Native.Library, "activeEnergyBurnedGoal"u8)));
         private static class Cache_SetActiveEnergyBurnedGoal { internal static nint Value; }
         public void SetActiveEnergyBurnedGoal(HealthKit.HKQuantity arg_activeEnergyBurnedGoal) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveEnergyBurnedGoal.Value, Native.Library, "setActiveEnergyBurnedGoal:"u8), arg_activeEnergyBurnedGoal);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetActiveEnergyBurnedGoal.Value, Native.Library, "setActiveEnergyBurnedGoal:"u8), arg_activeEnergyBurnedGoal.Handle);
         private static class Cache_AppleMoveTimeGoal { internal static nint Value; }
         public HealthKit.HKQuantity AppleMoveTimeGoal() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppleMoveTimeGoal.Value, Native.Library, "appleMoveTimeGoal"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppleMoveTimeGoal.Value, Native.Library, "appleMoveTimeGoal"u8)));
         private static class Cache_SetAppleMoveTimeGoal { internal static nint Value; }
         public void SetAppleMoveTimeGoal(HealthKit.HKQuantity arg_appleMoveTimeGoal) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppleMoveTimeGoal.Value, Native.Library, "setAppleMoveTimeGoal:"u8), arg_appleMoveTimeGoal);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppleMoveTimeGoal.Value, Native.Library, "setAppleMoveTimeGoal:"u8), arg_appleMoveTimeGoal.Handle);
         private static class Cache_AppleExerciseTimeGoal { internal static nint Value; }
         public HealthKit.HKQuantity AppleExerciseTimeGoal() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppleExerciseTimeGoal.Value, Native.Library, "appleExerciseTimeGoal"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppleExerciseTimeGoal.Value, Native.Library, "appleExerciseTimeGoal"u8)));
         private static class Cache_SetAppleExerciseTimeGoal { internal static nint Value; }
         public void SetAppleExerciseTimeGoal(HealthKit.HKQuantity arg_appleExerciseTimeGoal) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppleExerciseTimeGoal.Value, Native.Library, "setAppleExerciseTimeGoal:"u8), arg_appleExerciseTimeGoal);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppleExerciseTimeGoal.Value, Native.Library, "setAppleExerciseTimeGoal:"u8), arg_appleExerciseTimeGoal.Handle);
         private static class Cache_ExerciseTimeGoal { internal static nint Value; }
         public HealthKit.HKQuantity ExerciseTimeGoal() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExerciseTimeGoal.Value, Native.Library, "exerciseTimeGoal"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExerciseTimeGoal.Value, Native.Library, "exerciseTimeGoal"u8)));
         private static class Cache_SetExerciseTimeGoal { internal static nint Value; }
         public void SetExerciseTimeGoal(HealthKit.HKQuantity arg_exerciseTimeGoal) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExerciseTimeGoal.Value, Native.Library, "setExerciseTimeGoal:"u8), arg_exerciseTimeGoal);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExerciseTimeGoal.Value, Native.Library, "setExerciseTimeGoal:"u8), arg_exerciseTimeGoal.Handle);
         private static class Cache_AppleStandHoursGoal { internal static nint Value; }
         public HealthKit.HKQuantity AppleStandHoursGoal() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppleStandHoursGoal.Value, Native.Library, "appleStandHoursGoal"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppleStandHoursGoal.Value, Native.Library, "appleStandHoursGoal"u8)));
         private static class Cache_SetAppleStandHoursGoal { internal static nint Value; }
         public void SetAppleStandHoursGoal(HealthKit.HKQuantity arg_appleStandHoursGoal) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppleStandHoursGoal.Value, Native.Library, "setAppleStandHoursGoal:"u8), arg_appleStandHoursGoal);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppleStandHoursGoal.Value, Native.Library, "setAppleStandHoursGoal:"u8), arg_appleStandHoursGoal.Handle);
         private static class Cache_StandHoursGoal { internal static nint Value; }
         public HealthKit.HKQuantity StandHoursGoal() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StandHoursGoal.Value, Native.Library, "standHoursGoal"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StandHoursGoal.Value, Native.Library, "standHoursGoal"u8)));
         private static class Cache_SetStandHoursGoal { internal static nint Value; }
         public void SetStandHoursGoal(HealthKit.HKQuantity arg_standHoursGoal) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStandHoursGoal.Value, Native.Library, "setStandHoursGoal:"u8), arg_standHoursGoal);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStandHoursGoal.Value, Native.Library, "setStandHoursGoal:"u8), arg_standHoursGoal.Handle);
     }
     public readonly partial struct HKQuantity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -102,16 +102,16 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_QuantityWithUnitDoubleValue { internal static nint Value; }
         public static HKQuantity QuantityWithUnitDoubleValue(HealthKit.HKUnit arg_unit, double arg_value) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, double, HKQuantity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantityWithUnitDoubleValue.Value, Native.Library, "quantityWithUnit:doubleValue:"u8), arg_unit, arg_value);
+            new HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantityWithUnitDoubleValue.Value, Native.Library, "quantityWithUnit:doubleValue:"u8), arg_unit.Handle, arg_value));
         private static class Cache_IsCompatibleWithUnit { internal static nint Value; }
         public bool IsCompatibleWithUnit(HealthKit.HKUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompatibleWithUnit.Value, Native.Library, "isCompatibleWithUnit:"u8), arg_unit);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCompatibleWithUnit.Value, Native.Library, "isCompatibleWithUnit:"u8), arg_unit.Handle);
         private static class Cache_DoubleValueForUnit { internal static nint Value; }
         public double DoubleValueForUnit(HealthKit.HKUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DoubleValueForUnit.Value, Native.Library, "doubleValueForUnit:"u8), arg_unit);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DoubleValueForUnit.Value, Native.Library, "doubleValueForUnit:"u8), arg_unit.Handle);
         private static class Cache_Compare { internal static nint Value; }
         public Foundation.NSComparisonResult Compare(HealthKit.HKQuantity arg_quantity) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, Foundation.NSComparisonResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Compare.Value, Native.Library, "compare:"u8), arg_quantity);
+            (Foundation.NSComparisonResult)PommeFrameworksDispatch.msg_nint_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Compare.Value, Native.Library, "compare:"u8), arg_quantity.Handle);
     }
     public readonly partial struct HKUnit(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -124,229 +124,229 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UnitFromString { internal static nint Value; }
         public static HKUnit UnitFromString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UnitFromString.Value, Native.Library, "unitFromString:"u8), arg_string);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UnitFromString.Value, Native.Library, "unitFromString:"u8), arg_string.Handle));
         private static class Cache_UnitFromMassFormatterUnit { internal static nint Value; }
         public static HKUnit UnitFromMassFormatterUnit(Foundation.NSMassFormatterUnit arg_massFormatterUnit) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMassFormatterUnit, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UnitFromMassFormatterUnit.Value, Native.Library, "unitFromMassFormatterUnit:"u8), arg_massFormatterUnit);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UnitFromMassFormatterUnit.Value, Native.Library, "unitFromMassFormatterUnit:"u8), (long)arg_massFormatterUnit));
         private static class Cache_MassFormatterUnitFromUnit { internal static nint Value; }
         public static Foundation.NSMassFormatterUnit MassFormatterUnitFromUnit(HealthKit.HKUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, Foundation.NSMassFormatterUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MassFormatterUnitFromUnit.Value, Native.Library, "massFormatterUnitFromUnit:"u8), arg_unit);
+            (Foundation.NSMassFormatterUnit)PommeFrameworksDispatch.msg_nint_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MassFormatterUnitFromUnit.Value, Native.Library, "massFormatterUnitFromUnit:"u8), arg_unit.Handle);
         private static class Cache_UnitFromLengthFormatterUnit { internal static nint Value; }
         public static HKUnit UnitFromLengthFormatterUnit(Foundation.NSLengthFormatterUnit arg_lengthFormatterUnit) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSLengthFormatterUnit, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UnitFromLengthFormatterUnit.Value, Native.Library, "unitFromLengthFormatterUnit:"u8), arg_lengthFormatterUnit);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UnitFromLengthFormatterUnit.Value, Native.Library, "unitFromLengthFormatterUnit:"u8), (long)arg_lengthFormatterUnit));
         private static class Cache_LengthFormatterUnitFromUnit { internal static nint Value; }
         public static Foundation.NSLengthFormatterUnit LengthFormatterUnitFromUnit(HealthKit.HKUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, Foundation.NSLengthFormatterUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LengthFormatterUnitFromUnit.Value, Native.Library, "lengthFormatterUnitFromUnit:"u8), arg_unit);
+            (Foundation.NSLengthFormatterUnit)PommeFrameworksDispatch.msg_nint_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LengthFormatterUnitFromUnit.Value, Native.Library, "lengthFormatterUnitFromUnit:"u8), arg_unit.Handle);
         private static class Cache_UnitFromEnergyFormatterUnit { internal static nint Value; }
         public static HKUnit UnitFromEnergyFormatterUnit(Foundation.NSEnergyFormatterUnit arg_energyFormatterUnit) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSEnergyFormatterUnit, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UnitFromEnergyFormatterUnit.Value, Native.Library, "unitFromEnergyFormatterUnit:"u8), arg_energyFormatterUnit);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UnitFromEnergyFormatterUnit.Value, Native.Library, "unitFromEnergyFormatterUnit:"u8), (long)arg_energyFormatterUnit));
         private static class Cache_EnergyFormatterUnitFromUnit { internal static nint Value; }
         public static Foundation.NSEnergyFormatterUnit EnergyFormatterUnitFromUnit(HealthKit.HKUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, Foundation.NSEnergyFormatterUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EnergyFormatterUnitFromUnit.Value, Native.Library, "energyFormatterUnitFromUnit:"u8), arg_unit);
+            (Foundation.NSEnergyFormatterUnit)PommeFrameworksDispatch.msg_nint_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EnergyFormatterUnitFromUnit.Value, Native.Library, "energyFormatterUnitFromUnit:"u8), arg_unit.Handle);
         private static class Cache_IsNull { internal static nint Value; }
         public bool IsNull() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsNull.Value, Native.Library, "isNull"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsNull.Value, Native.Library, "isNull"u8));
         private static class Cache_UnitString { internal static nint Value; }
         public Foundation.NSString UnitString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnitString.Value, Native.Library, "unitString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnitString.Value, Native.Library, "unitString"u8)));
         private static class Cache_GramUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit GramUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GramUnitWithMetricPrefix.Value, Native.Library, "gramUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GramUnitWithMetricPrefix.Value, Native.Library, "gramUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_GramUnit { internal static nint Value; }
         public static HKUnit GramUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GramUnit.Value, Native.Library, "gramUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GramUnit.Value, Native.Library, "gramUnit"u8)));
         private static class Cache_OunceUnit { internal static nint Value; }
         public static HKUnit OunceUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OunceUnit.Value, Native.Library, "ounceUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OunceUnit.Value, Native.Library, "ounceUnit"u8)));
         private static class Cache_PoundUnit { internal static nint Value; }
         public static HKUnit PoundUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PoundUnit.Value, Native.Library, "poundUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PoundUnit.Value, Native.Library, "poundUnit"u8)));
         private static class Cache_StoneUnit { internal static nint Value; }
         public static HKUnit StoneUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StoneUnit.Value, Native.Library, "stoneUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StoneUnit.Value, Native.Library, "stoneUnit"u8)));
         private static class Cache_MoleUnitWithMetricPrefixMolarMass { internal static nint Value; }
         public static HKUnit MoleUnitWithMetricPrefixMolarMass(HealthKit.HKMetricPrefix arg_prefix, double arg_gramsPerMole) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, double, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoleUnitWithMetricPrefixMolarMass.Value, Native.Library, "moleUnitWithMetricPrefix:molarMass:"u8), arg_prefix, arg_gramsPerMole);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoleUnitWithMetricPrefixMolarMass.Value, Native.Library, "moleUnitWithMetricPrefix:molarMass:"u8), (long)arg_prefix, arg_gramsPerMole));
         private static class Cache_MoleUnitWithMolarMass { internal static nint Value; }
         public static HKUnit MoleUnitWithMolarMass(double arg_gramsPerMole) =>
-            ((delegate* unmanaged<nint, nint, double, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoleUnitWithMolarMass.Value, Native.Library, "moleUnitWithMolarMass:"u8), arg_gramsPerMole);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoleUnitWithMolarMass.Value, Native.Library, "moleUnitWithMolarMass:"u8), arg_gramsPerMole));
         private static class Cache_MeterUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit MeterUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MeterUnitWithMetricPrefix.Value, Native.Library, "meterUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MeterUnitWithMetricPrefix.Value, Native.Library, "meterUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_MeterUnit { internal static nint Value; }
         public static HKUnit MeterUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MeterUnit.Value, Native.Library, "meterUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MeterUnit.Value, Native.Library, "meterUnit"u8)));
         private static class Cache_InchUnit { internal static nint Value; }
         public static HKUnit InchUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InchUnit.Value, Native.Library, "inchUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InchUnit.Value, Native.Library, "inchUnit"u8)));
         private static class Cache_FootUnit { internal static nint Value; }
         public static HKUnit FootUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FootUnit.Value, Native.Library, "footUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FootUnit.Value, Native.Library, "footUnit"u8)));
         private static class Cache_YardUnit { internal static nint Value; }
         public static HKUnit YardUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_YardUnit.Value, Native.Library, "yardUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_YardUnit.Value, Native.Library, "yardUnit"u8)));
         private static class Cache_MileUnit { internal static nint Value; }
         public static HKUnit MileUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MileUnit.Value, Native.Library, "mileUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MileUnit.Value, Native.Library, "mileUnit"u8)));
         private static class Cache_LiterUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit LiterUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiterUnitWithMetricPrefix.Value, Native.Library, "literUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiterUnitWithMetricPrefix.Value, Native.Library, "literUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_LiterUnit { internal static nint Value; }
         public static HKUnit LiterUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiterUnit.Value, Native.Library, "literUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiterUnit.Value, Native.Library, "literUnit"u8)));
         private static class Cache_FluidOunceUSUnit { internal static nint Value; }
         public static HKUnit FluidOunceUSUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FluidOunceUSUnit.Value, Native.Library, "fluidOunceUSUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FluidOunceUSUnit.Value, Native.Library, "fluidOunceUSUnit"u8)));
         private static class Cache_FluidOunceImperialUnit { internal static nint Value; }
         public static HKUnit FluidOunceImperialUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FluidOunceImperialUnit.Value, Native.Library, "fluidOunceImperialUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FluidOunceImperialUnit.Value, Native.Library, "fluidOunceImperialUnit"u8)));
         private static class Cache_PintUSUnit { internal static nint Value; }
         public static HKUnit PintUSUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PintUSUnit.Value, Native.Library, "pintUSUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PintUSUnit.Value, Native.Library, "pintUSUnit"u8)));
         private static class Cache_PintImperialUnit { internal static nint Value; }
         public static HKUnit PintImperialUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PintImperialUnit.Value, Native.Library, "pintImperialUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PintImperialUnit.Value, Native.Library, "pintImperialUnit"u8)));
         private static class Cache_CupUSUnit { internal static nint Value; }
         public static HKUnit CupUSUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CupUSUnit.Value, Native.Library, "cupUSUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CupUSUnit.Value, Native.Library, "cupUSUnit"u8)));
         private static class Cache_CupImperialUnit { internal static nint Value; }
         public static HKUnit CupImperialUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CupImperialUnit.Value, Native.Library, "cupImperialUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CupImperialUnit.Value, Native.Library, "cupImperialUnit"u8)));
         private static class Cache_PascalUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit PascalUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PascalUnitWithMetricPrefix.Value, Native.Library, "pascalUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PascalUnitWithMetricPrefix.Value, Native.Library, "pascalUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_PascalUnit { internal static nint Value; }
         public static HKUnit PascalUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PascalUnit.Value, Native.Library, "pascalUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PascalUnit.Value, Native.Library, "pascalUnit"u8)));
         private static class Cache_MillimeterOfMercuryUnit { internal static nint Value; }
         public static HKUnit MillimeterOfMercuryUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MillimeterOfMercuryUnit.Value, Native.Library, "millimeterOfMercuryUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MillimeterOfMercuryUnit.Value, Native.Library, "millimeterOfMercuryUnit"u8)));
         private static class Cache_CentimeterOfWaterUnit { internal static nint Value; }
         public static HKUnit CentimeterOfWaterUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CentimeterOfWaterUnit.Value, Native.Library, "centimeterOfWaterUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CentimeterOfWaterUnit.Value, Native.Library, "centimeterOfWaterUnit"u8)));
         private static class Cache_AtmosphereUnit { internal static nint Value; }
         public static HKUnit AtmosphereUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AtmosphereUnit.Value, Native.Library, "atmosphereUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AtmosphereUnit.Value, Native.Library, "atmosphereUnit"u8)));
         private static class Cache_DecibelAWeightedSoundPressureLevelUnit { internal static nint Value; }
         public static HKUnit DecibelAWeightedSoundPressureLevelUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DecibelAWeightedSoundPressureLevelUnit.Value, Native.Library, "decibelAWeightedSoundPressureLevelUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DecibelAWeightedSoundPressureLevelUnit.Value, Native.Library, "decibelAWeightedSoundPressureLevelUnit"u8)));
         private static class Cache_InchesOfMercuryUnit { internal static nint Value; }
         public static HKUnit InchesOfMercuryUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InchesOfMercuryUnit.Value, Native.Library, "inchesOfMercuryUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InchesOfMercuryUnit.Value, Native.Library, "inchesOfMercuryUnit"u8)));
         private static class Cache_SecondUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit SecondUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SecondUnitWithMetricPrefix.Value, Native.Library, "secondUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SecondUnitWithMetricPrefix.Value, Native.Library, "secondUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_SecondUnit { internal static nint Value; }
         public static HKUnit SecondUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SecondUnit.Value, Native.Library, "secondUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SecondUnit.Value, Native.Library, "secondUnit"u8)));
         private static class Cache_MinuteUnit { internal static nint Value; }
         public static HKUnit MinuteUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinuteUnit.Value, Native.Library, "minuteUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinuteUnit.Value, Native.Library, "minuteUnit"u8)));
         private static class Cache_HourUnit { internal static nint Value; }
         public static HKUnit HourUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HourUnit.Value, Native.Library, "hourUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HourUnit.Value, Native.Library, "hourUnit"u8)));
         private static class Cache_DayUnit { internal static nint Value; }
         public static HKUnit DayUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DayUnit.Value, Native.Library, "dayUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DayUnit.Value, Native.Library, "dayUnit"u8)));
         private static class Cache_JouleUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit JouleUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JouleUnitWithMetricPrefix.Value, Native.Library, "jouleUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JouleUnitWithMetricPrefix.Value, Native.Library, "jouleUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_JouleUnit { internal static nint Value; }
         public static HKUnit JouleUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JouleUnit.Value, Native.Library, "jouleUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JouleUnit.Value, Native.Library, "jouleUnit"u8)));
         private static class Cache_KilocalorieUnit { internal static nint Value; }
         public static HKUnit KilocalorieUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_KilocalorieUnit.Value, Native.Library, "kilocalorieUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_KilocalorieUnit.Value, Native.Library, "kilocalorieUnit"u8)));
         private static class Cache_SmallCalorieUnit { internal static nint Value; }
         public static HKUnit SmallCalorieUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SmallCalorieUnit.Value, Native.Library, "smallCalorieUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SmallCalorieUnit.Value, Native.Library, "smallCalorieUnit"u8)));
         private static class Cache_LargeCalorieUnit { internal static nint Value; }
         public static HKUnit LargeCalorieUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LargeCalorieUnit.Value, Native.Library, "largeCalorieUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LargeCalorieUnit.Value, Native.Library, "largeCalorieUnit"u8)));
         private static class Cache_CalorieUnit { internal static nint Value; }
         public static HKUnit CalorieUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CalorieUnit.Value, Native.Library, "calorieUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CalorieUnit.Value, Native.Library, "calorieUnit"u8)));
         private static class Cache_DegreeCelsiusUnit { internal static nint Value; }
         public static HKUnit DegreeCelsiusUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DegreeCelsiusUnit.Value, Native.Library, "degreeCelsiusUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DegreeCelsiusUnit.Value, Native.Library, "degreeCelsiusUnit"u8)));
         private static class Cache_DegreeFahrenheitUnit { internal static nint Value; }
         public static HKUnit DegreeFahrenheitUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DegreeFahrenheitUnit.Value, Native.Library, "degreeFahrenheitUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DegreeFahrenheitUnit.Value, Native.Library, "degreeFahrenheitUnit"u8)));
         private static class Cache_KelvinUnit { internal static nint Value; }
         public static HKUnit KelvinUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_KelvinUnit.Value, Native.Library, "kelvinUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_KelvinUnit.Value, Native.Library, "kelvinUnit"u8)));
         private static class Cache_SiemenUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit SiemenUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SiemenUnitWithMetricPrefix.Value, Native.Library, "siemenUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SiemenUnitWithMetricPrefix.Value, Native.Library, "siemenUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_SiemenUnit { internal static nint Value; }
         public static HKUnit SiemenUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SiemenUnit.Value, Native.Library, "siemenUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SiemenUnit.Value, Native.Library, "siemenUnit"u8)));
         private static class Cache_InternationalUnit { internal static nint Value; }
         public static HKUnit InternationalUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InternationalUnit.Value, Native.Library, "internationalUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InternationalUnit.Value, Native.Library, "internationalUnit"u8)));
         private static class Cache_CountUnit { internal static nint Value; }
         public static HKUnit CountUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CountUnit.Value, Native.Library, "countUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CountUnit.Value, Native.Library, "countUnit"u8)));
         private static class Cache_PercentUnit { internal static nint Value; }
         public static HKUnit PercentUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PercentUnit.Value, Native.Library, "percentUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PercentUnit.Value, Native.Library, "percentUnit"u8)));
         private static class Cache_DecibelHearingLevelUnit { internal static nint Value; }
         public static HKUnit DecibelHearingLevelUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DecibelHearingLevelUnit.Value, Native.Library, "decibelHearingLevelUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DecibelHearingLevelUnit.Value, Native.Library, "decibelHearingLevelUnit"u8)));
         private static class Cache_UnitMultipliedByUnit { internal static nint Value; }
         public HealthKit.HKUnit UnitMultipliedByUnit(HealthKit.HKUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, HealthKit.HKUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnitMultipliedByUnit.Value, Native.Library, "unitMultipliedByUnit:"u8), arg_unit);
+            new HealthKit.HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnitMultipliedByUnit.Value, Native.Library, "unitMultipliedByUnit:"u8), arg_unit.Handle));
         private static class Cache_UnitDividedByUnit { internal static nint Value; }
         public HealthKit.HKUnit UnitDividedByUnit(HealthKit.HKUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, HealthKit.HKUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnitDividedByUnit.Value, Native.Library, "unitDividedByUnit:"u8), arg_unit);
+            new HealthKit.HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnitDividedByUnit.Value, Native.Library, "unitDividedByUnit:"u8), arg_unit.Handle));
         private static class Cache_UnitRaisedToPower { internal static nint Value; }
         public HealthKit.HKUnit UnitRaisedToPower(nint arg_power) =>
-            ((delegate* unmanaged<nint, nint, nint, HealthKit.HKUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnitRaisedToPower.Value, Native.Library, "unitRaisedToPower:"u8), arg_power);
+            new HealthKit.HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnitRaisedToPower.Value, Native.Library, "unitRaisedToPower:"u8), arg_power));
         private static class Cache_ReciprocalUnit { internal static nint Value; }
         public HealthKit.HKUnit ReciprocalUnit() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReciprocalUnit.Value, Native.Library, "reciprocalUnit"u8));
+            new HealthKit.HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReciprocalUnit.Value, Native.Library, "reciprocalUnit"u8)));
         private static class Cache_HertzUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit HertzUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HertzUnitWithMetricPrefix.Value, Native.Library, "hertzUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HertzUnitWithMetricPrefix.Value, Native.Library, "hertzUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_HertzUnit { internal static nint Value; }
         public static HKUnit HertzUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HertzUnit.Value, Native.Library, "hertzUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HertzUnit.Value, Native.Library, "hertzUnit"u8)));
         private static class Cache_VoltUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit VoltUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VoltUnitWithMetricPrefix.Value, Native.Library, "voltUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VoltUnitWithMetricPrefix.Value, Native.Library, "voltUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_VoltUnit { internal static nint Value; }
         public static HKUnit VoltUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VoltUnit.Value, Native.Library, "voltUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VoltUnit.Value, Native.Library, "voltUnit"u8)));
         private static class Cache_WattUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit WattUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WattUnitWithMetricPrefix.Value, Native.Library, "wattUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WattUnitWithMetricPrefix.Value, Native.Library, "wattUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_WattUnit { internal static nint Value; }
         public static HKUnit WattUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WattUnit.Value, Native.Library, "wattUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WattUnit.Value, Native.Library, "wattUnit"u8)));
         private static class Cache_DiopterUnit { internal static nint Value; }
         public static HKUnit DiopterUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DiopterUnit.Value, Native.Library, "diopterUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DiopterUnit.Value, Native.Library, "diopterUnit"u8)));
         private static class Cache_PrismDiopterUnit { internal static nint Value; }
         public static HKUnit PrismDiopterUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrismDiopterUnit.Value, Native.Library, "prismDiopterUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrismDiopterUnit.Value, Native.Library, "prismDiopterUnit"u8)));
         private static class Cache_RadianAngleUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit RadianAngleUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RadianAngleUnitWithMetricPrefix.Value, Native.Library, "radianAngleUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RadianAngleUnitWithMetricPrefix.Value, Native.Library, "radianAngleUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_RadianAngleUnit { internal static nint Value; }
         public static HKUnit RadianAngleUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RadianAngleUnit.Value, Native.Library, "radianAngleUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RadianAngleUnit.Value, Native.Library, "radianAngleUnit"u8)));
         private static class Cache_DegreeAngleUnit { internal static nint Value; }
         public static HKUnit DegreeAngleUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DegreeAngleUnit.Value, Native.Library, "degreeAngleUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DegreeAngleUnit.Value, Native.Library, "degreeAngleUnit"u8)));
         private static class Cache_LuxUnitWithMetricPrefix { internal static nint Value; }
         public static HKUnit LuxUnitWithMetricPrefix(HealthKit.HKMetricPrefix arg_prefix) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMetricPrefix, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LuxUnitWithMetricPrefix.Value, Native.Library, "luxUnitWithMetricPrefix:"u8), arg_prefix);
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LuxUnitWithMetricPrefix.Value, Native.Library, "luxUnitWithMetricPrefix:"u8), (long)arg_prefix));
         private static class Cache_LuxUnit { internal static nint Value; }
         public static HKUnit LuxUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LuxUnit.Value, Native.Library, "luxUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LuxUnit.Value, Native.Library, "luxUnit"u8)));
         private static class Cache_AppleEffortScoreUnit { internal static nint Value; }
         public static HKUnit AppleEffortScoreUnit() =>
-            ((delegate* unmanaged<nint, nint, HKUnit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AppleEffortScoreUnit.Value, Native.Library, "appleEffortScoreUnit"u8));
+            new HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AppleEffortScoreUnit.Value, Native.Library, "appleEffortScoreUnit"u8)));
     }
     public readonly partial struct HKObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -358,19 +358,19 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_Source { internal static nint Value; }
         public HealthKit.HKSource Source() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8));
+            new HealthKit.HKSource(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8)));
         private static class Cache_SourceRevision { internal static nint Value; }
         public HealthKit.HKSourceRevision SourceRevision() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSourceRevision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceRevision.Value, Native.Library, "sourceRevision"u8));
+            new HealthKit.HKSourceRevision(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceRevision.Value, Native.Library, "sourceRevision"u8)));
         private static class Cache_Device { internal static nint Value; }
         public HealthKit.HKDevice Device() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new HealthKit.HKDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_Metadata { internal static nint Value; }
         public Foundation.NSDictionary Metadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
     }
     public readonly partial struct HKSource(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -383,13 +383,13 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DefaultSource { internal static nint Value; }
         public static HealthKit.HKSource DefaultSource() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSource.Value, Native.Library, "defaultSource"u8));
+            new HealthKit.HKSource(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSource.Value, Native.Library, "defaultSource"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_BundleIdentifier { internal static nint Value; }
         public Foundation.NSString BundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8)));
     }
     public readonly partial struct HKSourceRevision(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -402,22 +402,22 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSourceVersionProductTypeOperatingSystemVersion { internal static nint Value; }
         public HKSourceRevision InitWithSourceVersionProductTypeOperatingSystemVersion(HealthKit.HKSource arg_source, Foundation.NSString arg_version, Foundation.NSString arg_productType, Foundation.NSOperatingSystemVersion arg_operatingSystemVersion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, Foundation.NSString, Foundation.NSString, Foundation.NSOperatingSystemVersion, HKSourceRevision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceVersionProductTypeOperatingSystemVersion.Value, Native.Library, "initWithSource:version:productType:operatingSystemVersion:"u8), arg_source, arg_version, arg_productType, arg_operatingSystemVersion);
+            new HKSourceRevision(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_Foundation_NSOperatingSystemVersion_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceVersionProductTypeOperatingSystemVersion.Value, Native.Library, "initWithSource:version:productType:operatingSystemVersion:"u8), arg_source.Handle, arg_version.Handle, arg_productType.Handle, arg_operatingSystemVersion));
         private static class Cache_InitWithSourceVersion { internal static nint Value; }
         public HKSourceRevision InitWithSourceVersion(HealthKit.HKSource arg_source, Foundation.NSString arg_version) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, Foundation.NSString, HKSourceRevision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceVersion.Value, Native.Library, "initWithSource:version:"u8), arg_source, arg_version);
+            new HKSourceRevision(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceVersion.Value, Native.Library, "initWithSource:version:"u8), arg_source.Handle, arg_version.Handle));
         private static class Cache_Source { internal static nint Value; }
         public HealthKit.HKSource Source() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8));
+            new HealthKit.HKSource(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8)));
         private static class Cache_Version { internal static nint Value; }
         public Foundation.NSString Version() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8)));
         private static class Cache_ProductType { internal static nint Value; }
         public Foundation.NSString ProductType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductType.Value, Native.Library, "productType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProductType.Value, Native.Library, "productType"u8)));
         private static class Cache_OperatingSystemVersion { internal static nint Value; }
         public Foundation.NSOperatingSystemVersion OperatingSystemVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperatingSystemVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OperatingSystemVersion.Value, Native.Library, "operatingSystemVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSOperatingSystemVersion(Handle, ObjCRuntime.Selector(ref Cache_OperatingSystemVersion.Value, Native.Library, "operatingSystemVersion"u8));
     }
     public readonly partial struct HKDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -430,34 +430,34 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameManufacturerModelHardwareVersionFirmwareVersionSoftwareVersionLocalIdentifierUDIDeviceIdentifier { internal static nint Value; }
         public HKDevice InitWithNameManufacturerModelHardwareVersionFirmwareVersionSoftwareVersionLocalIdentifierUDIDeviceIdentifier(Foundation.NSString arg_name, Foundation.NSString arg_manufacturer, Foundation.NSString arg_model, Foundation.NSString arg_hardwareVersion, Foundation.NSString arg_firmwareVersion, Foundation.NSString arg_softwareVersion, Foundation.NSString arg_localIdentifier, Foundation.NSString arg_UDIDeviceIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, HKDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameManufacturerModelHardwareVersionFirmwareVersionSoftwareVersionLocalIdentifierUDIDeviceIdentifier.Value, Native.Library, "initWithName:manufacturer:model:hardwareVersion:firmwareVersion:softwareVersion:localIdentifier:UDIDeviceIdentifier:"u8), arg_name, arg_manufacturer, arg_model, arg_hardwareVersion, arg_firmwareVersion, arg_softwareVersion, arg_localIdentifier, arg_UDIDeviceIdentifier);
+            new HKDevice(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameManufacturerModelHardwareVersionFirmwareVersionSoftwareVersionLocalIdentifierUDIDeviceIdentifier.Value, Native.Library, "initWithName:manufacturer:model:hardwareVersion:firmwareVersion:softwareVersion:localIdentifier:UDIDeviceIdentifier:"u8), arg_name.Handle, arg_manufacturer.Handle, arg_model.Handle, arg_hardwareVersion.Handle, arg_firmwareVersion.Handle, arg_softwareVersion.Handle, arg_localIdentifier.Handle, arg_UDIDeviceIdentifier.Handle));
         private static class Cache_LocalDevice { internal static nint Value; }
         public static HealthKit.HKDevice LocalDevice() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalDevice.Value, Native.Library, "localDevice"u8));
+            new HealthKit.HKDevice(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalDevice.Value, Native.Library, "localDevice"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Manufacturer { internal static nint Value; }
         public Foundation.NSString Manufacturer() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Manufacturer.Value, Native.Library, "manufacturer"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Manufacturer.Value, Native.Library, "manufacturer"u8)));
         private static class Cache_Model { internal static nint Value; }
         public Foundation.NSString Model() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Model.Value, Native.Library, "model"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Model.Value, Native.Library, "model"u8)));
         private static class Cache_HardwareVersion { internal static nint Value; }
         public Foundation.NSString HardwareVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HardwareVersion.Value, Native.Library, "hardwareVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HardwareVersion.Value, Native.Library, "hardwareVersion"u8)));
         private static class Cache_FirmwareVersion { internal static nint Value; }
         public Foundation.NSString FirmwareVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FirmwareVersion.Value, Native.Library, "firmwareVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FirmwareVersion.Value, Native.Library, "firmwareVersion"u8)));
         private static class Cache_SoftwareVersion { internal static nint Value; }
         public Foundation.NSString SoftwareVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SoftwareVersion.Value, Native.Library, "softwareVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SoftwareVersion.Value, Native.Library, "softwareVersion"u8)));
         private static class Cache_LocalIdentifier { internal static nint Value; }
         public Foundation.NSString LocalIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalIdentifier.Value, Native.Library, "localIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalIdentifier.Value, Native.Library, "localIdentifier"u8)));
         private static class Cache_UDIDeviceIdentifier { internal static nint Value; }
         public Foundation.NSString UDIDeviceIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UDIDeviceIdentifier.Value, Native.Library, "UDIDeviceIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UDIDeviceIdentifier.Value, Native.Library, "UDIDeviceIdentifier"u8)));
     }
     public readonly partial struct HKSample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -468,16 +468,16 @@ public static unsafe partial class HealthKit
         public HealthKit.HKObject AsHKObject => new(Handle);
         private static class Cache_SampleType { internal static nint Value; }
         public HealthKit.HKSampleType SampleType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleType.Value, Native.Library, "sampleType"u8));
+            new HealthKit.HKSampleType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SampleType.Value, Native.Library, "sampleType"u8)));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_HasUndeterminedDuration { internal static nint Value; }
         public bool HasUndeterminedDuration() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasUndeterminedDuration.Value, Native.Library, "hasUndeterminedDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasUndeterminedDuration.Value, Native.Library, "hasUndeterminedDuration"u8));
     }
     public readonly partial struct HKSampleType(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -488,19 +488,19 @@ public static unsafe partial class HealthKit
         public HealthKit.HKObjectType AsHKObjectType => new(Handle);
         private static class Cache_IsMaximumDurationRestricted { internal static nint Value; }
         public bool IsMaximumDurationRestricted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMaximumDurationRestricted.Value, Native.Library, "isMaximumDurationRestricted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMaximumDurationRestricted.Value, Native.Library, "isMaximumDurationRestricted"u8));
         private static class Cache_MaximumAllowedDuration { internal static nint Value; }
         public double MaximumAllowedDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumAllowedDuration.Value, Native.Library, "maximumAllowedDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MaximumAllowedDuration.Value, Native.Library, "maximumAllowedDuration"u8));
         private static class Cache_IsMinimumDurationRestricted { internal static nint Value; }
         public bool IsMinimumDurationRestricted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMinimumDurationRestricted.Value, Native.Library, "isMinimumDurationRestricted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMinimumDurationRestricted.Value, Native.Library, "isMinimumDurationRestricted"u8));
         private static class Cache_MinimumAllowedDuration { internal static nint Value; }
         public double MinimumAllowedDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumAllowedDuration.Value, Native.Library, "minimumAllowedDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MinimumAllowedDuration.Value, Native.Library, "minimumAllowedDuration"u8));
         private static class Cache_AllowsRecalibrationForEstimates { internal static nint Value; }
         public bool AllowsRecalibrationForEstimates() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsRecalibrationForEstimates.Value, Native.Library, "allowsRecalibrationForEstimates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsRecalibrationForEstimates.Value, Native.Library, "allowsRecalibrationForEstimates"u8));
     }
     public readonly partial struct HKObjectType(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -513,58 +513,58 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_QuantityTypeForIdentifier { internal static nint Value; }
         public static HealthKit.HKQuantityType QuantityTypeForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HealthKit.HKQuantityType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantityTypeForIdentifier.Value, Native.Library, "quantityTypeForIdentifier:"u8), arg_identifier);
+            new HealthKit.HKQuantityType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantityTypeForIdentifier.Value, Native.Library, "quantityTypeForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_CategoryTypeForIdentifier { internal static nint Value; }
         public static HealthKit.HKCategoryType CategoryTypeForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HealthKit.HKCategoryType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategoryTypeForIdentifier.Value, Native.Library, "categoryTypeForIdentifier:"u8), arg_identifier);
+            new HealthKit.HKCategoryType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategoryTypeForIdentifier.Value, Native.Library, "categoryTypeForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_CharacteristicTypeForIdentifier { internal static nint Value; }
         public static HealthKit.HKCharacteristicType CharacteristicTypeForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HealthKit.HKCharacteristicType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CharacteristicTypeForIdentifier.Value, Native.Library, "characteristicTypeForIdentifier:"u8), arg_identifier);
+            new HealthKit.HKCharacteristicType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CharacteristicTypeForIdentifier.Value, Native.Library, "characteristicTypeForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_CorrelationTypeForIdentifier { internal static nint Value; }
         public static HealthKit.HKCorrelationType CorrelationTypeForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HealthKit.HKCorrelationType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CorrelationTypeForIdentifier.Value, Native.Library, "correlationTypeForIdentifier:"u8), arg_identifier);
+            new HealthKit.HKCorrelationType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CorrelationTypeForIdentifier.Value, Native.Library, "correlationTypeForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_DocumentTypeForIdentifier { internal static nint Value; }
         public static HealthKit.HKDocumentType DocumentTypeForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HealthKit.HKDocumentType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DocumentTypeForIdentifier.Value, Native.Library, "documentTypeForIdentifier:"u8), arg_identifier);
+            new HealthKit.HKDocumentType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DocumentTypeForIdentifier.Value, Native.Library, "documentTypeForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_ScoredAssessmentTypeForIdentifier { internal static nint Value; }
         public static HealthKit.HKScoredAssessmentType ScoredAssessmentTypeForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HealthKit.HKScoredAssessmentType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScoredAssessmentTypeForIdentifier.Value, Native.Library, "scoredAssessmentTypeForIdentifier:"u8), arg_identifier);
+            new HealthKit.HKScoredAssessmentType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScoredAssessmentTypeForIdentifier.Value, Native.Library, "scoredAssessmentTypeForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_SeriesTypeForIdentifier { internal static nint Value; }
         public static HealthKit.HKSeriesType SeriesTypeForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HealthKit.HKSeriesType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SeriesTypeForIdentifier.Value, Native.Library, "seriesTypeForIdentifier:"u8), arg_identifier);
+            new HealthKit.HKSeriesType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SeriesTypeForIdentifier.Value, Native.Library, "seriesTypeForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_WorkoutType { internal static nint Value; }
         public static HealthKit.HKWorkoutType WorkoutType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutType.Value, Native.Library, "workoutType"u8));
+            new HealthKit.HKWorkoutType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutType.Value, Native.Library, "workoutType"u8)));
         private static class Cache_ActivitySummaryType { internal static nint Value; }
         public static HealthKit.HKActivitySummaryType ActivitySummaryType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKActivitySummaryType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActivitySummaryType.Value, Native.Library, "activitySummaryType"u8));
+            new HealthKit.HKActivitySummaryType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActivitySummaryType.Value, Native.Library, "activitySummaryType"u8)));
         private static class Cache_AudiogramSampleType { internal static nint Value; }
         public static HealthKit.HKAudiogramSampleType AudiogramSampleType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKAudiogramSampleType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AudiogramSampleType.Value, Native.Library, "audiogramSampleType"u8));
+            new HealthKit.HKAudiogramSampleType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AudiogramSampleType.Value, Native.Library, "audiogramSampleType"u8)));
         private static class Cache_ElectrocardiogramType { internal static nint Value; }
         public static HealthKit.HKElectrocardiogramType ElectrocardiogramType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKElectrocardiogramType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ElectrocardiogramType.Value, Native.Library, "electrocardiogramType"u8));
+            new HealthKit.HKElectrocardiogramType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ElectrocardiogramType.Value, Native.Library, "electrocardiogramType"u8)));
         private static class Cache_MedicationDoseEventType { internal static nint Value; }
         public static HealthKit.HKMedicationDoseEventType MedicationDoseEventType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMedicationDoseEventType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MedicationDoseEventType.Value, Native.Library, "medicationDoseEventType"u8));
+            new HealthKit.HKMedicationDoseEventType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MedicationDoseEventType.Value, Native.Library, "medicationDoseEventType"u8)));
         private static class Cache_VisionPrescriptionType { internal static nint Value; }
         public static HealthKit.HKPrescriptionType VisionPrescriptionType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKPrescriptionType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VisionPrescriptionType.Value, Native.Library, "visionPrescriptionType"u8));
+            new HealthKit.HKPrescriptionType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VisionPrescriptionType.Value, Native.Library, "visionPrescriptionType"u8)));
         private static class Cache_StateOfMindType { internal static nint Value; }
         public static HealthKit.HKStateOfMindType StateOfMindType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKStateOfMindType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StateOfMindType.Value, Native.Library, "stateOfMindType"u8));
+            new HealthKit.HKStateOfMindType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StateOfMindType.Value, Native.Library, "stateOfMindType"u8)));
         private static class Cache_UserAnnotatedMedicationType { internal static nint Value; }
         public static HealthKit.HKUserAnnotatedMedicationType UserAnnotatedMedicationType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUserAnnotatedMedicationType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UserAnnotatedMedicationType.Value, Native.Library, "userAnnotatedMedicationType"u8));
+            new HealthKit.HKUserAnnotatedMedicationType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UserAnnotatedMedicationType.Value, Native.Library, "userAnnotatedMedicationType"u8)));
         private static class Cache_RequiresPerObjectAuthorization { internal static nint Value; }
         public bool RequiresPerObjectAuthorization() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiresPerObjectAuthorization.Value, Native.Library, "requiresPerObjectAuthorization"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequiresPerObjectAuthorization.Value, Native.Library, "requiresPerObjectAuthorization"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_ClinicalTypeForIdentifier { internal static nint Value; }
         public static HealthKit.HKClinicalType ClinicalTypeForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, HealthKit.HKClinicalType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ClinicalTypeForIdentifier.Value, Native.Library, "clinicalTypeForIdentifier:"u8), arg_identifier);
+            new HealthKit.HKClinicalType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ClinicalTypeForIdentifier.Value, Native.Library, "clinicalTypeForIdentifier:"u8), arg_identifier.Handle));
     }
     public readonly partial struct HKQuantityType(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -575,10 +575,10 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
         private static class Cache_IsCompatibleWithUnit { internal static nint Value; }
         public bool IsCompatibleWithUnit(HealthKit.HKUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompatibleWithUnit.Value, Native.Library, "isCompatibleWithUnit:"u8), arg_unit);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCompatibleWithUnit.Value, Native.Library, "isCompatibleWithUnit:"u8), arg_unit.Handle);
         private static class Cache_AggregationStyle { internal static nint Value; }
         public HealthKit.HKQuantityAggregationStyle AggregationStyle() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityAggregationStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AggregationStyle.Value, Native.Library, "aggregationStyle"u8));
+            (HealthKit.HKQuantityAggregationStyle)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AggregationStyle.Value, Native.Library, "aggregationStyle"u8));
     }
     public readonly partial struct HKCategoryType(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -629,10 +629,10 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
         private static class Cache_WorkoutRouteType { internal static nint Value; }
         public static HKSeriesType WorkoutRouteType() =>
-            ((delegate* unmanaged<nint, nint, HKSeriesType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutRouteType.Value, Native.Library, "workoutRouteType"u8));
+            new HKSeriesType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutRouteType.Value, Native.Library, "workoutRouteType"u8)));
         private static class Cache_HeartbeatSeriesType { internal static nint Value; }
         public static HKSeriesType HeartbeatSeriesType() =>
-            ((delegate* unmanaged<nint, nint, HKSeriesType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HeartbeatSeriesType.Value, Native.Library, "heartbeatSeriesType"u8));
+            new HKSeriesType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HeartbeatSeriesType.Value, Native.Library, "heartbeatSeriesType"u8)));
     }
     public readonly partial struct HKWorkoutType(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -707,19 +707,19 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_NumberOfVoltageMeasurements { internal static nint Value; }
         public nint NumberOfVoltageMeasurements() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfVoltageMeasurements.Value, Native.Library, "numberOfVoltageMeasurements"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfVoltageMeasurements.Value, Native.Library, "numberOfVoltageMeasurements"u8));
         private static class Cache_SamplingFrequency { internal static nint Value; }
         public HealthKit.HKQuantity SamplingFrequency() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SamplingFrequency.Value, Native.Library, "samplingFrequency"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SamplingFrequency.Value, Native.Library, "samplingFrequency"u8)));
         private static class Cache_Classification { internal static nint Value; }
         public HealthKit.HKElectrocardiogramClassification Classification() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKElectrocardiogramClassification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Classification.Value, Native.Library, "classification"u8));
+            (HealthKit.HKElectrocardiogramClassification)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Classification.Value, Native.Library, "classification"u8));
         private static class Cache_AverageHeartRate { internal static nint Value; }
         public HealthKit.HKQuantity AverageHeartRate() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AverageHeartRate.Value, Native.Library, "averageHeartRate"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AverageHeartRate.Value, Native.Library, "averageHeartRate"u8)));
         private static class Cache_SymptomsStatus { internal static nint Value; }
         public HealthKit.HKElectrocardiogramSymptomsStatus SymptomsStatus() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKElectrocardiogramSymptomsStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SymptomsStatus.Value, Native.Library, "symptomsStatus"u8));
+            (HealthKit.HKElectrocardiogramSymptomsStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SymptomsStatus.Value, Native.Library, "symptomsStatus"u8));
     }
     public readonly partial struct HKFHIRResource(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -732,19 +732,19 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FHIRVersion { internal static nint Value; }
         public HealthKit.HKFHIRVersion FHIRVersion() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKFHIRVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FHIRVersion.Value, Native.Library, "FHIRVersion"u8));
+            new HealthKit.HKFHIRVersion(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FHIRVersion.Value, Native.Library, "FHIRVersion"u8)));
         private static class Cache_ResourceType { internal static nint Value; }
         public Foundation.NSString ResourceType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResourceType.Value, Native.Library, "resourceType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ResourceType.Value, Native.Library, "resourceType"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
         private static class Cache_SourceURL { internal static nint Value; }
         public Foundation.NSURL SourceURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceURL.Value, Native.Library, "sourceURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceURL.Value, Native.Library, "sourceURL"u8)));
     }
     public readonly partial struct HKFHIRVersion(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -757,28 +757,28 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_VersionFromVersionStringError { internal static nint Value; }
         public static HKFHIRVersion VersionFromVersionStringError(Foundation.NSString arg_versionString, Foundation.NSError* arg_errorOut) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, HKFHIRVersion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VersionFromVersionStringError.Value, Native.Library, "versionFromVersionString:error:"u8), arg_versionString, arg_errorOut);
+            new HKFHIRVersion(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VersionFromVersionStringError.Value, Native.Library, "versionFromVersionString:error:"u8), arg_versionString.Handle, arg_errorOut));
         private static class Cache_PrimaryDSTU2Version { internal static nint Value; }
         public static HKFHIRVersion PrimaryDSTU2Version() =>
-            ((delegate* unmanaged<nint, nint, HKFHIRVersion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrimaryDSTU2Version.Value, Native.Library, "primaryDSTU2Version"u8));
+            new HKFHIRVersion(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrimaryDSTU2Version.Value, Native.Library, "primaryDSTU2Version"u8)));
         private static class Cache_PrimaryR4Version { internal static nint Value; }
         public static HKFHIRVersion PrimaryR4Version() =>
-            ((delegate* unmanaged<nint, nint, HKFHIRVersion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrimaryR4Version.Value, Native.Library, "primaryR4Version"u8));
+            new HKFHIRVersion(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrimaryR4Version.Value, Native.Library, "primaryR4Version"u8)));
         private static class Cache_MajorVersion { internal static nint Value; }
         public nint MajorVersion() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MajorVersion.Value, Native.Library, "majorVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MajorVersion.Value, Native.Library, "majorVersion"u8));
         private static class Cache_MinorVersion { internal static nint Value; }
         public nint MinorVersion() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinorVersion.Value, Native.Library, "minorVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinorVersion.Value, Native.Library, "minorVersion"u8));
         private static class Cache_PatchVersion { internal static nint Value; }
         public nint PatchVersion() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PatchVersion.Value, Native.Library, "patchVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PatchVersion.Value, Native.Library, "patchVersion"u8));
         private static class Cache_FHIRRelease { internal static nint Value; }
         public Foundation.NSString FHIRRelease() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FHIRRelease.Value, Native.Library, "FHIRRelease"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FHIRRelease.Value, Native.Library, "FHIRRelease"u8)));
         private static class Cache_StringRepresentation { internal static nint Value; }
         public Foundation.NSString StringRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringRepresentation.Value, Native.Library, "stringRepresentation"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StringRepresentation.Value, Native.Library, "stringRepresentation"u8)));
     }
     public readonly partial struct HKMedicationDoseEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -791,28 +791,28 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MedicationDoseEventType { internal static nint Value; }
         public HealthKit.HKMedicationDoseEventType MedicationDoseEventType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMedicationDoseEventType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MedicationDoseEventType.Value, Native.Library, "medicationDoseEventType"u8));
+            new HealthKit.HKMedicationDoseEventType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MedicationDoseEventType.Value, Native.Library, "medicationDoseEventType"u8)));
         private static class Cache_ScheduleType { internal static nint Value; }
         public HealthKit.HKMedicationDoseEventScheduleType ScheduleType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMedicationDoseEventScheduleType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleType.Value, Native.Library, "scheduleType"u8));
+            (HealthKit.HKMedicationDoseEventScheduleType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ScheduleType.Value, Native.Library, "scheduleType"u8));
         private static class Cache_MedicationConceptIdentifier { internal static nint Value; }
         public HealthKit.HKHealthConceptIdentifier MedicationConceptIdentifier() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthConceptIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MedicationConceptIdentifier.Value, Native.Library, "medicationConceptIdentifier"u8));
+            new HealthKit.HKHealthConceptIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MedicationConceptIdentifier.Value, Native.Library, "medicationConceptIdentifier"u8)));
         private static class Cache_ScheduledDate { internal static nint Value; }
         public Foundation.NSDate ScheduledDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduledDate.Value, Native.Library, "scheduledDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScheduledDate.Value, Native.Library, "scheduledDate"u8)));
         private static class Cache_ScheduledDoseQuantity { internal static nint Value; }
         public Foundation.NSNumber ScheduledDoseQuantity() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduledDoseQuantity.Value, Native.Library, "scheduledDoseQuantity"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScheduledDoseQuantity.Value, Native.Library, "scheduledDoseQuantity"u8)));
         private static class Cache_DoseQuantity { internal static nint Value; }
         public Foundation.NSNumber DoseQuantity() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DoseQuantity.Value, Native.Library, "doseQuantity"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DoseQuantity.Value, Native.Library, "doseQuantity"u8)));
         private static class Cache_LogStatus { internal static nint Value; }
         public HealthKit.HKMedicationDoseEventLogStatus LogStatus() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMedicationDoseEventLogStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LogStatus.Value, Native.Library, "logStatus"u8));
+            (HealthKit.HKMedicationDoseEventLogStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_LogStatus.Value, Native.Library, "logStatus"u8));
         private static class Cache_Unit { internal static nint Value; }
         public HealthKit.HKUnit Unit() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Unit.Value, Native.Library, "unit"u8));
+            new HealthKit.HKUnit(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Unit.Value, Native.Library, "unit"u8)));
     }
     public readonly partial struct HKHealthConceptIdentifier(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -825,7 +825,7 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Domain { internal static nint Value; }
         public Foundation.NSString Domain() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8)));
     }
     public readonly partial struct HKStateOfMind(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -838,25 +838,25 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StateOfMindWithDateKindValenceLabelsAssociations { internal static nint Value; }
         public static HKStateOfMind StateOfMindWithDateKindValenceLabelsAssociations(Foundation.NSDate arg_date, HealthKit.HKStateOfMindKind arg_kind, double arg_valence, Foundation.NSArray arg_labels, Foundation.NSArray arg_associations) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, HealthKit.HKStateOfMindKind, double, Foundation.NSArray, Foundation.NSArray, HKStateOfMind>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StateOfMindWithDateKindValenceLabelsAssociations.Value, Native.Library, "stateOfMindWithDate:kind:valence:labels:associations:"u8), arg_date, arg_kind, arg_valence, arg_labels, arg_associations);
+            new HKStateOfMind(PommeFrameworksDispatch.msg_nint_nint_nint_long_double_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StateOfMindWithDateKindValenceLabelsAssociations.Value, Native.Library, "stateOfMindWithDate:kind:valence:labels:associations:"u8), arg_date.Handle, (long)arg_kind, arg_valence, arg_labels.Handle, arg_associations.Handle));
         private static class Cache_StateOfMindWithDateKindValenceLabelsAssociationsMetadata { internal static nint Value; }
         public static HKStateOfMind StateOfMindWithDateKindValenceLabelsAssociationsMetadata(Foundation.NSDate arg_date, HealthKit.HKStateOfMindKind arg_kind, double arg_valence, Foundation.NSArray arg_labels, Foundation.NSArray arg_associations, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, HealthKit.HKStateOfMindKind, double, Foundation.NSArray, Foundation.NSArray, Foundation.NSDictionary, HKStateOfMind>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StateOfMindWithDateKindValenceLabelsAssociationsMetadata.Value, Native.Library, "stateOfMindWithDate:kind:valence:labels:associations:metadata:"u8), arg_date, arg_kind, arg_valence, arg_labels, arg_associations, arg_metadata);
+            new HKStateOfMind(PommeFrameworksDispatch.msg_nint_nint_nint_long_double_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StateOfMindWithDateKindValenceLabelsAssociationsMetadata.Value, Native.Library, "stateOfMindWithDate:kind:valence:labels:associations:metadata:"u8), arg_date.Handle, (long)arg_kind, arg_valence, arg_labels.Handle, arg_associations.Handle, arg_metadata.Handle));
         private static class Cache_Kind { internal static nint Value; }
         public HealthKit.HKStateOfMindKind Kind() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKStateOfMindKind>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Kind.Value, Native.Library, "kind"u8));
+            (HealthKit.HKStateOfMindKind)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Kind.Value, Native.Library, "kind"u8));
         private static class Cache_Valence { internal static nint Value; }
         public double Valence() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Valence.Value, Native.Library, "valence"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Valence.Value, Native.Library, "valence"u8));
         private static class Cache_ValenceClassification { internal static nint Value; }
         public HealthKit.HKStateOfMindValenceClassification ValenceClassification() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKStateOfMindValenceClassification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValenceClassification.Value, Native.Library, "valenceClassification"u8));
+            (HealthKit.HKStateOfMindValenceClassification)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ValenceClassification.Value, Native.Library, "valenceClassification"u8));
         private static class Cache_Labels { internal static nint Value; }
         public Foundation.NSArray Labels() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Labels.Value, Native.Library, "labels"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Labels.Value, Native.Library, "labels"u8)));
         private static class Cache_Associations { internal static nint Value; }
         public Foundation.NSArray Associations() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Associations.Value, Native.Library, "associations"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Associations.Value, Native.Library, "associations"u8)));
     }
     public readonly partial struct HKWorkoutEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -869,25 +869,25 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_WorkoutEventWithTypeDate { internal static nint Value; }
         public static HKWorkoutEvent WorkoutEventWithTypeDate(HealthKit.HKWorkoutEventType arg_type, Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutEventType, Foundation.NSDate, HKWorkoutEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutEventWithTypeDate.Value, Native.Library, "workoutEventWithType:date:"u8), arg_type, arg_date);
+            new HKWorkoutEvent(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutEventWithTypeDate.Value, Native.Library, "workoutEventWithType:date:"u8), (long)arg_type, arg_date.Handle));
         private static class Cache_WorkoutEventWithTypeDateMetadata { internal static nint Value; }
         public static HKWorkoutEvent WorkoutEventWithTypeDateMetadata(HealthKit.HKWorkoutEventType arg_type, Foundation.NSDate arg_date, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutEventType, Foundation.NSDate, Foundation.NSDictionary, HKWorkoutEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutEventWithTypeDateMetadata.Value, Native.Library, "workoutEventWithType:date:metadata:"u8), arg_type, arg_date, arg_metadata);
+            new HKWorkoutEvent(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutEventWithTypeDateMetadata.Value, Native.Library, "workoutEventWithType:date:metadata:"u8), (long)arg_type, arg_date.Handle, arg_metadata.Handle));
         private static class Cache_WorkoutEventWithTypeDateIntervalMetadata { internal static nint Value; }
         public static HKWorkoutEvent WorkoutEventWithTypeDateIntervalMetadata(HealthKit.HKWorkoutEventType arg_type, Foundation.NSDateInterval arg_dateInterval, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutEventType, Foundation.NSDateInterval, Foundation.NSDictionary, HKWorkoutEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutEventWithTypeDateIntervalMetadata.Value, Native.Library, "workoutEventWithType:dateInterval:metadata:"u8), arg_type, arg_dateInterval, arg_metadata);
+            new HKWorkoutEvent(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutEventWithTypeDateIntervalMetadata.Value, Native.Library, "workoutEventWithType:dateInterval:metadata:"u8), (long)arg_type, arg_dateInterval.Handle, arg_metadata.Handle));
         private static class Cache_Type { internal static nint Value; }
         public HealthKit.HKWorkoutEventType Type() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutEventType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (HealthKit.HKWorkoutEventType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_DateInterval { internal static nint Value; }
         public Foundation.NSDateInterval DateInterval() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateInterval>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateInterval.Value, Native.Library, "dateInterval"u8));
+            new Foundation.NSDateInterval(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DateInterval.Value, Native.Library, "dateInterval"u8)));
         private static class Cache_Metadata { internal static nint Value; }
         public Foundation.NSDictionary Metadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
     }
     public readonly partial struct HKWorkout(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -898,55 +898,55 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_StatisticsForType { internal static nint Value; }
         public HealthKit.HKStatistics StatisticsForType(HealthKit.HKQuantityType arg_quantityType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, HealthKit.HKStatistics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForType.Value, Native.Library, "statisticsForType:"u8), arg_quantityType);
+            new HealthKit.HKStatistics(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForType.Value, Native.Library, "statisticsForType:"u8), arg_quantityType.Handle));
         private static class Cache_WorkoutWithActivityTypeStartDateEndDate { internal static nint Value; }
         public static HKWorkout WorkoutWithActivityTypeStartDateEndDate(HealthKit.HKWorkoutActivityType arg_workoutActivityType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSDate, Foundation.NSDate, HKWorkout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDate.Value, Native.Library, "workoutWithActivityType:startDate:endDate:"u8), arg_workoutActivityType, arg_startDate, arg_endDate);
+            new HKWorkout(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDate.Value, Native.Library, "workoutWithActivityType:startDate:endDate:"u8), (ulong)arg_workoutActivityType, arg_startDate.Handle, arg_endDate.Handle));
         private static class Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceMetadata { internal static nint Value; }
         public static HKWorkout WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceMetadata(HealthKit.HKWorkoutActivityType arg_workoutActivityType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSArray arg_workoutEvents, HealthKit.HKQuantity arg_totalEnergyBurned, HealthKit.HKQuantity arg_totalDistance, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSDate, Foundation.NSDate, Foundation.NSArray, HealthKit.HKQuantity, HealthKit.HKQuantity, Foundation.NSDictionary, HKWorkout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:metadata:"u8), arg_workoutActivityType, arg_startDate, arg_endDate, arg_workoutEvents, arg_totalEnergyBurned, arg_totalDistance, arg_metadata);
+            new HKWorkout(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:metadata:"u8), (ulong)arg_workoutActivityType, arg_startDate.Handle, arg_endDate.Handle, arg_workoutEvents.Handle, arg_totalEnergyBurned.Handle, arg_totalDistance.Handle, arg_metadata.Handle));
         private static class Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceDeviceMetadata { internal static nint Value; }
         public static HKWorkout WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceDeviceMetadata(HealthKit.HKWorkoutActivityType arg_workoutActivityType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSArray arg_workoutEvents, HealthKit.HKQuantity arg_totalEnergyBurned, HealthKit.HKQuantity arg_totalDistance, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSDate, Foundation.NSDate, Foundation.NSArray, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKDevice, Foundation.NSDictionary, HKWorkout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceDeviceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:device:metadata:"u8), arg_workoutActivityType, arg_startDate, arg_endDate, arg_workoutEvents, arg_totalEnergyBurned, arg_totalDistance, arg_device, arg_metadata);
+            new HKWorkout(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceDeviceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:device:metadata:"u8), (ulong)arg_workoutActivityType, arg_startDate.Handle, arg_endDate.Handle, arg_workoutEvents.Handle, arg_totalEnergyBurned.Handle, arg_totalDistance.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_WorkoutWithActivityTypeStartDateEndDateDurationTotalEnergyBurnedTotalDistanceMetadata { internal static nint Value; }
         public static HKWorkout WorkoutWithActivityTypeStartDateEndDateDurationTotalEnergyBurnedTotalDistanceMetadata(HealthKit.HKWorkoutActivityType arg_workoutActivityType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, double arg_duration, HealthKit.HKQuantity arg_totalEnergyBurned, HealthKit.HKQuantity arg_totalDistance, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSDate, Foundation.NSDate, double, HealthKit.HKQuantity, HealthKit.HKQuantity, Foundation.NSDictionary, HKWorkout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateDurationTotalEnergyBurnedTotalDistanceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:metadata:"u8), arg_workoutActivityType, arg_startDate, arg_endDate, arg_duration, arg_totalEnergyBurned, arg_totalDistance, arg_metadata);
+            new HKWorkout(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_double_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateDurationTotalEnergyBurnedTotalDistanceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:metadata:"u8), (ulong)arg_workoutActivityType, arg_startDate.Handle, arg_endDate.Handle, arg_duration, arg_totalEnergyBurned.Handle, arg_totalDistance.Handle, arg_metadata.Handle));
         private static class Cache_WorkoutWithActivityTypeStartDateEndDateDurationTotalEnergyBurnedTotalDistanceDeviceMetadata { internal static nint Value; }
         public static HKWorkout WorkoutWithActivityTypeStartDateEndDateDurationTotalEnergyBurnedTotalDistanceDeviceMetadata(HealthKit.HKWorkoutActivityType arg_workoutActivityType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, double arg_duration, HealthKit.HKQuantity arg_totalEnergyBurned, HealthKit.HKQuantity arg_totalDistance, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSDate, Foundation.NSDate, double, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKDevice, Foundation.NSDictionary, HKWorkout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateDurationTotalEnergyBurnedTotalDistanceDeviceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:device:metadata:"u8), arg_workoutActivityType, arg_startDate, arg_endDate, arg_duration, arg_totalEnergyBurned, arg_totalDistance, arg_device, arg_metadata);
+            new HKWorkout(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_double_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateDurationTotalEnergyBurnedTotalDistanceDeviceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:duration:totalEnergyBurned:totalDistance:device:metadata:"u8), (ulong)arg_workoutActivityType, arg_startDate.Handle, arg_endDate.Handle, arg_duration, arg_totalEnergyBurned.Handle, arg_totalDistance.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceTotalSwimmingStrokeCountDeviceMetadata { internal static nint Value; }
         public static HKWorkout WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceTotalSwimmingStrokeCountDeviceMetadata(HealthKit.HKWorkoutActivityType arg_workoutActivityType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSArray arg_workoutEvents, HealthKit.HKQuantity arg_totalEnergyBurned, HealthKit.HKQuantity arg_totalDistance, HealthKit.HKQuantity arg_totalSwimmingStrokeCount, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSDate, Foundation.NSDate, Foundation.NSArray, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKDevice, Foundation.NSDictionary, HKWorkout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceTotalSwimmingStrokeCountDeviceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalSwimmingStrokeCount:device:metadata:"u8), arg_workoutActivityType, arg_startDate, arg_endDate, arg_workoutEvents, arg_totalEnergyBurned, arg_totalDistance, arg_totalSwimmingStrokeCount, arg_device, arg_metadata);
+            new HKWorkout(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceTotalSwimmingStrokeCountDeviceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalSwimmingStrokeCount:device:metadata:"u8), (ulong)arg_workoutActivityType, arg_startDate.Handle, arg_endDate.Handle, arg_workoutEvents.Handle, arg_totalEnergyBurned.Handle, arg_totalDistance.Handle, arg_totalSwimmingStrokeCount.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceTotalFlightsClimbedDeviceMetadata { internal static nint Value; }
         public static HKWorkout WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceTotalFlightsClimbedDeviceMetadata(HealthKit.HKWorkoutActivityType arg_workoutActivityType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSArray arg_workoutEvents, HealthKit.HKQuantity arg_totalEnergyBurned, HealthKit.HKQuantity arg_totalDistance, HealthKit.HKQuantity arg_totalFlightsClimbed, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSDate, Foundation.NSDate, Foundation.NSArray, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKDevice, Foundation.NSDictionary, HKWorkout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceTotalFlightsClimbedDeviceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalFlightsClimbed:device:metadata:"u8), arg_workoutActivityType, arg_startDate, arg_endDate, arg_workoutEvents, arg_totalEnergyBurned, arg_totalDistance, arg_totalFlightsClimbed, arg_device, arg_metadata);
+            new HKWorkout(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorkoutWithActivityTypeStartDateEndDateWorkoutEventsTotalEnergyBurnedTotalDistanceTotalFlightsClimbedDeviceMetadata.Value, Native.Library, "workoutWithActivityType:startDate:endDate:workoutEvents:totalEnergyBurned:totalDistance:totalFlightsClimbed:device:metadata:"u8), (ulong)arg_workoutActivityType, arg_startDate.Handle, arg_endDate.Handle, arg_workoutEvents.Handle, arg_totalEnergyBurned.Handle, arg_totalDistance.Handle, arg_totalFlightsClimbed.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_WorkoutActivityType { internal static nint Value; }
         public HealthKit.HKWorkoutActivityType WorkoutActivityType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutActivityType.Value, Native.Library, "workoutActivityType"u8));
+            (HealthKit.HKWorkoutActivityType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_WorkoutActivityType.Value, Native.Library, "workoutActivityType"u8));
         private static class Cache_WorkoutEvents { internal static nint Value; }
         public Foundation.NSArray WorkoutEvents() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutEvents.Value, Native.Library, "workoutEvents"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutEvents.Value, Native.Library, "workoutEvents"u8)));
         private static class Cache_WorkoutActivities { internal static nint Value; }
         public Foundation.NSArray WorkoutActivities() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutActivities.Value, Native.Library, "workoutActivities"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutActivities.Value, Native.Library, "workoutActivities"u8)));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_TotalEnergyBurned { internal static nint Value; }
         public HealthKit.HKQuantity TotalEnergyBurned() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalEnergyBurned.Value, Native.Library, "totalEnergyBurned"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalEnergyBurned.Value, Native.Library, "totalEnergyBurned"u8)));
         private static class Cache_TotalDistance { internal static nint Value; }
         public HealthKit.HKQuantity TotalDistance() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalDistance.Value, Native.Library, "totalDistance"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalDistance.Value, Native.Library, "totalDistance"u8)));
         private static class Cache_TotalSwimmingStrokeCount { internal static nint Value; }
         public HealthKit.HKQuantity TotalSwimmingStrokeCount() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalSwimmingStrokeCount.Value, Native.Library, "totalSwimmingStrokeCount"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalSwimmingStrokeCount.Value, Native.Library, "totalSwimmingStrokeCount"u8)));
         private static class Cache_TotalFlightsClimbed { internal static nint Value; }
         public HealthKit.HKQuantity TotalFlightsClimbed() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalFlightsClimbed.Value, Native.Library, "totalFlightsClimbed"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalFlightsClimbed.Value, Native.Library, "totalFlightsClimbed"u8)));
         private static class Cache_AllStatistics { internal static nint Value; }
         public Foundation.NSDictionary AllStatistics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllStatistics.Value, Native.Library, "allStatistics"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllStatistics.Value, Native.Library, "allStatistics"u8)));
     }
     public readonly partial struct HKWorkoutActivity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -959,34 +959,34 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StatisticsForType { internal static nint Value; }
         public HealthKit.HKStatistics StatisticsForType(HealthKit.HKQuantityType arg_quantityType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, HealthKit.HKStatistics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForType.Value, Native.Library, "statisticsForType:"u8), arg_quantityType);
+            new HealthKit.HKStatistics(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForType.Value, Native.Library, "statisticsForType:"u8), arg_quantityType.Handle));
         private static class Cache_InitWithWorkoutConfigurationStartDateEndDateMetadata { internal static nint Value; }
         public HKWorkoutActivity InitWithWorkoutConfigurationStartDateEndDateMetadata(HealthKit.HKWorkoutConfiguration arg_workoutConfiguration, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutConfiguration, Foundation.NSDate, Foundation.NSDate, Foundation.NSDictionary, HKWorkoutActivity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithWorkoutConfigurationStartDateEndDateMetadata.Value, Native.Library, "initWithWorkoutConfiguration:startDate:endDate:metadata:"u8), arg_workoutConfiguration, arg_startDate, arg_endDate, arg_metadata);
+            new HKWorkoutActivity(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithWorkoutConfigurationStartDateEndDateMetadata.Value, Native.Library, "initWithWorkoutConfiguration:startDate:endDate:metadata:"u8), arg_workoutConfiguration.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_metadata.Handle));
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_WorkoutConfiguration { internal static nint Value; }
         public HealthKit.HKWorkoutConfiguration WorkoutConfiguration() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutConfiguration.Value, Native.Library, "workoutConfiguration"u8));
+            new HealthKit.HKWorkoutConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutConfiguration.Value, Native.Library, "workoutConfiguration"u8)));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_Metadata { internal static nint Value; }
         public Foundation.NSDictionary Metadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_WorkoutEvents { internal static nint Value; }
         public Foundation.NSArray WorkoutEvents() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutEvents.Value, Native.Library, "workoutEvents"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutEvents.Value, Native.Library, "workoutEvents"u8)));
         private static class Cache_AllStatistics { internal static nint Value; }
         public Foundation.NSDictionary AllStatistics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllStatistics.Value, Native.Library, "allStatistics"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllStatistics.Value, Native.Library, "allStatistics"u8)));
     }
     public readonly partial struct HKWorkoutConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -999,28 +999,28 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ActivityType { internal static nint Value; }
         public HealthKit.HKWorkoutActivityType ActivityType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityType.Value, Native.Library, "activityType"u8));
+            (HealthKit.HKWorkoutActivityType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ActivityType.Value, Native.Library, "activityType"u8));
         private static class Cache_SetActivityType { internal static nint Value; }
         public void SetActivityType(HealthKit.HKWorkoutActivityType arg_activityType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActivityType.Value, Native.Library, "setActivityType:"u8), arg_activityType);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetActivityType.Value, Native.Library, "setActivityType:"u8), (ulong)arg_activityType);
         private static class Cache_LocationType { internal static nint Value; }
         public HealthKit.HKWorkoutSessionLocationType LocationType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSessionLocationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationType.Value, Native.Library, "locationType"u8));
+            (HealthKit.HKWorkoutSessionLocationType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_LocationType.Value, Native.Library, "locationType"u8));
         private static class Cache_SetLocationType { internal static nint Value; }
         public void SetLocationType(HealthKit.HKWorkoutSessionLocationType arg_locationType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSessionLocationType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocationType.Value, Native.Library, "setLocationType:"u8), arg_locationType);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocationType.Value, Native.Library, "setLocationType:"u8), (long)arg_locationType);
         private static class Cache_SwimmingLocationType { internal static nint Value; }
         public HealthKit.HKWorkoutSwimmingLocationType SwimmingLocationType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSwimmingLocationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SwimmingLocationType.Value, Native.Library, "swimmingLocationType"u8));
+            (HealthKit.HKWorkoutSwimmingLocationType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SwimmingLocationType.Value, Native.Library, "swimmingLocationType"u8));
         private static class Cache_SetSwimmingLocationType { internal static nint Value; }
         public void SetSwimmingLocationType(HealthKit.HKWorkoutSwimmingLocationType arg_swimmingLocationType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSwimmingLocationType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSwimmingLocationType.Value, Native.Library, "setSwimmingLocationType:"u8), arg_swimmingLocationType);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetSwimmingLocationType.Value, Native.Library, "setSwimmingLocationType:"u8), (long)arg_swimmingLocationType);
         private static class Cache_LapLength { internal static nint Value; }
         public HealthKit.HKQuantity LapLength() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LapLength.Value, Native.Library, "lapLength"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LapLength.Value, Native.Library, "lapLength"u8)));
         private static class Cache_SetLapLength { internal static nint Value; }
         public void SetLapLength(HealthKit.HKQuantity arg_lapLength) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLapLength.Value, Native.Library, "setLapLength:"u8), arg_lapLength);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLapLength.Value, Native.Library, "setLapLength:"u8), arg_lapLength.Handle);
     }
     public readonly partial struct HKStatistics(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1033,58 +1033,58 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AverageQuantityForSource { internal static nint Value; }
         public HealthKit.HKQuantity AverageQuantityForSource(HealthKit.HKSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AverageQuantityForSource.Value, Native.Library, "averageQuantityForSource:"u8), arg_source);
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AverageQuantityForSource.Value, Native.Library, "averageQuantityForSource:"u8), arg_source.Handle));
         private static class Cache_AverageQuantity { internal static nint Value; }
         public HealthKit.HKQuantity AverageQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AverageQuantity.Value, Native.Library, "averageQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AverageQuantity.Value, Native.Library, "averageQuantity"u8)));
         private static class Cache_MinimumQuantityForSource { internal static nint Value; }
         public HealthKit.HKQuantity MinimumQuantityForSource(HealthKit.HKSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumQuantityForSource.Value, Native.Library, "minimumQuantityForSource:"u8), arg_source);
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinimumQuantityForSource.Value, Native.Library, "minimumQuantityForSource:"u8), arg_source.Handle));
         private static class Cache_MinimumQuantity { internal static nint Value; }
         public HealthKit.HKQuantity MinimumQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumQuantity.Value, Native.Library, "minimumQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinimumQuantity.Value, Native.Library, "minimumQuantity"u8)));
         private static class Cache_MaximumQuantityForSource { internal static nint Value; }
         public HealthKit.HKQuantity MaximumQuantityForSource(HealthKit.HKSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumQuantityForSource.Value, Native.Library, "maximumQuantityForSource:"u8), arg_source);
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumQuantityForSource.Value, Native.Library, "maximumQuantityForSource:"u8), arg_source.Handle));
         private static class Cache_MaximumQuantity { internal static nint Value; }
         public HealthKit.HKQuantity MaximumQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumQuantity.Value, Native.Library, "maximumQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumQuantity.Value, Native.Library, "maximumQuantity"u8)));
         private static class Cache_MostRecentQuantityForSource { internal static nint Value; }
         public HealthKit.HKQuantity MostRecentQuantityForSource(HealthKit.HKSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantityForSource.Value, Native.Library, "mostRecentQuantityForSource:"u8), arg_source);
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantityForSource.Value, Native.Library, "mostRecentQuantityForSource:"u8), arg_source.Handle));
         private static class Cache_MostRecentQuantity { internal static nint Value; }
         public HealthKit.HKQuantity MostRecentQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantity.Value, Native.Library, "mostRecentQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantity.Value, Native.Library, "mostRecentQuantity"u8)));
         private static class Cache_MostRecentQuantityDateIntervalForSource { internal static nint Value; }
         public Foundation.NSDateInterval MostRecentQuantityDateIntervalForSource(HealthKit.HKSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, Foundation.NSDateInterval>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantityDateIntervalForSource.Value, Native.Library, "mostRecentQuantityDateIntervalForSource:"u8), arg_source);
+            new Foundation.NSDateInterval(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantityDateIntervalForSource.Value, Native.Library, "mostRecentQuantityDateIntervalForSource:"u8), arg_source.Handle));
         private static class Cache_MostRecentQuantityDateInterval { internal static nint Value; }
         public Foundation.NSDateInterval MostRecentQuantityDateInterval() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateInterval>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantityDateInterval.Value, Native.Library, "mostRecentQuantityDateInterval"u8));
+            new Foundation.NSDateInterval(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantityDateInterval.Value, Native.Library, "mostRecentQuantityDateInterval"u8)));
         private static class Cache_SumQuantityForSource { internal static nint Value; }
         public HealthKit.HKQuantity SumQuantityForSource(HealthKit.HKSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SumQuantityForSource.Value, Native.Library, "sumQuantityForSource:"u8), arg_source);
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SumQuantityForSource.Value, Native.Library, "sumQuantityForSource:"u8), arg_source.Handle));
         private static class Cache_SumQuantity { internal static nint Value; }
         public HealthKit.HKQuantity SumQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SumQuantity.Value, Native.Library, "sumQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SumQuantity.Value, Native.Library, "sumQuantity"u8)));
         private static class Cache_Duration { internal static nint Value; }
         public HealthKit.HKQuantity Duration() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8)));
         private static class Cache_DurationForSource { internal static nint Value; }
         public HealthKit.HKQuantity DurationForSource(HealthKit.HKSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DurationForSource.Value, Native.Library, "durationForSource:"u8), arg_source);
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DurationForSource.Value, Native.Library, "durationForSource:"u8), arg_source.Handle));
         private static class Cache_QuantityType { internal static nint Value; }
         public HealthKit.HKQuantityType QuantityType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuantityType.Value, Native.Library, "quantityType"u8));
+            new HealthKit.HKQuantityType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_QuantityType.Value, Native.Library, "quantityType"u8)));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSArray Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct HKQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1095,181 +1095,181 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ObjectType { internal static nint Value; }
         public HealthKit.HKObjectType ObjectType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObjectType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectType.Value, Native.Library, "objectType"u8));
+            new HealthKit.HKObjectType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectType.Value, Native.Library, "objectType"u8)));
         private static class Cache_SampleType { internal static nint Value; }
         public HealthKit.HKSampleType SampleType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleType.Value, Native.Library, "sampleType"u8));
+            new HealthKit.HKSampleType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SampleType.Value, Native.Library, "sampleType"u8)));
         private static class Cache_Predicate { internal static nint Value; }
         public Foundation.NSPredicate Predicate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Predicate.Value, Native.Library, "predicate"u8));
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Predicate.Value, Native.Library, "predicate"u8)));
         private static class Cache_PredicateForObjectsWithMetadataKey { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsWithMetadataKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithMetadataKey.Value, Native.Library, "predicateForObjectsWithMetadataKey:"u8), arg_key);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithMetadataKey.Value, Native.Library, "predicateForObjectsWithMetadataKey:"u8), arg_key.Handle));
         private static class Cache_PredicateForObjectsWithMetadataKeyAllowedValues { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsWithMetadataKeyAllowedValues(Foundation.NSString arg_key, Foundation.NSArray arg_allowedValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithMetadataKeyAllowedValues.Value, Native.Library, "predicateForObjectsWithMetadataKey:allowedValues:"u8), arg_key, arg_allowedValues);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithMetadataKeyAllowedValues.Value, Native.Library, "predicateForObjectsWithMetadataKey:allowedValues:"u8), arg_key.Handle, arg_allowedValues.Handle));
         private static class Cache_PredicateForObjectsWithMetadataKeyOperatorTypeValue { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsWithMetadataKeyOperatorTypeValue(Foundation.NSString arg_key, Foundation.NSPredicateOperatorType arg_operatorType, ObjCRuntime.ObjCObject arg_value) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSPredicateOperatorType, ObjCRuntime.ObjCObject, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithMetadataKeyOperatorTypeValue.Value, Native.Library, "predicateForObjectsWithMetadataKey:operatorType:value:"u8), arg_key, arg_operatorType, arg_value);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithMetadataKeyOperatorTypeValue.Value, Native.Library, "predicateForObjectsWithMetadataKey:operatorType:value:"u8), arg_key.Handle, (ulong)arg_operatorType, arg_value.Handle));
         private static class Cache_PredicateForObjectsFromSource { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsFromSource(HealthKit.HKSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromSource.Value, Native.Library, "predicateForObjectsFromSource:"u8), arg_source);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromSource.Value, Native.Library, "predicateForObjectsFromSource:"u8), arg_source.Handle));
         private static class Cache_PredicateForObjectsFromSources { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsFromSources(Foundation.NSSet arg_sources) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromSources.Value, Native.Library, "predicateForObjectsFromSources:"u8), arg_sources);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromSources.Value, Native.Library, "predicateForObjectsFromSources:"u8), arg_sources.Handle));
         private static class Cache_PredicateForObjectsFromSourceRevisions { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsFromSourceRevisions(Foundation.NSSet arg_sourceRevisions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromSourceRevisions.Value, Native.Library, "predicateForObjectsFromSourceRevisions:"u8), arg_sourceRevisions);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromSourceRevisions.Value, Native.Library, "predicateForObjectsFromSourceRevisions:"u8), arg_sourceRevisions.Handle));
         private static class Cache_PredicateForObjectsFromDevices { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsFromDevices(Foundation.NSSet arg_devices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromDevices.Value, Native.Library, "predicateForObjectsFromDevices:"u8), arg_devices);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromDevices.Value, Native.Library, "predicateForObjectsFromDevices:"u8), arg_devices.Handle));
         private static class Cache_PredicateForObjectsWithDevicePropertyAllowedValues { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsWithDevicePropertyAllowedValues(Foundation.NSString arg_key, Foundation.NSSet arg_allowedValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithDevicePropertyAllowedValues.Value, Native.Library, "predicateForObjectsWithDeviceProperty:allowedValues:"u8), arg_key, arg_allowedValues);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithDevicePropertyAllowedValues.Value, Native.Library, "predicateForObjectsWithDeviceProperty:allowedValues:"u8), arg_key.Handle, arg_allowedValues.Handle));
         private static class Cache_PredicateForObjectWithUUID { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectWithUUID(Foundation.NSUUID arg_UUID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectWithUUID.Value, Native.Library, "predicateForObjectWithUUID:"u8), arg_UUID);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectWithUUID.Value, Native.Library, "predicateForObjectWithUUID:"u8), arg_UUID.Handle));
         private static class Cache_PredicateForObjectsWithUUIDs { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsWithUUIDs(Foundation.NSSet arg_UUIDs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithUUIDs.Value, Native.Library, "predicateForObjectsWithUUIDs:"u8), arg_UUIDs);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithUUIDs.Value, Native.Library, "predicateForObjectsWithUUIDs:"u8), arg_UUIDs.Handle));
         private static class Cache_PredicateForObjectsWithNoCorrelation { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsWithNoCorrelation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithNoCorrelation.Value, Native.Library, "predicateForObjectsWithNoCorrelation"u8));
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsWithNoCorrelation.Value, Native.Library, "predicateForObjectsWithNoCorrelation"u8)));
         private static class Cache_PredicateForObjectsFromWorkout { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsFromWorkout(HealthKit.HKWorkout arg_workout) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkout, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromWorkout.Value, Native.Library, "predicateForObjectsFromWorkout:"u8), arg_workout);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsFromWorkout.Value, Native.Library, "predicateForObjectsFromWorkout:"u8), arg_workout.Handle));
         private static class Cache_PredicateForObjectsAssociatedWithElectrocardiogram { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForObjectsAssociatedWithElectrocardiogram(HealthKit.HKElectrocardiogram arg_electrocardiogram) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKElectrocardiogram, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsAssociatedWithElectrocardiogram.Value, Native.Library, "predicateForObjectsAssociatedWithElectrocardiogram:"u8), arg_electrocardiogram);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForObjectsAssociatedWithElectrocardiogram.Value, Native.Library, "predicateForObjectsAssociatedWithElectrocardiogram:"u8), arg_electrocardiogram.Handle));
         private static class Cache_PredicateForWorkoutEffortSamplesRelatedToWorkoutActivity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutEffortSamplesRelatedToWorkoutActivity(HealthKit.HKWorkout arg_workout, HealthKit.HKWorkoutActivity arg_activity) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkout, HealthKit.HKWorkoutActivity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutEffortSamplesRelatedToWorkoutActivity.Value, Native.Library, "predicateForWorkoutEffortSamplesRelatedToWorkout:activity:"u8), arg_workout, arg_activity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutEffortSamplesRelatedToWorkoutActivity.Value, Native.Library, "predicateForWorkoutEffortSamplesRelatedToWorkout:activity:"u8), arg_workout.Handle, arg_activity.Handle));
         private static class Cache_PredicateForSamplesWithStartDateEndDateOptions { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForSamplesWithStartDateEndDateOptions(Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, HealthKit.HKQueryOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, HealthKit.HKQueryOptions, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForSamplesWithStartDateEndDateOptions.Value, Native.Library, "predicateForSamplesWithStartDate:endDate:options:"u8), arg_startDate, arg_endDate, arg_options);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForSamplesWithStartDateEndDateOptions.Value, Native.Library, "predicateForSamplesWithStartDate:endDate:options:"u8), arg_startDate.Handle, arg_endDate.Handle, (ulong)arg_options));
         private static class Cache_PredicateForQuantitySamplesWithOperatorTypeQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForQuantitySamplesWithOperatorTypeQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantity arg_quantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForQuantitySamplesWithOperatorTypeQuantity.Value, Native.Library, "predicateForQuantitySamplesWithOperatorType:quantity:"u8), arg_operatorType, arg_quantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForQuantitySamplesWithOperatorTypeQuantity.Value, Native.Library, "predicateForQuantitySamplesWithOperatorType:quantity:"u8), (ulong)arg_operatorType, arg_quantity.Handle));
         private static class Cache_PredicateForCategorySamplesWithOperatorTypeValue { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForCategorySamplesWithOperatorTypeValue(Foundation.NSPredicateOperatorType arg_operatorType, nint arg_value) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, nint, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForCategorySamplesWithOperatorTypeValue.Value, Native.Library, "predicateForCategorySamplesWithOperatorType:value:"u8), arg_operatorType, arg_value);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForCategorySamplesWithOperatorTypeValue.Value, Native.Library, "predicateForCategorySamplesWithOperatorType:value:"u8), (ulong)arg_operatorType, arg_value));
         private static class Cache_PredicateForCategorySamplesEqualToValues { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForCategorySamplesEqualToValues(Foundation.NSSet arg_values) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForCategorySamplesEqualToValues.Value, Native.Library, "predicateForCategorySamplesEqualToValues:"u8), arg_values);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForCategorySamplesEqualToValues.Value, Native.Library, "predicateForCategorySamplesEqualToValues:"u8), arg_values.Handle));
         private static class Cache_PredicateForWorkoutsWithWorkoutActivityType { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithWorkoutActivityType(HealthKit.HKWorkoutActivityType arg_workoutActivityType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithWorkoutActivityType.Value, Native.Library, "predicateForWorkoutsWithWorkoutActivityType:"u8), arg_workoutActivityType);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithWorkoutActivityType.Value, Native.Library, "predicateForWorkoutsWithWorkoutActivityType:"u8), (ulong)arg_workoutActivityType));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeDuration { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeDuration(Foundation.NSPredicateOperatorType arg_operatorType, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, double, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeDuration.Value, Native.Library, "predicateForWorkoutsWithOperatorType:duration:"u8), arg_operatorType, arg_duration);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeDuration.Value, Native.Library, "predicateForWorkoutsWithOperatorType:duration:"u8), (ulong)arg_operatorType, arg_duration));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeTotalEnergyBurned { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeTotalEnergyBurned(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantity arg_totalEnergyBurned) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeTotalEnergyBurned.Value, Native.Library, "predicateForWorkoutsWithOperatorType:totalEnergyBurned:"u8), arg_operatorType, arg_totalEnergyBurned);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeTotalEnergyBurned.Value, Native.Library, "predicateForWorkoutsWithOperatorType:totalEnergyBurned:"u8), (ulong)arg_operatorType, arg_totalEnergyBurned.Handle));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeTotalDistance { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeTotalDistance(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantity arg_totalDistance) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeTotalDistance.Value, Native.Library, "predicateForWorkoutsWithOperatorType:totalDistance:"u8), arg_operatorType, arg_totalDistance);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeTotalDistance.Value, Native.Library, "predicateForWorkoutsWithOperatorType:totalDistance:"u8), (ulong)arg_operatorType, arg_totalDistance.Handle));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeTotalSwimmingStrokeCount { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeTotalSwimmingStrokeCount(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantity arg_totalSwimmingStrokeCount) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeTotalSwimmingStrokeCount.Value, Native.Library, "predicateForWorkoutsWithOperatorType:totalSwimmingStrokeCount:"u8), arg_operatorType, arg_totalSwimmingStrokeCount);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeTotalSwimmingStrokeCount.Value, Native.Library, "predicateForWorkoutsWithOperatorType:totalSwimmingStrokeCount:"u8), (ulong)arg_operatorType, arg_totalSwimmingStrokeCount.Handle));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeTotalFlightsClimbed { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeTotalFlightsClimbed(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantity arg_totalFlightsClimbed) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeTotalFlightsClimbed.Value, Native.Library, "predicateForWorkoutsWithOperatorType:totalFlightsClimbed:"u8), arg_operatorType, arg_totalFlightsClimbed);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeTotalFlightsClimbed.Value, Native.Library, "predicateForWorkoutsWithOperatorType:totalFlightsClimbed:"u8), (ulong)arg_operatorType, arg_totalFlightsClimbed.Handle));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeSumQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeQuantityTypeSumQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_sumQuantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeSumQuantity.Value, Native.Library, "predicateForWorkoutsWithOperatorType:quantityType:sumQuantity:"u8), arg_operatorType, arg_quantityType, arg_sumQuantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeSumQuantity.Value, Native.Library, "predicateForWorkoutsWithOperatorType:quantityType:sumQuantity:"u8), (ulong)arg_operatorType, arg_quantityType.Handle, arg_sumQuantity.Handle));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeMinimumQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeQuantityTypeMinimumQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_minimumQuantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeMinimumQuantity.Value, Native.Library, "predicateForWorkoutsWithOperatorType:quantityType:minimumQuantity:"u8), arg_operatorType, arg_quantityType, arg_minimumQuantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeMinimumQuantity.Value, Native.Library, "predicateForWorkoutsWithOperatorType:quantityType:minimumQuantity:"u8), (ulong)arg_operatorType, arg_quantityType.Handle, arg_minimumQuantity.Handle));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeMaximumQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeQuantityTypeMaximumQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_maximumQuantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeMaximumQuantity.Value, Native.Library, "predicateForWorkoutsWithOperatorType:quantityType:maximumQuantity:"u8), arg_operatorType, arg_quantityType, arg_maximumQuantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeMaximumQuantity.Value, Native.Library, "predicateForWorkoutsWithOperatorType:quantityType:maximumQuantity:"u8), (ulong)arg_operatorType, arg_quantityType.Handle, arg_maximumQuantity.Handle));
         private static class Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeAverageQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithOperatorTypeQuantityTypeAverageQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_averageQuantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeAverageQuantity.Value, Native.Library, "predicateForWorkoutsWithOperatorType:quantityType:averageQuantity:"u8), arg_operatorType, arg_quantityType, arg_averageQuantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithOperatorTypeQuantityTypeAverageQuantity.Value, Native.Library, "predicateForWorkoutsWithOperatorType:quantityType:averageQuantity:"u8), (ulong)arg_operatorType, arg_quantityType.Handle, arg_averageQuantity.Handle));
         private static class Cache_PredicateForWorkoutActivitiesWithWorkoutActivityType { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutActivitiesWithWorkoutActivityType(HealthKit.HKWorkoutActivityType arg_workoutActivityType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithWorkoutActivityType.Value, Native.Library, "predicateForWorkoutActivitiesWithWorkoutActivityType:"u8), arg_workoutActivityType);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithWorkoutActivityType.Value, Native.Library, "predicateForWorkoutActivitiesWithWorkoutActivityType:"u8), (ulong)arg_workoutActivityType));
         private static class Cache_PredicateForWorkoutActivitiesWithOperatorTypeDuration { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutActivitiesWithOperatorTypeDuration(Foundation.NSPredicateOperatorType arg_operatorType, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, double, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeDuration.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:duration:"u8), arg_operatorType, arg_duration);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeDuration.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:duration:"u8), (ulong)arg_operatorType, arg_duration));
         private static class Cache_PredicateForWorkoutActivitiesWithStartDateEndDateOptions { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutActivitiesWithStartDateEndDateOptions(Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, HealthKit.HKQueryOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, HealthKit.HKQueryOptions, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithStartDateEndDateOptions.Value, Native.Library, "predicateForWorkoutActivitiesWithStartDate:endDate:options:"u8), arg_startDate, arg_endDate, arg_options);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithStartDateEndDateOptions.Value, Native.Library, "predicateForWorkoutActivitiesWithStartDate:endDate:options:"u8), arg_startDate.Handle, arg_endDate.Handle, (ulong)arg_options));
         private static class Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeSumQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeSumQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_sumQuantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeSumQuantity.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:quantityType:sumQuantity:"u8), arg_operatorType, arg_quantityType, arg_sumQuantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeSumQuantity.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:quantityType:sumQuantity:"u8), (ulong)arg_operatorType, arg_quantityType.Handle, arg_sumQuantity.Handle));
         private static class Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeMinimumQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeMinimumQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_minimumQuantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeMinimumQuantity.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:quantityType:minimumQuantity:"u8), arg_operatorType, arg_quantityType, arg_minimumQuantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeMinimumQuantity.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:quantityType:minimumQuantity:"u8), (ulong)arg_operatorType, arg_quantityType.Handle, arg_minimumQuantity.Handle));
         private static class Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeMaximumQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeMaximumQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_maximumQuantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeMaximumQuantity.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:quantityType:maximumQuantity:"u8), arg_operatorType, arg_quantityType, arg_maximumQuantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeMaximumQuantity.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:quantityType:maximumQuantity:"u8), (ulong)arg_operatorType, arg_quantityType.Handle, arg_maximumQuantity.Handle));
         private static class Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeAverageQuantity { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeAverageQuantity(Foundation.NSPredicateOperatorType arg_operatorType, HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_averageQuantity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicateOperatorType, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeAverageQuantity.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:quantityType:averageQuantity:"u8), arg_operatorType, arg_quantityType, arg_averageQuantity);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutActivitiesWithOperatorTypeQuantityTypeAverageQuantity.Value, Native.Library, "predicateForWorkoutActivitiesWithOperatorType:quantityType:averageQuantity:"u8), (ulong)arg_operatorType, arg_quantityType.Handle, arg_averageQuantity.Handle));
         private static class Cache_PredicateForWorkoutsWithActivityPredicate { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForWorkoutsWithActivityPredicate(Foundation.NSPredicate arg_activityPredicate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithActivityPredicate.Value, Native.Library, "predicateForWorkoutsWithActivityPredicate:"u8), arg_activityPredicate);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForWorkoutsWithActivityPredicate.Value, Native.Library, "predicateForWorkoutsWithActivityPredicate:"u8), arg_activityPredicate.Handle));
         private static class Cache_PredicateForActivitySummaryWithDateComponents { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForActivitySummaryWithDateComponents(Foundation.NSDateComponents arg_dateComponents) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateComponents, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForActivitySummaryWithDateComponents.Value, Native.Library, "predicateForActivitySummaryWithDateComponents:"u8), arg_dateComponents);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForActivitySummaryWithDateComponents.Value, Native.Library, "predicateForActivitySummaryWithDateComponents:"u8), arg_dateComponents.Handle));
         private static class Cache_PredicateForActivitySummariesBetweenStartDateComponentsEndDateComponents { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForActivitySummariesBetweenStartDateComponentsEndDateComponents(Foundation.NSDateComponents arg_startDateComponents, Foundation.NSDateComponents arg_endDateComponents) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateComponents, Foundation.NSDateComponents, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForActivitySummariesBetweenStartDateComponentsEndDateComponents.Value, Native.Library, "predicateForActivitySummariesBetweenStartDateComponents:endDateComponents:"u8), arg_startDateComponents, arg_endDateComponents);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForActivitySummariesBetweenStartDateComponentsEndDateComponents.Value, Native.Library, "predicateForActivitySummariesBetweenStartDateComponents:endDateComponents:"u8), arg_startDateComponents.Handle, arg_endDateComponents.Handle));
         private static class Cache_PredicateForClinicalRecordsWithFHIRResourceType { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForClinicalRecordsWithFHIRResourceType(Foundation.NSString arg_resourceType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForClinicalRecordsWithFHIRResourceType.Value, Native.Library, "predicateForClinicalRecordsWithFHIRResourceType:"u8), arg_resourceType);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForClinicalRecordsWithFHIRResourceType.Value, Native.Library, "predicateForClinicalRecordsWithFHIRResourceType:"u8), arg_resourceType.Handle));
         private static class Cache_PredicateForClinicalRecordsFromSourceFHIRResourceTypeIdentifier { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForClinicalRecordsFromSourceFHIRResourceTypeIdentifier(HealthKit.HKSource arg_source, Foundation.NSString arg_resourceType, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSource, Foundation.NSString, Foundation.NSString, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForClinicalRecordsFromSourceFHIRResourceTypeIdentifier.Value, Native.Library, "predicateForClinicalRecordsFromSource:FHIRResourceType:identifier:"u8), arg_source, arg_resourceType, arg_identifier);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForClinicalRecordsFromSourceFHIRResourceTypeIdentifier.Value, Native.Library, "predicateForClinicalRecordsFromSource:FHIRResourceType:identifier:"u8), arg_source.Handle, arg_resourceType.Handle, arg_identifier.Handle));
         private static class Cache_PredicateForElectrocardiogramsWithClassification { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForElectrocardiogramsWithClassification(HealthKit.HKElectrocardiogramClassification arg_classification) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKElectrocardiogramClassification, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForElectrocardiogramsWithClassification.Value, Native.Library, "predicateForElectrocardiogramsWithClassification:"u8), arg_classification);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForElectrocardiogramsWithClassification.Value, Native.Library, "predicateForElectrocardiogramsWithClassification:"u8), (long)arg_classification));
         private static class Cache_PredicateForElectrocardiogramsWithSymptomsStatus { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForElectrocardiogramsWithSymptomsStatus(HealthKit.HKElectrocardiogramSymptomsStatus arg_symptomsStatus) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKElectrocardiogramSymptomsStatus, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForElectrocardiogramsWithSymptomsStatus.Value, Native.Library, "predicateForElectrocardiogramsWithSymptomsStatus:"u8), arg_symptomsStatus);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForElectrocardiogramsWithSymptomsStatus.Value, Native.Library, "predicateForElectrocardiogramsWithSymptomsStatus:"u8), (long)arg_symptomsStatus));
         private static class Cache_PredicateForVerifiableClinicalRecordsWithRelevantDateWithinDateInterval { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForVerifiableClinicalRecordsWithRelevantDateWithinDateInterval(Foundation.NSDateInterval arg_dateInterval) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateInterval, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForVerifiableClinicalRecordsWithRelevantDateWithinDateInterval.Value, Native.Library, "predicateForVerifiableClinicalRecordsWithRelevantDateWithinDateInterval:"u8), arg_dateInterval);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForVerifiableClinicalRecordsWithRelevantDateWithinDateInterval.Value, Native.Library, "predicateForVerifiableClinicalRecordsWithRelevantDateWithinDateInterval:"u8), arg_dateInterval.Handle));
         private static class Cache_PredicateForStatesOfMindWithValenceOperatorType { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForStatesOfMindWithValenceOperatorType(double arg_valence, Foundation.NSPredicateOperatorType arg_operatorType) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSPredicateOperatorType, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForStatesOfMindWithValenceOperatorType.Value, Native.Library, "predicateForStatesOfMindWithValence:operatorType:"u8), arg_valence, arg_operatorType);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_double_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForStatesOfMindWithValenceOperatorType.Value, Native.Library, "predicateForStatesOfMindWithValence:operatorType:"u8), arg_valence, (ulong)arg_operatorType));
         private static class Cache_PredicateForStatesOfMindWithKind { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForStatesOfMindWithKind(HealthKit.HKStateOfMindKind arg_kind) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKStateOfMindKind, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForStatesOfMindWithKind.Value, Native.Library, "predicateForStatesOfMindWithKind:"u8), arg_kind);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForStatesOfMindWithKind.Value, Native.Library, "predicateForStatesOfMindWithKind:"u8), (long)arg_kind));
         private static class Cache_PredicateForStatesOfMindWithLabel { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForStatesOfMindWithLabel(HealthKit.HKStateOfMindLabel arg_label) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKStateOfMindLabel, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForStatesOfMindWithLabel.Value, Native.Library, "predicateForStatesOfMindWithLabel:"u8), arg_label);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForStatesOfMindWithLabel.Value, Native.Library, "predicateForStatesOfMindWithLabel:"u8), (long)arg_label));
         private static class Cache_PredicateForStatesOfMindWithAssociation { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForStatesOfMindWithAssociation(HealthKit.HKStateOfMindAssociation arg_association) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKStateOfMindAssociation, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForStatesOfMindWithAssociation.Value, Native.Library, "predicateForStatesOfMindWithAssociation:"u8), arg_association);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForStatesOfMindWithAssociation.Value, Native.Library, "predicateForStatesOfMindWithAssociation:"u8), (long)arg_association));
         private static class Cache_PredicateForMedicationDoseEventWithStatus { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForMedicationDoseEventWithStatus(HealthKit.HKMedicationDoseEventLogStatus arg_status) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMedicationDoseEventLogStatus, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithStatus.Value, Native.Library, "predicateForMedicationDoseEventWithStatus:"u8), arg_status);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithStatus.Value, Native.Library, "predicateForMedicationDoseEventWithStatus:"u8), (long)arg_status));
         private static class Cache_PredicateForMedicationDoseEventWithStatuses { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForMedicationDoseEventWithStatuses(Foundation.NSSet arg_statuses) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithStatuses.Value, Native.Library, "predicateForMedicationDoseEventWithStatuses:"u8), arg_statuses);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithStatuses.Value, Native.Library, "predicateForMedicationDoseEventWithStatuses:"u8), arg_statuses.Handle));
         private static class Cache_PredicateForMedicationDoseEventWithScheduledDate { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForMedicationDoseEventWithScheduledDate(Foundation.NSDate arg_scheduledDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithScheduledDate.Value, Native.Library, "predicateForMedicationDoseEventWithScheduledDate:"u8), arg_scheduledDate);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithScheduledDate.Value, Native.Library, "predicateForMedicationDoseEventWithScheduledDate:"u8), arg_scheduledDate.Handle));
         private static class Cache_PredicateForMedicationDoseEventWithScheduledDates { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForMedicationDoseEventWithScheduledDates(Foundation.NSSet arg_scheduledDates) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithScheduledDates.Value, Native.Library, "predicateForMedicationDoseEventWithScheduledDates:"u8), arg_scheduledDates);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithScheduledDates.Value, Native.Library, "predicateForMedicationDoseEventWithScheduledDates:"u8), arg_scheduledDates.Handle));
         private static class Cache_PredicateForMedicationDoseEventWithScheduledStartDateEndDate { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForMedicationDoseEventWithScheduledStartDateEndDate(Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithScheduledStartDateEndDate.Value, Native.Library, "predicateForMedicationDoseEventWithScheduledStartDate:endDate:"u8), arg_startDate, arg_endDate);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithScheduledStartDateEndDate.Value, Native.Library, "predicateForMedicationDoseEventWithScheduledStartDate:endDate:"u8), arg_startDate.Handle, arg_endDate.Handle));
         private static class Cache_PredicateForMedicationDoseEventWithMedicationConceptIdentifier { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForMedicationDoseEventWithMedicationConceptIdentifier(HealthKit.HKHealthConceptIdentifier arg_medicationConceptIdentifier) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthConceptIdentifier, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithMedicationConceptIdentifier.Value, Native.Library, "predicateForMedicationDoseEventWithMedicationConceptIdentifier:"u8), arg_medicationConceptIdentifier);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithMedicationConceptIdentifier.Value, Native.Library, "predicateForMedicationDoseEventWithMedicationConceptIdentifier:"u8), arg_medicationConceptIdentifier.Handle));
         private static class Cache_PredicateForMedicationDoseEventWithMedicationConceptIdentifiers { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForMedicationDoseEventWithMedicationConceptIdentifiers(Foundation.NSSet arg_medicationConceptIdentifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithMedicationConceptIdentifiers.Value, Native.Library, "predicateForMedicationDoseEventWithMedicationConceptIdentifiers:"u8), arg_medicationConceptIdentifiers);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForMedicationDoseEventWithMedicationConceptIdentifiers.Value, Native.Library, "predicateForMedicationDoseEventWithMedicationConceptIdentifiers:"u8), arg_medicationConceptIdentifiers.Handle));
         private static class Cache_PredicateForUserAnnotatedMedicationsWithIsArchived { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForUserAnnotatedMedicationsWithIsArchived(bool arg_isArchived) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForUserAnnotatedMedicationsWithIsArchived.Value, Native.Library, "predicateForUserAnnotatedMedicationsWithIsArchived:"u8), arg_isArchived);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForUserAnnotatedMedicationsWithIsArchived.Value, Native.Library, "predicateForUserAnnotatedMedicationsWithIsArchived:"u8), arg_isArchived));
         private static class Cache_PredicateForUserAnnotatedMedicationsWithHasSchedule { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForUserAnnotatedMedicationsWithHasSchedule(bool arg_hasSchedule) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForUserAnnotatedMedicationsWithHasSchedule.Value, Native.Library, "predicateForUserAnnotatedMedicationsWithHasSchedule:"u8), arg_hasSchedule);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForUserAnnotatedMedicationsWithHasSchedule.Value, Native.Library, "predicateForUserAnnotatedMedicationsWithHasSchedule:"u8), arg_hasSchedule));
     }
     public readonly partial struct HKActivitySummaryQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1280,13 +1280,13 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithPredicateResultsHandler { internal static nint Value; }
         public HKActivitySummaryQuery InitWithPredicateResultsHandler(Foundation.NSPredicate arg_predicate, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, nint, HKActivitySummaryQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPredicateResultsHandler.Value, Native.Library, "initWithPredicate:resultsHandler:"u8), arg_predicate, arg_handler);
+            new HKActivitySummaryQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPredicateResultsHandler.Value, Native.Library, "initWithPredicate:resultsHandler:"u8), arg_predicate.Handle, arg_handler));
         private static class Cache_UpdateHandler { internal static nint Value; }
         public nint UpdateHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateHandler.Value, Native.Library, "updateHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UpdateHandler.Value, Native.Library, "updateHandler"u8));
         private static class Cache_SetUpdateHandler { internal static nint Value; }
         public void SetUpdateHandler(nint arg_updateHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUpdateHandler.Value, Native.Library, "setUpdateHandler:"u8), arg_updateHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUpdateHandler.Value, Native.Library, "setUpdateHandler:"u8), arg_updateHandler);
     }
     public readonly partial struct HKQueryAnchor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1299,7 +1299,7 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AnchorFromValue { internal static nint Value; }
         public static HKQueryAnchor AnchorFromValue(nuint arg_value) =>
-            ((delegate* unmanaged<nint, nint, nuint, HKQueryAnchor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnchorFromValue.Value, Native.Library, "anchorFromValue:"u8), arg_value);
+            new HKQueryAnchor(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnchorFromValue.Value, Native.Library, "anchorFromValue:"u8), arg_value));
     }
     public readonly partial struct HKQueryDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1312,13 +1312,13 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSampleTypePredicate { internal static nint Value; }
         public HKQueryDescriptor InitWithSampleTypePredicate(HealthKit.HKSampleType arg_sampleType, Foundation.NSPredicate arg_predicate) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType, Foundation.NSPredicate, HKQueryDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTypePredicate.Value, Native.Library, "initWithSampleType:predicate:"u8), arg_sampleType, arg_predicate);
+            new HKQueryDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTypePredicate.Value, Native.Library, "initWithSampleType:predicate:"u8), arg_sampleType.Handle, arg_predicate.Handle));
         private static class Cache_SampleType { internal static nint Value; }
         public HealthKit.HKSampleType SampleType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleType.Value, Native.Library, "sampleType"u8));
+            new HealthKit.HKSampleType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SampleType.Value, Native.Library, "sampleType"u8)));
         private static class Cache_Predicate { internal static nint Value; }
         public Foundation.NSPredicate Predicate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Predicate.Value, Native.Library, "predicate"u8));
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Predicate.Value, Native.Library, "predicate"u8)));
     }
     public readonly partial struct HKAnchoredObjectQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1329,19 +1329,19 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithTypePredicateAnchorLimitResultsHandler { internal static nint Value; }
         public HKAnchoredObjectQuery InitWithTypePredicateAnchorLimitResultsHandler(HealthKit.HKSampleType arg_type, Foundation.NSPredicate arg_predicate, HealthKit.HKQueryAnchor arg_anchor, nuint arg_limit, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType, Foundation.NSPredicate, HealthKit.HKQueryAnchor, nuint, nint, HKAnchoredObjectQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypePredicateAnchorLimitResultsHandler.Value, Native.Library, "initWithType:predicate:anchor:limit:resultsHandler:"u8), arg_type, arg_predicate, arg_anchor, arg_limit, arg_handler);
+            new HKAnchoredObjectQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypePredicateAnchorLimitResultsHandler.Value, Native.Library, "initWithType:predicate:anchor:limit:resultsHandler:"u8), arg_type.Handle, arg_predicate.Handle, arg_anchor.Handle, arg_limit, arg_handler));
         private static class Cache_InitWithTypePredicateAnchorLimitCompletionHandler { internal static nint Value; }
         public HKAnchoredObjectQuery InitWithTypePredicateAnchorLimitCompletionHandler(HealthKit.HKSampleType arg_type, Foundation.NSPredicate arg_predicate, nuint arg_anchor, nuint arg_limit, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType, Foundation.NSPredicate, nuint, nuint, nint, HKAnchoredObjectQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypePredicateAnchorLimitCompletionHandler.Value, Native.Library, "initWithType:predicate:anchor:limit:completionHandler:"u8), arg_type, arg_predicate, arg_anchor, arg_limit, arg_handler);
+            new HKAnchoredObjectQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypePredicateAnchorLimitCompletionHandler.Value, Native.Library, "initWithType:predicate:anchor:limit:completionHandler:"u8), arg_type.Handle, arg_predicate.Handle, arg_anchor, arg_limit, arg_handler));
         private static class Cache_InitWithQueryDescriptorsAnchorLimitResultsHandler { internal static nint Value; }
         public HKAnchoredObjectQuery InitWithQueryDescriptorsAnchorLimitResultsHandler(Foundation.NSArray arg_queryDescriptors, HealthKit.HKQueryAnchor arg_anchor, nint arg_limit, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, HealthKit.HKQueryAnchor, nint, nint, HKAnchoredObjectQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryDescriptorsAnchorLimitResultsHandler.Value, Native.Library, "initWithQueryDescriptors:anchor:limit:resultsHandler:"u8), arg_queryDescriptors, arg_anchor, arg_limit, arg_handler);
+            new HKAnchoredObjectQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryDescriptorsAnchorLimitResultsHandler.Value, Native.Library, "initWithQueryDescriptors:anchor:limit:resultsHandler:"u8), arg_queryDescriptors.Handle, arg_anchor.Handle, arg_limit, arg_handler));
         private static class Cache_UpdateHandler { internal static nint Value; }
         public nint UpdateHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateHandler.Value, Native.Library, "updateHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UpdateHandler.Value, Native.Library, "updateHandler"u8));
         private static class Cache_SetUpdateHandler { internal static nint Value; }
         public void SetUpdateHandler(nint arg_updateHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUpdateHandler.Value, Native.Library, "setUpdateHandler:"u8), arg_updateHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUpdateHandler.Value, Native.Library, "setUpdateHandler:"u8), arg_updateHandler);
     }
     public readonly partial struct HKDeletedObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1353,10 +1353,10 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_Metadata { internal static nint Value; }
         public Foundation.NSDictionary Metadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
     }
     public readonly partial struct HKAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1369,22 +1369,22 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSUUID Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_ContentType { internal static nint Value; }
         public UniformTypeIdentifiers.UTType ContentType() =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8));
+            new UniformTypeIdentifiers.UTType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8)));
         private static class Cache_Size { internal static nint Value; }
         public nint Size() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_CreationDate { internal static nint Value; }
         public Foundation.NSDate CreationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8)));
         private static class Cache_Metadata { internal static nint Value; }
         public Foundation.NSDictionary Metadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
     }
     public readonly partial struct HKAttachmentStore(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1395,22 +1395,22 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithHealthStore { internal static nint Value; }
         public HKAttachmentStore InitWithHealthStore(HealthKit.HKHealthStore arg_healthStore) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthStore, HKAttachmentStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStore.Value, Native.Library, "initWithHealthStore:"u8), arg_healthStore);
+            new HKAttachmentStore(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStore.Value, Native.Library, "initWithHealthStore:"u8), arg_healthStore.Handle));
         private static class Cache_AddAttachmentToObjectNameContentTypeURLMetadataCompletion { internal static nint Value; }
         public void AddAttachmentToObjectNameContentTypeURLMetadataCompletion(HealthKit.HKObject arg_object, Foundation.NSString arg_name, UniformTypeIdentifiers.UTType arg_contentType, Foundation.NSURL arg_URL, Foundation.NSDictionary arg_metadata, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObject, Foundation.NSString, UniformTypeIdentifiers.UTType, Foundation.NSURL, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAttachmentToObjectNameContentTypeURLMetadataCompletion.Value, Native.Library, "addAttachmentToObject:name:contentType:URL:metadata:completion:"u8), arg_object, arg_name, arg_contentType, arg_URL, arg_metadata, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAttachmentToObjectNameContentTypeURLMetadataCompletion.Value, Native.Library, "addAttachmentToObject:name:contentType:URL:metadata:completion:"u8), arg_object.Handle, arg_name.Handle, arg_contentType.Handle, arg_URL.Handle, arg_metadata.Handle, arg_completion);
         private static class Cache_RemoveAttachmentFromObjectCompletion { internal static nint Value; }
         public void RemoveAttachmentFromObjectCompletion(HealthKit.HKAttachment arg_attachment, HealthKit.HKObject arg_object, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKAttachment, HealthKit.HKObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAttachmentFromObjectCompletion.Value, Native.Library, "removeAttachment:fromObject:completion:"u8), arg_attachment, arg_object, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAttachmentFromObjectCompletion.Value, Native.Library, "removeAttachment:fromObject:completion:"u8), arg_attachment.Handle, arg_object.Handle, arg_completion);
         private static class Cache_GetAttachmentsForObjectCompletion { internal static nint Value; }
         public void GetAttachmentsForObjectCompletion(HealthKit.HKObject arg_object, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetAttachmentsForObjectCompletion.Value, Native.Library, "getAttachmentsForObject:completion:"u8), arg_object, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetAttachmentsForObjectCompletion.Value, Native.Library, "getAttachmentsForObject:completion:"u8), arg_object.Handle, arg_completion);
         private static class Cache_GetDataForAttachmentCompletion { internal static nint Value; }
         public Foundation.NSProgress GetDataForAttachmentCompletion(HealthKit.HKAttachment arg_attachment, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKAttachment, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDataForAttachmentCompletion.Value, Native.Library, "getDataForAttachment:completion:"u8), arg_attachment, arg_completion);
+            new Foundation.NSProgress(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetDataForAttachmentCompletion.Value, Native.Library, "getDataForAttachment:completion:"u8), arg_attachment.Handle, arg_completion));
         private static class Cache_StreamDataForAttachmentDataHandler { internal static nint Value; }
         public Foundation.NSProgress StreamDataForAttachmentDataHandler(HealthKit.HKAttachment arg_attachment, nint arg_dataHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKAttachment, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamDataForAttachmentDataHandler.Value, Native.Library, "streamDataForAttachment:dataHandler:"u8), arg_attachment, arg_dataHandler);
+            new Foundation.NSProgress(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StreamDataForAttachmentDataHandler.Value, Native.Library, "streamDataForAttachment:dataHandler:"u8), arg_attachment.Handle, arg_dataHandler));
     }
     public readonly partial struct HKHealthStore(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1421,112 +1421,112 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsHealthDataAvailable { internal static nint Value; }
         public static bool IsHealthDataAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsHealthDataAvailable.Value, Native.Library, "isHealthDataAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsHealthDataAvailable.Value, Native.Library, "isHealthDataAvailable"u8));
         private static class Cache_SupportsHealthRecords { internal static nint Value; }
         public bool SupportsHealthRecords() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsHealthRecords.Value, Native.Library, "supportsHealthRecords"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsHealthRecords.Value, Native.Library, "supportsHealthRecords"u8));
         private static class Cache_AuthorizationStatusForType { internal static nint Value; }
         public HealthKit.HKAuthorizationStatus AuthorizationStatusForType(HealthKit.HKObjectType arg_type) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObjectType, HealthKit.HKAuthorizationStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatusForType.Value, Native.Library, "authorizationStatusForType:"u8), arg_type);
+            (HealthKit.HKAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatusForType.Value, Native.Library, "authorizationStatusForType:"u8), arg_type.Handle);
         private static class Cache_RequestAuthorizationToShareTypesReadTypesCompletion { internal static nint Value; }
         public void RequestAuthorizationToShareTypesReadTypesCompletion(Foundation.NSSet arg_typesToShare, Foundation.NSSet arg_typesToRead, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSSet, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationToShareTypesReadTypesCompletion.Value, Native.Library, "requestAuthorizationToShareTypes:readTypes:completion:"u8), arg_typesToShare, arg_typesToRead, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationToShareTypesReadTypesCompletion.Value, Native.Library, "requestAuthorizationToShareTypes:readTypes:completion:"u8), arg_typesToShare.Handle, arg_typesToRead.Handle, arg_completion);
         private static class Cache_RequestPerObjectReadAuthorizationForTypePredicateCompletion { internal static nint Value; }
         public void RequestPerObjectReadAuthorizationForTypePredicateCompletion(HealthKit.HKObjectType arg_objectType, Foundation.NSPredicate arg_predicate, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObjectType, Foundation.NSPredicate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestPerObjectReadAuthorizationForTypePredicateCompletion.Value, Native.Library, "requestPerObjectReadAuthorizationForType:predicate:completion:"u8), arg_objectType, arg_predicate, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestPerObjectReadAuthorizationForTypePredicateCompletion.Value, Native.Library, "requestPerObjectReadAuthorizationForType:predicate:completion:"u8), arg_objectType.Handle, arg_predicate.Handle, arg_completion);
         private static class Cache_GetRequestStatusForAuthorizationToShareTypesReadTypesCompletion { internal static nint Value; }
         public void GetRequestStatusForAuthorizationToShareTypesReadTypesCompletion(Foundation.NSSet arg_typesToShare, Foundation.NSSet arg_typesToRead, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, Foundation.NSSet, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetRequestStatusForAuthorizationToShareTypesReadTypesCompletion.Value, Native.Library, "getRequestStatusForAuthorizationToShareTypes:readTypes:completion:"u8), arg_typesToShare, arg_typesToRead, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetRequestStatusForAuthorizationToShareTypesReadTypesCompletion.Value, Native.Library, "getRequestStatusForAuthorizationToShareTypes:readTypes:completion:"u8), arg_typesToShare.Handle, arg_typesToRead.Handle, arg_completion);
         private static class Cache_HandleAuthorizationForExtensionWithCompletion { internal static nint Value; }
         public void HandleAuthorizationForExtensionWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleAuthorizationForExtensionWithCompletion.Value, Native.Library, "handleAuthorizationForExtensionWithCompletion:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleAuthorizationForExtensionWithCompletion.Value, Native.Library, "handleAuthorizationForExtensionWithCompletion:"u8), arg_completion);
         private static class Cache_EarliestPermittedSampleDate { internal static nint Value; }
         public Foundation.NSDate EarliestPermittedSampleDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EarliestPermittedSampleDate.Value, Native.Library, "earliestPermittedSampleDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EarliestPermittedSampleDate.Value, Native.Library, "earliestPermittedSampleDate"u8)));
         private static class Cache_SaveObjectWithCompletion { internal static nint Value; }
         public void SaveObjectWithCompletion(HealthKit.HKObject arg_object, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveObjectWithCompletion.Value, Native.Library, "saveObject:withCompletion:"u8), arg_object, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveObjectWithCompletion.Value, Native.Library, "saveObject:withCompletion:"u8), arg_object.Handle, arg_completion);
         private static class Cache_SaveObjectsWithCompletion { internal static nint Value; }
         public void SaveObjectsWithCompletion(Foundation.NSArray arg_objects, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveObjectsWithCompletion.Value, Native.Library, "saveObjects:withCompletion:"u8), arg_objects, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveObjectsWithCompletion.Value, Native.Library, "saveObjects:withCompletion:"u8), arg_objects.Handle, arg_completion);
         private static class Cache_DeleteObjectWithCompletion { internal static nint Value; }
         public void DeleteObjectWithCompletion(HealthKit.HKObject arg_object, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteObjectWithCompletion.Value, Native.Library, "deleteObject:withCompletion:"u8), arg_object, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteObjectWithCompletion.Value, Native.Library, "deleteObject:withCompletion:"u8), arg_object.Handle, arg_completion);
         private static class Cache_DeleteObjectsWithCompletion { internal static nint Value; }
         public void DeleteObjectsWithCompletion(Foundation.NSArray arg_objects, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteObjectsWithCompletion.Value, Native.Library, "deleteObjects:withCompletion:"u8), arg_objects, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteObjectsWithCompletion.Value, Native.Library, "deleteObjects:withCompletion:"u8), arg_objects.Handle, arg_completion);
         private static class Cache_DeleteObjectsOfTypePredicateWithCompletion { internal static nint Value; }
         public void DeleteObjectsOfTypePredicateWithCompletion(HealthKit.HKObjectType arg_objectType, Foundation.NSPredicate arg_predicate, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObjectType, Foundation.NSPredicate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteObjectsOfTypePredicateWithCompletion.Value, Native.Library, "deleteObjectsOfType:predicate:withCompletion:"u8), arg_objectType, arg_predicate, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteObjectsOfTypePredicateWithCompletion.Value, Native.Library, "deleteObjectsOfType:predicate:withCompletion:"u8), arg_objectType.Handle, arg_predicate.Handle, arg_completion);
         private static class Cache_ExecuteQuery { internal static nint Value; }
         public void ExecuteQuery(HealthKit.HKQuery arg_query) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExecuteQuery.Value, Native.Library, "executeQuery:"u8), arg_query);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ExecuteQuery.Value, Native.Library, "executeQuery:"u8), arg_query.Handle);
         private static class Cache_StopQuery { internal static nint Value; }
         public void StopQuery(HealthKit.HKQuery arg_query) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopQuery.Value, Native.Library, "stopQuery:"u8), arg_query);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopQuery.Value, Native.Library, "stopQuery:"u8), arg_query.Handle);
         private static class Cache_SplitTotalEnergyStartDateEndDateResultsHandler { internal static nint Value; }
         public void SplitTotalEnergyStartDateEndDateResultsHandler(HealthKit.HKQuantity arg_totalEnergy, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, Foundation.NSDate, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SplitTotalEnergyStartDateEndDateResultsHandler.Value, Native.Library, "splitTotalEnergy:startDate:endDate:resultsHandler:"u8), arg_totalEnergy, arg_startDate, arg_endDate, arg_resultsHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SplitTotalEnergyStartDateEndDateResultsHandler.Value, Native.Library, "splitTotalEnergy:startDate:endDate:resultsHandler:"u8), arg_totalEnergy.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_resultsHandler);
         private static class Cache_DateOfBirthWithError { internal static nint Value; }
         public Foundation.NSDate DateOfBirthWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateOfBirthWithError.Value, Native.Library, "dateOfBirthWithError:"u8), arg_error);
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_DateOfBirthWithError.Value, Native.Library, "dateOfBirthWithError:"u8), arg_error));
         private static class Cache_DateOfBirthComponentsWithError { internal static nint Value; }
         public Foundation.NSDateComponents DateOfBirthComponentsWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, Foundation.NSDateComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateOfBirthComponentsWithError.Value, Native.Library, "dateOfBirthComponentsWithError:"u8), arg_error);
+            new Foundation.NSDateComponents(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_DateOfBirthComponentsWithError.Value, Native.Library, "dateOfBirthComponentsWithError:"u8), arg_error));
         private static class Cache_BiologicalSexWithError { internal static nint Value; }
         public HealthKit.HKBiologicalSexObject BiologicalSexWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, HealthKit.HKBiologicalSexObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BiologicalSexWithError.Value, Native.Library, "biologicalSexWithError:"u8), arg_error);
+            new HealthKit.HKBiologicalSexObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_BiologicalSexWithError.Value, Native.Library, "biologicalSexWithError:"u8), arg_error));
         private static class Cache_BloodTypeWithError { internal static nint Value; }
         public HealthKit.HKBloodTypeObject BloodTypeWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, HealthKit.HKBloodTypeObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BloodTypeWithError.Value, Native.Library, "bloodTypeWithError:"u8), arg_error);
+            new HealthKit.HKBloodTypeObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_BloodTypeWithError.Value, Native.Library, "bloodTypeWithError:"u8), arg_error));
         private static class Cache_FitzpatrickSkinTypeWithError { internal static nint Value; }
         public HealthKit.HKFitzpatrickSkinTypeObject FitzpatrickSkinTypeWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, HealthKit.HKFitzpatrickSkinTypeObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FitzpatrickSkinTypeWithError.Value, Native.Library, "fitzpatrickSkinTypeWithError:"u8), arg_error);
+            new HealthKit.HKFitzpatrickSkinTypeObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_FitzpatrickSkinTypeWithError.Value, Native.Library, "fitzpatrickSkinTypeWithError:"u8), arg_error));
         private static class Cache_WheelchairUseWithError { internal static nint Value; }
         public HealthKit.HKWheelchairUseObject WheelchairUseWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, HealthKit.HKWheelchairUseObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WheelchairUseWithError.Value, Native.Library, "wheelchairUseWithError:"u8), arg_error);
+            new HealthKit.HKWheelchairUseObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_WheelchairUseWithError.Value, Native.Library, "wheelchairUseWithError:"u8), arg_error));
         private static class Cache_ActivityMoveModeWithError { internal static nint Value; }
         public HealthKit.HKActivityMoveModeObject ActivityMoveModeWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, HealthKit.HKActivityMoveModeObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityMoveModeWithError.Value, Native.Library, "activityMoveModeWithError:"u8), arg_error);
+            new HealthKit.HKActivityMoveModeObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ActivityMoveModeWithError.Value, Native.Library, "activityMoveModeWithError:"u8), arg_error));
         private static class Cache_AddSamplesToWorkoutCompletion { internal static nint Value; }
         public void AddSamplesToWorkoutCompletion(Foundation.NSArray arg_samples, HealthKit.HKWorkout arg_workout, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, HealthKit.HKWorkout, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSamplesToWorkoutCompletion.Value, Native.Library, "addSamples:toWorkout:completion:"u8), arg_samples, arg_workout, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSamplesToWorkoutCompletion.Value, Native.Library, "addSamples:toWorkout:completion:"u8), arg_samples.Handle, arg_workout.Handle, arg_completion);
         private static class Cache_PauseWorkoutSession { internal static nint Value; }
         public void PauseWorkoutSession(HealthKit.HKWorkoutSession arg_workoutSession) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PauseWorkoutSession.Value, Native.Library, "pauseWorkoutSession:"u8), arg_workoutSession);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PauseWorkoutSession.Value, Native.Library, "pauseWorkoutSession:"u8), arg_workoutSession.Handle);
         private static class Cache_ResumeWorkoutSession { internal static nint Value; }
         public void ResumeWorkoutSession(HealthKit.HKWorkoutSession arg_workoutSession) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeWorkoutSession.Value, Native.Library, "resumeWorkoutSession:"u8), arg_workoutSession);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResumeWorkoutSession.Value, Native.Library, "resumeWorkoutSession:"u8), arg_workoutSession.Handle);
         private static class Cache_StartWatchAppWithWorkoutConfigurationCompletion { internal static nint Value; }
         public void StartWatchAppWithWorkoutConfigurationCompletion(HealthKit.HKWorkoutConfiguration arg_workoutConfiguration, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutConfiguration, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartWatchAppWithWorkoutConfigurationCompletion.Value, Native.Library, "startWatchAppWithWorkoutConfiguration:completion:"u8), arg_workoutConfiguration, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartWatchAppWithWorkoutConfigurationCompletion.Value, Native.Library, "startWatchAppWithWorkoutConfiguration:completion:"u8), arg_workoutConfiguration.Handle, arg_completion);
         private static class Cache_WorkoutSessionMirroringStartHandler { internal static nint Value; }
         public nint WorkoutSessionMirroringStartHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionMirroringStartHandler.Value, Native.Library, "workoutSessionMirroringStartHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionMirroringStartHandler.Value, Native.Library, "workoutSessionMirroringStartHandler"u8));
         private static class Cache_SetWorkoutSessionMirroringStartHandler { internal static nint Value; }
         public void SetWorkoutSessionMirroringStartHandler(nint arg_workoutSessionMirroringStartHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWorkoutSessionMirroringStartHandler.Value, Native.Library, "setWorkoutSessionMirroringStartHandler:"u8), arg_workoutSessionMirroringStartHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWorkoutSessionMirroringStartHandler.Value, Native.Library, "setWorkoutSessionMirroringStartHandler:"u8), arg_workoutSessionMirroringStartHandler);
         private static class Cache_EnableBackgroundDeliveryForTypeFrequencyWithCompletion { internal static nint Value; }
         public void EnableBackgroundDeliveryForTypeFrequencyWithCompletion(HealthKit.HKObjectType arg_type, HealthKit.HKUpdateFrequency arg_frequency, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObjectType, HealthKit.HKUpdateFrequency, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableBackgroundDeliveryForTypeFrequencyWithCompletion.Value, Native.Library, "enableBackgroundDeliveryForType:frequency:withCompletion:"u8), arg_type, arg_frequency, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnableBackgroundDeliveryForTypeFrequencyWithCompletion.Value, Native.Library, "enableBackgroundDeliveryForType:frequency:withCompletion:"u8), arg_type.Handle, (long)arg_frequency, arg_completion);
         private static class Cache_DisableBackgroundDeliveryForTypeWithCompletion { internal static nint Value; }
         public void DisableBackgroundDeliveryForTypeWithCompletion(HealthKit.HKObjectType arg_type, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObjectType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableBackgroundDeliveryForTypeWithCompletion.Value, Native.Library, "disableBackgroundDeliveryForType:withCompletion:"u8), arg_type, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisableBackgroundDeliveryForTypeWithCompletion.Value, Native.Library, "disableBackgroundDeliveryForType:withCompletion:"u8), arg_type.Handle, arg_completion);
         private static class Cache_DisableAllBackgroundDeliveryWithCompletion { internal static nint Value; }
         public void DisableAllBackgroundDeliveryWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableAllBackgroundDeliveryWithCompletion.Value, Native.Library, "disableAllBackgroundDeliveryWithCompletion:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisableAllBackgroundDeliveryWithCompletion.Value, Native.Library, "disableAllBackgroundDeliveryWithCompletion:"u8), arg_completion);
         private static class Cache_PreferredUnitsForQuantityTypesCompletion { internal static nint Value; }
         public void PreferredUnitsForQuantityTypesCompletion(Foundation.NSSet arg_quantityTypes, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredUnitsForQuantityTypesCompletion.Value, Native.Library, "preferredUnitsForQuantityTypes:completion:"u8), arg_quantityTypes, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PreferredUnitsForQuantityTypesCompletion.Value, Native.Library, "preferredUnitsForQuantityTypes:completion:"u8), arg_quantityTypes.Handle, arg_completion);
         private static class Cache_RecalibrateEstimatesForSampleTypeAtDateCompletion { internal static nint Value; }
         public void RecalibrateEstimatesForSampleTypeAtDateCompletion(HealthKit.HKSampleType arg_sampleType, Foundation.NSDate arg_date, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecalibrateEstimatesForSampleTypeAtDateCompletion.Value, Native.Library, "recalibrateEstimatesForSampleType:atDate:completion:"u8), arg_sampleType, arg_date, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RecalibrateEstimatesForSampleTypeAtDateCompletion.Value, Native.Library, "recalibrateEstimatesForSampleType:atDate:completion:"u8), arg_sampleType.Handle, arg_date.Handle, arg_completion);
         private static class Cache_RelateWorkoutEffortSampleWithWorkoutActivityCompletion { internal static nint Value; }
         public void RelateWorkoutEffortSampleWithWorkoutActivityCompletion(HealthKit.HKSample arg_sample, HealthKit.HKWorkout arg_workout, HealthKit.HKWorkoutActivity arg_activity, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSample, HealthKit.HKWorkout, HealthKit.HKWorkoutActivity, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelateWorkoutEffortSampleWithWorkoutActivityCompletion.Value, Native.Library, "relateWorkoutEffortSample:withWorkout:activity:completion:"u8), arg_sample, arg_workout, arg_activity, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RelateWorkoutEffortSampleWithWorkoutActivityCompletion.Value, Native.Library, "relateWorkoutEffortSample:withWorkout:activity:completion:"u8), arg_sample.Handle, arg_workout.Handle, arg_activity.Handle, arg_completion);
         private static class Cache_UnrelateWorkoutEffortSampleFromWorkoutActivityCompletion { internal static nint Value; }
         public void UnrelateWorkoutEffortSampleFromWorkoutActivityCompletion(HealthKit.HKSample arg_sample, HealthKit.HKWorkout arg_workout, HealthKit.HKWorkoutActivity arg_activity, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSample, HealthKit.HKWorkout, HealthKit.HKWorkoutActivity, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnrelateWorkoutEffortSampleFromWorkoutActivityCompletion.Value, Native.Library, "unrelateWorkoutEffortSample:fromWorkout:activity:completion:"u8), arg_sample, arg_workout, arg_activity, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnrelateWorkoutEffortSampleFromWorkoutActivityCompletion.Value, Native.Library, "unrelateWorkoutEffortSample:fromWorkout:activity:completion:"u8), arg_sample.Handle, arg_workout.Handle, arg_activity.Handle, arg_completion);
     }
     public readonly partial struct HKBiologicalSexObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1539,7 +1539,7 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BiologicalSex { internal static nint Value; }
         public HealthKit.HKBiologicalSex BiologicalSex() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKBiologicalSex>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BiologicalSex.Value, Native.Library, "biologicalSex"u8));
+            (HealthKit.HKBiologicalSex)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BiologicalSex.Value, Native.Library, "biologicalSex"u8));
     }
     public readonly partial struct HKBloodTypeObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1552,7 +1552,7 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BloodType { internal static nint Value; }
         public HealthKit.HKBloodType BloodType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKBloodType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BloodType.Value, Native.Library, "bloodType"u8));
+            (HealthKit.HKBloodType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BloodType.Value, Native.Library, "bloodType"u8));
     }
     public readonly partial struct HKFitzpatrickSkinTypeObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1565,7 +1565,7 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SkinType { internal static nint Value; }
         public HealthKit.HKFitzpatrickSkinType SkinType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKFitzpatrickSkinType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SkinType.Value, Native.Library, "skinType"u8));
+            (HealthKit.HKFitzpatrickSkinType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SkinType.Value, Native.Library, "skinType"u8));
     }
     public readonly partial struct HKWheelchairUseObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1578,7 +1578,7 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_WheelchairUse { internal static nint Value; }
         public HealthKit.HKWheelchairUse WheelchairUse() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWheelchairUse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WheelchairUse.Value, Native.Library, "wheelchairUse"u8));
+            (HealthKit.HKWheelchairUse)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_WheelchairUse.Value, Native.Library, "wheelchairUse"u8));
     }
     public readonly partial struct HKActivityMoveModeObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1591,7 +1591,7 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ActivityMoveMode { internal static nint Value; }
         public HealthKit.HKActivityMoveMode ActivityMoveMode() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKActivityMoveMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityMoveMode.Value, Native.Library, "activityMoveMode"u8));
+            (HealthKit.HKActivityMoveMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ActivityMoveMode.Value, Native.Library, "activityMoveMode"u8));
     }
     public readonly partial struct HKAudiogramSample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1602,13 +1602,13 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_AudiogramSampleWithSensitivityPointsStartDateEndDateMetadata { internal static nint Value; }
         public static HKAudiogramSample AudiogramSampleWithSensitivityPointsStartDateEndDateMetadata(Foundation.NSArray arg_sensitivityPoints, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDate, Foundation.NSDate, Foundation.NSDictionary, HKAudiogramSample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AudiogramSampleWithSensitivityPointsStartDateEndDateMetadata.Value, Native.Library, "audiogramSampleWithSensitivityPoints:startDate:endDate:metadata:"u8), arg_sensitivityPoints, arg_startDate, arg_endDate, arg_metadata);
+            new HKAudiogramSample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AudiogramSampleWithSensitivityPointsStartDateEndDateMetadata.Value, Native.Library, "audiogramSampleWithSensitivityPoints:startDate:endDate:metadata:"u8), arg_sensitivityPoints.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_metadata.Handle));
         private static class Cache_AudiogramSampleWithSensitivityPointsStartDateEndDateDeviceMetadata { internal static nint Value; }
         public static HKAudiogramSample AudiogramSampleWithSensitivityPointsStartDateEndDateDeviceMetadata(Foundation.NSArray arg_sensitivityPoints, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDate, Foundation.NSDate, HealthKit.HKDevice, Foundation.NSDictionary, HKAudiogramSample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AudiogramSampleWithSensitivityPointsStartDateEndDateDeviceMetadata.Value, Native.Library, "audiogramSampleWithSensitivityPoints:startDate:endDate:device:metadata:"u8), arg_sensitivityPoints, arg_startDate, arg_endDate, arg_device, arg_metadata);
+            new HKAudiogramSample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AudiogramSampleWithSensitivityPointsStartDateEndDateDeviceMetadata.Value, Native.Library, "audiogramSampleWithSensitivityPoints:startDate:endDate:device:metadata:"u8), arg_sensitivityPoints.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_SensitivityPoints { internal static nint Value; }
         public Foundation.NSArray SensitivityPoints() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensitivityPoints.Value, Native.Library, "sensitivityPoints"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SensitivityPoints.Value, Native.Library, "sensitivityPoints"u8)));
     }
     public readonly partial struct HKAudiogramSensitivityPoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1620,22 +1620,22 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SensitivityPointWithFrequencyLeftEarSensitivityRightEarSensitivityError { internal static nint Value; }
         public static HKAudiogramSensitivityPoint SensitivityPointWithFrequencyLeftEarSensitivityRightEarSensitivityError(HealthKit.HKQuantity arg_frequency, HealthKit.HKQuantity arg_leftEarSensitivity, HealthKit.HKQuantity arg_rightEarSensitivity, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, Foundation.NSError*, HKAudiogramSensitivityPoint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SensitivityPointWithFrequencyLeftEarSensitivityRightEarSensitivityError.Value, Native.Library, "sensitivityPointWithFrequency:leftEarSensitivity:rightEarSensitivity:error:"u8), arg_frequency, arg_leftEarSensitivity, arg_rightEarSensitivity, arg_error);
+            new HKAudiogramSensitivityPoint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SensitivityPointWithFrequencyLeftEarSensitivityRightEarSensitivityError.Value, Native.Library, "sensitivityPointWithFrequency:leftEarSensitivity:rightEarSensitivity:error:"u8), arg_frequency.Handle, arg_leftEarSensitivity.Handle, arg_rightEarSensitivity.Handle, arg_error));
         private static class Cache_SensitivityPointWithFrequencyTestsError { internal static nint Value; }
         public static HKAudiogramSensitivityPoint SensitivityPointWithFrequencyTestsError(HealthKit.HKQuantity arg_frequency, Foundation.NSArray arg_tests, Foundation.NSError* arg_errorOut) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, Foundation.NSArray, Foundation.NSError*, HKAudiogramSensitivityPoint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SensitivityPointWithFrequencyTestsError.Value, Native.Library, "sensitivityPointWithFrequency:tests:error:"u8), arg_frequency, arg_tests, arg_errorOut);
+            new HKAudiogramSensitivityPoint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SensitivityPointWithFrequencyTestsError.Value, Native.Library, "sensitivityPointWithFrequency:tests:error:"u8), arg_frequency.Handle, arg_tests.Handle, arg_errorOut));
         private static class Cache_Frequency { internal static nint Value; }
         public HealthKit.HKQuantity Frequency() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8)));
         private static class Cache_LeftEarSensitivity { internal static nint Value; }
         public HealthKit.HKQuantity LeftEarSensitivity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftEarSensitivity.Value, Native.Library, "leftEarSensitivity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftEarSensitivity.Value, Native.Library, "leftEarSensitivity"u8)));
         private static class Cache_RightEarSensitivity { internal static nint Value; }
         public HealthKit.HKQuantity RightEarSensitivity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightEarSensitivity.Value, Native.Library, "rightEarSensitivity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightEarSensitivity.Value, Native.Library, "rightEarSensitivity"u8)));
         private static class Cache_Tests { internal static nint Value; }
         public Foundation.NSArray Tests() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tests.Value, Native.Library, "tests"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Tests.Value, Native.Library, "tests"u8)));
     }
     public readonly partial struct HKAudiogramSensitivityTest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1648,22 +1648,22 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSensitivityTypeMaskedSideClampingRangeError { internal static nint Value; }
         public HKAudiogramSensitivityTest InitWithSensitivityTypeMaskedSideClampingRangeError(HealthKit.HKQuantity arg_sensitivity, HealthKit.HKAudiogramConductionType arg_type, bool arg_masked, HealthKit.HKAudiogramSensitivityTestSide arg_side, HealthKit.HKAudiogramSensitivityPointClampingRange arg_clampingRange, Foundation.NSError* arg_errorOut) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, HealthKit.HKAudiogramConductionType, bool, HealthKit.HKAudiogramSensitivityTestSide, HealthKit.HKAudiogramSensitivityPointClampingRange, Foundation.NSError*, HKAudiogramSensitivityTest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSensitivityTypeMaskedSideClampingRangeError.Value, Native.Library, "initWithSensitivity:type:masked:side:clampingRange:error:"u8), arg_sensitivity, arg_type, arg_masked, arg_side, arg_clampingRange, arg_errorOut);
+            new HKAudiogramSensitivityTest(PommeFrameworksDispatch.msg_nint_nint_nint_long_bool_long_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSensitivityTypeMaskedSideClampingRangeError.Value, Native.Library, "initWithSensitivity:type:masked:side:clampingRange:error:"u8), arg_sensitivity.Handle, (long)arg_type, arg_masked, (long)arg_side, arg_clampingRange.Handle, arg_errorOut));
         private static class Cache_Sensitivity { internal static nint Value; }
         public HealthKit.HKQuantity Sensitivity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sensitivity.Value, Native.Library, "sensitivity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sensitivity.Value, Native.Library, "sensitivity"u8)));
         private static class Cache_Type { internal static nint Value; }
         public HealthKit.HKAudiogramConductionType Type() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKAudiogramConductionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (HealthKit.HKAudiogramConductionType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_Masked { internal static nint Value; }
         public bool Masked() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Masked.Value, Native.Library, "masked"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Masked.Value, Native.Library, "masked"u8));
         private static class Cache_Side { internal static nint Value; }
         public HealthKit.HKAudiogramSensitivityTestSide Side() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKAudiogramSensitivityTestSide>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Side.Value, Native.Library, "side"u8));
+            (HealthKit.HKAudiogramSensitivityTestSide)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Side.Value, Native.Library, "side"u8));
         private static class Cache_ClampingRange { internal static nint Value; }
         public HealthKit.HKAudiogramSensitivityPointClampingRange ClampingRange() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKAudiogramSensitivityPointClampingRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClampingRange.Value, Native.Library, "clampingRange"u8));
+            new HealthKit.HKAudiogramSensitivityPointClampingRange(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClampingRange.Value, Native.Library, "clampingRange"u8)));
     }
     public readonly partial struct HKAudiogramSensitivityPointClampingRange(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1676,13 +1676,13 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ClampingRangeWithLowerBoundUpperBoundError { internal static nint Value; }
         public static HKAudiogramSensitivityPointClampingRange ClampingRangeWithLowerBoundUpperBoundError(Foundation.NSNumber arg_lowerBound, Foundation.NSNumber arg_upperBound, Foundation.NSError* arg_errorOut) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSError*, HKAudiogramSensitivityPointClampingRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ClampingRangeWithLowerBoundUpperBoundError.Value, Native.Library, "clampingRangeWithLowerBound:upperBound:error:"u8), arg_lowerBound, arg_upperBound, arg_errorOut);
+            new HKAudiogramSensitivityPointClampingRange(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ClampingRangeWithLowerBoundUpperBoundError.Value, Native.Library, "clampingRangeWithLowerBound:upperBound:error:"u8), arg_lowerBound.Handle, arg_upperBound.Handle, arg_errorOut));
         private static class Cache_LowerBound { internal static nint Value; }
         public HealthKit.HKQuantity LowerBound() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowerBound.Value, Native.Library, "lowerBound"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LowerBound.Value, Native.Library, "lowerBound"u8)));
         private static class Cache_UpperBound { internal static nint Value; }
         public HealthKit.HKQuantity UpperBound() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpperBound.Value, Native.Library, "upperBound"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UpperBound.Value, Native.Library, "upperBound"u8)));
     }
     public readonly partial struct HKCategorySample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1693,19 +1693,19 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_CategorySampleWithTypeValueStartDateEndDateMetadata { internal static nint Value; }
         public static HKCategorySample CategorySampleWithTypeValueStartDateEndDateMetadata(HealthKit.HKCategoryType arg_type, nint arg_value, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCategoryType, nint, Foundation.NSDate, Foundation.NSDate, Foundation.NSDictionary, HKCategorySample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategorySampleWithTypeValueStartDateEndDateMetadata.Value, Native.Library, "categorySampleWithType:value:startDate:endDate:metadata:"u8), arg_type, arg_value, arg_startDate, arg_endDate, arg_metadata);
+            new HKCategorySample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategorySampleWithTypeValueStartDateEndDateMetadata.Value, Native.Library, "categorySampleWithType:value:startDate:endDate:metadata:"u8), arg_type.Handle, arg_value, arg_startDate.Handle, arg_endDate.Handle, arg_metadata.Handle));
         private static class Cache_CategorySampleWithTypeValueStartDateEndDate { internal static nint Value; }
         public static HKCategorySample CategorySampleWithTypeValueStartDateEndDate(HealthKit.HKCategoryType arg_type, nint arg_value, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCategoryType, nint, Foundation.NSDate, Foundation.NSDate, HKCategorySample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategorySampleWithTypeValueStartDateEndDate.Value, Native.Library, "categorySampleWithType:value:startDate:endDate:"u8), arg_type, arg_value, arg_startDate, arg_endDate);
+            new HKCategorySample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategorySampleWithTypeValueStartDateEndDate.Value, Native.Library, "categorySampleWithType:value:startDate:endDate:"u8), arg_type.Handle, arg_value, arg_startDate.Handle, arg_endDate.Handle));
         private static class Cache_CategorySampleWithTypeValueStartDateEndDateDeviceMetadata { internal static nint Value; }
         public static HKCategorySample CategorySampleWithTypeValueStartDateEndDateDeviceMetadata(HealthKit.HKCategoryType arg_type, nint arg_value, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCategoryType, nint, Foundation.NSDate, Foundation.NSDate, HealthKit.HKDevice, Foundation.NSDictionary, HKCategorySample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategorySampleWithTypeValueStartDateEndDateDeviceMetadata.Value, Native.Library, "categorySampleWithType:value:startDate:endDate:device:metadata:"u8), arg_type, arg_value, arg_startDate, arg_endDate, arg_device, arg_metadata);
+            new HKCategorySample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategorySampleWithTypeValueStartDateEndDateDeviceMetadata.Value, Native.Library, "categorySampleWithType:value:startDate:endDate:device:metadata:"u8), arg_type.Handle, arg_value, arg_startDate.Handle, arg_endDate.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_CategoryType { internal static nint Value; }
         public HealthKit.HKCategoryType CategoryType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCategoryType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryType.Value, Native.Library, "categoryType"u8));
+            new HealthKit.HKCategoryType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CategoryType.Value, Native.Library, "categoryType"u8)));
         private static class Cache_Value { internal static nint Value; }
         public nint Value() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
     }
     public readonly partial struct HKDocumentSample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1716,7 +1716,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_DocumentType { internal static nint Value; }
         public HealthKit.HKDocumentType DocumentType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKDocumentType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentType.Value, Native.Library, "documentType"u8));
+            new HealthKit.HKDocumentType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DocumentType.Value, Native.Library, "documentType"u8)));
     }
     public readonly partial struct HKCDADocumentSample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1727,10 +1727,10 @@ public static unsafe partial class HealthKit
         public HealthKit.HKDocumentSample AsHKDocumentSample => new(Handle);
         private static class Cache_CDADocumentSampleWithDataStartDateEndDateMetadataValidationError { internal static nint Value; }
         public static HKCDADocumentSample CDADocumentSampleWithDataStartDateEndDateMetadataValidationError(Foundation.NSData arg_documentData, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSDictionary arg_metadata, Foundation.NSError* arg_validationError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSDate, Foundation.NSDate, Foundation.NSDictionary, Foundation.NSError*, HKCDADocumentSample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CDADocumentSampleWithDataStartDateEndDateMetadataValidationError.Value, Native.Library, "CDADocumentSampleWithData:startDate:endDate:metadata:validationError:"u8), arg_documentData, arg_startDate, arg_endDate, arg_metadata, arg_validationError);
+            new HKCDADocumentSample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CDADocumentSampleWithDataStartDateEndDateMetadataValidationError.Value, Native.Library, "CDADocumentSampleWithData:startDate:endDate:metadata:validationError:"u8), arg_documentData.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_metadata.Handle, arg_validationError));
         private static class Cache_Document { internal static nint Value; }
         public HealthKit.HKCDADocument Document() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCDADocument>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Document.Value, Native.Library, "document"u8));
+            new HealthKit.HKCDADocument(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Document.Value, Native.Library, "document"u8)));
     }
     public readonly partial struct HKCDADocument(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1741,19 +1741,19 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DocumentData { internal static nint Value; }
         public Foundation.NSData DocumentData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentData.Value, Native.Library, "documentData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DocumentData.Value, Native.Library, "documentData"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_PatientName { internal static nint Value; }
         public Foundation.NSString PatientName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PatientName.Value, Native.Library, "patientName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PatientName.Value, Native.Library, "patientName"u8)));
         private static class Cache_AuthorName { internal static nint Value; }
         public Foundation.NSString AuthorName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorName.Value, Native.Library, "authorName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AuthorName.Value, Native.Library, "authorName"u8)));
         private static class Cache_CustodianName { internal static nint Value; }
         public Foundation.NSString CustodianName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustodianName.Value, Native.Library, "custodianName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CustodianName.Value, Native.Library, "custodianName"u8)));
     }
     public readonly partial struct HKClinicalCoding(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1766,16 +1766,16 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSystemVersionCode { internal static nint Value; }
         public HKClinicalCoding InitWithSystemVersionCode(Foundation.NSString arg_system, Foundation.NSString arg_version, Foundation.NSString arg_code) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, HKClinicalCoding>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSystemVersionCode.Value, Native.Library, "initWithSystem:version:code:"u8), arg_system, arg_version, arg_code);
+            new HKClinicalCoding(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSystemVersionCode.Value, Native.Library, "initWithSystem:version:code:"u8), arg_system.Handle, arg_version.Handle, arg_code.Handle));
         private static class Cache_System { internal static nint Value; }
         public Foundation.NSString System() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_System.Value, Native.Library, "system"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_System.Value, Native.Library, "system"u8)));
         private static class Cache_Version { internal static nint Value; }
         public Foundation.NSString Version() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8)));
         private static class Cache_Code { internal static nint Value; }
         public Foundation.NSString Code() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Code.Value, Native.Library, "code"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Code.Value, Native.Library, "code"u8)));
     }
     public readonly partial struct HKClinicalRecord(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1788,13 +1788,13 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ClinicalType { internal static nint Value; }
         public HealthKit.HKClinicalType ClinicalType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKClinicalType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClinicalType.Value, Native.Library, "clinicalType"u8));
+            new HealthKit.HKClinicalType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClinicalType.Value, Native.Library, "clinicalType"u8)));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
         private static class Cache_FHIRResource { internal static nint Value; }
         public HealthKit.HKFHIRResource FHIRResource() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKFHIRResource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FHIRResource.Value, Native.Library, "FHIRResource"u8));
+            new HealthKit.HKFHIRResource(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FHIRResource.Value, Native.Library, "FHIRResource"u8)));
     }
     public readonly partial struct HKClinicalType(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1813,16 +1813,16 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Sphere { internal static nint Value; }
         public HealthKit.HKQuantity Sphere() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sphere.Value, Native.Library, "sphere"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sphere.Value, Native.Library, "sphere"u8)));
         private static class Cache_Cylinder { internal static nint Value; }
         public HealthKit.HKQuantity Cylinder() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cylinder.Value, Native.Library, "cylinder"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Cylinder.Value, Native.Library, "cylinder"u8)));
         private static class Cache_Axis { internal static nint Value; }
         public HealthKit.HKQuantity Axis() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Axis.Value, Native.Library, "axis"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Axis.Value, Native.Library, "axis"u8)));
         private static class Cache_AddPower { internal static nint Value; }
         public HealthKit.HKQuantity AddPower() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddPower.Value, Native.Library, "addPower"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AddPower.Value, Native.Library, "addPower"u8)));
     }
     public readonly partial struct HKContactsLensSpecification(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1835,13 +1835,13 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSphereCylinderAxisAddPowerBaseCurveDiameter { internal static nint Value; }
         public HKContactsLensSpecification InitWithSphereCylinderAxisAddPowerBaseCurveDiameter(HealthKit.HKQuantity arg_sphere, HealthKit.HKQuantity arg_cylinder, HealthKit.HKQuantity arg_axis, HealthKit.HKQuantity arg_addPower, HealthKit.HKQuantity arg_baseCurve, HealthKit.HKQuantity arg_diameter) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HKContactsLensSpecification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSphereCylinderAxisAddPowerBaseCurveDiameter.Value, Native.Library, "initWithSphere:cylinder:axis:addPower:baseCurve:diameter:"u8), arg_sphere, arg_cylinder, arg_axis, arg_addPower, arg_baseCurve, arg_diameter);
+            new HKContactsLensSpecification(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSphereCylinderAxisAddPowerBaseCurveDiameter.Value, Native.Library, "initWithSphere:cylinder:axis:addPower:baseCurve:diameter:"u8), arg_sphere.Handle, arg_cylinder.Handle, arg_axis.Handle, arg_addPower.Handle, arg_baseCurve.Handle, arg_diameter.Handle));
         private static class Cache_BaseCurve { internal static nint Value; }
         public HealthKit.HKQuantity BaseCurve() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseCurve.Value, Native.Library, "baseCurve"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BaseCurve.Value, Native.Library, "baseCurve"u8)));
         private static class Cache_Diameter { internal static nint Value; }
         public HealthKit.HKQuantity Diameter() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Diameter.Value, Native.Library, "diameter"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Diameter.Value, Native.Library, "diameter"u8)));
     }
     public readonly partial struct HKVisionPrescription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1854,16 +1854,16 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PrescriptionWithTypeDateIssuedExpirationDateDeviceMetadata { internal static nint Value; }
         public static HKVisionPrescription PrescriptionWithTypeDateIssuedExpirationDateDeviceMetadata(HealthKit.HKVisionPrescriptionType arg_type, Foundation.NSDate arg_dateIssued, Foundation.NSDate arg_expirationDate, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKVisionPrescriptionType, Foundation.NSDate, Foundation.NSDate, HealthKit.HKDevice, Foundation.NSDictionary, HKVisionPrescription>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrescriptionWithTypeDateIssuedExpirationDateDeviceMetadata.Value, Native.Library, "prescriptionWithType:dateIssued:expirationDate:device:metadata:"u8), arg_type, arg_dateIssued, arg_expirationDate, arg_device, arg_metadata);
+            new HKVisionPrescription(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrescriptionWithTypeDateIssuedExpirationDateDeviceMetadata.Value, Native.Library, "prescriptionWithType:dateIssued:expirationDate:device:metadata:"u8), (ulong)arg_type, arg_dateIssued.Handle, arg_expirationDate.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_PrescriptionType { internal static nint Value; }
         public HealthKit.HKVisionPrescriptionType PrescriptionType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKVisionPrescriptionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrescriptionType.Value, Native.Library, "prescriptionType"u8));
+            (HealthKit.HKVisionPrescriptionType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_PrescriptionType.Value, Native.Library, "prescriptionType"u8));
         private static class Cache_DateIssued { internal static nint Value; }
         public Foundation.NSDate DateIssued() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateIssued.Value, Native.Library, "dateIssued"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DateIssued.Value, Native.Library, "dateIssued"u8)));
         private static class Cache_ExpirationDate { internal static nint Value; }
         public Foundation.NSDate ExpirationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExpirationDate.Value, Native.Library, "expirationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExpirationDate.Value, Native.Library, "expirationDate"u8)));
     }
     public readonly partial struct HKContactsPrescription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1876,16 +1876,16 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PrescriptionWithRightEyeSpecificationLeftEyeSpecificationBrandDateIssuedExpirationDateDeviceMetadata { internal static nint Value; }
         public static HKContactsPrescription PrescriptionWithRightEyeSpecificationLeftEyeSpecificationBrandDateIssuedExpirationDateDeviceMetadata(HealthKit.HKContactsLensSpecification arg_rightEyeSpecification, HealthKit.HKContactsLensSpecification arg_leftEyeSpecification, Foundation.NSString arg_brand, Foundation.NSDate arg_dateIssued, Foundation.NSDate arg_expirationDate, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKContactsLensSpecification, HealthKit.HKContactsLensSpecification, Foundation.NSString, Foundation.NSDate, Foundation.NSDate, HealthKit.HKDevice, Foundation.NSDictionary, HKContactsPrescription>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrescriptionWithRightEyeSpecificationLeftEyeSpecificationBrandDateIssuedExpirationDateDeviceMetadata.Value, Native.Library, "prescriptionWithRightEyeSpecification:leftEyeSpecification:brand:dateIssued:expirationDate:device:metadata:"u8), arg_rightEyeSpecification, arg_leftEyeSpecification, arg_brand, arg_dateIssued, arg_expirationDate, arg_device, arg_metadata);
+            new HKContactsPrescription(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrescriptionWithRightEyeSpecificationLeftEyeSpecificationBrandDateIssuedExpirationDateDeviceMetadata.Value, Native.Library, "prescriptionWithRightEyeSpecification:leftEyeSpecification:brand:dateIssued:expirationDate:device:metadata:"u8), arg_rightEyeSpecification.Handle, arg_leftEyeSpecification.Handle, arg_brand.Handle, arg_dateIssued.Handle, arg_expirationDate.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_RightEye { internal static nint Value; }
         public HealthKit.HKContactsLensSpecification RightEye() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKContactsLensSpecification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightEye.Value, Native.Library, "rightEye"u8));
+            new HealthKit.HKContactsLensSpecification(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightEye.Value, Native.Library, "rightEye"u8)));
         private static class Cache_LeftEye { internal static nint Value; }
         public HealthKit.HKContactsLensSpecification LeftEye() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKContactsLensSpecification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftEye.Value, Native.Library, "leftEye"u8));
+            new HealthKit.HKContactsLensSpecification(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftEye.Value, Native.Library, "leftEye"u8)));
         private static class Cache_Brand { internal static nint Value; }
         public Foundation.NSString Brand() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Brand.Value, Native.Library, "brand"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Brand.Value, Native.Library, "brand"u8)));
     }
     public readonly partial struct HKCorrelation(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1896,22 +1896,22 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_CorrelationWithTypeStartDateEndDateObjects { internal static nint Value; }
         public static HKCorrelation CorrelationWithTypeStartDateEndDateObjects(HealthKit.HKCorrelationType arg_correlationType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSSet arg_objects) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCorrelationType, Foundation.NSDate, Foundation.NSDate, Foundation.NSSet, HKCorrelation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CorrelationWithTypeStartDateEndDateObjects.Value, Native.Library, "correlationWithType:startDate:endDate:objects:"u8), arg_correlationType, arg_startDate, arg_endDate, arg_objects);
+            new HKCorrelation(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CorrelationWithTypeStartDateEndDateObjects.Value, Native.Library, "correlationWithType:startDate:endDate:objects:"u8), arg_correlationType.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_objects.Handle));
         private static class Cache_CorrelationWithTypeStartDateEndDateObjectsMetadata { internal static nint Value; }
         public static HKCorrelation CorrelationWithTypeStartDateEndDateObjectsMetadata(HealthKit.HKCorrelationType arg_correlationType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSSet arg_objects, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCorrelationType, Foundation.NSDate, Foundation.NSDate, Foundation.NSSet, Foundation.NSDictionary, HKCorrelation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CorrelationWithTypeStartDateEndDateObjectsMetadata.Value, Native.Library, "correlationWithType:startDate:endDate:objects:metadata:"u8), arg_correlationType, arg_startDate, arg_endDate, arg_objects, arg_metadata);
+            new HKCorrelation(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CorrelationWithTypeStartDateEndDateObjectsMetadata.Value, Native.Library, "correlationWithType:startDate:endDate:objects:metadata:"u8), arg_correlationType.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_objects.Handle, arg_metadata.Handle));
         private static class Cache_CorrelationWithTypeStartDateEndDateObjectsDeviceMetadata { internal static nint Value; }
         public static HKCorrelation CorrelationWithTypeStartDateEndDateObjectsDeviceMetadata(HealthKit.HKCorrelationType arg_correlationType, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSSet arg_objects, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCorrelationType, Foundation.NSDate, Foundation.NSDate, Foundation.NSSet, HealthKit.HKDevice, Foundation.NSDictionary, HKCorrelation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CorrelationWithTypeStartDateEndDateObjectsDeviceMetadata.Value, Native.Library, "correlationWithType:startDate:endDate:objects:device:metadata:"u8), arg_correlationType, arg_startDate, arg_endDate, arg_objects, arg_device, arg_metadata);
+            new HKCorrelation(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CorrelationWithTypeStartDateEndDateObjectsDeviceMetadata.Value, Native.Library, "correlationWithType:startDate:endDate:objects:device:metadata:"u8), arg_correlationType.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_objects.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_ObjectsForType { internal static nint Value; }
         public Foundation.NSSet ObjectsForType(HealthKit.HKObjectType arg_objectType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKObjectType, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectsForType.Value, Native.Library, "objectsForType:"u8), arg_objectType);
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectsForType.Value, Native.Library, "objectsForType:"u8), arg_objectType.Handle));
         private static class Cache_CorrelationType { internal static nint Value; }
         public HealthKit.HKCorrelationType CorrelationType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCorrelationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CorrelationType.Value, Native.Library, "correlationType"u8));
+            new HealthKit.HKCorrelationType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CorrelationType.Value, Native.Library, "correlationType"u8)));
         private static class Cache_Objects { internal static nint Value; }
         public Foundation.NSSet Objects() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Objects.Value, Native.Library, "objects"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Objects.Value, Native.Library, "objects"u8)));
     }
     public readonly partial struct HKCorrelationQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1922,13 +1922,13 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithTypePredicateSamplePredicatesCompletion { internal static nint Value; }
         public HKCorrelationQuery InitWithTypePredicateSamplePredicatesCompletion(HealthKit.HKCorrelationType arg_correlationType, Foundation.NSPredicate arg_predicate, Foundation.NSDictionary arg_samplePredicates, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCorrelationType, Foundation.NSPredicate, Foundation.NSDictionary, nint, HKCorrelationQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypePredicateSamplePredicatesCompletion.Value, Native.Library, "initWithType:predicate:samplePredicates:completion:"u8), arg_correlationType, arg_predicate, arg_samplePredicates, arg_completion);
+            new HKCorrelationQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypePredicateSamplePredicatesCompletion.Value, Native.Library, "initWithType:predicate:samplePredicates:completion:"u8), arg_correlationType.Handle, arg_predicate.Handle, arg_samplePredicates.Handle, arg_completion));
         private static class Cache_CorrelationType { internal static nint Value; }
         public HealthKit.HKCorrelationType CorrelationType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKCorrelationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CorrelationType.Value, Native.Library, "correlationType"u8));
+            new HealthKit.HKCorrelationType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CorrelationType.Value, Native.Library, "correlationType"u8)));
         private static class Cache_SamplePredicates { internal static nint Value; }
         public Foundation.NSDictionary SamplePredicates() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SamplePredicates.Value, Native.Library, "samplePredicates"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SamplePredicates.Value, Native.Library, "samplePredicates"u8)));
     }
     public readonly partial struct HKQuantitySample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1939,22 +1939,22 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_QuantitySampleWithTypeQuantityStartDateEndDate { internal static nint Value; }
         public static HKQuantitySample QuantitySampleWithTypeQuantityStartDateEndDate(HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_quantity, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSDate, Foundation.NSDate, HKQuantitySample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantitySampleWithTypeQuantityStartDateEndDate.Value, Native.Library, "quantitySampleWithType:quantity:startDate:endDate:"u8), arg_quantityType, arg_quantity, arg_startDate, arg_endDate);
+            new HKQuantitySample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantitySampleWithTypeQuantityStartDateEndDate.Value, Native.Library, "quantitySampleWithType:quantity:startDate:endDate:"u8), arg_quantityType.Handle, arg_quantity.Handle, arg_startDate.Handle, arg_endDate.Handle));
         private static class Cache_QuantitySampleWithTypeQuantityStartDateEndDateMetadata { internal static nint Value; }
         public static HKQuantitySample QuantitySampleWithTypeQuantityStartDateEndDateMetadata(HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_quantity, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSDate, Foundation.NSDate, Foundation.NSDictionary, HKQuantitySample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantitySampleWithTypeQuantityStartDateEndDateMetadata.Value, Native.Library, "quantitySampleWithType:quantity:startDate:endDate:metadata:"u8), arg_quantityType, arg_quantity, arg_startDate, arg_endDate, arg_metadata);
+            new HKQuantitySample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantitySampleWithTypeQuantityStartDateEndDateMetadata.Value, Native.Library, "quantitySampleWithType:quantity:startDate:endDate:metadata:"u8), arg_quantityType.Handle, arg_quantity.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_metadata.Handle));
         private static class Cache_QuantitySampleWithTypeQuantityStartDateEndDateDeviceMetadata { internal static nint Value; }
         public static HKQuantitySample QuantitySampleWithTypeQuantityStartDateEndDateDeviceMetadata(HealthKit.HKQuantityType arg_quantityType, HealthKit.HKQuantity arg_quantity, Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, HealthKit.HKQuantity, Foundation.NSDate, Foundation.NSDate, HealthKit.HKDevice, Foundation.NSDictionary, HKQuantitySample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantitySampleWithTypeQuantityStartDateEndDateDeviceMetadata.Value, Native.Library, "quantitySampleWithType:quantity:startDate:endDate:device:metadata:"u8), arg_quantityType, arg_quantity, arg_startDate, arg_endDate, arg_device, arg_metadata);
+            new HKQuantitySample(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuantitySampleWithTypeQuantityStartDateEndDateDeviceMetadata.Value, Native.Library, "quantitySampleWithType:quantity:startDate:endDate:device:metadata:"u8), arg_quantityType.Handle, arg_quantity.Handle, arg_startDate.Handle, arg_endDate.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_QuantityType { internal static nint Value; }
         public HealthKit.HKQuantityType QuantityType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuantityType.Value, Native.Library, "quantityType"u8));
+            new HealthKit.HKQuantityType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_QuantityType.Value, Native.Library, "quantityType"u8)));
         private static class Cache_Quantity { internal static nint Value; }
         public HealthKit.HKQuantity Quantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Quantity.Value, Native.Library, "quantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Quantity.Value, Native.Library, "quantity"u8)));
         private static class Cache_Count { internal static nint Value; }
         public nint Count() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
     }
     public readonly partial struct HKCumulativeQuantitySample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1965,7 +1965,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuantitySample AsHKQuantitySample => new(Handle);
         private static class Cache_SumQuantity { internal static nint Value; }
         public HealthKit.HKQuantity SumQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SumQuantity.Value, Native.Library, "sumQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SumQuantity.Value, Native.Library, "sumQuantity"u8)));
     }
     public readonly partial struct HKCumulativeQuantitySeriesSample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1976,7 +1976,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKCumulativeQuantitySample AsHKCumulativeQuantitySample => new(Handle);
         private static class Cache_Sum { internal static nint Value; }
         public HealthKit.HKQuantity Sum() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sum.Value, Native.Library, "sum"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sum.Value, Native.Library, "sum"u8)));
     }
     public readonly partial struct HKDiscreteQuantitySample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1987,19 +1987,19 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuantitySample AsHKQuantitySample => new(Handle);
         private static class Cache_MinimumQuantity { internal static nint Value; }
         public HealthKit.HKQuantity MinimumQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumQuantity.Value, Native.Library, "minimumQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinimumQuantity.Value, Native.Library, "minimumQuantity"u8)));
         private static class Cache_AverageQuantity { internal static nint Value; }
         public HealthKit.HKQuantity AverageQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AverageQuantity.Value, Native.Library, "averageQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AverageQuantity.Value, Native.Library, "averageQuantity"u8)));
         private static class Cache_MaximumQuantity { internal static nint Value; }
         public HealthKit.HKQuantity MaximumQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumQuantity.Value, Native.Library, "maximumQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumQuantity.Value, Native.Library, "maximumQuantity"u8)));
         private static class Cache_MostRecentQuantity { internal static nint Value; }
         public HealthKit.HKQuantity MostRecentQuantity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantity.Value, Native.Library, "mostRecentQuantity"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantity.Value, Native.Library, "mostRecentQuantity"u8)));
         private static class Cache_MostRecentQuantityDateInterval { internal static nint Value; }
         public Foundation.NSDateInterval MostRecentQuantityDateInterval() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateInterval>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantityDateInterval.Value, Native.Library, "mostRecentQuantityDateInterval"u8));
+            new Foundation.NSDateInterval(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MostRecentQuantityDateInterval.Value, Native.Library, "mostRecentQuantityDateInterval"u8)));
     }
     public readonly partial struct HKDocumentQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2010,16 +2010,16 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithDocumentTypePredicateLimitSortDescriptorsIncludeDocumentDataResultsHandler { internal static nint Value; }
         public HKDocumentQuery InitWithDocumentTypePredicateLimitSortDescriptorsIncludeDocumentDataResultsHandler(HealthKit.HKDocumentType arg_documentType, Foundation.NSPredicate arg_predicate, nuint arg_limit, Foundation.NSArray arg_sortDescriptors, bool arg_includeDocumentData, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKDocumentType, Foundation.NSPredicate, nuint, Foundation.NSArray, bool, nint, HKDocumentQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDocumentTypePredicateLimitSortDescriptorsIncludeDocumentDataResultsHandler.Value, Native.Library, "initWithDocumentType:predicate:limit:sortDescriptors:includeDocumentData:resultsHandler:"u8), arg_documentType, arg_predicate, arg_limit, arg_sortDescriptors, arg_includeDocumentData, arg_resultsHandler);
+            new HKDocumentQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_nint_bool_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDocumentTypePredicateLimitSortDescriptorsIncludeDocumentDataResultsHandler.Value, Native.Library, "initWithDocumentType:predicate:limit:sortDescriptors:includeDocumentData:resultsHandler:"u8), arg_documentType.Handle, arg_predicate.Handle, arg_limit, arg_sortDescriptors.Handle, arg_includeDocumentData, arg_resultsHandler));
         private static class Cache_Limit { internal static nint Value; }
         public nuint Limit() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Limit.Value, Native.Library, "limit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Limit.Value, Native.Library, "limit"u8));
         private static class Cache_SortDescriptors { internal static nint Value; }
         public Foundation.NSArray SortDescriptors() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SortDescriptors.Value, Native.Library, "sortDescriptors"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SortDescriptors.Value, Native.Library, "sortDescriptors"u8)));
         private static class Cache_IncludeDocumentData { internal static nint Value; }
         public bool IncludeDocumentData() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncludeDocumentData.Value, Native.Library, "includeDocumentData"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IncludeDocumentData.Value, Native.Library, "includeDocumentData"u8));
     }
     public readonly partial struct HKElectrocardiogramVoltageMeasurement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2031,10 +2031,10 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_QuantityForLead { internal static nint Value; }
         public HealthKit.HKQuantity QuantityForLead(HealthKit.HKElectrocardiogramLead arg_lead) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKElectrocardiogramLead, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuantityForLead.Value, Native.Library, "quantityForLead:"u8), arg_lead);
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_QuantityForLead.Value, Native.Library, "quantityForLead:"u8), (long)arg_lead));
         private static class Cache_TimeSinceSampleStart { internal static nint Value; }
         public double TimeSinceSampleStart() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeSinceSampleStart.Value, Native.Library, "timeSinceSampleStart"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimeSinceSampleStart.Value, Native.Library, "timeSinceSampleStart"u8));
     }
     public readonly partial struct HKElectrocardiogramQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2045,7 +2045,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithElectrocardiogramDataHandler { internal static nint Value; }
         public HKElectrocardiogramQuery InitWithElectrocardiogramDataHandler(HealthKit.HKElectrocardiogram arg_electrocardiogram, nint arg_dataHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKElectrocardiogram, nint, HKElectrocardiogramQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithElectrocardiogramDataHandler.Value, Native.Library, "initWithElectrocardiogram:dataHandler:"u8), arg_electrocardiogram, arg_dataHandler);
+            new HKElectrocardiogramQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithElectrocardiogramDataHandler.Value, Native.Library, "initWithElectrocardiogram:dataHandler:"u8), arg_electrocardiogram.Handle, arg_dataHandler));
     }
     public readonly partial struct HKScoredAssessment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2058,7 +2058,7 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Score { internal static nint Value; }
         public nint Score() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Score.Value, Native.Library, "score"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Score.Value, Native.Library, "score"u8));
     }
     public readonly partial struct HKGAD7Assessment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2069,16 +2069,16 @@ public static unsafe partial class HealthKit
         public HealthKit.HKScoredAssessment AsHKScoredAssessment => new(Handle);
         private static class Cache_AssessmentWithDateAnswers { internal static nint Value; }
         public static HKGAD7Assessment AssessmentWithDateAnswers(Foundation.NSDate arg_date, Foundation.NSArray arg_answers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSArray, HKGAD7Assessment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssessmentWithDateAnswers.Value, Native.Library, "assessmentWithDate:answers:"u8), arg_date, arg_answers);
+            new HKGAD7Assessment(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssessmentWithDateAnswers.Value, Native.Library, "assessmentWithDate:answers:"u8), arg_date.Handle, arg_answers.Handle));
         private static class Cache_AssessmentWithDateAnswersMetadata { internal static nint Value; }
         public static HKGAD7Assessment AssessmentWithDateAnswersMetadata(Foundation.NSDate arg_date, Foundation.NSArray arg_answers, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSArray, Foundation.NSDictionary, HKGAD7Assessment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssessmentWithDateAnswersMetadata.Value, Native.Library, "assessmentWithDate:answers:metadata:"u8), arg_date, arg_answers, arg_metadata);
+            new HKGAD7Assessment(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssessmentWithDateAnswersMetadata.Value, Native.Library, "assessmentWithDate:answers:metadata:"u8), arg_date.Handle, arg_answers.Handle, arg_metadata.Handle));
         private static class Cache_Answers { internal static nint Value; }
         public Foundation.NSArray Answers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Answers.Value, Native.Library, "answers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Answers.Value, Native.Library, "answers"u8)));
         private static class Cache_Risk { internal static nint Value; }
         public HealthKit.HKGAD7AssessmentRisk Risk() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKGAD7AssessmentRisk>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Risk.Value, Native.Library, "risk"u8));
+            (HealthKit.HKGAD7AssessmentRisk)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Risk.Value, Native.Library, "risk"u8));
     }
     public readonly partial struct HKGlassesLensSpecification(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2091,19 +2091,19 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSphereCylinderAxisAddPowerVertexDistancePrismFarPupillaryDistanceNearPupillaryDistance { internal static nint Value; }
         public HKGlassesLensSpecification InitWithSphereCylinderAxisAddPowerVertexDistancePrismFarPupillaryDistanceNearPupillaryDistance(HealthKit.HKQuantity arg_sphere, HealthKit.HKQuantity arg_cylinder, HealthKit.HKQuantity arg_axis, HealthKit.HKQuantity arg_addPower, HealthKit.HKQuantity arg_vertexDistance, HealthKit.HKVisionPrism arg_prism, HealthKit.HKQuantity arg_farPupillaryDistance, HealthKit.HKQuantity arg_nearPupillaryDistance) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKVisionPrism, HealthKit.HKQuantity, HealthKit.HKQuantity, HKGlassesLensSpecification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSphereCylinderAxisAddPowerVertexDistancePrismFarPupillaryDistanceNearPupillaryDistance.Value, Native.Library, "initWithSphere:cylinder:axis:addPower:vertexDistance:prism:farPupillaryDistance:nearPupillaryDistance:"u8), arg_sphere, arg_cylinder, arg_axis, arg_addPower, arg_vertexDistance, arg_prism, arg_farPupillaryDistance, arg_nearPupillaryDistance);
+            new HKGlassesLensSpecification(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSphereCylinderAxisAddPowerVertexDistancePrismFarPupillaryDistanceNearPupillaryDistance.Value, Native.Library, "initWithSphere:cylinder:axis:addPower:vertexDistance:prism:farPupillaryDistance:nearPupillaryDistance:"u8), arg_sphere.Handle, arg_cylinder.Handle, arg_axis.Handle, arg_addPower.Handle, arg_vertexDistance.Handle, arg_prism.Handle, arg_farPupillaryDistance.Handle, arg_nearPupillaryDistance.Handle));
         private static class Cache_VertexDistance { internal static nint Value; }
         public HealthKit.HKQuantity VertexDistance() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VertexDistance.Value, Native.Library, "vertexDistance"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VertexDistance.Value, Native.Library, "vertexDistance"u8)));
         private static class Cache_Prism { internal static nint Value; }
         public HealthKit.HKVisionPrism Prism() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKVisionPrism>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Prism.Value, Native.Library, "prism"u8));
+            new HealthKit.HKVisionPrism(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Prism.Value, Native.Library, "prism"u8)));
         private static class Cache_FarPupillaryDistance { internal static nint Value; }
         public HealthKit.HKQuantity FarPupillaryDistance() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FarPupillaryDistance.Value, Native.Library, "farPupillaryDistance"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FarPupillaryDistance.Value, Native.Library, "farPupillaryDistance"u8)));
         private static class Cache_NearPupillaryDistance { internal static nint Value; }
         public HealthKit.HKQuantity NearPupillaryDistance() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NearPupillaryDistance.Value, Native.Library, "nearPupillaryDistance"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NearPupillaryDistance.Value, Native.Library, "nearPupillaryDistance"u8)));
     }
     public readonly partial struct HKVisionPrism(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2116,31 +2116,31 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithAmountAngleEye { internal static nint Value; }
         public HKVisionPrism InitWithAmountAngleEye(HealthKit.HKQuantity arg_amount, HealthKit.HKQuantity arg_angle, HealthKit.HKVisionEye arg_eye) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, HealthKit.HKQuantity, HealthKit.HKVisionEye, HKVisionPrism>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAmountAngleEye.Value, Native.Library, "initWithAmount:angle:eye:"u8), arg_amount, arg_angle, arg_eye);
+            new HKVisionPrism(PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAmountAngleEye.Value, Native.Library, "initWithAmount:angle:eye:"u8), arg_amount.Handle, arg_angle.Handle, (long)arg_eye));
         private static class Cache_InitWithVerticalAmountVerticalBaseHorizontalAmountHorizontalBaseEye { internal static nint Value; }
         public HKVisionPrism InitWithVerticalAmountVerticalBaseHorizontalAmountHorizontalBaseEye(HealthKit.HKQuantity arg_verticalAmount, HealthKit.HKPrismBase arg_verticalBase, HealthKit.HKQuantity arg_horizontalAmount, HealthKit.HKPrismBase arg_horizontalBase, HealthKit.HKVisionEye arg_eye) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, HealthKit.HKPrismBase, HealthKit.HKQuantity, HealthKit.HKPrismBase, HealthKit.HKVisionEye, HKVisionPrism>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVerticalAmountVerticalBaseHorizontalAmountHorizontalBaseEye.Value, Native.Library, "initWithVerticalAmount:verticalBase:horizontalAmount:horizontalBase:eye:"u8), arg_verticalAmount, arg_verticalBase, arg_horizontalAmount, arg_horizontalBase, arg_eye);
+            new HKVisionPrism(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithVerticalAmountVerticalBaseHorizontalAmountHorizontalBaseEye.Value, Native.Library, "initWithVerticalAmount:verticalBase:horizontalAmount:horizontalBase:eye:"u8), arg_verticalAmount.Handle, (long)arg_verticalBase, arg_horizontalAmount.Handle, (long)arg_horizontalBase, (long)arg_eye));
         private static class Cache_Amount { internal static nint Value; }
         public HealthKit.HKQuantity Amount() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Amount.Value, Native.Library, "amount"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Amount.Value, Native.Library, "amount"u8)));
         private static class Cache_Angle { internal static nint Value; }
         public HealthKit.HKQuantity Angle() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Angle.Value, Native.Library, "angle"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Angle.Value, Native.Library, "angle"u8)));
         private static class Cache_VerticalAmount { internal static nint Value; }
         public HealthKit.HKQuantity VerticalAmount() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerticalAmount.Value, Native.Library, "verticalAmount"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VerticalAmount.Value, Native.Library, "verticalAmount"u8)));
         private static class Cache_HorizontalAmount { internal static nint Value; }
         public HealthKit.HKQuantity HorizontalAmount() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HorizontalAmount.Value, Native.Library, "horizontalAmount"u8));
+            new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HorizontalAmount.Value, Native.Library, "horizontalAmount"u8)));
         private static class Cache_VerticalBase { internal static nint Value; }
         public HealthKit.HKPrismBase VerticalBase() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKPrismBase>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerticalBase.Value, Native.Library, "verticalBase"u8));
+            (HealthKit.HKPrismBase)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_VerticalBase.Value, Native.Library, "verticalBase"u8));
         private static class Cache_HorizontalBase { internal static nint Value; }
         public HealthKit.HKPrismBase HorizontalBase() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKPrismBase>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HorizontalBase.Value, Native.Library, "horizontalBase"u8));
+            (HealthKit.HKPrismBase)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_HorizontalBase.Value, Native.Library, "horizontalBase"u8));
         private static class Cache_Eye { internal static nint Value; }
         public HealthKit.HKVisionEye Eye() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKVisionEye>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Eye.Value, Native.Library, "eye"u8));
+            (HealthKit.HKVisionEye)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Eye.Value, Native.Library, "eye"u8));
     }
     public readonly partial struct HKGlassesPrescription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2153,13 +2153,13 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PrescriptionWithRightEyeSpecificationLeftEyeSpecificationDateIssuedExpirationDateDeviceMetadata { internal static nint Value; }
         public static HKGlassesPrescription PrescriptionWithRightEyeSpecificationLeftEyeSpecificationDateIssuedExpirationDateDeviceMetadata(HealthKit.HKGlassesLensSpecification arg_rightEyeSpecification, HealthKit.HKGlassesLensSpecification arg_leftEyeSpecification, Foundation.NSDate arg_dateIssued, Foundation.NSDate arg_expirationDate, HealthKit.HKDevice arg_device, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKGlassesLensSpecification, HealthKit.HKGlassesLensSpecification, Foundation.NSDate, Foundation.NSDate, HealthKit.HKDevice, Foundation.NSDictionary, HKGlassesPrescription>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrescriptionWithRightEyeSpecificationLeftEyeSpecificationDateIssuedExpirationDateDeviceMetadata.Value, Native.Library, "prescriptionWithRightEyeSpecification:leftEyeSpecification:dateIssued:expirationDate:device:metadata:"u8), arg_rightEyeSpecification, arg_leftEyeSpecification, arg_dateIssued, arg_expirationDate, arg_device, arg_metadata);
+            new HKGlassesPrescription(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrescriptionWithRightEyeSpecificationLeftEyeSpecificationDateIssuedExpirationDateDeviceMetadata.Value, Native.Library, "prescriptionWithRightEyeSpecification:leftEyeSpecification:dateIssued:expirationDate:device:metadata:"u8), arg_rightEyeSpecification.Handle, arg_leftEyeSpecification.Handle, arg_dateIssued.Handle, arg_expirationDate.Handle, arg_device.Handle, arg_metadata.Handle));
         private static class Cache_RightEye { internal static nint Value; }
         public HealthKit.HKGlassesLensSpecification RightEye() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKGlassesLensSpecification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightEye.Value, Native.Library, "rightEye"u8));
+            new HealthKit.HKGlassesLensSpecification(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightEye.Value, Native.Library, "rightEye"u8)));
         private static class Cache_LeftEye { internal static nint Value; }
         public HealthKit.HKGlassesLensSpecification LeftEye() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKGlassesLensSpecification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftEye.Value, Native.Library, "leftEye"u8));
+            new HealthKit.HKGlassesLensSpecification(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftEye.Value, Native.Library, "leftEye"u8)));
     }
     public readonly partial struct HKWorkoutSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2171,58 +2171,58 @@ public static unsafe partial class HealthKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Prepare { internal static nint Value; }
         public void Prepare() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Prepare.Value, Native.Library, "prepare"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Prepare.Value, Native.Library, "prepare"u8));
         private static class Cache_StartActivityWithDate { internal static nint Value; }
         public void StartActivityWithDate(Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartActivityWithDate.Value, Native.Library, "startActivityWithDate:"u8), arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartActivityWithDate.Value, Native.Library, "startActivityWithDate:"u8), arg_date.Handle);
         private static class Cache_StopActivityWithDate { internal static nint Value; }
         public void StopActivityWithDate(Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopActivityWithDate.Value, Native.Library, "stopActivityWithDate:"u8), arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopActivityWithDate.Value, Native.Library, "stopActivityWithDate:"u8), arg_date.Handle);
         private static class Cache_End { internal static nint Value; }
         public void End() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Resume { internal static nint Value; }
         public void Resume() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Resume.Value, Native.Library, "resume"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Resume.Value, Native.Library, "resume"u8));
         private static class Cache_BeginNewActivityWithConfigurationDateMetadata { internal static nint Value; }
         public void BeginNewActivityWithConfigurationDateMetadata(HealthKit.HKWorkoutConfiguration arg_workoutConfiguration, Foundation.NSDate arg_date, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutConfiguration, Foundation.NSDate, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginNewActivityWithConfigurationDateMetadata.Value, Native.Library, "beginNewActivityWithConfiguration:date:metadata:"u8), arg_workoutConfiguration, arg_date, arg_metadata);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginNewActivityWithConfigurationDateMetadata.Value, Native.Library, "beginNewActivityWithConfiguration:date:metadata:"u8), arg_workoutConfiguration.Handle, arg_date.Handle, arg_metadata.Handle);
         private static class Cache_EndCurrentActivityOnDate { internal static nint Value; }
         public void EndCurrentActivityOnDate(Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndCurrentActivityOnDate.Value, Native.Library, "endCurrentActivityOnDate:"u8), arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndCurrentActivityOnDate.Value, Native.Library, "endCurrentActivityOnDate:"u8), arg_date.Handle);
         private static class Cache_ActivityType { internal static nint Value; }
         public HealthKit.HKWorkoutActivityType ActivityType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivityType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityType.Value, Native.Library, "activityType"u8));
+            (HealthKit.HKWorkoutActivityType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ActivityType.Value, Native.Library, "activityType"u8));
         private static class Cache_LocationType { internal static nint Value; }
         public HealthKit.HKWorkoutSessionLocationType LocationType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSessionLocationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationType.Value, Native.Library, "locationType"u8));
+            (HealthKit.HKWorkoutSessionLocationType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_LocationType.Value, Native.Library, "locationType"u8));
         private static class Cache_WorkoutConfiguration { internal static nint Value; }
         public HealthKit.HKWorkoutConfiguration WorkoutConfiguration() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutConfiguration.Value, Native.Library, "workoutConfiguration"u8));
+            new HealthKit.HKWorkoutConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutConfiguration.Value, Native.Library, "workoutConfiguration"u8)));
         private static class Cache_Delegate { internal static nint Value; }
         public HealthKit.HKWorkoutSessionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSessionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new HealthKit.HKWorkoutSessionDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(HealthKit.HKWorkoutSessionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSessionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_State { internal static nint Value; }
         public HealthKit.HKWorkoutSessionState State() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSessionState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (HealthKit.HKWorkoutSessionState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_Type { internal static nint Value; }
         public HealthKit.HKWorkoutSessionType Type() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSessionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (HealthKit.HKWorkoutSessionType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_CurrentActivity { internal static nint Value; }
         public HealthKit.HKWorkoutActivity CurrentActivity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentActivity.Value, Native.Library, "currentActivity"u8));
+            new HealthKit.HKWorkoutActivity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentActivity.Value, Native.Library, "currentActivity"u8)));
     }
     public readonly partial struct HKWorkoutSessionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2233,35 +2233,35 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WorkoutSessionDidChangeToStateFromStateDate { internal static nint Value; }
         public void WorkoutSessionDidChangeToStateFromStateDate(HealthKit.HKWorkoutSession arg_workoutSession, HealthKit.HKWorkoutSessionState arg_toState, HealthKit.HKWorkoutSessionState arg_fromState, Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, HealthKit.HKWorkoutSessionState, HealthKit.HKWorkoutSessionState, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidChangeToStateFromStateDate.Value, Native.Library, "workoutSession:didChangeToState:fromState:date:"u8), arg_workoutSession, arg_toState, arg_fromState, arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidChangeToStateFromStateDate.Value, Native.Library, "workoutSession:didChangeToState:fromState:date:"u8), arg_workoutSession.Handle, (long)arg_toState, (long)arg_fromState, arg_date.Handle);
         private static class Cache_WorkoutSessionDidFailWithError { internal static nint Value; }
         public void WorkoutSessionDidFailWithError(HealthKit.HKWorkoutSession arg_workoutSession, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidFailWithError.Value, Native.Library, "workoutSession:didFailWithError:"u8), arg_workoutSession, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidFailWithError.Value, Native.Library, "workoutSession:didFailWithError:"u8), arg_workoutSession.Handle, arg_error.Handle);
         private static class Cache_WorkoutSessionDidGenerateEvent { internal static nint Value; }
         public bool CanInvoke_WorkoutSessionDidGenerateEvent() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkoutSessionDidGenerateEvent.Value, Native.Library, "workoutSession:didGenerateEvent:"u8)));
         public void WorkoutSessionDidGenerateEvent(HealthKit.HKWorkoutSession arg_workoutSession, HealthKit.HKWorkoutEvent arg_event) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, HealthKit.HKWorkoutEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidGenerateEvent.Value, Native.Library, "workoutSession:didGenerateEvent:"u8), arg_workoutSession, arg_event);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidGenerateEvent.Value, Native.Library, "workoutSession:didGenerateEvent:"u8), arg_workoutSession.Handle, arg_event.Handle);
         private static class Cache_WorkoutSessionDidBeginActivityWithConfigurationDate { internal static nint Value; }
         public bool CanInvoke_WorkoutSessionDidBeginActivityWithConfigurationDate() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkoutSessionDidBeginActivityWithConfigurationDate.Value, Native.Library, "workoutSession:didBeginActivityWithConfiguration:date:"u8)));
         public void WorkoutSessionDidBeginActivityWithConfigurationDate(HealthKit.HKWorkoutSession arg_workoutSession, HealthKit.HKWorkoutConfiguration arg_workoutConfiguration, Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, HealthKit.HKWorkoutConfiguration, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidBeginActivityWithConfigurationDate.Value, Native.Library, "workoutSession:didBeginActivityWithConfiguration:date:"u8), arg_workoutSession, arg_workoutConfiguration, arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidBeginActivityWithConfigurationDate.Value, Native.Library, "workoutSession:didBeginActivityWithConfiguration:date:"u8), arg_workoutSession.Handle, arg_workoutConfiguration.Handle, arg_date.Handle);
         private static class Cache_WorkoutSessionDidEndActivityWithConfigurationDate { internal static nint Value; }
         public bool CanInvoke_WorkoutSessionDidEndActivityWithConfigurationDate() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkoutSessionDidEndActivityWithConfigurationDate.Value, Native.Library, "workoutSession:didEndActivityWithConfiguration:date:"u8)));
         public void WorkoutSessionDidEndActivityWithConfigurationDate(HealthKit.HKWorkoutSession arg_workoutSession, HealthKit.HKWorkoutConfiguration arg_workoutConfiguration, Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, HealthKit.HKWorkoutConfiguration, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidEndActivityWithConfigurationDate.Value, Native.Library, "workoutSession:didEndActivityWithConfiguration:date:"u8), arg_workoutSession, arg_workoutConfiguration, arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidEndActivityWithConfigurationDate.Value, Native.Library, "workoutSession:didEndActivityWithConfiguration:date:"u8), arg_workoutSession.Handle, arg_workoutConfiguration.Handle, arg_date.Handle);
         private static class Cache_WorkoutSessionDidReceiveDataFromRemoteWorkoutSession { internal static nint Value; }
         public bool CanInvoke_WorkoutSessionDidReceiveDataFromRemoteWorkoutSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkoutSessionDidReceiveDataFromRemoteWorkoutSession.Value, Native.Library, "workoutSession:didReceiveDataFromRemoteWorkoutSession:"u8)));
         public void WorkoutSessionDidReceiveDataFromRemoteWorkoutSession(HealthKit.HKWorkoutSession arg_workoutSession, Foundation.NSArray arg_data) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidReceiveDataFromRemoteWorkoutSession.Value, Native.Library, "workoutSession:didReceiveDataFromRemoteWorkoutSession:"u8), arg_workoutSession, arg_data);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidReceiveDataFromRemoteWorkoutSession.Value, Native.Library, "workoutSession:didReceiveDataFromRemoteWorkoutSession:"u8), arg_workoutSession.Handle, arg_data.Handle);
         private static class Cache_WorkoutSessionDidDisconnectFromRemoteDeviceWithError { internal static nint Value; }
         public bool CanInvoke_WorkoutSessionDidDisconnectFromRemoteDeviceWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkoutSessionDidDisconnectFromRemoteDeviceWithError.Value, Native.Library, "workoutSession:didDisconnectFromRemoteDeviceWithError:"u8)));
         public void WorkoutSessionDidDisconnectFromRemoteDeviceWithError(HealthKit.HKWorkoutSession arg_workoutSession, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidDisconnectFromRemoteDeviceWithError.Value, Native.Library, "workoutSession:didDisconnectFromRemoteDeviceWithError:"u8), arg_workoutSession, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSessionDidDisconnectFromRemoteDeviceWithError.Value, Native.Library, "workoutSession:didDisconnectFromRemoteDeviceWithError:"u8), arg_workoutSession.Handle, arg_error.Handle);
     }
     public readonly partial struct HKLiveWorkoutBuilder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2272,31 +2272,31 @@ public static unsafe partial class HealthKit
         public HealthKit.HKWorkoutBuilder AsHKWorkoutBuilder => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public HealthKit.HKLiveWorkoutBuilderDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKLiveWorkoutBuilderDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new HealthKit.HKLiveWorkoutBuilderDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(HealthKit.HKLiveWorkoutBuilderDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKLiveWorkoutBuilderDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_WorkoutSession { internal static nint Value; }
         public HealthKit.HKWorkoutSession WorkoutSession() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSession.Value, Native.Library, "workoutSession"u8));
+            new HealthKit.HKWorkoutSession(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutSession.Value, Native.Library, "workoutSession"u8)));
         private static class Cache_ShouldCollectWorkoutEvents { internal static nint Value; }
         public bool ShouldCollectWorkoutEvents() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldCollectWorkoutEvents.Value, Native.Library, "shouldCollectWorkoutEvents"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldCollectWorkoutEvents.Value, Native.Library, "shouldCollectWorkoutEvents"u8));
         private static class Cache_SetShouldCollectWorkoutEvents { internal static nint Value; }
         public void SetShouldCollectWorkoutEvents(bool arg_shouldCollectWorkoutEvents) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldCollectWorkoutEvents.Value, Native.Library, "setShouldCollectWorkoutEvents:"u8), arg_shouldCollectWorkoutEvents);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldCollectWorkoutEvents.Value, Native.Library, "setShouldCollectWorkoutEvents:"u8), arg_shouldCollectWorkoutEvents);
         private static class Cache_DataSource { internal static nint Value; }
         public HealthKit.HKLiveWorkoutDataSource DataSource() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKLiveWorkoutDataSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataSource.Value, Native.Library, "dataSource"u8));
+            new HealthKit.HKLiveWorkoutDataSource(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataSource.Value, Native.Library, "dataSource"u8)));
         private static class Cache_SetDataSource { internal static nint Value; }
         public void SetDataSource(HealthKit.HKLiveWorkoutDataSource arg_dataSource) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKLiveWorkoutDataSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDataSource.Value, Native.Library, "setDataSource:"u8), arg_dataSource);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDataSource.Value, Native.Library, "setDataSource:"u8), arg_dataSource.Handle);
         private static class Cache_ElapsedTime { internal static nint Value; }
         public double ElapsedTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElapsedTime.Value, Native.Library, "elapsedTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ElapsedTime.Value, Native.Library, "elapsedTime"u8));
         private static class Cache_CurrentWorkoutActivity { internal static nint Value; }
         public HealthKit.HKWorkoutActivity CurrentWorkoutActivity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentWorkoutActivity.Value, Native.Library, "currentWorkoutActivity"u8));
+            new HealthKit.HKWorkoutActivity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentWorkoutActivity.Value, Native.Library, "currentWorkoutActivity"u8)));
     }
     public readonly partial struct HKWorkoutBuilder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2307,70 +2307,70 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithHealthStoreConfigurationDevice { internal static nint Value; }
         public HKWorkoutBuilder InitWithHealthStoreConfigurationDevice(HealthKit.HKHealthStore arg_healthStore, HealthKit.HKWorkoutConfiguration arg_configuration, HealthKit.HKDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthStore, HealthKit.HKWorkoutConfiguration, HealthKit.HKDevice, HKWorkoutBuilder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreConfigurationDevice.Value, Native.Library, "initWithHealthStore:configuration:device:"u8), arg_healthStore, arg_configuration, arg_device);
+            new HKWorkoutBuilder(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreConfigurationDevice.Value, Native.Library, "initWithHealthStore:configuration:device:"u8), arg_healthStore.Handle, arg_configuration.Handle, arg_device.Handle));
         private static class Cache_BeginCollectionWithStartDateCompletion { internal static nint Value; }
         public void BeginCollectionWithStartDateCompletion(Foundation.NSDate arg_startDate, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginCollectionWithStartDateCompletion.Value, Native.Library, "beginCollectionWithStartDate:completion:"u8), arg_startDate, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginCollectionWithStartDateCompletion.Value, Native.Library, "beginCollectionWithStartDate:completion:"u8), arg_startDate.Handle, arg_completion);
         private static class Cache_AddSamplesCompletion { internal static nint Value; }
         public void AddSamplesCompletion(Foundation.NSArray arg_samples, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSamplesCompletion.Value, Native.Library, "addSamples:completion:"u8), arg_samples, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSamplesCompletion.Value, Native.Library, "addSamples:completion:"u8), arg_samples.Handle, arg_completion);
         private static class Cache_AddWorkoutEventsCompletion { internal static nint Value; }
         public void AddWorkoutEventsCompletion(Foundation.NSArray arg_workoutEvents, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddWorkoutEventsCompletion.Value, Native.Library, "addWorkoutEvents:completion:"u8), arg_workoutEvents, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddWorkoutEventsCompletion.Value, Native.Library, "addWorkoutEvents:completion:"u8), arg_workoutEvents.Handle, arg_completion);
         private static class Cache_AddMetadataCompletion { internal static nint Value; }
         public void AddMetadataCompletion(Foundation.NSDictionary arg_metadata, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddMetadataCompletion.Value, Native.Library, "addMetadata:completion:"u8), arg_metadata, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddMetadataCompletion.Value, Native.Library, "addMetadata:completion:"u8), arg_metadata.Handle, arg_completion);
         private static class Cache_AddWorkoutActivityCompletion { internal static nint Value; }
         public void AddWorkoutActivityCompletion(HealthKit.HKWorkoutActivity arg_workoutActivity, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivity, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddWorkoutActivityCompletion.Value, Native.Library, "addWorkoutActivity:completion:"u8), arg_workoutActivity, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddWorkoutActivityCompletion.Value, Native.Library, "addWorkoutActivity:completion:"u8), arg_workoutActivity.Handle, arg_completion);
         private static class Cache_UpdateActivityWithUUIDEndDateCompletion { internal static nint Value; }
         public void UpdateActivityWithUUIDEndDateCompletion(Foundation.NSUUID arg_UUID, Foundation.NSDate arg_endDate, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateActivityWithUUIDEndDateCompletion.Value, Native.Library, "updateActivityWithUUID:endDate:completion:"u8), arg_UUID, arg_endDate, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateActivityWithUUIDEndDateCompletion.Value, Native.Library, "updateActivityWithUUID:endDate:completion:"u8), arg_UUID.Handle, arg_endDate.Handle, arg_completion);
         private static class Cache_UpdateActivityWithUUIDAddMedatataCompletion { internal static nint Value; }
         public void UpdateActivityWithUUIDAddMedatataCompletion(Foundation.NSUUID arg_UUID, Foundation.NSDictionary arg_metadata, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateActivityWithUUIDAddMedatataCompletion.Value, Native.Library, "updateActivityWithUUID:addMedatata:completion:"u8), arg_UUID, arg_metadata, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateActivityWithUUIDAddMedatataCompletion.Value, Native.Library, "updateActivityWithUUID:addMedatata:completion:"u8), arg_UUID.Handle, arg_metadata.Handle, arg_completion);
         private static class Cache_EndCollectionWithEndDateCompletion { internal static nint Value; }
         public void EndCollectionWithEndDateCompletion(Foundation.NSDate arg_endDate, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndCollectionWithEndDateCompletion.Value, Native.Library, "endCollectionWithEndDate:completion:"u8), arg_endDate, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndCollectionWithEndDateCompletion.Value, Native.Library, "endCollectionWithEndDate:completion:"u8), arg_endDate.Handle, arg_completion);
         private static class Cache_FinishWorkoutWithCompletion { internal static nint Value; }
         public void FinishWorkoutWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishWorkoutWithCompletion.Value, Native.Library, "finishWorkoutWithCompletion:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishWorkoutWithCompletion.Value, Native.Library, "finishWorkoutWithCompletion:"u8), arg_completion);
         private static class Cache_DiscardWorkout { internal static nint Value; }
         public void DiscardWorkout() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscardWorkout.Value, Native.Library, "discardWorkout"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DiscardWorkout.Value, Native.Library, "discardWorkout"u8));
         private static class Cache_ElapsedTimeAtDate { internal static nint Value; }
         public double ElapsedTimeAtDate(Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElapsedTimeAtDate.Value, Native.Library, "elapsedTimeAtDate:"u8), arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ElapsedTimeAtDate.Value, Native.Library, "elapsedTimeAtDate:"u8), arg_date.Handle);
         private static class Cache_StatisticsForType { internal static nint Value; }
         public HealthKit.HKStatistics StatisticsForType(HealthKit.HKQuantityType arg_quantityType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, HealthKit.HKStatistics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForType.Value, Native.Library, "statisticsForType:"u8), arg_quantityType);
+            new HealthKit.HKStatistics(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForType.Value, Native.Library, "statisticsForType:"u8), arg_quantityType.Handle));
         private static class Cache_SeriesBuilderForType { internal static nint Value; }
         public HealthKit.HKSeriesBuilder SeriesBuilderForType(HealthKit.HKSeriesType arg_seriesType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSeriesType, HealthKit.HKSeriesBuilder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SeriesBuilderForType.Value, Native.Library, "seriesBuilderForType:"u8), arg_seriesType);
+            new HealthKit.HKSeriesBuilder(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SeriesBuilderForType.Value, Native.Library, "seriesBuilderForType:"u8), arg_seriesType.Handle));
         private static class Cache_Device { internal static nint Value; }
         public HealthKit.HKDevice Device() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new HealthKit.HKDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_WorkoutConfiguration { internal static nint Value; }
         public HealthKit.HKWorkoutConfiguration WorkoutConfiguration() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutConfiguration.Value, Native.Library, "workoutConfiguration"u8));
+            new HealthKit.HKWorkoutConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutConfiguration.Value, Native.Library, "workoutConfiguration"u8)));
         private static class Cache_Metadata { internal static nint Value; }
         public Foundation.NSDictionary Metadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
         private static class Cache_WorkoutEvents { internal static nint Value; }
         public Foundation.NSArray WorkoutEvents() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutEvents.Value, Native.Library, "workoutEvents"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutEvents.Value, Native.Library, "workoutEvents"u8)));
         private static class Cache_WorkoutActivities { internal static nint Value; }
         public Foundation.NSArray WorkoutActivities() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutActivities.Value, Native.Library, "workoutActivities"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkoutActivities.Value, Native.Library, "workoutActivities"u8)));
         private static class Cache_AllStatistics { internal static nint Value; }
         public Foundation.NSDictionary AllStatistics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllStatistics.Value, Native.Library, "allStatistics"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllStatistics.Value, Native.Library, "allStatistics"u8)));
     }
     public readonly partial struct HKSeriesBuilder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2381,7 +2381,7 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Discard { internal static nint Value; }
         public void Discard() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Discard.Value, Native.Library, "discard"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Discard.Value, Native.Library, "discard"u8));
     }
     public readonly partial struct HKLiveWorkoutBuilderDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2392,20 +2392,20 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WorkoutBuilderDidCollectDataOfTypes { internal static nint Value; }
         public void WorkoutBuilderDidCollectDataOfTypes(HealthKit.HKLiveWorkoutBuilder arg_workoutBuilder, Foundation.NSSet arg_collectedTypes) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKLiveWorkoutBuilder, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidCollectDataOfTypes.Value, Native.Library, "workoutBuilder:didCollectDataOfTypes:"u8), arg_workoutBuilder, arg_collectedTypes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidCollectDataOfTypes.Value, Native.Library, "workoutBuilder:didCollectDataOfTypes:"u8), arg_workoutBuilder.Handle, arg_collectedTypes.Handle);
         private static class Cache_WorkoutBuilderDidCollectEvent { internal static nint Value; }
         public void WorkoutBuilderDidCollectEvent(HealthKit.HKLiveWorkoutBuilder arg_workoutBuilder) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKLiveWorkoutBuilder, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidCollectEvent.Value, Native.Library, "workoutBuilderDidCollectEvent:"u8), arg_workoutBuilder);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidCollectEvent.Value, Native.Library, "workoutBuilderDidCollectEvent:"u8), arg_workoutBuilder.Handle);
         private static class Cache_WorkoutBuilderDidBeginActivity { internal static nint Value; }
         public bool CanInvoke_WorkoutBuilderDidBeginActivity() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidBeginActivity.Value, Native.Library, "workoutBuilder:didBeginActivity:"u8)));
         public void WorkoutBuilderDidBeginActivity(HealthKit.HKLiveWorkoutBuilder arg_workoutBuilder, HealthKit.HKWorkoutActivity arg_workoutActivity) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKLiveWorkoutBuilder, HealthKit.HKWorkoutActivity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidBeginActivity.Value, Native.Library, "workoutBuilder:didBeginActivity:"u8), arg_workoutBuilder, arg_workoutActivity);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidBeginActivity.Value, Native.Library, "workoutBuilder:didBeginActivity:"u8), arg_workoutBuilder.Handle, arg_workoutActivity.Handle);
         private static class Cache_WorkoutBuilderDidEndActivity { internal static nint Value; }
         public bool CanInvoke_WorkoutBuilderDidEndActivity() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidEndActivity.Value, Native.Library, "workoutBuilder:didEndActivity:"u8)));
         public void WorkoutBuilderDidEndActivity(HealthKit.HKLiveWorkoutBuilder arg_workoutBuilder, HealthKit.HKWorkoutActivity arg_workoutActivity) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKLiveWorkoutBuilder, HealthKit.HKWorkoutActivity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidEndActivity.Value, Native.Library, "workoutBuilder:didEndActivity:"u8), arg_workoutBuilder, arg_workoutActivity);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkoutBuilderDidEndActivity.Value, Native.Library, "workoutBuilder:didEndActivity:"u8), arg_workoutBuilder.Handle, arg_workoutActivity.Handle);
     }
     public readonly partial struct HKLiveWorkoutDataSource(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2416,16 +2416,16 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithHealthStoreWorkoutConfiguration { internal static nint Value; }
         public HKLiveWorkoutDataSource InitWithHealthStoreWorkoutConfiguration(HealthKit.HKHealthStore arg_healthStore, HealthKit.HKWorkoutConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthStore, HealthKit.HKWorkoutConfiguration, HKLiveWorkoutDataSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreWorkoutConfiguration.Value, Native.Library, "initWithHealthStore:workoutConfiguration:"u8), arg_healthStore, arg_configuration);
+            new HKLiveWorkoutDataSource(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreWorkoutConfiguration.Value, Native.Library, "initWithHealthStore:workoutConfiguration:"u8), arg_healthStore.Handle, arg_configuration.Handle));
         private static class Cache_EnableCollectionForTypePredicate { internal static nint Value; }
         public void EnableCollectionForTypePredicate(HealthKit.HKQuantityType arg_quantityType, Foundation.NSPredicate arg_predicate) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, Foundation.NSPredicate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableCollectionForTypePredicate.Value, Native.Library, "enableCollectionForType:predicate:"u8), arg_quantityType, arg_predicate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnableCollectionForTypePredicate.Value, Native.Library, "enableCollectionForType:predicate:"u8), arg_quantityType.Handle, arg_predicate.Handle);
         private static class Cache_DisableCollectionForType { internal static nint Value; }
         public void DisableCollectionForType(HealthKit.HKQuantityType arg_quantityType) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableCollectionForType.Value, Native.Library, "disableCollectionForType:"u8), arg_quantityType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisableCollectionForType.Value, Native.Library, "disableCollectionForType:"u8), arg_quantityType.Handle);
         private static class Cache_TypesToCollect { internal static nint Value; }
         public Foundation.NSSet TypesToCollect() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TypesToCollect.Value, Native.Library, "typesToCollect"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TypesToCollect.Value, Native.Library, "typesToCollect"u8)));
     }
     public readonly partial struct HKHeartbeatSeriesBuilder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2436,19 +2436,19 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSeriesBuilder AsHKSeriesBuilder => new(Handle);
         private static class Cache_InitWithHealthStoreDeviceStartDate { internal static nint Value; }
         public HKHeartbeatSeriesBuilder InitWithHealthStoreDeviceStartDate(HealthKit.HKHealthStore arg_healthStore, HealthKit.HKDevice arg_device, Foundation.NSDate arg_startDate) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthStore, HealthKit.HKDevice, Foundation.NSDate, HKHeartbeatSeriesBuilder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreDeviceStartDate.Value, Native.Library, "initWithHealthStore:device:startDate:"u8), arg_healthStore, arg_device, arg_startDate);
+            new HKHeartbeatSeriesBuilder(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreDeviceStartDate.Value, Native.Library, "initWithHealthStore:device:startDate:"u8), arg_healthStore.Handle, arg_device.Handle, arg_startDate.Handle));
         private static class Cache_AddHeartbeatWithTimeIntervalSinceSeriesStartDatePrecededByGapCompletion { internal static nint Value; }
         public void AddHeartbeatWithTimeIntervalSinceSeriesStartDatePrecededByGapCompletion(double arg_timeIntervalSinceStart, bool arg_precededByGap, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, double, bool, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddHeartbeatWithTimeIntervalSinceSeriesStartDatePrecededByGapCompletion.Value, Native.Library, "addHeartbeatWithTimeIntervalSinceSeriesStartDate:precededByGap:completion:"u8), arg_timeIntervalSinceStart, arg_precededByGap, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_double_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddHeartbeatWithTimeIntervalSinceSeriesStartDatePrecededByGapCompletion.Value, Native.Library, "addHeartbeatWithTimeIntervalSinceSeriesStartDate:precededByGap:completion:"u8), arg_timeIntervalSinceStart, arg_precededByGap, arg_completion);
         private static class Cache_AddMetadataCompletion { internal static nint Value; }
         public void AddMetadataCompletion(Foundation.NSDictionary arg_metadata, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddMetadataCompletion.Value, Native.Library, "addMetadata:completion:"u8), arg_metadata, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddMetadataCompletion.Value, Native.Library, "addMetadata:completion:"u8), arg_metadata.Handle, arg_completion);
         private static class Cache_FinishSeriesWithCompletion { internal static nint Value; }
         public void FinishSeriesWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishSeriesWithCompletion.Value, Native.Library, "finishSeriesWithCompletion:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishSeriesWithCompletion.Value, Native.Library, "finishSeriesWithCompletion:"u8), arg_completion);
         private static class Cache_MaximumCount { internal static nint Value; }
         public static nuint MaximumCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumCount.Value, Native.Library, "maximumCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumCount.Value, Native.Library, "maximumCount"u8));
     }
     public readonly partial struct HKHeartbeatSeriesSample(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2467,7 +2467,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_Count { internal static nint Value; }
         public nuint Count() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
     }
     public readonly partial struct HKHeartbeatSeriesQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2478,7 +2478,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithHeartbeatSeriesDataHandler { internal static nint Value; }
         public HKHeartbeatSeriesQuery InitWithHeartbeatSeriesDataHandler(HealthKit.HKHeartbeatSeriesSample arg_heartbeatSeries, nint arg_dataHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHeartbeatSeriesSample, nint, HKHeartbeatSeriesQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHeartbeatSeriesDataHandler.Value, Native.Library, "initWithHeartbeatSeries:dataHandler:"u8), arg_heartbeatSeries, arg_dataHandler);
+            new HKHeartbeatSeriesQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHeartbeatSeriesDataHandler.Value, Native.Library, "initWithHeartbeatSeries:dataHandler:"u8), arg_heartbeatSeries.Handle, arg_dataHandler));
     }
     public readonly partial struct HKMedicationConcept(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2491,16 +2491,16 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public HealthKit.HKHealthConceptIdentifier Identifier() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthConceptIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new HealthKit.HKHealthConceptIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_DisplayText { internal static nint Value; }
         public Foundation.NSString DisplayText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayText.Value, Native.Library, "displayText"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayText.Value, Native.Library, "displayText"u8)));
         private static class Cache_GeneralForm { internal static nint Value; }
         public Foundation.NSString GeneralForm() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeneralForm.Value, Native.Library, "generalForm"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GeneralForm.Value, Native.Library, "generalForm"u8)));
         private static class Cache_RelatedCodings { internal static nint Value; }
         public Foundation.NSSet RelatedCodings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelatedCodings.Value, Native.Library, "relatedCodings"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RelatedCodings.Value, Native.Library, "relatedCodings"u8)));
     }
     public readonly partial struct HKObserverQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2511,10 +2511,10 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithSampleTypePredicateUpdateHandler { internal static nint Value; }
         public HKObserverQuery InitWithSampleTypePredicateUpdateHandler(HealthKit.HKSampleType arg_sampleType, Foundation.NSPredicate arg_predicate, nint arg_updateHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType, Foundation.NSPredicate, nint, HKObserverQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTypePredicateUpdateHandler.Value, Native.Library, "initWithSampleType:predicate:updateHandler:"u8), arg_sampleType, arg_predicate, arg_updateHandler);
+            new HKObserverQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTypePredicateUpdateHandler.Value, Native.Library, "initWithSampleType:predicate:updateHandler:"u8), arg_sampleType.Handle, arg_predicate.Handle, arg_updateHandler));
         private static class Cache_InitWithQueryDescriptorsUpdateHandler { internal static nint Value; }
         public HKObserverQuery InitWithQueryDescriptorsUpdateHandler(Foundation.NSArray arg_queryDescriptors, nint arg_updateHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, HKObserverQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryDescriptorsUpdateHandler.Value, Native.Library, "initWithQueryDescriptors:updateHandler:"u8), arg_queryDescriptors, arg_updateHandler);
+            new HKObserverQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryDescriptorsUpdateHandler.Value, Native.Library, "initWithQueryDescriptors:updateHandler:"u8), arg_queryDescriptors.Handle, arg_updateHandler));
     }
     public readonly partial struct HKPHQ9Assessment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2525,16 +2525,16 @@ public static unsafe partial class HealthKit
         public HealthKit.HKScoredAssessment AsHKScoredAssessment => new(Handle);
         private static class Cache_AssessmentWithDateAnswers { internal static nint Value; }
         public static HKPHQ9Assessment AssessmentWithDateAnswers(Foundation.NSDate arg_date, Foundation.NSArray arg_answers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSArray, HKPHQ9Assessment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssessmentWithDateAnswers.Value, Native.Library, "assessmentWithDate:answers:"u8), arg_date, arg_answers);
+            new HKPHQ9Assessment(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssessmentWithDateAnswers.Value, Native.Library, "assessmentWithDate:answers:"u8), arg_date.Handle, arg_answers.Handle));
         private static class Cache_AssessmentWithDateAnswersMetadata { internal static nint Value; }
         public static HKPHQ9Assessment AssessmentWithDateAnswersMetadata(Foundation.NSDate arg_date, Foundation.NSArray arg_answers, Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSArray, Foundation.NSDictionary, HKPHQ9Assessment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssessmentWithDateAnswersMetadata.Value, Native.Library, "assessmentWithDate:answers:metadata:"u8), arg_date, arg_answers, arg_metadata);
+            new HKPHQ9Assessment(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssessmentWithDateAnswersMetadata.Value, Native.Library, "assessmentWithDate:answers:metadata:"u8), arg_date.Handle, arg_answers.Handle, arg_metadata.Handle));
         private static class Cache_Answers { internal static nint Value; }
         public Foundation.NSArray Answers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Answers.Value, Native.Library, "answers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Answers.Value, Native.Library, "answers"u8)));
         private static class Cache_Risk { internal static nint Value; }
         public HealthKit.HKPHQ9AssessmentRisk Risk() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKPHQ9AssessmentRisk>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Risk.Value, Native.Library, "risk"u8));
+            (HealthKit.HKPHQ9AssessmentRisk)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Risk.Value, Native.Library, "risk"u8));
     }
     public readonly partial struct HKQuantitySeriesSampleBuilder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2545,31 +2545,31 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithHealthStoreQuantityTypeStartDateDevice { internal static nint Value; }
         public HKQuantitySeriesSampleBuilder InitWithHealthStoreQuantityTypeStartDateDevice(HealthKit.HKHealthStore arg_healthStore, HealthKit.HKQuantityType arg_quantityType, Foundation.NSDate arg_startDate, HealthKit.HKDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthStore, HealthKit.HKQuantityType, Foundation.NSDate, HealthKit.HKDevice, HKQuantitySeriesSampleBuilder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreQuantityTypeStartDateDevice.Value, Native.Library, "initWithHealthStore:quantityType:startDate:device:"u8), arg_healthStore, arg_quantityType, arg_startDate, arg_device);
+            new HKQuantitySeriesSampleBuilder(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreQuantityTypeStartDateDevice.Value, Native.Library, "initWithHealthStore:quantityType:startDate:device:"u8), arg_healthStore.Handle, arg_quantityType.Handle, arg_startDate.Handle, arg_device.Handle));
         private static class Cache_InsertQuantityDateIntervalError { internal static nint Value; }
         public bool InsertQuantityDateIntervalError(HealthKit.HKQuantity arg_quantity, Foundation.NSDateInterval arg_dateInterval, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, Foundation.NSDateInterval, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertQuantityDateIntervalError.Value, Native.Library, "insertQuantity:dateInterval:error:"u8), arg_quantity, arg_dateInterval, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_InsertQuantityDateIntervalError.Value, Native.Library, "insertQuantity:dateInterval:error:"u8), arg_quantity.Handle, arg_dateInterval.Handle, arg_error);
         private static class Cache_InsertQuantityDateError { internal static nint Value; }
         public bool InsertQuantityDateError(HealthKit.HKQuantity arg_quantity, Foundation.NSDate arg_date, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantity, Foundation.NSDate, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertQuantityDateError.Value, Native.Library, "insertQuantity:date:error:"u8), arg_quantity, arg_date, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_InsertQuantityDateError.Value, Native.Library, "insertQuantity:date:error:"u8), arg_quantity.Handle, arg_date.Handle, arg_error);
         private static class Cache_FinishSeriesWithMetadataEndDateCompletion { internal static nint Value; }
         public void FinishSeriesWithMetadataEndDateCompletion(Foundation.NSDictionary arg_metadata, Foundation.NSDate arg_endDate, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishSeriesWithMetadataEndDateCompletion.Value, Native.Library, "finishSeriesWithMetadata:endDate:completion:"u8), arg_metadata, arg_endDate, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishSeriesWithMetadataEndDateCompletion.Value, Native.Library, "finishSeriesWithMetadata:endDate:completion:"u8), arg_metadata.Handle, arg_endDate.Handle, arg_completion);
         private static class Cache_FinishSeriesWithMetadataCompletion { internal static nint Value; }
         public void FinishSeriesWithMetadataCompletion(Foundation.NSDictionary arg_metadata, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishSeriesWithMetadataCompletion.Value, Native.Library, "finishSeriesWithMetadata:completion:"u8), arg_metadata, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishSeriesWithMetadataCompletion.Value, Native.Library, "finishSeriesWithMetadata:completion:"u8), arg_metadata.Handle, arg_completion);
         private static class Cache_Discard { internal static nint Value; }
         public void Discard() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Discard.Value, Native.Library, "discard"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Discard.Value, Native.Library, "discard"u8));
         private static class Cache_QuantityType { internal static nint Value; }
         public HealthKit.HKQuantityType QuantityType() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuantityType.Value, Native.Library, "quantityType"u8));
+            new HealthKit.HKQuantityType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_QuantityType.Value, Native.Library, "quantityType"u8)));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_Device { internal static nint Value; }
         public HealthKit.HKDevice Device() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new HealthKit.HKDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
     }
     public readonly partial struct HKQuantitySeriesSampleQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2580,22 +2580,22 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithQuantityTypePredicateQuantityHandler { internal static nint Value; }
         public HKQuantitySeriesSampleQuery InitWithQuantityTypePredicateQuantityHandler(HealthKit.HKQuantityType arg_quantityType, Foundation.NSPredicate arg_predicate, nint arg_quantityHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, Foundation.NSPredicate, nint, HKQuantitySeriesSampleQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQuantityTypePredicateQuantityHandler.Value, Native.Library, "initWithQuantityType:predicate:quantityHandler:"u8), arg_quantityType, arg_predicate, arg_quantityHandler);
+            new HKQuantitySeriesSampleQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQuantityTypePredicateQuantityHandler.Value, Native.Library, "initWithQuantityType:predicate:quantityHandler:"u8), arg_quantityType.Handle, arg_predicate.Handle, arg_quantityHandler));
         private static class Cache_InitWithSampleQuantityHandler { internal static nint Value; }
         public HKQuantitySeriesSampleQuery InitWithSampleQuantityHandler(HealthKit.HKQuantitySample arg_quantitySample, nint arg_quantityHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantitySample, nint, HKQuantitySeriesSampleQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleQuantityHandler.Value, Native.Library, "initWithSample:quantityHandler:"u8), arg_quantitySample, arg_quantityHandler);
+            new HKQuantitySeriesSampleQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleQuantityHandler.Value, Native.Library, "initWithSample:quantityHandler:"u8), arg_quantitySample.Handle, arg_quantityHandler));
         private static class Cache_IncludeSample { internal static nint Value; }
         public bool IncludeSample() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncludeSample.Value, Native.Library, "includeSample"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IncludeSample.Value, Native.Library, "includeSample"u8));
         private static class Cache_SetIncludeSample { internal static nint Value; }
         public void SetIncludeSample(bool arg_includeSample) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIncludeSample.Value, Native.Library, "setIncludeSample:"u8), arg_includeSample);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIncludeSample.Value, Native.Library, "setIncludeSample:"u8), arg_includeSample);
         private static class Cache_OrderByQuantitySampleStartDate { internal static nint Value; }
         public bool OrderByQuantitySampleStartDate() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OrderByQuantitySampleStartDate.Value, Native.Library, "orderByQuantitySampleStartDate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_OrderByQuantitySampleStartDate.Value, Native.Library, "orderByQuantitySampleStartDate"u8));
         private static class Cache_SetOrderByQuantitySampleStartDate { internal static nint Value; }
         public void SetOrderByQuantitySampleStartDate(bool arg_orderByQuantitySampleStartDate) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOrderByQuantitySampleStartDate.Value, Native.Library, "setOrderByQuantitySampleStartDate:"u8), arg_orderByQuantitySampleStartDate);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetOrderByQuantitySampleStartDate.Value, Native.Library, "setOrderByQuantitySampleStartDate:"u8), arg_orderByQuantitySampleStartDate);
     }
     public readonly partial struct HKSampleQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2606,19 +2606,19 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithSampleTypePredicateLimitSortDescriptorsResultsHandler { internal static nint Value; }
         public HKSampleQuery InitWithSampleTypePredicateLimitSortDescriptorsResultsHandler(HealthKit.HKSampleType arg_sampleType, Foundation.NSPredicate arg_predicate, nuint arg_limit, Foundation.NSArray arg_sortDescriptors, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType, Foundation.NSPredicate, nuint, Foundation.NSArray, nint, HKSampleQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTypePredicateLimitSortDescriptorsResultsHandler.Value, Native.Library, "initWithSampleType:predicate:limit:sortDescriptors:resultsHandler:"u8), arg_sampleType, arg_predicate, arg_limit, arg_sortDescriptors, arg_resultsHandler);
+            new HKSampleQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTypePredicateLimitSortDescriptorsResultsHandler.Value, Native.Library, "initWithSampleType:predicate:limit:sortDescriptors:resultsHandler:"u8), arg_sampleType.Handle, arg_predicate.Handle, arg_limit, arg_sortDescriptors.Handle, arg_resultsHandler));
         private static class Cache_InitWithQueryDescriptorsLimitResultsHandler { internal static nint Value; }
         public HKSampleQuery InitWithQueryDescriptorsLimitResultsHandler(Foundation.NSArray arg_queryDescriptors, nint arg_limit, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, nint, HKSampleQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryDescriptorsLimitResultsHandler.Value, Native.Library, "initWithQueryDescriptors:limit:resultsHandler:"u8), arg_queryDescriptors, arg_limit, arg_resultsHandler);
+            new HKSampleQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryDescriptorsLimitResultsHandler.Value, Native.Library, "initWithQueryDescriptors:limit:resultsHandler:"u8), arg_queryDescriptors.Handle, arg_limit, arg_resultsHandler));
         private static class Cache_InitWithQueryDescriptorsLimitSortDescriptorsResultsHandler { internal static nint Value; }
         public HKSampleQuery InitWithQueryDescriptorsLimitSortDescriptorsResultsHandler(Foundation.NSArray arg_queryDescriptors, nint arg_limit, Foundation.NSArray arg_sortDescriptors, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, Foundation.NSArray, nint, HKSampleQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryDescriptorsLimitSortDescriptorsResultsHandler.Value, Native.Library, "initWithQueryDescriptors:limit:sortDescriptors:resultsHandler:"u8), arg_queryDescriptors, arg_limit, arg_sortDescriptors, arg_resultsHandler);
+            new HKSampleQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryDescriptorsLimitSortDescriptorsResultsHandler.Value, Native.Library, "initWithQueryDescriptors:limit:sortDescriptors:resultsHandler:"u8), arg_queryDescriptors.Handle, arg_limit, arg_sortDescriptors.Handle, arg_resultsHandler));
         private static class Cache_Limit { internal static nint Value; }
         public nuint Limit() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Limit.Value, Native.Library, "limit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Limit.Value, Native.Library, "limit"u8));
         private static class Cache_SortDescriptors { internal static nint Value; }
         public Foundation.NSArray SortDescriptors() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SortDescriptors.Value, Native.Library, "sortDescriptors"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SortDescriptors.Value, Native.Library, "sortDescriptors"u8)));
     }
     public readonly partial struct HKSourceQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2629,7 +2629,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithSampleTypeSamplePredicateCompletionHandler { internal static nint Value; }
         public HKSourceQuery InitWithSampleTypeSamplePredicateCompletionHandler(HealthKit.HKSampleType arg_sampleType, Foundation.NSPredicate arg_objectPredicate, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKSampleType, Foundation.NSPredicate, nint, HKSourceQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTypeSamplePredicateCompletionHandler.Value, Native.Library, "initWithSampleType:samplePredicate:completionHandler:"u8), arg_sampleType, arg_objectPredicate, arg_completionHandler);
+            new HKSourceQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTypeSamplePredicateCompletionHandler.Value, Native.Library, "initWithSampleType:samplePredicate:completionHandler:"u8), arg_sampleType.Handle, arg_objectPredicate.Handle, arg_completionHandler));
     }
     public readonly partial struct HKStatisticsCollection(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2640,16 +2640,16 @@ public static unsafe partial class HealthKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StatisticsForDate { internal static nint Value; }
         public HealthKit.HKStatistics StatisticsForDate(Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, HealthKit.HKStatistics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForDate.Value, Native.Library, "statisticsForDate:"u8), arg_date);
+            new HealthKit.HKStatistics(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForDate.Value, Native.Library, "statisticsForDate:"u8), arg_date.Handle));
         private static class Cache_EnumerateStatisticsFromDateToDateWithBlock { internal static nint Value; }
         public void EnumerateStatisticsFromDateToDateWithBlock(Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateStatisticsFromDateToDateWithBlock.Value, Native.Library, "enumerateStatisticsFromDate:toDate:withBlock:"u8), arg_startDate, arg_endDate, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateStatisticsFromDateToDateWithBlock.Value, Native.Library, "enumerateStatisticsFromDate:toDate:withBlock:"u8), arg_startDate.Handle, arg_endDate.Handle, arg_block);
         private static class Cache_Statistics { internal static nint Value; }
         public Foundation.NSArray Statistics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Statistics.Value, Native.Library, "statistics"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Statistics.Value, Native.Library, "statistics"u8)));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSSet Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct HKStatisticsCollectionQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2660,28 +2660,28 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithQuantityTypeQuantitySamplePredicateOptionsAnchorDateIntervalComponents { internal static nint Value; }
         public HKStatisticsCollectionQuery InitWithQuantityTypeQuantitySamplePredicateOptionsAnchorDateIntervalComponents(HealthKit.HKQuantityType arg_quantityType, Foundation.NSPredicate arg_quantitySamplePredicate, HealthKit.HKStatisticsOptions arg_options, Foundation.NSDate arg_anchorDate, Foundation.NSDateComponents arg_intervalComponents) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, Foundation.NSPredicate, HealthKit.HKStatisticsOptions, Foundation.NSDate, Foundation.NSDateComponents, HKStatisticsCollectionQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQuantityTypeQuantitySamplePredicateOptionsAnchorDateIntervalComponents.Value, Native.Library, "initWithQuantityType:quantitySamplePredicate:options:anchorDate:intervalComponents:"u8), arg_quantityType, arg_quantitySamplePredicate, arg_options, arg_anchorDate, arg_intervalComponents);
+            new HKStatisticsCollectionQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQuantityTypeQuantitySamplePredicateOptionsAnchorDateIntervalComponents.Value, Native.Library, "initWithQuantityType:quantitySamplePredicate:options:anchorDate:intervalComponents:"u8), arg_quantityType.Handle, arg_quantitySamplePredicate.Handle, (ulong)arg_options, arg_anchorDate.Handle, arg_intervalComponents.Handle));
         private static class Cache_AnchorDate { internal static nint Value; }
         public Foundation.NSDate AnchorDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnchorDate.Value, Native.Library, "anchorDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AnchorDate.Value, Native.Library, "anchorDate"u8)));
         private static class Cache_Options { internal static nint Value; }
         public HealthKit.HKStatisticsOptions Options() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKStatisticsOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
+            (HealthKit.HKStatisticsOptions)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
         private static class Cache_IntervalComponents { internal static nint Value; }
         public Foundation.NSDateComponents IntervalComponents() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntervalComponents.Value, Native.Library, "intervalComponents"u8));
+            new Foundation.NSDateComponents(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IntervalComponents.Value, Native.Library, "intervalComponents"u8)));
         private static class Cache_InitialResultsHandler { internal static nint Value; }
         public nint InitialResultsHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitialResultsHandler.Value, Native.Library, "initialResultsHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitialResultsHandler.Value, Native.Library, "initialResultsHandler"u8));
         private static class Cache_SetInitialResultsHandler { internal static nint Value; }
         public void SetInitialResultsHandler(nint arg_initialResultsHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInitialResultsHandler.Value, Native.Library, "setInitialResultsHandler:"u8), arg_initialResultsHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInitialResultsHandler.Value, Native.Library, "setInitialResultsHandler:"u8), arg_initialResultsHandler);
         private static class Cache_StatisticsUpdateHandler { internal static nint Value; }
         public nint StatisticsUpdateHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StatisticsUpdateHandler.Value, Native.Library, "statisticsUpdateHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StatisticsUpdateHandler.Value, Native.Library, "statisticsUpdateHandler"u8));
         private static class Cache_SetStatisticsUpdateHandler { internal static nint Value; }
         public void SetStatisticsUpdateHandler(nint arg_statisticsUpdateHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStatisticsUpdateHandler.Value, Native.Library, "setStatisticsUpdateHandler:"u8), arg_statisticsUpdateHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStatisticsUpdateHandler.Value, Native.Library, "setStatisticsUpdateHandler:"u8), arg_statisticsUpdateHandler);
     }
     public readonly partial struct HKStatisticsQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2692,7 +2692,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithQuantityTypeQuantitySamplePredicateOptionsCompletionHandler { internal static nint Value; }
         public HKStatisticsQuery InitWithQuantityTypeQuantitySamplePredicateOptionsCompletionHandler(HealthKit.HKQuantityType arg_quantityType, Foundation.NSPredicate arg_quantitySamplePredicate, HealthKit.HKStatisticsOptions arg_options, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKQuantityType, Foundation.NSPredicate, HealthKit.HKStatisticsOptions, nint, HKStatisticsQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQuantityTypeQuantitySamplePredicateOptionsCompletionHandler.Value, Native.Library, "initWithQuantityType:quantitySamplePredicate:options:completionHandler:"u8), arg_quantityType, arg_quantitySamplePredicate, arg_options, arg_handler);
+            new HKStatisticsQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQuantityTypeQuantitySamplePredicateOptionsCompletionHandler.Value, Native.Library, "initWithQuantityType:quantitySamplePredicate:options:completionHandler:"u8), arg_quantityType.Handle, arg_quantitySamplePredicate.Handle, (ulong)arg_options, arg_handler));
     }
     public readonly partial struct HKUserAnnotatedMedication(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2705,16 +2705,16 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Nickname { internal static nint Value; }
         public Foundation.NSString Nickname() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Nickname.Value, Native.Library, "nickname"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Nickname.Value, Native.Library, "nickname"u8)));
         private static class Cache_IsArchived { internal static nint Value; }
         public bool IsArchived() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsArchived.Value, Native.Library, "isArchived"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsArchived.Value, Native.Library, "isArchived"u8));
         private static class Cache_HasSchedule { internal static nint Value; }
         public bool HasSchedule() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasSchedule.Value, Native.Library, "hasSchedule"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasSchedule.Value, Native.Library, "hasSchedule"u8));
         private static class Cache_Medication { internal static nint Value; }
         public HealthKit.HKMedicationConcept Medication() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKMedicationConcept>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Medication.Value, Native.Library, "medication"u8));
+            new HealthKit.HKMedicationConcept(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Medication.Value, Native.Library, "medication"u8)));
     }
     public readonly partial struct HKUserAnnotatedMedicationQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2725,7 +2725,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithPredicateLimitResultsHandler { internal static nint Value; }
         public HKUserAnnotatedMedicationQuery InitWithPredicateLimitResultsHandler(Foundation.NSPredicate arg_predicate, nuint arg_limit, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, nuint, nint, HKUserAnnotatedMedicationQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPredicateLimitResultsHandler.Value, Native.Library, "initWithPredicate:limit:resultsHandler:"u8), arg_predicate, arg_limit, arg_resultsHandler);
+            new HKUserAnnotatedMedicationQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPredicateLimitResultsHandler.Value, Native.Library, "initWithPredicate:limit:resultsHandler:"u8), arg_predicate.Handle, arg_limit, arg_resultsHandler));
     }
     public readonly partial struct HKVerifiableClinicalRecord(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2736,34 +2736,34 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSample AsHKSample => new(Handle);
         private static class Cache_RecordTypes { internal static nint Value; }
         public Foundation.NSArray RecordTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordTypes.Value, Native.Library, "recordTypes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordTypes.Value, Native.Library, "recordTypes"u8)));
         private static class Cache_IssuerIdentifier { internal static nint Value; }
         public Foundation.NSString IssuerIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssuerIdentifier.Value, Native.Library, "issuerIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IssuerIdentifier.Value, Native.Library, "issuerIdentifier"u8)));
         private static class Cache_Subject { internal static nint Value; }
         public HealthKit.HKVerifiableClinicalRecordSubject Subject() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKVerifiableClinicalRecordSubject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subject.Value, Native.Library, "subject"u8));
+            new HealthKit.HKVerifiableClinicalRecordSubject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subject.Value, Native.Library, "subject"u8)));
         private static class Cache_IssuedDate { internal static nint Value; }
         public Foundation.NSDate IssuedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssuedDate.Value, Native.Library, "issuedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IssuedDate.Value, Native.Library, "issuedDate"u8)));
         private static class Cache_RelevantDate { internal static nint Value; }
         public Foundation.NSDate RelevantDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelevantDate.Value, Native.Library, "relevantDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RelevantDate.Value, Native.Library, "relevantDate"u8)));
         private static class Cache_ExpirationDate { internal static nint Value; }
         public Foundation.NSDate ExpirationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExpirationDate.Value, Native.Library, "expirationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExpirationDate.Value, Native.Library, "expirationDate"u8)));
         private static class Cache_ItemNames { internal static nint Value; }
         public Foundation.NSArray ItemNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemNames.Value, Native.Library, "itemNames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ItemNames.Value, Native.Library, "itemNames"u8)));
         private static class Cache_SourceType { internal static nint Value; }
         public Foundation.NSString SourceType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceType.Value, Native.Library, "sourceType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceType.Value, Native.Library, "sourceType"u8)));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
         private static class Cache_JWSRepresentation { internal static nint Value; }
         public Foundation.NSData JWSRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JWSRepresentation.Value, Native.Library, "JWSRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JWSRepresentation.Value, Native.Library, "JWSRepresentation"u8)));
     }
     public readonly partial struct HKVerifiableClinicalRecordSubject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2776,10 +2776,10 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FullName { internal static nint Value; }
         public Foundation.NSString FullName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FullName.Value, Native.Library, "fullName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FullName.Value, Native.Library, "fullName"u8)));
         private static class Cache_DateOfBirthComponents { internal static nint Value; }
         public Foundation.NSDateComponents DateOfBirthComponents() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateOfBirthComponents.Value, Native.Library, "dateOfBirthComponents"u8));
+            new Foundation.NSDateComponents(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DateOfBirthComponents.Value, Native.Library, "dateOfBirthComponents"u8)));
     }
     public readonly partial struct HKVerifiableClinicalRecordQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2790,16 +2790,16 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithRecordTypesPredicateResultsHandler { internal static nint Value; }
         public HKVerifiableClinicalRecordQuery InitWithRecordTypesPredicateResultsHandler(Foundation.NSArray arg_recordTypes, Foundation.NSPredicate arg_predicate, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSPredicate, nint, HKVerifiableClinicalRecordQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordTypesPredicateResultsHandler.Value, Native.Library, "initWithRecordTypes:predicate:resultsHandler:"u8), arg_recordTypes, arg_predicate, arg_resultsHandler);
+            new HKVerifiableClinicalRecordQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordTypesPredicateResultsHandler.Value, Native.Library, "initWithRecordTypes:predicate:resultsHandler:"u8), arg_recordTypes.Handle, arg_predicate.Handle, arg_resultsHandler));
         private static class Cache_InitWithRecordTypesSourceTypesPredicateResultsHandler { internal static nint Value; }
         public HKVerifiableClinicalRecordQuery InitWithRecordTypesSourceTypesPredicateResultsHandler(Foundation.NSArray arg_recordTypes, Foundation.NSArray arg_sourceTypes, Foundation.NSPredicate arg_predicate, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, Foundation.NSPredicate, nint, HKVerifiableClinicalRecordQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordTypesSourceTypesPredicateResultsHandler.Value, Native.Library, "initWithRecordTypes:sourceTypes:predicate:resultsHandler:"u8), arg_recordTypes, arg_sourceTypes, arg_predicate, arg_resultsHandler);
+            new HKVerifiableClinicalRecordQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordTypesSourceTypesPredicateResultsHandler.Value, Native.Library, "initWithRecordTypes:sourceTypes:predicate:resultsHandler:"u8), arg_recordTypes.Handle, arg_sourceTypes.Handle, arg_predicate.Handle, arg_resultsHandler));
         private static class Cache_RecordTypes { internal static nint Value; }
         public Foundation.NSArray RecordTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordTypes.Value, Native.Library, "recordTypes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordTypes.Value, Native.Library, "recordTypes"u8)));
         private static class Cache_SourceTypes { internal static nint Value; }
         public Foundation.NSArray SourceTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceTypes.Value, Native.Library, "sourceTypes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceTypes.Value, Native.Library, "sourceTypes"u8)));
     }
     public readonly partial struct HKWorkoutEffortRelationship(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2812,13 +2812,13 @@ public static unsafe partial class HealthKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Workout { internal static nint Value; }
         public HealthKit.HKWorkout Workout() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Workout.Value, Native.Library, "workout"u8));
+            new HealthKit.HKWorkout(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Workout.Value, Native.Library, "workout"u8)));
         private static class Cache_Activity { internal static nint Value; }
         public HealthKit.HKWorkoutActivity Activity() =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutActivity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Activity.Value, Native.Library, "activity"u8));
+            new HealthKit.HKWorkoutActivity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Activity.Value, Native.Library, "activity"u8)));
         private static class Cache_Samples { internal static nint Value; }
         public Foundation.NSArray Samples() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Samples.Value, Native.Library, "samples"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Samples.Value, Native.Library, "samples"u8)));
     }
     public readonly partial struct HKWorkoutEffortRelationshipQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2829,7 +2829,7 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithPredicateAnchorOptionsResultsHandler { internal static nint Value; }
         public HKWorkoutEffortRelationshipQuery InitWithPredicateAnchorOptionsResultsHandler(Foundation.NSPredicate arg_predicate, HealthKit.HKQueryAnchor arg_anchor, HealthKit.HKWorkoutEffortRelationshipQueryOptions arg_options, nint arg_resultsHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, HealthKit.HKQueryAnchor, HealthKit.HKWorkoutEffortRelationshipQueryOptions, nint, HKWorkoutEffortRelationshipQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPredicateAnchorOptionsResultsHandler.Value, Native.Library, "initWithPredicate:anchor:options:resultsHandler:"u8), arg_predicate, arg_anchor, arg_options, arg_resultsHandler);
+            new HKWorkoutEffortRelationshipQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPredicateAnchorOptionsResultsHandler.Value, Native.Library, "initWithPredicate:anchor:options:resultsHandler:"u8), arg_predicate.Handle, arg_anchor.Handle, (long)arg_options, arg_resultsHandler));
     }
     public readonly partial struct HKWorkoutRoute(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2848,16 +2848,16 @@ public static unsafe partial class HealthKit
         public HealthKit.HKSeriesBuilder AsHKSeriesBuilder => new(Handle);
         private static class Cache_InitWithHealthStoreDevice { internal static nint Value; }
         public HKWorkoutRouteBuilder InitWithHealthStoreDevice(HealthKit.HKHealthStore arg_healthStore, HealthKit.HKDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKHealthStore, HealthKit.HKDevice, HKWorkoutRouteBuilder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreDevice.Value, Native.Library, "initWithHealthStore:device:"u8), arg_healthStore, arg_device);
+            new HKWorkoutRouteBuilder(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreDevice.Value, Native.Library, "initWithHealthStore:device:"u8), arg_healthStore.Handle, arg_device.Handle));
         private static class Cache_InsertRouteDataCompletion { internal static nint Value; }
         public void InsertRouteDataCompletion(Foundation.NSArray arg_routeData, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertRouteDataCompletion.Value, Native.Library, "insertRouteData:completion:"u8), arg_routeData, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertRouteDataCompletion.Value, Native.Library, "insertRouteData:completion:"u8), arg_routeData.Handle, arg_completion);
         private static class Cache_AddMetadataCompletion { internal static nint Value; }
         public void AddMetadataCompletion(Foundation.NSDictionary arg_metadata, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddMetadataCompletion.Value, Native.Library, "addMetadata:completion:"u8), arg_metadata, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddMetadataCompletion.Value, Native.Library, "addMetadata:completion:"u8), arg_metadata.Handle, arg_completion);
         private static class Cache_FinishRouteWithWorkoutMetadataCompletion { internal static nint Value; }
         public void FinishRouteWithWorkoutMetadataCompletion(HealthKit.HKWorkout arg_workout, Foundation.NSDictionary arg_metadata, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkout, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishRouteWithWorkoutMetadataCompletion.Value, Native.Library, "finishRouteWithWorkout:metadata:completion:"u8), arg_workout, arg_metadata, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishRouteWithWorkoutMetadataCompletion.Value, Native.Library, "finishRouteWithWorkout:metadata:completion:"u8), arg_workout.Handle, arg_metadata.Handle, arg_completion);
     }
     public readonly partial struct HKWorkoutRouteQuery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2868,10 +2868,10 @@ public static unsafe partial class HealthKit
         public HealthKit.HKQuery AsHKQuery => new(Handle);
         private static class Cache_InitWithRouteDataHandler { internal static nint Value; }
         public HKWorkoutRouteQuery InitWithRouteDataHandler(HealthKit.HKWorkoutRoute arg_workoutRoute, nint arg_dataHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutRoute, nint, HKWorkoutRouteQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRouteDataHandler.Value, Native.Library, "initWithRoute:dataHandler:"u8), arg_workoutRoute, arg_dataHandler);
+            new HKWorkoutRouteQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRouteDataHandler.Value, Native.Library, "initWithRoute:dataHandler:"u8), arg_workoutRoute.Handle, arg_dataHandler));
         private static class Cache_InitWithRouteDateIntervalDataHandler { internal static nint Value; }
         public HKWorkoutRouteQuery InitWithRouteDateIntervalDataHandler(HealthKit.HKWorkoutRoute arg_workoutRoute, Foundation.NSDateInterval arg_dateInterval, nint arg_dataHandler) =>
-            ((delegate* unmanaged<nint, nint, HealthKit.HKWorkoutRoute, Foundation.NSDateInterval, nint, HKWorkoutRouteQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRouteDateIntervalDataHandler.Value, Native.Library, "initWithRoute:dateInterval:dataHandler:"u8), arg_workoutRoute, arg_dateInterval, arg_dataHandler);
+            new HKWorkoutRouteQuery(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRouteDateIntervalDataHandler.Value, Native.Library, "initWithRoute:dateInterval:dataHandler:"u8), arg_workoutRoute.Handle, arg_dateInterval.Handle, arg_dataHandler));
     }
     public enum HKErrorCode : long
     {
@@ -3552,25 +3552,25 @@ public static unsafe partial class HealthKit
     }
     private static class Cache_HKCategoryValueSleepAnalysisAsleepValues { internal static nint Value; }
     public static Foundation.NSSet HKCategoryValueSleepAnalysisAsleepValues() =>
-        ((delegate* unmanaged<Foundation.NSSet>) ObjCRuntime.Export(ref Cache_HKCategoryValueSleepAnalysisAsleepValues.Value, Native.Library, "HKCategoryValueSleepAnalysisAsleepValues"))();
+        new Foundation.NSSet(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_HKCategoryValueSleepAnalysisAsleepValues.Value, Native.Library, "HKCategoryValueSleepAnalysisAsleepValues"), "HKCategoryValueSleepAnalysisAsleepValues"));
     private static class Cache_HKStateOfMindValenceClassificationForValence { internal static nint Value; }
     public static Foundation.NSNumber HKStateOfMindValenceClassificationForValence(double arg_valence) =>
-        ((delegate* unmanaged<double, Foundation.NSNumber>) ObjCRuntime.Export(ref Cache_HKStateOfMindValenceClassificationForValence.Value, Native.Library, "HKStateOfMindValenceClassificationForValence"))(arg_valence);
+        new Foundation.NSNumber(PommeFrameworksDispatch.call_double_nint(ObjCRuntime.Export(ref Cache_HKStateOfMindValenceClassificationForValence.Value, Native.Library, "HKStateOfMindValenceClassificationForValence"), arg_valence, "HKStateOfMindValenceClassificationForValence"));
     private static class Cache_HKAppleSleepingBreathingDisturbancesClassificationForQuantity { internal static nint Value; }
     public static Foundation.NSNumber HKAppleSleepingBreathingDisturbancesClassificationForQuantity(HealthKit.HKQuantity arg_value) =>
-        ((delegate* unmanaged<HealthKit.HKQuantity, Foundation.NSNumber>) ObjCRuntime.Export(ref Cache_HKAppleSleepingBreathingDisturbancesClassificationForQuantity.Value, Native.Library, "HKAppleSleepingBreathingDisturbancesClassificationForQuantity"))(arg_value);
+        new Foundation.NSNumber(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_HKAppleSleepingBreathingDisturbancesClassificationForQuantity.Value, Native.Library, "HKAppleSleepingBreathingDisturbancesClassificationForQuantity"), arg_value.Handle, "HKAppleSleepingBreathingDisturbancesClassificationForQuantity"));
     private static class Cache_HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification { internal static nint Value; }
     public static HealthKit.HKQuantity HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification(HealthKit.HKAppleSleepingBreathingDisturbancesClassification arg_classification) =>
-        ((delegate* unmanaged<HealthKit.HKAppleSleepingBreathingDisturbancesClassification, HealthKit.HKQuantity>) ObjCRuntime.Export(ref Cache_HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification.Value, Native.Library, "HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification"))(arg_classification);
+        new HealthKit.HKQuantity(PommeFrameworksDispatch.call_long_nint(ObjCRuntime.Export(ref Cache_HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification.Value, Native.Library, "HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification"), (long)arg_classification, "HKAppleSleepingBreathingDisturbancesMinimumQuantityForClassification"));
     private static class Cache_HKAppleWalkingSteadinessClassificationForQuantity { internal static nint Value; }
     public static bool HKAppleWalkingSteadinessClassificationForQuantity(HealthKit.HKQuantity arg_value, HealthKit.HKAppleWalkingSteadinessClassification* arg_classificationOut, Foundation.NSError* arg_errorOut) =>
-        ((delegate* unmanaged<HealthKit.HKQuantity, HealthKit.HKAppleWalkingSteadinessClassification*, Foundation.NSError*, bool>) ObjCRuntime.Export(ref Cache_HKAppleWalkingSteadinessClassificationForQuantity.Value, Native.Library, "HKAppleWalkingSteadinessClassificationForQuantity"))(arg_value, arg_classificationOut, arg_errorOut);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_HKAppleWalkingSteadinessClassificationForQuantity.Value, Native.Library, "HKAppleWalkingSteadinessClassificationForQuantity"), arg_value.Handle, arg_classificationOut, arg_errorOut, "HKAppleWalkingSteadinessClassificationForQuantity");
     private static class Cache_HKAppleWalkingSteadinessMinimumQuantityForClassification { internal static nint Value; }
     public static HealthKit.HKQuantity HKAppleWalkingSteadinessMinimumQuantityForClassification(HealthKit.HKAppleWalkingSteadinessClassification arg_classification) =>
-        ((delegate* unmanaged<HealthKit.HKAppleWalkingSteadinessClassification, HealthKit.HKQuantity>) ObjCRuntime.Export(ref Cache_HKAppleWalkingSteadinessMinimumQuantityForClassification.Value, Native.Library, "HKAppleWalkingSteadinessMinimumQuantityForClassification"))(arg_classification);
+        new HealthKit.HKQuantity(PommeFrameworksDispatch.call_long_nint(ObjCRuntime.Export(ref Cache_HKAppleWalkingSteadinessMinimumQuantityForClassification.Value, Native.Library, "HKAppleWalkingSteadinessMinimumQuantityForClassification"), (long)arg_classification, "HKAppleWalkingSteadinessMinimumQuantityForClassification"));
     private static class Cache_HKAppleWalkingSteadinessMaximumQuantityForClassification { internal static nint Value; }
     public static HealthKit.HKQuantity HKAppleWalkingSteadinessMaximumQuantityForClassification(HealthKit.HKAppleWalkingSteadinessClassification arg_classification) =>
-        ((delegate* unmanaged<HealthKit.HKAppleWalkingSteadinessClassification, HealthKit.HKQuantity>) ObjCRuntime.Export(ref Cache_HKAppleWalkingSteadinessMaximumQuantityForClassification.Value, Native.Library, "HKAppleWalkingSteadinessMaximumQuantityForClassification"))(arg_classification);
+        new HealthKit.HKQuantity(PommeFrameworksDispatch.call_long_nint(ObjCRuntime.Export(ref Cache_HKAppleWalkingSteadinessMaximumQuantityForClassification.Value, Native.Library, "HKAppleWalkingSteadinessMaximumQuantityForClassification"), (long)arg_classification, "HKAppleWalkingSteadinessMaximumQuantityForClassification"));
     private static class Cache_HKErrorDomain { internal static nint Value; }
     public static Foundation.NSString HKErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_HKErrorDomain.Value, Native.Library, "HKErrorDomain");
     private static class Cache_HKPredicateKeyPathDateComponents { internal static nint Value; }

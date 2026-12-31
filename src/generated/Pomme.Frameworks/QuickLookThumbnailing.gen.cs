@@ -15,16 +15,16 @@ public static unsafe partial class QuickLookThumbnailing
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public QuickLookThumbnailing.QLThumbnailRepresentationType Type() =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLThumbnailRepresentationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (QuickLookThumbnailing.QLThumbnailRepresentationType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_CGImage { internal static nint Value; }
         public void* CGImage() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
         private static class Cache_NSImage { internal static nint Value; }
         public AppKit.NSImage NSImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NSImage.Value, Native.Library, "NSImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NSImage.Value, Native.Library, "NSImage"u8)));
         private static class Cache_ContentRect { internal static nint Value; }
         public CoreFoundation.CGRect ContentRect() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentRect.Value, Native.Library, "contentRect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ContentRect.Value, Native.Library, "contentRect"u8));
     }
     public readonly partial struct QLThumbnailProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -35,7 +35,7 @@ public static unsafe partial class QuickLookThumbnailing
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ProvideThumbnailForFileRequestCompletionHandler { internal static nint Value; }
         public void ProvideThumbnailForFileRequestCompletionHandler(QuickLookThumbnailing.QLFileThumbnailRequest arg_request, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLFileThumbnailRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProvideThumbnailForFileRequestCompletionHandler.Value, Native.Library, "provideThumbnailForFileRequest:completionHandler:"u8), arg_request, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProvideThumbnailForFileRequestCompletionHandler.Value, Native.Library, "provideThumbnailForFileRequest:completionHandler:"u8), arg_request.Handle, arg_handler);
     }
     public readonly partial struct QLFileThumbnailRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -46,16 +46,16 @@ public static unsafe partial class QuickLookThumbnailing
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MaximumSize { internal static nint Value; }
         public CoreFoundation.CGSize MaximumSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumSize.Value, Native.Library, "maximumSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_MaximumSize.Value, Native.Library, "maximumSize"u8));
         private static class Cache_MinimumSize { internal static nint Value; }
         public CoreFoundation.CGSize MinimumSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumSize.Value, Native.Library, "minimumSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_MinimumSize.Value, Native.Library, "minimumSize"u8));
         private static class Cache_Scale { internal static nint Value; }
         public double Scale() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
         private static class Cache_FileURL { internal static nint Value; }
         public Foundation.NSURL FileURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileURL.Value, Native.Library, "fileURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FileURL.Value, Native.Library, "fileURL"u8)));
     }
     public readonly partial struct QLThumbnailReply(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -66,19 +66,19 @@ public static unsafe partial class QuickLookThumbnailing
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReplyWithContextSizeDrawingBlock { internal static nint Value; }
         public static QLThumbnailReply ReplyWithContextSizeDrawingBlock(CoreFoundation.CGSize arg_contextSize, nint arg_drawingBlock) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, nint, QLThumbnailReply>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplyWithContextSizeDrawingBlock.Value, Native.Library, "replyWithContextSize:drawingBlock:"u8), arg_contextSize, arg_drawingBlock);
+            new QLThumbnailReply(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplyWithContextSizeDrawingBlock.Value, Native.Library, "replyWithContextSize:drawingBlock:"u8), arg_contextSize, arg_drawingBlock));
         private static class Cache_ReplyWithContextSizeCurrentContextDrawingBlock { internal static nint Value; }
         public static QLThumbnailReply ReplyWithContextSizeCurrentContextDrawingBlock(CoreFoundation.CGSize arg_contextSize, nint arg_drawingBlock) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, nint, QLThumbnailReply>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplyWithContextSizeCurrentContextDrawingBlock.Value, Native.Library, "replyWithContextSize:currentContextDrawingBlock:"u8), arg_contextSize, arg_drawingBlock);
+            new QLThumbnailReply(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplyWithContextSizeCurrentContextDrawingBlock.Value, Native.Library, "replyWithContextSize:currentContextDrawingBlock:"u8), arg_contextSize, arg_drawingBlock));
         private static class Cache_ReplyWithImageFileURL { internal static nint Value; }
         public static QLThumbnailReply ReplyWithImageFileURL(Foundation.NSURL arg_fileURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, QLThumbnailReply>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplyWithImageFileURL.Value, Native.Library, "replyWithImageFileURL:"u8), arg_fileURL);
+            new QLThumbnailReply(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplyWithImageFileURL.Value, Native.Library, "replyWithImageFileURL:"u8), arg_fileURL.Handle));
         private static class Cache_ExtensionBadge { internal static nint Value; }
         public Foundation.NSString ExtensionBadge() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtensionBadge.Value, Native.Library, "extensionBadge"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExtensionBadge.Value, Native.Library, "extensionBadge"u8)));
         private static class Cache_SetExtensionBadge { internal static nint Value; }
         public void SetExtensionBadge(Foundation.NSString arg_extensionBadge) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExtensionBadge.Value, Native.Library, "setExtensionBadge:"u8), arg_extensionBadge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExtensionBadge.Value, Native.Library, "setExtensionBadge:"u8), arg_extensionBadge.Handle);
     }
     public readonly partial struct QLThumbnailGenerationRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -91,34 +91,34 @@ public static unsafe partial class QuickLookThumbnailing
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithFileAtURLSizeScaleRepresentationTypes { internal static nint Value; }
         public QLThumbnailGenerationRequest InitWithFileAtURLSizeScaleRepresentationTypes(Foundation.NSURL arg_url, CoreFoundation.CGSize arg_size, double arg_scale, QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes arg_representationTypes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, CoreFoundation.CGSize, double, QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes, QLThumbnailGenerationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileAtURLSizeScaleRepresentationTypes.Value, Native.Library, "initWithFileAtURL:size:scale:representationTypes:"u8), arg_url, arg_size, arg_scale, arg_representationTypes);
+            new QLThumbnailGenerationRequest(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_double_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileAtURLSizeScaleRepresentationTypes.Value, Native.Library, "initWithFileAtURL:size:scale:representationTypes:"u8), arg_url.Handle, arg_size, arg_scale, (ulong)arg_representationTypes));
         private static class Cache_ContentType { internal static nint Value; }
         public UniformTypeIdentifiers.UTType ContentType() =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8));
+            new UniformTypeIdentifiers.UTType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8)));
         private static class Cache_SetContentType { internal static nint Value; }
         public void SetContentType(UniformTypeIdentifiers.UTType arg_contentType) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContentType.Value, Native.Library, "setContentType:"u8), arg_contentType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentType.Value, Native.Library, "setContentType:"u8), arg_contentType.Handle);
         private static class Cache_MinimumDimension { internal static nint Value; }
         public double MinimumDimension() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumDimension.Value, Native.Library, "minimumDimension"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MinimumDimension.Value, Native.Library, "minimumDimension"u8));
         private static class Cache_SetMinimumDimension { internal static nint Value; }
         public void SetMinimumDimension(double arg_minimumDimension) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumDimension.Value, Native.Library, "setMinimumDimension:"u8), arg_minimumDimension);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumDimension.Value, Native.Library, "setMinimumDimension:"u8), arg_minimumDimension);
         private static class Cache_IconMode { internal static nint Value; }
         public bool IconMode() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IconMode.Value, Native.Library, "iconMode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IconMode.Value, Native.Library, "iconMode"u8));
         private static class Cache_SetIconMode { internal static nint Value; }
         public void SetIconMode(bool arg_iconMode) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIconMode.Value, Native.Library, "setIconMode:"u8), arg_iconMode);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIconMode.Value, Native.Library, "setIconMode:"u8), arg_iconMode);
         private static class Cache_Size { internal static nint Value; }
         public CoreFoundation.CGSize Size() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_Scale { internal static nint Value; }
         public double Scale() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
         private static class Cache_RepresentationTypes { internal static nint Value; }
         public QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes RepresentationTypes() =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RepresentationTypes.Value, Native.Library, "representationTypes"u8));
+            (QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_RepresentationTypes.Value, Native.Library, "representationTypes"u8));
     }
     public readonly partial struct QLThumbnailGenerator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -129,22 +129,22 @@ public static unsafe partial class QuickLookThumbnailing
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GenerateBestRepresentationForRequestCompletionHandler { internal static nint Value; }
         public void GenerateBestRepresentationForRequestCompletionHandler(QuickLookThumbnailing.QLThumbnailGenerationRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLThumbnailGenerationRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GenerateBestRepresentationForRequestCompletionHandler.Value, Native.Library, "generateBestRepresentationForRequest:completionHandler:"u8), arg_request, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GenerateBestRepresentationForRequestCompletionHandler.Value, Native.Library, "generateBestRepresentationForRequest:completionHandler:"u8), arg_request.Handle, arg_completionHandler);
         private static class Cache_GenerateRepresentationsForRequestUpdateHandler { internal static nint Value; }
         public void GenerateRepresentationsForRequestUpdateHandler(QuickLookThumbnailing.QLThumbnailGenerationRequest arg_request, nint arg_updateHandler) =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLThumbnailGenerationRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GenerateRepresentationsForRequestUpdateHandler.Value, Native.Library, "generateRepresentationsForRequest:updateHandler:"u8), arg_request, arg_updateHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GenerateRepresentationsForRequestUpdateHandler.Value, Native.Library, "generateRepresentationsForRequest:updateHandler:"u8), arg_request.Handle, arg_updateHandler);
         private static class Cache_CancelRequest { internal static nint Value; }
         public void CancelRequest(QuickLookThumbnailing.QLThumbnailGenerationRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLThumbnailGenerationRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelRequest.Value, Native.Library, "cancelRequest:"u8), arg_request);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelRequest.Value, Native.Library, "cancelRequest:"u8), arg_request.Handle);
         private static class Cache_SaveBestRepresentationForRequestToFileAtURLAsContentTypeCompletionHandler { internal static nint Value; }
         public void SaveBestRepresentationForRequestToFileAtURLAsContentTypeCompletionHandler(QuickLookThumbnailing.QLThumbnailGenerationRequest arg_request, Foundation.NSURL arg_fileURL, UniformTypeIdentifiers.UTType arg_contentType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLThumbnailGenerationRequest, Foundation.NSURL, UniformTypeIdentifiers.UTType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveBestRepresentationForRequestToFileAtURLAsContentTypeCompletionHandler.Value, Native.Library, "saveBestRepresentationForRequest:toFileAtURL:asContentType:completionHandler:"u8), arg_request, arg_fileURL, arg_contentType, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveBestRepresentationForRequestToFileAtURLAsContentTypeCompletionHandler.Value, Native.Library, "saveBestRepresentationForRequest:toFileAtURL:asContentType:completionHandler:"u8), arg_request.Handle, arg_fileURL.Handle, arg_contentType.Handle, arg_completionHandler);
         private static class Cache_SaveBestRepresentationForRequestToFileAtURLWithContentTypeCompletionHandler { internal static nint Value; }
         public void SaveBestRepresentationForRequestToFileAtURLWithContentTypeCompletionHandler(QuickLookThumbnailing.QLThumbnailGenerationRequest arg_request, Foundation.NSURL arg_fileURL, Foundation.NSString arg_contentType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLThumbnailGenerationRequest, Foundation.NSURL, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveBestRepresentationForRequestToFileAtURLWithContentTypeCompletionHandler.Value, Native.Library, "saveBestRepresentationForRequest:toFileAtURL:withContentType:completionHandler:"u8), arg_request, arg_fileURL, arg_contentType, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveBestRepresentationForRequestToFileAtURLWithContentTypeCompletionHandler.Value, Native.Library, "saveBestRepresentationForRequest:toFileAtURL:withContentType:completionHandler:"u8), arg_request.Handle, arg_fileURL.Handle, arg_contentType.Handle, arg_completionHandler);
         private static class Cache_SharedGenerator { internal static nint Value; }
         public static QuickLookThumbnailing.QLThumbnailGenerator SharedGenerator() =>
-            ((delegate* unmanaged<nint, nint, QuickLookThumbnailing.QLThumbnailGenerator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedGenerator.Value, Native.Library, "sharedGenerator"u8));
+            new QuickLookThumbnailing.QLThumbnailGenerator(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedGenerator.Value, Native.Library, "sharedGenerator"u8)));
     }
     public enum QLThumbnailRepresentationType : long
     {

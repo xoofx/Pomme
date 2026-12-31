@@ -15,13 +15,13 @@ public static unsafe partial class ExecutionPolicy
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public EPDeveloperTool Init() =>
-            ((delegate* unmanaged<nint, nint, EPDeveloperTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new EPDeveloperTool(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_RequestDeveloperToolAccessWithCompletionHandler { internal static nint Value; }
         public void RequestDeveloperToolAccessWithCompletionHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDeveloperToolAccessWithCompletionHandler.Value, Native.Library, "requestDeveloperToolAccessWithCompletionHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestDeveloperToolAccessWithCompletionHandler.Value, Native.Library, "requestDeveloperToolAccessWithCompletionHandler:"u8), arg_handler);
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public ExecutionPolicy.EPDeveloperToolStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, ExecutionPolicy.EPDeveloperToolStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (ExecutionPolicy.EPDeveloperToolStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
     }
     public readonly partial struct EPExecutionPolicy(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -32,10 +32,10 @@ public static unsafe partial class ExecutionPolicy
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public EPExecutionPolicy Init() =>
-            ((delegate* unmanaged<nint, nint, EPExecutionPolicy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new EPExecutionPolicy(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_AddPolicyExceptionForURLError { internal static nint Value; }
         public bool AddPolicyExceptionForURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddPolicyExceptionForURLError.Value, Native.Library, "addPolicyExceptionForURL:error:"u8), arg_url, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AddPolicyExceptionForURLError.Value, Native.Library, "addPolicyExceptionForURL:error:"u8), arg_url.Handle, arg_error);
     }
     public enum EPDeveloperToolStatus : long
     {

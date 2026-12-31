@@ -15,19 +15,19 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithFirstValueSecondValue { internal static nint Value; }
         public PHASENumericPair InitWithFirstValueSecondValue(double arg_first, double arg_second) =>
-            ((delegate* unmanaged<nint, nint, double, double, PHASENumericPair>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFirstValueSecondValue.Value, Native.Library, "initWithFirstValue:secondValue:"u8), arg_first, arg_second);
+            new PHASENumericPair(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFirstValueSecondValue.Value, Native.Library, "initWithFirstValue:secondValue:"u8), arg_first, arg_second));
         private static class Cache_First { internal static nint Value; }
         public double First() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_First.Value, Native.Library, "first"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_First.Value, Native.Library, "first"u8));
         private static class Cache_SetFirst { internal static nint Value; }
         public void SetFirst(double arg_first) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFirst.Value, Native.Library, "setFirst:"u8), arg_first);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFirst.Value, Native.Library, "setFirst:"u8), arg_first);
         private static class Cache_Second { internal static nint Value; }
         public double Second() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Second.Value, Native.Library, "second"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Second.Value, Native.Library, "second"u8));
         private static class Cache_SetSecond { internal static nint Value; }
         public void SetSecond(double arg_second) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSecond.Value, Native.Library, "setSecond:"u8), arg_second);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSecond.Value, Native.Library, "setSecond:"u8), arg_second);
     }
     public readonly partial struct PHASEEnvelopeSegment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -38,10 +38,10 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CurveType { internal static nint Value; }
         public PHASE.PHASECurveType CurveType() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECurveType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurveType.Value, Native.Library, "curveType"u8));
+            (PHASE.PHASECurveType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CurveType.Value, Native.Library, "curveType"u8));
         private static class Cache_SetCurveType { internal static nint Value; }
         public void SetCurveType(PHASE.PHASECurveType arg_curveType) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECurveType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurveType.Value, Native.Library, "setCurveType:"u8), arg_curveType);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurveType.Value, Native.Library, "setCurveType:"u8), (long)arg_curveType);
     }
     public readonly partial struct PHASEEnvelope(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -52,16 +52,16 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EvaluateForValue { internal static nint Value; }
         public double EvaluateForValue(double arg_x) =>
-            ((delegate* unmanaged<nint, nint, double, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EvaluateForValue.Value, Native.Library, "evaluateForValue:"u8), arg_x);
+            PommeFrameworksDispatch.msg_nint_nint_double_double(Handle, ObjCRuntime.Selector(ref Cache_EvaluateForValue.Value, Native.Library, "evaluateForValue:"u8), arg_x);
         private static class Cache_Segments { internal static nint Value; }
         public Foundation.NSArray Segments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Segments.Value, Native.Library, "segments"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Segments.Value, Native.Library, "segments"u8)));
         private static class Cache_Domain { internal static nint Value; }
         public PHASE.PHASENumericPair Domain() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumericPair>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8));
+            new PHASE.PHASENumericPair(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8)));
         private static class Cache_Range { internal static nint Value; }
         public PHASE.PHASENumericPair Range() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumericPair>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Range.Value, Native.Library, "range"u8));
+            new PHASE.PHASENumericPair(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Range.Value, Native.Library, "range"u8)));
     }
     public readonly partial struct PHASEDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -72,7 +72,7 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
     }
     public readonly partial struct PHASEMetaParameterDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -83,7 +83,7 @@ public static unsafe partial class PHASE
         public PHASE.PHASEDefinition AsPHASEDefinition => new(Handle);
         private static class Cache_Value { internal static nint Value; }
         public ObjCRuntime.ObjCObject Value() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8)));
     }
     public readonly partial struct PHASENumberMetaParameterDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -94,22 +94,22 @@ public static unsafe partial class PHASE
         public PHASE.PHASEMetaParameterDefinition AsPHASEMetaParameterDefinition => new(Handle);
         private static class Cache_InitWithValueIdentifier { internal static nint Value; }
         public PHASENumberMetaParameterDefinition InitWithValueIdentifier(double arg_value, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSString, PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueIdentifier.Value, Native.Library, "initWithValue:identifier:"u8), arg_value, arg_identifier);
+            new PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueIdentifier.Value, Native.Library, "initWithValue:identifier:"u8), arg_value, arg_identifier.Handle));
         private static class Cache_InitWithValue { internal static nint Value; }
         public PHASENumberMetaParameterDefinition InitWithValue(double arg_value) =>
-            ((delegate* unmanaged<nint, nint, double, PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithValue.Value, Native.Library, "initWithValue:"u8), arg_value);
+            new PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithValue.Value, Native.Library, "initWithValue:"u8), arg_value));
         private static class Cache_InitWithValueMinimumMaximumIdentifier { internal static nint Value; }
         public PHASENumberMetaParameterDefinition InitWithValueMinimumMaximumIdentifier(double arg_value, double arg_minimum, double arg_maximum, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, double, double, double, Foundation.NSString, PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueMinimumMaximumIdentifier.Value, Native.Library, "initWithValue:minimum:maximum:identifier:"u8), arg_value, arg_minimum, arg_maximum, arg_identifier);
+            new PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_double_double_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueMinimumMaximumIdentifier.Value, Native.Library, "initWithValue:minimum:maximum:identifier:"u8), arg_value, arg_minimum, arg_maximum, arg_identifier.Handle));
         private static class Cache_InitWithValueMinimumMaximum { internal static nint Value; }
         public PHASENumberMetaParameterDefinition InitWithValueMinimumMaximum(double arg_value, double arg_minimum, double arg_maximum) =>
-            ((delegate* unmanaged<nint, nint, double, double, double, PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueMinimumMaximum.Value, Native.Library, "initWithValue:minimum:maximum:"u8), arg_value, arg_minimum, arg_maximum);
+            new PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_double_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueMinimumMaximum.Value, Native.Library, "initWithValue:minimum:maximum:"u8), arg_value, arg_minimum, arg_maximum));
         private static class Cache_Minimum { internal static nint Value; }
         public double Minimum() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Minimum.Value, Native.Library, "minimum"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Minimum.Value, Native.Library, "minimum"u8));
         private static class Cache_Maximum { internal static nint Value; }
         public double Maximum() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Maximum.Value, Native.Library, "maximum"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Maximum.Value, Native.Library, "maximum"u8));
     }
     public readonly partial struct PHASEStringMetaParameterDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -120,10 +120,10 @@ public static unsafe partial class PHASE
         public PHASE.PHASEMetaParameterDefinition AsPHASEMetaParameterDefinition => new(Handle);
         private static class Cache_InitWithValueIdentifier { internal static nint Value; }
         public PHASEStringMetaParameterDefinition InitWithValueIdentifier(Foundation.NSString arg_value, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, PHASEStringMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueIdentifier.Value, Native.Library, "initWithValue:identifier:"u8), arg_value, arg_identifier);
+            new PHASEStringMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueIdentifier.Value, Native.Library, "initWithValue:identifier:"u8), arg_value.Handle, arg_identifier.Handle));
         private static class Cache_InitWithValue { internal static nint Value; }
         public PHASEStringMetaParameterDefinition InitWithValue(Foundation.NSString arg_value) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASEStringMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithValue.Value, Native.Library, "initWithValue:"u8), arg_value);
+            new PHASEStringMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithValue.Value, Native.Library, "initWithValue:"u8), arg_value.Handle));
     }
     public readonly partial struct PHASEMappedMetaParameterDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -134,16 +134,16 @@ public static unsafe partial class PHASE
         public PHASE.PHASENumberMetaParameterDefinition AsPHASENumberMetaParameterDefinition => new(Handle);
         private static class Cache_InitWithInputMetaParameterDefinitionEnvelopeIdentifier { internal static nint Value; }
         public PHASEMappedMetaParameterDefinition InitWithInputMetaParameterDefinitionEnvelopeIdentifier(PHASE.PHASENumberMetaParameterDefinition arg_inputMetaParameterDefinition, PHASE.PHASEEnvelope arg_envelope, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition, PHASE.PHASEEnvelope, Foundation.NSString, PHASEMappedMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputMetaParameterDefinitionEnvelopeIdentifier.Value, Native.Library, "initWithInputMetaParameterDefinition:envelope:identifier:"u8), arg_inputMetaParameterDefinition, arg_envelope, arg_identifier);
+            new PHASEMappedMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputMetaParameterDefinitionEnvelopeIdentifier.Value, Native.Library, "initWithInputMetaParameterDefinition:envelope:identifier:"u8), arg_inputMetaParameterDefinition.Handle, arg_envelope.Handle, arg_identifier.Handle));
         private static class Cache_InitWithInputMetaParameterDefinitionEnvelope { internal static nint Value; }
         public PHASEMappedMetaParameterDefinition InitWithInputMetaParameterDefinitionEnvelope(PHASE.PHASENumberMetaParameterDefinition arg_inputMetaParameterDefinition, PHASE.PHASEEnvelope arg_envelope) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition, PHASE.PHASEEnvelope, PHASEMappedMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputMetaParameterDefinitionEnvelope.Value, Native.Library, "initWithInputMetaParameterDefinition:envelope:"u8), arg_inputMetaParameterDefinition, arg_envelope);
+            new PHASEMappedMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputMetaParameterDefinitionEnvelope.Value, Native.Library, "initWithInputMetaParameterDefinition:envelope:"u8), arg_inputMetaParameterDefinition.Handle, arg_envelope.Handle));
         private static class Cache_Envelope { internal static nint Value; }
         public PHASE.PHASEEnvelope Envelope() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEnvelope>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Envelope.Value, Native.Library, "envelope"u8));
+            new PHASE.PHASEEnvelope(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Envelope.Value, Native.Library, "envelope"u8)));
         private static class Cache_InputMetaParameterDefinition { internal static nint Value; }
         public PHASE.PHASENumberMetaParameterDefinition InputMetaParameterDefinition() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputMetaParameterDefinition.Value, Native.Library, "inputMetaParameterDefinition"u8));
+            new PHASE.PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputMetaParameterDefinition.Value, Native.Library, "inputMetaParameterDefinition"u8)));
     }
     public readonly partial struct PHASEMetaParameter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -154,13 +154,13 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Value { internal static nint Value; }
         public ObjCRuntime.ObjCObject Value() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8)));
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(ObjCRuntime.ObjCObject arg_value) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value.Handle);
     }
     public readonly partial struct PHASENumberMetaParameter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -171,13 +171,13 @@ public static unsafe partial class PHASE
         public PHASE.PHASEMetaParameter AsPHASEMetaParameter => new(Handle);
         private static class Cache_FadeToValueDuration { internal static nint Value; }
         public void FadeToValueDuration(double arg_value, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FadeToValueDuration.Value, Native.Library, "fadeToValue:duration:"u8), arg_value, arg_duration);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_void(Handle, ObjCRuntime.Selector(ref Cache_FadeToValueDuration.Value, Native.Library, "fadeToValue:duration:"u8), arg_value, arg_duration);
         private static class Cache_Minimum { internal static nint Value; }
         public double Minimum() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Minimum.Value, Native.Library, "minimum"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Minimum.Value, Native.Library, "minimum"u8));
         private static class Cache_Maximum { internal static nint Value; }
         public double Maximum() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Maximum.Value, Native.Library, "maximum"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Maximum.Value, Native.Library, "maximum"u8));
     }
     public readonly partial struct PHASEStringMetaParameter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -196,16 +196,16 @@ public static unsafe partial class PHASE
         public PHASE.PHASEDefinition AsPHASEDefinition => new(Handle);
         private static class Cache_Gain { internal static nint Value; }
         public double Gain() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
         private static class Cache_SetGain { internal static nint Value; }
         public void SetGain(double arg_gain) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
         private static class Cache_GainMetaParameterDefinition { internal static nint Value; }
         public PHASE.PHASENumberMetaParameterDefinition GainMetaParameterDefinition() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameterDefinition.Value, Native.Library, "gainMetaParameterDefinition"u8));
+            new PHASE.PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameterDefinition.Value, Native.Library, "gainMetaParameterDefinition"u8)));
         private static class Cache_SetGainMetaParameterDefinition { internal static nint Value; }
         public void SetGainMetaParameterDefinition(PHASE.PHASENumberMetaParameterDefinition arg_gainMetaParameterDefinition) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGainMetaParameterDefinition.Value, Native.Library, "setGainMetaParameterDefinition:"u8), arg_gainMetaParameterDefinition);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGainMetaParameterDefinition.Value, Native.Library, "setGainMetaParameterDefinition:"u8), arg_gainMetaParameterDefinition.Handle);
     }
     public readonly partial struct PHASESpatialMixerDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -216,31 +216,31 @@ public static unsafe partial class PHASE
         public PHASE.PHASEMixerDefinition AsPHASEMixerDefinition => new(Handle);
         private static class Cache_InitWithSpatialPipeline { internal static nint Value; }
         public PHASESpatialMixerDefinition InitWithSpatialPipeline(PHASE.PHASESpatialPipeline arg_spatialPipeline) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatialPipeline, PHASESpatialMixerDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSpatialPipeline.Value, Native.Library, "initWithSpatialPipeline:"u8), arg_spatialPipeline);
+            new PHASESpatialMixerDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSpatialPipeline.Value, Native.Library, "initWithSpatialPipeline:"u8), arg_spatialPipeline.Handle));
         private static class Cache_InitWithSpatialPipelineIdentifier { internal static nint Value; }
         public PHASESpatialMixerDefinition InitWithSpatialPipelineIdentifier(PHASE.PHASESpatialPipeline arg_spatialPipeline, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatialPipeline, Foundation.NSString, PHASESpatialMixerDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSpatialPipelineIdentifier.Value, Native.Library, "initWithSpatialPipeline:identifier:"u8), arg_spatialPipeline, arg_identifier);
+            new PHASESpatialMixerDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSpatialPipelineIdentifier.Value, Native.Library, "initWithSpatialPipeline:identifier:"u8), arg_spatialPipeline.Handle, arg_identifier.Handle));
         private static class Cache_SpatialPipeline { internal static nint Value; }
         public PHASE.PHASESpatialPipeline SpatialPipeline() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatialPipeline>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpatialPipeline.Value, Native.Library, "spatialPipeline"u8));
+            new PHASE.PHASESpatialPipeline(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpatialPipeline.Value, Native.Library, "spatialPipeline"u8)));
         private static class Cache_DistanceModelParameters { internal static nint Value; }
         public PHASE.PHASEDistanceModelParameters DistanceModelParameters() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEDistanceModelParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceModelParameters.Value, Native.Library, "distanceModelParameters"u8));
+            new PHASE.PHASEDistanceModelParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DistanceModelParameters.Value, Native.Library, "distanceModelParameters"u8)));
         private static class Cache_SetDistanceModelParameters { internal static nint Value; }
         public void SetDistanceModelParameters(PHASE.PHASEDistanceModelParameters arg_distanceModelParameters) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEDistanceModelParameters, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDistanceModelParameters.Value, Native.Library, "setDistanceModelParameters:"u8), arg_distanceModelParameters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDistanceModelParameters.Value, Native.Library, "setDistanceModelParameters:"u8), arg_distanceModelParameters.Handle);
         private static class Cache_ListenerDirectivityModelParameters { internal static nint Value; }
         public PHASE.PHASEDirectivityModelParameters ListenerDirectivityModelParameters() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEDirectivityModelParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerDirectivityModelParameters.Value, Native.Library, "listenerDirectivityModelParameters"u8));
+            new PHASE.PHASEDirectivityModelParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ListenerDirectivityModelParameters.Value, Native.Library, "listenerDirectivityModelParameters"u8)));
         private static class Cache_SetListenerDirectivityModelParameters { internal static nint Value; }
         public void SetListenerDirectivityModelParameters(PHASE.PHASEDirectivityModelParameters arg_listenerDirectivityModelParameters) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEDirectivityModelParameters, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerDirectivityModelParameters.Value, Native.Library, "setListenerDirectivityModelParameters:"u8), arg_listenerDirectivityModelParameters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerDirectivityModelParameters.Value, Native.Library, "setListenerDirectivityModelParameters:"u8), arg_listenerDirectivityModelParameters.Handle);
         private static class Cache_SourceDirectivityModelParameters { internal static nint Value; }
         public PHASE.PHASEDirectivityModelParameters SourceDirectivityModelParameters() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEDirectivityModelParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceDirectivityModelParameters.Value, Native.Library, "sourceDirectivityModelParameters"u8));
+            new PHASE.PHASEDirectivityModelParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceDirectivityModelParameters.Value, Native.Library, "sourceDirectivityModelParameters"u8)));
         private static class Cache_SetSourceDirectivityModelParameters { internal static nint Value; }
         public void SetSourceDirectivityModelParameters(PHASE.PHASEDirectivityModelParameters arg_sourceDirectivityModelParameters) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEDirectivityModelParameters, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSourceDirectivityModelParameters.Value, Native.Library, "setSourceDirectivityModelParameters:"u8), arg_sourceDirectivityModelParameters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSourceDirectivityModelParameters.Value, Native.Library, "setSourceDirectivityModelParameters:"u8), arg_sourceDirectivityModelParameters.Handle);
     }
     public readonly partial struct PHASESpatialPipeline(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -251,13 +251,13 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithFlags { internal static nint Value; }
         public PHASESpatialPipeline InitWithFlags(PHASE.PHASESpatialPipelineFlags arg_flags) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatialPipelineFlags, PHASESpatialPipeline>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFlags.Value, Native.Library, "initWithFlags:"u8), arg_flags);
+            new PHASESpatialPipeline(PommeFrameworksDispatch.msg_nint_nint_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFlags.Value, Native.Library, "initWithFlags:"u8), (ulong)arg_flags));
         private static class Cache_Flags { internal static nint Value; }
         public PHASE.PHASESpatialPipelineFlags Flags() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatialPipelineFlags>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Flags.Value, Native.Library, "flags"u8));
+            (PHASE.PHASESpatialPipelineFlags)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Flags.Value, Native.Library, "flags"u8));
         private static class Cache_Entries { internal static nint Value; }
         public Foundation.NSDictionary Entries() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Entries.Value, Native.Library, "entries"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Entries.Value, Native.Library, "entries"u8)));
     }
     public readonly partial struct PHASESpatialPipelineEntry(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -268,16 +268,16 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SendLevel { internal static nint Value; }
         public double SendLevel() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendLevel.Value, Native.Library, "sendLevel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SendLevel.Value, Native.Library, "sendLevel"u8));
         private static class Cache_SetSendLevel { internal static nint Value; }
         public void SetSendLevel(double arg_sendLevel) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSendLevel.Value, Native.Library, "setSendLevel:"u8), arg_sendLevel);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSendLevel.Value, Native.Library, "setSendLevel:"u8), arg_sendLevel);
         private static class Cache_SendLevelMetaParameterDefinition { internal static nint Value; }
         public PHASE.PHASENumberMetaParameterDefinition SendLevelMetaParameterDefinition() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendLevelMetaParameterDefinition.Value, Native.Library, "sendLevelMetaParameterDefinition"u8));
+            new PHASE.PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SendLevelMetaParameterDefinition.Value, Native.Library, "sendLevelMetaParameterDefinition"u8)));
         private static class Cache_SetSendLevelMetaParameterDefinition { internal static nint Value; }
         public void SetSendLevelMetaParameterDefinition(PHASE.PHASENumberMetaParameterDefinition arg_sendLevelMetaParameterDefinition) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSendLevelMetaParameterDefinition.Value, Native.Library, "setSendLevelMetaParameterDefinition:"u8), arg_sendLevelMetaParameterDefinition);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSendLevelMetaParameterDefinition.Value, Native.Library, "setSendLevelMetaParameterDefinition:"u8), arg_sendLevelMetaParameterDefinition.Handle);
     }
     public readonly partial struct PHASEDistanceModelParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -288,10 +288,10 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FadeOutParameters { internal static nint Value; }
         public PHASE.PHASEDistanceModelFadeOutParameters FadeOutParameters() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEDistanceModelFadeOutParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FadeOutParameters.Value, Native.Library, "fadeOutParameters"u8));
+            new PHASE.PHASEDistanceModelFadeOutParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FadeOutParameters.Value, Native.Library, "fadeOutParameters"u8)));
         private static class Cache_SetFadeOutParameters { internal static nint Value; }
         public void SetFadeOutParameters(PHASE.PHASEDistanceModelFadeOutParameters arg_fadeOutParameters) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEDistanceModelFadeOutParameters, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFadeOutParameters.Value, Native.Library, "setFadeOutParameters:"u8), arg_fadeOutParameters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFadeOutParameters.Value, Native.Library, "setFadeOutParameters:"u8), arg_fadeOutParameters.Handle);
     }
     public readonly partial struct PHASEDistanceModelFadeOutParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -302,10 +302,10 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCullDistance { internal static nint Value; }
         public PHASEDistanceModelFadeOutParameters InitWithCullDistance(double arg_cullDistance) =>
-            ((delegate* unmanaged<nint, nint, double, PHASEDistanceModelFadeOutParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCullDistance.Value, Native.Library, "initWithCullDistance:"u8), arg_cullDistance);
+            new PHASEDistanceModelFadeOutParameters(PommeFrameworksDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCullDistance.Value, Native.Library, "initWithCullDistance:"u8), arg_cullDistance));
         private static class Cache_CullDistance { internal static nint Value; }
         public double CullDistance() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CullDistance.Value, Native.Library, "cullDistance"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CullDistance.Value, Native.Library, "cullDistance"u8));
     }
     public readonly partial struct PHASEDirectivityModelParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -324,7 +324,7 @@ public static unsafe partial class PHASE
         public PHASE.PHASEMixerDefinition AsPHASEMixerDefinition => new(Handle);
         private static class Cache_InputChannelLayout { internal static nint Value; }
         public AVFAudio.AVAudioChannelLayout InputChannelLayout() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputChannelLayout.Value, Native.Library, "inputChannelLayout"u8));
+            new AVFAudio.AVAudioChannelLayout(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputChannelLayout.Value, Native.Library, "inputChannelLayout"u8)));
     }
     public readonly partial struct PHASEChannelMixerDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -335,13 +335,13 @@ public static unsafe partial class PHASE
         public PHASE.PHASEMixerDefinition AsPHASEMixerDefinition => new(Handle);
         private static class Cache_InitWithChannelLayoutIdentifier { internal static nint Value; }
         public PHASEChannelMixerDefinition InitWithChannelLayoutIdentifier(AVFAudio.AVAudioChannelLayout arg_layout, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioChannelLayout, Foundation.NSString, PHASEChannelMixerDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelLayoutIdentifier.Value, Native.Library, "initWithChannelLayout:identifier:"u8), arg_layout, arg_identifier);
+            new PHASEChannelMixerDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelLayoutIdentifier.Value, Native.Library, "initWithChannelLayout:identifier:"u8), arg_layout.Handle, arg_identifier.Handle));
         private static class Cache_InitWithChannelLayout { internal static nint Value; }
         public PHASEChannelMixerDefinition InitWithChannelLayout(AVFAudio.AVAudioChannelLayout arg_layout) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioChannelLayout, PHASEChannelMixerDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelLayout.Value, Native.Library, "initWithChannelLayout:"u8), arg_layout);
+            new PHASEChannelMixerDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelLayout.Value, Native.Library, "initWithChannelLayout:"u8), arg_layout.Handle));
         private static class Cache_InputChannelLayout { internal static nint Value; }
         public AVFAudio.AVAudioChannelLayout InputChannelLayout() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputChannelLayout.Value, Native.Library, "inputChannelLayout"u8));
+            new AVFAudio.AVAudioChannelLayout(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputChannelLayout.Value, Native.Library, "inputChannelLayout"u8)));
     }
     public readonly partial struct PHASEMixer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -352,13 +352,13 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Gain { internal static nint Value; }
         public double Gain() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
         private static class Cache_GainMetaParameter { internal static nint Value; }
         public PHASE.PHASEMetaParameter GainMetaParameter() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMetaParameter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameter.Value, Native.Library, "gainMetaParameter"u8));
+            new PHASE.PHASEMetaParameter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameter.Value, Native.Library, "gainMetaParameter"u8)));
     }
     public readonly partial struct PHASEMixerParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -369,10 +369,10 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddSpatialMixerParametersWithIdentifierSourceListener { internal static nint Value; }
         public void AddSpatialMixerParametersWithIdentifierSourceListener(Foundation.NSString arg_identifier, PHASE.PHASESource arg_source, PHASE.PHASEListener arg_listener) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASE.PHASESource, PHASE.PHASEListener, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSpatialMixerParametersWithIdentifierSourceListener.Value, Native.Library, "addSpatialMixerParametersWithIdentifier:source:listener:"u8), arg_identifier, arg_source, arg_listener);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSpatialMixerParametersWithIdentifierSourceListener.Value, Native.Library, "addSpatialMixerParametersWithIdentifier:source:listener:"u8), arg_identifier.Handle, arg_source.Handle, arg_listener.Handle);
         private static class Cache_AddAmbientMixerParametersWithIdentifierListener { internal static nint Value; }
         public void AddAmbientMixerParametersWithIdentifierListener(Foundation.NSString arg_identifier, PHASE.PHASEListener arg_listener) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASE.PHASEListener, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAmbientMixerParametersWithIdentifierListener.Value, Native.Library, "addAmbientMixerParametersWithIdentifier:listener:"u8), arg_identifier, arg_listener);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAmbientMixerParametersWithIdentifierListener.Value, Native.Library, "addAmbientMixerParametersWithIdentifier:listener:"u8), arg_identifier.Handle, arg_listener.Handle);
     }
     public readonly partial struct PHASESource(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -383,19 +383,19 @@ public static unsafe partial class PHASE
         public PHASE.PHASEObject AsPHASEObject => new(Handle);
         private static class Cache_InitWithEngine { internal static nint Value; }
         public PHASESource InitWithEngine(PHASE.PHASEEngine arg_engine) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, PHASESource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngine.Value, Native.Library, "initWithEngine:"u8), arg_engine);
+            new PHASESource(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngine.Value, Native.Library, "initWithEngine:"u8), arg_engine.Handle));
         private static class Cache_InitWithEngineShapes { internal static nint Value; }
         public PHASESource InitWithEngineShapes(PHASE.PHASEEngine arg_engine, Foundation.NSArray arg_shapes) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, Foundation.NSArray, PHASESource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineShapes.Value, Native.Library, "initWithEngine:shapes:"u8), arg_engine, arg_shapes);
+            new PHASESource(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineShapes.Value, Native.Library, "initWithEngine:shapes:"u8), arg_engine.Handle, arg_shapes.Handle));
         private static class Cache_Gain { internal static nint Value; }
         public double Gain() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
         private static class Cache_SetGain { internal static nint Value; }
         public void SetGain(double arg_gain) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
         private static class Cache_Shapes { internal static nint Value; }
         public Foundation.NSArray Shapes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shapes.Value, Native.Library, "shapes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Shapes.Value, Native.Library, "shapes"u8)));
     }
     public readonly partial struct PHASEObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -407,22 +407,22 @@ public static unsafe partial class PHASE
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithEngine { internal static nint Value; }
         public PHASEObject InitWithEngine(PHASE.PHASEEngine arg_engine) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, PHASEObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngine.Value, Native.Library, "initWithEngine:"u8), arg_engine);
+            new PHASEObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngine.Value, Native.Library, "initWithEngine:"u8), arg_engine.Handle));
         private static class Cache_AddChildError { internal static nint Value; }
         public bool AddChildError(PHASE.PHASEObject arg_child, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEObject, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddChildError.Value, Native.Library, "addChild:error:"u8), arg_child, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AddChildError.Value, Native.Library, "addChild:error:"u8), arg_child.Handle, arg_error);
         private static class Cache_RemoveChild { internal static nint Value; }
         public void RemoveChild(PHASE.PHASEObject arg_child) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveChild.Value, Native.Library, "removeChild:"u8), arg_child);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveChild.Value, Native.Library, "removeChild:"u8), arg_child.Handle);
         private static class Cache_RemoveChildren { internal static nint Value; }
         public void RemoveChildren() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveChildren.Value, Native.Library, "removeChildren"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveChildren.Value, Native.Library, "removeChildren"u8));
         private static class Cache_Parent { internal static nint Value; }
         public PHASE.PHASEObject Parent() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8));
+            new PHASE.PHASEObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8)));
         private static class Cache_Children { internal static nint Value; }
         public Foundation.NSArray Children() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Children.Value, Native.Library, "children"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Children.Value, Native.Library, "children"u8)));
     }
     public readonly partial struct PHASEEngine(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -433,73 +433,73 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithUpdateMode { internal static nint Value; }
         public PHASEEngine InitWithUpdateMode(PHASE.PHASEUpdateMode arg_updateMode) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEUpdateMode, PHASEEngine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpdateMode.Value, Native.Library, "initWithUpdateMode:"u8), arg_updateMode);
+            new PHASEEngine(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpdateMode.Value, Native.Library, "initWithUpdateMode:"u8), (long)arg_updateMode));
         private static class Cache_StartAndReturnError { internal static nint Value; }
         public bool StartAndReturnError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAndReturnError.Value, Native.Library, "startAndReturnError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartAndReturnError.Value, Native.Library, "startAndReturnError:"u8), arg_error);
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_Update { internal static nint Value; }
         public void Update() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Update.Value, Native.Library, "update"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Update.Value, Native.Library, "update"u8));
         private static class Cache_OutputSpatializationMode { internal static nint Value; }
         public PHASE.PHASESpatializationMode OutputSpatializationMode() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatializationMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputSpatializationMode.Value, Native.Library, "outputSpatializationMode"u8));
+            (PHASE.PHASESpatializationMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_OutputSpatializationMode.Value, Native.Library, "outputSpatializationMode"u8));
         private static class Cache_SetOutputSpatializationMode { internal static nint Value; }
         public void SetOutputSpatializationMode(PHASE.PHASESpatializationMode arg_outputSpatializationMode) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatializationMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputSpatializationMode.Value, Native.Library, "setOutputSpatializationMode:"u8), arg_outputSpatializationMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputSpatializationMode.Value, Native.Library, "setOutputSpatializationMode:"u8), (long)arg_outputSpatializationMode);
         private static class Cache_RenderingState { internal static nint Value; }
         public PHASE.PHASERenderingState RenderingState() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASERenderingState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderingState.Value, Native.Library, "renderingState"u8));
+            (PHASE.PHASERenderingState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RenderingState.Value, Native.Library, "renderingState"u8));
         private static class Cache_RootObject { internal static nint Value; }
         public PHASE.PHASEObject RootObject() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RootObject.Value, Native.Library, "rootObject"u8));
+            new PHASE.PHASEObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RootObject.Value, Native.Library, "rootObject"u8)));
         private static class Cache_DefaultMedium { internal static nint Value; }
         public PHASE.PHASEMedium DefaultMedium() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMedium>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultMedium.Value, Native.Library, "defaultMedium"u8));
+            new PHASE.PHASEMedium(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DefaultMedium.Value, Native.Library, "defaultMedium"u8)));
         private static class Cache_SetDefaultMedium { internal static nint Value; }
         public void SetDefaultMedium(PHASE.PHASEMedium arg_defaultMedium) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMedium, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultMedium.Value, Native.Library, "setDefaultMedium:"u8), arg_defaultMedium);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultMedium.Value, Native.Library, "setDefaultMedium:"u8), arg_defaultMedium.Handle);
         private static class Cache_DefaultReverbPreset { internal static nint Value; }
         public PHASE.PHASEReverbPreset DefaultReverbPreset() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEReverbPreset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultReverbPreset.Value, Native.Library, "defaultReverbPreset"u8));
+            (PHASE.PHASEReverbPreset)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DefaultReverbPreset.Value, Native.Library, "defaultReverbPreset"u8));
         private static class Cache_SetDefaultReverbPreset { internal static nint Value; }
         public void SetDefaultReverbPreset(PHASE.PHASEReverbPreset arg_defaultReverbPreset) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEReverbPreset, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultReverbPreset.Value, Native.Library, "setDefaultReverbPreset:"u8), arg_defaultReverbPreset);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultReverbPreset.Value, Native.Library, "setDefaultReverbPreset:"u8), (long)arg_defaultReverbPreset);
         private static class Cache_UnitsPerSecond { internal static nint Value; }
         public double UnitsPerSecond() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnitsPerSecond.Value, Native.Library, "unitsPerSecond"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UnitsPerSecond.Value, Native.Library, "unitsPerSecond"u8));
         private static class Cache_SetUnitsPerSecond { internal static nint Value; }
         public void SetUnitsPerSecond(double arg_unitsPerSecond) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUnitsPerSecond.Value, Native.Library, "setUnitsPerSecond:"u8), arg_unitsPerSecond);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetUnitsPerSecond.Value, Native.Library, "setUnitsPerSecond:"u8), arg_unitsPerSecond);
         private static class Cache_UnitsPerMeter { internal static nint Value; }
         public double UnitsPerMeter() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnitsPerMeter.Value, Native.Library, "unitsPerMeter"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UnitsPerMeter.Value, Native.Library, "unitsPerMeter"u8));
         private static class Cache_SetUnitsPerMeter { internal static nint Value; }
         public void SetUnitsPerMeter(double arg_unitsPerMeter) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUnitsPerMeter.Value, Native.Library, "setUnitsPerMeter:"u8), arg_unitsPerMeter);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetUnitsPerMeter.Value, Native.Library, "setUnitsPerMeter:"u8), arg_unitsPerMeter);
         private static class Cache_AssetRegistry { internal static nint Value; }
         public PHASE.PHASEAssetRegistry AssetRegistry() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEAssetRegistry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetRegistry.Value, Native.Library, "assetRegistry"u8));
+            new PHASE.PHASEAssetRegistry(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AssetRegistry.Value, Native.Library, "assetRegistry"u8)));
         private static class Cache_SoundEvents { internal static nint Value; }
         public Foundation.NSArray SoundEvents() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SoundEvents.Value, Native.Library, "soundEvents"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SoundEvents.Value, Native.Library, "soundEvents"u8)));
         private static class Cache_Groups { internal static nint Value; }
         public Foundation.NSDictionary Groups() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Groups.Value, Native.Library, "groups"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Groups.Value, Native.Library, "groups"u8)));
         private static class Cache_Duckers { internal static nint Value; }
         public Foundation.NSArray Duckers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duckers.Value, Native.Library, "duckers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Duckers.Value, Native.Library, "duckers"u8)));
         private static class Cache_ActiveGroupPreset { internal static nint Value; }
         public PHASE.PHASEGroupPreset ActiveGroupPreset() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEGroupPreset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveGroupPreset.Value, Native.Library, "activeGroupPreset"u8));
+            new PHASE.PHASEGroupPreset(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActiveGroupPreset.Value, Native.Library, "activeGroupPreset"u8)));
         private static class Cache_LastRenderTime { internal static nint Value; }
         public AVFAudio.AVAudioTime LastRenderTime() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastRenderTime.Value, Native.Library, "lastRenderTime"u8));
+            new AVFAudio.AVAudioTime(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastRenderTime.Value, Native.Library, "lastRenderTime"u8)));
     }
     public readonly partial struct PHASEMedium(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -510,7 +510,7 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEnginePreset { internal static nint Value; }
         public PHASEMedium InitWithEnginePreset(PHASE.PHASEEngine arg_engine, PHASE.PHASEMediumPreset arg_preset) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, PHASE.PHASEMediumPreset, PHASEMedium>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnginePreset.Value, Native.Library, "initWithEngine:preset:"u8), arg_engine, arg_preset);
+            new PHASEMedium(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnginePreset.Value, Native.Library, "initWithEngine:preset:"u8), arg_engine.Handle, (long)arg_preset));
     }
     public readonly partial struct PHASEAssetRegistry(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -521,25 +521,25 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RegisterGlobalMetaParameterError { internal static nint Value; }
         public PHASE.PHASEGlobalMetaParameterAsset RegisterGlobalMetaParameterError(PHASE.PHASEMetaParameterDefinition arg_metaParameterDefinition, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMetaParameterDefinition, Foundation.NSError*, PHASE.PHASEGlobalMetaParameterAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterGlobalMetaParameterError.Value, Native.Library, "registerGlobalMetaParameter:error:"u8), arg_metaParameterDefinition, arg_error);
+            new PHASE.PHASEGlobalMetaParameterAsset(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisterGlobalMetaParameterError.Value, Native.Library, "registerGlobalMetaParameter:error:"u8), arg_metaParameterDefinition.Handle, arg_error));
         private static class Cache_RegisterSoundEventAssetWithRootNodeIdentifierError { internal static nint Value; }
         public PHASE.PHASESoundEventNodeAsset RegisterSoundEventAssetWithRootNodeIdentifierError(PHASE.PHASESoundEventNodeDefinition arg_rootNode, Foundation.NSString arg_identifier, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESoundEventNodeDefinition, Foundation.NSString, Foundation.NSError*, PHASE.PHASESoundEventNodeAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterSoundEventAssetWithRootNodeIdentifierError.Value, Native.Library, "registerSoundEventAssetWithRootNode:identifier:error:"u8), arg_rootNode, arg_identifier, arg_error);
+            new PHASE.PHASESoundEventNodeAsset(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisterSoundEventAssetWithRootNodeIdentifierError.Value, Native.Library, "registerSoundEventAssetWithRootNode:identifier:error:"u8), arg_rootNode.Handle, arg_identifier.Handle, arg_error));
         private static class Cache_RegisterSoundAssetAtURLIdentifierAssetTypeChannelLayoutNormalizationModeError { internal static nint Value; }
         public PHASE.PHASESoundAsset RegisterSoundAssetAtURLIdentifierAssetTypeChannelLayoutNormalizationModeError(Foundation.NSURL arg_url, Foundation.NSString arg_identifier, PHASE.PHASEAssetType arg_assetType, AVFAudio.AVAudioChannelLayout arg_channelLayout, PHASE.PHASENormalizationMode arg_normalizationMode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, PHASE.PHASEAssetType, AVFAudio.AVAudioChannelLayout, PHASE.PHASENormalizationMode, Foundation.NSError*, PHASE.PHASESoundAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterSoundAssetAtURLIdentifierAssetTypeChannelLayoutNormalizationModeError.Value, Native.Library, "registerSoundAssetAtURL:identifier:assetType:channelLayout:normalizationMode:error:"u8), arg_url, arg_identifier, arg_assetType, arg_channelLayout, arg_normalizationMode, arg_error);
+            new PHASE.PHASESoundAsset(PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_nint_long_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisterSoundAssetAtURLIdentifierAssetTypeChannelLayoutNormalizationModeError.Value, Native.Library, "registerSoundAssetAtURL:identifier:assetType:channelLayout:normalizationMode:error:"u8), arg_url.Handle, arg_identifier.Handle, (long)arg_assetType, arg_channelLayout.Handle, (long)arg_normalizationMode, arg_error));
         private static class Cache_RegisterSoundAssetWithDataIdentifierFormatNormalizationModeError { internal static nint Value; }
         public PHASE.PHASESoundAsset RegisterSoundAssetWithDataIdentifierFormatNormalizationModeError(Foundation.NSData arg_data, Foundation.NSString arg_identifier, AVFAudio.AVAudioFormat arg_format, PHASE.PHASENormalizationMode arg_normalizationMode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, AVFAudio.AVAudioFormat, PHASE.PHASENormalizationMode, Foundation.NSError*, PHASE.PHASESoundAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterSoundAssetWithDataIdentifierFormatNormalizationModeError.Value, Native.Library, "registerSoundAssetWithData:identifier:format:normalizationMode:error:"u8), arg_data, arg_identifier, arg_format, arg_normalizationMode, arg_error);
+            new PHASE.PHASESoundAsset(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_long_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisterSoundAssetWithDataIdentifierFormatNormalizationModeError.Value, Native.Library, "registerSoundAssetWithData:identifier:format:normalizationMode:error:"u8), arg_data.Handle, arg_identifier.Handle, arg_format.Handle, (long)arg_normalizationMode, arg_error));
         private static class Cache_UnregisterAssetWithIdentifierCompletion { internal static nint Value; }
         public void UnregisterAssetWithIdentifierCompletion(Foundation.NSString arg_identifier, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnregisterAssetWithIdentifierCompletion.Value, Native.Library, "unregisterAssetWithIdentifier:completion:"u8), arg_identifier, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnregisterAssetWithIdentifierCompletion.Value, Native.Library, "unregisterAssetWithIdentifier:completion:"u8), arg_identifier.Handle, arg_handler);
         private static class Cache_AssetForIdentifier { internal static nint Value; }
         public PHASE.PHASEAsset AssetForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASE.PHASEAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetForIdentifier.Value, Native.Library, "assetForIdentifier:"u8), arg_identifier);
+            new PHASE.PHASEAsset(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AssetForIdentifier.Value, Native.Library, "assetForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_GlobalMetaParameters { internal static nint Value; }
         public Foundation.NSDictionary GlobalMetaParameters() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GlobalMetaParameters.Value, Native.Library, "globalMetaParameters"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GlobalMetaParameters.Value, Native.Library, "globalMetaParameters"u8)));
     }
     public readonly partial struct PHASEGlobalMetaParameterAsset(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -558,7 +558,7 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
     }
     public readonly partial struct PHASESoundEventNodeAsset(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -577,7 +577,7 @@ public static unsafe partial class PHASE
         public PHASE.PHASEDefinition AsPHASEDefinition => new(Handle);
         private static class Cache_Children { internal static nint Value; }
         public Foundation.NSArray Children() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Children.Value, Native.Library, "children"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Children.Value, Native.Library, "children"u8)));
     }
     public readonly partial struct PHASESoundAsset(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -588,13 +588,13 @@ public static unsafe partial class PHASE
         public PHASE.PHASEAsset AsPHASEAsset => new(Handle);
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
         private static class Cache_Type { internal static nint Value; }
         public PHASE.PHASEAssetType Type() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEAssetType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (PHASE.PHASEAssetType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
     }
     public readonly partial struct PHASESoundEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -605,58 +605,58 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEngineAssetIdentifierMixerParametersError { internal static nint Value; }
         public PHASESoundEvent InitWithEngineAssetIdentifierMixerParametersError(PHASE.PHASEEngine arg_engine, Foundation.NSString arg_assetIdentifier, PHASE.PHASEMixerParameters arg_mixerParameters, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, Foundation.NSString, PHASE.PHASEMixerParameters, Foundation.NSError*, PHASESoundEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineAssetIdentifierMixerParametersError.Value, Native.Library, "initWithEngine:assetIdentifier:mixerParameters:error:"u8), arg_engine, arg_assetIdentifier, arg_mixerParameters, arg_error);
+            new PHASESoundEvent(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineAssetIdentifierMixerParametersError.Value, Native.Library, "initWithEngine:assetIdentifier:mixerParameters:error:"u8), arg_engine.Handle, arg_assetIdentifier.Handle, arg_mixerParameters.Handle, arg_error));
         private static class Cache_InitWithEngineAssetIdentifierError { internal static nint Value; }
         public PHASESoundEvent InitWithEngineAssetIdentifierError(PHASE.PHASEEngine arg_engine, Foundation.NSString arg_assetIdentifier, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, Foundation.NSString, Foundation.NSError*, PHASESoundEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineAssetIdentifierError.Value, Native.Library, "initWithEngine:assetIdentifier:error:"u8), arg_engine, arg_assetIdentifier, arg_error);
+            new PHASESoundEvent(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineAssetIdentifierError.Value, Native.Library, "initWithEngine:assetIdentifier:error:"u8), arg_engine.Handle, arg_assetIdentifier.Handle, arg_error));
         private static class Cache_PrepareWithCompletion { internal static nint Value; }
         public void PrepareWithCompletion(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareWithCompletion.Value, Native.Library, "prepareWithCompletion:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareWithCompletion.Value, Native.Library, "prepareWithCompletion:"u8), arg_handler);
         private static class Cache_StartWithCompletion { internal static nint Value; }
         public void StartWithCompletion(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartWithCompletion.Value, Native.Library, "startWithCompletion:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartWithCompletion.Value, Native.Library, "startWithCompletion:"u8), arg_handler);
         private static class Cache_StartAtTimeCompletion { internal static nint Value; }
         public void StartAtTimeCompletion(AVFAudio.AVAudioTime arg_when, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioTime, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAtTimeCompletion.Value, Native.Library, "startAtTime:completion:"u8), arg_when, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartAtTimeCompletion.Value, Native.Library, "startAtTime:completion:"u8), arg_when.Handle, arg_handler);
         private static class Cache_SeekToTimeCompletion { internal static nint Value; }
         public void SeekToTimeCompletion(double arg_time, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, double, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SeekToTimeCompletion.Value, Native.Library, "seekToTime:completion:"u8), arg_time, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_double_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SeekToTimeCompletion.Value, Native.Library, "seekToTime:completion:"u8), arg_time, arg_handler);
         private static class Cache_SeekToTimeResumeAtEngineTimeCompletion { internal static nint Value; }
         public void SeekToTimeResumeAtEngineTimeCompletion(double arg_time, AVFAudio.AVAudioTime arg_engineTime, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, double, AVFAudio.AVAudioTime, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SeekToTimeResumeAtEngineTimeCompletion.Value, Native.Library, "seekToTime:resumeAtEngineTime:completion:"u8), arg_time, arg_engineTime, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_double_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SeekToTimeResumeAtEngineTimeCompletion.Value, Native.Library, "seekToTime:resumeAtEngineTime:completion:"u8), arg_time, arg_engineTime.Handle, arg_handler);
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Resume { internal static nint Value; }
         public void Resume() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Resume.Value, Native.Library, "resume"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Resume.Value, Native.Library, "resume"u8));
         private static class Cache_ResumeAtTime { internal static nint Value; }
         public void ResumeAtTime(AVFAudio.AVAudioTime arg_time) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeAtTime.Value, Native.Library, "resumeAtTime:"u8), arg_time);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResumeAtTime.Value, Native.Library, "resumeAtTime:"u8), arg_time.Handle);
         private static class Cache_StopAndInvalidate { internal static nint Value; }
         public void StopAndInvalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopAndInvalidate.Value, Native.Library, "stopAndInvalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopAndInvalidate.Value, Native.Library, "stopAndInvalidate"u8));
         private static class Cache_RenderingState { internal static nint Value; }
         public PHASE.PHASERenderingState RenderingState() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASERenderingState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderingState.Value, Native.Library, "renderingState"u8));
+            (PHASE.PHASERenderingState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RenderingState.Value, Native.Library, "renderingState"u8));
         private static class Cache_PrepareState { internal static nint Value; }
         public PHASE.PHASESoundEventPrepareState PrepareState() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESoundEventPrepareState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareState.Value, Native.Library, "prepareState"u8));
+            (PHASE.PHASESoundEventPrepareState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PrepareState.Value, Native.Library, "prepareState"u8));
         private static class Cache_MetaParameters { internal static nint Value; }
         public Foundation.NSDictionary MetaParameters() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MetaParameters.Value, Native.Library, "metaParameters"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MetaParameters.Value, Native.Library, "metaParameters"u8)));
         private static class Cache_Mixers { internal static nint Value; }
         public Foundation.NSDictionary Mixers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mixers.Value, Native.Library, "mixers"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Mixers.Value, Native.Library, "mixers"u8)));
         private static class Cache_PushStreamNodes { internal static nint Value; }
         public Foundation.NSDictionary PushStreamNodes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushStreamNodes.Value, Native.Library, "pushStreamNodes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PushStreamNodes.Value, Native.Library, "pushStreamNodes"u8)));
         private static class Cache_PullStreamNodes { internal static nint Value; }
         public Foundation.NSDictionary PullStreamNodes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PullStreamNodes.Value, Native.Library, "pullStreamNodes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PullStreamNodes.Value, Native.Library, "pullStreamNodes"u8)));
         private static class Cache_IsIndefinite { internal static nint Value; }
         public bool IsIndefinite() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsIndefinite.Value, Native.Library, "isIndefinite"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsIndefinite.Value, Native.Library, "isIndefinite"u8));
     }
     public readonly partial struct PHASEPushStreamNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -667,28 +667,28 @@ public static unsafe partial class PHASE
         public PHASE.PHASEStreamNode AsPHASEStreamNode => new(Handle);
         private static class Cache_ScheduleBuffer { internal static nint Value; }
         public void ScheduleBuffer(AVFAudio.AVAudioPCMBuffer arg_buffer) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBuffer.Value, Native.Library, "scheduleBuffer:"u8), arg_buffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBuffer.Value, Native.Library, "scheduleBuffer:"u8), arg_buffer.Handle);
         private static class Cache_ScheduleBufferCompletionCallbackTypeCompletionHandler { internal static nint Value; }
         public void ScheduleBufferCompletionCallbackTypeCompletionHandler(AVFAudio.AVAudioPCMBuffer arg_buffer, PHASE.PHASEPushStreamCompletionCallbackCondition arg_completionCallbackType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, PHASE.PHASEPushStreamCompletionCallbackCondition, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleBuffer:completionCallbackType:completionHandler:"u8), arg_buffer, arg_completionCallbackType, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleBuffer:completionCallbackType:completionHandler:"u8), arg_buffer.Handle, (long)arg_completionCallbackType, arg_completionHandler);
         private static class Cache_ScheduleBufferAtTimeOptions { internal static nint Value; }
         public void ScheduleBufferAtTimeOptions(AVFAudio.AVAudioPCMBuffer arg_buffer, AVFAudio.AVAudioTime arg_when, PHASE.PHASEPushStreamBufferOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioTime, PHASE.PHASEPushStreamBufferOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferAtTimeOptions.Value, Native.Library, "scheduleBuffer:atTime:options:"u8), arg_buffer, arg_when, arg_options);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferAtTimeOptions.Value, Native.Library, "scheduleBuffer:atTime:options:"u8), arg_buffer.Handle, arg_when.Handle, (ulong)arg_options);
         private static class Cache_ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler { internal static nint Value; }
         public void ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler(AVFAudio.AVAudioPCMBuffer arg_buffer, AVFAudio.AVAudioTime arg_when, PHASE.PHASEPushStreamBufferOptions arg_options, PHASE.PHASEPushStreamCompletionCallbackCondition arg_completionCallbackType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioTime, PHASE.PHASEPushStreamBufferOptions, PHASE.PHASEPushStreamCompletionCallbackCondition, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleBuffer:atTime:options:completionCallbackType:completionHandler:"u8), arg_buffer, arg_when, arg_options, arg_completionCallbackType, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleBuffer:atTime:options:completionCallbackType:completionHandler:"u8), arg_buffer.Handle, arg_when.Handle, (ulong)arg_options, (long)arg_completionCallbackType, arg_completionHandler);
         private static class Cache_GainMetaParameter { internal static nint Value; }
         public PHASE.PHASENumberMetaParameter GainMetaParameter() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameter.Value, Native.Library, "gainMetaParameter"u8));
+            new PHASE.PHASENumberMetaParameter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameter.Value, Native.Library, "gainMetaParameter"u8)));
         private static class Cache_RateMetaParameter { internal static nint Value; }
         public PHASE.PHASENumberMetaParameter RateMetaParameter() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RateMetaParameter.Value, Native.Library, "rateMetaParameter"u8));
+            new PHASE.PHASENumberMetaParameter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RateMetaParameter.Value, Native.Library, "rateMetaParameter"u8)));
         private static class Cache_Mixer { internal static nint Value; }
         public PHASE.PHASEMixer Mixer() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMixer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mixer.Value, Native.Library, "mixer"u8));
+            new PHASE.PHASEMixer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Mixer.Value, Native.Library, "mixer"u8)));
         private static class Cache_Format { internal static nint Value; }
         public AVFAudio.AVAudioFormat Format() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
+            new AVFAudio.AVAudioFormat(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8)));
     }
     public readonly partial struct PHASEStreamNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -699,16 +699,16 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GainMetaParameter { internal static nint Value; }
         public PHASE.PHASENumberMetaParameter GainMetaParameter() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameter.Value, Native.Library, "gainMetaParameter"u8));
+            new PHASE.PHASENumberMetaParameter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameter.Value, Native.Library, "gainMetaParameter"u8)));
         private static class Cache_RateMetaParameter { internal static nint Value; }
         public PHASE.PHASENumberMetaParameter RateMetaParameter() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RateMetaParameter.Value, Native.Library, "rateMetaParameter"u8));
+            new PHASE.PHASENumberMetaParameter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RateMetaParameter.Value, Native.Library, "rateMetaParameter"u8)));
         private static class Cache_Mixer { internal static nint Value; }
         public PHASE.PHASEMixer Mixer() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMixer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mixer.Value, Native.Library, "mixer"u8));
+            new PHASE.PHASEMixer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Mixer.Value, Native.Library, "mixer"u8)));
         private static class Cache_Format { internal static nint Value; }
         public AVFAudio.AVAudioFormat Format() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
+            new AVFAudio.AVAudioFormat(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8)));
     }
     public readonly partial struct PHASEPullStreamNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -719,10 +719,10 @@ public static unsafe partial class PHASE
         public PHASE.PHASEStreamNode AsPHASEStreamNode => new(Handle);
         private static class Cache_RenderBlock { internal static nint Value; }
         public nint RenderBlock() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderBlock.Value, Native.Library, "renderBlock"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RenderBlock.Value, Native.Library, "renderBlock"u8));
         private static class Cache_SetRenderBlock { internal static nint Value; }
         public void SetRenderBlock(nint arg_renderBlock) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRenderBlock.Value, Native.Library, "setRenderBlock:"u8), arg_renderBlock);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRenderBlock.Value, Native.Library, "setRenderBlock:"u8), arg_renderBlock);
     }
     public readonly partial struct PHASEGroup(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -733,52 +733,52 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public PHASEGroup InitWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASEGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier);
+            new PHASEGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_RegisterWithEngine { internal static nint Value; }
         public void RegisterWithEngine(PHASE.PHASEEngine arg_engine) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterWithEngine.Value, Native.Library, "registerWithEngine:"u8), arg_engine);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RegisterWithEngine.Value, Native.Library, "registerWithEngine:"u8), arg_engine.Handle);
         private static class Cache_UnregisterFromEngine { internal static nint Value; }
         public void UnregisterFromEngine() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnregisterFromEngine.Value, Native.Library, "unregisterFromEngine"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnregisterFromEngine.Value, Native.Library, "unregisterFromEngine"u8));
         private static class Cache_FadeGainDurationCurveType { internal static nint Value; }
         public void FadeGainDurationCurveType(double arg_gain, double arg_duration, PHASE.PHASECurveType arg_curveType) =>
-            ((delegate* unmanaged<nint, nint, double, double, PHASE.PHASECurveType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FadeGainDurationCurveType.Value, Native.Library, "fadeGain:duration:curveType:"u8), arg_gain, arg_duration, arg_curveType);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_long_void(Handle, ObjCRuntime.Selector(ref Cache_FadeGainDurationCurveType.Value, Native.Library, "fadeGain:duration:curveType:"u8), arg_gain, arg_duration, (long)arg_curveType);
         private static class Cache_FadeRateDurationCurveType { internal static nint Value; }
         public void FadeRateDurationCurveType(double arg_rate, double arg_duration, PHASE.PHASECurveType arg_curveType) =>
-            ((delegate* unmanaged<nint, nint, double, double, PHASE.PHASECurveType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FadeRateDurationCurveType.Value, Native.Library, "fadeRate:duration:curveType:"u8), arg_rate, arg_duration, arg_curveType);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_long_void(Handle, ObjCRuntime.Selector(ref Cache_FadeRateDurationCurveType.Value, Native.Library, "fadeRate:duration:curveType:"u8), arg_rate, arg_duration, (long)arg_curveType);
         private static class Cache_Mute { internal static nint Value; }
         public void Mute() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mute.Value, Native.Library, "mute"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Mute.Value, Native.Library, "mute"u8));
         private static class Cache_Unmute { internal static nint Value; }
         public void Unmute() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Unmute.Value, Native.Library, "unmute"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Unmute.Value, Native.Library, "unmute"u8));
         private static class Cache_Solo { internal static nint Value; }
         public void Solo() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Solo.Value, Native.Library, "solo"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Solo.Value, Native.Library, "solo"u8));
         private static class Cache_Unsolo { internal static nint Value; }
         public void Unsolo() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Unsolo.Value, Native.Library, "unsolo"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Unsolo.Value, Native.Library, "unsolo"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Gain { internal static nint Value; }
         public double Gain() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
         private static class Cache_SetGain { internal static nint Value; }
         public void SetGain(double arg_gain) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
         private static class Cache_Rate { internal static nint Value; }
         public double Rate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(double arg_rate) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
         private static class Cache_IsMuted { internal static nint Value; }
         public bool IsMuted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMuted.Value, Native.Library, "isMuted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMuted.Value, Native.Library, "isMuted"u8));
         private static class Cache_IsSoloed { internal static nint Value; }
         public bool IsSoloed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSoloed.Value, Native.Library, "isSoloed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSoloed.Value, Native.Library, "isSoloed"u8));
     }
     public readonly partial struct PHASEDucker(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -789,40 +789,40 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEngineSourceGroupsTargetGroupsGainAttackTimeReleaseTimeAttackCurveReleaseCurve { internal static nint Value; }
         public PHASEDucker InitWithEngineSourceGroupsTargetGroupsGainAttackTimeReleaseTimeAttackCurveReleaseCurve(PHASE.PHASEEngine arg_engine, Foundation.NSSet arg_sourceGroups, Foundation.NSSet arg_targetGroups, double arg_gain, double arg_attackTime, double arg_releaseTime, PHASE.PHASECurveType arg_attackCurve, PHASE.PHASECurveType arg_releaseCurve) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, Foundation.NSSet, Foundation.NSSet, double, double, double, PHASE.PHASECurveType, PHASE.PHASECurveType, PHASEDucker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineSourceGroupsTargetGroupsGainAttackTimeReleaseTimeAttackCurveReleaseCurve.Value, Native.Library, "initWithEngine:sourceGroups:targetGroups:gain:attackTime:releaseTime:attackCurve:releaseCurve:"u8), arg_engine, arg_sourceGroups, arg_targetGroups, arg_gain, arg_attackTime, arg_releaseTime, arg_attackCurve, arg_releaseCurve);
+            new PHASEDucker(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_double_double_double_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineSourceGroupsTargetGroupsGainAttackTimeReleaseTimeAttackCurveReleaseCurve.Value, Native.Library, "initWithEngine:sourceGroups:targetGroups:gain:attackTime:releaseTime:attackCurve:releaseCurve:"u8), arg_engine.Handle, arg_sourceGroups.Handle, arg_targetGroups.Handle, arg_gain, arg_attackTime, arg_releaseTime, (long)arg_attackCurve, (long)arg_releaseCurve));
         private static class Cache_Activate { internal static nint Value; }
         public void Activate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Activate.Value, Native.Library, "activate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Activate.Value, Native.Library, "activate"u8));
         private static class Cache_Deactivate { internal static nint Value; }
         public void Deactivate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Deactivate.Value, Native.Library, "deactivate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Deactivate.Value, Native.Library, "deactivate"u8));
         private static class Cache_SourceGroups { internal static nint Value; }
         public Foundation.NSSet SourceGroups() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceGroups.Value, Native.Library, "sourceGroups"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceGroups.Value, Native.Library, "sourceGroups"u8)));
         private static class Cache_TargetGroups { internal static nint Value; }
         public Foundation.NSSet TargetGroups() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TargetGroups.Value, Native.Library, "targetGroups"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TargetGroups.Value, Native.Library, "targetGroups"u8)));
         private static class Cache_IsActive { internal static nint Value; }
         public bool IsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
         private static class Cache_Gain { internal static nint Value; }
         public double Gain() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
         private static class Cache_AttackTime { internal static nint Value; }
         public double AttackTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttackTime.Value, Native.Library, "attackTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AttackTime.Value, Native.Library, "attackTime"u8));
         private static class Cache_ReleaseTime { internal static nint Value; }
         public double ReleaseTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseTime.Value, Native.Library, "releaseTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ReleaseTime.Value, Native.Library, "releaseTime"u8));
         private static class Cache_AttackCurve { internal static nint Value; }
         public PHASE.PHASECurveType AttackCurve() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECurveType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttackCurve.Value, Native.Library, "attackCurve"u8));
+            (PHASE.PHASECurveType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AttackCurve.Value, Native.Library, "attackCurve"u8));
         private static class Cache_ReleaseCurve { internal static nint Value; }
         public PHASE.PHASECurveType ReleaseCurve() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECurveType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseCurve.Value, Native.Library, "releaseCurve"u8));
+            (PHASE.PHASECurveType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ReleaseCurve.Value, Native.Library, "releaseCurve"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
     }
     public readonly partial struct PHASEGroupPreset(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -833,28 +833,28 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEngineSettingsTimeToTargetTimeToReset { internal static nint Value; }
         public PHASEGroupPreset InitWithEngineSettingsTimeToTargetTimeToReset(PHASE.PHASEEngine arg_engine, Foundation.NSDictionary arg_settings, double arg_timeToTarget, double arg_timeToReset) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, Foundation.NSDictionary, double, double, PHASEGroupPreset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineSettingsTimeToTargetTimeToReset.Value, Native.Library, "initWithEngine:settings:timeToTarget:timeToReset:"u8), arg_engine, arg_settings, arg_timeToTarget, arg_timeToReset);
+            new PHASEGroupPreset(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineSettingsTimeToTargetTimeToReset.Value, Native.Library, "initWithEngine:settings:timeToTarget:timeToReset:"u8), arg_engine.Handle, arg_settings.Handle, arg_timeToTarget, arg_timeToReset));
         private static class Cache_Activate { internal static nint Value; }
         public void Activate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Activate.Value, Native.Library, "activate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Activate.Value, Native.Library, "activate"u8));
         private static class Cache_ActivateWithTimeToTargetOverride { internal static nint Value; }
         public void ActivateWithTimeToTargetOverride(double arg_timeToTargetOverride) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivateWithTimeToTargetOverride.Value, Native.Library, "activateWithTimeToTargetOverride:"u8), arg_timeToTargetOverride);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_ActivateWithTimeToTargetOverride.Value, Native.Library, "activateWithTimeToTargetOverride:"u8), arg_timeToTargetOverride);
         private static class Cache_Deactivate { internal static nint Value; }
         public void Deactivate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Deactivate.Value, Native.Library, "deactivate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Deactivate.Value, Native.Library, "deactivate"u8));
         private static class Cache_DeactivateWithTimeToResetOverride { internal static nint Value; }
         public void DeactivateWithTimeToResetOverride(double arg_timeToResetOverride) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeactivateWithTimeToResetOverride.Value, Native.Library, "deactivateWithTimeToResetOverride:"u8), arg_timeToResetOverride);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_DeactivateWithTimeToResetOverride.Value, Native.Library, "deactivateWithTimeToResetOverride:"u8), arg_timeToResetOverride);
         private static class Cache_Settings { internal static nint Value; }
         public Foundation.NSDictionary Settings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8)));
         private static class Cache_TimeToTarget { internal static nint Value; }
         public double TimeToTarget() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeToTarget.Value, Native.Library, "timeToTarget"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimeToTarget.Value, Native.Library, "timeToTarget"u8));
         private static class Cache_TimeToReset { internal static nint Value; }
         public double TimeToReset() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeToReset.Value, Native.Library, "timeToReset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimeToReset.Value, Native.Library, "timeToReset"u8));
     }
     public readonly partial struct PHASEGroupPresetSetting(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -865,19 +865,19 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithGainRateGainCurveTypeRateCurveType { internal static nint Value; }
         public PHASEGroupPresetSetting InitWithGainRateGainCurveTypeRateCurveType(double arg_gain, double arg_rate, PHASE.PHASECurveType arg_gainCurveType, PHASE.PHASECurveType arg_rateCurveType) =>
-            ((delegate* unmanaged<nint, nint, double, double, PHASE.PHASECurveType, PHASE.PHASECurveType, PHASEGroupPresetSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithGainRateGainCurveTypeRateCurveType.Value, Native.Library, "initWithGain:rate:gainCurveType:rateCurveType:"u8), arg_gain, arg_rate, arg_gainCurveType, arg_rateCurveType);
+            new PHASEGroupPresetSetting(PommeFrameworksDispatch.msg_nint_nint_double_double_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithGainRateGainCurveTypeRateCurveType.Value, Native.Library, "initWithGain:rate:gainCurveType:rateCurveType:"u8), arg_gain, arg_rate, (long)arg_gainCurveType, (long)arg_rateCurveType));
         private static class Cache_Gain { internal static nint Value; }
         public double Gain() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
         private static class Cache_Rate { internal static nint Value; }
         public double Rate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_GainCurveType { internal static nint Value; }
         public PHASE.PHASECurveType GainCurveType() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECurveType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GainCurveType.Value, Native.Library, "gainCurveType"u8));
+            (PHASE.PHASECurveType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_GainCurveType.Value, Native.Library, "gainCurveType"u8));
         private static class Cache_RateCurveType { internal static nint Value; }
         public PHASE.PHASECurveType RateCurveType() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECurveType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RateCurveType.Value, Native.Library, "rateCurveType"u8));
+            (PHASE.PHASECurveType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RateCurveType.Value, Native.Library, "rateCurveType"u8));
     }
     public readonly partial struct PHASEShape(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -889,13 +889,13 @@ public static unsafe partial class PHASE
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithEngineMesh { internal static nint Value; }
         public PHASEShape InitWithEngineMesh(PHASE.PHASEEngine arg_engine, ModelIO.MDLMesh arg_mesh) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, ModelIO.MDLMesh, PHASEShape>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineMesh.Value, Native.Library, "initWithEngine:mesh:"u8), arg_engine, arg_mesh);
+            new PHASEShape(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineMesh.Value, Native.Library, "initWithEngine:mesh:"u8), arg_engine.Handle, arg_mesh.Handle));
         private static class Cache_InitWithEngineMeshMaterials { internal static nint Value; }
         public PHASEShape InitWithEngineMeshMaterials(PHASE.PHASEEngine arg_engine, ModelIO.MDLMesh arg_mesh, Foundation.NSArray arg_materials) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, ModelIO.MDLMesh, Foundation.NSArray, PHASEShape>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineMeshMaterials.Value, Native.Library, "initWithEngine:mesh:materials:"u8), arg_engine, arg_mesh, arg_materials);
+            new PHASEShape(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineMeshMaterials.Value, Native.Library, "initWithEngine:mesh:materials:"u8), arg_engine.Handle, arg_mesh.Handle, arg_materials.Handle));
         private static class Cache_Elements { internal static nint Value; }
         public Foundation.NSArray Elements() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Elements.Value, Native.Library, "elements"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Elements.Value, Native.Library, "elements"u8)));
     }
     public readonly partial struct PHASEMaterial(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -906,7 +906,7 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEnginePreset { internal static nint Value; }
         public PHASEMaterial InitWithEnginePreset(PHASE.PHASEEngine arg_engine, PHASE.PHASEMaterialPreset arg_preset) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, PHASE.PHASEMaterialPreset, PHASEMaterial>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnginePreset.Value, Native.Library, "initWithEngine:preset:"u8), arg_engine, arg_preset);
+            new PHASEMaterial(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnginePreset.Value, Native.Library, "initWithEngine:preset:"u8), arg_engine.Handle, (long)arg_preset));
     }
     public readonly partial struct PHASEShapeElement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -917,10 +917,10 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Material { internal static nint Value; }
         public PHASE.PHASEMaterial Material() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMaterial>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Material.Value, Native.Library, "material"u8));
+            new PHASE.PHASEMaterial(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Material.Value, Native.Library, "material"u8)));
         private static class Cache_SetMaterial { internal static nint Value; }
         public void SetMaterial(PHASE.PHASEMaterial arg_material) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMaterial, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaterial.Value, Native.Library, "setMaterial:"u8), arg_material);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaterial.Value, Native.Library, "setMaterial:"u8), arg_material.Handle);
     }
     public readonly partial struct PHASEListener(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -931,19 +931,19 @@ public static unsafe partial class PHASE
         public PHASE.PHASEObject AsPHASEObject => new(Handle);
         private static class Cache_InitWithEngine { internal static nint Value; }
         public PHASEListener InitWithEngine(PHASE.PHASEEngine arg_engine) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, PHASEListener>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngine.Value, Native.Library, "initWithEngine:"u8), arg_engine);
+            new PHASEListener(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngine.Value, Native.Library, "initWithEngine:"u8), arg_engine.Handle));
         private static class Cache_Gain { internal static nint Value; }
         public double Gain() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
         private static class Cache_SetGain { internal static nint Value; }
         public void SetGain(double arg_gain) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
         private static class Cache_AutomaticHeadTrackingFlags { internal static nint Value; }
         public PHASE.PHASEAutomaticHeadTrackingFlags AutomaticHeadTrackingFlags() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEAutomaticHeadTrackingFlags>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticHeadTrackingFlags.Value, Native.Library, "automaticHeadTrackingFlags"u8));
+            (PHASE.PHASEAutomaticHeadTrackingFlags)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_AutomaticHeadTrackingFlags.Value, Native.Library, "automaticHeadTrackingFlags"u8));
         private static class Cache_SetAutomaticHeadTrackingFlags { internal static nint Value; }
         public void SetAutomaticHeadTrackingFlags(PHASE.PHASEAutomaticHeadTrackingFlags arg_automaticHeadTrackingFlags) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEAutomaticHeadTrackingFlags, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticHeadTrackingFlags.Value, Native.Library, "setAutomaticHeadTrackingFlags:"u8), arg_automaticHeadTrackingFlags);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticHeadTrackingFlags.Value, Native.Library, "setAutomaticHeadTrackingFlags:"u8), (ulong)arg_automaticHeadTrackingFlags);
     }
     public readonly partial struct PHASEGeneratorNodeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -954,40 +954,40 @@ public static unsafe partial class PHASE
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
         private static class Cache_SetCalibrationModeLevel { internal static nint Value; }
         public void SetCalibrationModeLevel(PHASE.PHASECalibrationMode arg_calibrationMode, double arg_level) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECalibrationMode, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCalibrationModeLevel.Value, Native.Library, "setCalibrationMode:level:"u8), arg_calibrationMode, arg_level);
+            PommeFrameworksDispatch.msg_nint_nint_long_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetCalibrationModeLevel.Value, Native.Library, "setCalibrationMode:level:"u8), (long)arg_calibrationMode, arg_level);
         private static class Cache_CalibrationMode { internal static nint Value; }
         public PHASE.PHASECalibrationMode CalibrationMode() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECalibrationMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CalibrationMode.Value, Native.Library, "calibrationMode"u8));
+            (PHASE.PHASECalibrationMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CalibrationMode.Value, Native.Library, "calibrationMode"u8));
         private static class Cache_Level { internal static nint Value; }
         public double Level() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
         private static class Cache_Rate { internal static nint Value; }
         public double Rate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(double arg_rate) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
         private static class Cache_Group { internal static nint Value; }
         public PHASE.PHASEGroup Group() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Group.Value, Native.Library, "group"u8));
+            new PHASE.PHASEGroup(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Group.Value, Native.Library, "group"u8)));
         private static class Cache_SetGroup { internal static nint Value; }
         public void SetGroup(PHASE.PHASEGroup arg_group) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEGroup, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGroup.Value, Native.Library, "setGroup:"u8), arg_group);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGroup.Value, Native.Library, "setGroup:"u8), arg_group.Handle);
         private static class Cache_GainMetaParameterDefinition { internal static nint Value; }
         public PHASE.PHASENumberMetaParameterDefinition GainMetaParameterDefinition() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameterDefinition.Value, Native.Library, "gainMetaParameterDefinition"u8));
+            new PHASE.PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameterDefinition.Value, Native.Library, "gainMetaParameterDefinition"u8)));
         private static class Cache_SetGainMetaParameterDefinition { internal static nint Value; }
         public void SetGainMetaParameterDefinition(PHASE.PHASENumberMetaParameterDefinition arg_gainMetaParameterDefinition) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGainMetaParameterDefinition.Value, Native.Library, "setGainMetaParameterDefinition:"u8), arg_gainMetaParameterDefinition);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGainMetaParameterDefinition.Value, Native.Library, "setGainMetaParameterDefinition:"u8), arg_gainMetaParameterDefinition.Handle);
         private static class Cache_RateMetaParameterDefinition { internal static nint Value; }
         public PHASE.PHASENumberMetaParameterDefinition RateMetaParameterDefinition() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RateMetaParameterDefinition.Value, Native.Library, "rateMetaParameterDefinition"u8));
+            new PHASE.PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RateMetaParameterDefinition.Value, Native.Library, "rateMetaParameterDefinition"u8)));
         private static class Cache_SetRateMetaParameterDefinition { internal static nint Value; }
         public void SetRateMetaParameterDefinition(PHASE.PHASENumberMetaParameterDefinition arg_rateMetaParameterDefinition) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRateMetaParameterDefinition.Value, Native.Library, "setRateMetaParameterDefinition:"u8), arg_rateMetaParameterDefinition);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRateMetaParameterDefinition.Value, Native.Library, "setRateMetaParameterDefinition:"u8), arg_rateMetaParameterDefinition.Handle);
         private static class Cache_MixerDefinition { internal static nint Value; }
         public PHASE.PHASEMixerDefinition MixerDefinition() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMixerDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MixerDefinition.Value, Native.Library, "mixerDefinition"u8));
+            new PHASE.PHASEMixerDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MixerDefinition.Value, Native.Library, "mixerDefinition"u8)));
     }
     public readonly partial struct PHASESamplerNodeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -998,25 +998,25 @@ public static unsafe partial class PHASE
         public PHASE.PHASEGeneratorNodeDefinition AsPHASEGeneratorNodeDefinition => new(Handle);
         private static class Cache_InitWithSoundAssetIdentifierMixerDefinitionIdentifier { internal static nint Value; }
         public PHASESamplerNodeDefinition InitWithSoundAssetIdentifierMixerDefinitionIdentifier(Foundation.NSString arg_soundAssetIdentifier, PHASE.PHASEMixerDefinition arg_mixerDefinition, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASE.PHASEMixerDefinition, Foundation.NSString, PHASESamplerNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSoundAssetIdentifierMixerDefinitionIdentifier.Value, Native.Library, "initWithSoundAssetIdentifier:mixerDefinition:identifier:"u8), arg_soundAssetIdentifier, arg_mixerDefinition, arg_identifier);
+            new PHASESamplerNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSoundAssetIdentifierMixerDefinitionIdentifier.Value, Native.Library, "initWithSoundAssetIdentifier:mixerDefinition:identifier:"u8), arg_soundAssetIdentifier.Handle, arg_mixerDefinition.Handle, arg_identifier.Handle));
         private static class Cache_InitWithSoundAssetIdentifierMixerDefinition { internal static nint Value; }
         public PHASESamplerNodeDefinition InitWithSoundAssetIdentifierMixerDefinition(Foundation.NSString arg_soundAssetIdentifier, PHASE.PHASEMixerDefinition arg_mixerDefinition) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASE.PHASEMixerDefinition, PHASESamplerNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSoundAssetIdentifierMixerDefinition.Value, Native.Library, "initWithSoundAssetIdentifier:mixerDefinition:"u8), arg_soundAssetIdentifier, arg_mixerDefinition);
+            new PHASESamplerNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSoundAssetIdentifierMixerDefinition.Value, Native.Library, "initWithSoundAssetIdentifier:mixerDefinition:"u8), arg_soundAssetIdentifier.Handle, arg_mixerDefinition.Handle));
         private static class Cache_AssetIdentifier { internal static nint Value; }
         public Foundation.NSString AssetIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetIdentifier.Value, Native.Library, "assetIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AssetIdentifier.Value, Native.Library, "assetIdentifier"u8)));
         private static class Cache_CullOption { internal static nint Value; }
         public PHASE.PHASECullOption CullOption() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECullOption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CullOption.Value, Native.Library, "cullOption"u8));
+            (PHASE.PHASECullOption)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CullOption.Value, Native.Library, "cullOption"u8));
         private static class Cache_SetCullOption { internal static nint Value; }
         public void SetCullOption(PHASE.PHASECullOption arg_cullOption) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASECullOption, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCullOption.Value, Native.Library, "setCullOption:"u8), arg_cullOption);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetCullOption.Value, Native.Library, "setCullOption:"u8), (long)arg_cullOption);
         private static class Cache_PlaybackMode { internal static nint Value; }
         public PHASE.PHASEPlaybackMode PlaybackMode() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEPlaybackMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlaybackMode.Value, Native.Library, "playbackMode"u8));
+            (PHASE.PHASEPlaybackMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PlaybackMode.Value, Native.Library, "playbackMode"u8));
         private static class Cache_SetPlaybackMode { internal static nint Value; }
         public void SetPlaybackMode(PHASE.PHASEPlaybackMode arg_playbackMode) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEPlaybackMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlaybackMode.Value, Native.Library, "setPlaybackMode:"u8), arg_playbackMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlaybackMode.Value, Native.Library, "setPlaybackMode:"u8), (long)arg_playbackMode);
     }
     public readonly partial struct PHASEContainerNodeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1027,16 +1027,16 @@ public static unsafe partial class PHASE
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public PHASEContainerNodeDefinition Init() =>
-            ((delegate* unmanaged<nint, nint, PHASEContainerNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new PHASEContainerNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_New { internal static nint Value; }
         public static PHASEContainerNodeDefinition New() =>
-            ((delegate* unmanaged<nint, nint, PHASEContainerNodeDefinition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
+            new PHASEContainerNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public PHASEContainerNodeDefinition InitWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASEContainerNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier);
+            new PHASEContainerNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_AddSubtree { internal static nint Value; }
         public void AddSubtree(PHASE.PHASESoundEventNodeDefinition arg_subtree) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESoundEventNodeDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSubtree.Value, Native.Library, "addSubtree:"u8), arg_subtree);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSubtree.Value, Native.Library, "addSubtree:"u8), arg_subtree.Handle);
     }
     public readonly partial struct PHASEBlendNodeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1047,34 +1047,34 @@ public static unsafe partial class PHASE
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
         private static class Cache_InitWithBlendMetaParameterDefinitionIdentifier { internal static nint Value; }
         public PHASEBlendNodeDefinition InitWithBlendMetaParameterDefinitionIdentifier(PHASE.PHASENumberMetaParameterDefinition arg_blendMetaParameterDefinition, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition, Foundation.NSString, PHASEBlendNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBlendMetaParameterDefinitionIdentifier.Value, Native.Library, "initWithBlendMetaParameterDefinition:identifier:"u8), arg_blendMetaParameterDefinition, arg_identifier);
+            new PHASEBlendNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBlendMetaParameterDefinitionIdentifier.Value, Native.Library, "initWithBlendMetaParameterDefinition:identifier:"u8), arg_blendMetaParameterDefinition.Handle, arg_identifier.Handle));
         private static class Cache_InitWithBlendMetaParameterDefinition { internal static nint Value; }
         public PHASEBlendNodeDefinition InitWithBlendMetaParameterDefinition(PHASE.PHASENumberMetaParameterDefinition arg_blendMetaParameterDefinition) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition, PHASEBlendNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBlendMetaParameterDefinition.Value, Native.Library, "initWithBlendMetaParameterDefinition:"u8), arg_blendMetaParameterDefinition);
+            new PHASEBlendNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBlendMetaParameterDefinition.Value, Native.Library, "initWithBlendMetaParameterDefinition:"u8), arg_blendMetaParameterDefinition.Handle));
         private static class Cache_InitDistanceBlendWithSpatialMixerDefinitionIdentifier { internal static nint Value; }
         public PHASEBlendNodeDefinition InitDistanceBlendWithSpatialMixerDefinitionIdentifier(PHASE.PHASESpatialMixerDefinition arg_spatialMixerDefinition, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatialMixerDefinition, Foundation.NSString, PHASEBlendNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitDistanceBlendWithSpatialMixerDefinitionIdentifier.Value, Native.Library, "initDistanceBlendWithSpatialMixerDefinition:identifier:"u8), arg_spatialMixerDefinition, arg_identifier);
+            new PHASEBlendNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitDistanceBlendWithSpatialMixerDefinitionIdentifier.Value, Native.Library, "initDistanceBlendWithSpatialMixerDefinition:identifier:"u8), arg_spatialMixerDefinition.Handle, arg_identifier.Handle));
         private static class Cache_InitDistanceBlendWithSpatialMixerDefinition { internal static nint Value; }
         public PHASEBlendNodeDefinition InitDistanceBlendWithSpatialMixerDefinition(PHASE.PHASESpatialMixerDefinition arg_spatialMixerDefinition) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatialMixerDefinition, PHASEBlendNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitDistanceBlendWithSpatialMixerDefinition.Value, Native.Library, "initDistanceBlendWithSpatialMixerDefinition:"u8), arg_spatialMixerDefinition);
+            new PHASEBlendNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitDistanceBlendWithSpatialMixerDefinition.Value, Native.Library, "initDistanceBlendWithSpatialMixerDefinition:"u8), arg_spatialMixerDefinition.Handle));
         private static class Cache_AddRangeForInputValuesBelowFullGainAtValueFadeCurveTypeSubtree { internal static nint Value; }
         public void AddRangeForInputValuesBelowFullGainAtValueFadeCurveTypeSubtree(double arg_value, double arg_fullGainAtValue, PHASE.PHASECurveType arg_fadeCurveType, PHASE.PHASESoundEventNodeDefinition arg_subtree) =>
-            ((delegate* unmanaged<nint, nint, double, double, PHASE.PHASECurveType, PHASE.PHASESoundEventNodeDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRangeForInputValuesBelowFullGainAtValueFadeCurveTypeSubtree.Value, Native.Library, "addRangeForInputValuesBelow:fullGainAtValue:fadeCurveType:subtree:"u8), arg_value, arg_fullGainAtValue, arg_fadeCurveType, arg_subtree);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddRangeForInputValuesBelowFullGainAtValueFadeCurveTypeSubtree.Value, Native.Library, "addRangeForInputValuesBelow:fullGainAtValue:fadeCurveType:subtree:"u8), arg_value, arg_fullGainAtValue, (long)arg_fadeCurveType, arg_subtree.Handle);
         private static class Cache_AddRangeForInputValuesBetweenHighValueFullGainAtLowValueFullGainAtHighValueLowFadeCurveTypeHighFadeCurveTypeSubtree { internal static nint Value; }
         public void AddRangeForInputValuesBetweenHighValueFullGainAtLowValueFullGainAtHighValueLowFadeCurveTypeHighFadeCurveTypeSubtree(double arg_lowValue, double arg_highValue, double arg_fullGainAtLowValue, double arg_fullGainAtHighValue, PHASE.PHASECurveType arg_lowFadeCurveType, PHASE.PHASECurveType arg_highFadeCurveType, PHASE.PHASESoundEventNodeDefinition arg_subtree) =>
-            ((delegate* unmanaged<nint, nint, double, double, double, double, PHASE.PHASECurveType, PHASE.PHASECurveType, PHASE.PHASESoundEventNodeDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRangeForInputValuesBetweenHighValueFullGainAtLowValueFullGainAtHighValueLowFadeCurveTypeHighFadeCurveTypeSubtree.Value, Native.Library, "addRangeForInputValuesBetween:highValue:fullGainAtLowValue:fullGainAtHighValue:lowFadeCurveType:highFadeCurveType:subtree:"u8), arg_lowValue, arg_highValue, arg_fullGainAtLowValue, arg_fullGainAtHighValue, arg_lowFadeCurveType, arg_highFadeCurveType, arg_subtree);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_double_double_long_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddRangeForInputValuesBetweenHighValueFullGainAtLowValueFullGainAtHighValueLowFadeCurveTypeHighFadeCurveTypeSubtree.Value, Native.Library, "addRangeForInputValuesBetween:highValue:fullGainAtLowValue:fullGainAtHighValue:lowFadeCurveType:highFadeCurveType:subtree:"u8), arg_lowValue, arg_highValue, arg_fullGainAtLowValue, arg_fullGainAtHighValue, (long)arg_lowFadeCurveType, (long)arg_highFadeCurveType, arg_subtree.Handle);
         private static class Cache_AddRangeForInputValuesAboveFullGainAtValueFadeCurveTypeSubtree { internal static nint Value; }
         public void AddRangeForInputValuesAboveFullGainAtValueFadeCurveTypeSubtree(double arg_value, double arg_fullGainAtValue, PHASE.PHASECurveType arg_fadeCurveType, PHASE.PHASESoundEventNodeDefinition arg_subtree) =>
-            ((delegate* unmanaged<nint, nint, double, double, PHASE.PHASECurveType, PHASE.PHASESoundEventNodeDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRangeForInputValuesAboveFullGainAtValueFadeCurveTypeSubtree.Value, Native.Library, "addRangeForInputValuesAbove:fullGainAtValue:fadeCurveType:subtree:"u8), arg_value, arg_fullGainAtValue, arg_fadeCurveType, arg_subtree);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddRangeForInputValuesAboveFullGainAtValueFadeCurveTypeSubtree.Value, Native.Library, "addRangeForInputValuesAbove:fullGainAtValue:fadeCurveType:subtree:"u8), arg_value, arg_fullGainAtValue, (long)arg_fadeCurveType, arg_subtree.Handle);
         private static class Cache_AddRangeWithEnvelopeSubtree { internal static nint Value; }
         public void AddRangeWithEnvelopeSubtree(PHASE.PHASEEnvelope arg_envelope, PHASE.PHASESoundEventNodeDefinition arg_subtree) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEnvelope, PHASE.PHASESoundEventNodeDefinition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRangeWithEnvelopeSubtree.Value, Native.Library, "addRangeWithEnvelope:subtree:"u8), arg_envelope, arg_subtree);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddRangeWithEnvelopeSubtree.Value, Native.Library, "addRangeWithEnvelope:subtree:"u8), arg_envelope.Handle, arg_subtree.Handle);
         private static class Cache_BlendParameterDefinition { internal static nint Value; }
         public PHASE.PHASENumberMetaParameterDefinition BlendParameterDefinition() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASENumberMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlendParameterDefinition.Value, Native.Library, "blendParameterDefinition"u8));
+            new PHASE.PHASENumberMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BlendParameterDefinition.Value, Native.Library, "blendParameterDefinition"u8)));
         private static class Cache_SpatialMixerDefinitionForDistance { internal static nint Value; }
         public PHASE.PHASESpatialMixerDefinition SpatialMixerDefinitionForDistance() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESpatialMixerDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpatialMixerDefinitionForDistance.Value, Native.Library, "spatialMixerDefinitionForDistance"u8));
+            new PHASE.PHASESpatialMixerDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpatialMixerDefinitionForDistance.Value, Native.Library, "spatialMixerDefinitionForDistance"u8)));
     }
     public readonly partial struct PHASESwitchNodeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1085,16 +1085,16 @@ public static unsafe partial class PHASE
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
         private static class Cache_InitWithSwitchMetaParameterDefinitionIdentifier { internal static nint Value; }
         public PHASESwitchNodeDefinition InitWithSwitchMetaParameterDefinitionIdentifier(PHASE.PHASEStringMetaParameterDefinition arg_switchMetaParameterDefinition, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEStringMetaParameterDefinition, Foundation.NSString, PHASESwitchNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSwitchMetaParameterDefinitionIdentifier.Value, Native.Library, "initWithSwitchMetaParameterDefinition:identifier:"u8), arg_switchMetaParameterDefinition, arg_identifier);
+            new PHASESwitchNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSwitchMetaParameterDefinitionIdentifier.Value, Native.Library, "initWithSwitchMetaParameterDefinition:identifier:"u8), arg_switchMetaParameterDefinition.Handle, arg_identifier.Handle));
         private static class Cache_InitWithSwitchMetaParameterDefinition { internal static nint Value; }
         public PHASESwitchNodeDefinition InitWithSwitchMetaParameterDefinition(PHASE.PHASEStringMetaParameterDefinition arg_switchMetaParameterDefinition) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEStringMetaParameterDefinition, PHASESwitchNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSwitchMetaParameterDefinition.Value, Native.Library, "initWithSwitchMetaParameterDefinition:"u8), arg_switchMetaParameterDefinition);
+            new PHASESwitchNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSwitchMetaParameterDefinition.Value, Native.Library, "initWithSwitchMetaParameterDefinition:"u8), arg_switchMetaParameterDefinition.Handle));
         private static class Cache_AddSubtreeSwitchValue { internal static nint Value; }
         public void AddSubtreeSwitchValue(PHASE.PHASESoundEventNodeDefinition arg_subtree, Foundation.NSString arg_switchValue) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESoundEventNodeDefinition, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSubtreeSwitchValue.Value, Native.Library, "addSubtree:switchValue:"u8), arg_subtree, arg_switchValue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSubtreeSwitchValue.Value, Native.Library, "addSubtree:switchValue:"u8), arg_subtree.Handle, arg_switchValue.Handle);
         private static class Cache_SwitchMetaParameterDefinition { internal static nint Value; }
         public PHASE.PHASEStringMetaParameterDefinition SwitchMetaParameterDefinition() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEStringMetaParameterDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SwitchMetaParameterDefinition.Value, Native.Library, "switchMetaParameterDefinition"u8));
+            new PHASE.PHASEStringMetaParameterDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SwitchMetaParameterDefinition.Value, Native.Library, "switchMetaParameterDefinition"u8)));
     }
     public readonly partial struct PHASERandomNodeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1105,19 +1105,19 @@ public static unsafe partial class PHASE
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public PHASERandomNodeDefinition Init() =>
-            ((delegate* unmanaged<nint, nint, PHASERandomNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new PHASERandomNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public PHASERandomNodeDefinition InitWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, PHASERandomNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier);
+            new PHASERandomNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_AddSubtreeWeight { internal static nint Value; }
         public void AddSubtreeWeight(PHASE.PHASESoundEventNodeDefinition arg_subtree, Foundation.NSNumber arg_weight) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASESoundEventNodeDefinition, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSubtreeWeight.Value, Native.Library, "addSubtree:weight:"u8), arg_subtree, arg_weight);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSubtreeWeight.Value, Native.Library, "addSubtree:weight:"u8), arg_subtree.Handle, arg_weight.Handle);
         private static class Cache_UniqueSelectionQueueLength { internal static nint Value; }
         public nint UniqueSelectionQueueLength() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UniqueSelectionQueueLength.Value, Native.Library, "uniqueSelectionQueueLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UniqueSelectionQueueLength.Value, Native.Library, "uniqueSelectionQueueLength"u8));
         private static class Cache_SetUniqueSelectionQueueLength { internal static nint Value; }
         public void SetUniqueSelectionQueueLength(nint arg_uniqueSelectionQueueLength) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUniqueSelectionQueueLength.Value, Native.Library, "setUniqueSelectionQueueLength:"u8), arg_uniqueSelectionQueueLength);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUniqueSelectionQueueLength.Value, Native.Library, "setUniqueSelectionQueueLength:"u8), arg_uniqueSelectionQueueLength);
     }
     public readonly partial struct PHASEPushStreamNodeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1128,19 +1128,19 @@ public static unsafe partial class PHASE
         public PHASE.PHASEGeneratorNodeDefinition AsPHASEGeneratorNodeDefinition => new(Handle);
         private static class Cache_InitWithMixerDefinitionFormatIdentifier { internal static nint Value; }
         public PHASEPushStreamNodeDefinition InitWithMixerDefinitionFormatIdentifier(PHASE.PHASEMixerDefinition arg_mixerDefinition, AVFAudio.AVAudioFormat arg_format, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMixerDefinition, AVFAudio.AVAudioFormat, Foundation.NSString, PHASEPushStreamNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMixerDefinitionFormatIdentifier.Value, Native.Library, "initWithMixerDefinition:format:identifier:"u8), arg_mixerDefinition, arg_format, arg_identifier);
+            new PHASEPushStreamNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMixerDefinitionFormatIdentifier.Value, Native.Library, "initWithMixerDefinition:format:identifier:"u8), arg_mixerDefinition.Handle, arg_format.Handle, arg_identifier.Handle));
         private static class Cache_InitWithMixerDefinitionFormat { internal static nint Value; }
         public PHASEPushStreamNodeDefinition InitWithMixerDefinitionFormat(PHASE.PHASEMixerDefinition arg_mixerDefinition, AVFAudio.AVAudioFormat arg_format) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMixerDefinition, AVFAudio.AVAudioFormat, PHASEPushStreamNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMixerDefinitionFormat.Value, Native.Library, "initWithMixerDefinition:format:"u8), arg_mixerDefinition, arg_format);
+            new PHASEPushStreamNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMixerDefinitionFormat.Value, Native.Library, "initWithMixerDefinition:format:"u8), arg_mixerDefinition.Handle, arg_format.Handle));
         private static class Cache_Format { internal static nint Value; }
         public AVFAudio.AVAudioFormat Format() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
+            new AVFAudio.AVAudioFormat(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8)));
         private static class Cache_Normalize { internal static nint Value; }
         public bool Normalize() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Normalize.Value, Native.Library, "normalize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Normalize.Value, Native.Library, "normalize"u8));
         private static class Cache_SetNormalize { internal static nint Value; }
         public void SetNormalize(bool arg_normalize) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNormalize.Value, Native.Library, "setNormalize:"u8), arg_normalize);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetNormalize.Value, Native.Library, "setNormalize:"u8), arg_normalize);
     }
     public readonly partial struct PHASEPullStreamNodeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1151,19 +1151,19 @@ public static unsafe partial class PHASE
         public PHASE.PHASEGeneratorNodeDefinition AsPHASEGeneratorNodeDefinition => new(Handle);
         private static class Cache_InitWithMixerDefinitionFormatIdentifier { internal static nint Value; }
         public PHASEPullStreamNodeDefinition InitWithMixerDefinitionFormatIdentifier(PHASE.PHASEMixerDefinition arg_mixerDefinition, AVFAudio.AVAudioFormat arg_format, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMixerDefinition, AVFAudio.AVAudioFormat, Foundation.NSString, PHASEPullStreamNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMixerDefinitionFormatIdentifier.Value, Native.Library, "initWithMixerDefinition:format:identifier:"u8), arg_mixerDefinition, arg_format, arg_identifier);
+            new PHASEPullStreamNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMixerDefinitionFormatIdentifier.Value, Native.Library, "initWithMixerDefinition:format:identifier:"u8), arg_mixerDefinition.Handle, arg_format.Handle, arg_identifier.Handle));
         private static class Cache_InitWithMixerDefinitionFormat { internal static nint Value; }
         public PHASEPullStreamNodeDefinition InitWithMixerDefinitionFormat(PHASE.PHASEMixerDefinition arg_mixerDefinition, AVFAudio.AVAudioFormat arg_format) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEMixerDefinition, AVFAudio.AVAudioFormat, PHASEPullStreamNodeDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMixerDefinitionFormat.Value, Native.Library, "initWithMixerDefinition:format:"u8), arg_mixerDefinition, arg_format);
+            new PHASEPullStreamNodeDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMixerDefinitionFormat.Value, Native.Library, "initWithMixerDefinition:format:"u8), arg_mixerDefinition.Handle, arg_format.Handle));
         private static class Cache_Format { internal static nint Value; }
         public AVFAudio.AVAudioFormat Format() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
+            new AVFAudio.AVAudioFormat(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8)));
         private static class Cache_Normalize { internal static nint Value; }
         public bool Normalize() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Normalize.Value, Native.Library, "normalize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Normalize.Value, Native.Library, "normalize"u8));
         private static class Cache_SetNormalize { internal static nint Value; }
         public void SetNormalize(bool arg_normalize) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNormalize.Value, Native.Library, "setNormalize:"u8), arg_normalize);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetNormalize.Value, Native.Library, "setNormalize:"u8), arg_normalize);
     }
     public readonly partial struct PHASECardioidDirectivityModelSubbandParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1174,25 +1174,25 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public PHASECardioidDirectivityModelSubbandParameters Init() =>
-            ((delegate* unmanaged<nint, nint, PHASECardioidDirectivityModelSubbandParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new PHASECardioidDirectivityModelSubbandParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Frequency { internal static nint Value; }
         public double Frequency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
         private static class Cache_SetFrequency { internal static nint Value; }
         public void SetFrequency(double arg_frequency) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrequency.Value, Native.Library, "setFrequency:"u8), arg_frequency);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrequency.Value, Native.Library, "setFrequency:"u8), arg_frequency);
         private static class Cache_Pattern { internal static nint Value; }
         public double Pattern() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pattern.Value, Native.Library, "pattern"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Pattern.Value, Native.Library, "pattern"u8));
         private static class Cache_SetPattern { internal static nint Value; }
         public void SetPattern(double arg_pattern) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPattern.Value, Native.Library, "setPattern:"u8), arg_pattern);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetPattern.Value, Native.Library, "setPattern:"u8), arg_pattern);
         private static class Cache_Sharpness { internal static nint Value; }
         public double Sharpness() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sharpness.Value, Native.Library, "sharpness"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Sharpness.Value, Native.Library, "sharpness"u8));
         private static class Cache_SetSharpness { internal static nint Value; }
         public void SetSharpness(double arg_sharpness) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSharpness.Value, Native.Library, "setSharpness:"u8), arg_sharpness);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSharpness.Value, Native.Library, "setSharpness:"u8), arg_sharpness);
     }
     public readonly partial struct PHASEConeDirectivityModelSubbandParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1203,28 +1203,28 @@ public static unsafe partial class PHASE
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public PHASEConeDirectivityModelSubbandParameters Init() =>
-            ((delegate* unmanaged<nint, nint, PHASEConeDirectivityModelSubbandParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new PHASEConeDirectivityModelSubbandParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_SetInnerAngleOuterAngle { internal static nint Value; }
         public void SetInnerAngleOuterAngle(double arg_innerAngle, double arg_outerAngle) =>
-            ((delegate* unmanaged<nint, nint, double, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInnerAngleOuterAngle.Value, Native.Library, "setInnerAngle:outerAngle:"u8), arg_innerAngle, arg_outerAngle);
+            PommeFrameworksDispatch.msg_nint_nint_double_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetInnerAngleOuterAngle.Value, Native.Library, "setInnerAngle:outerAngle:"u8), arg_innerAngle, arg_outerAngle);
         private static class Cache_Frequency { internal static nint Value; }
         public double Frequency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
         private static class Cache_SetFrequency { internal static nint Value; }
         public void SetFrequency(double arg_frequency) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrequency.Value, Native.Library, "setFrequency:"u8), arg_frequency);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrequency.Value, Native.Library, "setFrequency:"u8), arg_frequency);
         private static class Cache_InnerAngle { internal static nint Value; }
         public double InnerAngle() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InnerAngle.Value, Native.Library, "innerAngle"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_InnerAngle.Value, Native.Library, "innerAngle"u8));
         private static class Cache_OuterAngle { internal static nint Value; }
         public double OuterAngle() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OuterAngle.Value, Native.Library, "outerAngle"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_OuterAngle.Value, Native.Library, "outerAngle"u8));
         private static class Cache_OuterGain { internal static nint Value; }
         public double OuterGain() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OuterGain.Value, Native.Library, "outerGain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_OuterGain.Value, Native.Library, "outerGain"u8));
         private static class Cache_SetOuterGain { internal static nint Value; }
         public void SetOuterGain(double arg_outerGain) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOuterGain.Value, Native.Library, "setOuterGain:"u8), arg_outerGain);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetOuterGain.Value, Native.Library, "setOuterGain:"u8), arg_outerGain);
     }
     public readonly partial struct PHASECardioidDirectivityModelParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1235,10 +1235,10 @@ public static unsafe partial class PHASE
         public PHASE.PHASEDirectivityModelParameters AsPHASEDirectivityModelParameters => new(Handle);
         private static class Cache_InitWithSubbandParameters { internal static nint Value; }
         public PHASECardioidDirectivityModelParameters InitWithSubbandParameters(Foundation.NSArray arg_subbandParameters) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, PHASECardioidDirectivityModelParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSubbandParameters.Value, Native.Library, "initWithSubbandParameters:"u8), arg_subbandParameters);
+            new PHASECardioidDirectivityModelParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSubbandParameters.Value, Native.Library, "initWithSubbandParameters:"u8), arg_subbandParameters.Handle));
         private static class Cache_SubbandParameters { internal static nint Value; }
         public Foundation.NSArray SubbandParameters() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubbandParameters.Value, Native.Library, "subbandParameters"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubbandParameters.Value, Native.Library, "subbandParameters"u8)));
     }
     public readonly partial struct PHASEConeDirectivityModelParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1249,10 +1249,10 @@ public static unsafe partial class PHASE
         public PHASE.PHASEDirectivityModelParameters AsPHASEDirectivityModelParameters => new(Handle);
         private static class Cache_InitWithSubbandParameters { internal static nint Value; }
         public PHASEConeDirectivityModelParameters InitWithSubbandParameters(Foundation.NSArray arg_subbandParameters) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, PHASEConeDirectivityModelParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSubbandParameters.Value, Native.Library, "initWithSubbandParameters:"u8), arg_subbandParameters);
+            new PHASEConeDirectivityModelParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSubbandParameters.Value, Native.Library, "initWithSubbandParameters:"u8), arg_subbandParameters.Handle));
         private static class Cache_SubbandParameters { internal static nint Value; }
         public Foundation.NSArray SubbandParameters() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubbandParameters.Value, Native.Library, "subbandParameters"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubbandParameters.Value, Native.Library, "subbandParameters"u8)));
     }
     public readonly partial struct PHASEGeometricSpreadingDistanceModelParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1263,13 +1263,13 @@ public static unsafe partial class PHASE
         public PHASE.PHASEDistanceModelParameters AsPHASEDistanceModelParameters => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public PHASEGeometricSpreadingDistanceModelParameters Init() =>
-            ((delegate* unmanaged<nint, nint, PHASEGeometricSpreadingDistanceModelParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new PHASEGeometricSpreadingDistanceModelParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_RolloffFactor { internal static nint Value; }
         public double RolloffFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RolloffFactor.Value, Native.Library, "rolloffFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RolloffFactor.Value, Native.Library, "rolloffFactor"u8));
         private static class Cache_SetRolloffFactor { internal static nint Value; }
         public void SetRolloffFactor(double arg_rolloffFactor) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRolloffFactor.Value, Native.Library, "setRolloffFactor:"u8), arg_rolloffFactor);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRolloffFactor.Value, Native.Library, "setRolloffFactor:"u8), arg_rolloffFactor);
     }
     public readonly partial struct PHASEEnvelopeDistanceModelParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1280,10 +1280,10 @@ public static unsafe partial class PHASE
         public PHASE.PHASEDistanceModelParameters AsPHASEDistanceModelParameters => new(Handle);
         private static class Cache_InitWithEnvelope { internal static nint Value; }
         public PHASEEnvelopeDistanceModelParameters InitWithEnvelope(PHASE.PHASEEnvelope arg_envelope) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEnvelope, PHASEEnvelopeDistanceModelParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnvelope.Value, Native.Library, "initWithEnvelope:"u8), arg_envelope);
+            new PHASEEnvelopeDistanceModelParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnvelope.Value, Native.Library, "initWithEnvelope:"u8), arg_envelope.Handle));
         private static class Cache_Envelope { internal static nint Value; }
         public PHASE.PHASEEnvelope Envelope() =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEnvelope>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Envelope.Value, Native.Library, "envelope"u8));
+            new PHASE.PHASEEnvelope(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Envelope.Value, Native.Library, "envelope"u8)));
     }
     public readonly partial struct PHASEOccluder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1294,10 +1294,10 @@ public static unsafe partial class PHASE
         public PHASE.PHASEObject AsPHASEObject => new(Handle);
         private static class Cache_InitWithEngineShapes { internal static nint Value; }
         public PHASEOccluder InitWithEngineShapes(PHASE.PHASEEngine arg_engine, Foundation.NSArray arg_shapes) =>
-            ((delegate* unmanaged<nint, nint, PHASE.PHASEEngine, Foundation.NSArray, PHASEOccluder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineShapes.Value, Native.Library, "initWithEngine:shapes:"u8), arg_engine, arg_shapes);
+            new PHASEOccluder(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineShapes.Value, Native.Library, "initWithEngine:shapes:"u8), arg_engine.Handle, arg_shapes.Handle));
         private static class Cache_Shapes { internal static nint Value; }
         public Foundation.NSArray Shapes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shapes.Value, Native.Library, "shapes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Shapes.Value, Native.Library, "shapes"u8)));
     }
     public enum PHASEUpdateMode : long
     {

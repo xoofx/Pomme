@@ -42,13 +42,6 @@ public static unsafe partial class ObjCRuntime
         return NativeLibrary.Load(path);
     }
 
-    private static class Messaging
-    {
-        internal static readonly nint Send = NativeLibrary.GetExport(Native.Library, "objc_msgSend");
-    }
-
-    internal static nint MessageSend => Messaging.Send;
-
     internal static nint Export(ref nint cache, nint library, string symbol)
     {
         var address = Volatile.Read(ref cache);

@@ -57,10 +57,10 @@ public static unsafe partial class Virtualization
         public Virtualization.VZNetworkDeviceAttachment AsVZNetworkDeviceAttachment => new(Handle);
         private static class Cache_InitWithInterface { internal static nint Value; }
         public VZBridgedNetworkDeviceAttachment InitWithInterface(Virtualization.VZBridgedNetworkInterface arg_interface) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZBridgedNetworkInterface, VZBridgedNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterface.Value, Native.Library, "initWithInterface:"u8), arg_interface);
+            new VZBridgedNetworkDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterface.Value, Native.Library, "initWithInterface:"u8), arg_interface.Handle));
         private static class Cache_Interface { internal static nint Value; }
         public Virtualization.VZBridgedNetworkInterface Interface() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZBridgedNetworkInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8));
+            new Virtualization.VZBridgedNetworkInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8)));
     }
     public readonly partial struct VZBridgedNetworkInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -71,13 +71,13 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_NetworkInterfaces { internal static nint Value; }
         public static Foundation.NSArray NetworkInterfaces() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkInterfaces.Value, Native.Library, "networkInterfaces"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkInterfaces.Value, Native.Library, "networkInterfaces"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_LocalizedDisplayName { internal static nint Value; }
         public Foundation.NSString LocalizedDisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDisplayName.Value, Native.Library, "localizedDisplayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDisplayName.Value, Native.Library, "localizedDisplayName"u8)));
     }
     public readonly partial struct VZConsoleDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -106,10 +106,10 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZSerialPortAttachment Attachment() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
+            new Virtualization.VZSerialPortAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8)));
         private static class Cache_SetAttachment { internal static nint Value; }
         public void SetAttachment(Virtualization.VZSerialPortAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZSerialPortAttachment, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment.Handle);
     }
     public readonly partial struct VZSerialPortAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -161,16 +161,16 @@ public static unsafe partial class Virtualization
         public Virtualization.VZStorageDeviceAttachment AsVZStorageDeviceAttachment => new(Handle);
         private static class Cache_InitWithFileHandleReadOnlySynchronizationModeError { internal static nint Value; }
         public VZDiskBlockDeviceStorageDeviceAttachment InitWithFileHandleReadOnlySynchronizationModeError(Foundation.NSFileHandle arg_fileHandle, bool arg_readOnly, Virtualization.VZDiskSynchronizationMode arg_synchronizationMode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSFileHandle, bool, Virtualization.VZDiskSynchronizationMode, Foundation.NSError*, VZDiskBlockDeviceStorageDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileHandleReadOnlySynchronizationModeError.Value, Native.Library, "initWithFileHandle:readOnly:synchronizationMode:error:"u8), arg_fileHandle, arg_readOnly, arg_synchronizationMode, arg_error);
+            new VZDiskBlockDeviceStorageDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_bool_long_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileHandleReadOnlySynchronizationModeError.Value, Native.Library, "initWithFileHandle:readOnly:synchronizationMode:error:"u8), arg_fileHandle.Handle, arg_readOnly, (long)arg_synchronizationMode, arg_error));
         private static class Cache_FileHandle { internal static nint Value; }
         public Foundation.NSFileHandle FileHandle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSFileHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileHandle.Value, Native.Library, "fileHandle"u8));
+            new Foundation.NSFileHandle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FileHandle.Value, Native.Library, "fileHandle"u8)));
         private static class Cache_IsReadOnly { internal static nint Value; }
         public bool IsReadOnly() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsReadOnly.Value, Native.Library, "isReadOnly"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsReadOnly.Value, Native.Library, "isReadOnly"u8));
         private static class Cache_SynchronizationMode { internal static nint Value; }
         public Virtualization.VZDiskSynchronizationMode SynchronizationMode() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZDiskSynchronizationMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationMode.Value, Native.Library, "synchronizationMode"u8));
+            (Virtualization.VZDiskSynchronizationMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationMode.Value, Native.Library, "synchronizationMode"u8));
     }
     public readonly partial struct VZDiskImageStorageDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -181,22 +181,22 @@ public static unsafe partial class Virtualization
         public Virtualization.VZStorageDeviceAttachment AsVZStorageDeviceAttachment => new(Handle);
         private static class Cache_InitWithURLReadOnlyError { internal static nint Value; }
         public VZDiskImageStorageDeviceAttachment InitWithURLReadOnlyError(Foundation.NSURL arg_url, bool arg_readOnly, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool, Foundation.NSError*, VZDiskImageStorageDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLReadOnlyError.Value, Native.Library, "initWithURL:readOnly:error:"u8), arg_url, arg_readOnly, arg_error);
+            new VZDiskImageStorageDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_bool_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLReadOnlyError.Value, Native.Library, "initWithURL:readOnly:error:"u8), arg_url.Handle, arg_readOnly, arg_error));
         private static class Cache_InitWithURLReadOnlyCachingModeSynchronizationModeError { internal static nint Value; }
         public VZDiskImageStorageDeviceAttachment InitWithURLReadOnlyCachingModeSynchronizationModeError(Foundation.NSURL arg_url, bool arg_readOnly, Virtualization.VZDiskImageCachingMode arg_cachingMode, Virtualization.VZDiskImageSynchronizationMode arg_synchronizationMode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool, Virtualization.VZDiskImageCachingMode, Virtualization.VZDiskImageSynchronizationMode, Foundation.NSError*, VZDiskImageStorageDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLReadOnlyCachingModeSynchronizationModeError.Value, Native.Library, "initWithURL:readOnly:cachingMode:synchronizationMode:error:"u8), arg_url, arg_readOnly, arg_cachingMode, arg_synchronizationMode, arg_error);
+            new VZDiskImageStorageDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_bool_long_long_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLReadOnlyCachingModeSynchronizationModeError.Value, Native.Library, "initWithURL:readOnly:cachingMode:synchronizationMode:error:"u8), arg_url.Handle, arg_readOnly, (long)arg_cachingMode, (long)arg_synchronizationMode, arg_error));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_IsReadOnly { internal static nint Value; }
         public bool IsReadOnly() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsReadOnly.Value, Native.Library, "isReadOnly"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsReadOnly.Value, Native.Library, "isReadOnly"u8));
         private static class Cache_CachingMode { internal static nint Value; }
         public Virtualization.VZDiskImageCachingMode CachingMode() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZDiskImageCachingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CachingMode.Value, Native.Library, "cachingMode"u8));
+            (Virtualization.VZDiskImageCachingMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CachingMode.Value, Native.Library, "cachingMode"u8));
         private static class Cache_SynchronizationMode { internal static nint Value; }
         public Virtualization.VZDiskImageSynchronizationMode SynchronizationMode() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZDiskImageSynchronizationMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationMode.Value, Native.Library, "synchronizationMode"u8));
+            (Virtualization.VZDiskImageSynchronizationMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationMode.Value, Native.Library, "synchronizationMode"u8));
     }
     public readonly partial struct VZEFIVariableStore(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -207,13 +207,13 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
         public VZEFIVariableStore InitWithURL(Foundation.NSURL arg_URL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, VZEFIVariableStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL);
+            new VZEFIVariableStore(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL.Handle));
         private static class Cache_InitCreatingVariableStoreAtURLOptionsError { internal static nint Value; }
         public VZEFIVariableStore InitCreatingVariableStoreAtURLOptionsError(Foundation.NSURL arg_URL, Virtualization.VZEFIVariableStoreInitializationOptions arg_options, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Virtualization.VZEFIVariableStoreInitializationOptions, Foundation.NSError*, VZEFIVariableStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitCreatingVariableStoreAtURLOptionsError.Value, Native.Library, "initCreatingVariableStoreAtURL:options:error:"u8), arg_URL, arg_options, arg_error);
+            new VZEFIVariableStore(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitCreatingVariableStoreAtURLOptionsError.Value, Native.Library, "initCreatingVariableStoreAtURL:options:error:"u8), arg_URL.Handle, (ulong)arg_options, arg_error));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
     }
     public readonly partial struct VZEFIBootLoader(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -224,13 +224,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZBootLoader AsVZBootLoader => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZEFIBootLoader Init() =>
-            ((delegate* unmanaged<nint, nint, VZEFIBootLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZEFIBootLoader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_VariableStore { internal static nint Value; }
         public Virtualization.VZEFIVariableStore VariableStore() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZEFIVariableStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VariableStore.Value, Native.Library, "variableStore"u8));
+            new Virtualization.VZEFIVariableStore(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VariableStore.Value, Native.Library, "variableStore"u8)));
         private static class Cache_SetVariableStore { internal static nint Value; }
         public void SetVariableStore(Virtualization.VZEFIVariableStore arg_variableStore) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZEFIVariableStore, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVariableStore.Value, Native.Library, "setVariableStore:"u8), arg_variableStore);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVariableStore.Value, Native.Library, "setVariableStore:"u8), arg_variableStore.Handle);
     }
     public readonly partial struct VZEntropyDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -250,16 +250,16 @@ public static unsafe partial class Virtualization
         public Virtualization.VZNetworkDeviceAttachment AsVZNetworkDeviceAttachment => new(Handle);
         private static class Cache_InitWithFileHandle { internal static nint Value; }
         public VZFileHandleNetworkDeviceAttachment InitWithFileHandle(Foundation.NSFileHandle arg_fileHandle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSFileHandle, VZFileHandleNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileHandle.Value, Native.Library, "initWithFileHandle:"u8), arg_fileHandle);
+            new VZFileHandleNetworkDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileHandle.Value, Native.Library, "initWithFileHandle:"u8), arg_fileHandle.Handle));
         private static class Cache_FileHandle { internal static nint Value; }
         public Foundation.NSFileHandle FileHandle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSFileHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileHandle.Value, Native.Library, "fileHandle"u8));
+            new Foundation.NSFileHandle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FileHandle.Value, Native.Library, "fileHandle"u8)));
         private static class Cache_MaximumTransmissionUnit { internal static nint Value; }
         public nint MaximumTransmissionUnit() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumTransmissionUnit.Value, Native.Library, "maximumTransmissionUnit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumTransmissionUnit.Value, Native.Library, "maximumTransmissionUnit"u8));
         private static class Cache_SetMaximumTransmissionUnit { internal static nint Value; }
         public void SetMaximumTransmissionUnit(nint arg_maximumTransmissionUnit) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumTransmissionUnit.Value, Native.Library, "setMaximumTransmissionUnit:"u8), arg_maximumTransmissionUnit);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumTransmissionUnit.Value, Native.Library, "setMaximumTransmissionUnit:"u8), arg_maximumTransmissionUnit);
     }
     public readonly partial struct VZFileHandleSerialPortAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -270,13 +270,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZSerialPortAttachment AsVZSerialPortAttachment => new(Handle);
         private static class Cache_InitWithFileHandleForReadingFileHandleForWriting { internal static nint Value; }
         public VZFileHandleSerialPortAttachment InitWithFileHandleForReadingFileHandleForWriting(Foundation.NSFileHandle arg_fileHandleForReading, Foundation.NSFileHandle arg_fileHandleForWriting) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSFileHandle, Foundation.NSFileHandle, VZFileHandleSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileHandleForReadingFileHandleForWriting.Value, Native.Library, "initWithFileHandleForReading:fileHandleForWriting:"u8), arg_fileHandleForReading, arg_fileHandleForWriting);
+            new VZFileHandleSerialPortAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileHandleForReadingFileHandleForWriting.Value, Native.Library, "initWithFileHandleForReading:fileHandleForWriting:"u8), arg_fileHandleForReading.Handle, arg_fileHandleForWriting.Handle));
         private static class Cache_FileHandleForReading { internal static nint Value; }
         public Foundation.NSFileHandle FileHandleForReading() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSFileHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileHandleForReading.Value, Native.Library, "fileHandleForReading"u8));
+            new Foundation.NSFileHandle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FileHandleForReading.Value, Native.Library, "fileHandleForReading"u8)));
         private static class Cache_FileHandleForWriting { internal static nint Value; }
         public Foundation.NSFileHandle FileHandleForWriting() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSFileHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileHandleForWriting.Value, Native.Library, "fileHandleForWriting"u8));
+            new Foundation.NSFileHandle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FileHandleForWriting.Value, Native.Library, "fileHandleForWriting"u8)));
     }
     public readonly partial struct VZFileSerialPortAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -287,13 +287,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZSerialPortAttachment AsVZSerialPortAttachment => new(Handle);
         private static class Cache_InitWithURLAppendError { internal static nint Value; }
         public VZFileSerialPortAttachment InitWithURLAppendError(Foundation.NSURL arg_url, bool arg_shouldAppend, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool, Foundation.NSError*, VZFileSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLAppendError.Value, Native.Library, "initWithURL:append:error:"u8), arg_url, arg_shouldAppend, arg_error);
+            new VZFileSerialPortAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_bool_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLAppendError.Value, Native.Library, "initWithURL:append:error:"u8), arg_url.Handle, arg_shouldAppend, arg_error));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_Append { internal static nint Value; }
         public bool Append() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Append.Value, Native.Library, "append"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Append.Value, Native.Library, "append"u8));
     }
     public readonly partial struct VZGenericMachineIdentifier(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -305,13 +305,13 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZGenericMachineIdentifier Init() =>
-            ((delegate* unmanaged<nint, nint, VZGenericMachineIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZGenericMachineIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithDataRepresentation { internal static nint Value; }
         public VZGenericMachineIdentifier InitWithDataRepresentation(Foundation.NSData arg_dataRepresentation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, VZGenericMachineIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation);
+            new VZGenericMachineIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation.Handle));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
     }
     public readonly partial struct VZPlatformConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -331,22 +331,22 @@ public static unsafe partial class Virtualization
         public Virtualization.VZPlatformConfiguration AsVZPlatformConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZGenericPlatformConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZGenericPlatformConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZGenericPlatformConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_MachineIdentifier { internal static nint Value; }
         public Virtualization.VZGenericMachineIdentifier MachineIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZGenericMachineIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MachineIdentifier.Value, Native.Library, "machineIdentifier"u8));
+            new Virtualization.VZGenericMachineIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MachineIdentifier.Value, Native.Library, "machineIdentifier"u8)));
         private static class Cache_SetMachineIdentifier { internal static nint Value; }
         public void SetMachineIdentifier(Virtualization.VZGenericMachineIdentifier arg_machineIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZGenericMachineIdentifier, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMachineIdentifier.Value, Native.Library, "setMachineIdentifier:"u8), arg_machineIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMachineIdentifier.Value, Native.Library, "setMachineIdentifier:"u8), arg_machineIdentifier.Handle);
         private static class Cache_IsNestedVirtualizationSupported { internal static nint Value; }
         public static bool IsNestedVirtualizationSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsNestedVirtualizationSupported.Value, Native.Library, "isNestedVirtualizationSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsNestedVirtualizationSupported.Value, Native.Library, "isNestedVirtualizationSupported"u8));
         private static class Cache_IsNestedVirtualizationEnabled { internal static nint Value; }
         public bool IsNestedVirtualizationEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsNestedVirtualizationEnabled.Value, Native.Library, "isNestedVirtualizationEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsNestedVirtualizationEnabled.Value, Native.Library, "isNestedVirtualizationEnabled"u8));
         private static class Cache_SetNestedVirtualizationEnabled { internal static nint Value; }
         public void SetNestedVirtualizationEnabled(bool arg_nestedVirtualizationEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNestedVirtualizationEnabled.Value, Native.Library, "setNestedVirtualizationEnabled:"u8), arg_nestedVirtualizationEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetNestedVirtualizationEnabled.Value, Native.Library, "setNestedVirtualizationEnabled:"u8), arg_nestedVirtualizationEnabled);
     }
     public readonly partial struct VZGraphicsDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -357,7 +357,7 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Displays { internal static nint Value; }
         public Foundation.NSArray Displays() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Displays.Value, Native.Library, "displays"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Displays.Value, Native.Library, "displays"u8)));
     }
     public readonly partial struct VZGraphicsDisplay(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -368,19 +368,19 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReconfigureWithSizeInPixelsError { internal static nint Value; }
         public bool ReconfigureWithSizeInPixelsError(CoreFoundation.CGSize arg_sizeInPixels, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReconfigureWithSizeInPixelsError.Value, Native.Library, "reconfigureWithSizeInPixels:error:"u8), arg_sizeInPixels, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ReconfigureWithSizeInPixelsError.Value, Native.Library, "reconfigureWithSizeInPixels:error:"u8), arg_sizeInPixels, arg_error);
         private static class Cache_ReconfigureWithConfigurationError { internal static nint Value; }
         public bool ReconfigureWithConfigurationError(Virtualization.VZGraphicsDisplayConfiguration arg_configuration, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZGraphicsDisplayConfiguration, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReconfigureWithConfigurationError.Value, Native.Library, "reconfigureWithConfiguration:error:"u8), arg_configuration, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ReconfigureWithConfigurationError.Value, Native.Library, "reconfigureWithConfiguration:error:"u8), arg_configuration.Handle, arg_error);
         private static class Cache_AddObserver { internal static nint Value; }
         public void AddObserver(Virtualization.VZGraphicsDisplayObserverProtocol arg_observer) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZGraphicsDisplayObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddObserver.Value, Native.Library, "addObserver:"u8), arg_observer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddObserver.Value, Native.Library, "addObserver:"u8), arg_observer.Handle);
         private static class Cache_RemoveObserver { internal static nint Value; }
         public void RemoveObserver(Virtualization.VZGraphicsDisplayObserverProtocol arg_observer) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZGraphicsDisplayObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserver.Value, Native.Library, "removeObserver:"u8), arg_observer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserver.Value, Native.Library, "removeObserver:"u8), arg_observer.Handle);
         private static class Cache_SizeInPixels { internal static nint Value; }
         public CoreFoundation.CGSize SizeInPixels() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SizeInPixels.Value, Native.Library, "sizeInPixels"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_SizeInPixels.Value, Native.Library, "sizeInPixels"u8));
     }
     public readonly partial struct VZGraphicsDisplayConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -402,12 +402,12 @@ public static unsafe partial class Virtualization
         public bool CanInvoke_DisplayDidBeginReconfiguration() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DisplayDidBeginReconfiguration.Value, Native.Library, "displayDidBeginReconfiguration:"u8)));
         public void DisplayDidBeginReconfiguration(Virtualization.VZGraphicsDisplay arg_display) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZGraphicsDisplay, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayDidBeginReconfiguration.Value, Native.Library, "displayDidBeginReconfiguration:"u8), arg_display);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayDidBeginReconfiguration.Value, Native.Library, "displayDidBeginReconfiguration:"u8), arg_display.Handle);
         private static class Cache_DisplayDidEndReconfiguration { internal static nint Value; }
         public bool CanInvoke_DisplayDidEndReconfiguration() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DisplayDidEndReconfiguration.Value, Native.Library, "displayDidEndReconfiguration:"u8)));
         public void DisplayDidEndReconfiguration(Virtualization.VZGraphicsDisplay arg_display) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZGraphicsDisplay, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayDidEndReconfiguration.Value, Native.Library, "displayDidEndReconfiguration:"u8), arg_display);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayDidEndReconfiguration.Value, Native.Library, "displayDidEndReconfiguration:"u8), arg_display.Handle);
     }
     public readonly partial struct VZGraphicsDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -427,7 +427,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZAudioInputStreamSource AsVZAudioInputStreamSource => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZHostAudioInputStreamSource Init() =>
-            ((delegate* unmanaged<nint, nint, VZHostAudioInputStreamSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZHostAudioInputStreamSource(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZHostAudioOutputStreamSink(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -438,7 +438,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZAudioOutputStreamSink AsVZAudioOutputStreamSink => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZHostAudioOutputStreamSink Init() =>
-            ((delegate* unmanaged<nint, nint, VZHostAudioOutputStreamSink>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZHostAudioOutputStreamSink(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZKeyboardConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -458,25 +458,25 @@ public static unsafe partial class Virtualization
         public Virtualization.VZBootLoader AsVZBootLoader => new(Handle);
         private static class Cache_InitWithKernelURL { internal static nint Value; }
         public VZLinuxBootLoader InitWithKernelURL(Foundation.NSURL arg_kernelURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, VZLinuxBootLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithKernelURL.Value, Native.Library, "initWithKernelURL:"u8), arg_kernelURL);
+            new VZLinuxBootLoader(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithKernelURL.Value, Native.Library, "initWithKernelURL:"u8), arg_kernelURL.Handle));
         private static class Cache_KernelURL { internal static nint Value; }
         public Foundation.NSURL KernelURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KernelURL.Value, Native.Library, "kernelURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KernelURL.Value, Native.Library, "kernelURL"u8)));
         private static class Cache_SetKernelURL { internal static nint Value; }
         public void SetKernelURL(Foundation.NSURL arg_kernelURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKernelURL.Value, Native.Library, "setKernelURL:"u8), arg_kernelURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKernelURL.Value, Native.Library, "setKernelURL:"u8), arg_kernelURL.Handle);
         private static class Cache_CommandLine { internal static nint Value; }
         public Foundation.NSString CommandLine() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommandLine.Value, Native.Library, "commandLine"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CommandLine.Value, Native.Library, "commandLine"u8)));
         private static class Cache_SetCommandLine { internal static nint Value; }
         public void SetCommandLine(Foundation.NSString arg_commandLine) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCommandLine.Value, Native.Library, "setCommandLine:"u8), arg_commandLine);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCommandLine.Value, Native.Library, "setCommandLine:"u8), arg_commandLine.Handle);
         private static class Cache_InitialRamdiskURL { internal static nint Value; }
         public Foundation.NSURL InitialRamdiskURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitialRamdiskURL.Value, Native.Library, "initialRamdiskURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitialRamdiskURL.Value, Native.Library, "initialRamdiskURL"u8)));
         private static class Cache_SetInitialRamdiskURL { internal static nint Value; }
         public void SetInitialRamdiskURL(Foundation.NSURL arg_initialRamdiskURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInitialRamdiskURL.Value, Native.Library, "setInitialRamdiskURL:"u8), arg_initialRamdiskURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInitialRamdiskURL.Value, Native.Library, "setInitialRamdiskURL:"u8), arg_initialRamdiskURL.Handle);
     }
     public readonly partial struct VZLinuxRosettaCachingOptions(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -495,13 +495,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZLinuxRosettaCachingOptions AsVZLinuxRosettaCachingOptions => new(Handle);
         private static class Cache_InitWithNameError { internal static nint Value; }
         public VZLinuxRosettaAbstractSocketCachingOptions InitWithNameError(Foundation.NSString arg_name, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, VZLinuxRosettaAbstractSocketCachingOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameError.Value, Native.Library, "initWithName:error:"u8), arg_name, arg_error);
+            new VZLinuxRosettaAbstractSocketCachingOptions(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameError.Value, Native.Library, "initWithName:error:"u8), arg_name.Handle, arg_error));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_MaximumNameLength { internal static nint Value; }
         public static nuint MaximumNameLength() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumNameLength.Value, Native.Library, "maximumNameLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumNameLength.Value, Native.Library, "maximumNameLength"u8));
     }
     public readonly partial struct VZLinuxRosettaDirectoryShare(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -512,19 +512,19 @@ public static unsafe partial class Virtualization
         public Virtualization.VZDirectoryShare AsVZDirectoryShare => new(Handle);
         private static class Cache_InitWithError { internal static nint Value; }
         public VZLinuxRosettaDirectoryShare InitWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, VZLinuxRosettaDirectoryShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithError.Value, Native.Library, "initWithError:"u8), arg_error);
+            new VZLinuxRosettaDirectoryShare(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithError.Value, Native.Library, "initWithError:"u8), arg_error));
         private static class Cache_InstallRosettaWithCompletionHandler { internal static nint Value; }
         public static void InstallRosettaWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstallRosettaWithCompletionHandler.Value, Native.Library, "installRosettaWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstallRosettaWithCompletionHandler.Value, Native.Library, "installRosettaWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Options { internal static nint Value; }
         public Virtualization.VZLinuxRosettaCachingOptions Options() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZLinuxRosettaCachingOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
+            new Virtualization.VZLinuxRosettaCachingOptions(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8)));
         private static class Cache_SetOptions { internal static nint Value; }
         public void SetOptions(Virtualization.VZLinuxRosettaCachingOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZLinuxRosettaCachingOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_options);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_options.Handle);
         private static class Cache_Availability { internal static nint Value; }
         public static Virtualization.VZLinuxRosettaAvailability Availability() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZLinuxRosettaAvailability>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Availability.Value, Native.Library, "availability"u8));
+            (Virtualization.VZLinuxRosettaAvailability)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Availability.Value, Native.Library, "availability"u8));
     }
     public readonly partial struct VZLinuxRosettaUnixSocketCachingOptions(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -535,16 +535,16 @@ public static unsafe partial class Virtualization
         public Virtualization.VZLinuxRosettaCachingOptions AsVZLinuxRosettaCachingOptions => new(Handle);
         private static class Cache_InitWithPathError { internal static nint Value; }
         public VZLinuxRosettaUnixSocketCachingOptions InitWithPathError(Foundation.NSString arg_path, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, VZLinuxRosettaUnixSocketCachingOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPathError.Value, Native.Library, "initWithPath:error:"u8), arg_path, arg_error);
+            new VZLinuxRosettaUnixSocketCachingOptions(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPathError.Value, Native.Library, "initWithPath:error:"u8), arg_path.Handle, arg_error));
         private static class Cache_Init { internal static nint Value; }
         public VZLinuxRosettaUnixSocketCachingOptions Init() =>
-            ((delegate* unmanaged<nint, nint, VZLinuxRosettaUnixSocketCachingOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZLinuxRosettaUnixSocketCachingOptions(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Path { internal static nint Value; }
         public Foundation.NSString Path() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8)));
         private static class Cache_MaximumPathLength { internal static nint Value; }
         public static nuint MaximumPathLength() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumPathLength.Value, Native.Library, "maximumPathLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumPathLength.Value, Native.Library, "maximumPathLength"u8));
     }
     public readonly partial struct VZMACAddress(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -556,28 +556,28 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithString { internal static nint Value; }
         public VZMACAddress InitWithString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, VZMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithString.Value, Native.Library, "initWithString:"u8), arg_string);
+            new VZMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithString.Value, Native.Library, "initWithString:"u8), arg_string.Handle));
         private static class Cache_RandomLocallyAdministeredAddress { internal static nint Value; }
         public static VZMACAddress RandomLocallyAdministeredAddress() =>
-            ((delegate* unmanaged<nint, nint, VZMACAddress>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RandomLocallyAdministeredAddress.Value, Native.Library, "randomLocallyAdministeredAddress"u8));
+            new VZMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RandomLocallyAdministeredAddress.Value, Native.Library, "randomLocallyAdministeredAddress"u8)));
         private static class Cache_String { internal static nint Value; }
         public Foundation.NSString String() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8)));
         private static class Cache_IsBroadcastAddress { internal static nint Value; }
         public bool IsBroadcastAddress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsBroadcastAddress.Value, Native.Library, "isBroadcastAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsBroadcastAddress.Value, Native.Library, "isBroadcastAddress"u8));
         private static class Cache_IsMulticastAddress { internal static nint Value; }
         public bool IsMulticastAddress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMulticastAddress.Value, Native.Library, "isMulticastAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMulticastAddress.Value, Native.Library, "isMulticastAddress"u8));
         private static class Cache_IsUnicastAddress { internal static nint Value; }
         public bool IsUnicastAddress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUnicastAddress.Value, Native.Library, "isUnicastAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUnicastAddress.Value, Native.Library, "isUnicastAddress"u8));
         private static class Cache_IsLocallyAdministeredAddress { internal static nint Value; }
         public bool IsLocallyAdministeredAddress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLocallyAdministeredAddress.Value, Native.Library, "isLocallyAdministeredAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLocallyAdministeredAddress.Value, Native.Library, "isLocallyAdministeredAddress"u8));
         private static class Cache_IsUniversallyAdministeredAddress { internal static nint Value; }
         public bool IsUniversallyAdministeredAddress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUniversallyAdministeredAddress.Value, Native.Library, "isUniversallyAdministeredAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUniversallyAdministeredAddress.Value, Native.Library, "isUniversallyAdministeredAddress"u8));
     }
     public readonly partial struct VZMacAuxiliaryStorage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -588,16 +588,16 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
         public VZMacAuxiliaryStorage InitWithURL(Foundation.NSURL arg_URL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, VZMacAuxiliaryStorage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL);
+            new VZMacAuxiliaryStorage(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL.Handle));
         private static class Cache_InitCreatingStorageAtURLHardwareModelOptionsError { internal static nint Value; }
         public VZMacAuxiliaryStorage InitCreatingStorageAtURLHardwareModelOptionsError(Foundation.NSURL arg_URL, Virtualization.VZMacHardwareModel arg_hardwareModel, Virtualization.VZMacAuxiliaryStorageInitializationOptions arg_options, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Virtualization.VZMacHardwareModel, Virtualization.VZMacAuxiliaryStorageInitializationOptions, Foundation.NSError*, VZMacAuxiliaryStorage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitCreatingStorageAtURLHardwareModelOptionsError.Value, Native.Library, "initCreatingStorageAtURL:hardwareModel:options:error:"u8), arg_URL, arg_hardwareModel, arg_options, arg_error);
+            new VZMacAuxiliaryStorage(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitCreatingStorageAtURLHardwareModelOptionsError.Value, Native.Library, "initCreatingStorageAtURL:hardwareModel:options:error:"u8), arg_URL.Handle, arg_hardwareModel.Handle, (ulong)arg_options, arg_error));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_InitWithContentsOfURL { internal static nint Value; }
         public VZMacAuxiliaryStorage InitWithContentsOfURL(Foundation.NSURL arg_URL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, VZMacAuxiliaryStorage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURL.Value, Native.Library, "initWithContentsOfURL:"u8), arg_URL);
+            new VZMacAuxiliaryStorage(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURL.Value, Native.Library, "initWithContentsOfURL:"u8), arg_URL.Handle));
     }
     public readonly partial struct VZMacHardwareModel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -609,13 +609,13 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithDataRepresentation { internal static nint Value; }
         public VZMacHardwareModel InitWithDataRepresentation(Foundation.NSData arg_dataRepresentation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, VZMacHardwareModel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation);
+            new VZMacHardwareModel(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation.Handle));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
         private static class Cache_IsSupported { internal static nint Value; }
         public bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
     }
     public readonly partial struct VZMacGraphicsDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -634,13 +634,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZGraphicsDeviceConfiguration AsVZGraphicsDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZMacGraphicsDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacGraphicsDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZMacGraphicsDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Displays { internal static nint Value; }
         public Foundation.NSArray Displays() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Displays.Value, Native.Library, "displays"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Displays.Value, Native.Library, "displays"u8)));
         private static class Cache_SetDisplays { internal static nint Value; }
         public void SetDisplays(Foundation.NSArray arg_displays) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplays.Value, Native.Library, "setDisplays:"u8), arg_displays);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplays.Value, Native.Library, "setDisplays:"u8), arg_displays.Handle);
     }
     public readonly partial struct VZMacGraphicsDisplayConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -651,28 +651,28 @@ public static unsafe partial class Virtualization
         public Virtualization.VZGraphicsDisplayConfiguration AsVZGraphicsDisplayConfiguration => new(Handle);
         private static class Cache_InitWithWidthInPixelsHeightInPixelsPixelsPerInch { internal static nint Value; }
         public VZMacGraphicsDisplayConfiguration InitWithWidthInPixelsHeightInPixelsPixelsPerInch(nint arg_widthInPixels, nint arg_heightInPixels, nint arg_pixelsPerInch) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, nint, VZMacGraphicsDisplayConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithWidthInPixelsHeightInPixelsPixelsPerInch.Value, Native.Library, "initWithWidthInPixels:heightInPixels:pixelsPerInch:"u8), arg_widthInPixels, arg_heightInPixels, arg_pixelsPerInch);
+            new VZMacGraphicsDisplayConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithWidthInPixelsHeightInPixelsPixelsPerInch.Value, Native.Library, "initWithWidthInPixels:heightInPixels:pixelsPerInch:"u8), arg_widthInPixels, arg_heightInPixels, arg_pixelsPerInch));
         private static class Cache_InitForScreenSizeInPoints { internal static nint Value; }
         public VZMacGraphicsDisplayConfiguration InitForScreenSizeInPoints(AppKit.NSScreen arg_screen, CoreFoundation.CGSize arg_sizeInPoints) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSScreen, CoreFoundation.CGSize, VZMacGraphicsDisplayConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitForScreenSizeInPoints.Value, Native.Library, "initForScreen:sizeInPoints:"u8), arg_screen, arg_sizeInPoints);
+            new VZMacGraphicsDisplayConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitForScreenSizeInPoints.Value, Native.Library, "initForScreen:sizeInPoints:"u8), arg_screen.Handle, arg_sizeInPoints));
         private static class Cache_WidthInPixels { internal static nint Value; }
         public nint WidthInPixels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidthInPixels.Value, Native.Library, "widthInPixels"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WidthInPixels.Value, Native.Library, "widthInPixels"u8));
         private static class Cache_SetWidthInPixels { internal static nint Value; }
         public void SetWidthInPixels(nint arg_widthInPixels) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWidthInPixels.Value, Native.Library, "setWidthInPixels:"u8), arg_widthInPixels);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWidthInPixels.Value, Native.Library, "setWidthInPixels:"u8), arg_widthInPixels);
         private static class Cache_HeightInPixels { internal static nint Value; }
         public nint HeightInPixels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeightInPixels.Value, Native.Library, "heightInPixels"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HeightInPixels.Value, Native.Library, "heightInPixels"u8));
         private static class Cache_SetHeightInPixels { internal static nint Value; }
         public void SetHeightInPixels(nint arg_heightInPixels) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHeightInPixels.Value, Native.Library, "setHeightInPixels:"u8), arg_heightInPixels);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHeightInPixels.Value, Native.Library, "setHeightInPixels:"u8), arg_heightInPixels);
         private static class Cache_PixelsPerInch { internal static nint Value; }
         public nint PixelsPerInch() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PixelsPerInch.Value, Native.Library, "pixelsPerInch"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PixelsPerInch.Value, Native.Library, "pixelsPerInch"u8));
         private static class Cache_SetPixelsPerInch { internal static nint Value; }
         public void SetPixelsPerInch(nint arg_pixelsPerInch) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPixelsPerInch.Value, Native.Library, "setPixelsPerInch:"u8), arg_pixelsPerInch);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPixelsPerInch.Value, Native.Library, "setPixelsPerInch:"u8), arg_pixelsPerInch);
     }
     public readonly partial struct VZMacGraphicsDisplay(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -683,7 +683,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZGraphicsDisplay AsVZGraphicsDisplay => new(Handle);
         private static class Cache_PixelsPerInch { internal static nint Value; }
         public nint PixelsPerInch() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PixelsPerInch.Value, Native.Library, "pixelsPerInch"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PixelsPerInch.Value, Native.Library, "pixelsPerInch"u8));
     }
     public readonly partial struct VZMacKeyboardConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -694,7 +694,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZKeyboardConfiguration AsVZKeyboardConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZMacKeyboardConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacKeyboardConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZMacKeyboardConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZMacMachineIdentifier(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -706,13 +706,13 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZMacMachineIdentifier Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacMachineIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZMacMachineIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithDataRepresentation { internal static nint Value; }
         public VZMacMachineIdentifier InitWithDataRepresentation(Foundation.NSData arg_dataRepresentation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, VZMacMachineIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation);
+            new VZMacMachineIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation.Handle));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
     }
     public readonly partial struct VZMacOSBootLoader(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -723,7 +723,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZBootLoader AsVZBootLoader => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZMacOSBootLoader Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacOSBootLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZMacOSBootLoader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZMacOSConfigurationRequirements(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -734,13 +734,13 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_HardwareModel { internal static nint Value; }
         public Virtualization.VZMacHardwareModel HardwareModel() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMacHardwareModel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HardwareModel.Value, Native.Library, "hardwareModel"u8));
+            new Virtualization.VZMacHardwareModel(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HardwareModel.Value, Native.Library, "hardwareModel"u8)));
         private static class Cache_MinimumSupportedCPUCount { internal static nint Value; }
         public nuint MinimumSupportedCPUCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumSupportedCPUCount.Value, Native.Library, "minimumSupportedCPUCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MinimumSupportedCPUCount.Value, Native.Library, "minimumSupportedCPUCount"u8));
         private static class Cache_MinimumSupportedMemorySize { internal static nint Value; }
         public ulong MinimumSupportedMemorySize() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumSupportedMemorySize.Value, Native.Library, "minimumSupportedMemorySize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MinimumSupportedMemorySize.Value, Native.Library, "minimumSupportedMemorySize"u8));
     }
     public readonly partial struct VZMacOSInstaller(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -751,19 +751,19 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithVirtualMachineRestoreImageURL { internal static nint Value; }
         public VZMacOSInstaller InitWithVirtualMachineRestoreImageURL(Virtualization.VZVirtualMachine arg_virtualMachine, Foundation.NSURL arg_restoreImageFileURL) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, Foundation.NSURL, VZMacOSInstaller>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVirtualMachineRestoreImageURL.Value, Native.Library, "initWithVirtualMachine:restoreImageURL:"u8), arg_virtualMachine, arg_restoreImageFileURL);
+            new VZMacOSInstaller(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithVirtualMachineRestoreImageURL.Value, Native.Library, "initWithVirtualMachine:restoreImageURL:"u8), arg_virtualMachine.Handle, arg_restoreImageFileURL.Handle));
         private static class Cache_InstallWithCompletionHandler { internal static nint Value; }
         public void InstallWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstallWithCompletionHandler.Value, Native.Library, "installWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstallWithCompletionHandler.Value, Native.Library, "installWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Progress { internal static nint Value; }
         public Foundation.NSProgress Progress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Progress.Value, Native.Library, "progress"u8));
+            new Foundation.NSProgress(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Progress.Value, Native.Library, "progress"u8)));
         private static class Cache_VirtualMachine { internal static nint Value; }
         public Virtualization.VZVirtualMachine VirtualMachine() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachine.Value, Native.Library, "virtualMachine"u8));
+            new Virtualization.VZVirtualMachine(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachine.Value, Native.Library, "virtualMachine"u8)));
         private static class Cache_RestoreImageURL { internal static nint Value; }
         public Foundation.NSURL RestoreImageURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RestoreImageURL.Value, Native.Library, "restoreImageURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RestoreImageURL.Value, Native.Library, "restoreImageURL"u8)));
     }
     public readonly partial struct VZVirtualMachine(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -774,85 +774,85 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public VZVirtualMachine InitWithConfiguration(Virtualization.VZVirtualMachineConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachineConfiguration, VZVirtualMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
+            new VZVirtualMachine(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration.Handle));
         private static class Cache_InitWithConfigurationQueue { internal static nint Value; }
         public VZVirtualMachine InitWithConfigurationQueue(Virtualization.VZVirtualMachineConfiguration arg_configuration, ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachineConfiguration, ObjCRuntime.NSObject, VZVirtualMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfigurationQueue.Value, Native.Library, "initWithConfiguration:queue:"u8), arg_configuration, arg_queue);
+            new VZVirtualMachine(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfigurationQueue.Value, Native.Library, "initWithConfiguration:queue:"u8), arg_configuration.Handle, arg_queue.Handle));
         private static class Cache_StartWithCompletionHandler { internal static nint Value; }
         public void StartWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartWithCompletionHandler.Value, Native.Library, "startWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartWithCompletionHandler.Value, Native.Library, "startWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_StartWithOptionsCompletionHandler { internal static nint Value; }
         public void StartWithOptionsCompletionHandler(Virtualization.VZVirtualMachineStartOptions arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachineStartOptions, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartWithOptionsCompletionHandler.Value, Native.Library, "startWithOptions:completionHandler:"u8), arg_options, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartWithOptionsCompletionHandler.Value, Native.Library, "startWithOptions:completionHandler:"u8), arg_options.Handle, arg_completionHandler);
         private static class Cache_StopWithCompletionHandler { internal static nint Value; }
         public void StopWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopWithCompletionHandler.Value, Native.Library, "stopWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopWithCompletionHandler.Value, Native.Library, "stopWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_PauseWithCompletionHandler { internal static nint Value; }
         public void PauseWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PauseWithCompletionHandler.Value, Native.Library, "pauseWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PauseWithCompletionHandler.Value, Native.Library, "pauseWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_ResumeWithCompletionHandler { internal static nint Value; }
         public void ResumeWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeWithCompletionHandler.Value, Native.Library, "resumeWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResumeWithCompletionHandler.Value, Native.Library, "resumeWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RestoreMachineStateFromURLCompletionHandler { internal static nint Value; }
         public void RestoreMachineStateFromURLCompletionHandler(Foundation.NSURL arg_saveFileURL, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RestoreMachineStateFromURLCompletionHandler.Value, Native.Library, "restoreMachineStateFromURL:completionHandler:"u8), arg_saveFileURL, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RestoreMachineStateFromURLCompletionHandler.Value, Native.Library, "restoreMachineStateFromURL:completionHandler:"u8), arg_saveFileURL.Handle, arg_completionHandler);
         private static class Cache_SaveMachineStateToURLCompletionHandler { internal static nint Value; }
         public void SaveMachineStateToURLCompletionHandler(Foundation.NSURL arg_saveFileURL, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveMachineStateToURLCompletionHandler.Value, Native.Library, "saveMachineStateToURL:completionHandler:"u8), arg_saveFileURL, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveMachineStateToURLCompletionHandler.Value, Native.Library, "saveMachineStateToURL:completionHandler:"u8), arg_saveFileURL.Handle, arg_completionHandler);
         private static class Cache_RequestStopWithError { internal static nint Value; }
         public bool RequestStopWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestStopWithError.Value, Native.Library, "requestStopWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RequestStopWithError.Value, Native.Library, "requestStopWithError:"u8), arg_error);
         private static class Cache_Queue { internal static nint Value; }
         public ObjCRuntime.NSObject Queue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8)));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_State { internal static nint Value; }
         public Virtualization.VZVirtualMachineState State() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachineState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (Virtualization.VZVirtualMachineState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public Virtualization.VZVirtualMachineDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachineDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Virtualization.VZVirtualMachineDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Virtualization.VZVirtualMachineDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachineDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_CanStart { internal static nint Value; }
         public bool CanStart() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanStart.Value, Native.Library, "canStart"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanStart.Value, Native.Library, "canStart"u8));
         private static class Cache_CanStop { internal static nint Value; }
         public bool CanStop() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanStop.Value, Native.Library, "canStop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanStop.Value, Native.Library, "canStop"u8));
         private static class Cache_CanPause { internal static nint Value; }
         public bool CanPause() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanPause.Value, Native.Library, "canPause"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanPause.Value, Native.Library, "canPause"u8));
         private static class Cache_CanResume { internal static nint Value; }
         public bool CanResume() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanResume.Value, Native.Library, "canResume"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanResume.Value, Native.Library, "canResume"u8));
         private static class Cache_CanRequestStop { internal static nint Value; }
         public bool CanRequestStop() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanRequestStop.Value, Native.Library, "canRequestStop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanRequestStop.Value, Native.Library, "canRequestStop"u8));
         private static class Cache_ConsoleDevices { internal static nint Value; }
         public Foundation.NSArray ConsoleDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDevices.Value, Native.Library, "consoleDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDevices.Value, Native.Library, "consoleDevices"u8)));
         private static class Cache_DirectorySharingDevices { internal static nint Value; }
         public Foundation.NSArray DirectorySharingDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DirectorySharingDevices.Value, Native.Library, "directorySharingDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DirectorySharingDevices.Value, Native.Library, "directorySharingDevices"u8)));
         private static class Cache_GraphicsDevices { internal static nint Value; }
         public Foundation.NSArray GraphicsDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GraphicsDevices.Value, Native.Library, "graphicsDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GraphicsDevices.Value, Native.Library, "graphicsDevices"u8)));
         private static class Cache_MemoryBalloonDevices { internal static nint Value; }
         public Foundation.NSArray MemoryBalloonDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MemoryBalloonDevices.Value, Native.Library, "memoryBalloonDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MemoryBalloonDevices.Value, Native.Library, "memoryBalloonDevices"u8)));
         private static class Cache_NetworkDevices { internal static nint Value; }
         public Foundation.NSArray NetworkDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkDevices.Value, Native.Library, "networkDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkDevices.Value, Native.Library, "networkDevices"u8)));
         private static class Cache_SocketDevices { internal static nint Value; }
         public Foundation.NSArray SocketDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SocketDevices.Value, Native.Library, "socketDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SocketDevices.Value, Native.Library, "socketDevices"u8)));
         private static class Cache_UsbControllers { internal static nint Value; }
         public Foundation.NSArray UsbControllers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsbControllers.Value, Native.Library, "usbControllers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UsbControllers.Value, Native.Library, "usbControllers"u8)));
     }
     public readonly partial struct VZVirtualMachineConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -864,124 +864,124 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_BootLoader { internal static nint Value; }
         public Virtualization.VZBootLoader BootLoader() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZBootLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BootLoader.Value, Native.Library, "bootLoader"u8));
+            new Virtualization.VZBootLoader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BootLoader.Value, Native.Library, "bootLoader"u8)));
         private static class Cache_SetBootLoader { internal static nint Value; }
         public void SetBootLoader(Virtualization.VZBootLoader arg_bootLoader) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZBootLoader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBootLoader.Value, Native.Library, "setBootLoader:"u8), arg_bootLoader);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBootLoader.Value, Native.Library, "setBootLoader:"u8), arg_bootLoader.Handle);
         private static class Cache_MemorySize { internal static nint Value; }
         public ulong MemorySize() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MemorySize.Value, Native.Library, "memorySize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MemorySize.Value, Native.Library, "memorySize"u8));
         private static class Cache_SetMemorySize { internal static nint Value; }
         public void SetMemorySize(ulong arg_memorySize) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMemorySize.Value, Native.Library, "setMemorySize:"u8), arg_memorySize);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetMemorySize.Value, Native.Library, "setMemorySize:"u8), arg_memorySize);
         private static class Cache_CPUCount { internal static nint Value; }
         public nuint CPUCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CPUCount.Value, Native.Library, "CPUCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CPUCount.Value, Native.Library, "CPUCount"u8));
         private static class Cache_SetCPUCount { internal static nint Value; }
         public void SetCPUCount(nuint arg_CPUCount) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCPUCount.Value, Native.Library, "setCPUCount:"u8), arg_CPUCount);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCPUCount.Value, Native.Library, "setCPUCount:"u8), arg_CPUCount);
         private static class Cache_Platform { internal static nint Value; }
         public Virtualization.VZPlatformConfiguration Platform() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZPlatformConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Platform.Value, Native.Library, "platform"u8));
+            new Virtualization.VZPlatformConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Platform.Value, Native.Library, "platform"u8)));
         private static class Cache_SetPlatform { internal static nint Value; }
         public void SetPlatform(Virtualization.VZPlatformConfiguration arg_platform) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZPlatformConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlatform.Value, Native.Library, "setPlatform:"u8), arg_platform);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlatform.Value, Native.Library, "setPlatform:"u8), arg_platform.Handle);
         private static class Cache_AudioDevices { internal static nint Value; }
         public Foundation.NSArray AudioDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioDevices.Value, Native.Library, "audioDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AudioDevices.Value, Native.Library, "audioDevices"u8)));
         private static class Cache_SetAudioDevices { internal static nint Value; }
         public void SetAudioDevices(Foundation.NSArray arg_audioDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAudioDevices.Value, Native.Library, "setAudioDevices:"u8), arg_audioDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAudioDevices.Value, Native.Library, "setAudioDevices:"u8), arg_audioDevices.Handle);
         private static class Cache_ConsoleDevices { internal static nint Value; }
         public Foundation.NSArray ConsoleDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDevices.Value, Native.Library, "consoleDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDevices.Value, Native.Library, "consoleDevices"u8)));
         private static class Cache_SetConsoleDevices { internal static nint Value; }
         public void SetConsoleDevices(Foundation.NSArray arg_consoleDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConsoleDevices.Value, Native.Library, "setConsoleDevices:"u8), arg_consoleDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConsoleDevices.Value, Native.Library, "setConsoleDevices:"u8), arg_consoleDevices.Handle);
         private static class Cache_DirectorySharingDevices { internal static nint Value; }
         public Foundation.NSArray DirectorySharingDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DirectorySharingDevices.Value, Native.Library, "directorySharingDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DirectorySharingDevices.Value, Native.Library, "directorySharingDevices"u8)));
         private static class Cache_SetDirectorySharingDevices { internal static nint Value; }
         public void SetDirectorySharingDevices(Foundation.NSArray arg_directorySharingDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDirectorySharingDevices.Value, Native.Library, "setDirectorySharingDevices:"u8), arg_directorySharingDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDirectorySharingDevices.Value, Native.Library, "setDirectorySharingDevices:"u8), arg_directorySharingDevices.Handle);
         private static class Cache_EntropyDevices { internal static nint Value; }
         public Foundation.NSArray EntropyDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntropyDevices.Value, Native.Library, "entropyDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EntropyDevices.Value, Native.Library, "entropyDevices"u8)));
         private static class Cache_SetEntropyDevices { internal static nint Value; }
         public void SetEntropyDevices(Foundation.NSArray arg_entropyDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEntropyDevices.Value, Native.Library, "setEntropyDevices:"u8), arg_entropyDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEntropyDevices.Value, Native.Library, "setEntropyDevices:"u8), arg_entropyDevices.Handle);
         private static class Cache_MemoryBalloonDevices { internal static nint Value; }
         public Foundation.NSArray MemoryBalloonDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MemoryBalloonDevices.Value, Native.Library, "memoryBalloonDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MemoryBalloonDevices.Value, Native.Library, "memoryBalloonDevices"u8)));
         private static class Cache_SetMemoryBalloonDevices { internal static nint Value; }
         public void SetMemoryBalloonDevices(Foundation.NSArray arg_memoryBalloonDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMemoryBalloonDevices.Value, Native.Library, "setMemoryBalloonDevices:"u8), arg_memoryBalloonDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMemoryBalloonDevices.Value, Native.Library, "setMemoryBalloonDevices:"u8), arg_memoryBalloonDevices.Handle);
         private static class Cache_NetworkDevices { internal static nint Value; }
         public Foundation.NSArray NetworkDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkDevices.Value, Native.Library, "networkDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkDevices.Value, Native.Library, "networkDevices"u8)));
         private static class Cache_SetNetworkDevices { internal static nint Value; }
         public void SetNetworkDevices(Foundation.NSArray arg_networkDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkDevices.Value, Native.Library, "setNetworkDevices:"u8), arg_networkDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkDevices.Value, Native.Library, "setNetworkDevices:"u8), arg_networkDevices.Handle);
         private static class Cache_SerialPorts { internal static nint Value; }
         public Foundation.NSArray SerialPorts() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SerialPorts.Value, Native.Library, "serialPorts"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SerialPorts.Value, Native.Library, "serialPorts"u8)));
         private static class Cache_SetSerialPorts { internal static nint Value; }
         public void SetSerialPorts(Foundation.NSArray arg_serialPorts) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSerialPorts.Value, Native.Library, "setSerialPorts:"u8), arg_serialPorts);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSerialPorts.Value, Native.Library, "setSerialPorts:"u8), arg_serialPorts.Handle);
         private static class Cache_SocketDevices { internal static nint Value; }
         public Foundation.NSArray SocketDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SocketDevices.Value, Native.Library, "socketDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SocketDevices.Value, Native.Library, "socketDevices"u8)));
         private static class Cache_SetSocketDevices { internal static nint Value; }
         public void SetSocketDevices(Foundation.NSArray arg_socketDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSocketDevices.Value, Native.Library, "setSocketDevices:"u8), arg_socketDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSocketDevices.Value, Native.Library, "setSocketDevices:"u8), arg_socketDevices.Handle);
         private static class Cache_StorageDevices { internal static nint Value; }
         public Foundation.NSArray StorageDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StorageDevices.Value, Native.Library, "storageDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StorageDevices.Value, Native.Library, "storageDevices"u8)));
         private static class Cache_SetStorageDevices { internal static nint Value; }
         public void SetStorageDevices(Foundation.NSArray arg_storageDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStorageDevices.Value, Native.Library, "setStorageDevices:"u8), arg_storageDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStorageDevices.Value, Native.Library, "setStorageDevices:"u8), arg_storageDevices.Handle);
         private static class Cache_Keyboards { internal static nint Value; }
         public Foundation.NSArray Keyboards() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Keyboards.Value, Native.Library, "keyboards"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Keyboards.Value, Native.Library, "keyboards"u8)));
         private static class Cache_SetKeyboards { internal static nint Value; }
         public void SetKeyboards(Foundation.NSArray arg_keyboards) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKeyboards.Value, Native.Library, "setKeyboards:"u8), arg_keyboards);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyboards.Value, Native.Library, "setKeyboards:"u8), arg_keyboards.Handle);
         private static class Cache_PointingDevices { internal static nint Value; }
         public Foundation.NSArray PointingDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PointingDevices.Value, Native.Library, "pointingDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PointingDevices.Value, Native.Library, "pointingDevices"u8)));
         private static class Cache_SetPointingDevices { internal static nint Value; }
         public void SetPointingDevices(Foundation.NSArray arg_pointingDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPointingDevices.Value, Native.Library, "setPointingDevices:"u8), arg_pointingDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPointingDevices.Value, Native.Library, "setPointingDevices:"u8), arg_pointingDevices.Handle);
         private static class Cache_GraphicsDevices { internal static nint Value; }
         public Foundation.NSArray GraphicsDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GraphicsDevices.Value, Native.Library, "graphicsDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GraphicsDevices.Value, Native.Library, "graphicsDevices"u8)));
         private static class Cache_SetGraphicsDevices { internal static nint Value; }
         public void SetGraphicsDevices(Foundation.NSArray arg_graphicsDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGraphicsDevices.Value, Native.Library, "setGraphicsDevices:"u8), arg_graphicsDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGraphicsDevices.Value, Native.Library, "setGraphicsDevices:"u8), arg_graphicsDevices.Handle);
         private static class Cache_UsbControllers { internal static nint Value; }
         public Foundation.NSArray UsbControllers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsbControllers.Value, Native.Library, "usbControllers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UsbControllers.Value, Native.Library, "usbControllers"u8)));
         private static class Cache_SetUsbControllers { internal static nint Value; }
         public void SetUsbControllers(Foundation.NSArray arg_usbControllers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsbControllers.Value, Native.Library, "setUsbControllers:"u8), arg_usbControllers);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsbControllers.Value, Native.Library, "setUsbControllers:"u8), arg_usbControllers.Handle);
         private static class Cache_ValidateWithError { internal static nint Value; }
         public bool ValidateWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidateWithError.Value, Native.Library, "validateWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ValidateWithError.Value, Native.Library, "validateWithError:"u8), arg_error);
         private static class Cache_ValidateSaveRestoreSupportWithError { internal static nint Value; }
         public bool ValidateSaveRestoreSupportWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidateSaveRestoreSupportWithError.Value, Native.Library, "validateSaveRestoreSupportWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ValidateSaveRestoreSupportWithError.Value, Native.Library, "validateSaveRestoreSupportWithError:"u8), arg_error);
         private static class Cache_MinimumAllowedMemorySize { internal static nint Value; }
         public static ulong MinimumAllowedMemorySize() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumAllowedMemorySize.Value, Native.Library, "minimumAllowedMemorySize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumAllowedMemorySize.Value, Native.Library, "minimumAllowedMemorySize"u8));
         private static class Cache_MaximumAllowedMemorySize { internal static nint Value; }
         public static ulong MaximumAllowedMemorySize() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumAllowedMemorySize.Value, Native.Library, "maximumAllowedMemorySize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumAllowedMemorySize.Value, Native.Library, "maximumAllowedMemorySize"u8));
         private static class Cache_MinimumAllowedCPUCount { internal static nint Value; }
         public static nuint MinimumAllowedCPUCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumAllowedCPUCount.Value, Native.Library, "minimumAllowedCPUCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumAllowedCPUCount.Value, Native.Library, "minimumAllowedCPUCount"u8));
         private static class Cache_MaximumAllowedCPUCount { internal static nint Value; }
         public static nuint MaximumAllowedCPUCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumAllowedCPUCount.Value, Native.Library, "maximumAllowedCPUCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumAllowedCPUCount.Value, Native.Library, "maximumAllowedCPUCount"u8));
     }
     public readonly partial struct VZMemoryBalloonDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1002,16 +1002,16 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MACAddress { internal static nint Value; }
         public Virtualization.VZMACAddress MACAddress() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MACAddress.Value, Native.Library, "MACAddress"u8));
+            new Virtualization.VZMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MACAddress.Value, Native.Library, "MACAddress"u8)));
         private static class Cache_SetMACAddress { internal static nint Value; }
         public void SetMACAddress(Virtualization.VZMACAddress arg_MACAddress) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMACAddress, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMACAddress.Value, Native.Library, "setMACAddress:"u8), arg_MACAddress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMACAddress.Value, Native.Library, "setMACAddress:"u8), arg_MACAddress.Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZNetworkDeviceAttachment Attachment() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
+            new Virtualization.VZNetworkDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8)));
         private static class Cache_SetAttachment { internal static nint Value; }
         public void SetAttachment(Virtualization.VZNetworkDeviceAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkDeviceAttachment, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment.Handle);
     }
     public readonly partial struct VZSerialPortConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1023,10 +1023,10 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZSerialPortAttachment Attachment() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
+            new Virtualization.VZSerialPortAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8)));
         private static class Cache_SetAttachment { internal static nint Value; }
         public void SetAttachment(Virtualization.VZSerialPortAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZSerialPortAttachment, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment.Handle);
     }
     public readonly partial struct VZSocketDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1047,7 +1047,7 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZStorageDeviceAttachment Attachment() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZStorageDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
+            new Virtualization.VZStorageDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8)));
     }
     public readonly partial struct VZPointingDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1068,10 +1068,10 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UsbDevices { internal static nint Value; }
         public Foundation.NSArray UsbDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsbDevices.Value, Native.Library, "usbDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UsbDevices.Value, Native.Library, "usbDevices"u8)));
         private static class Cache_SetUsbDevices { internal static nint Value; }
         public void SetUsbDevices(Foundation.NSArray arg_usbDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsbDevices.Value, Native.Library, "setUsbDevices:"u8), arg_usbDevices);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsbDevices.Value, Native.Library, "setUsbDevices:"u8), arg_usbDevices.Handle);
     }
     public readonly partial struct VZUSBDeviceConfigurationProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1082,10 +1082,10 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Uuid { internal static nint Value; }
         public Foundation.NSUUID Uuid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Uuid.Value, Native.Library, "uuid"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Uuid.Value, Native.Library, "uuid"u8)));
         private static class Cache_SetUuid { internal static nint Value; }
         public void SetUuid(Foundation.NSUUID arg_uuid) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUuid.Value, Native.Library, "setUuid:"u8), arg_uuid);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUuid.Value, Native.Library, "setUuid:"u8), arg_uuid.Handle);
     }
     public readonly partial struct VZVirtualMachineDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1098,17 +1098,17 @@ public static unsafe partial class Virtualization
         public bool CanInvoke_GuestDidStopVirtualMachine() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_GuestDidStopVirtualMachine.Value, Native.Library, "guestDidStopVirtualMachine:"u8)));
         public void GuestDidStopVirtualMachine(Virtualization.VZVirtualMachine arg_virtualMachine) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GuestDidStopVirtualMachine.Value, Native.Library, "guestDidStopVirtualMachine:"u8), arg_virtualMachine);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GuestDidStopVirtualMachine.Value, Native.Library, "guestDidStopVirtualMachine:"u8), arg_virtualMachine.Handle);
         private static class Cache_VirtualMachineDidStopWithError { internal static nint Value; }
         public bool CanInvoke_VirtualMachineDidStopWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VirtualMachineDidStopWithError.Value, Native.Library, "virtualMachine:didStopWithError:"u8)));
         public void VirtualMachineDidStopWithError(Virtualization.VZVirtualMachine arg_virtualMachine, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachineDidStopWithError.Value, Native.Library, "virtualMachine:didStopWithError:"u8), arg_virtualMachine, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachineDidStopWithError.Value, Native.Library, "virtualMachine:didStopWithError:"u8), arg_virtualMachine.Handle, arg_error.Handle);
         private static class Cache_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError { internal static nint Value; }
         public bool CanInvoke_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError.Value, Native.Library, "virtualMachine:networkDevice:attachmentWasDisconnectedWithError:"u8)));
         public void VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError(Virtualization.VZVirtualMachine arg_virtualMachine, Virtualization.VZNetworkDevice arg_networkDevice, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, Virtualization.VZNetworkDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError.Value, Native.Library, "virtualMachine:networkDevice:attachmentWasDisconnectedWithError:"u8), arg_virtualMachine, arg_networkDevice, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError.Value, Native.Library, "virtualMachine:networkDevice:attachmentWasDisconnectedWithError:"u8), arg_virtualMachine.Handle, arg_networkDevice.Handle, arg_error.Handle);
     }
     public readonly partial struct VZMemoryBalloonDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1127,10 +1127,10 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZNetworkDeviceAttachment Attachment() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
+            new Virtualization.VZNetworkDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8)));
         private static class Cache_SetAttachment { internal static nint Value; }
         public void SetAttachment(Virtualization.VZNetworkDeviceAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkDeviceAttachment, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment.Handle);
     }
     public readonly partial struct VZSocketDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1149,13 +1149,13 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AttachDeviceCompletionHandler { internal static nint Value; }
         public void AttachDeviceCompletionHandler(Virtualization.VZUSBDeviceProtocol arg_device, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZUSBDeviceProtocol, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachDeviceCompletionHandler.Value, Native.Library, "attachDevice:completionHandler:"u8), arg_device, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AttachDeviceCompletionHandler.Value, Native.Library, "attachDevice:completionHandler:"u8), arg_device.Handle, arg_completionHandler);
         private static class Cache_DetachDeviceCompletionHandler { internal static nint Value; }
         public void DetachDeviceCompletionHandler(Virtualization.VZUSBDeviceProtocol arg_device, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZUSBDeviceProtocol, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetachDeviceCompletionHandler.Value, Native.Library, "detachDevice:completionHandler:"u8), arg_device, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DetachDeviceCompletionHandler.Value, Native.Library, "detachDevice:completionHandler:"u8), arg_device.Handle, arg_completionHandler);
         private static class Cache_UsbDevices { internal static nint Value; }
         public Foundation.NSArray UsbDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsbDevices.Value, Native.Library, "usbDevices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UsbDevices.Value, Native.Library, "usbDevices"u8)));
     }
     public readonly partial struct VZUSBDeviceProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1166,10 +1166,10 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UsbController { internal static nint Value; }
         public Virtualization.VZUSBController UsbController() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZUSBController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsbController.Value, Native.Library, "usbController"u8));
+            new Virtualization.VZUSBController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UsbController.Value, Native.Library, "usbController"u8)));
         private static class Cache_Uuid { internal static nint Value; }
         public Foundation.NSUUID Uuid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Uuid.Value, Native.Library, "uuid"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Uuid.Value, Native.Library, "uuid"u8)));
     }
     public readonly partial struct VZVirtualMachineStartOptions(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1188,25 +1188,25 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadFileURLCompletionHandler { internal static nint Value; }
         public static void LoadFileURLCompletionHandler(Foundation.NSURL arg_fileURL, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFileURLCompletionHandler.Value, Native.Library, "loadFileURL:completionHandler:"u8), arg_fileURL, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFileURLCompletionHandler.Value, Native.Library, "loadFileURL:completionHandler:"u8), arg_fileURL.Handle, arg_completionHandler);
         private static class Cache_FetchLatestSupportedWithCompletionHandler { internal static nint Value; }
         public static void FetchLatestSupportedWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchLatestSupportedWithCompletionHandler.Value, Native.Library, "fetchLatestSupportedWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchLatestSupportedWithCompletionHandler.Value, Native.Library, "fetchLatestSupportedWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_IsSupported { internal static nint Value; }
         public bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_BuildVersion { internal static nint Value; }
         public Foundation.NSString BuildVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BuildVersion.Value, Native.Library, "buildVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BuildVersion.Value, Native.Library, "buildVersion"u8)));
         private static class Cache_OperatingSystemVersion { internal static nint Value; }
         public Foundation.NSOperatingSystemVersion OperatingSystemVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperatingSystemVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OperatingSystemVersion.Value, Native.Library, "operatingSystemVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSOperatingSystemVersion(Handle, ObjCRuntime.Selector(ref Cache_OperatingSystemVersion.Value, Native.Library, "operatingSystemVersion"u8));
         private static class Cache_MostFeaturefulSupportedConfiguration { internal static nint Value; }
         public Virtualization.VZMacOSConfigurationRequirements MostFeaturefulSupportedConfiguration() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMacOSConfigurationRequirements>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MostFeaturefulSupportedConfiguration.Value, Native.Library, "mostFeaturefulSupportedConfiguration"u8));
+            new Virtualization.VZMacOSConfigurationRequirements(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MostFeaturefulSupportedConfiguration.Value, Native.Library, "mostFeaturefulSupportedConfiguration"u8)));
     }
     public readonly partial struct VZMacOSVirtualMachineStartOptions(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1217,10 +1217,10 @@ public static unsafe partial class Virtualization
         public Virtualization.VZVirtualMachineStartOptions AsVZVirtualMachineStartOptions => new(Handle);
         private static class Cache_StartUpFromMacOSRecovery { internal static nint Value; }
         public bool StartUpFromMacOSRecovery() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartUpFromMacOSRecovery.Value, Native.Library, "startUpFromMacOSRecovery"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_StartUpFromMacOSRecovery.Value, Native.Library, "startUpFromMacOSRecovery"u8));
         private static class Cache_SetStartUpFromMacOSRecovery { internal static nint Value; }
         public void SetStartUpFromMacOSRecovery(bool arg_startUpFromMacOSRecovery) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStartUpFromMacOSRecovery.Value, Native.Library, "setStartUpFromMacOSRecovery:"u8), arg_startUpFromMacOSRecovery);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetStartUpFromMacOSRecovery.Value, Native.Library, "setStartUpFromMacOSRecovery:"u8), arg_startUpFromMacOSRecovery);
     }
     public readonly partial struct VZMacPlatformConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1231,25 +1231,25 @@ public static unsafe partial class Virtualization
         public Virtualization.VZPlatformConfiguration AsVZPlatformConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZMacPlatformConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacPlatformConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZMacPlatformConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_HardwareModel { internal static nint Value; }
         public Virtualization.VZMacHardwareModel HardwareModel() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMacHardwareModel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HardwareModel.Value, Native.Library, "hardwareModel"u8));
+            new Virtualization.VZMacHardwareModel(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HardwareModel.Value, Native.Library, "hardwareModel"u8)));
         private static class Cache_SetHardwareModel { internal static nint Value; }
         public void SetHardwareModel(Virtualization.VZMacHardwareModel arg_hardwareModel) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMacHardwareModel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHardwareModel.Value, Native.Library, "setHardwareModel:"u8), arg_hardwareModel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHardwareModel.Value, Native.Library, "setHardwareModel:"u8), arg_hardwareModel.Handle);
         private static class Cache_MachineIdentifier { internal static nint Value; }
         public Virtualization.VZMacMachineIdentifier MachineIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMacMachineIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MachineIdentifier.Value, Native.Library, "machineIdentifier"u8));
+            new Virtualization.VZMacMachineIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MachineIdentifier.Value, Native.Library, "machineIdentifier"u8)));
         private static class Cache_SetMachineIdentifier { internal static nint Value; }
         public void SetMachineIdentifier(Virtualization.VZMacMachineIdentifier arg_machineIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMacMachineIdentifier, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMachineIdentifier.Value, Native.Library, "setMachineIdentifier:"u8), arg_machineIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMachineIdentifier.Value, Native.Library, "setMachineIdentifier:"u8), arg_machineIdentifier.Handle);
         private static class Cache_AuxiliaryStorage { internal static nint Value; }
         public Virtualization.VZMacAuxiliaryStorage AuxiliaryStorage() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMacAuxiliaryStorage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuxiliaryStorage.Value, Native.Library, "auxiliaryStorage"u8));
+            new Virtualization.VZMacAuxiliaryStorage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AuxiliaryStorage.Value, Native.Library, "auxiliaryStorage"u8)));
         private static class Cache_SetAuxiliaryStorage { internal static nint Value; }
         public void SetAuxiliaryStorage(Virtualization.VZMacAuxiliaryStorage arg_auxiliaryStorage) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZMacAuxiliaryStorage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAuxiliaryStorage.Value, Native.Library, "setAuxiliaryStorage:"u8), arg_auxiliaryStorage);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAuxiliaryStorage.Value, Native.Library, "setAuxiliaryStorage:"u8), arg_auxiliaryStorage.Handle);
     }
     public readonly partial struct VZMacTrackpadConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1260,7 +1260,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZPointingDeviceConfiguration AsVZPointingDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZMacTrackpadConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacTrackpadConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZMacTrackpadConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZMultipleDirectoryShare(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1271,19 +1271,19 @@ public static unsafe partial class Virtualization
         public Virtualization.VZDirectoryShare AsVZDirectoryShare => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZMultipleDirectoryShare Init() =>
-            ((delegate* unmanaged<nint, nint, VZMultipleDirectoryShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZMultipleDirectoryShare(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithDirectories { internal static nint Value; }
         public VZMultipleDirectoryShare InitWithDirectories(Foundation.NSDictionary arg_directories) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, VZMultipleDirectoryShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDirectories.Value, Native.Library, "initWithDirectories:"u8), arg_directories);
+            new VZMultipleDirectoryShare(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDirectories.Value, Native.Library, "initWithDirectories:"u8), arg_directories.Handle));
         private static class Cache_ValidateNameError { internal static nint Value; }
         public static bool ValidateNameError(Foundation.NSString arg_name, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidateNameError.Value, Native.Library, "validateName:error:"u8), arg_name, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidateNameError.Value, Native.Library, "validateName:error:"u8), arg_name.Handle, arg_error);
         private static class Cache_CanonicalizedNameFromName { internal static nint Value; }
         public static Foundation.NSString CanonicalizedNameFromName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanonicalizedNameFromName.Value, Native.Library, "canonicalizedNameFromName:"u8), arg_name);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanonicalizedNameFromName.Value, Native.Library, "canonicalizedNameFromName:"u8), arg_name.Handle));
         private static class Cache_Directories { internal static nint Value; }
         public Foundation.NSDictionary Directories() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Directories.Value, Native.Library, "directories"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Directories.Value, Native.Library, "directories"u8)));
     }
     public readonly partial struct VZSharedDirectory(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1294,13 +1294,13 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURLReadOnly { internal static nint Value; }
         public VZSharedDirectory InitWithURLReadOnly(Foundation.NSURL arg_url, bool arg_readOnly) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool, VZSharedDirectory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLReadOnly.Value, Native.Library, "initWithURL:readOnly:"u8), arg_url, arg_readOnly);
+            new VZSharedDirectory(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLReadOnly.Value, Native.Library, "initWithURL:readOnly:"u8), arg_url.Handle, arg_readOnly));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_IsReadOnly { internal static nint Value; }
         public bool IsReadOnly() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsReadOnly.Value, Native.Library, "isReadOnly"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsReadOnly.Value, Native.Library, "isReadOnly"u8));
     }
     public readonly partial struct VZNATNetworkDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1311,7 +1311,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZNetworkDeviceAttachment AsVZNetworkDeviceAttachment => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZNATNetworkDeviceAttachment Init() =>
-            ((delegate* unmanaged<nint, nint, VZNATNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZNATNetworkDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZNVMExpressControllerDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1322,7 +1322,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZStorageDeviceConfiguration AsVZStorageDeviceConfiguration => new(Handle);
         private static class Cache_InitWithAttachment { internal static nint Value; }
         public VZNVMExpressControllerDeviceConfiguration InitWithAttachment(Virtualization.VZStorageDeviceAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZStorageDeviceAttachment, VZNVMExpressControllerDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttachment.Value, Native.Library, "initWithAttachment:"u8), arg_attachment);
+            new VZNVMExpressControllerDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttachment.Value, Native.Library, "initWithAttachment:"u8), arg_attachment.Handle));
     }
     public readonly partial struct VZNetworkBlockDeviceStorageDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1333,31 +1333,31 @@ public static unsafe partial class Virtualization
         public Virtualization.VZStorageDeviceAttachment AsVZStorageDeviceAttachment => new(Handle);
         private static class Cache_InitWithURLTimeoutForcedReadOnlySynchronizationModeError { internal static nint Value; }
         public VZNetworkBlockDeviceStorageDeviceAttachment InitWithURLTimeoutForcedReadOnlySynchronizationModeError(Foundation.NSURL arg_URL, double arg_timeout, bool arg_forcedReadOnly, Virtualization.VZDiskSynchronizationMode arg_synchronizationMode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, double, bool, Virtualization.VZDiskSynchronizationMode, Foundation.NSError*, VZNetworkBlockDeviceStorageDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLTimeoutForcedReadOnlySynchronizationModeError.Value, Native.Library, "initWithURL:timeout:forcedReadOnly:synchronizationMode:error:"u8), arg_URL, arg_timeout, arg_forcedReadOnly, arg_synchronizationMode, arg_error);
+            new VZNetworkBlockDeviceStorageDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_double_bool_long_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLTimeoutForcedReadOnlySynchronizationModeError.Value, Native.Library, "initWithURL:timeout:forcedReadOnly:synchronizationMode:error:"u8), arg_URL.Handle, arg_timeout, arg_forcedReadOnly, (long)arg_synchronizationMode, arg_error));
         private static class Cache_InitWithURLError { internal static nint Value; }
         public VZNetworkBlockDeviceStorageDeviceAttachment InitWithURLError(Foundation.NSURL arg_URL, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, VZNetworkBlockDeviceStorageDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLError.Value, Native.Library, "initWithURL:error:"u8), arg_URL, arg_error);
+            new VZNetworkBlockDeviceStorageDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLError.Value, Native.Library, "initWithURL:error:"u8), arg_URL.Handle, arg_error));
         private static class Cache_ValidateURLError { internal static nint Value; }
         public static bool ValidateURLError(Foundation.NSURL arg_URL, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidateURLError.Value, Native.Library, "validateURL:error:"u8), arg_URL, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidateURLError.Value, Native.Library, "validateURL:error:"u8), arg_URL.Handle, arg_error);
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_Timeout { internal static nint Value; }
         public double Timeout() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timeout.Value, Native.Library, "timeout"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Timeout.Value, Native.Library, "timeout"u8));
         private static class Cache_IsForcedReadOnly { internal static nint Value; }
         public bool IsForcedReadOnly() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsForcedReadOnly.Value, Native.Library, "isForcedReadOnly"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsForcedReadOnly.Value, Native.Library, "isForcedReadOnly"u8));
         private static class Cache_SynchronizationMode { internal static nint Value; }
         public Virtualization.VZDiskSynchronizationMode SynchronizationMode() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZDiskSynchronizationMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationMode.Value, Native.Library, "synchronizationMode"u8));
+            (Virtualization.VZDiskSynchronizationMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationMode.Value, Native.Library, "synchronizationMode"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public Virtualization.VZNetworkBlockDeviceStorageDeviceAttachmentDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkBlockDeviceStorageDeviceAttachmentDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Virtualization.VZNetworkBlockDeviceStorageDeviceAttachmentDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Virtualization.VZNetworkBlockDeviceStorageDeviceAttachmentDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkBlockDeviceStorageDeviceAttachmentDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct VZNetworkBlockDeviceStorageDeviceAttachmentDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1370,12 +1370,12 @@ public static unsafe partial class Virtualization
         public bool CanInvoke_AttachmentWasConnected() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AttachmentWasConnected.Value, Native.Library, "attachmentWasConnected:"u8)));
         public void AttachmentWasConnected(Virtualization.VZNetworkBlockDeviceStorageDeviceAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkBlockDeviceStorageDeviceAttachment, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachmentWasConnected.Value, Native.Library, "attachmentWasConnected:"u8), arg_attachment);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AttachmentWasConnected.Value, Native.Library, "attachmentWasConnected:"u8), arg_attachment.Handle);
         private static class Cache_AttachmentDidEncounterError { internal static nint Value; }
         public bool CanInvoke_AttachmentDidEncounterError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AttachmentDidEncounterError.Value, Native.Library, "attachment:didEncounterError:"u8)));
         public void AttachmentDidEncounterError(Virtualization.VZNetworkBlockDeviceStorageDeviceAttachment arg_attachment, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkBlockDeviceStorageDeviceAttachment, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachmentDidEncounterError.Value, Native.Library, "attachment:didEncounterError:"u8), arg_attachment, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AttachmentDidEncounterError.Value, Native.Library, "attachment:didEncounterError:"u8), arg_attachment.Handle, arg_error.Handle);
     }
     public readonly partial struct VZSingleDirectoryShare(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1386,10 +1386,10 @@ public static unsafe partial class Virtualization
         public Virtualization.VZDirectoryShare AsVZDirectoryShare => new(Handle);
         private static class Cache_InitWithDirectory { internal static nint Value; }
         public VZSingleDirectoryShare InitWithDirectory(Virtualization.VZSharedDirectory arg_directory) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZSharedDirectory, VZSingleDirectoryShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDirectory.Value, Native.Library, "initWithDirectory:"u8), arg_directory);
+            new VZSingleDirectoryShare(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDirectory.Value, Native.Library, "initWithDirectory:"u8), arg_directory.Handle));
         private static class Cache_Directory { internal static nint Value; }
         public Virtualization.VZSharedDirectory Directory() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZSharedDirectory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Directory.Value, Native.Library, "directory"u8));
+            new Virtualization.VZSharedDirectory(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Directory.Value, Native.Library, "directory"u8)));
     }
     public readonly partial struct VZSpiceAgentPortAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1400,16 +1400,16 @@ public static unsafe partial class Virtualization
         public Virtualization.VZSerialPortAttachment AsVZSerialPortAttachment => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZSpiceAgentPortAttachment Init() =>
-            ((delegate* unmanaged<nint, nint, VZSpiceAgentPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZSpiceAgentPortAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_SharesClipboard { internal static nint Value; }
         public bool SharesClipboard() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SharesClipboard.Value, Native.Library, "sharesClipboard"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SharesClipboard.Value, Native.Library, "sharesClipboard"u8));
         private static class Cache_SetSharesClipboard { internal static nint Value; }
         public void SetSharesClipboard(bool arg_sharesClipboard) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSharesClipboard.Value, Native.Library, "setSharesClipboard:"u8), arg_sharesClipboard);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSharesClipboard.Value, Native.Library, "setSharesClipboard:"u8), arg_sharesClipboard);
         private static class Cache_SpiceAgentPortName { internal static nint Value; }
         public static Foundation.NSString SpiceAgentPortName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpiceAgentPortName.Value, Native.Library, "spiceAgentPortName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpiceAgentPortName.Value, Native.Library, "spiceAgentPortName"u8)));
     }
     public readonly partial struct VZStorageDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1428,7 +1428,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZKeyboardConfiguration AsVZKeyboardConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZUSBKeyboardConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZUSBKeyboardConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZUSBKeyboardConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZUSBMassStorageDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1440,7 +1440,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZUSBDeviceProtocol AsVZUSBDeviceProtocol => new(Handle);
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public VZUSBMassStorageDevice InitWithConfiguration(Virtualization.VZUSBMassStorageDeviceConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZUSBMassStorageDeviceConfiguration, VZUSBMassStorageDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
+            new VZUSBMassStorageDevice(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration.Handle));
     }
     public readonly partial struct VZUSBMassStorageDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1452,7 +1452,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZUSBDeviceConfigurationProtocol AsVZUSBDeviceConfigurationProtocol => new(Handle);
         private static class Cache_InitWithAttachment { internal static nint Value; }
         public VZUSBMassStorageDeviceConfiguration InitWithAttachment(Virtualization.VZStorageDeviceAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZStorageDeviceAttachment, VZUSBMassStorageDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttachment.Value, Native.Library, "initWithAttachment:"u8), arg_attachment);
+            new VZUSBMassStorageDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttachment.Value, Native.Library, "initWithAttachment:"u8), arg_attachment.Handle));
     }
     public readonly partial struct VZUSBScreenCoordinatePointingDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1463,7 +1463,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZPointingDeviceConfiguration AsVZPointingDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZUSBScreenCoordinatePointingDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZUSBScreenCoordinatePointingDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZUSBScreenCoordinatePointingDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZVirtioBlockDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1474,16 +1474,16 @@ public static unsafe partial class Virtualization
         public Virtualization.VZStorageDeviceConfiguration AsVZStorageDeviceConfiguration => new(Handle);
         private static class Cache_InitWithAttachment { internal static nint Value; }
         public VZVirtioBlockDeviceConfiguration InitWithAttachment(Virtualization.VZStorageDeviceAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZStorageDeviceAttachment, VZVirtioBlockDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttachment.Value, Native.Library, "initWithAttachment:"u8), arg_attachment);
+            new VZVirtioBlockDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttachment.Value, Native.Library, "initWithAttachment:"u8), arg_attachment.Handle));
         private static class Cache_ValidateBlockDeviceIdentifierError { internal static nint Value; }
         public static bool ValidateBlockDeviceIdentifierError(Foundation.NSString arg_blockDeviceIdentifier, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidateBlockDeviceIdentifierError.Value, Native.Library, "validateBlockDeviceIdentifier:error:"u8), arg_blockDeviceIdentifier, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidateBlockDeviceIdentifierError.Value, Native.Library, "validateBlockDeviceIdentifier:error:"u8), arg_blockDeviceIdentifier.Handle, arg_error);
         private static class Cache_BlockDeviceIdentifier { internal static nint Value; }
         public Foundation.NSString BlockDeviceIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlockDeviceIdentifier.Value, Native.Library, "blockDeviceIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BlockDeviceIdentifier.Value, Native.Library, "blockDeviceIdentifier"u8)));
         private static class Cache_SetBlockDeviceIdentifier { internal static nint Value; }
         public void SetBlockDeviceIdentifier(Foundation.NSString arg_blockDeviceIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBlockDeviceIdentifier.Value, Native.Library, "setBlockDeviceIdentifier:"u8), arg_blockDeviceIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlockDeviceIdentifier.Value, Native.Library, "setBlockDeviceIdentifier:"u8), arg_blockDeviceIdentifier.Handle);
     }
     public readonly partial struct VZVirtioConsolePort(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1494,13 +1494,13 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZSerialPortAttachment Attachment() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
+            new Virtualization.VZSerialPortAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8)));
         private static class Cache_SetAttachment { internal static nint Value; }
         public void SetAttachment(Virtualization.VZSerialPortAttachment arg_attachment) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZSerialPortAttachment, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttachment.Value, Native.Library, "setAttachment:"u8), arg_attachment.Handle);
     }
     public readonly partial struct VZVirtioConsolePortArray(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1511,10 +1511,10 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Virtualization.VZVirtioConsolePort ObjectAtIndexedSubscript(nuint arg_portIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, Virtualization.VZVirtioConsolePort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), arg_portIndex);
+            new Virtualization.VZVirtioConsolePort(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), arg_portIndex));
         private static class Cache_MaximumPortCount { internal static nint Value; }
         public uint MaximumPortCount() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumPortCount.Value, Native.Library, "maximumPortCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_MaximumPortCount.Value, Native.Library, "maximumPortCount"u8));
     }
     public readonly partial struct VZVirtioConsoleDeviceDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1527,12 +1527,12 @@ public static unsafe partial class Virtualization
         public bool CanInvoke_ConsoleDeviceDidOpenPort() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidOpenPort.Value, Native.Library, "consoleDevice:didOpenPort:"u8)));
         public void ConsoleDeviceDidOpenPort(Virtualization.VZVirtioConsoleDevice arg_consoleDevice, Virtualization.VZVirtioConsolePort arg_consolePort) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsoleDevice, Virtualization.VZVirtioConsolePort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidOpenPort.Value, Native.Library, "consoleDevice:didOpenPort:"u8), arg_consoleDevice, arg_consolePort);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidOpenPort.Value, Native.Library, "consoleDevice:didOpenPort:"u8), arg_consoleDevice.Handle, arg_consolePort.Handle);
         private static class Cache_ConsoleDeviceDidClosePort { internal static nint Value; }
         public bool CanInvoke_ConsoleDeviceDidClosePort() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidClosePort.Value, Native.Library, "consoleDevice:didClosePort:"u8)));
         public void ConsoleDeviceDidClosePort(Virtualization.VZVirtioConsoleDevice arg_consoleDevice, Virtualization.VZVirtioConsolePort arg_consolePort) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsoleDevice, Virtualization.VZVirtioConsolePort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidClosePort.Value, Native.Library, "consoleDevice:didClosePort:"u8), arg_consoleDevice, arg_consolePort);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidClosePort.Value, Native.Library, "consoleDevice:didClosePort:"u8), arg_consoleDevice.Handle, arg_consolePort.Handle);
     }
     public readonly partial struct VZVirtioConsoleDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1543,13 +1543,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZConsoleDevice AsVZConsoleDevice => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public Virtualization.VZVirtioConsoleDeviceDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsoleDeviceDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Virtualization.VZVirtioConsoleDeviceDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Virtualization.VZVirtioConsoleDeviceDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsoleDeviceDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Ports { internal static nint Value; }
         public Virtualization.VZVirtioConsolePortArray Ports() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsolePortArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ports.Value, Native.Library, "ports"u8));
+            new Virtualization.VZVirtioConsolePortArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ports.Value, Native.Library, "ports"u8)));
     }
     public readonly partial struct VZVirtioConsolePortConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1560,19 +1560,19 @@ public static unsafe partial class Virtualization
         public Virtualization.VZConsolePortConfiguration AsVZConsolePortConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioConsolePortConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsolePortConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioConsolePortConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name.Handle);
         private static class Cache_IsConsole { internal static nint Value; }
         public bool IsConsole() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsConsole.Value, Native.Library, "isConsole"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsConsole.Value, Native.Library, "isConsole"u8));
         private static class Cache_SetIsConsole { internal static nint Value; }
         public void SetIsConsole(bool arg_isConsole) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIsConsole.Value, Native.Library, "setIsConsole:"u8), arg_isConsole);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIsConsole.Value, Native.Library, "setIsConsole:"u8), arg_isConsole);
     }
     public readonly partial struct VZVirtioConsolePortConfigurationArray(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1584,16 +1584,16 @@ public static unsafe partial class Virtualization
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Virtualization.VZVirtioConsolePortConfiguration ObjectAtIndexedSubscript(nuint arg_portIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, Virtualization.VZVirtioConsolePortConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), arg_portIndex);
+            new Virtualization.VZVirtioConsolePortConfiguration(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), arg_portIndex));
         private static class Cache_SetObjectAtIndexedSubscript { internal static nint Value; }
         public void SetObjectAtIndexedSubscript(Virtualization.VZVirtioConsolePortConfiguration arg_configuration, nuint arg_portIndex) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsolePortConfiguration, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetObjectAtIndexedSubscript.Value, Native.Library, "setObject:atIndexedSubscript:"u8), arg_configuration, arg_portIndex);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetObjectAtIndexedSubscript.Value, Native.Library, "setObject:atIndexedSubscript:"u8), arg_configuration.Handle, arg_portIndex);
         private static class Cache_MaximumPortCount { internal static nint Value; }
         public uint MaximumPortCount() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumPortCount.Value, Native.Library, "maximumPortCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_MaximumPortCount.Value, Native.Library, "maximumPortCount"u8));
         private static class Cache_SetMaximumPortCount { internal static nint Value; }
         public void SetMaximumPortCount(uint arg_maximumPortCount) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumPortCount.Value, Native.Library, "setMaximumPortCount:"u8), arg_maximumPortCount);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumPortCount.Value, Native.Library, "setMaximumPortCount:"u8), arg_maximumPortCount);
     }
     public readonly partial struct VZVirtioConsoleDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1604,10 +1604,10 @@ public static unsafe partial class Virtualization
         public Virtualization.VZConsoleDeviceConfiguration AsVZConsoleDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioConsoleDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsoleDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioConsoleDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Ports { internal static nint Value; }
         public Virtualization.VZVirtioConsolePortConfigurationArray Ports() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsolePortConfigurationArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ports.Value, Native.Library, "ports"u8));
+            new Virtualization.VZVirtioConsolePortConfigurationArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ports.Value, Native.Library, "ports"u8)));
     }
     public readonly partial struct VZVirtioConsoleDeviceSerialPortConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1618,7 +1618,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZSerialPortConfiguration AsVZSerialPortConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioConsoleDeviceSerialPortConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsoleDeviceSerialPortConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioConsoleDeviceSerialPortConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZVirtioEntropyDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1629,7 +1629,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZEntropyDeviceConfiguration AsVZEntropyDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioEntropyDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioEntropyDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioEntropyDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZVirtioFileSystemDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1640,13 +1640,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZDirectorySharingDevice AsVZDirectorySharingDevice => new(Handle);
         private static class Cache_Tag { internal static nint Value; }
         public Foundation.NSString Tag() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tag.Value, Native.Library, "tag"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Tag.Value, Native.Library, "tag"u8)));
         private static class Cache_Share { internal static nint Value; }
         public Virtualization.VZDirectoryShare Share() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZDirectoryShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Share.Value, Native.Library, "share"u8));
+            new Virtualization.VZDirectoryShare(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Share.Value, Native.Library, "share"u8)));
         private static class Cache_SetShare { internal static nint Value; }
         public void SetShare(Virtualization.VZDirectoryShare arg_share) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZDirectoryShare, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShare.Value, Native.Library, "setShare:"u8), arg_share);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShare.Value, Native.Library, "setShare:"u8), arg_share.Handle);
     }
     public readonly partial struct VZVirtioFileSystemDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1657,25 +1657,25 @@ public static unsafe partial class Virtualization
         public Virtualization.VZDirectorySharingDeviceConfiguration AsVZDirectorySharingDeviceConfiguration => new(Handle);
         private static class Cache_InitWithTag { internal static nint Value; }
         public VZVirtioFileSystemDeviceConfiguration InitWithTag(Foundation.NSString arg_tag) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, VZVirtioFileSystemDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTag.Value, Native.Library, "initWithTag:"u8), arg_tag);
+            new VZVirtioFileSystemDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTag.Value, Native.Library, "initWithTag:"u8), arg_tag.Handle));
         private static class Cache_ValidateTagError { internal static nint Value; }
         public static bool ValidateTagError(Foundation.NSString arg_tag, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidateTagError.Value, Native.Library, "validateTag:error:"u8), arg_tag, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidateTagError.Value, Native.Library, "validateTag:error:"u8), arg_tag.Handle, arg_error);
         private static class Cache_Tag { internal static nint Value; }
         public Foundation.NSString Tag() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tag.Value, Native.Library, "tag"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Tag.Value, Native.Library, "tag"u8)));
         private static class Cache_SetTag { internal static nint Value; }
         public void SetTag(Foundation.NSString arg_tag) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTag.Value, Native.Library, "setTag:"u8), arg_tag);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTag.Value, Native.Library, "setTag:"u8), arg_tag.Handle);
         private static class Cache_Share { internal static nint Value; }
         public Virtualization.VZDirectoryShare Share() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZDirectoryShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Share.Value, Native.Library, "share"u8));
+            new Virtualization.VZDirectoryShare(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Share.Value, Native.Library, "share"u8)));
         private static class Cache_SetShare { internal static nint Value; }
         public void SetShare(Virtualization.VZDirectoryShare arg_share) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZDirectoryShare, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShare.Value, Native.Library, "setShare:"u8), arg_share);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShare.Value, Native.Library, "setShare:"u8), arg_share.Handle);
         private static class Cache_MacOSGuestAutomountTag { internal static nint Value; }
         public static Foundation.NSString MacOSGuestAutomountTag() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MacOSGuestAutomountTag.Value, Native.Library, "macOSGuestAutomountTag"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MacOSGuestAutomountTag.Value, Native.Library, "macOSGuestAutomountTag"u8)));
     }
     public readonly partial struct VZVirtioGraphicsDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1694,13 +1694,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZGraphicsDeviceConfiguration AsVZGraphicsDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioGraphicsDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioGraphicsDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioGraphicsDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Scanouts { internal static nint Value; }
         public Foundation.NSArray Scanouts() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scanouts.Value, Native.Library, "scanouts"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Scanouts.Value, Native.Library, "scanouts"u8)));
         private static class Cache_SetScanouts { internal static nint Value; }
         public void SetScanouts(Foundation.NSArray arg_scanouts) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScanouts.Value, Native.Library, "setScanouts:"u8), arg_scanouts);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScanouts.Value, Native.Library, "setScanouts:"u8), arg_scanouts.Handle);
     }
     public readonly partial struct VZVirtioGraphicsScanoutConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1711,19 +1711,19 @@ public static unsafe partial class Virtualization
         public Virtualization.VZGraphicsDisplayConfiguration AsVZGraphicsDisplayConfiguration => new(Handle);
         private static class Cache_InitWithWidthInPixelsHeightInPixels { internal static nint Value; }
         public VZVirtioGraphicsScanoutConfiguration InitWithWidthInPixelsHeightInPixels(nint arg_widthInPixels, nint arg_heightInPixels) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, VZVirtioGraphicsScanoutConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithWidthInPixelsHeightInPixels.Value, Native.Library, "initWithWidthInPixels:heightInPixels:"u8), arg_widthInPixels, arg_heightInPixels);
+            new VZVirtioGraphicsScanoutConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithWidthInPixelsHeightInPixels.Value, Native.Library, "initWithWidthInPixels:heightInPixels:"u8), arg_widthInPixels, arg_heightInPixels));
         private static class Cache_WidthInPixels { internal static nint Value; }
         public nint WidthInPixels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidthInPixels.Value, Native.Library, "widthInPixels"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WidthInPixels.Value, Native.Library, "widthInPixels"u8));
         private static class Cache_SetWidthInPixels { internal static nint Value; }
         public void SetWidthInPixels(nint arg_widthInPixels) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWidthInPixels.Value, Native.Library, "setWidthInPixels:"u8), arg_widthInPixels);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWidthInPixels.Value, Native.Library, "setWidthInPixels:"u8), arg_widthInPixels);
         private static class Cache_HeightInPixels { internal static nint Value; }
         public nint HeightInPixels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeightInPixels.Value, Native.Library, "heightInPixels"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HeightInPixels.Value, Native.Library, "heightInPixels"u8));
         private static class Cache_SetHeightInPixels { internal static nint Value; }
         public void SetHeightInPixels(nint arg_heightInPixels) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHeightInPixels.Value, Native.Library, "setHeightInPixels:"u8), arg_heightInPixels);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHeightInPixels.Value, Native.Library, "setHeightInPixels:"u8), arg_heightInPixels);
     }
     public readonly partial struct VZVirtioGraphicsScanout(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1742,7 +1742,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZNetworkDeviceConfiguration AsVZNetworkDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioNetworkDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioNetworkDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioNetworkDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZVirtioSocketConnection(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1753,16 +1753,16 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Close { internal static nint Value; }
         public void Close() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
         private static class Cache_DestinationPort { internal static nint Value; }
         public uint DestinationPort() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPort.Value, Native.Library, "destinationPort"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPort.Value, Native.Library, "destinationPort"u8));
         private static class Cache_SourcePort { internal static nint Value; }
         public uint SourcePort() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePort.Value, Native.Library, "sourcePort"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_SourcePort.Value, Native.Library, "sourcePort"u8));
         private static class Cache_FileDescriptor { internal static nint Value; }
         public int FileDescriptor() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileDescriptor.Value, Native.Library, "fileDescriptor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_FileDescriptor.Value, Native.Library, "fileDescriptor"u8));
     }
     public readonly partial struct VZVirtioSocketDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1773,13 +1773,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZSocketDevice AsVZSocketDevice => new(Handle);
         private static class Cache_SetSocketListenerForPort { internal static nint Value; }
         public void SetSocketListenerForPort(Virtualization.VZVirtioSocketListener arg_listener, uint arg_port) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioSocketListener, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSocketListenerForPort.Value, Native.Library, "setSocketListener:forPort:"u8), arg_listener, arg_port);
+            PommeFrameworksDispatch.msg_nint_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSocketListenerForPort.Value, Native.Library, "setSocketListener:forPort:"u8), arg_listener.Handle, arg_port);
         private static class Cache_RemoveSocketListenerForPort { internal static nint Value; }
         public void RemoveSocketListenerForPort(uint arg_port) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveSocketListenerForPort.Value, Native.Library, "removeSocketListenerForPort:"u8), arg_port);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveSocketListenerForPort.Value, Native.Library, "removeSocketListenerForPort:"u8), arg_port);
         private static class Cache_ConnectToPortCompletionHandler { internal static nint Value; }
         public void ConnectToPortCompletionHandler(uint arg_port, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, uint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectToPortCompletionHandler.Value, Native.Library, "connectToPort:completionHandler:"u8), arg_port, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_uint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectToPortCompletionHandler.Value, Native.Library, "connectToPort:completionHandler:"u8), arg_port, arg_completionHandler);
     }
     public readonly partial struct VZVirtioSocketListener(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1790,10 +1790,10 @@ public static unsafe partial class Virtualization
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public Virtualization.VZVirtioSocketListenerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioSocketListenerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Virtualization.VZVirtioSocketListenerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Virtualization.VZVirtioSocketListenerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioSocketListenerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct VZVirtioSocketListenerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1806,7 +1806,7 @@ public static unsafe partial class Virtualization
         public bool CanInvoke_ListenerShouldAcceptNewConnectionFromSocketDevice() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ListenerShouldAcceptNewConnectionFromSocketDevice.Value, Native.Library, "listener:shouldAcceptNewConnection:fromSocketDevice:"u8)));
         public bool ListenerShouldAcceptNewConnectionFromSocketDevice(Virtualization.VZVirtioSocketListener arg_listener, Virtualization.VZVirtioSocketConnection arg_connection, Virtualization.VZVirtioSocketDevice arg_socketDevice) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioSocketListener, Virtualization.VZVirtioSocketConnection, Virtualization.VZVirtioSocketDevice, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerShouldAcceptNewConnectionFromSocketDevice.Value, Native.Library, "listener:shouldAcceptNewConnection:fromSocketDevice:"u8), arg_listener, arg_connection, arg_socketDevice);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ListenerShouldAcceptNewConnectionFromSocketDevice.Value, Native.Library, "listener:shouldAcceptNewConnection:fromSocketDevice:"u8), arg_listener.Handle, arg_connection.Handle, arg_socketDevice.Handle);
     }
     public readonly partial struct VZVirtioSocketDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1817,7 +1817,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZSocketDeviceConfiguration AsVZSocketDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioSocketDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSocketDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioSocketDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZVirtioSoundDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1828,13 +1828,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZAudioDeviceConfiguration AsVZAudioDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioSoundDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSoundDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioSoundDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Streams { internal static nint Value; }
         public Foundation.NSArray Streams() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Streams.Value, Native.Library, "streams"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Streams.Value, Native.Library, "streams"u8)));
         private static class Cache_SetStreams { internal static nint Value; }
         public void SetStreams(Foundation.NSArray arg_streams) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStreams.Value, Native.Library, "setStreams:"u8), arg_streams);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStreams.Value, Native.Library, "setStreams:"u8), arg_streams.Handle);
     }
     public readonly partial struct VZVirtioSoundDeviceStreamConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1854,13 +1854,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZVirtioSoundDeviceStreamConfiguration AsVZVirtioSoundDeviceStreamConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioSoundDeviceInputStreamConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSoundDeviceInputStreamConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioSoundDeviceInputStreamConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Source { internal static nint Value; }
         public Virtualization.VZAudioInputStreamSource Source() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZAudioInputStreamSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8));
+            new Virtualization.VZAudioInputStreamSource(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8)));
         private static class Cache_SetSource { internal static nint Value; }
         public void SetSource(Virtualization.VZAudioInputStreamSource arg_source) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZAudioInputStreamSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSource.Value, Native.Library, "setSource:"u8), arg_source);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSource.Value, Native.Library, "setSource:"u8), arg_source.Handle);
     }
     public readonly partial struct VZVirtioSoundDeviceOutputStreamConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1871,13 +1871,13 @@ public static unsafe partial class Virtualization
         public Virtualization.VZVirtioSoundDeviceStreamConfiguration AsVZVirtioSoundDeviceStreamConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioSoundDeviceOutputStreamConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSoundDeviceOutputStreamConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioSoundDeviceOutputStreamConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Sink { internal static nint Value; }
         public Virtualization.VZAudioOutputStreamSink Sink() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZAudioOutputStreamSink>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sink.Value, Native.Library, "sink"u8));
+            new Virtualization.VZAudioOutputStreamSink(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sink.Value, Native.Library, "sink"u8)));
         private static class Cache_SetSink { internal static nint Value; }
         public void SetSink(Virtualization.VZAudioOutputStreamSink arg_sink) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZAudioOutputStreamSink, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSink.Value, Native.Library, "setSink:"u8), arg_sink);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSink.Value, Native.Library, "setSink:"u8), arg_sink.Handle);
     }
     public readonly partial struct VZVirtioTraditionalMemoryBalloonDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1888,10 +1888,10 @@ public static unsafe partial class Virtualization
         public Virtualization.VZMemoryBalloonDevice AsVZMemoryBalloonDevice => new(Handle);
         private static class Cache_TargetVirtualMachineMemorySize { internal static nint Value; }
         public ulong TargetVirtualMachineMemorySize() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TargetVirtualMachineMemorySize.Value, Native.Library, "targetVirtualMachineMemorySize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_TargetVirtualMachineMemorySize.Value, Native.Library, "targetVirtualMachineMemorySize"u8));
         private static class Cache_SetTargetVirtualMachineMemorySize { internal static nint Value; }
         public void SetTargetVirtualMachineMemorySize(ulong arg_targetVirtualMachineMemorySize) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTargetVirtualMachineMemorySize.Value, Native.Library, "setTargetVirtualMachineMemorySize:"u8), arg_targetVirtualMachineMemorySize);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetTargetVirtualMachineMemorySize.Value, Native.Library, "setTargetVirtualMachineMemorySize:"u8), arg_targetVirtualMachineMemorySize);
     }
     public readonly partial struct VZVirtioTraditionalMemoryBalloonDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1902,7 +1902,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZMemoryBalloonDeviceConfiguration AsVZMemoryBalloonDeviceConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZVirtioTraditionalMemoryBalloonDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioTraditionalMemoryBalloonDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZVirtioTraditionalMemoryBalloonDeviceConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZVmnetNetworkDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1913,10 +1913,10 @@ public static unsafe partial class Virtualization
         public Virtualization.VZNetworkDeviceAttachment AsVZNetworkDeviceAttachment => new(Handle);
         private static class Cache_InitWithNetwork { internal static nint Value; }
         public VZVmnetNetworkDeviceAttachment InitWithNetwork(void* arg_network) =>
-            ((delegate* unmanaged<nint, nint, void*, VZVmnetNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNetwork.Value, Native.Library, "initWithNetwork:"u8), arg_network);
+            new VZVmnetNetworkDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNetwork.Value, Native.Library, "initWithNetwork:"u8), arg_network));
         private static class Cache_Network { internal static nint Value; }
         public void* Network() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Network.Value, Native.Library, "network"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Network.Value, Native.Library, "network"u8));
     }
     public readonly partial struct VZXHCIController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1935,7 +1935,7 @@ public static unsafe partial class Virtualization
         public Virtualization.VZUSBControllerConfiguration AsVZUSBControllerConfiguration => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZXHCIControllerConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZXHCIControllerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VZXHCIControllerConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
     }
     public readonly partial struct VZVirtualMachineView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1946,22 +1946,22 @@ public static unsafe partial class Virtualization
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_VirtualMachine { internal static nint Value; }
         public Virtualization.VZVirtualMachine VirtualMachine() =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachine.Value, Native.Library, "virtualMachine"u8));
+            new Virtualization.VZVirtualMachine(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachine.Value, Native.Library, "virtualMachine"u8)));
         private static class Cache_SetVirtualMachine { internal static nint Value; }
         public void SetVirtualMachine(Virtualization.VZVirtualMachine arg_virtualMachine) =>
-            ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVirtualMachine.Value, Native.Library, "setVirtualMachine:"u8), arg_virtualMachine);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVirtualMachine.Value, Native.Library, "setVirtualMachine:"u8), arg_virtualMachine.Handle);
         private static class Cache_CapturesSystemKeys { internal static nint Value; }
         public bool CapturesSystemKeys() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CapturesSystemKeys.Value, Native.Library, "capturesSystemKeys"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CapturesSystemKeys.Value, Native.Library, "capturesSystemKeys"u8));
         private static class Cache_SetCapturesSystemKeys { internal static nint Value; }
         public void SetCapturesSystemKeys(bool arg_capturesSystemKeys) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCapturesSystemKeys.Value, Native.Library, "setCapturesSystemKeys:"u8), arg_capturesSystemKeys);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCapturesSystemKeys.Value, Native.Library, "setCapturesSystemKeys:"u8), arg_capturesSystemKeys);
         private static class Cache_AutomaticallyReconfiguresDisplay { internal static nint Value; }
         public bool AutomaticallyReconfiguresDisplay() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyReconfiguresDisplay.Value, Native.Library, "automaticallyReconfiguresDisplay"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyReconfiguresDisplay.Value, Native.Library, "automaticallyReconfiguresDisplay"u8));
         private static class Cache_SetAutomaticallyReconfiguresDisplay { internal static nint Value; }
         public void SetAutomaticallyReconfiguresDisplay(bool arg_automaticallyReconfiguresDisplay) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyReconfiguresDisplay.Value, Native.Library, "setAutomaticallyReconfiguresDisplay:"u8), arg_automaticallyReconfiguresDisplay);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyReconfiguresDisplay.Value, Native.Library, "setAutomaticallyReconfiguresDisplay:"u8), arg_automaticallyReconfiguresDisplay);
     }
     public enum VZDiskSynchronizationMode : long
     {

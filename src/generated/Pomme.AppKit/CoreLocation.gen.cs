@@ -17,31 +17,31 @@ public static unsafe partial class CoreLocation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitCircularRegionWithCenterRadiusIdentifier { internal static nint Value; }
         public CLRegion InitCircularRegionWithCenterRadiusIdentifier(_LocationEssentials.CLLocationCoordinate2D arg_center, double arg_radius, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, Foundation.NSString, CLRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitCircularRegionWithCenterRadiusIdentifier.Value, Native.Library, "initCircularRegionWithCenter:radius:identifier:"u8), arg_center, arg_radius, arg_identifier);
+            new CLRegion(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitCircularRegionWithCenterRadiusIdentifier.Value, Native.Library, "initCircularRegionWithCenter:radius:identifier:"u8), arg_center, arg_radius, arg_identifier.Handle));
         private static class Cache_ContainsCoordinate { internal static nint Value; }
         public bool ContainsCoordinate(_LocationEssentials.CLLocationCoordinate2D arg_coordinate) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsCoordinate.Value, Native.Library, "containsCoordinate:"u8), arg_coordinate);
+            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsCoordinate.Value, Native.Library, "containsCoordinate:"u8), arg_coordinate);
         private static class Cache_Center { internal static nint Value; }
         public _LocationEssentials.CLLocationCoordinate2D Center() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Center.Value, Native.Library, "center"u8));
+            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Center.Value, Native.Library, "center"u8));
         private static class Cache_Radius { internal static nint Value; }
         public double Radius() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Radius.Value, Native.Library, "radius"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Radius.Value, Native.Library, "radius"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_NotifyOnEntry { internal static nint Value; }
         public bool NotifyOnEntry() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotifyOnEntry.Value, Native.Library, "notifyOnEntry"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NotifyOnEntry.Value, Native.Library, "notifyOnEntry"u8));
         private static class Cache_SetNotifyOnEntry { internal static nint Value; }
         public void SetNotifyOnEntry(bool arg_notifyOnEntry) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNotifyOnEntry.Value, Native.Library, "setNotifyOnEntry:"u8), arg_notifyOnEntry);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetNotifyOnEntry.Value, Native.Library, "setNotifyOnEntry:"u8), arg_notifyOnEntry);
         private static class Cache_NotifyOnExit { internal static nint Value; }
         public bool NotifyOnExit() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotifyOnExit.Value, Native.Library, "notifyOnExit"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NotifyOnExit.Value, Native.Library, "notifyOnExit"u8));
         private static class Cache_SetNotifyOnExit { internal static nint Value; }
         public void SetNotifyOnExit(bool arg_notifyOnExit) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNotifyOnExit.Value, Native.Library, "setNotifyOnExit:"u8), arg_notifyOnExit);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetNotifyOnExit.Value, Native.Library, "setNotifyOnExit:"u8), arg_notifyOnExit);
     }
     public readonly partial struct CLCondition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -62,16 +62,16 @@ public static unsafe partial class CoreLocation
         public CoreLocation.CLRegion AsCLRegion => new(Handle);
         private static class Cache_InitWithCenterRadiusIdentifier { internal static nint Value; }
         public CLCircularRegion InitWithCenterRadiusIdentifier(_LocationEssentials.CLLocationCoordinate2D arg_center, double arg_radius, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, Foundation.NSString, CLCircularRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCenterRadiusIdentifier.Value, Native.Library, "initWithCenter:radius:identifier:"u8), arg_center, arg_radius, arg_identifier);
+            new CLCircularRegion(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCenterRadiusIdentifier.Value, Native.Library, "initWithCenter:radius:identifier:"u8), arg_center, arg_radius, arg_identifier.Handle));
         private static class Cache_ContainsCoordinate { internal static nint Value; }
         public bool ContainsCoordinate(_LocationEssentials.CLLocationCoordinate2D arg_coordinate) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsCoordinate.Value, Native.Library, "containsCoordinate:"u8), arg_coordinate);
+            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsCoordinate.Value, Native.Library, "containsCoordinate:"u8), arg_coordinate);
         private static class Cache_Center { internal static nint Value; }
         public _LocationEssentials.CLLocationCoordinate2D Center() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Center.Value, Native.Library, "center"u8));
+            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Center.Value, Native.Library, "center"u8));
         private static class Cache_Radius { internal static nint Value; }
         public double Radius() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Radius.Value, Native.Library, "radius"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Radius.Value, Native.Library, "radius"u8));
     }
     public readonly partial struct CLCircularGeographicCondition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -83,13 +83,13 @@ public static unsafe partial class CoreLocation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithCenterRadius { internal static nint Value; }
         public CLCircularGeographicCondition InitWithCenterRadius(_LocationEssentials.CLLocationCoordinate2D arg_center, double arg_radius) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, CLCircularGeographicCondition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCenterRadius.Value, Native.Library, "initWithCenter:radius:"u8), arg_center, arg_radius);
+            new CLCircularGeographicCondition(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCenterRadius.Value, Native.Library, "initWithCenter:radius:"u8), arg_center, arg_radius));
         private static class Cache_Center { internal static nint Value; }
         public _LocationEssentials.CLLocationCoordinate2D Center() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Center.Value, Native.Library, "center"u8));
+            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Center.Value, Native.Library, "center"u8));
         private static class Cache_Radius { internal static nint Value; }
         public double Radius() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Radius.Value, Native.Library, "radius"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Radius.Value, Native.Library, "radius"u8));
     }
     public readonly partial struct CLBeaconIdentityCondition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -102,22 +102,22 @@ public static unsafe partial class CoreLocation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithUUID { internal static nint Value; }
         public CLBeaconIdentityCondition InitWithUUID(Foundation.NSUUID arg_uuid) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, CLBeaconIdentityCondition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUID.Value, Native.Library, "initWithUUID:"u8), arg_uuid);
+            new CLBeaconIdentityCondition(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUID.Value, Native.Library, "initWithUUID:"u8), arg_uuid.Handle));
         private static class Cache_InitWithUUIDMajor { internal static nint Value; }
         public CLBeaconIdentityCondition InitWithUUIDMajor(Foundation.NSUUID arg_uuid, ushort arg_major) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, ushort, CLBeaconIdentityCondition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDMajor.Value, Native.Library, "initWithUUID:major:"u8), arg_uuid, arg_major);
+            new CLBeaconIdentityCondition(PommeAppKitDispatch.msg_nint_nint_nint_ushort_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDMajor.Value, Native.Library, "initWithUUID:major:"u8), arg_uuid.Handle, arg_major));
         private static class Cache_InitWithUUIDMajorMinor { internal static nint Value; }
         public CLBeaconIdentityCondition InitWithUUIDMajorMinor(Foundation.NSUUID arg_uuid, ushort arg_major, ushort arg_minor) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, ushort, ushort, CLBeaconIdentityCondition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDMajorMinor.Value, Native.Library, "initWithUUID:major:minor:"u8), arg_uuid, arg_major, arg_minor);
+            new CLBeaconIdentityCondition(PommeAppKitDispatch.msg_nint_nint_nint_ushort_ushort_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDMajorMinor.Value, Native.Library, "initWithUUID:major:minor:"u8), arg_uuid.Handle, arg_major, arg_minor));
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_Major { internal static nint Value; }
         public Foundation.NSNumber Major() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Major.Value, Native.Library, "major"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Major.Value, Native.Library, "major"u8)));
         private static class Cache_Minor { internal static nint Value; }
         public Foundation.NSNumber Minor() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Minor.Value, Native.Library, "minor"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Minor.Value, Native.Library, "minor"u8)));
     }
     public readonly partial struct CLBeaconIdentityConstraint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -138,49 +138,49 @@ public static unsafe partial class CoreLocation
         public CoreLocation.CLRegion AsCLRegion => new(Handle);
         private static class Cache_InitWithUUIDIdentifier { internal static nint Value; }
         public CLBeaconRegion InitWithUUIDIdentifier(Foundation.NSUUID arg_uuid, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSString, CLBeaconRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDIdentifier.Value, Native.Library, "initWithUUID:identifier:"u8), arg_uuid, arg_identifier);
+            new CLBeaconRegion(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDIdentifier.Value, Native.Library, "initWithUUID:identifier:"u8), arg_uuid.Handle, arg_identifier.Handle));
         private static class Cache_InitWithProximityUUIDIdentifier { internal static nint Value; }
         public CLBeaconRegion InitWithProximityUUIDIdentifier(Foundation.NSUUID arg_proximityUUID, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSString, CLBeaconRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProximityUUIDIdentifier.Value, Native.Library, "initWithProximityUUID:identifier:"u8), arg_proximityUUID, arg_identifier);
+            new CLBeaconRegion(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithProximityUUIDIdentifier.Value, Native.Library, "initWithProximityUUID:identifier:"u8), arg_proximityUUID.Handle, arg_identifier.Handle));
         private static class Cache_InitWithUUIDMajorIdentifier { internal static nint Value; }
         public CLBeaconRegion InitWithUUIDMajorIdentifier(Foundation.NSUUID arg_uuid, ushort arg_major, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, ushort, Foundation.NSString, CLBeaconRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDMajorIdentifier.Value, Native.Library, "initWithUUID:major:identifier:"u8), arg_uuid, arg_major, arg_identifier);
+            new CLBeaconRegion(PommeAppKitDispatch.msg_nint_nint_nint_ushort_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDMajorIdentifier.Value, Native.Library, "initWithUUID:major:identifier:"u8), arg_uuid.Handle, arg_major, arg_identifier.Handle));
         private static class Cache_InitWithProximityUUIDMajorIdentifier { internal static nint Value; }
         public CLBeaconRegion InitWithProximityUUIDMajorIdentifier(Foundation.NSUUID arg_proximityUUID, ushort arg_major, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, ushort, Foundation.NSString, CLBeaconRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProximityUUIDMajorIdentifier.Value, Native.Library, "initWithProximityUUID:major:identifier:"u8), arg_proximityUUID, arg_major, arg_identifier);
+            new CLBeaconRegion(PommeAppKitDispatch.msg_nint_nint_nint_ushort_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithProximityUUIDMajorIdentifier.Value, Native.Library, "initWithProximityUUID:major:identifier:"u8), arg_proximityUUID.Handle, arg_major, arg_identifier.Handle));
         private static class Cache_InitWithUUIDMajorMinorIdentifier { internal static nint Value; }
         public CLBeaconRegion InitWithUUIDMajorMinorIdentifier(Foundation.NSUUID arg_uuid, ushort arg_major, ushort arg_minor, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, ushort, ushort, Foundation.NSString, CLBeaconRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDMajorMinorIdentifier.Value, Native.Library, "initWithUUID:major:minor:identifier:"u8), arg_uuid, arg_major, arg_minor, arg_identifier);
+            new CLBeaconRegion(PommeAppKitDispatch.msg_nint_nint_nint_ushort_ushort_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUIDMajorMinorIdentifier.Value, Native.Library, "initWithUUID:major:minor:identifier:"u8), arg_uuid.Handle, arg_major, arg_minor, arg_identifier.Handle));
         private static class Cache_InitWithProximityUUIDMajorMinorIdentifier { internal static nint Value; }
         public CLBeaconRegion InitWithProximityUUIDMajorMinorIdentifier(Foundation.NSUUID arg_proximityUUID, ushort arg_major, ushort arg_minor, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, ushort, ushort, Foundation.NSString, CLBeaconRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProximityUUIDMajorMinorIdentifier.Value, Native.Library, "initWithProximityUUID:major:minor:identifier:"u8), arg_proximityUUID, arg_major, arg_minor, arg_identifier);
+            new CLBeaconRegion(PommeAppKitDispatch.msg_nint_nint_nint_ushort_ushort_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithProximityUUIDMajorMinorIdentifier.Value, Native.Library, "initWithProximityUUID:major:minor:identifier:"u8), arg_proximityUUID.Handle, arg_major, arg_minor, arg_identifier.Handle));
         private static class Cache_InitWithBeaconIdentityConstraintIdentifier { internal static nint Value; }
         public CLBeaconRegion InitWithBeaconIdentityConstraintIdentifier(CoreLocation.CLBeaconIdentityConstraint arg_beaconIdentityConstraint, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLBeaconIdentityConstraint, Foundation.NSString, CLBeaconRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBeaconIdentityConstraintIdentifier.Value, Native.Library, "initWithBeaconIdentityConstraint:identifier:"u8), arg_beaconIdentityConstraint, arg_identifier);
+            new CLBeaconRegion(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBeaconIdentityConstraintIdentifier.Value, Native.Library, "initWithBeaconIdentityConstraint:identifier:"u8), arg_beaconIdentityConstraint.Handle, arg_identifier.Handle));
         private static class Cache_PeripheralDataWithMeasuredPower { internal static nint Value; }
         public Foundation.NSMutableDictionary PeripheralDataWithMeasuredPower(Foundation.NSNumber arg_measuredPower) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, Foundation.NSMutableDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDataWithMeasuredPower.Value, Native.Library, "peripheralDataWithMeasuredPower:"u8), arg_measuredPower);
+            new Foundation.NSMutableDictionary(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDataWithMeasuredPower.Value, Native.Library, "peripheralDataWithMeasuredPower:"u8), arg_measuredPower.Handle));
         private static class Cache_BeaconIdentityConstraint { internal static nint Value; }
         public CoreLocation.CLBeaconIdentityConstraint BeaconIdentityConstraint() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLBeaconIdentityConstraint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeaconIdentityConstraint.Value, Native.Library, "beaconIdentityConstraint"u8));
+            new CoreLocation.CLBeaconIdentityConstraint(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BeaconIdentityConstraint.Value, Native.Library, "beaconIdentityConstraint"u8)));
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_ProximityUUID { internal static nint Value; }
         public Foundation.NSUUID ProximityUUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProximityUUID.Value, Native.Library, "proximityUUID"u8));
+            new Foundation.NSUUID(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProximityUUID.Value, Native.Library, "proximityUUID"u8)));
         private static class Cache_Major { internal static nint Value; }
         public Foundation.NSNumber Major() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Major.Value, Native.Library, "major"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Major.Value, Native.Library, "major"u8)));
         private static class Cache_Minor { internal static nint Value; }
         public Foundation.NSNumber Minor() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Minor.Value, Native.Library, "minor"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Minor.Value, Native.Library, "minor"u8)));
         private static class Cache_NotifyEntryStateOnDisplay { internal static nint Value; }
         public bool NotifyEntryStateOnDisplay() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotifyEntryStateOnDisplay.Value, Native.Library, "notifyEntryStateOnDisplay"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NotifyEntryStateOnDisplay.Value, Native.Library, "notifyEntryStateOnDisplay"u8));
         private static class Cache_SetNotifyEntryStateOnDisplay { internal static nint Value; }
         public void SetNotifyEntryStateOnDisplay(bool arg_notifyEntryStateOnDisplay) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNotifyEntryStateOnDisplay.Value, Native.Library, "setNotifyEntryStateOnDisplay:"u8), arg_notifyEntryStateOnDisplay);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetNotifyEntryStateOnDisplay.Value, Native.Library, "setNotifyEntryStateOnDisplay:"u8), arg_notifyEntryStateOnDisplay);
     }
     public readonly partial struct CLBeacon(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -193,28 +193,28 @@ public static unsafe partial class CoreLocation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Timestamp { internal static nint Value; }
         public Foundation.NSDate Timestamp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8)));
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_ProximityUUID { internal static nint Value; }
         public Foundation.NSUUID ProximityUUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProximityUUID.Value, Native.Library, "proximityUUID"u8));
+            new Foundation.NSUUID(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProximityUUID.Value, Native.Library, "proximityUUID"u8)));
         private static class Cache_Major { internal static nint Value; }
         public Foundation.NSNumber Major() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Major.Value, Native.Library, "major"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Major.Value, Native.Library, "major"u8)));
         private static class Cache_Minor { internal static nint Value; }
         public Foundation.NSNumber Minor() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Minor.Value, Native.Library, "minor"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Minor.Value, Native.Library, "minor"u8)));
         private static class Cache_Proximity { internal static nint Value; }
         public CoreLocation.CLProximity Proximity() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLProximity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Proximity.Value, Native.Library, "proximity"u8));
+            (CoreLocation.CLProximity)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Proximity.Value, Native.Library, "proximity"u8));
         private static class Cache_Accuracy { internal static nint Value; }
         public double Accuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Accuracy.Value, Native.Library, "accuracy"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Accuracy.Value, Native.Library, "accuracy"u8));
         private static class Cache_Rssi { internal static nint Value; }
         public nint Rssi() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rssi.Value, Native.Library, "rssi"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Rssi.Value, Native.Library, "rssi"u8));
     }
     public readonly partial struct CLHeading(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -227,25 +227,25 @@ public static unsafe partial class CoreLocation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_MagneticHeading { internal static nint Value; }
         public double MagneticHeading() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MagneticHeading.Value, Native.Library, "magneticHeading"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MagneticHeading.Value, Native.Library, "magneticHeading"u8));
         private static class Cache_TrueHeading { internal static nint Value; }
         public double TrueHeading() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrueHeading.Value, Native.Library, "trueHeading"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TrueHeading.Value, Native.Library, "trueHeading"u8));
         private static class Cache_HeadingAccuracy { internal static nint Value; }
         public double HeadingAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeadingAccuracy.Value, Native.Library, "headingAccuracy"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_HeadingAccuracy.Value, Native.Library, "headingAccuracy"u8));
         private static class Cache_X { internal static nint Value; }
         public double X() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_X.Value, Native.Library, "x"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_X.Value, Native.Library, "x"u8));
         private static class Cache_Y { internal static nint Value; }
         public double Y() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Y.Value, Native.Library, "y"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Y.Value, Native.Library, "y"u8));
         private static class Cache_Z { internal static nint Value; }
         public double Z() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Z.Value, Native.Library, "z"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Z.Value, Native.Library, "z"u8));
         private static class Cache_Timestamp { internal static nint Value; }
         public Foundation.NSDate Timestamp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8)));
     }
     public readonly partial struct CLUpdate(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -256,37 +256,37 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AuthorizationDenied { internal static nint Value; }
         public bool AuthorizationDenied() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDenied.Value, Native.Library, "authorizationDenied"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDenied.Value, Native.Library, "authorizationDenied"u8));
         private static class Cache_AuthorizationDeniedGlobally { internal static nint Value; }
         public bool AuthorizationDeniedGlobally() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDeniedGlobally.Value, Native.Library, "authorizationDeniedGlobally"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDeniedGlobally.Value, Native.Library, "authorizationDeniedGlobally"u8));
         private static class Cache_AuthorizationRestricted { internal static nint Value; }
         public bool AuthorizationRestricted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRestricted.Value, Native.Library, "authorizationRestricted"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRestricted.Value, Native.Library, "authorizationRestricted"u8));
         private static class Cache_IsStationary { internal static nint Value; }
         public bool IsStationary() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStationary.Value, Native.Library, "isStationary"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsStationary.Value, Native.Library, "isStationary"u8));
         private static class Cache_Stationary { internal static nint Value; }
         public bool Stationary() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stationary.Value, Native.Library, "stationary"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Stationary.Value, Native.Library, "stationary"u8));
         private static class Cache_InsufficientlyInUse { internal static nint Value; }
         public bool InsufficientlyInUse() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsufficientlyInUse.Value, Native.Library, "insufficientlyInUse"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_InsufficientlyInUse.Value, Native.Library, "insufficientlyInUse"u8));
         private static class Cache_LocationUnavailable { internal static nint Value; }
         public bool LocationUnavailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationUnavailable.Value, Native.Library, "locationUnavailable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_LocationUnavailable.Value, Native.Library, "locationUnavailable"u8));
         private static class Cache_AccuracyLimited { internal static nint Value; }
         public bool AccuracyLimited() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccuracyLimited.Value, Native.Library, "accuracyLimited"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AccuracyLimited.Value, Native.Library, "accuracyLimited"u8));
         private static class Cache_ServiceSessionRequired { internal static nint Value; }
         public bool ServiceSessionRequired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceSessionRequired.Value, Native.Library, "serviceSessionRequired"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ServiceSessionRequired.Value, Native.Library, "serviceSessionRequired"u8));
         private static class Cache_AuthorizationRequestInProgress { internal static nint Value; }
         public bool AuthorizationRequestInProgress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequestInProgress.Value, Native.Library, "authorizationRequestInProgress"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequestInProgress.Value, Native.Library, "authorizationRequestInProgress"u8));
         private static class Cache_Location { internal static nint Value; }
         public _LocationEssentials.CLLocation Location() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
+            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
     }
     public readonly partial struct CLLocationUpdater(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -297,19 +297,19 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LiveUpdaterWithQueueHandler { internal static nint Value; }
         public static CLLocationUpdater LiveUpdaterWithQueueHandler(ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, nint, CLLocationUpdater>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiveUpdaterWithQueueHandler.Value, Native.Library, "liveUpdaterWithQueue:handler:"u8), arg_queue, arg_handler);
+            new CLLocationUpdater(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiveUpdaterWithQueueHandler.Value, Native.Library, "liveUpdaterWithQueue:handler:"u8), arg_queue.Handle, arg_handler));
         private static class Cache_LiveUpdaterWithConfigurationQueueHandler { internal static nint Value; }
         public static CLLocationUpdater LiveUpdaterWithConfigurationQueueHandler(CoreLocation.CLLiveUpdateConfiguration arg_configuration, ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLiveUpdateConfiguration, ObjCRuntime.NSObject, nint, CLLocationUpdater>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiveUpdaterWithConfigurationQueueHandler.Value, Native.Library, "liveUpdaterWithConfiguration:queue:handler:"u8), arg_configuration, arg_queue, arg_handler);
+            new CLLocationUpdater(PommeAppKitDispatch.msg_nint_nint_long_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiveUpdaterWithConfigurationQueueHandler.Value, Native.Library, "liveUpdaterWithConfiguration:queue:handler:"u8), (long)arg_configuration, arg_queue.Handle, arg_handler));
         private static class Cache_Resume { internal static nint Value; }
         public void Resume() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Resume.Value, Native.Library, "resume"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Resume.Value, Native.Library, "resume"u8));
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
     }
     public readonly partial struct CLMonitoringEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -321,46 +321,46 @@ public static unsafe partial class CoreLocation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Refinement { internal static nint Value; }
         public CoreLocation.CLCondition Refinement() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLCondition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Refinement.Value, Native.Library, "refinement"u8));
+            new CoreLocation.CLCondition(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Refinement.Value, Native.Library, "refinement"u8)));
         private static class Cache_State { internal static nint Value; }
         public CoreLocation.CLMonitoringState State() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLMonitoringState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (CoreLocation.CLMonitoringState)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_AuthorizationDenied { internal static nint Value; }
         public bool AuthorizationDenied() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDenied.Value, Native.Library, "authorizationDenied"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDenied.Value, Native.Library, "authorizationDenied"u8));
         private static class Cache_AuthorizationDeniedGlobally { internal static nint Value; }
         public bool AuthorizationDeniedGlobally() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDeniedGlobally.Value, Native.Library, "authorizationDeniedGlobally"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDeniedGlobally.Value, Native.Library, "authorizationDeniedGlobally"u8));
         private static class Cache_AuthorizationRestricted { internal static nint Value; }
         public bool AuthorizationRestricted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRestricted.Value, Native.Library, "authorizationRestricted"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRestricted.Value, Native.Library, "authorizationRestricted"u8));
         private static class Cache_InsufficientlyInUse { internal static nint Value; }
         public bool InsufficientlyInUse() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsufficientlyInUse.Value, Native.Library, "insufficientlyInUse"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_InsufficientlyInUse.Value, Native.Library, "insufficientlyInUse"u8));
         private static class Cache_AccuracyLimited { internal static nint Value; }
         public bool AccuracyLimited() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccuracyLimited.Value, Native.Library, "accuracyLimited"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AccuracyLimited.Value, Native.Library, "accuracyLimited"u8));
         private static class Cache_ConditionUnsupported { internal static nint Value; }
         public bool ConditionUnsupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConditionUnsupported.Value, Native.Library, "conditionUnsupported"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ConditionUnsupported.Value, Native.Library, "conditionUnsupported"u8));
         private static class Cache_ConditionLimitExceeded { internal static nint Value; }
         public bool ConditionLimitExceeded() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConditionLimitExceeded.Value, Native.Library, "conditionLimitExceeded"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ConditionLimitExceeded.Value, Native.Library, "conditionLimitExceeded"u8));
         private static class Cache_PersistenceUnavailable { internal static nint Value; }
         public bool PersistenceUnavailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistenceUnavailable.Value, Native.Library, "persistenceUnavailable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PersistenceUnavailable.Value, Native.Library, "persistenceUnavailable"u8));
         private static class Cache_ServiceSessionRequired { internal static nint Value; }
         public bool ServiceSessionRequired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceSessionRequired.Value, Native.Library, "serviceSessionRequired"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ServiceSessionRequired.Value, Native.Library, "serviceSessionRequired"u8));
         private static class Cache_AuthorizationRequestInProgress { internal static nint Value; }
         public bool AuthorizationRequestInProgress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequestInProgress.Value, Native.Library, "authorizationRequestInProgress"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequestInProgress.Value, Native.Library, "authorizationRequestInProgress"u8));
     }
     public readonly partial struct CLMonitoringRecord(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -372,10 +372,10 @@ public static unsafe partial class CoreLocation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Condition { internal static nint Value; }
         public CoreLocation.CLCondition Condition() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLCondition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Condition.Value, Native.Library, "condition"u8));
+            new CoreLocation.CLCondition(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Condition.Value, Native.Library, "condition"u8)));
         private static class Cache_LastEvent { internal static nint Value; }
         public CoreLocation.CLMonitoringEvent LastEvent() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLMonitoringEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastEvent.Value, Native.Library, "lastEvent"u8));
+            new CoreLocation.CLMonitoringEvent(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastEvent.Value, Native.Library, "lastEvent"u8)));
     }
     public readonly partial struct CLMonitorConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -386,16 +386,16 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ConfigWithMonitorNameQueueEventHandler { internal static nint Value; }
         public static CoreLocation.CLMonitorConfiguration ConfigWithMonitorNameQueueEventHandler(Foundation.NSString arg_name, ObjCRuntime.NSObject arg_queue, nint arg_eventHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.NSObject, nint, CoreLocation.CLMonitorConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfigWithMonitorNameQueueEventHandler.Value, Native.Library, "configWithMonitorName:queue:eventHandler:"u8), arg_name, arg_queue, arg_eventHandler);
+            new CoreLocation.CLMonitorConfiguration(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfigWithMonitorNameQueueEventHandler.Value, Native.Library, "configWithMonitorName:queue:eventHandler:"u8), arg_name.Handle, arg_queue.Handle, arg_eventHandler));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Queue { internal static nint Value; }
         public ObjCRuntime.NSObject Queue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8));
+            new ObjCRuntime.NSObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8)));
         private static class Cache_EventHandler { internal static nint Value; }
         public nint EventHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EventHandler.Value, Native.Library, "eventHandler"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EventHandler.Value, Native.Library, "eventHandler"u8));
     }
     public readonly partial struct CLMonitor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -406,25 +406,25 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RequestMonitorWithConfigurationCompletion { internal static nint Value; }
         public static void RequestMonitorWithConfigurationCompletion(CoreLocation.CLMonitorConfiguration arg_config, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLMonitorConfiguration, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestMonitorWithConfigurationCompletion.Value, Native.Library, "requestMonitorWithConfiguration:completion:"u8), arg_config, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestMonitorWithConfigurationCompletion.Value, Native.Library, "requestMonitorWithConfiguration:completion:"u8), arg_config.Handle, arg_completionHandler);
         private static class Cache_AddConditionForMonitoringIdentifier { internal static nint Value; }
         public void AddConditionForMonitoringIdentifier(CoreLocation.CLCondition arg_condition, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLCondition, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddConditionForMonitoringIdentifier.Value, Native.Library, "addConditionForMonitoring:identifier:"u8), arg_condition, arg_identifier);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddConditionForMonitoringIdentifier.Value, Native.Library, "addConditionForMonitoring:identifier:"u8), arg_condition.Handle, arg_identifier.Handle);
         private static class Cache_AddConditionForMonitoringIdentifierAssumedState { internal static nint Value; }
         public void AddConditionForMonitoringIdentifierAssumedState(CoreLocation.CLCondition arg_condition, Foundation.NSString arg_identifier, CoreLocation.CLMonitoringState arg_state) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLCondition, Foundation.NSString, CoreLocation.CLMonitoringState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddConditionForMonitoringIdentifierAssumedState.Value, Native.Library, "addConditionForMonitoring:identifier:assumedState:"u8), arg_condition, arg_identifier, arg_state);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_AddConditionForMonitoringIdentifierAssumedState.Value, Native.Library, "addConditionForMonitoring:identifier:assumedState:"u8), arg_condition.Handle, arg_identifier.Handle, (ulong)arg_state);
         private static class Cache_RemoveConditionFromMonitoringWithIdentifier { internal static nint Value; }
         public void RemoveConditionFromMonitoringWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveConditionFromMonitoringWithIdentifier.Value, Native.Library, "removeConditionFromMonitoringWithIdentifier:"u8), arg_identifier);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveConditionFromMonitoringWithIdentifier.Value, Native.Library, "removeConditionFromMonitoringWithIdentifier:"u8), arg_identifier.Handle);
         private static class Cache_MonitoringRecordForIdentifier { internal static nint Value; }
         public CoreLocation.CLMonitoringRecord MonitoringRecordForIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreLocation.CLMonitoringRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MonitoringRecordForIdentifier.Value, Native.Library, "monitoringRecordForIdentifier:"u8), arg_identifier);
+            new CoreLocation.CLMonitoringRecord(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MonitoringRecordForIdentifier.Value, Native.Library, "monitoringRecordForIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_MonitoredIdentifiers { internal static nint Value; }
         public Foundation.NSArray MonitoredIdentifiers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MonitoredIdentifiers.Value, Native.Library, "monitoredIdentifiers"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MonitoredIdentifiers.Value, Native.Library, "monitoredIdentifiers"u8)));
     }
     public readonly partial struct CLLocationManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -435,187 +435,187 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LocationServicesEnabled { internal static nint Value; }
         public static bool LocationServicesEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocationServicesEnabled.Value, Native.Library, "locationServicesEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocationServicesEnabled.Value, Native.Library, "locationServicesEnabled"u8));
         private static class Cache_HeadingAvailable { internal static nint Value; }
         public static bool HeadingAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HeadingAvailable.Value, Native.Library, "headingAvailable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HeadingAvailable.Value, Native.Library, "headingAvailable"u8));
         private static class Cache_SignificantLocationChangeMonitoringAvailable { internal static nint Value; }
         public static bool SignificantLocationChangeMonitoringAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SignificantLocationChangeMonitoringAvailable.Value, Native.Library, "significantLocationChangeMonitoringAvailable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SignificantLocationChangeMonitoringAvailable.Value, Native.Library, "significantLocationChangeMonitoringAvailable"u8));
         private static class Cache_IsMonitoringAvailableForClass { internal static nint Value; }
         public static bool IsMonitoringAvailableForClass(ObjCRuntime.ObjCClass arg_regionClass) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsMonitoringAvailableForClass.Value, Native.Library, "isMonitoringAvailableForClass:"u8), arg_regionClass);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsMonitoringAvailableForClass.Value, Native.Library, "isMonitoringAvailableForClass:"u8), arg_regionClass.Handle);
         private static class Cache_RegionMonitoringAvailable { internal static nint Value; }
         public static bool RegionMonitoringAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegionMonitoringAvailable.Value, Native.Library, "regionMonitoringAvailable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegionMonitoringAvailable.Value, Native.Library, "regionMonitoringAvailable"u8));
         private static class Cache_RegionMonitoringEnabled { internal static nint Value; }
         public static bool RegionMonitoringEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegionMonitoringEnabled.Value, Native.Library, "regionMonitoringEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegionMonitoringEnabled.Value, Native.Library, "regionMonitoringEnabled"u8));
         private static class Cache_IsRangingAvailable { internal static nint Value; }
         public static bool IsRangingAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsRangingAvailable.Value, Native.Library, "isRangingAvailable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsRangingAvailable.Value, Native.Library, "isRangingAvailable"u8));
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static CoreLocation.CLAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (CoreLocation.CLAuthorizationStatus)PommeAppKitDispatch.msg_nint_nint_int(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_RequestWhenInUseAuthorization { internal static nint Value; }
         public void RequestWhenInUseAuthorization() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestWhenInUseAuthorization.Value, Native.Library, "requestWhenInUseAuthorization"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestWhenInUseAuthorization.Value, Native.Library, "requestWhenInUseAuthorization"u8));
         private static class Cache_RequestAlwaysAuthorization { internal static nint Value; }
         public void RequestAlwaysAuthorization() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestAlwaysAuthorization.Value, Native.Library, "requestAlwaysAuthorization"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestAlwaysAuthorization.Value, Native.Library, "requestAlwaysAuthorization"u8));
         private static class Cache_RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion { internal static nint Value; }
         public void RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion(Foundation.NSString arg_purposeKey, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion.Value, Native.Library, "requestTemporaryFullAccuracyAuthorizationWithPurposeKey:completion:"u8), arg_purposeKey, arg_completion);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion.Value, Native.Library, "requestTemporaryFullAccuracyAuthorizationWithPurposeKey:completion:"u8), arg_purposeKey.Handle, arg_completion);
         private static class Cache_RequestTemporaryFullAccuracyAuthorizationWithPurposeKey { internal static nint Value; }
         public void RequestTemporaryFullAccuracyAuthorizationWithPurposeKey(Foundation.NSString arg_purposeKey) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestTemporaryFullAccuracyAuthorizationWithPurposeKey.Value, Native.Library, "requestTemporaryFullAccuracyAuthorizationWithPurposeKey:"u8), arg_purposeKey);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestTemporaryFullAccuracyAuthorizationWithPurposeKey.Value, Native.Library, "requestTemporaryFullAccuracyAuthorizationWithPurposeKey:"u8), arg_purposeKey.Handle);
         private static class Cache_StartUpdatingLocation { internal static nint Value; }
         public void StartUpdatingLocation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartUpdatingLocation.Value, Native.Library, "startUpdatingLocation"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartUpdatingLocation.Value, Native.Library, "startUpdatingLocation"u8));
         private static class Cache_StopUpdatingLocation { internal static nint Value; }
         public void StopUpdatingLocation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopUpdatingLocation.Value, Native.Library, "stopUpdatingLocation"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopUpdatingLocation.Value, Native.Library, "stopUpdatingLocation"u8));
         private static class Cache_RequestLocation { internal static nint Value; }
         public void RequestLocation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestLocation.Value, Native.Library, "requestLocation"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestLocation.Value, Native.Library, "requestLocation"u8));
         private static class Cache_StartUpdatingHeading { internal static nint Value; }
         public void StartUpdatingHeading() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartUpdatingHeading.Value, Native.Library, "startUpdatingHeading"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartUpdatingHeading.Value, Native.Library, "startUpdatingHeading"u8));
         private static class Cache_DismissHeadingCalibrationDisplay { internal static nint Value; }
         public void DismissHeadingCalibrationDisplay() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DismissHeadingCalibrationDisplay.Value, Native.Library, "dismissHeadingCalibrationDisplay"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DismissHeadingCalibrationDisplay.Value, Native.Library, "dismissHeadingCalibrationDisplay"u8));
         private static class Cache_StartMonitoringSignificantLocationChanges { internal static nint Value; }
         public void StartMonitoringSignificantLocationChanges() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringSignificantLocationChanges.Value, Native.Library, "startMonitoringSignificantLocationChanges"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringSignificantLocationChanges.Value, Native.Library, "startMonitoringSignificantLocationChanges"u8));
         private static class Cache_StopMonitoringSignificantLocationChanges { internal static nint Value; }
         public void StopMonitoringSignificantLocationChanges() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringSignificantLocationChanges.Value, Native.Library, "stopMonitoringSignificantLocationChanges"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringSignificantLocationChanges.Value, Native.Library, "stopMonitoringSignificantLocationChanges"u8));
         private static class Cache_StartMonitoringForRegionDesiredAccuracy { internal static nint Value; }
         public void StartMonitoringForRegionDesiredAccuracy(CoreLocation.CLRegion arg_region, double arg_accuracy) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLRegion, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringForRegionDesiredAccuracy.Value, Native.Library, "startMonitoringForRegion:desiredAccuracy:"u8), arg_region, arg_accuracy);
+            PommeAppKitDispatch.msg_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringForRegionDesiredAccuracy.Value, Native.Library, "startMonitoringForRegion:desiredAccuracy:"u8), arg_region.Handle, arg_accuracy);
         private static class Cache_StopMonitoringForRegion { internal static nint Value; }
         public void StopMonitoringForRegion(CoreLocation.CLRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringForRegion.Value, Native.Library, "stopMonitoringForRegion:"u8), arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringForRegion.Value, Native.Library, "stopMonitoringForRegion:"u8), arg_region.Handle);
         private static class Cache_StartMonitoringForRegion { internal static nint Value; }
         public void StartMonitoringForRegion(CoreLocation.CLRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringForRegion.Value, Native.Library, "startMonitoringForRegion:"u8), arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringForRegion.Value, Native.Library, "startMonitoringForRegion:"u8), arg_region.Handle);
         private static class Cache_RequestStateForRegion { internal static nint Value; }
         public void RequestStateForRegion(CoreLocation.CLRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestStateForRegion.Value, Native.Library, "requestStateForRegion:"u8), arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestStateForRegion.Value, Native.Library, "requestStateForRegion:"u8), arg_region.Handle);
         private static class Cache_StartRangingBeaconsInRegion { internal static nint Value; }
         public void StartRangingBeaconsInRegion(CoreLocation.CLBeaconRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLBeaconRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartRangingBeaconsInRegion.Value, Native.Library, "startRangingBeaconsInRegion:"u8), arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartRangingBeaconsInRegion.Value, Native.Library, "startRangingBeaconsInRegion:"u8), arg_region.Handle);
         private static class Cache_StopRangingBeaconsInRegion { internal static nint Value; }
         public void StopRangingBeaconsInRegion(CoreLocation.CLBeaconRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLBeaconRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopRangingBeaconsInRegion.Value, Native.Library, "stopRangingBeaconsInRegion:"u8), arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopRangingBeaconsInRegion.Value, Native.Library, "stopRangingBeaconsInRegion:"u8), arg_region.Handle);
         private static class Cache_StartRangingBeaconsSatisfyingConstraint { internal static nint Value; }
         public void StartRangingBeaconsSatisfyingConstraint(CoreLocation.CLBeaconIdentityConstraint arg_constraint) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLBeaconIdentityConstraint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartRangingBeaconsSatisfyingConstraint.Value, Native.Library, "startRangingBeaconsSatisfyingConstraint:"u8), arg_constraint);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartRangingBeaconsSatisfyingConstraint.Value, Native.Library, "startRangingBeaconsSatisfyingConstraint:"u8), arg_constraint.Handle);
         private static class Cache_StopRangingBeaconsSatisfyingConstraint { internal static nint Value; }
         public void StopRangingBeaconsSatisfyingConstraint(CoreLocation.CLBeaconIdentityConstraint arg_constraint) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLBeaconIdentityConstraint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopRangingBeaconsSatisfyingConstraint.Value, Native.Library, "stopRangingBeaconsSatisfyingConstraint:"u8), arg_constraint);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopRangingBeaconsSatisfyingConstraint.Value, Native.Library, "stopRangingBeaconsSatisfyingConstraint:"u8), arg_constraint.Handle);
         private static class Cache_AllowDeferredLocationUpdatesUntilTraveledTimeout { internal static nint Value; }
         public void AllowDeferredLocationUpdatesUntilTraveledTimeout(double arg_distance, double arg_timeout) =>
-            ((delegate* unmanaged<nint, nint, double, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowDeferredLocationUpdatesUntilTraveledTimeout.Value, Native.Library, "allowDeferredLocationUpdatesUntilTraveled:timeout:"u8), arg_distance, arg_timeout);
+            PommeAppKitDispatch.msg_nint_nint_double_double_void(Handle, ObjCRuntime.Selector(ref Cache_AllowDeferredLocationUpdatesUntilTraveledTimeout.Value, Native.Library, "allowDeferredLocationUpdatesUntilTraveled:timeout:"u8), arg_distance, arg_timeout);
         private static class Cache_DisallowDeferredLocationUpdates { internal static nint Value; }
         public void DisallowDeferredLocationUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisallowDeferredLocationUpdates.Value, Native.Library, "disallowDeferredLocationUpdates"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisallowDeferredLocationUpdates.Value, Native.Library, "disallowDeferredLocationUpdates"u8));
         private static class Cache_DeferredLocationUpdatesAvailable { internal static nint Value; }
         public static bool DeferredLocationUpdatesAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeferredLocationUpdatesAvailable.Value, Native.Library, "deferredLocationUpdatesAvailable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeferredLocationUpdatesAvailable.Value, Native.Library, "deferredLocationUpdatesAvailable"u8));
         private static class Cache_InstanceAuthorizationStatus { internal static nint Value; }
         public CoreLocation.CLAuthorizationStatus InstanceAuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLAuthorizationStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceAuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (CoreLocation.CLAuthorizationStatus)PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_InstanceAuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_AccuracyAuthorization { internal static nint Value; }
         public CoreLocation.CLAccuracyAuthorization AccuracyAuthorization() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLAccuracyAuthorization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccuracyAuthorization.Value, Native.Library, "accuracyAuthorization"u8));
+            (CoreLocation.CLAccuracyAuthorization)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AccuracyAuthorization.Value, Native.Library, "accuracyAuthorization"u8));
         private static class Cache_IsAuthorizedForWidgetUpdates { internal static nint Value; }
         public bool IsAuthorizedForWidgetUpdates() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAuthorizedForWidgetUpdates.Value, Native.Library, "isAuthorizedForWidgetUpdates"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAuthorizedForWidgetUpdates.Value, Native.Library, "isAuthorizedForWidgetUpdates"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public CoreLocation.CLLocationManagerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManagerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new CoreLocation.CLLocationManagerDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(CoreLocation.CLLocationManagerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManagerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_InstanceLocationServicesEnabled { internal static nint Value; }
         public bool InstanceLocationServicesEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceLocationServicesEnabled.Value, Native.Library, "locationServicesEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_InstanceLocationServicesEnabled.Value, Native.Library, "locationServicesEnabled"u8));
         private static class Cache_Purpose { internal static nint Value; }
         public Foundation.NSString Purpose() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Purpose.Value, Native.Library, "purpose"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Purpose.Value, Native.Library, "purpose"u8)));
         private static class Cache_SetPurpose { internal static nint Value; }
         public void SetPurpose(Foundation.NSString arg_purpose) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPurpose.Value, Native.Library, "setPurpose:"u8), arg_purpose);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPurpose.Value, Native.Library, "setPurpose:"u8), arg_purpose.Handle);
         private static class Cache_ActivityType { internal static nint Value; }
         public CoreLocation.CLActivityType ActivityType() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLActivityType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityType.Value, Native.Library, "activityType"u8));
+            (CoreLocation.CLActivityType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ActivityType.Value, Native.Library, "activityType"u8));
         private static class Cache_SetActivityType { internal static nint Value; }
         public void SetActivityType(CoreLocation.CLActivityType arg_activityType) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLActivityType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActivityType.Value, Native.Library, "setActivityType:"u8), arg_activityType);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetActivityType.Value, Native.Library, "setActivityType:"u8), (long)arg_activityType);
         private static class Cache_DistanceFilter { internal static nint Value; }
         public double DistanceFilter() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceFilter.Value, Native.Library, "distanceFilter"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DistanceFilter.Value, Native.Library, "distanceFilter"u8));
         private static class Cache_SetDistanceFilter { internal static nint Value; }
         public void SetDistanceFilter(double arg_distanceFilter) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDistanceFilter.Value, Native.Library, "setDistanceFilter:"u8), arg_distanceFilter);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDistanceFilter.Value, Native.Library, "setDistanceFilter:"u8), arg_distanceFilter);
         private static class Cache_DesiredAccuracy { internal static nint Value; }
         public double DesiredAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DesiredAccuracy.Value, Native.Library, "desiredAccuracy"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DesiredAccuracy.Value, Native.Library, "desiredAccuracy"u8));
         private static class Cache_SetDesiredAccuracy { internal static nint Value; }
         public void SetDesiredAccuracy(double arg_desiredAccuracy) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDesiredAccuracy.Value, Native.Library, "setDesiredAccuracy:"u8), arg_desiredAccuracy);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDesiredAccuracy.Value, Native.Library, "setDesiredAccuracy:"u8), arg_desiredAccuracy);
         private static class Cache_PausesLocationUpdatesAutomatically { internal static nint Value; }
         public bool PausesLocationUpdatesAutomatically() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PausesLocationUpdatesAutomatically.Value, Native.Library, "pausesLocationUpdatesAutomatically"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PausesLocationUpdatesAutomatically.Value, Native.Library, "pausesLocationUpdatesAutomatically"u8));
         private static class Cache_SetPausesLocationUpdatesAutomatically { internal static nint Value; }
         public void SetPausesLocationUpdatesAutomatically(bool arg_pausesLocationUpdatesAutomatically) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPausesLocationUpdatesAutomatically.Value, Native.Library, "setPausesLocationUpdatesAutomatically:"u8), arg_pausesLocationUpdatesAutomatically);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPausesLocationUpdatesAutomatically.Value, Native.Library, "setPausesLocationUpdatesAutomatically:"u8), arg_pausesLocationUpdatesAutomatically);
         private static class Cache_AllowsBackgroundLocationUpdates { internal static nint Value; }
         public bool AllowsBackgroundLocationUpdates() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsBackgroundLocationUpdates.Value, Native.Library, "allowsBackgroundLocationUpdates"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsBackgroundLocationUpdates.Value, Native.Library, "allowsBackgroundLocationUpdates"u8));
         private static class Cache_SetAllowsBackgroundLocationUpdates { internal static nint Value; }
         public void SetAllowsBackgroundLocationUpdates(bool arg_allowsBackgroundLocationUpdates) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsBackgroundLocationUpdates.Value, Native.Library, "setAllowsBackgroundLocationUpdates:"u8), arg_allowsBackgroundLocationUpdates);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsBackgroundLocationUpdates.Value, Native.Library, "setAllowsBackgroundLocationUpdates:"u8), arg_allowsBackgroundLocationUpdates);
         private static class Cache_Location { internal static nint Value; }
         public _LocationEssentials.CLLocation Location() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
+            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_InstanceHeadingAvailable { internal static nint Value; }
         public bool InstanceHeadingAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceHeadingAvailable.Value, Native.Library, "headingAvailable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_InstanceHeadingAvailable.Value, Native.Library, "headingAvailable"u8));
         private static class Cache_HeadingFilter { internal static nint Value; }
         public double HeadingFilter() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeadingFilter.Value, Native.Library, "headingFilter"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_HeadingFilter.Value, Native.Library, "headingFilter"u8));
         private static class Cache_SetHeadingFilter { internal static nint Value; }
         public void SetHeadingFilter(double arg_headingFilter) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHeadingFilter.Value, Native.Library, "setHeadingFilter:"u8), arg_headingFilter);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetHeadingFilter.Value, Native.Library, "setHeadingFilter:"u8), arg_headingFilter);
         private static class Cache_HeadingOrientation { internal static nint Value; }
         public CoreLocation.CLDeviceOrientation HeadingOrientation() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLDeviceOrientation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeadingOrientation.Value, Native.Library, "headingOrientation"u8));
+            (CoreLocation.CLDeviceOrientation)PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_HeadingOrientation.Value, Native.Library, "headingOrientation"u8));
         private static class Cache_SetHeadingOrientation { internal static nint Value; }
         public void SetHeadingOrientation(CoreLocation.CLDeviceOrientation arg_headingOrientation) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLDeviceOrientation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHeadingOrientation.Value, Native.Library, "setHeadingOrientation:"u8), arg_headingOrientation);
+            PommeAppKitDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetHeadingOrientation.Value, Native.Library, "setHeadingOrientation:"u8), (int)arg_headingOrientation);
         private static class Cache_Heading { internal static nint Value; }
         public CoreLocation.CLHeading Heading() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLHeading>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Heading.Value, Native.Library, "heading"u8));
+            new CoreLocation.CLHeading(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Heading.Value, Native.Library, "heading"u8)));
         private static class Cache_MaximumRegionMonitoringDistance { internal static nint Value; }
         public double MaximumRegionMonitoringDistance() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumRegionMonitoringDistance.Value, Native.Library, "maximumRegionMonitoringDistance"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MaximumRegionMonitoringDistance.Value, Native.Library, "maximumRegionMonitoringDistance"u8));
         private static class Cache_MonitoredRegions { internal static nint Value; }
         public Foundation.NSSet MonitoredRegions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MonitoredRegions.Value, Native.Library, "monitoredRegions"u8));
+            new Foundation.NSSet(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MonitoredRegions.Value, Native.Library, "monitoredRegions"u8)));
         private static class Cache_RangedRegions { internal static nint Value; }
         public Foundation.NSSet RangedRegions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RangedRegions.Value, Native.Library, "rangedRegions"u8));
+            new Foundation.NSSet(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RangedRegions.Value, Native.Library, "rangedRegions"u8)));
         private static class Cache_RangedBeaconConstraints { internal static nint Value; }
         public Foundation.NSSet RangedBeaconConstraints() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RangedBeaconConstraints.Value, Native.Library, "rangedBeaconConstraints"u8));
+            new Foundation.NSSet(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RangedBeaconConstraints.Value, Native.Library, "rangedBeaconConstraints"u8)));
         private static class Cache_StartMonitoringVisits { internal static nint Value; }
         public void StartMonitoringVisits() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringVisits.Value, Native.Library, "startMonitoringVisits"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringVisits.Value, Native.Library, "startMonitoringVisits"u8));
         private static class Cache_StopMonitoringVisits { internal static nint Value; }
         public void StopMonitoringVisits() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringVisits.Value, Native.Library, "stopMonitoringVisits"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringVisits.Value, Native.Library, "stopMonitoringVisits"u8));
     }
     public readonly partial struct CLLocationManagerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -628,102 +628,102 @@ public static unsafe partial class CoreLocation
         public bool CanInvoke_LocationManagerDidUpdateToLocationFromLocation() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateToLocationFromLocation.Value, Native.Library, "locationManager:didUpdateToLocation:fromLocation:"u8)));
         public void LocationManagerDidUpdateToLocationFromLocation(CoreLocation.CLLocationManager arg_manager, _LocationEssentials.CLLocation arg_newLocation, _LocationEssentials.CLLocation arg_oldLocation) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, _LocationEssentials.CLLocation, _LocationEssentials.CLLocation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateToLocationFromLocation.Value, Native.Library, "locationManager:didUpdateToLocation:fromLocation:"u8), arg_manager, arg_newLocation, arg_oldLocation);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateToLocationFromLocation.Value, Native.Library, "locationManager:didUpdateToLocation:fromLocation:"u8), arg_manager.Handle, arg_newLocation.Handle, arg_oldLocation.Handle);
         private static class Cache_LocationManagerDidUpdateLocations { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidUpdateLocations() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateLocations.Value, Native.Library, "locationManager:didUpdateLocations:"u8)));
         public void LocationManagerDidUpdateLocations(CoreLocation.CLLocationManager arg_manager, Foundation.NSArray arg_locations) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateLocations.Value, Native.Library, "locationManager:didUpdateLocations:"u8), arg_manager, arg_locations);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateLocations.Value, Native.Library, "locationManager:didUpdateLocations:"u8), arg_manager.Handle, arg_locations.Handle);
         private static class Cache_LocationManagerDidUpdateHeading { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidUpdateHeading() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateHeading.Value, Native.Library, "locationManager:didUpdateHeading:"u8)));
         public void LocationManagerDidUpdateHeading(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLHeading arg_newHeading) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLHeading, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateHeading.Value, Native.Library, "locationManager:didUpdateHeading:"u8), arg_manager, arg_newHeading);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateHeading.Value, Native.Library, "locationManager:didUpdateHeading:"u8), arg_manager.Handle, arg_newHeading.Handle);
         private static class Cache_LocationManagerShouldDisplayHeadingCalibration { internal static nint Value; }
         public bool CanInvoke_LocationManagerShouldDisplayHeadingCalibration() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerShouldDisplayHeadingCalibration.Value, Native.Library, "locationManagerShouldDisplayHeadingCalibration:"u8)));
         public bool LocationManagerShouldDisplayHeadingCalibration(CoreLocation.CLLocationManager arg_manager) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerShouldDisplayHeadingCalibration.Value, Native.Library, "locationManagerShouldDisplayHeadingCalibration:"u8), arg_manager);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerShouldDisplayHeadingCalibration.Value, Native.Library, "locationManagerShouldDisplayHeadingCalibration:"u8), arg_manager.Handle);
         private static class Cache_LocationManagerDidDetermineStateForRegion { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidDetermineStateForRegion() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidDetermineStateForRegion.Value, Native.Library, "locationManager:didDetermineState:forRegion:"u8)));
         public void LocationManagerDidDetermineStateForRegion(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegionState arg_state, CoreLocation.CLRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegionState, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidDetermineStateForRegion.Value, Native.Library, "locationManager:didDetermineState:forRegion:"u8), arg_manager, arg_state, arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidDetermineStateForRegion.Value, Native.Library, "locationManager:didDetermineState:forRegion:"u8), arg_manager.Handle, (long)arg_state, arg_region.Handle);
         private static class Cache_LocationManagerDidRangeBeaconsInRegion { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidRangeBeaconsInRegion() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsInRegion.Value, Native.Library, "locationManager:didRangeBeacons:inRegion:"u8)));
         public void LocationManagerDidRangeBeaconsInRegion(CoreLocation.CLLocationManager arg_manager, Foundation.NSArray arg_beacons, CoreLocation.CLBeaconRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSArray, CoreLocation.CLBeaconRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsInRegion.Value, Native.Library, "locationManager:didRangeBeacons:inRegion:"u8), arg_manager, arg_beacons, arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsInRegion.Value, Native.Library, "locationManager:didRangeBeacons:inRegion:"u8), arg_manager.Handle, arg_beacons.Handle, arg_region.Handle);
         private static class Cache_LocationManagerRangingBeaconsDidFailForRegionWithError { internal static nint Value; }
         public bool CanInvoke_LocationManagerRangingBeaconsDidFailForRegionWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerRangingBeaconsDidFailForRegionWithError.Value, Native.Library, "locationManager:rangingBeaconsDidFailForRegion:withError:"u8)));
         public void LocationManagerRangingBeaconsDidFailForRegionWithError(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLBeaconRegion arg_region, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLBeaconRegion, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerRangingBeaconsDidFailForRegionWithError.Value, Native.Library, "locationManager:rangingBeaconsDidFailForRegion:withError:"u8), arg_manager, arg_region, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerRangingBeaconsDidFailForRegionWithError.Value, Native.Library, "locationManager:rangingBeaconsDidFailForRegion:withError:"u8), arg_manager.Handle, arg_region.Handle, arg_error.Handle);
         private static class Cache_LocationManagerDidRangeBeaconsSatisfyingConstraint { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidRangeBeaconsSatisfyingConstraint() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsSatisfyingConstraint.Value, Native.Library, "locationManager:didRangeBeacons:satisfyingConstraint:"u8)));
         public void LocationManagerDidRangeBeaconsSatisfyingConstraint(CoreLocation.CLLocationManager arg_manager, Foundation.NSArray arg_beacons, CoreLocation.CLBeaconIdentityConstraint arg_beaconConstraint) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSArray, CoreLocation.CLBeaconIdentityConstraint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsSatisfyingConstraint.Value, Native.Library, "locationManager:didRangeBeacons:satisfyingConstraint:"u8), arg_manager, arg_beacons, arg_beaconConstraint);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsSatisfyingConstraint.Value, Native.Library, "locationManager:didRangeBeacons:satisfyingConstraint:"u8), arg_manager.Handle, arg_beacons.Handle, arg_beaconConstraint.Handle);
         private static class Cache_LocationManagerDidFailRangingBeaconsForConstraintError { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidFailRangingBeaconsForConstraintError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidFailRangingBeaconsForConstraintError.Value, Native.Library, "locationManager:didFailRangingBeaconsForConstraint:error:"u8)));
         public void LocationManagerDidFailRangingBeaconsForConstraintError(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLBeaconIdentityConstraint arg_beaconConstraint, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLBeaconIdentityConstraint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFailRangingBeaconsForConstraintError.Value, Native.Library, "locationManager:didFailRangingBeaconsForConstraint:error:"u8), arg_manager, arg_beaconConstraint, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFailRangingBeaconsForConstraintError.Value, Native.Library, "locationManager:didFailRangingBeaconsForConstraint:error:"u8), arg_manager.Handle, arg_beaconConstraint.Handle, arg_error.Handle);
         private static class Cache_LocationManagerDidEnterRegion { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidEnterRegion() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidEnterRegion.Value, Native.Library, "locationManager:didEnterRegion:"u8)));
         public void LocationManagerDidEnterRegion(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidEnterRegion.Value, Native.Library, "locationManager:didEnterRegion:"u8), arg_manager, arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidEnterRegion.Value, Native.Library, "locationManager:didEnterRegion:"u8), arg_manager.Handle, arg_region.Handle);
         private static class Cache_LocationManagerDidExitRegion { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidExitRegion() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidExitRegion.Value, Native.Library, "locationManager:didExitRegion:"u8)));
         public void LocationManagerDidExitRegion(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidExitRegion.Value, Native.Library, "locationManager:didExitRegion:"u8), arg_manager, arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidExitRegion.Value, Native.Library, "locationManager:didExitRegion:"u8), arg_manager.Handle, arg_region.Handle);
         private static class Cache_LocationManagerDidFailWithError { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidFailWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidFailWithError.Value, Native.Library, "locationManager:didFailWithError:"u8)));
         public void LocationManagerDidFailWithError(CoreLocation.CLLocationManager arg_manager, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFailWithError.Value, Native.Library, "locationManager:didFailWithError:"u8), arg_manager, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFailWithError.Value, Native.Library, "locationManager:didFailWithError:"u8), arg_manager.Handle, arg_error.Handle);
         private static class Cache_LocationManagerMonitoringDidFailForRegionWithError { internal static nint Value; }
         public bool CanInvoke_LocationManagerMonitoringDidFailForRegionWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerMonitoringDidFailForRegionWithError.Value, Native.Library, "locationManager:monitoringDidFailForRegion:withError:"u8)));
         public void LocationManagerMonitoringDidFailForRegionWithError(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegion arg_region, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegion, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerMonitoringDidFailForRegionWithError.Value, Native.Library, "locationManager:monitoringDidFailForRegion:withError:"u8), arg_manager, arg_region, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerMonitoringDidFailForRegionWithError.Value, Native.Library, "locationManager:monitoringDidFailForRegion:withError:"u8), arg_manager.Handle, arg_region.Handle, arg_error.Handle);
         private static class Cache_LocationManagerDidChangeAuthorizationStatus { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidChangeAuthorizationStatus() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorizationStatus.Value, Native.Library, "locationManager:didChangeAuthorizationStatus:"u8)));
         public void LocationManagerDidChangeAuthorizationStatus(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLAuthorizationStatus arg_status) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLAuthorizationStatus, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorizationStatus.Value, Native.Library, "locationManager:didChangeAuthorizationStatus:"u8), arg_manager, arg_status);
+            PommeAppKitDispatch.msg_nint_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorizationStatus.Value, Native.Library, "locationManager:didChangeAuthorizationStatus:"u8), arg_manager.Handle, (int)arg_status);
         private static class Cache_LocationManagerDidChangeAuthorization { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidChangeAuthorization() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorization.Value, Native.Library, "locationManagerDidChangeAuthorization:"u8)));
         public void LocationManagerDidChangeAuthorization(CoreLocation.CLLocationManager arg_manager) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorization.Value, Native.Library, "locationManagerDidChangeAuthorization:"u8), arg_manager);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorization.Value, Native.Library, "locationManagerDidChangeAuthorization:"u8), arg_manager.Handle);
         private static class Cache_LocationManagerDidStartMonitoringForRegion { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidStartMonitoringForRegion() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidStartMonitoringForRegion.Value, Native.Library, "locationManager:didStartMonitoringForRegion:"u8)));
         public void LocationManagerDidStartMonitoringForRegion(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidStartMonitoringForRegion.Value, Native.Library, "locationManager:didStartMonitoringForRegion:"u8), arg_manager, arg_region);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidStartMonitoringForRegion.Value, Native.Library, "locationManager:didStartMonitoringForRegion:"u8), arg_manager.Handle, arg_region.Handle);
         private static class Cache_LocationManagerDidPauseLocationUpdates { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidPauseLocationUpdates() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidPauseLocationUpdates.Value, Native.Library, "locationManagerDidPauseLocationUpdates:"u8)));
         public void LocationManagerDidPauseLocationUpdates(CoreLocation.CLLocationManager arg_manager) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidPauseLocationUpdates.Value, Native.Library, "locationManagerDidPauseLocationUpdates:"u8), arg_manager);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidPauseLocationUpdates.Value, Native.Library, "locationManagerDidPauseLocationUpdates:"u8), arg_manager.Handle);
         private static class Cache_LocationManagerDidResumeLocationUpdates { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidResumeLocationUpdates() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidResumeLocationUpdates.Value, Native.Library, "locationManagerDidResumeLocationUpdates:"u8)));
         public void LocationManagerDidResumeLocationUpdates(CoreLocation.CLLocationManager arg_manager) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidResumeLocationUpdates.Value, Native.Library, "locationManagerDidResumeLocationUpdates:"u8), arg_manager);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidResumeLocationUpdates.Value, Native.Library, "locationManagerDidResumeLocationUpdates:"u8), arg_manager.Handle);
         private static class Cache_LocationManagerDidFinishDeferredUpdatesWithError { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidFinishDeferredUpdatesWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidFinishDeferredUpdatesWithError.Value, Native.Library, "locationManager:didFinishDeferredUpdatesWithError:"u8)));
         public void LocationManagerDidFinishDeferredUpdatesWithError(CoreLocation.CLLocationManager arg_manager, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFinishDeferredUpdatesWithError.Value, Native.Library, "locationManager:didFinishDeferredUpdatesWithError:"u8), arg_manager, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFinishDeferredUpdatesWithError.Value, Native.Library, "locationManager:didFinishDeferredUpdatesWithError:"u8), arg_manager.Handle, arg_error.Handle);
         private static class Cache_LocationManagerDidVisit { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidVisit() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidVisit.Value, Native.Library, "locationManager:didVisit:"u8)));
         public void LocationManagerDidVisit(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLVisit arg_visit) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLVisit, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidVisit.Value, Native.Library, "locationManager:didVisit:"u8), arg_manager, arg_visit);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidVisit.Value, Native.Library, "locationManager:didVisit:"u8), arg_manager.Handle, arg_visit.Handle);
     }
     public readonly partial struct CLVisit(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -736,16 +736,16 @@ public static unsafe partial class CoreLocation
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ArrivalDate { internal static nint Value; }
         public Foundation.NSDate ArrivalDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArrivalDate.Value, Native.Library, "arrivalDate"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ArrivalDate.Value, Native.Library, "arrivalDate"u8)));
         private static class Cache_DepartureDate { internal static nint Value; }
         public Foundation.NSDate DepartureDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepartureDate.Value, Native.Library, "departureDate"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DepartureDate.Value, Native.Library, "departureDate"u8)));
         private static class Cache_Coordinate { internal static nint Value; }
         public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
+            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_HorizontalAccuracy { internal static nint Value; }
         public double HorizontalAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HorizontalAccuracy.Value, Native.Library, "horizontalAccuracy"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_HorizontalAccuracy.Value, Native.Library, "horizontalAccuracy"u8));
     }
     public readonly partial struct CLPlacemark(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -758,61 +758,61 @@ public static unsafe partial class CoreLocation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithPlacemark { internal static nint Value; }
         public CLPlacemark InitWithPlacemark(CoreLocation.CLPlacemark arg_placemark) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLPlacemark, CLPlacemark>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlacemark.Value, Native.Library, "initWithPlacemark:"u8), arg_placemark);
+            new CLPlacemark(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlacemark.Value, Native.Library, "initWithPlacemark:"u8), arg_placemark.Handle));
         private static class Cache_Location { internal static nint Value; }
         public _LocationEssentials.CLLocation Location() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
+            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_Region { internal static nint Value; }
         public CoreLocation.CLRegion Region() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Region.Value, Native.Library, "region"u8));
+            new CoreLocation.CLRegion(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Region.Value, Native.Library, "region"u8)));
         private static class Cache_TimeZone { internal static nint Value; }
         public Foundation.NSTimeZone TimeZone() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSTimeZone>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeZone.Value, Native.Library, "timeZone"u8));
+            new Foundation.NSTimeZone(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeZone.Value, Native.Library, "timeZone"u8)));
         private static class Cache_AddressDictionary { internal static nint Value; }
         public Foundation.NSDictionary AddressDictionary() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddressDictionary.Value, Native.Library, "addressDictionary"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AddressDictionary.Value, Native.Library, "addressDictionary"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Thoroughfare { internal static nint Value; }
         public Foundation.NSString Thoroughfare() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Thoroughfare.Value, Native.Library, "thoroughfare"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Thoroughfare.Value, Native.Library, "thoroughfare"u8)));
         private static class Cache_SubThoroughfare { internal static nint Value; }
         public Foundation.NSString SubThoroughfare() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubThoroughfare.Value, Native.Library, "subThoroughfare"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubThoroughfare.Value, Native.Library, "subThoroughfare"u8)));
         private static class Cache_Locality { internal static nint Value; }
         public Foundation.NSString Locality() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Locality.Value, Native.Library, "locality"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Locality.Value, Native.Library, "locality"u8)));
         private static class Cache_SubLocality { internal static nint Value; }
         public Foundation.NSString SubLocality() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubLocality.Value, Native.Library, "subLocality"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubLocality.Value, Native.Library, "subLocality"u8)));
         private static class Cache_AdministrativeArea { internal static nint Value; }
         public Foundation.NSString AdministrativeArea() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdministrativeArea.Value, Native.Library, "administrativeArea"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdministrativeArea.Value, Native.Library, "administrativeArea"u8)));
         private static class Cache_SubAdministrativeArea { internal static nint Value; }
         public Foundation.NSString SubAdministrativeArea() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubAdministrativeArea.Value, Native.Library, "subAdministrativeArea"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubAdministrativeArea.Value, Native.Library, "subAdministrativeArea"u8)));
         private static class Cache_PostalCode { internal static nint Value; }
         public Foundation.NSString PostalCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PostalCode.Value, Native.Library, "postalCode"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PostalCode.Value, Native.Library, "postalCode"u8)));
         private static class Cache_ISOcountryCode { internal static nint Value; }
         public Foundation.NSString ISOcountryCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ISOcountryCode.Value, Native.Library, "ISOcountryCode"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ISOcountryCode.Value, Native.Library, "ISOcountryCode"u8)));
         private static class Cache_Country { internal static nint Value; }
         public Foundation.NSString Country() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Country.Value, Native.Library, "country"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Country.Value, Native.Library, "country"u8)));
         private static class Cache_InlandWater { internal static nint Value; }
         public Foundation.NSString InlandWater() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InlandWater.Value, Native.Library, "inlandWater"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InlandWater.Value, Native.Library, "inlandWater"u8)));
         private static class Cache_Ocean { internal static nint Value; }
         public Foundation.NSString Ocean() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ocean.Value, Native.Library, "ocean"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ocean.Value, Native.Library, "ocean"u8)));
         private static class Cache_AreasOfInterest { internal static nint Value; }
         public Foundation.NSArray AreasOfInterest() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AreasOfInterest.Value, Native.Library, "areasOfInterest"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AreasOfInterest.Value, Native.Library, "areasOfInterest"u8)));
         private static class Cache_PostalAddress { internal static nint Value; }
         public Contacts.CNPostalAddress PostalAddress() =>
-            ((delegate* unmanaged<nint, nint, Contacts.CNPostalAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PostalAddress.Value, Native.Library, "postalAddress"u8));
+            new Contacts.CNPostalAddress(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PostalAddress.Value, Native.Library, "postalAddress"u8)));
     }
     public readonly partial struct CLGeocoder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -823,34 +823,34 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReverseGeocodeLocationCompletionHandler { internal static nint Value; }
         public void ReverseGeocodeLocationCompletionHandler(_LocationEssentials.CLLocation arg_location, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReverseGeocodeLocationCompletionHandler.Value, Native.Library, "reverseGeocodeLocation:completionHandler:"u8), arg_location, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReverseGeocodeLocationCompletionHandler.Value, Native.Library, "reverseGeocodeLocation:completionHandler:"u8), arg_location.Handle, arg_completionHandler);
         private static class Cache_ReverseGeocodeLocationPreferredLocaleCompletionHandler { internal static nint Value; }
         public void ReverseGeocodeLocationPreferredLocaleCompletionHandler(_LocationEssentials.CLLocation arg_location, Foundation.NSLocale arg_locale, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation, Foundation.NSLocale, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReverseGeocodeLocationPreferredLocaleCompletionHandler.Value, Native.Library, "reverseGeocodeLocation:preferredLocale:completionHandler:"u8), arg_location, arg_locale, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReverseGeocodeLocationPreferredLocaleCompletionHandler.Value, Native.Library, "reverseGeocodeLocation:preferredLocale:completionHandler:"u8), arg_location.Handle, arg_locale.Handle, arg_completionHandler);
         private static class Cache_GeocodeAddressDictionaryCompletionHandler { internal static nint Value; }
         public void GeocodeAddressDictionaryCompletionHandler(Foundation.NSDictionary arg_addressDictionary, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressDictionaryCompletionHandler.Value, Native.Library, "geocodeAddressDictionary:completionHandler:"u8), arg_addressDictionary, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressDictionaryCompletionHandler.Value, Native.Library, "geocodeAddressDictionary:completionHandler:"u8), arg_addressDictionary.Handle, arg_completionHandler);
         private static class Cache_GeocodeAddressStringInRegionCompletionHandler { internal static nint Value; }
         public void GeocodeAddressStringInRegionCompletionHandler(Foundation.NSString arg_addressString, CoreLocation.CLRegion arg_region, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreLocation.CLRegion, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringInRegionCompletionHandler.Value, Native.Library, "geocodeAddressString:inRegion:completionHandler:"u8), arg_addressString, arg_region, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringInRegionCompletionHandler.Value, Native.Library, "geocodeAddressString:inRegion:completionHandler:"u8), arg_addressString.Handle, arg_region.Handle, arg_completionHandler);
         private static class Cache_GeocodeAddressStringInRegionPreferredLocaleCompletionHandler { internal static nint Value; }
         public void GeocodeAddressStringInRegionPreferredLocaleCompletionHandler(Foundation.NSString arg_addressString, CoreLocation.CLRegion arg_region, Foundation.NSLocale arg_locale, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreLocation.CLRegion, Foundation.NSLocale, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringInRegionPreferredLocaleCompletionHandler.Value, Native.Library, "geocodeAddressString:inRegion:preferredLocale:completionHandler:"u8), arg_addressString, arg_region, arg_locale, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringInRegionPreferredLocaleCompletionHandler.Value, Native.Library, "geocodeAddressString:inRegion:preferredLocale:completionHandler:"u8), arg_addressString.Handle, arg_region.Handle, arg_locale.Handle, arg_completionHandler);
         private static class Cache_GeocodeAddressStringCompletionHandler { internal static nint Value; }
         public void GeocodeAddressStringCompletionHandler(Foundation.NSString arg_addressString, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringCompletionHandler.Value, Native.Library, "geocodeAddressString:completionHandler:"u8), arg_addressString, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringCompletionHandler.Value, Native.Library, "geocodeAddressString:completionHandler:"u8), arg_addressString.Handle, arg_completionHandler);
         private static class Cache_CancelGeocode { internal static nint Value; }
         public void CancelGeocode() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelGeocode.Value, Native.Library, "cancelGeocode"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelGeocode.Value, Native.Library, "cancelGeocode"u8));
         private static class Cache_IsGeocoding { internal static nint Value; }
         public bool IsGeocoding() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGeocoding.Value, Native.Library, "isGeocoding"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsGeocoding.Value, Native.Library, "isGeocoding"u8));
         private static class Cache_GeocodePostalAddressCompletionHandler { internal static nint Value; }
         public void GeocodePostalAddressCompletionHandler(Contacts.CNPostalAddress arg_postalAddress, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Contacts.CNPostalAddress, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodePostalAddressCompletionHandler.Value, Native.Library, "geocodePostalAddress:completionHandler:"u8), arg_postalAddress, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GeocodePostalAddressCompletionHandler.Value, Native.Library, "geocodePostalAddress:completionHandler:"u8), arg_postalAddress.Handle, arg_completionHandler);
         private static class Cache_GeocodePostalAddressPreferredLocaleCompletionHandler { internal static nint Value; }
         public void GeocodePostalAddressPreferredLocaleCompletionHandler(Contacts.CNPostalAddress arg_postalAddress, Foundation.NSLocale arg_locale, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Contacts.CNPostalAddress, Foundation.NSLocale, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodePostalAddressPreferredLocaleCompletionHandler.Value, Native.Library, "geocodePostalAddress:preferredLocale:completionHandler:"u8), arg_postalAddress, arg_locale, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GeocodePostalAddressPreferredLocaleCompletionHandler.Value, Native.Library, "geocodePostalAddress:preferredLocale:completionHandler:"u8), arg_postalAddress.Handle, arg_locale.Handle, arg_completionHandler);
     }
     public readonly partial struct CLLocationPushServiceExtensionProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -861,12 +861,12 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidReceiveLocationPushPayloadCompletion { internal static nint Value; }
         public void DidReceiveLocationPushPayloadCompletion(Foundation.NSDictionary arg_payload, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveLocationPushPayloadCompletion.Value, Native.Library, "didReceiveLocationPushPayload:completion:"u8), arg_payload, arg_completion);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveLocationPushPayloadCompletion.Value, Native.Library, "didReceiveLocationPushPayload:completion:"u8), arg_payload.Handle, arg_completion);
         private static class Cache_ServiceExtensionWillTerminate { internal static nint Value; }
         public bool CanInvoke_ServiceExtensionWillTerminate() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ServiceExtensionWillTerminate.Value, Native.Library, "serviceExtensionWillTerminate"u8)));
         public void ServiceExtensionWillTerminate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceExtensionWillTerminate.Value, Native.Library, "serviceExtensionWillTerminate"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ServiceExtensionWillTerminate.Value, Native.Library, "serviceExtensionWillTerminate"u8));
     }
     public readonly partial struct CLBackgroundActivitySessionDiagnostic(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -877,22 +877,22 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AuthorizationDenied { internal static nint Value; }
         public bool AuthorizationDenied() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDenied.Value, Native.Library, "authorizationDenied"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDenied.Value, Native.Library, "authorizationDenied"u8));
         private static class Cache_AuthorizationDeniedGlobally { internal static nint Value; }
         public bool AuthorizationDeniedGlobally() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDeniedGlobally.Value, Native.Library, "authorizationDeniedGlobally"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDeniedGlobally.Value, Native.Library, "authorizationDeniedGlobally"u8));
         private static class Cache_AuthorizationRestricted { internal static nint Value; }
         public bool AuthorizationRestricted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRestricted.Value, Native.Library, "authorizationRestricted"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRestricted.Value, Native.Library, "authorizationRestricted"u8));
         private static class Cache_InsufficientlyInUse { internal static nint Value; }
         public bool InsufficientlyInUse() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsufficientlyInUse.Value, Native.Library, "insufficientlyInUse"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_InsufficientlyInUse.Value, Native.Library, "insufficientlyInUse"u8));
         private static class Cache_ServiceSessionRequired { internal static nint Value; }
         public bool ServiceSessionRequired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceSessionRequired.Value, Native.Library, "serviceSessionRequired"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ServiceSessionRequired.Value, Native.Library, "serviceSessionRequired"u8));
         private static class Cache_AuthorizationRequestInProgress { internal static nint Value; }
         public bool AuthorizationRequestInProgress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequestInProgress.Value, Native.Library, "authorizationRequestInProgress"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequestInProgress.Value, Native.Library, "authorizationRequestInProgress"u8));
     }
     public readonly partial struct CLBackgroundActivitySession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -911,28 +911,28 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AuthorizationDenied { internal static nint Value; }
         public bool AuthorizationDenied() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDenied.Value, Native.Library, "authorizationDenied"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDenied.Value, Native.Library, "authorizationDenied"u8));
         private static class Cache_AuthorizationDeniedGlobally { internal static nint Value; }
         public bool AuthorizationDeniedGlobally() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDeniedGlobally.Value, Native.Library, "authorizationDeniedGlobally"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationDeniedGlobally.Value, Native.Library, "authorizationDeniedGlobally"u8));
         private static class Cache_AuthorizationRestricted { internal static nint Value; }
         public bool AuthorizationRestricted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRestricted.Value, Native.Library, "authorizationRestricted"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRestricted.Value, Native.Library, "authorizationRestricted"u8));
         private static class Cache_InsufficientlyInUse { internal static nint Value; }
         public bool InsufficientlyInUse() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsufficientlyInUse.Value, Native.Library, "insufficientlyInUse"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_InsufficientlyInUse.Value, Native.Library, "insufficientlyInUse"u8));
         private static class Cache_ServiceSessionRequired { internal static nint Value; }
         public bool ServiceSessionRequired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceSessionRequired.Value, Native.Library, "serviceSessionRequired"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ServiceSessionRequired.Value, Native.Library, "serviceSessionRequired"u8));
         private static class Cache_FullAccuracyDenied { internal static nint Value; }
         public bool FullAccuracyDenied() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FullAccuracyDenied.Value, Native.Library, "fullAccuracyDenied"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FullAccuracyDenied.Value, Native.Library, "fullAccuracyDenied"u8));
         private static class Cache_AlwaysAuthorizationDenied { internal static nint Value; }
         public bool AlwaysAuthorizationDenied() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlwaysAuthorizationDenied.Value, Native.Library, "alwaysAuthorizationDenied"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AlwaysAuthorizationDenied.Value, Native.Library, "alwaysAuthorizationDenied"u8));
         private static class Cache_AuthorizationRequestInProgress { internal static nint Value; }
         public bool AuthorizationRequestInProgress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequestInProgress.Value, Native.Library, "authorizationRequestInProgress"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequestInProgress.Value, Native.Library, "authorizationRequestInProgress"u8));
     }
     public readonly partial struct CLServiceSession(nint handle) : ObjCRuntime.IObjCObject
     {

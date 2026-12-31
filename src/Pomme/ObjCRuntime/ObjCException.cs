@@ -62,12 +62,17 @@ public sealed unsafe class ObjCException : Exception
     private static extern void Free(nint error);
 
     [DoesNotReturn]
+    internal static void ThrowMessage(nint error, nint selector) => Throw(error, null, selector);
+
+    [DoesNotReturn]
     [MethodImpl(MethodImplOptions.NoInlining)]
-    internal static void Throw(nint error, string operation)
+    internal static void Throw(nint error, string? operation, nint selector = 0)
     {
         ObjCException exception;
         try
         {
+            // Resolve the selector spelling only on failure, inside the snapshot's lifetime.
+            operation ??= Marshal.PtrToStringUTF8((nint)ObjCRuntime.sel_getName(new(selector))) ?? "objc_msgSend";
             var snapshot = (Snapshot*)error;
             exception = new ObjCException(operation, snapshot->Name.Copy() ?? "NSException",
                 snapshot->Reason.Copy() ?? "Native exception details unavailable.", snapshot->Stack.Copy());

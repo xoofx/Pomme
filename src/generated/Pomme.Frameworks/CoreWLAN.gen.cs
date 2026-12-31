@@ -17,43 +17,43 @@ public static unsafe partial class CoreWLAN
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_IsEqualToNetwork { internal static nint Value; }
         public bool IsEqualToNetwork(CoreWLAN.CWNetwork arg_network) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWNetwork, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToNetwork.Value, Native.Library, "isEqualToNetwork:"u8), arg_network);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToNetwork.Value, Native.Library, "isEqualToNetwork:"u8), arg_network.Handle);
         private static class Cache_SupportsSecurity { internal static nint Value; }
         public bool SupportsSecurity(CoreWLAN.CWSecurity arg_security) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWSecurity, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsSecurity.Value, Native.Library, "supportsSecurity:"u8), arg_security);
+            PommeFrameworksDispatch.msg_nint_nint_long_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsSecurity.Value, Native.Library, "supportsSecurity:"u8), (long)arg_security);
         private static class Cache_SupportsPHYMode { internal static nint Value; }
         public bool SupportsPHYMode(CoreWLAN.CWPHYMode arg_phyMode) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWPHYMode, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsPHYMode.Value, Native.Library, "supportsPHYMode:"u8), arg_phyMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsPHYMode.Value, Native.Library, "supportsPHYMode:"u8), (long)arg_phyMode);
         private static class Cache_Ssid { internal static nint Value; }
         public Foundation.NSString Ssid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ssid.Value, Native.Library, "ssid"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ssid.Value, Native.Library, "ssid"u8)));
         private static class Cache_SsidData { internal static nint Value; }
         public Foundation.NSData SsidData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SsidData.Value, Native.Library, "ssidData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SsidData.Value, Native.Library, "ssidData"u8)));
         private static class Cache_Bssid { internal static nint Value; }
         public Foundation.NSString Bssid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bssid.Value, Native.Library, "bssid"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Bssid.Value, Native.Library, "bssid"u8)));
         private static class Cache_WlanChannel { internal static nint Value; }
         public CoreWLAN.CWChannel WlanChannel() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWChannel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WlanChannel.Value, Native.Library, "wlanChannel"u8));
+            new CoreWLAN.CWChannel(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WlanChannel.Value, Native.Library, "wlanChannel"u8)));
         private static class Cache_RssiValue { internal static nint Value; }
         public nint RssiValue() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RssiValue.Value, Native.Library, "rssiValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RssiValue.Value, Native.Library, "rssiValue"u8));
         private static class Cache_NoiseMeasurement { internal static nint Value; }
         public nint NoiseMeasurement() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NoiseMeasurement.Value, Native.Library, "noiseMeasurement"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NoiseMeasurement.Value, Native.Library, "noiseMeasurement"u8));
         private static class Cache_InformationElementData { internal static nint Value; }
         public Foundation.NSData InformationElementData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InformationElementData.Value, Native.Library, "informationElementData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InformationElementData.Value, Native.Library, "informationElementData"u8)));
         private static class Cache_CountryCode { internal static nint Value; }
         public Foundation.NSString CountryCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountryCode.Value, Native.Library, "countryCode"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CountryCode.Value, Native.Library, "countryCode"u8)));
         private static class Cache_BeaconInterval { internal static nint Value; }
         public nint BeaconInterval() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeaconInterval.Value, Native.Library, "beaconInterval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BeaconInterval.Value, Native.Library, "beaconInterval"u8));
         private static class Cache_Ibss { internal static nint Value; }
         public bool Ibss() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ibss.Value, Native.Library, "ibss"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Ibss.Value, Native.Library, "ibss"u8));
     }
     public readonly partial struct CWChannel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -66,16 +66,16 @@ public static unsafe partial class CoreWLAN
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_IsEqualToChannel { internal static nint Value; }
         public bool IsEqualToChannel(CoreWLAN.CWChannel arg_channel) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWChannel, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToChannel.Value, Native.Library, "isEqualToChannel:"u8), arg_channel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToChannel.Value, Native.Library, "isEqualToChannel:"u8), arg_channel.Handle);
         private static class Cache_ChannelNumber { internal static nint Value; }
         public nint ChannelNumber() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelNumber.Value, Native.Library, "channelNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChannelNumber.Value, Native.Library, "channelNumber"u8));
         private static class Cache_ChannelWidth { internal static nint Value; }
         public CoreWLAN.CWChannelWidth ChannelWidth() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWChannelWidth>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelWidth.Value, Native.Library, "channelWidth"u8));
+            (CoreWLAN.CWChannelWidth)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ChannelWidth.Value, Native.Library, "channelWidth"u8));
         private static class Cache_ChannelBand { internal static nint Value; }
         public CoreWLAN.CWChannelBand ChannelBand() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWChannelBand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelBand.Value, Native.Library, "channelBand"u8));
+            (CoreWLAN.CWChannelBand)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ChannelBand.Value, Native.Library, "channelBand"u8));
     }
     public readonly partial struct CWInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -86,112 +86,112 @@ public static unsafe partial class CoreWLAN
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PowerOn { internal static nint Value; }
         public bool PowerOn() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PowerOn.Value, Native.Library, "powerOn"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PowerOn.Value, Native.Library, "powerOn"u8));
         private static class Cache_SupportedWLANChannels { internal static nint Value; }
         public Foundation.NSSet SupportedWLANChannels() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedWLANChannels.Value, Native.Library, "supportedWLANChannels"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SupportedWLANChannels.Value, Native.Library, "supportedWLANChannels"u8)));
         private static class Cache_WlanChannel { internal static nint Value; }
         public CoreWLAN.CWChannel WlanChannel() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWChannel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WlanChannel.Value, Native.Library, "wlanChannel"u8));
+            new CoreWLAN.CWChannel(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WlanChannel.Value, Native.Library, "wlanChannel"u8)));
         private static class Cache_ActivePHYMode { internal static nint Value; }
         public CoreWLAN.CWPHYMode ActivePHYMode() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWPHYMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivePHYMode.Value, Native.Library, "activePHYMode"u8));
+            (CoreWLAN.CWPHYMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ActivePHYMode.Value, Native.Library, "activePHYMode"u8));
         private static class Cache_Ssid { internal static nint Value; }
         public Foundation.NSString Ssid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ssid.Value, Native.Library, "ssid"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ssid.Value, Native.Library, "ssid"u8)));
         private static class Cache_SsidData { internal static nint Value; }
         public Foundation.NSData SsidData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SsidData.Value, Native.Library, "ssidData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SsidData.Value, Native.Library, "ssidData"u8)));
         private static class Cache_Bssid { internal static nint Value; }
         public Foundation.NSString Bssid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bssid.Value, Native.Library, "bssid"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Bssid.Value, Native.Library, "bssid"u8)));
         private static class Cache_RssiValue { internal static nint Value; }
         public nint RssiValue() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RssiValue.Value, Native.Library, "rssiValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RssiValue.Value, Native.Library, "rssiValue"u8));
         private static class Cache_NoiseMeasurement { internal static nint Value; }
         public nint NoiseMeasurement() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NoiseMeasurement.Value, Native.Library, "noiseMeasurement"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NoiseMeasurement.Value, Native.Library, "noiseMeasurement"u8));
         private static class Cache_Security { internal static nint Value; }
         public CoreWLAN.CWSecurity Security() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWSecurity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Security.Value, Native.Library, "security"u8));
+            (CoreWLAN.CWSecurity)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Security.Value, Native.Library, "security"u8));
         private static class Cache_TransmitRate { internal static nint Value; }
         public double TransmitRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransmitRate.Value, Native.Library, "transmitRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TransmitRate.Value, Native.Library, "transmitRate"u8));
         private static class Cache_CountryCode { internal static nint Value; }
         public Foundation.NSString CountryCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountryCode.Value, Native.Library, "countryCode"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CountryCode.Value, Native.Library, "countryCode"u8)));
         private static class Cache_InterfaceMode { internal static nint Value; }
         public CoreWLAN.CWInterfaceMode InterfaceMode() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWInterfaceMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceMode.Value, Native.Library, "interfaceMode"u8));
+            (CoreWLAN.CWInterfaceMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_InterfaceMode.Value, Native.Library, "interfaceMode"u8));
         private static class Cache_TransmitPower { internal static nint Value; }
         public nint TransmitPower() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransmitPower.Value, Native.Library, "transmitPower"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TransmitPower.Value, Native.Library, "transmitPower"u8));
         private static class Cache_HardwareAddress { internal static nint Value; }
         public Foundation.NSString HardwareAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HardwareAddress.Value, Native.Library, "hardwareAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HardwareAddress.Value, Native.Library, "hardwareAddress"u8)));
         private static class Cache_ServiceActive { internal static nint Value; }
         public bool ServiceActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceActive.Value, Native.Library, "serviceActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ServiceActive.Value, Native.Library, "serviceActive"u8));
         private static class Cache_CachedScanResults { internal static nint Value; }
         public Foundation.NSSet CachedScanResults() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CachedScanResults.Value, Native.Library, "cachedScanResults"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CachedScanResults.Value, Native.Library, "cachedScanResults"u8)));
         private static class Cache_Configuration { internal static nint Value; }
         public CoreWLAN.CWConfiguration Configuration() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
+            new CoreWLAN.CWConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
         private static class Cache_InterfaceNames { internal static nint Value; }
         public static Foundation.NSSet InterfaceNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InterfaceNames.Value, Native.Library, "interfaceNames"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InterfaceNames.Value, Native.Library, "interfaceNames"u8)));
         private static class Cache_Interface { internal static nint Value; }
         public static CWInterface Interface() =>
-            ((delegate* unmanaged<nint, nint, CWInterface>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8));
+            new CWInterface(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8)));
         private static class Cache_InterfaceWithName { internal static nint Value; }
         public static CWInterface InterfaceWithName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CWInterface>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InterfaceWithName.Value, Native.Library, "interfaceWithName:"u8), arg_name);
+            new CWInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InterfaceWithName.Value, Native.Library, "interfaceWithName:"u8), arg_name.Handle));
         private static class Cache_InitWithInterfaceName { internal static nint Value; }
         public CWInterface InitWithInterfaceName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CWInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_name);
+            new CWInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_name.Handle));
         private static class Cache_SetPowerError { internal static nint Value; }
         public bool SetPowerError(bool arg_power, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPowerError.Value, Native.Library, "setPower:error:"u8), arg_power, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetPowerError.Value, Native.Library, "setPower:error:"u8), arg_power, arg_error);
         private static class Cache_SetWLANChannelError { internal static nint Value; }
         public bool SetWLANChannelError(CoreWLAN.CWChannel arg_channel, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWChannel, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWLANChannelError.Value, Native.Library, "setWLANChannel:error:"u8), arg_channel, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetWLANChannelError.Value, Native.Library, "setWLANChannel:error:"u8), arg_channel.Handle, arg_error);
         private static class Cache_SetPairwiseMasterKeyError { internal static nint Value; }
         public bool SetPairwiseMasterKeyError(Foundation.NSData arg_key, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPairwiseMasterKeyError.Value, Native.Library, "setPairwiseMasterKey:error:"u8), arg_key, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetPairwiseMasterKeyError.Value, Native.Library, "setPairwiseMasterKey:error:"u8), arg_key.Handle, arg_error);
         private static class Cache_SetWEPKeyFlagsIndexError { internal static nint Value; }
         public bool SetWEPKeyFlagsIndexError(Foundation.NSData arg_key, CoreWLAN.CWCipherKeyFlags arg_flags, nint arg_index, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, CoreWLAN.CWCipherKeyFlags, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWEPKeyFlagsIndexError.Value, Native.Library, "setWEPKey:flags:index:error:"u8), arg_key, arg_flags, arg_index, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ulong_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetWEPKeyFlagsIndexError.Value, Native.Library, "setWEPKey:flags:index:error:"u8), arg_key.Handle, (ulong)arg_flags, arg_index, arg_error);
         private static class Cache_ScanForNetworksWithSSIDError { internal static nint Value; }
         public Foundation.NSSet ScanForNetworksWithSSIDError(Foundation.NSData arg_ssid, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScanForNetworksWithSSIDError.Value, Native.Library, "scanForNetworksWithSSID:error:"u8), arg_ssid, arg_error);
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ScanForNetworksWithSSIDError.Value, Native.Library, "scanForNetworksWithSSID:error:"u8), arg_ssid.Handle, arg_error));
         private static class Cache_ScanForNetworksWithSSIDIncludeHiddenError { internal static nint Value; }
         public Foundation.NSSet ScanForNetworksWithSSIDIncludeHiddenError(Foundation.NSData arg_ssid, bool arg_includeHidden, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, bool, Foundation.NSError*, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScanForNetworksWithSSIDIncludeHiddenError.Value, Native.Library, "scanForNetworksWithSSID:includeHidden:error:"u8), arg_ssid, arg_includeHidden, arg_error);
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint_bool_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ScanForNetworksWithSSIDIncludeHiddenError.Value, Native.Library, "scanForNetworksWithSSID:includeHidden:error:"u8), arg_ssid.Handle, arg_includeHidden, arg_error));
         private static class Cache_ScanForNetworksWithNameError { internal static nint Value; }
         public Foundation.NSSet ScanForNetworksWithNameError(Foundation.NSString arg_networkName, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScanForNetworksWithNameError.Value, Native.Library, "scanForNetworksWithName:error:"u8), arg_networkName, arg_error);
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ScanForNetworksWithNameError.Value, Native.Library, "scanForNetworksWithName:error:"u8), arg_networkName.Handle, arg_error));
         private static class Cache_ScanForNetworksWithNameIncludeHiddenError { internal static nint Value; }
         public Foundation.NSSet ScanForNetworksWithNameIncludeHiddenError(Foundation.NSString arg_networkName, bool arg_includeHidden, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, Foundation.NSError*, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScanForNetworksWithNameIncludeHiddenError.Value, Native.Library, "scanForNetworksWithName:includeHidden:error:"u8), arg_networkName, arg_includeHidden, arg_error);
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint_bool_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ScanForNetworksWithNameIncludeHiddenError.Value, Native.Library, "scanForNetworksWithName:includeHidden:error:"u8), arg_networkName.Handle, arg_includeHidden, arg_error));
         private static class Cache_AssociateToNetworkPasswordError { internal static nint Value; }
         public bool AssociateToNetworkPasswordError(CoreWLAN.CWNetwork arg_network, Foundation.NSString arg_password, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWNetwork, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssociateToNetworkPasswordError.Value, Native.Library, "associateToNetwork:password:error:"u8), arg_network, arg_password, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AssociateToNetworkPasswordError.Value, Native.Library, "associateToNetwork:password:error:"u8), arg_network.Handle, arg_password.Handle, arg_error);
         private static class Cache_Disassociate { internal static nint Value; }
         public void Disassociate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Disassociate.Value, Native.Library, "disassociate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Disassociate.Value, Native.Library, "disassociate"u8));
         private static class Cache_AssociateToEnterpriseNetworkIdentityUsernamePasswordError { internal static nint Value; }
         public bool AssociateToEnterpriseNetworkIdentityUsernamePasswordError(CoreWLAN.CWNetwork arg_network, void* arg_identity, Foundation.NSString arg_username, Foundation.NSString arg_password, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWNetwork, void*, Foundation.NSString, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssociateToEnterpriseNetworkIdentityUsernamePasswordError.Value, Native.Library, "associateToEnterpriseNetwork:identity:username:password:error:"u8), arg_network, arg_identity, arg_username, arg_password, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AssociateToEnterpriseNetworkIdentityUsernamePasswordError.Value, Native.Library, "associateToEnterpriseNetwork:identity:username:password:error:"u8), arg_network.Handle, arg_identity, arg_username.Handle, arg_password.Handle, arg_error);
         private static class Cache_StartIBSSModeWithSSIDSecurityChannelPasswordError { internal static nint Value; }
         public bool StartIBSSModeWithSSIDSecurityChannelPasswordError(Foundation.NSData arg_ssidData, CoreWLAN.CWIBSSModeSecurity arg_security, nuint arg_channel, Foundation.NSString arg_password, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, CoreWLAN.CWIBSSModeSecurity, nuint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartIBSSModeWithSSIDSecurityChannelPasswordError.Value, Native.Library, "startIBSSModeWithSSID:security:channel:password:error:"u8), arg_ssidData, arg_security, arg_channel, arg_password, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_nuint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartIBSSModeWithSSIDSecurityChannelPasswordError.Value, Native.Library, "startIBSSModeWithSSID:security:channel:password:error:"u8), arg_ssidData.Handle, (long)arg_security, arg_channel, arg_password.Handle, arg_error);
         private static class Cache_CommitConfigurationAuthorizationError { internal static nint Value; }
         public bool CommitConfigurationAuthorizationError(CoreWLAN.CWConfiguration arg_configuration, SecurityFoundation.SFAuthorization arg_authorization, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWConfiguration, SecurityFoundation.SFAuthorization, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommitConfigurationAuthorizationError.Value, Native.Library, "commitConfiguration:authorization:error:"u8), arg_configuration, arg_authorization, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CommitConfigurationAuthorizationError.Value, Native.Library, "commitConfiguration:authorization:error:"u8), arg_configuration.Handle, arg_authorization.Handle, arg_error);
         private static class Cache_InterfaceName { internal static nint Value; }
         public Foundation.NSString InterfaceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceName.Value, Native.Library, "interfaceName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InterfaceName.Value, Native.Library, "interfaceName"u8)));
     }
     public readonly partial struct CWConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -205,34 +205,34 @@ public static unsafe partial class CoreWLAN
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Configuration { internal static nint Value; }
         public static CWConfiguration Configuration() =>
-            ((delegate* unmanaged<nint, nint, CWConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
+            new CWConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
         private static class Cache_Init { internal static nint Value; }
         public CWConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, CWConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new CWConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public CWConfiguration InitWithConfiguration(CoreWLAN.CWConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWConfiguration, CWConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
+            new CWConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration.Handle));
         private static class Cache_ConfigurationWithConfiguration { internal static nint Value; }
         public static CWConfiguration ConfigurationWithConfiguration(CoreWLAN.CWConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWConfiguration, CWConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfigurationWithConfiguration.Value, Native.Library, "configurationWithConfiguration:"u8), arg_configuration);
+            new CWConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfigurationWithConfiguration.Value, Native.Library, "configurationWithConfiguration:"u8), arg_configuration.Handle));
         private static class Cache_IsEqualToConfiguration { internal static nint Value; }
         public bool IsEqualToConfiguration(CoreWLAN.CWConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWConfiguration, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToConfiguration.Value, Native.Library, "isEqualToConfiguration:"u8), arg_configuration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToConfiguration.Value, Native.Library, "isEqualToConfiguration:"u8), arg_configuration.Handle);
         private static class Cache_NetworkProfiles { internal static nint Value; }
         public Foundation.NSOrderedSet NetworkProfiles() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOrderedSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkProfiles.Value, Native.Library, "networkProfiles"u8));
+            new Foundation.NSOrderedSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkProfiles.Value, Native.Library, "networkProfiles"u8)));
         private static class Cache_RequireAdministratorForAssociation { internal static nint Value; }
         public bool RequireAdministratorForAssociation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForAssociation.Value, Native.Library, "requireAdministratorForAssociation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForAssociation.Value, Native.Library, "requireAdministratorForAssociation"u8));
         private static class Cache_RequireAdministratorForPower { internal static nint Value; }
         public bool RequireAdministratorForPower() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForPower.Value, Native.Library, "requireAdministratorForPower"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForPower.Value, Native.Library, "requireAdministratorForPower"u8));
         private static class Cache_RequireAdministratorForIBSSMode { internal static nint Value; }
         public bool RequireAdministratorForIBSSMode() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForIBSSMode.Value, Native.Library, "requireAdministratorForIBSSMode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForIBSSMode.Value, Native.Library, "requireAdministratorForIBSSMode"u8));
         private static class Cache_RememberJoinedNetworks { internal static nint Value; }
         public bool RememberJoinedNetworks() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RememberJoinedNetworks.Value, Native.Library, "rememberJoinedNetworks"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RememberJoinedNetworks.Value, Native.Library, "rememberJoinedNetworks"u8));
     }
     public readonly partial struct CWNetworkProfile(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -246,28 +246,28 @@ public static unsafe partial class CoreWLAN
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_NetworkProfile { internal static nint Value; }
         public static CWNetworkProfile NetworkProfile() =>
-            ((delegate* unmanaged<nint, nint, CWNetworkProfile>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProfile.Value, Native.Library, "networkProfile"u8));
+            new CWNetworkProfile(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProfile.Value, Native.Library, "networkProfile"u8)));
         private static class Cache_Init { internal static nint Value; }
         public CWNetworkProfile Init() =>
-            ((delegate* unmanaged<nint, nint, CWNetworkProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new CWNetworkProfile(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithNetworkProfile { internal static nint Value; }
         public CWNetworkProfile InitWithNetworkProfile(CoreWLAN.CWNetworkProfile arg_networkProfile) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWNetworkProfile, CWNetworkProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNetworkProfile.Value, Native.Library, "initWithNetworkProfile:"u8), arg_networkProfile);
+            new CWNetworkProfile(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNetworkProfile.Value, Native.Library, "initWithNetworkProfile:"u8), arg_networkProfile.Handle));
         private static class Cache_NetworkProfileWithNetworkProfile { internal static nint Value; }
         public static CWNetworkProfile NetworkProfileWithNetworkProfile(CoreWLAN.CWNetworkProfile arg_networkProfile) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWNetworkProfile, CWNetworkProfile>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProfileWithNetworkProfile.Value, Native.Library, "networkProfileWithNetworkProfile:"u8), arg_networkProfile);
+            new CWNetworkProfile(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProfileWithNetworkProfile.Value, Native.Library, "networkProfileWithNetworkProfile:"u8), arg_networkProfile.Handle));
         private static class Cache_IsEqualToNetworkProfile { internal static nint Value; }
         public bool IsEqualToNetworkProfile(CoreWLAN.CWNetworkProfile arg_networkProfile) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWNetworkProfile, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToNetworkProfile.Value, Native.Library, "isEqualToNetworkProfile:"u8), arg_networkProfile);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToNetworkProfile.Value, Native.Library, "isEqualToNetworkProfile:"u8), arg_networkProfile.Handle);
         private static class Cache_Ssid { internal static nint Value; }
         public Foundation.NSString Ssid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ssid.Value, Native.Library, "ssid"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ssid.Value, Native.Library, "ssid"u8)));
         private static class Cache_SsidData { internal static nint Value; }
         public Foundation.NSData SsidData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SsidData.Value, Native.Library, "ssidData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SsidData.Value, Native.Library, "ssidData"u8)));
         private static class Cache_Security { internal static nint Value; }
         public CoreWLAN.CWSecurity Security() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWSecurity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Security.Value, Native.Library, "security"u8));
+            (CoreWLAN.CWSecurity)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Security.Value, Native.Library, "security"u8));
     }
     public readonly partial struct CWEventDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -279,52 +279,52 @@ public static unsafe partial class CoreWLAN
         public bool CanInvoke_ClientConnectionInterrupted() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ClientConnectionInterrupted.Value, Native.Library, "clientConnectionInterrupted"u8)));
         public void ClientConnectionInterrupted() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientConnectionInterrupted.Value, Native.Library, "clientConnectionInterrupted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientConnectionInterrupted.Value, Native.Library, "clientConnectionInterrupted"u8));
         private static class Cache_ClientConnectionInvalidated { internal static nint Value; }
         public bool CanInvoke_ClientConnectionInvalidated() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ClientConnectionInvalidated.Value, Native.Library, "clientConnectionInvalidated"u8)));
         public void ClientConnectionInvalidated() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientConnectionInvalidated.Value, Native.Library, "clientConnectionInvalidated"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientConnectionInvalidated.Value, Native.Library, "clientConnectionInvalidated"u8));
         private static class Cache_PowerStateDidChangeForWiFiInterfaceWithName { internal static nint Value; }
         public bool CanInvoke_PowerStateDidChangeForWiFiInterfaceWithName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PowerStateDidChangeForWiFiInterfaceWithName.Value, Native.Library, "powerStateDidChangeForWiFiInterfaceWithName:"u8)));
         public void PowerStateDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PowerStateDidChangeForWiFiInterfaceWithName.Value, Native.Library, "powerStateDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PowerStateDidChangeForWiFiInterfaceWithName.Value, Native.Library, "powerStateDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName.Handle);
         private static class Cache_SsidDidChangeForWiFiInterfaceWithName { internal static nint Value; }
         public bool CanInvoke_SsidDidChangeForWiFiInterfaceWithName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SsidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "ssidDidChangeForWiFiInterfaceWithName:"u8)));
         public void SsidDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SsidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "ssidDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SsidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "ssidDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName.Handle);
         private static class Cache_BssidDidChangeForWiFiInterfaceWithName { internal static nint Value; }
         public bool CanInvoke_BssidDidChangeForWiFiInterfaceWithName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BssidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "bssidDidChangeForWiFiInterfaceWithName:"u8)));
         public void BssidDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BssidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "bssidDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BssidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "bssidDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName.Handle);
         private static class Cache_CountryCodeDidChangeForWiFiInterfaceWithName { internal static nint Value; }
         public bool CanInvoke_CountryCodeDidChangeForWiFiInterfaceWithName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CountryCodeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "countryCodeDidChangeForWiFiInterfaceWithName:"u8)));
         public void CountryCodeDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountryCodeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "countryCodeDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CountryCodeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "countryCodeDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName.Handle);
         private static class Cache_LinkDidChangeForWiFiInterfaceWithName { internal static nint Value; }
         public bool CanInvoke_LinkDidChangeForWiFiInterfaceWithName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LinkDidChangeForWiFiInterfaceWithName.Value, Native.Library, "linkDidChangeForWiFiInterfaceWithName:"u8)));
         public void LinkDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LinkDidChangeForWiFiInterfaceWithName.Value, Native.Library, "linkDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LinkDidChangeForWiFiInterfaceWithName.Value, Native.Library, "linkDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName.Handle);
         private static class Cache_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate { internal static nint Value; }
         public bool CanInvoke_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate.Value, Native.Library, "linkQualityDidChangeForWiFiInterfaceWithName:rssi:transmitRate:"u8)));
         public void LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate(Foundation.NSString arg_interfaceName, nint arg_rssi, double arg_transmitRate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate.Value, Native.Library, "linkQualityDidChangeForWiFiInterfaceWithName:rssi:transmitRate:"u8), arg_interfaceName, arg_rssi, arg_transmitRate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate.Value, Native.Library, "linkQualityDidChangeForWiFiInterfaceWithName:rssi:transmitRate:"u8), arg_interfaceName.Handle, arg_rssi, arg_transmitRate);
         private static class Cache_ModeDidChangeForWiFiInterfaceWithName { internal static nint Value; }
         public bool CanInvoke_ModeDidChangeForWiFiInterfaceWithName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ModeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "modeDidChangeForWiFiInterfaceWithName:"u8)));
         public void ModeDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "modeDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ModeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "modeDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName.Handle);
         private static class Cache_ScanCacheUpdatedForWiFiInterfaceWithName { internal static nint Value; }
         public bool CanInvoke_ScanCacheUpdatedForWiFiInterfaceWithName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScanCacheUpdatedForWiFiInterfaceWithName.Value, Native.Library, "scanCacheUpdatedForWiFiInterfaceWithName:"u8)));
         public void ScanCacheUpdatedForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScanCacheUpdatedForWiFiInterfaceWithName.Value, Native.Library, "scanCacheUpdatedForWiFiInterfaceWithName:"u8), arg_interfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScanCacheUpdatedForWiFiInterfaceWithName.Value, Native.Library, "scanCacheUpdatedForWiFiInterfaceWithName:"u8), arg_interfaceName.Handle);
     }
     public readonly partial struct CWWiFiClient(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -335,40 +335,40 @@ public static unsafe partial class CoreWLAN
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedWiFiClient { internal static nint Value; }
         public static CoreWLAN.CWWiFiClient SharedWiFiClient() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWWiFiClient>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedWiFiClient.Value, Native.Library, "sharedWiFiClient"u8));
+            new CoreWLAN.CWWiFiClient(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedWiFiClient.Value, Native.Library, "sharedWiFiClient"u8)));
         private static class Cache_Init { internal static nint Value; }
         public CWWiFiClient Init() =>
-            ((delegate* unmanaged<nint, nint, CWWiFiClient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new CWWiFiClient(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_Interface { internal static nint Value; }
         public CoreWLAN.CWInterface Interface() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8));
+            new CoreWLAN.CWInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8)));
         private static class Cache_InterfaceNames { internal static nint Value; }
         public Foundation.NSArray InterfaceNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceNames.Value, Native.Library, "interfaceNames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InterfaceNames.Value, Native.Library, "interfaceNames"u8)));
         private static class Cache_ClassInterfaceNames { internal static nint Value; }
         public static Foundation.NSArray ClassInterfaceNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ClassInterfaceNames.Value, Native.Library, "interfaceNames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ClassInterfaceNames.Value, Native.Library, "interfaceNames"u8)));
         private static class Cache_InterfaceWithName { internal static nint Value; }
         public CoreWLAN.CWInterface InterfaceWithName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreWLAN.CWInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceWithName.Value, Native.Library, "interfaceWithName:"u8), arg_interfaceName);
+            new CoreWLAN.CWInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InterfaceWithName.Value, Native.Library, "interfaceWithName:"u8), arg_interfaceName.Handle));
         private static class Cache_Interfaces { internal static nint Value; }
         public Foundation.NSArray Interfaces() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Interfaces.Value, Native.Library, "interfaces"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Interfaces.Value, Native.Library, "interfaces"u8)));
         private static class Cache_StartMonitoringEventWithTypeError { internal static nint Value; }
         public bool StartMonitoringEventWithTypeError(CoreWLAN.CWEventType arg_type, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWEventType, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringEventWithTypeError.Value, Native.Library, "startMonitoringEventWithType:error:"u8), arg_type, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_long_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringEventWithTypeError.Value, Native.Library, "startMonitoringEventWithType:error:"u8), (long)arg_type, arg_error);
         private static class Cache_StopMonitoringEventWithTypeError { internal static nint Value; }
         public bool StopMonitoringEventWithTypeError(CoreWLAN.CWEventType arg_type, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWEventType, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringEventWithTypeError.Value, Native.Library, "stopMonitoringEventWithType:error:"u8), arg_type, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_long_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringEventWithTypeError.Value, Native.Library, "stopMonitoringEventWithType:error:"u8), (long)arg_type, arg_error);
         private static class Cache_StopMonitoringAllEventsAndReturnError { internal static nint Value; }
         public bool StopMonitoringAllEventsAndReturnError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringAllEventsAndReturnError.Value, Native.Library, "stopMonitoringAllEventsAndReturnError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringAllEventsAndReturnError.Value, Native.Library, "stopMonitoringAllEventsAndReturnError:"u8), arg_error);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct CWMutableConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -379,34 +379,34 @@ public static unsafe partial class CoreWLAN
         public CoreWLAN.CWConfiguration AsCWConfiguration => new(Handle);
         private static class Cache_NetworkProfiles { internal static nint Value; }
         public Foundation.NSOrderedSet NetworkProfiles() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOrderedSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkProfiles.Value, Native.Library, "networkProfiles"u8));
+            new Foundation.NSOrderedSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkProfiles.Value, Native.Library, "networkProfiles"u8)));
         private static class Cache_SetNetworkProfiles { internal static nint Value; }
         public void SetNetworkProfiles(Foundation.NSOrderedSet arg_networkProfiles) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOrderedSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkProfiles.Value, Native.Library, "setNetworkProfiles:"u8), arg_networkProfiles);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkProfiles.Value, Native.Library, "setNetworkProfiles:"u8), arg_networkProfiles.Handle);
         private static class Cache_RequireAdministratorForAssociation { internal static nint Value; }
         public bool RequireAdministratorForAssociation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForAssociation.Value, Native.Library, "requireAdministratorForAssociation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForAssociation.Value, Native.Library, "requireAdministratorForAssociation"u8));
         private static class Cache_SetRequireAdministratorForAssociation { internal static nint Value; }
         public void SetRequireAdministratorForAssociation(bool arg_requireAdministratorForAssociation) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequireAdministratorForAssociation.Value, Native.Library, "setRequireAdministratorForAssociation:"u8), arg_requireAdministratorForAssociation);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequireAdministratorForAssociation.Value, Native.Library, "setRequireAdministratorForAssociation:"u8), arg_requireAdministratorForAssociation);
         private static class Cache_RequireAdministratorForPower { internal static nint Value; }
         public bool RequireAdministratorForPower() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForPower.Value, Native.Library, "requireAdministratorForPower"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForPower.Value, Native.Library, "requireAdministratorForPower"u8));
         private static class Cache_SetRequireAdministratorForPower { internal static nint Value; }
         public void SetRequireAdministratorForPower(bool arg_requireAdministratorForPower) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequireAdministratorForPower.Value, Native.Library, "setRequireAdministratorForPower:"u8), arg_requireAdministratorForPower);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequireAdministratorForPower.Value, Native.Library, "setRequireAdministratorForPower:"u8), arg_requireAdministratorForPower);
         private static class Cache_RequireAdministratorForIBSSMode { internal static nint Value; }
         public bool RequireAdministratorForIBSSMode() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForIBSSMode.Value, Native.Library, "requireAdministratorForIBSSMode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequireAdministratorForIBSSMode.Value, Native.Library, "requireAdministratorForIBSSMode"u8));
         private static class Cache_SetRequireAdministratorForIBSSMode { internal static nint Value; }
         public void SetRequireAdministratorForIBSSMode(bool arg_requireAdministratorForIBSSMode) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequireAdministratorForIBSSMode.Value, Native.Library, "setRequireAdministratorForIBSSMode:"u8), arg_requireAdministratorForIBSSMode);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequireAdministratorForIBSSMode.Value, Native.Library, "setRequireAdministratorForIBSSMode:"u8), arg_requireAdministratorForIBSSMode);
         private static class Cache_RememberJoinedNetworks { internal static nint Value; }
         public bool RememberJoinedNetworks() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RememberJoinedNetworks.Value, Native.Library, "rememberJoinedNetworks"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RememberJoinedNetworks.Value, Native.Library, "rememberJoinedNetworks"u8));
         private static class Cache_SetRememberJoinedNetworks { internal static nint Value; }
         public void SetRememberJoinedNetworks(bool arg_rememberJoinedNetworks) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRememberJoinedNetworks.Value, Native.Library, "setRememberJoinedNetworks:"u8), arg_rememberJoinedNetworks);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRememberJoinedNetworks.Value, Native.Library, "setRememberJoinedNetworks:"u8), arg_rememberJoinedNetworks);
     }
     public readonly partial struct CWMutableNetworkProfile(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -417,16 +417,16 @@ public static unsafe partial class CoreWLAN
         public CoreWLAN.CWNetworkProfile AsCWNetworkProfile => new(Handle);
         private static class Cache_SsidData { internal static nint Value; }
         public Foundation.NSData SsidData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SsidData.Value, Native.Library, "ssidData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SsidData.Value, Native.Library, "ssidData"u8)));
         private static class Cache_SetSsidData { internal static nint Value; }
         public void SetSsidData(Foundation.NSData arg_ssidData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSsidData.Value, Native.Library, "setSsidData:"u8), arg_ssidData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSsidData.Value, Native.Library, "setSsidData:"u8), arg_ssidData.Handle);
         private static class Cache_Security { internal static nint Value; }
         public CoreWLAN.CWSecurity Security() =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWSecurity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Security.Value, Native.Library, "security"u8));
+            (CoreWLAN.CWSecurity)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Security.Value, Native.Library, "security"u8));
         private static class Cache_SetSecurity { internal static nint Value; }
         public void SetSecurity(CoreWLAN.CWSecurity arg_security) =>
-            ((delegate* unmanaged<nint, nint, CoreWLAN.CWSecurity, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSecurity.Value, Native.Library, "setSecurity:"u8), arg_security);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetSecurity.Value, Native.Library, "setSecurity:"u8), (long)arg_security);
     }
     public enum CWErr : long
     {
@@ -554,58 +554,58 @@ public static unsafe partial class CoreWLAN
     }
     private static class Cache_CWKeychainFindWiFiPassword { internal static nint Value; }
     public static int CWKeychainFindWiFiPassword(CoreWLAN.CWKeychainDomain arg_domain, Foundation.NSData arg_ssid, Foundation.NSString* arg_password) =>
-        ((delegate* unmanaged<CoreWLAN.CWKeychainDomain, Foundation.NSData, Foundation.NSString*, int>) ObjCRuntime.Export(ref Cache_CWKeychainFindWiFiPassword.Value, Native.Library, "CWKeychainFindWiFiPassword"))(arg_domain, arg_ssid, arg_password);
+        PommeFrameworksDispatch.call_long_nint_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainFindWiFiPassword.Value, Native.Library, "CWKeychainFindWiFiPassword"), (long)arg_domain, arg_ssid.Handle, arg_password, "CWKeychainFindWiFiPassword");
     private static class Cache_CWKeychainSetWiFiPassword { internal static nint Value; }
     public static int CWKeychainSetWiFiPassword(CoreWLAN.CWKeychainDomain arg_domain, Foundation.NSData arg_ssid, Foundation.NSString arg_password) =>
-        ((delegate* unmanaged<CoreWLAN.CWKeychainDomain, Foundation.NSData, Foundation.NSString, int>) ObjCRuntime.Export(ref Cache_CWKeychainSetWiFiPassword.Value, Native.Library, "CWKeychainSetWiFiPassword"))(arg_domain, arg_ssid, arg_password);
+        PommeFrameworksDispatch.call_long_nint_nint_int(ObjCRuntime.Export(ref Cache_CWKeychainSetWiFiPassword.Value, Native.Library, "CWKeychainSetWiFiPassword"), (long)arg_domain, arg_ssid.Handle, arg_password.Handle, "CWKeychainSetWiFiPassword");
     private static class Cache_CWKeychainDeleteWiFiPassword { internal static nint Value; }
     public static int CWKeychainDeleteWiFiPassword(CoreWLAN.CWKeychainDomain arg_domain, Foundation.NSData arg_ssid) =>
-        ((delegate* unmanaged<CoreWLAN.CWKeychainDomain, Foundation.NSData, int>) ObjCRuntime.Export(ref Cache_CWKeychainDeleteWiFiPassword.Value, Native.Library, "CWKeychainDeleteWiFiPassword"))(arg_domain, arg_ssid);
+        PommeFrameworksDispatch.call_long_nint_int(ObjCRuntime.Export(ref Cache_CWKeychainDeleteWiFiPassword.Value, Native.Library, "CWKeychainDeleteWiFiPassword"), (long)arg_domain, arg_ssid.Handle, "CWKeychainDeleteWiFiPassword");
     private static class Cache_CWKeychainFindWiFiEAPUsernameAndPassword { internal static nint Value; }
     public static int CWKeychainFindWiFiEAPUsernameAndPassword(CoreWLAN.CWKeychainDomain arg_domain, Foundation.NSData arg_ssid, Foundation.NSString* arg_username, Foundation.NSString* arg_password) =>
-        ((delegate* unmanaged<CoreWLAN.CWKeychainDomain, Foundation.NSData, Foundation.NSString*, Foundation.NSString*, int>) ObjCRuntime.Export(ref Cache_CWKeychainFindWiFiEAPUsernameAndPassword.Value, Native.Library, "CWKeychainFindWiFiEAPUsernameAndPassword"))(arg_domain, arg_ssid, arg_username, arg_password);
+        PommeFrameworksDispatch.call_long_nint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainFindWiFiEAPUsernameAndPassword.Value, Native.Library, "CWKeychainFindWiFiEAPUsernameAndPassword"), (long)arg_domain, arg_ssid.Handle, arg_username, arg_password, "CWKeychainFindWiFiEAPUsernameAndPassword");
     private static class Cache_CWKeychainSetWiFiEAPUsernameAndPassword { internal static nint Value; }
     public static int CWKeychainSetWiFiEAPUsernameAndPassword(CoreWLAN.CWKeychainDomain arg_domain, Foundation.NSData arg_ssid, Foundation.NSString arg_username, Foundation.NSString arg_password) =>
-        ((delegate* unmanaged<CoreWLAN.CWKeychainDomain, Foundation.NSData, Foundation.NSString, Foundation.NSString, int>) ObjCRuntime.Export(ref Cache_CWKeychainSetWiFiEAPUsernameAndPassword.Value, Native.Library, "CWKeychainSetWiFiEAPUsernameAndPassword"))(arg_domain, arg_ssid, arg_username, arg_password);
+        PommeFrameworksDispatch.call_long_nint_nint_nint_int(ObjCRuntime.Export(ref Cache_CWKeychainSetWiFiEAPUsernameAndPassword.Value, Native.Library, "CWKeychainSetWiFiEAPUsernameAndPassword"), (long)arg_domain, arg_ssid.Handle, arg_username.Handle, arg_password.Handle, "CWKeychainSetWiFiEAPUsernameAndPassword");
     private static class Cache_CWKeychainDeleteWiFiEAPUsernameAndPassword { internal static nint Value; }
     public static int CWKeychainDeleteWiFiEAPUsernameAndPassword(CoreWLAN.CWKeychainDomain arg_domain, Foundation.NSData arg_ssid) =>
-        ((delegate* unmanaged<CoreWLAN.CWKeychainDomain, Foundation.NSData, int>) ObjCRuntime.Export(ref Cache_CWKeychainDeleteWiFiEAPUsernameAndPassword.Value, Native.Library, "CWKeychainDeleteWiFiEAPUsernameAndPassword"))(arg_domain, arg_ssid);
+        PommeFrameworksDispatch.call_long_nint_int(ObjCRuntime.Export(ref Cache_CWKeychainDeleteWiFiEAPUsernameAndPassword.Value, Native.Library, "CWKeychainDeleteWiFiEAPUsernameAndPassword"), (long)arg_domain, arg_ssid.Handle, "CWKeychainDeleteWiFiEAPUsernameAndPassword");
     private static class Cache_CWKeychainCopyWiFiEAPIdentity { internal static nint Value; }
     public static int CWKeychainCopyWiFiEAPIdentity(CoreWLAN.CWKeychainDomain arg_domain, Foundation.NSData arg_ssid, void** arg_identity) =>
-        ((delegate* unmanaged<CoreWLAN.CWKeychainDomain, Foundation.NSData, void**, int>) ObjCRuntime.Export(ref Cache_CWKeychainCopyWiFiEAPIdentity.Value, Native.Library, "CWKeychainCopyWiFiEAPIdentity"))(arg_domain, arg_ssid, arg_identity);
+        PommeFrameworksDispatch.call_long_nint_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyWiFiEAPIdentity.Value, Native.Library, "CWKeychainCopyWiFiEAPIdentity"), (long)arg_domain, arg_ssid.Handle, arg_identity, "CWKeychainCopyWiFiEAPIdentity");
     private static class Cache_CWKeychainSetWiFiEAPIdentity { internal static nint Value; }
     public static int CWKeychainSetWiFiEAPIdentity(CoreWLAN.CWKeychainDomain arg_domain, Foundation.NSData arg_ssid, void* arg_identity) =>
-        ((delegate* unmanaged<CoreWLAN.CWKeychainDomain, Foundation.NSData, void*, int>) ObjCRuntime.Export(ref Cache_CWKeychainSetWiFiEAPIdentity.Value, Native.Library, "CWKeychainSetWiFiEAPIdentity"))(arg_domain, arg_ssid, arg_identity);
+        PommeFrameworksDispatch.call_long_nint_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainSetWiFiEAPIdentity.Value, Native.Library, "CWKeychainSetWiFiEAPIdentity"), (long)arg_domain, arg_ssid.Handle, arg_identity, "CWKeychainSetWiFiEAPIdentity");
     private static class Cache_CWKeychainCopyEAPIdentityList { internal static nint Value; }
     public static int CWKeychainCopyEAPIdentityList(void** arg_list) =>
-        ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPIdentityList.Value, Native.Library, "CWKeychainCopyEAPIdentityList"))(arg_list);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPIdentityList.Value, Native.Library, "CWKeychainCopyEAPIdentityList"), arg_list, "CWKeychainCopyEAPIdentityList");
     private static class Cache_CWKeychainCopyEAPUsernameAndPassword { internal static nint Value; }
     public static int CWKeychainCopyEAPUsernameAndPassword(void* arg_ssidData, void** arg_username, void** arg_password) =>
-        ((delegate* unmanaged<void*, void**, void**, int>) ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPUsernameAndPassword.Value, Native.Library, "CWKeychainCopyEAPUsernameAndPassword"))(arg_ssidData, arg_username, arg_password);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPUsernameAndPassword.Value, Native.Library, "CWKeychainCopyEAPUsernameAndPassword"), arg_ssidData, arg_username, arg_password, "CWKeychainCopyEAPUsernameAndPassword");
     private static class Cache_CWKeychainSetEAPUsernameAndPassword { internal static nint Value; }
     public static int CWKeychainSetEAPUsernameAndPassword(void* arg_ssidData, void* arg_username, void* arg_password) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CWKeychainSetEAPUsernameAndPassword.Value, Native.Library, "CWKeychainSetEAPUsernameAndPassword"))(arg_ssidData, arg_username, arg_password);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainSetEAPUsernameAndPassword.Value, Native.Library, "CWKeychainSetEAPUsernameAndPassword"), arg_ssidData, arg_username, arg_password, "CWKeychainSetEAPUsernameAndPassword");
     private static class Cache_CWKeychainDeleteEAPUsernameAndPassword { internal static nint Value; }
     public static int CWKeychainDeleteEAPUsernameAndPassword(void* arg_ssidData) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CWKeychainDeleteEAPUsernameAndPassword.Value, Native.Library, "CWKeychainDeleteEAPUsernameAndPassword"))(arg_ssidData);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainDeleteEAPUsernameAndPassword.Value, Native.Library, "CWKeychainDeleteEAPUsernameAndPassword"), arg_ssidData, "CWKeychainDeleteEAPUsernameAndPassword");
     private static class Cache_CWKeychainCopyEAPIdentity { internal static nint Value; }
     public static int CWKeychainCopyEAPIdentity(void* arg_ssidData, void** arg_identity) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPIdentity.Value, Native.Library, "CWKeychainCopyEAPIdentity"))(arg_ssidData, arg_identity);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPIdentity.Value, Native.Library, "CWKeychainCopyEAPIdentity"), arg_ssidData, arg_identity, "CWKeychainCopyEAPIdentity");
     private static class Cache_CWKeychainSetEAPIdentity { internal static nint Value; }
     public static int CWKeychainSetEAPIdentity(void* arg_ssidData, void* arg_identity) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_CWKeychainSetEAPIdentity.Value, Native.Library, "CWKeychainSetEAPIdentity"))(arg_ssidData, arg_identity);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainSetEAPIdentity.Value, Native.Library, "CWKeychainSetEAPIdentity"), arg_ssidData, arg_identity, "CWKeychainSetEAPIdentity");
     private static class Cache_CWKeychainSetPassword { internal static nint Value; }
     public static int CWKeychainSetPassword(void* arg_ssidData, void* arg_password) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_CWKeychainSetPassword.Value, Native.Library, "CWKeychainSetPassword"))(arg_ssidData, arg_password);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainSetPassword.Value, Native.Library, "CWKeychainSetPassword"), arg_ssidData, arg_password, "CWKeychainSetPassword");
     private static class Cache_CWKeychainCopyPassword { internal static nint Value; }
     public static int CWKeychainCopyPassword(void* arg_ssidData, void** arg_password) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_CWKeychainCopyPassword.Value, Native.Library, "CWKeychainCopyPassword"))(arg_ssidData, arg_password);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyPassword.Value, Native.Library, "CWKeychainCopyPassword"), arg_ssidData, arg_password, "CWKeychainCopyPassword");
     private static class Cache_CWKeychainDeletePassword { internal static nint Value; }
     public static int CWKeychainDeletePassword(void* arg_ssidData) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CWKeychainDeletePassword.Value, Native.Library, "CWKeychainDeletePassword"))(arg_ssidData);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainDeletePassword.Value, Native.Library, "CWKeychainDeletePassword"), arg_ssidData, "CWKeychainDeletePassword");
     private static class Cache_CWMergeNetworks { internal static nint Value; }
     public static Foundation.NSSet CWMergeNetworks(Foundation.NSSet arg_networks) =>
-        ((delegate* unmanaged<Foundation.NSSet, Foundation.NSSet>) ObjCRuntime.Export(ref Cache_CWMergeNetworks.Value, Native.Library, "CWMergeNetworks"))(arg_networks);
+        new Foundation.NSSet(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_CWMergeNetworks.Value, Native.Library, "CWMergeNetworks"), arg_networks.Handle, "CWMergeNetworks"));
     private static class Cache_CWErrorDomain { internal static nint Value; }
     public static Foundation.NSString CWErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CWErrorDomain.Value, Native.Library, "CWErrorDomain");
     private static class Cache_CWPowerDidChangeNotification { internal static nint Value; }

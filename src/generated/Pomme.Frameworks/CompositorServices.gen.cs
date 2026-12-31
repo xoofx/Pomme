@@ -105,325 +105,325 @@ public static unsafe partial class CompositorServices
     }
     private static class Cache_cp_retain { internal static nint Value; }
     public static void* cp_retain(void* arg_obj) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_retain.Value, Native.Library, "cp_retain"))(arg_obj);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_cp_retain.Value, Native.Library, "cp_retain"), arg_obj, "cp_retain");
     private static class Cache_cp_release { internal static nint Value; }
     public static void cp_release(void* arg_obj) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_cp_release.Value, Native.Library, "cp_release"))(arg_obj);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_cp_release.Value, Native.Library, "cp_release"), arg_obj, "cp_release");
     private static class Cache_cp_time_to_cf_time_interval { internal static nint Value; }
     public static double cp_time_to_cf_time_interval(CompositorServices.cp_time arg_time) =>
-        ((delegate* unmanaged<CompositorServices.cp_time, double>) ObjCRuntime.Export(ref Cache_cp_time_to_cf_time_interval.Value, Native.Library, "cp_time_to_cf_time_interval"))(arg_time);
+        PommeFrameworksDispatch.call_CompositorServices_cp_time_double(ObjCRuntime.Export(ref Cache_cp_time_to_cf_time_interval.Value, Native.Library, "cp_time_to_cf_time_interval"), arg_time, "cp_time_to_cf_time_interval");
     private static class Cache_cp_time_wait_until { internal static nint Value; }
     public static void cp_time_wait_until(CompositorServices.cp_time arg_time) =>
-        ((delegate* unmanaged<CompositorServices.cp_time, void>) ObjCRuntime.Export(ref Cache_cp_time_wait_until.Value, Native.Library, "cp_time_wait_until"))(arg_time);
+        PommeFrameworksDispatch.call_CompositorServices_cp_time_void(ObjCRuntime.Export(ref Cache_cp_time_wait_until.Value, Native.Library, "cp_time_wait_until"), arg_time, "cp_time_wait_until");
     private static class Cache_cp_tracking_area_get_render_value { internal static nint Value; }
     public static ushort cp_tracking_area_get_render_value(void* arg_tracking_area) =>
-        ((delegate* unmanaged<void*, ushort>) ObjCRuntime.Export(ref Cache_cp_tracking_area_get_render_value.Value, Native.Library, "cp_tracking_area_get_render_value"))(arg_tracking_area);
+        PommeFrameworksDispatch.call_ptr_ushort(ObjCRuntime.Export(ref Cache_cp_tracking_area_get_render_value.Value, Native.Library, "cp_tracking_area_get_render_value"), arg_tracking_area, "cp_tracking_area_get_render_value");
     private static class Cache_cp_tracking_area_get_identifier { internal static nint Value; }
     public static ulong cp_tracking_area_get_identifier(void* arg_tracking_area) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_cp_tracking_area_get_identifier.Value, Native.Library, "cp_tracking_area_get_identifier"))(arg_tracking_area);
+        PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_cp_tracking_area_get_identifier.Value, Native.Library, "cp_tracking_area_get_identifier"), arg_tracking_area, "cp_tracking_area_get_identifier");
     private static class Cache_cp_tracking_area_add_automatic_hover_effect { internal static nint Value; }
     public static void* cp_tracking_area_add_automatic_hover_effect(void* arg_tracking_area) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_tracking_area_add_automatic_hover_effect.Value, Native.Library, "cp_tracking_area_add_automatic_hover_effect"))(arg_tracking_area);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_cp_tracking_area_add_automatic_hover_effect.Value, Native.Library, "cp_tracking_area_add_automatic_hover_effect"), arg_tracking_area, "cp_tracking_area_add_automatic_hover_effect");
     private static class Cache_cp_frame_timing_get_optimal_input_time { internal static nint Value; }
     public static CompositorServices.cp_time cp_frame_timing_get_optimal_input_time(void* arg_frame_timing) =>
-        ((delegate* unmanaged<void*, CompositorServices.cp_time>) ObjCRuntime.Export(ref Cache_cp_frame_timing_get_optimal_input_time.Value, Native.Library, "cp_frame_timing_get_optimal_input_time"))(arg_frame_timing);
+        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_optimal_input_time.Value, Native.Library, "cp_frame_timing_get_optimal_input_time"), arg_frame_timing, "cp_frame_timing_get_optimal_input_time");
     private static class Cache_cp_frame_timing_get_rendering_deadline { internal static nint Value; }
     public static CompositorServices.cp_time cp_frame_timing_get_rendering_deadline(void* arg_frame_timing) =>
-        ((delegate* unmanaged<void*, CompositorServices.cp_time>) ObjCRuntime.Export(ref Cache_cp_frame_timing_get_rendering_deadline.Value, Native.Library, "cp_frame_timing_get_rendering_deadline"))(arg_frame_timing);
+        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_rendering_deadline.Value, Native.Library, "cp_frame_timing_get_rendering_deadline"), arg_frame_timing, "cp_frame_timing_get_rendering_deadline");
     private static class Cache_cp_frame_timing_get_presentation_time { internal static nint Value; }
     public static CompositorServices.cp_time cp_frame_timing_get_presentation_time(void* arg_frame_timing) =>
-        ((delegate* unmanaged<void*, CompositorServices.cp_time>) ObjCRuntime.Export(ref Cache_cp_frame_timing_get_presentation_time.Value, Native.Library, "cp_frame_timing_get_presentation_time"))(arg_frame_timing);
+        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_presentation_time.Value, Native.Library, "cp_frame_timing_get_presentation_time"), arg_frame_timing, "cp_frame_timing_get_presentation_time");
     private static class Cache_cp_frame_timing_get_trackable_anchor_time { internal static nint Value; }
     public static CompositorServices.cp_time cp_frame_timing_get_trackable_anchor_time(void* arg_frame_timing) =>
-        ((delegate* unmanaged<void*, CompositorServices.cp_time>) ObjCRuntime.Export(ref Cache_cp_frame_timing_get_trackable_anchor_time.Value, Native.Library, "cp_frame_timing_get_trackable_anchor_time"))(arg_frame_timing);
+        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_trackable_anchor_time.Value, Native.Library, "cp_frame_timing_get_trackable_anchor_time"), arg_frame_timing, "cp_frame_timing_get_trackable_anchor_time");
     private static class Cache_cp_layer_renderer_capabilities_supports_foveation { internal static nint Value; }
     public static bool cp_layer_renderer_capabilities_supports_foveation(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, bool>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supports_foveation.Value, Native.Library, "cp_layer_renderer_capabilities_supports_foveation"))(arg_layer_capabilities);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supports_foveation.Value, Native.Library, "cp_layer_renderer_capabilities_supports_foveation"), arg_layer_capabilities.Handle, "cp_layer_renderer_capabilities_supports_foveation");
     private static class Cache_cp_layer_renderer_capabilities_supported_color_formats_count_with_options { internal static nint Value; }
     public static nuint cp_layer_renderer_capabilities_supported_color_formats_count_with_options(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, CompositorServices.cp_supported_color_formats_options arg_options) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, CompositorServices.cp_supported_color_formats_options, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_color_formats_count_with_options.Value, Native.Library, "cp_layer_renderer_capabilities_supported_color_formats_count_with_options"))(arg_layer_capabilities, arg_options);
+        PommeFrameworksDispatch.call_nint_uint_nuint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_color_formats_count_with_options.Value, Native.Library, "cp_layer_renderer_capabilities_supported_color_formats_count_with_options"), arg_layer_capabilities.Handle, (uint)arg_options, "cp_layer_renderer_capabilities_supported_color_formats_count_with_options");
     private static class Cache_cp_layer_renderer_capabilities_supported_color_format_with_options { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_capabilities_supported_color_format_with_options(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, CompositorServices.cp_supported_color_formats_options arg_options, nuint arg_index) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, CompositorServices.cp_supported_color_formats_options, nuint, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_color_format_with_options.Value, Native.Library, "cp_layer_renderer_capabilities_supported_color_format_with_options"))(arg_layer_capabilities, arg_options, arg_index);
+        (Metal.MTLPixelFormat)PommeFrameworksDispatch.call_nint_uint_nuint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_color_format_with_options.Value, Native.Library, "cp_layer_renderer_capabilities_supported_color_format_with_options"), arg_layer_capabilities.Handle, (uint)arg_options, arg_index, "cp_layer_renderer_capabilities_supported_color_format_with_options");
     private static class Cache_cp_layer_renderer_capabilities_supported_depth_formats_count { internal static nint Value; }
     public static nuint cp_layer_renderer_capabilities_supported_depth_formats_count(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_depth_formats_count.Value, Native.Library, "cp_layer_renderer_capabilities_supported_depth_formats_count"))(arg_layer_capabilities);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_depth_formats_count.Value, Native.Library, "cp_layer_renderer_capabilities_supported_depth_formats_count"), arg_layer_capabilities.Handle, "cp_layer_renderer_capabilities_supported_depth_formats_count");
     private static class Cache_cp_layer_renderer_capabilities_supported_depth_format { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_capabilities_supported_depth_format(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, nuint arg_index) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_depth_format.Value, Native.Library, "cp_layer_renderer_capabilities_supported_depth_format"))(arg_layer_capabilities, arg_index);
+        (Metal.MTLPixelFormat)PommeFrameworksDispatch.call_nint_nuint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_depth_format.Value, Native.Library, "cp_layer_renderer_capabilities_supported_depth_format"), arg_layer_capabilities.Handle, arg_index, "cp_layer_renderer_capabilities_supported_depth_format");
     private static class Cache_cp_layer_renderer_capabilities_supported_tracking_areas_formats_count { internal static nint Value; }
     public static nuint cp_layer_renderer_capabilities_supported_tracking_areas_formats_count(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_tracking_areas_formats_count.Value, Native.Library, "cp_layer_renderer_capabilities_supported_tracking_areas_formats_count"))(arg_layer_capabilities);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_tracking_areas_formats_count.Value, Native.Library, "cp_layer_renderer_capabilities_supported_tracking_areas_formats_count"), arg_layer_capabilities.Handle, "cp_layer_renderer_capabilities_supported_tracking_areas_formats_count");
     private static class Cache_cp_layer_renderer_capabilities_supported_tracking_areas_format { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_capabilities_supported_tracking_areas_format(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, nuint arg_index) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_tracking_areas_format.Value, Native.Library, "cp_layer_renderer_capabilities_supported_tracking_areas_format"))(arg_layer_capabilities, arg_index);
+        (Metal.MTLPixelFormat)PommeFrameworksDispatch.call_nint_nuint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_tracking_areas_format.Value, Native.Library, "cp_layer_renderer_capabilities_supported_tracking_areas_format"), arg_layer_capabilities.Handle, arg_index, "cp_layer_renderer_capabilities_supported_tracking_areas_format");
     private static class Cache_cp_layer_renderer_capabilities_supported_layouts_count { internal static nint Value; }
     public static nuint cp_layer_renderer_capabilities_supported_layouts_count(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, CompositorServices.cp_supported_layouts_options arg_options) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, CompositorServices.cp_supported_layouts_options, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_layouts_count.Value, Native.Library, "cp_layer_renderer_capabilities_supported_layouts_count"))(arg_layer_capabilities, arg_options);
+        PommeFrameworksDispatch.call_nint_uint_nuint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_layouts_count.Value, Native.Library, "cp_layer_renderer_capabilities_supported_layouts_count"), arg_layer_capabilities.Handle, (uint)arg_options, "cp_layer_renderer_capabilities_supported_layouts_count");
     private static class Cache_cp_layer_renderer_capabilities_supported_layout { internal static nint Value; }
     public static CompositorServices.cp_layer_renderer_layout cp_layer_renderer_capabilities_supported_layout(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, CompositorServices.cp_supported_layouts_options arg_options, nuint arg_index) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, CompositorServices.cp_supported_layouts_options, nuint, CompositorServices.cp_layer_renderer_layout>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_layout.Value, Native.Library, "cp_layer_renderer_capabilities_supported_layout"))(arg_layer_capabilities, arg_options, arg_index);
+        (CompositorServices.cp_layer_renderer_layout)PommeFrameworksDispatch.call_nint_uint_nuint_uint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_layout.Value, Native.Library, "cp_layer_renderer_capabilities_supported_layout"), arg_layer_capabilities.Handle, (uint)arg_options, arg_index, "cp_layer_renderer_capabilities_supported_layout");
     private static class Cache_cp_layer_renderer_capabilities_supported_minimum_near_plane_distance { internal static nint Value; }
     public static float cp_layer_renderer_capabilities_supported_minimum_near_plane_distance(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, float>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_minimum_near_plane_distance.Value, Native.Library, "cp_layer_renderer_capabilities_supported_minimum_near_plane_distance"))(arg_layer_capabilities);
+        PommeFrameworksDispatch.call_nint_float(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_minimum_near_plane_distance.Value, Native.Library, "cp_layer_renderer_capabilities_supported_minimum_near_plane_distance"), arg_layer_capabilities.Handle, "cp_layer_renderer_capabilities_supported_minimum_near_plane_distance");
     private static class Cache_cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count { internal static nint Value; }
     public static nuint cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count.Value, Native.Library, "cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count"))(arg_layer_capabilities);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count.Value, Native.Library, "cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count"), arg_layer_capabilities.Handle, "cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count");
     private static class Cache_cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, nuint arg_index) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format.Value, Native.Library, "cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format"))(arg_layer_capabilities, arg_index);
+        (Metal.MTLPixelFormat)PommeFrameworksDispatch.call_nint_nuint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format.Value, Native.Library, "cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format"), arg_layer_capabilities.Handle, arg_index, "cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format");
     private static class Cache_cp_layer_renderer_capabilities_get_default_render_quality { internal static nint Value; }
     public static float cp_layer_renderer_capabilities_get_default_render_quality(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, float>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_get_default_render_quality.Value, Native.Library, "cp_layer_renderer_capabilities_get_default_render_quality"))(arg_layer_capabilities);
+        PommeFrameworksDispatch.call_nint_float(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_get_default_render_quality.Value, Native.Library, "cp_layer_renderer_capabilities_get_default_render_quality"), arg_layer_capabilities.Handle, "cp_layer_renderer_capabilities_get_default_render_quality");
     private static class Cache_cp_layer_renderer_configuration_get_color_format { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_configuration_get_color_format(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_color_format.Value, Native.Library, "cp_layer_renderer_configuration_get_color_format"))(arg_configuration);
+        (Metal.MTLPixelFormat)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_color_format.Value, Native.Library, "cp_layer_renderer_configuration_get_color_format"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_color_format");
     private static class Cache_cp_layer_renderer_configuration_set_color_format { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_color_format(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, Metal.MTLPixelFormat arg_color_format) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLPixelFormat, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_color_format.Value, Native.Library, "cp_layer_renderer_configuration_set_color_format"))(arg_configuration, arg_color_format);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_color_format.Value, Native.Library, "cp_layer_renderer_configuration_set_color_format"), arg_configuration.Handle, (ulong)arg_color_format, "cp_layer_renderer_configuration_set_color_format");
     private static class Cache_cp_layer_renderer_configuration_get_color_usage { internal static nint Value; }
     public static Metal.MTLTextureUsage cp_layer_renderer_configuration_get_color_usage(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLTextureUsage>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_color_usage.Value, Native.Library, "cp_layer_renderer_configuration_get_color_usage"))(arg_configuration);
+        (Metal.MTLTextureUsage)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_color_usage.Value, Native.Library, "cp_layer_renderer_configuration_get_color_usage"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_color_usage");
     private static class Cache_cp_layer_renderer_configuration_set_color_usage { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_color_usage(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, Metal.MTLTextureUsage arg_color_usage) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLTextureUsage, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_color_usage.Value, Native.Library, "cp_layer_renderer_configuration_set_color_usage"))(arg_configuration, arg_color_usage);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_color_usage.Value, Native.Library, "cp_layer_renderer_configuration_set_color_usage"), arg_configuration.Handle, (ulong)arg_color_usage, "cp_layer_renderer_configuration_set_color_usage");
     private static class Cache_cp_layer_renderer_configuration_get_tracking_areas_format { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_configuration_get_tracking_areas_format(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_tracking_areas_format.Value, Native.Library, "cp_layer_renderer_configuration_get_tracking_areas_format"))(arg_configuration);
+        (Metal.MTLPixelFormat)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_tracking_areas_format.Value, Native.Library, "cp_layer_renderer_configuration_get_tracking_areas_format"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_tracking_areas_format");
     private static class Cache_cp_layer_renderer_configuration_set_tracking_areas_format { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_tracking_areas_format(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, Metal.MTLPixelFormat arg_tracking_areas_format) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLPixelFormat, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_tracking_areas_format.Value, Native.Library, "cp_layer_renderer_configuration_set_tracking_areas_format"))(arg_configuration, arg_tracking_areas_format);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_tracking_areas_format.Value, Native.Library, "cp_layer_renderer_configuration_set_tracking_areas_format"), arg_configuration.Handle, (ulong)arg_tracking_areas_format, "cp_layer_renderer_configuration_set_tracking_areas_format");
     private static class Cache_cp_layer_renderer_configuration_get_tracking_areas_usage { internal static nint Value; }
     public static Metal.MTLTextureUsage cp_layer_renderer_configuration_get_tracking_areas_usage(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLTextureUsage>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_tracking_areas_usage.Value, Native.Library, "cp_layer_renderer_configuration_get_tracking_areas_usage"))(arg_configuration);
+        (Metal.MTLTextureUsage)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_tracking_areas_usage.Value, Native.Library, "cp_layer_renderer_configuration_get_tracking_areas_usage"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_tracking_areas_usage");
     private static class Cache_cp_layer_renderer_configuration_set_tracking_areas_usage { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_tracking_areas_usage(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, Metal.MTLTextureUsage arg_tracking_areas_usage) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLTextureUsage, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_tracking_areas_usage.Value, Native.Library, "cp_layer_renderer_configuration_set_tracking_areas_usage"))(arg_configuration, arg_tracking_areas_usage);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_tracking_areas_usage.Value, Native.Library, "cp_layer_renderer_configuration_set_tracking_areas_usage"), arg_configuration.Handle, (ulong)arg_tracking_areas_usage, "cp_layer_renderer_configuration_set_tracking_areas_usage");
     private static class Cache_cp_layer_renderer_configuration_get_depth_format { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_configuration_get_depth_format(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_depth_format.Value, Native.Library, "cp_layer_renderer_configuration_get_depth_format"))(arg_configuration);
+        (Metal.MTLPixelFormat)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_depth_format.Value, Native.Library, "cp_layer_renderer_configuration_get_depth_format"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_depth_format");
     private static class Cache_cp_layer_renderer_configuration_set_depth_format { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_depth_format(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, Metal.MTLPixelFormat arg_depth_format) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLPixelFormat, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_depth_format.Value, Native.Library, "cp_layer_renderer_configuration_set_depth_format"))(arg_configuration, arg_depth_format);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_depth_format.Value, Native.Library, "cp_layer_renderer_configuration_set_depth_format"), arg_configuration.Handle, (ulong)arg_depth_format, "cp_layer_renderer_configuration_set_depth_format");
     private static class Cache_cp_layer_renderer_configuration_get_depth_usage { internal static nint Value; }
     public static Metal.MTLTextureUsage cp_layer_renderer_configuration_get_depth_usage(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLTextureUsage>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_depth_usage.Value, Native.Library, "cp_layer_renderer_configuration_get_depth_usage"))(arg_configuration);
+        (Metal.MTLTextureUsage)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_depth_usage.Value, Native.Library, "cp_layer_renderer_configuration_get_depth_usage"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_depth_usage");
     private static class Cache_cp_layer_renderer_configuration_set_depth_usage { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_depth_usage(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, Metal.MTLTextureUsage arg_depth_usage) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLTextureUsage, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_depth_usage.Value, Native.Library, "cp_layer_renderer_configuration_set_depth_usage"))(arg_configuration, arg_depth_usage);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_depth_usage.Value, Native.Library, "cp_layer_renderer_configuration_set_depth_usage"), arg_configuration.Handle, (ulong)arg_depth_usage, "cp_layer_renderer_configuration_set_depth_usage");
     private static class Cache_cp_layer_renderer_configuration_get_foveation_enabled { internal static nint Value; }
     public static bool cp_layer_renderer_configuration_get_foveation_enabled(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, bool>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_foveation_enabled.Value, Native.Library, "cp_layer_renderer_configuration_get_foveation_enabled"))(arg_configuration);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_foveation_enabled.Value, Native.Library, "cp_layer_renderer_configuration_get_foveation_enabled"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_foveation_enabled");
     private static class Cache_cp_layer_renderer_configuration_set_foveation_enabled { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_foveation_enabled(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, bool arg_foveation_enabled) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, bool, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_foveation_enabled.Value, Native.Library, "cp_layer_renderer_configuration_set_foveation_enabled"))(arg_configuration, arg_foveation_enabled);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_foveation_enabled.Value, Native.Library, "cp_layer_renderer_configuration_set_foveation_enabled"), arg_configuration.Handle, arg_foveation_enabled, "cp_layer_renderer_configuration_set_foveation_enabled");
     private static class Cache_cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps { internal static nint Value; }
     public static bool cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, bool>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps.Value, Native.Library, "cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps"))(arg_configuration);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps.Value, Native.Library, "cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps");
     private static class Cache_cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, bool arg_generate_flipped_rasterization_rate_maps) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, bool, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps.Value, Native.Library, "cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps"))(arg_configuration, arg_generate_flipped_rasterization_rate_maps);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps.Value, Native.Library, "cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps"), arg_configuration.Handle, arg_generate_flipped_rasterization_rate_maps, "cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps");
     private static class Cache_cp_layer_renderer_configuration_get_layout { internal static nint Value; }
     public static CompositorServices.cp_layer_renderer_layout cp_layer_renderer_configuration_get_layout(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, CompositorServices.cp_layer_renderer_layout>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_layout.Value, Native.Library, "cp_layer_renderer_configuration_get_layout"))(arg_configuration);
+        (CompositorServices.cp_layer_renderer_layout)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_layout.Value, Native.Library, "cp_layer_renderer_configuration_get_layout"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_layout");
     private static class Cache_cp_layer_renderer_configuration_set_layout { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_layout(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, CompositorServices.cp_layer_renderer_layout arg_layout) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, CompositorServices.cp_layer_renderer_layout, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_layout.Value, Native.Library, "cp_layer_renderer_configuration_set_layout"))(arg_configuration, arg_layout);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_layout.Value, Native.Library, "cp_layer_renderer_configuration_set_layout"), arg_configuration.Handle, (uint)arg_layout, "cp_layer_renderer_configuration_set_layout");
     private static class Cache_cp_layer_renderer_configuration_set_drawable_render_context_stencil_format { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_drawable_render_context_stencil_format(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, Metal.MTLPixelFormat arg_stencil_format) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLPixelFormat, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_drawable_render_context_stencil_format.Value, Native.Library, "cp_layer_renderer_configuration_set_drawable_render_context_stencil_format"))(arg_configuration, arg_stencil_format);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_drawable_render_context_stencil_format.Value, Native.Library, "cp_layer_renderer_configuration_set_drawable_render_context_stencil_format"), arg_configuration.Handle, (ulong)arg_stencil_format, "cp_layer_renderer_configuration_set_drawable_render_context_stencil_format");
     private static class Cache_cp_layer_renderer_configuration_get_drawable_render_context_stencil_format { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_configuration_get_drawable_render_context_stencil_format(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_drawable_render_context_stencil_format.Value, Native.Library, "cp_layer_renderer_configuration_get_drawable_render_context_stencil_format"))(arg_configuration);
+        (Metal.MTLPixelFormat)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_drawable_render_context_stencil_format.Value, Native.Library, "cp_layer_renderer_configuration_get_drawable_render_context_stencil_format"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_drawable_render_context_stencil_format");
     private static class Cache_cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count { internal static nint Value; }
     public static int cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, int>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count.Value, Native.Library, "cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count"))(arg_configuration);
+        PommeFrameworksDispatch.call_nint_int(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count.Value, Native.Library, "cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count");
     private static class Cache_cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, int arg_raster_sample_count) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, int, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count.Value, Native.Library, "cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count"))(arg_configuration, arg_raster_sample_count);
+        PommeFrameworksDispatch.call_nint_int_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count.Value, Native.Library, "cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count"), arg_configuration.Handle, arg_raster_sample_count, "cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count");
     private static class Cache_cp_layer_renderer_configuration_get_max_render_quality { internal static nint Value; }
     public static float cp_layer_renderer_configuration_get_max_render_quality(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, float>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_max_render_quality.Value, Native.Library, "cp_layer_renderer_configuration_get_max_render_quality"))(arg_configuration);
+        PommeFrameworksDispatch.call_nint_float(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_max_render_quality.Value, Native.Library, "cp_layer_renderer_configuration_get_max_render_quality"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_max_render_quality");
     private static class Cache_cp_layer_renderer_configuration_set_max_render_quality { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_max_render_quality(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, float arg_render_quality) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, float, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_max_render_quality.Value, Native.Library, "cp_layer_renderer_configuration_set_max_render_quality"))(arg_configuration, arg_render_quality);
+        PommeFrameworksDispatch.call_nint_float_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_max_render_quality.Value, Native.Library, "cp_layer_renderer_configuration_set_max_render_quality"), arg_configuration.Handle, arg_render_quality, "cp_layer_renderer_configuration_set_max_render_quality");
     private static class Cache_cp_layer_renderer_configuration_get_supports_mtl4 { internal static nint Value; }
     public static bool cp_layer_renderer_configuration_get_supports_mtl4(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, bool>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_supports_mtl4.Value, Native.Library, "cp_layer_renderer_configuration_get_supports_mtl4"))(arg_configuration);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_get_supports_mtl4.Value, Native.Library, "cp_layer_renderer_configuration_get_supports_mtl4"), arg_configuration.Handle, "cp_layer_renderer_configuration_get_supports_mtl4");
     private static class Cache_cp_layer_renderer_configuration_set_supports_mtl4 { internal static nint Value; }
     public static void cp_layer_renderer_configuration_set_supports_mtl4(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, bool arg_supports_mtl4) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, bool, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_supports_mtl4.Value, Native.Library, "cp_layer_renderer_configuration_set_supports_mtl4"))(arg_configuration, arg_supports_mtl4);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_set_supports_mtl4.Value, Native.Library, "cp_layer_renderer_configuration_set_supports_mtl4"), arg_configuration.Handle, arg_supports_mtl4, "cp_layer_renderer_configuration_set_supports_mtl4");
     private static class Cache_cp_texture_topology_get_array_length { internal static nint Value; }
     public static ulong cp_texture_topology_get_array_length(void* arg_texture_topology) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_cp_texture_topology_get_array_length.Value, Native.Library, "cp_texture_topology_get_array_length"))(arg_texture_topology);
+        PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_cp_texture_topology_get_array_length.Value, Native.Library, "cp_texture_topology_get_array_length"), arg_texture_topology, "cp_texture_topology_get_array_length");
     private static class Cache_cp_texture_topology_get_texture_type { internal static nint Value; }
     public static Metal.MTLTextureType cp_texture_topology_get_texture_type(void* arg_texture_topology) =>
-        ((delegate* unmanaged<void*, Metal.MTLTextureType>) ObjCRuntime.Export(ref Cache_cp_texture_topology_get_texture_type.Value, Native.Library, "cp_texture_topology_get_texture_type"))(arg_texture_topology);
+        (Metal.MTLTextureType)PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_cp_texture_topology_get_texture_type.Value, Native.Library, "cp_texture_topology_get_texture_type"), arg_texture_topology, "cp_texture_topology_get_texture_type");
     private static class Cache_cp_layer_renderer_properties_create_using_configuration { internal static nint Value; }
     public static CompositorServices.CP_OBJECT_cp_layer_renderer_properties cp_layer_renderer_properties_create_using_configuration(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration arg_configuration, void** arg_error) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_configuration, void**, CompositorServices.CP_OBJECT_cp_layer_renderer_properties>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_create_using_configuration.Value, Native.Library, "cp_layer_renderer_properties_create_using_configuration"))(arg_configuration, arg_error);
+        new CompositorServices.CP_OBJECT_cp_layer_renderer_properties(PommeFrameworksDispatch.call_nint_ptr_nint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_create_using_configuration.Value, Native.Library, "cp_layer_renderer_properties_create_using_configuration"), arg_configuration.Handle, arg_error, "cp_layer_renderer_properties_create_using_configuration"));
     private static class Cache_cp_layer_renderer_properties_get_texture_topology_count { internal static nint Value; }
     public static nuint cp_layer_renderer_properties_get_texture_topology_count(CompositorServices.CP_OBJECT_cp_layer_renderer_properties arg_layer_properties) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_properties, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_get_texture_topology_count.Value, Native.Library, "cp_layer_renderer_properties_get_texture_topology_count"))(arg_layer_properties);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_get_texture_topology_count.Value, Native.Library, "cp_layer_renderer_properties_get_texture_topology_count"), arg_layer_properties.Handle, "cp_layer_renderer_properties_get_texture_topology_count");
     private static class Cache_cp_layer_renderer_properties_get_texture_topology { internal static nint Value; }
     public static void* cp_layer_renderer_properties_get_texture_topology(CompositorServices.CP_OBJECT_cp_layer_renderer_properties arg_layer_properties, nuint arg_index) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_properties, nuint, void*>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_get_texture_topology.Value, Native.Library, "cp_layer_renderer_properties_get_texture_topology"))(arg_layer_properties, arg_index);
+        PommeFrameworksDispatch.call_nint_nuint_ptr(ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_get_texture_topology.Value, Native.Library, "cp_layer_renderer_properties_get_texture_topology"), arg_layer_properties.Handle, arg_index, "cp_layer_renderer_properties_get_texture_topology");
     private static class Cache_cp_layer_renderer_properties_get_view_count { internal static nint Value; }
     public static nuint cp_layer_renderer_properties_get_view_count(CompositorServices.CP_OBJECT_cp_layer_renderer_properties arg_layer_properties) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_properties, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_get_view_count.Value, Native.Library, "cp_layer_renderer_properties_get_view_count"))(arg_layer_properties);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_get_view_count.Value, Native.Library, "cp_layer_renderer_properties_get_view_count"), arg_layer_properties.Handle, "cp_layer_renderer_properties_get_view_count");
     private static class Cache_cp_layer_renderer_properties_get_tracking_areas_max_value { internal static nint Value; }
     public static ushort cp_layer_renderer_properties_get_tracking_areas_max_value(CompositorServices.CP_OBJECT_cp_layer_renderer_properties arg_properties) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_properties, ushort>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_get_tracking_areas_max_value.Value, Native.Library, "cp_layer_renderer_properties_get_tracking_areas_max_value"))(arg_properties);
+        PommeFrameworksDispatch.call_nint_ushort(ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_get_tracking_areas_max_value.Value, Native.Library, "cp_layer_renderer_properties_get_tracking_areas_max_value"), arg_properties.Handle, "cp_layer_renderer_properties_get_tracking_areas_max_value");
     private static class Cache_cp_view_texture_map_get_texture_index { internal static nint Value; }
     public static nuint cp_view_texture_map_get_texture_index(void* arg_view_texture_map) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_cp_view_texture_map_get_texture_index.Value, Native.Library, "cp_view_texture_map_get_texture_index"))(arg_view_texture_map);
+        PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_cp_view_texture_map_get_texture_index.Value, Native.Library, "cp_view_texture_map_get_texture_index"), arg_view_texture_map, "cp_view_texture_map_get_texture_index");
     private static class Cache_cp_view_texture_map_get_slice_index { internal static nint Value; }
     public static nuint cp_view_texture_map_get_slice_index(void* arg_view_texture_map) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_cp_view_texture_map_get_slice_index.Value, Native.Library, "cp_view_texture_map_get_slice_index"))(arg_view_texture_map);
+        PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_cp_view_texture_map_get_slice_index.Value, Native.Library, "cp_view_texture_map_get_slice_index"), arg_view_texture_map, "cp_view_texture_map_get_slice_index");
     private static class Cache_cp_view_texture_map_get_viewport { internal static nint Value; }
     public static Metal.MTLViewport cp_view_texture_map_get_viewport(void* arg_view_texture_map) =>
-        ((delegate* unmanaged<void*, Metal.MTLViewport>) ObjCRuntime.Export(ref Cache_cp_view_texture_map_get_viewport.Value, Native.Library, "cp_view_texture_map_get_viewport"))(arg_view_texture_map);
+        PommeFrameworksDispatch.call_ptr_Metal_MTLViewport(ObjCRuntime.Export(ref Cache_cp_view_texture_map_get_viewport.Value, Native.Library, "cp_view_texture_map_get_viewport"), arg_view_texture_map, "cp_view_texture_map_get_viewport");
     private static class Cache_cp_view_get_view_texture_map { internal static nint Value; }
     public static void* cp_view_get_view_texture_map(void* arg_view) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_view_get_view_texture_map.Value, Native.Library, "cp_view_get_view_texture_map"))(arg_view);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_cp_view_get_view_texture_map.Value, Native.Library, "cp_view_get_view_texture_map"), arg_view, "cp_view_get_view_texture_map");
     private static class Cache_cp_drawable_render_context_draw_mask_on_stencil_attachment { internal static nint Value; }
     public static void cp_drawable_render_context_draw_mask_on_stencil_attachment(void* arg_render_context, Metal.MTLRenderCommandEncoderProtocol arg_command_encoder, byte arg_value) =>
-        ((delegate* unmanaged<void*, Metal.MTLRenderCommandEncoderProtocol, byte, void>) ObjCRuntime.Export(ref Cache_cp_drawable_render_context_draw_mask_on_stencil_attachment.Value, Native.Library, "cp_drawable_render_context_draw_mask_on_stencil_attachment"))(arg_render_context, arg_command_encoder, arg_value);
+        PommeFrameworksDispatch.call_ptr_nint_byte_void(ObjCRuntime.Export(ref Cache_cp_drawable_render_context_draw_mask_on_stencil_attachment.Value, Native.Library, "cp_drawable_render_context_draw_mask_on_stencil_attachment"), arg_render_context, arg_command_encoder.Handle, arg_value, "cp_drawable_render_context_draw_mask_on_stencil_attachment");
     private static class Cache_cp_drawable_render_context_end_encoding { internal static nint Value; }
     public static void cp_drawable_render_context_end_encoding(void* arg_render_context, Metal.MTLRenderCommandEncoderProtocol arg_command_encoder) =>
-        ((delegate* unmanaged<void*, Metal.MTLRenderCommandEncoderProtocol, void>) ObjCRuntime.Export(ref Cache_cp_drawable_render_context_end_encoding.Value, Native.Library, "cp_drawable_render_context_end_encoding"))(arg_render_context, arg_command_encoder);
+        PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_cp_drawable_render_context_end_encoding.Value, Native.Library, "cp_drawable_render_context_end_encoding"), arg_render_context, arg_command_encoder.Handle, "cp_drawable_render_context_end_encoding");
     private static class Cache_cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment { internal static nint Value; }
     public static void cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment(void* arg_render_context, Metal.MTL4RenderCommandEncoderProtocol arg_command_encoder, byte arg_value) =>
-        ((delegate* unmanaged<void*, Metal.MTL4RenderCommandEncoderProtocol, byte, void>) ObjCRuntime.Export(ref Cache_cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment.Value, Native.Library, "cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment"))(arg_render_context, arg_command_encoder, arg_value);
+        PommeFrameworksDispatch.call_ptr_nint_byte_void(ObjCRuntime.Export(ref Cache_cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment.Value, Native.Library, "cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment"), arg_render_context, arg_command_encoder.Handle, arg_value, "cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment");
     private static class Cache_cp_drawable_render_context_mtl4_end_encoding { internal static nint Value; }
     public static void cp_drawable_render_context_mtl4_end_encoding(void* arg_render_context, Metal.MTL4RenderCommandEncoderProtocol arg_command_encoder) =>
-        ((delegate* unmanaged<void*, Metal.MTL4RenderCommandEncoderProtocol, void>) ObjCRuntime.Export(ref Cache_cp_drawable_render_context_mtl4_end_encoding.Value, Native.Library, "cp_drawable_render_context_mtl4_end_encoding"))(arg_render_context, arg_command_encoder);
+        PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_cp_drawable_render_context_mtl4_end_encoding.Value, Native.Library, "cp_drawable_render_context_mtl4_end_encoding"), arg_render_context, arg_command_encoder.Handle, "cp_drawable_render_context_mtl4_end_encoding");
     private static class Cache_cp_drawable_get_texture_count { internal static nint Value; }
     public static nuint cp_drawable_get_texture_count(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_cp_drawable_get_texture_count.Value, Native.Library, "cp_drawable_get_texture_count"))(arg_drawable);
+        PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_cp_drawable_get_texture_count.Value, Native.Library, "cp_drawable_get_texture_count"), arg_drawable, "cp_drawable_get_texture_count");
     private static class Cache_cp_drawable_get_tracking_areas_texture_count { internal static nint Value; }
     public static nuint cp_drawable_get_tracking_areas_texture_count(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_cp_drawable_get_tracking_areas_texture_count.Value, Native.Library, "cp_drawable_get_tracking_areas_texture_count"))(arg_drawable);
+        PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_cp_drawable_get_tracking_areas_texture_count.Value, Native.Library, "cp_drawable_get_tracking_areas_texture_count"), arg_drawable, "cp_drawable_get_tracking_areas_texture_count");
     private static class Cache_cp_drawable_get_depth_texture { internal static nint Value; }
     public static Metal.MTLTextureProtocol cp_drawable_get_depth_texture(void* arg_drawable, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, Metal.MTLTextureProtocol>) ObjCRuntime.Export(ref Cache_cp_drawable_get_depth_texture.Value, Native.Library, "cp_drawable_get_depth_texture"))(arg_drawable, arg_index);
+        new Metal.MTLTextureProtocol(PommeFrameworksDispatch.call_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_cp_drawable_get_depth_texture.Value, Native.Library, "cp_drawable_get_depth_texture"), arg_drawable, arg_index, "cp_drawable_get_depth_texture"));
     private static class Cache_cp_drawable_get_color_texture { internal static nint Value; }
     public static Metal.MTLTextureProtocol cp_drawable_get_color_texture(void* arg_drawable, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, Metal.MTLTextureProtocol>) ObjCRuntime.Export(ref Cache_cp_drawable_get_color_texture.Value, Native.Library, "cp_drawable_get_color_texture"))(arg_drawable, arg_index);
+        new Metal.MTLTextureProtocol(PommeFrameworksDispatch.call_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_cp_drawable_get_color_texture.Value, Native.Library, "cp_drawable_get_color_texture"), arg_drawable, arg_index, "cp_drawable_get_color_texture"));
     private static class Cache_cp_drawable_get_tracking_areas_texture { internal static nint Value; }
     public static Metal.MTLTextureProtocol cp_drawable_get_tracking_areas_texture(void* arg_drawable, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, Metal.MTLTextureProtocol>) ObjCRuntime.Export(ref Cache_cp_drawable_get_tracking_areas_texture.Value, Native.Library, "cp_drawable_get_tracking_areas_texture"))(arg_drawable, arg_index);
+        new Metal.MTLTextureProtocol(PommeFrameworksDispatch.call_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_cp_drawable_get_tracking_areas_texture.Value, Native.Library, "cp_drawable_get_tracking_areas_texture"), arg_drawable, arg_index, "cp_drawable_get_tracking_areas_texture"));
     private static class Cache_cp_drawable_add_tracking_area { internal static nint Value; }
     public static void* cp_drawable_add_tracking_area(void* arg_drawable, ulong arg_identifier) =>
-        ((delegate* unmanaged<void*, ulong, void*>) ObjCRuntime.Export(ref Cache_cp_drawable_add_tracking_area.Value, Native.Library, "cp_drawable_add_tracking_area"))(arg_drawable, arg_identifier);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_cp_drawable_add_tracking_area.Value, Native.Library, "cp_drawable_add_tracking_area"), arg_drawable, arg_identifier, "cp_drawable_add_tracking_area");
     private static class Cache_cp_drawable_get_rasterization_rate_map_count { internal static nint Value; }
     public static nuint cp_drawable_get_rasterization_rate_map_count(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_cp_drawable_get_rasterization_rate_map_count.Value, Native.Library, "cp_drawable_get_rasterization_rate_map_count"))(arg_drawable);
+        PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_cp_drawable_get_rasterization_rate_map_count.Value, Native.Library, "cp_drawable_get_rasterization_rate_map_count"), arg_drawable, "cp_drawable_get_rasterization_rate_map_count");
     private static class Cache_cp_drawable_get_rasterization_rate_map { internal static nint Value; }
     public static Metal.MTLRasterizationRateMapProtocol cp_drawable_get_rasterization_rate_map(void* arg_drawable, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, Metal.MTLRasterizationRateMapProtocol>) ObjCRuntime.Export(ref Cache_cp_drawable_get_rasterization_rate_map.Value, Native.Library, "cp_drawable_get_rasterization_rate_map"))(arg_drawable, arg_index);
+        new Metal.MTLRasterizationRateMapProtocol(PommeFrameworksDispatch.call_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_cp_drawable_get_rasterization_rate_map.Value, Native.Library, "cp_drawable_get_rasterization_rate_map"), arg_drawable, arg_index, "cp_drawable_get_rasterization_rate_map"));
     private static class Cache_cp_drawable_get_flipped_rasterization_rate_map { internal static nint Value; }
     public static Metal.MTLRasterizationRateMapProtocol cp_drawable_get_flipped_rasterization_rate_map(void* arg_drawable, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, Metal.MTLRasterizationRateMapProtocol>) ObjCRuntime.Export(ref Cache_cp_drawable_get_flipped_rasterization_rate_map.Value, Native.Library, "cp_drawable_get_flipped_rasterization_rate_map"))(arg_drawable, arg_index);
+        new Metal.MTLRasterizationRateMapProtocol(PommeFrameworksDispatch.call_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_cp_drawable_get_flipped_rasterization_rate_map.Value, Native.Library, "cp_drawable_get_flipped_rasterization_rate_map"), arg_drawable, arg_index, "cp_drawable_get_flipped_rasterization_rate_map"));
     private static class Cache_cp_drawable_get_view_count { internal static nint Value; }
     public static nuint cp_drawable_get_view_count(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_cp_drawable_get_view_count.Value, Native.Library, "cp_drawable_get_view_count"))(arg_drawable);
+        PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_cp_drawable_get_view_count.Value, Native.Library, "cp_drawable_get_view_count"), arg_drawable, "cp_drawable_get_view_count");
     private static class Cache_cp_drawable_get_view { internal static nint Value; }
     public static void* cp_drawable_get_view(void* arg_drawable, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, void*>) ObjCRuntime.Export(ref Cache_cp_drawable_get_view.Value, Native.Library, "cp_drawable_get_view"))(arg_drawable, arg_index);
+        PommeFrameworksDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_cp_drawable_get_view.Value, Native.Library, "cp_drawable_get_view"), arg_drawable, arg_index, "cp_drawable_get_view");
     private static class Cache_cp_drawable_set_device_anchor { internal static nint Value; }
     public static void cp_drawable_set_device_anchor(void* arg_drawable, ObjCRuntime.NSObject arg_device_anchor) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_cp_drawable_set_device_anchor.Value, Native.Library, "cp_drawable_set_device_anchor"))(arg_drawable, arg_device_anchor);
+        PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_cp_drawable_set_device_anchor.Value, Native.Library, "cp_drawable_set_device_anchor"), arg_drawable, arg_device_anchor.Handle, "cp_drawable_set_device_anchor");
     private static class Cache_cp_drawable_get_device_anchor { internal static nint Value; }
     public static ObjCRuntime.NSObject cp_drawable_get_device_anchor(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_cp_drawable_get_device_anchor.Value, Native.Library, "cp_drawable_get_device_anchor"))(arg_drawable);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_cp_drawable_get_device_anchor.Value, Native.Library, "cp_drawable_get_device_anchor"), arg_drawable, "cp_drawable_get_device_anchor"));
     private static class Cache_cp_drawable_encode_present { internal static nint Value; }
     public static void cp_drawable_encode_present(void* arg_drawable, Metal.MTLCommandBufferProtocol arg_command_buffer) =>
-        ((delegate* unmanaged<void*, Metal.MTLCommandBufferProtocol, void>) ObjCRuntime.Export(ref Cache_cp_drawable_encode_present.Value, Native.Library, "cp_drawable_encode_present"))(arg_drawable, arg_command_buffer);
+        PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_cp_drawable_encode_present.Value, Native.Library, "cp_drawable_encode_present"), arg_drawable, arg_command_buffer.Handle, "cp_drawable_encode_present");
     private static class Cache_cp_drawable_mtl4_encode_present { internal static nint Value; }
     public static void cp_drawable_mtl4_encode_present(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_cp_drawable_mtl4_encode_present.Value, Native.Library, "cp_drawable_mtl4_encode_present"))(arg_drawable);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_cp_drawable_mtl4_encode_present.Value, Native.Library, "cp_drawable_mtl4_encode_present"), arg_drawable, "cp_drawable_mtl4_encode_present");
     private static class Cache_cp_drawable_get_state { internal static nint Value; }
     public static CompositorServices.cp_drawable_state cp_drawable_get_state(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, CompositorServices.cp_drawable_state>) ObjCRuntime.Export(ref Cache_cp_drawable_get_state.Value, Native.Library, "cp_drawable_get_state"))(arg_drawable);
+        (CompositorServices.cp_drawable_state)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_cp_drawable_get_state.Value, Native.Library, "cp_drawable_get_state"), arg_drawable, "cp_drawable_get_state");
     private static class Cache_cp_drawable_get_target { internal static nint Value; }
     public static CompositorServices.cp_drawable_target cp_drawable_get_target(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, CompositorServices.cp_drawable_target>) ObjCRuntime.Export(ref Cache_cp_drawable_get_target.Value, Native.Library, "cp_drawable_get_target"))(arg_drawable);
+        (CompositorServices.cp_drawable_target)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_cp_drawable_get_target.Value, Native.Library, "cp_drawable_get_target"), arg_drawable, "cp_drawable_get_target");
     private static class Cache_cp_drawable_get_presentation_frame_index { internal static nint Value; }
     public static ulong cp_drawable_get_presentation_frame_index(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_cp_drawable_get_presentation_frame_index.Value, Native.Library, "cp_drawable_get_presentation_frame_index"))(arg_drawable);
+        PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_cp_drawable_get_presentation_frame_index.Value, Native.Library, "cp_drawable_get_presentation_frame_index"), arg_drawable, "cp_drawable_get_presentation_frame_index");
     private static class Cache_cp_drawable_get_frame_timing { internal static nint Value; }
     public static void* cp_drawable_get_frame_timing(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_drawable_get_frame_timing.Value, Native.Library, "cp_drawable_get_frame_timing"))(arg_drawable);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_cp_drawable_get_frame_timing.Value, Native.Library, "cp_drawable_get_frame_timing"), arg_drawable, "cp_drawable_get_frame_timing");
     private static class Cache_cp_drawable_add_render_context { internal static nint Value; }
     public static void* cp_drawable_add_render_context(void* arg_drawable, Metal.MTLCommandBufferProtocol arg_cmd_buffer) =>
-        ((delegate* unmanaged<void*, Metal.MTLCommandBufferProtocol, void*>) ObjCRuntime.Export(ref Cache_cp_drawable_add_render_context.Value, Native.Library, "cp_drawable_add_render_context"))(arg_drawable, arg_cmd_buffer);
+        PommeFrameworksDispatch.call_ptr_nint_ptr(ObjCRuntime.Export(ref Cache_cp_drawable_add_render_context.Value, Native.Library, "cp_drawable_add_render_context"), arg_drawable, arg_cmd_buffer.Handle, "cp_drawable_add_render_context");
     private static class Cache_cp_drawable_add_mtl4_render_context { internal static nint Value; }
     public static void* cp_drawable_add_mtl4_render_context(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_drawable_add_mtl4_render_context.Value, Native.Library, "cp_drawable_add_mtl4_render_context"))(arg_drawable);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_cp_drawable_add_mtl4_render_context.Value, Native.Library, "cp_drawable_add_mtl4_render_context"), arg_drawable, "cp_drawable_add_mtl4_render_context");
     private static class Cache_cp_drawable_array_get_drawable { internal static nint Value; }
     public static void* cp_drawable_array_get_drawable(void* arg_drawable_array, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, void*>) ObjCRuntime.Export(ref Cache_cp_drawable_array_get_drawable.Value, Native.Library, "cp_drawable_array_get_drawable"))(arg_drawable_array, arg_index);
+        PommeFrameworksDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_cp_drawable_array_get_drawable.Value, Native.Library, "cp_drawable_array_get_drawable"), arg_drawable_array, arg_index, "cp_drawable_array_get_drawable");
     private static class Cache_cp_drawable_array_get_count { internal static nint Value; }
     public static nuint cp_drawable_array_get_count(void* arg_drawable_array) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_cp_drawable_array_get_count.Value, Native.Library, "cp_drawable_array_get_count"))(arg_drawable_array);
+        PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_cp_drawable_array_get_count.Value, Native.Library, "cp_drawable_array_get_count"), arg_drawable_array, "cp_drawable_array_get_count");
     private static class Cache_cp_frame_get_frame_index { internal static nint Value; }
     public static ulong cp_frame_get_frame_index(void* arg_frame) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_cp_frame_get_frame_index.Value, Native.Library, "cp_frame_get_frame_index"))(arg_frame);
+        PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_cp_frame_get_frame_index.Value, Native.Library, "cp_frame_get_frame_index"), arg_frame, "cp_frame_get_frame_index");
     private static class Cache_cp_frame_predict_timing { internal static nint Value; }
     public static void* cp_frame_predict_timing(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_frame_predict_timing.Value, Native.Library, "cp_frame_predict_timing"))(arg_frame);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_cp_frame_predict_timing.Value, Native.Library, "cp_frame_predict_timing"), arg_frame, "cp_frame_predict_timing");
     private static class Cache_cp_frame_query_drawables { internal static nint Value; }
     public static void* cp_frame_query_drawables(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_frame_query_drawables.Value, Native.Library, "cp_frame_query_drawables"))(arg_frame);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_cp_frame_query_drawables.Value, Native.Library, "cp_frame_query_drawables"), arg_frame, "cp_frame_query_drawables");
     private static class Cache_cp_frame_start_update { internal static nint Value; }
     public static void cp_frame_start_update(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_cp_frame_start_update.Value, Native.Library, "cp_frame_start_update"))(arg_frame);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_cp_frame_start_update.Value, Native.Library, "cp_frame_start_update"), arg_frame, "cp_frame_start_update");
     private static class Cache_cp_frame_end_update { internal static nint Value; }
     public static void cp_frame_end_update(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_cp_frame_end_update.Value, Native.Library, "cp_frame_end_update"))(arg_frame);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_cp_frame_end_update.Value, Native.Library, "cp_frame_end_update"), arg_frame, "cp_frame_end_update");
     private static class Cache_cp_frame_start_submission { internal static nint Value; }
     public static void cp_frame_start_submission(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_cp_frame_start_submission.Value, Native.Library, "cp_frame_start_submission"))(arg_frame);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_cp_frame_start_submission.Value, Native.Library, "cp_frame_start_submission"), arg_frame, "cp_frame_start_submission");
     private static class Cache_cp_frame_end_submission { internal static nint Value; }
     public static void cp_frame_end_submission(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_cp_frame_end_submission.Value, Native.Library, "cp_frame_end_submission"))(arg_frame);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_cp_frame_end_submission.Value, Native.Library, "cp_frame_end_submission"), arg_frame, "cp_frame_end_submission");
     private static class Cache_cp_frame_get_drawable_target_view_count { internal static nint Value; }
     public static nuint cp_frame_get_drawable_target_view_count(void* arg_frame, CompositorServices.cp_drawable_target arg_drawable_target) =>
-        ((delegate* unmanaged<void*, CompositorServices.cp_drawable_target, nuint>) ObjCRuntime.Export(ref Cache_cp_frame_get_drawable_target_view_count.Value, Native.Library, "cp_frame_get_drawable_target_view_count"))(arg_frame, arg_drawable_target);
+        PommeFrameworksDispatch.call_ptr_uint_nuint(ObjCRuntime.Export(ref Cache_cp_frame_get_drawable_target_view_count.Value, Native.Library, "cp_frame_get_drawable_target_view_count"), arg_frame, (uint)arg_drawable_target, "cp_frame_get_drawable_target_view_count");
     private static class Cache_cp_layer_renderer_get_configuration { internal static nint Value; }
     public static CompositorServices.CP_OBJECT_cp_layer_renderer_configuration cp_layer_renderer_get_configuration(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, CompositorServices.CP_OBJECT_cp_layer_renderer_configuration>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_configuration.Value, Native.Library, "cp_layer_renderer_get_configuration"))(arg_layer_renderer);
+        new CompositorServices.CP_OBJECT_cp_layer_renderer_configuration(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_configuration.Value, Native.Library, "cp_layer_renderer_get_configuration"), arg_layer_renderer.Handle, "cp_layer_renderer_get_configuration"));
     private static class Cache_cp_layer_renderer_get_properties { internal static nint Value; }
     public static CompositorServices.CP_OBJECT_cp_layer_renderer_properties cp_layer_renderer_get_properties(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, CompositorServices.CP_OBJECT_cp_layer_renderer_properties>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_properties.Value, Native.Library, "cp_layer_renderer_get_properties"))(arg_layer_renderer);
+        new CompositorServices.CP_OBJECT_cp_layer_renderer_properties(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_properties.Value, Native.Library, "cp_layer_renderer_get_properties"), arg_layer_renderer.Handle, "cp_layer_renderer_get_properties"));
     private static class Cache_cp_layer_renderer_get_device { internal static nint Value; }
     public static Metal.MTLDeviceProtocol cp_layer_renderer_get_device(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, Metal.MTLDeviceProtocol>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_device.Value, Native.Library, "cp_layer_renderer_get_device"))(arg_layer_renderer);
+        new Metal.MTLDeviceProtocol(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_device.Value, Native.Library, "cp_layer_renderer_get_device"), arg_layer_renderer.Handle, "cp_layer_renderer_get_device"));
     private static class Cache_cp_layer_renderer_get_mtl4_command_queue { internal static nint Value; }
     public static Metal.MTL4CommandQueueProtocol cp_layer_renderer_get_mtl4_command_queue(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, Metal.MTL4CommandQueueProtocol>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_mtl4_command_queue.Value, Native.Library, "cp_layer_renderer_get_mtl4_command_queue"))(arg_layer_renderer);
+        new Metal.MTL4CommandQueueProtocol(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_mtl4_command_queue.Value, Native.Library, "cp_layer_renderer_get_mtl4_command_queue"), arg_layer_renderer.Handle, "cp_layer_renderer_get_mtl4_command_queue"));
     private static class Cache_cp_layer_renderer_get_state { internal static nint Value; }
     public static CompositorServices.cp_layer_renderer_state cp_layer_renderer_get_state(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, CompositorServices.cp_layer_renderer_state>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_state.Value, Native.Library, "cp_layer_renderer_get_state"))(arg_layer_renderer);
+        (CompositorServices.cp_layer_renderer_state)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_state.Value, Native.Library, "cp_layer_renderer_get_state"), arg_layer_renderer.Handle, "cp_layer_renderer_get_state");
     private static class Cache_cp_layer_renderer_wait_until_running { internal static nint Value; }
     public static void cp_layer_renderer_wait_until_running(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_wait_until_running.Value, Native.Library, "cp_layer_renderer_wait_until_running"))(arg_layer_renderer);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_wait_until_running.Value, Native.Library, "cp_layer_renderer_wait_until_running"), arg_layer_renderer.Handle, "cp_layer_renderer_wait_until_running");
     private static class Cache_cp_layer_renderer_query_next_frame { internal static nint Value; }
     public static void* cp_layer_renderer_query_next_frame(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, void*>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_query_next_frame.Value, Native.Library, "cp_layer_renderer_query_next_frame"))(arg_layer_renderer);
+        PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_cp_layer_renderer_query_next_frame.Value, Native.Library, "cp_layer_renderer_query_next_frame"), arg_layer_renderer.Handle, "cp_layer_renderer_query_next_frame");
     private static class Cache_cp_layer_renderer_get_minimum_frame_repeat_count { internal static nint Value; }
     public static int cp_layer_renderer_get_minimum_frame_repeat_count(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, int>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_minimum_frame_repeat_count.Value, Native.Library, "cp_layer_renderer_get_minimum_frame_repeat_count"))(arg_layer_renderer);
+        PommeFrameworksDispatch.call_nint_int(ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_minimum_frame_repeat_count.Value, Native.Library, "cp_layer_renderer_get_minimum_frame_repeat_count"), arg_layer_renderer.Handle, "cp_layer_renderer_get_minimum_frame_repeat_count");
     private static class Cache_cp_layer_renderer_set_minimum_frame_repeat_count { internal static nint Value; }
     public static void cp_layer_renderer_set_minimum_frame_repeat_count(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer, int arg_frame_repeat_count) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, int, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_set_minimum_frame_repeat_count.Value, Native.Library, "cp_layer_renderer_set_minimum_frame_repeat_count"))(arg_layer_renderer, arg_frame_repeat_count);
+        PommeFrameworksDispatch.call_nint_int_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_set_minimum_frame_repeat_count.Value, Native.Library, "cp_layer_renderer_set_minimum_frame_repeat_count"), arg_layer_renderer.Handle, arg_frame_repeat_count, "cp_layer_renderer_set_minimum_frame_repeat_count");
     private static class Cache_cp_layer_renderer_get_render_quality { internal static nint Value; }
     public static float cp_layer_renderer_get_render_quality(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, float>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_render_quality.Value, Native.Library, "cp_layer_renderer_get_render_quality"))(arg_layer_renderer);
+        PommeFrameworksDispatch.call_nint_float(ObjCRuntime.Export(ref Cache_cp_layer_renderer_get_render_quality.Value, Native.Library, "cp_layer_renderer_get_render_quality"), arg_layer_renderer.Handle, "cp_layer_renderer_get_render_quality");
     private static class Cache_cp_layer_renderer_set_render_quality { internal static nint Value; }
     public static void cp_layer_renderer_set_render_quality(CompositorServices.CP_OBJECT_cp_layer_renderer arg_layer_renderer, float arg_render_quality) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer, float, void>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_set_render_quality.Value, Native.Library, "cp_layer_renderer_set_render_quality"))(arg_layer_renderer, arg_render_quality);
+        PommeFrameworksDispatch.call_nint_float_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_set_render_quality.Value, Native.Library, "cp_layer_renderer_set_render_quality"), arg_layer_renderer.Handle, arg_render_quality, "cp_layer_renderer_set_render_quality");
     private static class Cache_cp_layer_renderer_configuration_error_domain { internal static nint Value; }
     public static void* cp_layer_renderer_configuration_error_domain => *(void**)ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_error_domain.Value, Native.Library, "cp_layer_renderer_configuration_error_domain");
 }

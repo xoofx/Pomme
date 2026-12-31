@@ -17,16 +17,16 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Fulfill { internal static nint Value; }
         public void Fulfill() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fulfill.Value, Native.Library, "fulfill"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Fulfill.Value, Native.Library, "fulfill"u8));
         private static class Cache_Fail { internal static nint Value; }
         public void Fail() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fail.Value, Native.Library, "fail"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Fail.Value, Native.Library, "fail"u8));
         private static class Cache_Uuid { internal static nint Value; }
         public Foundation.NSUUID Uuid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Uuid.Value, Native.Library, "uuid"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Uuid.Value, Native.Library, "uuid"u8)));
         private static class Cache_IsComplete { internal static nint Value; }
         public bool IsComplete() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsComplete.Value, Native.Library, "isComplete"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsComplete.Value, Native.Library, "isComplete"u8));
     }
     public readonly partial struct SWCollaborationActionHandlerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -37,10 +37,10 @@ public static unsafe partial class SharedWithYouCore
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CollaborationCoordinatorHandleStartCollaborationAction { internal static nint Value; }
         public void CollaborationCoordinatorHandleStartCollaborationAction(SharedWithYouCore.SWCollaborationCoordinator arg_coordinator, SharedWithYouCore.SWStartCollaborationAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationCoordinator, SharedWithYouCore.SWStartCollaborationAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationCoordinatorHandleStartCollaborationAction.Value, Native.Library, "collaborationCoordinator:handleStartCollaborationAction:"u8), arg_coordinator, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CollaborationCoordinatorHandleStartCollaborationAction.Value, Native.Library, "collaborationCoordinator:handleStartCollaborationAction:"u8), arg_coordinator.Handle, arg_action.Handle);
         private static class Cache_CollaborationCoordinatorHandleUpdateCollaborationParticipantsAction { internal static nint Value; }
         public void CollaborationCoordinatorHandleUpdateCollaborationParticipantsAction(SharedWithYouCore.SWCollaborationCoordinator arg_coordinator, SharedWithYouCore.SWUpdateCollaborationParticipantsAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationCoordinator, SharedWithYouCore.SWUpdateCollaborationParticipantsAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationCoordinatorHandleUpdateCollaborationParticipantsAction.Value, Native.Library, "collaborationCoordinator:handleUpdateCollaborationParticipantsAction:"u8), arg_coordinator, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CollaborationCoordinatorHandleUpdateCollaborationParticipantsAction.Value, Native.Library, "collaborationCoordinator:handleUpdateCollaborationParticipantsAction:"u8), arg_coordinator.Handle, arg_action.Handle);
     }
     public readonly partial struct SWCollaborationCoordinator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -51,13 +51,13 @@ public static unsafe partial class SharedWithYouCore
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedCoordinator { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationCoordinator SharedCoordinator() =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCoordinator.Value, Native.Library, "sharedCoordinator"u8));
+            new SharedWithYouCore.SWCollaborationCoordinator(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCoordinator.Value, Native.Library, "sharedCoordinator"u8)));
         private static class Cache_ActionHandler { internal static nint Value; }
         public SharedWithYouCore.SWCollaborationActionHandlerProtocol ActionHandler() =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationActionHandlerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActionHandler.Value, Native.Library, "actionHandler"u8));
+            new SharedWithYouCore.SWCollaborationActionHandlerProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActionHandler.Value, Native.Library, "actionHandler"u8)));
         private static class Cache_SetActionHandler { internal static nint Value; }
         public void SetActionHandler(SharedWithYouCore.SWCollaborationActionHandlerProtocol arg_actionHandler) =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationActionHandlerProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActionHandler.Value, Native.Library, "setActionHandler:"u8), arg_actionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetActionHandler.Value, Native.Library, "setActionHandler:"u8), arg_actionHandler.Handle);
     }
     public readonly partial struct SWStartCollaborationAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -70,10 +70,10 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FulfillUsingURLCollaborationIdentifier { internal static nint Value; }
         public void FulfillUsingURLCollaborationIdentifier(Foundation.NSURL arg_url, Foundation.NSString arg_collaborationIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FulfillUsingURLCollaborationIdentifier.Value, Native.Library, "fulfillUsingURL:collaborationIdentifier:"u8), arg_url, arg_collaborationIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FulfillUsingURLCollaborationIdentifier.Value, Native.Library, "fulfillUsingURL:collaborationIdentifier:"u8), arg_url.Handle, arg_collaborationIdentifier.Handle);
         private static class Cache_CollaborationMetadata { internal static nint Value; }
         public SharedWithYouCore.SWCollaborationMetadata CollaborationMetadata() =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationMetadata.Value, Native.Library, "collaborationMetadata"u8));
+            new SharedWithYouCore.SWCollaborationMetadata(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CollaborationMetadata.Value, Native.Library, "collaborationMetadata"u8)));
     }
     public readonly partial struct SWCollaborationMetadata(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -87,46 +87,46 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_InitWithLocalIdentifier { internal static nint Value; }
         public SWCollaborationMetadata InitWithLocalIdentifier(Foundation.NSString arg_localIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SWCollaborationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocalIdentifier.Value, Native.Library, "initWithLocalIdentifier:"u8), arg_localIdentifier);
+            new SWCollaborationMetadata(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocalIdentifier.Value, Native.Library, "initWithLocalIdentifier:"u8), arg_localIdentifier.Handle));
         private static class Cache_InitWithCollaborationIdentifier { internal static nint Value; }
         public SWCollaborationMetadata InitWithCollaborationIdentifier(Foundation.NSString arg_collaborationIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SWCollaborationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCollaborationIdentifier.Value, Native.Library, "initWithCollaborationIdentifier:"u8), arg_collaborationIdentifier);
+            new SWCollaborationMetadata(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCollaborationIdentifier.Value, Native.Library, "initWithCollaborationIdentifier:"u8), arg_collaborationIdentifier.Handle));
         private static class Cache_CollaborationIdentifier { internal static nint Value; }
         public Foundation.NSString CollaborationIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationIdentifier.Value, Native.Library, "collaborationIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CollaborationIdentifier.Value, Native.Library, "collaborationIdentifier"u8)));
         private static class Cache_LocalIdentifier { internal static nint Value; }
         public Foundation.NSString LocalIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalIdentifier.Value, Native.Library, "localIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalIdentifier.Value, Native.Library, "localIdentifier"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_DefaultShareOptions { internal static nint Value; }
         public SharedWithYouCore.SWCollaborationShareOptions DefaultShareOptions() =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultShareOptions.Value, Native.Library, "defaultShareOptions"u8));
+            new SharedWithYouCore.SWCollaborationShareOptions(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DefaultShareOptions.Value, Native.Library, "defaultShareOptions"u8)));
         private static class Cache_SetDefaultShareOptions { internal static nint Value; }
         public void SetDefaultShareOptions(SharedWithYouCore.SWCollaborationShareOptions arg_defaultShareOptions) =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationShareOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultShareOptions.Value, Native.Library, "setDefaultShareOptions:"u8), arg_defaultShareOptions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultShareOptions.Value, Native.Library, "setDefaultShareOptions:"u8), arg_defaultShareOptions.Handle);
         private static class Cache_UserSelectedShareOptions { internal static nint Value; }
         public SharedWithYouCore.SWCollaborationShareOptions UserSelectedShareOptions() =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserSelectedShareOptions.Value, Native.Library, "userSelectedShareOptions"u8));
+            new SharedWithYouCore.SWCollaborationShareOptions(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserSelectedShareOptions.Value, Native.Library, "userSelectedShareOptions"u8)));
         private static class Cache_SetUserSelectedShareOptions { internal static nint Value; }
         public void SetUserSelectedShareOptions(SharedWithYouCore.SWCollaborationShareOptions arg_userSelectedShareOptions) =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationShareOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserSelectedShareOptions.Value, Native.Library, "setUserSelectedShareOptions:"u8), arg_userSelectedShareOptions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserSelectedShareOptions.Value, Native.Library, "setUserSelectedShareOptions:"u8), arg_userSelectedShareOptions.Handle);
         private static class Cache_InitiatorHandle { internal static nint Value; }
         public Foundation.NSString InitiatorHandle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitiatorHandle.Value, Native.Library, "initiatorHandle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitiatorHandle.Value, Native.Library, "initiatorHandle"u8)));
         private static class Cache_SetInitiatorHandle { internal static nint Value; }
         public void SetInitiatorHandle(Foundation.NSString arg_initiatorHandle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInitiatorHandle.Value, Native.Library, "setInitiatorHandle:"u8), arg_initiatorHandle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInitiatorHandle.Value, Native.Library, "setInitiatorHandle:"u8), arg_initiatorHandle.Handle);
         private static class Cache_InitiatorNameComponents { internal static nint Value; }
         public Foundation.NSPersonNameComponents InitiatorNameComponents() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPersonNameComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitiatorNameComponents.Value, Native.Library, "initiatorNameComponents"u8));
+            new Foundation.NSPersonNameComponents(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitiatorNameComponents.Value, Native.Library, "initiatorNameComponents"u8)));
         private static class Cache_SetInitiatorNameComponents { internal static nint Value; }
         public void SetInitiatorNameComponents(Foundation.NSPersonNameComponents arg_initiatorNameComponents) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPersonNameComponents, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInitiatorNameComponents.Value, Native.Library, "setInitiatorNameComponents:"u8), arg_initiatorNameComponents);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInitiatorNameComponents.Value, Native.Library, "setInitiatorNameComponents:"u8), arg_initiatorNameComponents.Handle);
     }
     public readonly partial struct SWCollaborationShareOptions(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -139,31 +139,31 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithOptionsGroupsSummary { internal static nint Value; }
         public SWCollaborationShareOptions InitWithOptionsGroupsSummary(Foundation.NSArray arg_optionsGroups, Foundation.NSString arg_summary) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOptionsGroupsSummary.Value, Native.Library, "initWithOptionsGroups:summary:"u8), arg_optionsGroups, arg_summary);
+            new SWCollaborationShareOptions(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOptionsGroupsSummary.Value, Native.Library, "initWithOptionsGroups:summary:"u8), arg_optionsGroups.Handle, arg_summary.Handle));
         private static class Cache_InitWithOptionsGroups { internal static nint Value; }
         public SWCollaborationShareOptions InitWithOptionsGroups(Foundation.NSArray arg_optionsGroups) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOptionsGroups.Value, Native.Library, "initWithOptionsGroups:"u8), arg_optionsGroups);
+            new SWCollaborationShareOptions(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOptionsGroups.Value, Native.Library, "initWithOptionsGroups:"u8), arg_optionsGroups.Handle));
         private static class Cache_ShareOptionsWithOptionsGroupsSummary { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationShareOptions ShareOptionsWithOptionsGroupsSummary(Foundation.NSArray arg_optionsGroups, Foundation.NSString arg_summary) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, SharedWithYouCore.SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShareOptionsWithOptionsGroupsSummary.Value, Native.Library, "shareOptionsWithOptionsGroups:summary:"u8), arg_optionsGroups, arg_summary);
+            new SharedWithYouCore.SWCollaborationShareOptions(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShareOptionsWithOptionsGroupsSummary.Value, Native.Library, "shareOptionsWithOptionsGroups:summary:"u8), arg_optionsGroups.Handle, arg_summary.Handle));
         private static class Cache_ShareOptionsWithOptionsGroups { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationShareOptions ShareOptionsWithOptionsGroups(Foundation.NSArray arg_optionsGroups) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SharedWithYouCore.SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShareOptionsWithOptionsGroups.Value, Native.Library, "shareOptionsWithOptionsGroups:"u8), arg_optionsGroups);
+            new SharedWithYouCore.SWCollaborationShareOptions(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShareOptionsWithOptionsGroups.Value, Native.Library, "shareOptionsWithOptionsGroups:"u8), arg_optionsGroups.Handle));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SWCollaborationShareOptions InitWithCoder(Foundation.NSCoder arg_coder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_coder);
+            new SWCollaborationShareOptions(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_coder.Handle));
         private static class Cache_OptionsGroups { internal static nint Value; }
         public Foundation.NSArray OptionsGroups() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OptionsGroups.Value, Native.Library, "optionsGroups"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OptionsGroups.Value, Native.Library, "optionsGroups"u8)));
         private static class Cache_SetOptionsGroups { internal static nint Value; }
         public void SetOptionsGroups(Foundation.NSArray arg_optionsGroups) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOptionsGroups.Value, Native.Library, "setOptionsGroups:"u8), arg_optionsGroups);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOptionsGroups.Value, Native.Library, "setOptionsGroups:"u8), arg_optionsGroups.Handle);
         private static class Cache_Summary { internal static nint Value; }
         public Foundation.NSString Summary() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Summary.Value, Native.Library, "summary"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Summary.Value, Native.Library, "summary"u8)));
         private static class Cache_SetSummary { internal static nint Value; }
         public void SetSummary(Foundation.NSString arg_summary) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSummary.Value, Native.Library, "setSummary:"u8), arg_summary);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSummary.Value, Native.Library, "setSummary:"u8), arg_summary.Handle);
     }
     public readonly partial struct SWCollaborationOptionsGroup(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -176,31 +176,31 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithIdentifierOptions { internal static nint Value; }
         public SWCollaborationOptionsGroup InitWithIdentifierOptions(Foundation.NSString arg_identifier, Foundation.NSArray arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, SWCollaborationOptionsGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierOptions.Value, Native.Library, "initWithIdentifier:options:"u8), arg_identifier, arg_options);
+            new SWCollaborationOptionsGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierOptions.Value, Native.Library, "initWithIdentifier:options:"u8), arg_identifier.Handle, arg_options.Handle));
         private static class Cache_OptionsGroupWithIdentifierOptions { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationOptionsGroup OptionsGroupWithIdentifierOptions(Foundation.NSString arg_identifier, Foundation.NSArray arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, SharedWithYouCore.SWCollaborationOptionsGroup>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsGroupWithIdentifierOptions.Value, Native.Library, "optionsGroupWithIdentifier:options:"u8), arg_identifier, arg_options);
+            new SharedWithYouCore.SWCollaborationOptionsGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsGroupWithIdentifierOptions.Value, Native.Library, "optionsGroupWithIdentifier:options:"u8), arg_identifier.Handle, arg_options.Handle));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Footer { internal static nint Value; }
         public Foundation.NSString Footer() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Footer.Value, Native.Library, "footer"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Footer.Value, Native.Library, "footer"u8)));
         private static class Cache_SetFooter { internal static nint Value; }
         public void SetFooter(Foundation.NSString arg_footer) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFooter.Value, Native.Library, "setFooter:"u8), arg_footer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFooter.Value, Native.Library, "setFooter:"u8), arg_footer.Handle);
         private static class Cache_Options { internal static nint Value; }
         public Foundation.NSArray Options() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8)));
         private static class Cache_SetOptions { internal static nint Value; }
         public void SetOptions(Foundation.NSArray arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_options);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_options.Handle);
     }
     public readonly partial struct SWCollaborationOption(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -213,37 +213,37 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithTitleIdentifier { internal static nint Value; }
         public SWCollaborationOption InitWithTitleIdentifier(Foundation.NSString arg_title, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, SWCollaborationOption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleIdentifier.Value, Native.Library, "initWithTitle:identifier:"u8), arg_title, arg_identifier);
+            new SWCollaborationOption(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleIdentifier.Value, Native.Library, "initWithTitle:identifier:"u8), arg_title.Handle, arg_identifier.Handle));
         private static class Cache_OptionWithTitleIdentifier { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationOption OptionWithTitleIdentifier(Foundation.NSString arg_title, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, SharedWithYouCore.SWCollaborationOption>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionWithTitleIdentifier.Value, Native.Library, "optionWithTitle:identifier:"u8), arg_title, arg_identifier);
+            new SharedWithYouCore.SWCollaborationOption(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionWithTitleIdentifier.Value, Native.Library, "optionWithTitle:identifier:"u8), arg_title.Handle, arg_identifier.Handle));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Subtitle { internal static nint Value; }
         public Foundation.NSString Subtitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8)));
         private static class Cache_SetSubtitle { internal static nint Value; }
         public void SetSubtitle(Foundation.NSString arg_subtitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSubtitle.Value, Native.Library, "setSubtitle:"u8), arg_subtitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSubtitle.Value, Native.Library, "setSubtitle:"u8), arg_subtitle.Handle);
         private static class Cache_IsSelected { internal static nint Value; }
         public bool IsSelected() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSelected.Value, Native.Library, "isSelected"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSelected.Value, Native.Library, "isSelected"u8));
         private static class Cache_SetSelected { internal static nint Value; }
         public void SetSelected(bool arg_selected) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSelected.Value, Native.Library, "setSelected:"u8), arg_selected);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSelected.Value, Native.Library, "setSelected:"u8), arg_selected);
         private static class Cache_RequiredOptionsIdentifiers { internal static nint Value; }
         public Foundation.NSArray RequiredOptionsIdentifiers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredOptionsIdentifiers.Value, Native.Library, "requiredOptionsIdentifiers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RequiredOptionsIdentifiers.Value, Native.Library, "requiredOptionsIdentifiers"u8)));
         private static class Cache_SetRequiredOptionsIdentifiers { internal static nint Value; }
         public void SetRequiredOptionsIdentifiers(Foundation.NSArray arg_requiredOptionsIdentifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiredOptionsIdentifiers.Value, Native.Library, "setRequiredOptionsIdentifiers:"u8), arg_requiredOptionsIdentifiers);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequiredOptionsIdentifiers.Value, Native.Library, "setRequiredOptionsIdentifiers:"u8), arg_requiredOptionsIdentifiers.Handle);
     }
     public readonly partial struct SWUpdateCollaborationParticipantsAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -256,13 +256,13 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CollaborationMetadata { internal static nint Value; }
         public SharedWithYouCore.SWCollaborationMetadata CollaborationMetadata() =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationMetadata.Value, Native.Library, "collaborationMetadata"u8));
+            new SharedWithYouCore.SWCollaborationMetadata(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CollaborationMetadata.Value, Native.Library, "collaborationMetadata"u8)));
         private static class Cache_AddedIdentities { internal static nint Value; }
         public Foundation.NSArray AddedIdentities() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddedIdentities.Value, Native.Library, "addedIdentities"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AddedIdentities.Value, Native.Library, "addedIdentities"u8)));
         private static class Cache_RemovedIdentities { internal static nint Value; }
         public Foundation.NSArray RemovedIdentities() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemovedIdentities.Value, Native.Library, "removedIdentities"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemovedIdentities.Value, Native.Library, "removedIdentities"u8)));
     }
     public readonly partial struct SWPersonIdentity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -275,10 +275,10 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithRootHash { internal static nint Value; }
         public SWPersonIdentity InitWithRootHash(Foundation.NSData arg_rootHash) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, SWPersonIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRootHash.Value, Native.Library, "initWithRootHash:"u8), arg_rootHash);
+            new SWPersonIdentity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRootHash.Value, Native.Library, "initWithRootHash:"u8), arg_rootHash.Handle));
         private static class Cache_RootHash { internal static nint Value; }
         public Foundation.NSData RootHash() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RootHash.Value, Native.Library, "rootHash"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RootHash.Value, Native.Library, "rootHash"u8)));
     }
     public readonly partial struct SWCollaborationOptionsPickerGroup(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -289,10 +289,10 @@ public static unsafe partial class SharedWithYouCore
         public SharedWithYouCore.SWCollaborationOptionsGroup AsSWCollaborationOptionsGroup => new(Handle);
         private static class Cache_SelectedOptionIdentifier { internal static nint Value; }
         public Foundation.NSString SelectedOptionIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedOptionIdentifier.Value, Native.Library, "selectedOptionIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectedOptionIdentifier.Value, Native.Library, "selectedOptionIdentifier"u8)));
         private static class Cache_SetSelectedOptionIdentifier { internal static nint Value; }
         public void SetSelectedOptionIdentifier(Foundation.NSString arg_selectedOptionIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedOptionIdentifier.Value, Native.Library, "setSelectedOptionIdentifier:"u8), arg_selectedOptionIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedOptionIdentifier.Value, Native.Library, "setSelectedOptionIdentifier:"u8), arg_selectedOptionIdentifier.Handle);
     }
     public readonly partial struct SWPerson(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -304,7 +304,7 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithHandleIdentityDisplayNameThumbnailImageData { internal static nint Value; }
         public SWPerson InitWithHandleIdentityDisplayNameThumbnailImageData(Foundation.NSString arg_handle, SharedWithYouCore.SWPersonIdentity arg_identity, Foundation.NSString arg_displayName, Foundation.NSData arg_thumbnailImageData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SharedWithYouCore.SWPersonIdentity, Foundation.NSString, Foundation.NSData, SWPerson>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHandleIdentityDisplayNameThumbnailImageData.Value, Native.Library, "initWithHandle:identity:displayName:thumbnailImageData:"u8), arg_handle, arg_identity, arg_displayName, arg_thumbnailImageData);
+            new SWPerson(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHandleIdentityDisplayNameThumbnailImageData.Value, Native.Library, "initWithHandle:identity:displayName:thumbnailImageData:"u8), arg_handle.Handle, arg_identity.Handle, arg_displayName.Handle, arg_thumbnailImageData.Handle));
     }
     public readonly partial struct SWPersonIdentityProof(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -317,13 +317,13 @@ public static unsafe partial class SharedWithYouCore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InclusionHashes { internal static nint Value; }
         public Foundation.NSArray InclusionHashes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InclusionHashes.Value, Native.Library, "inclusionHashes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InclusionHashes.Value, Native.Library, "inclusionHashes"u8)));
         private static class Cache_PublicKey { internal static nint Value; }
         public Foundation.NSData PublicKey() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PublicKey.Value, Native.Library, "publicKey"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PublicKey.Value, Native.Library, "publicKey"u8)));
         private static class Cache_PublicKeyIndex { internal static nint Value; }
         public nuint PublicKeyIndex() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PublicKeyIndex.Value, Native.Library, "publicKeyIndex"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_PublicKeyIndex.Value, Native.Library, "publicKeyIndex"u8));
     }
     public readonly partial struct SWSignedPersonIdentityProof(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -334,10 +334,10 @@ public static unsafe partial class SharedWithYouCore
         public SharedWithYouCore.SWPersonIdentityProof AsSWPersonIdentityProof => new(Handle);
         private static class Cache_InitWithPersonIdentityProofSignatureData { internal static nint Value; }
         public SWSignedPersonIdentityProof InitWithPersonIdentityProofSignatureData(SharedWithYouCore.SWPersonIdentityProof arg_personIdentityProof, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWPersonIdentityProof, Foundation.NSData, SWSignedPersonIdentityProof>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPersonIdentityProofSignatureData.Value, Native.Library, "initWithPersonIdentityProof:signatureData:"u8), arg_personIdentityProof, arg_data);
+            new SWSignedPersonIdentityProof(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPersonIdentityProofSignatureData.Value, Native.Library, "initWithPersonIdentityProof:signatureData:"u8), arg_personIdentityProof.Handle, arg_data.Handle));
         private static class Cache_SignatureData { internal static nint Value; }
         public Foundation.NSData SignatureData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignatureData.Value, Native.Library, "signatureData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SignatureData.Value, Native.Library, "signatureData"u8)));
     }
     private static class Cache_SharedWithYouCoreVersionNumber { internal static nint Value; }
     public static double SharedWithYouCoreVersionNumber => *(double*)ObjCRuntime.Export(ref Cache_SharedWithYouCoreVersionNumber.Value, Native.Library, "SharedWithYouCoreVersionNumber");

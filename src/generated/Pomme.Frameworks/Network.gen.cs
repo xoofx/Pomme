@@ -506,1309 +506,1309 @@ public static unsafe partial class Network
     public const uint nw_browse_result_change_txt_record_changed = unchecked((uint)32);
     private static class Cache_nw_retain { internal static nint Value; }
     public static void* nw_retain(void* arg_obj) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_nw_retain.Value, Native.Library, "nw_retain"))(arg_obj);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_nw_retain.Value, Native.Library, "nw_retain"), arg_obj, "nw_retain");
     private static class Cache_nw_release { internal static nint Value; }
     public static void nw_release(void* arg_obj) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_nw_release.Value, Native.Library, "nw_release"))(arg_obj);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_nw_release.Value, Native.Library, "nw_release"), arg_obj, "nw_release");
     private static class Cache_nw_txt_record_create_with_bytes { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_txt_record_create_with_bytes(byte* arg_txt_bytes, nuint arg_txt_len) =>
-        ((delegate* unmanaged<byte*, nuint, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_txt_record_create_with_bytes.Value, Native.Library, "nw_txt_record_create_with_bytes"))(arg_txt_bytes, arg_txt_len);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_nw_txt_record_create_with_bytes.Value, Native.Library, "nw_txt_record_create_with_bytes"), arg_txt_bytes, arg_txt_len, "nw_txt_record_create_with_bytes"));
     private static class Cache_nw_txt_record_create_dictionary { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_txt_record_create_dictionary() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_txt_record_create_dictionary.Value, Native.Library, "nw_txt_record_create_dictionary"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_txt_record_create_dictionary.Value, Native.Library, "nw_txt_record_create_dictionary"), "nw_txt_record_create_dictionary"));
     private static class Cache_nw_txt_record_copy { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_txt_record_copy(ObjCRuntime.NSObject arg_txt_record) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_txt_record_copy.Value, Native.Library, "nw_txt_record_copy"))(arg_txt_record);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_txt_record_copy.Value, Native.Library, "nw_txt_record_copy"), arg_txt_record.Handle, "nw_txt_record_copy"));
     private static class Cache_nw_txt_record_find_key { internal static nint Value; }
     public static Network.nw_txt_record_find_key_t nw_txt_record_find_key(ObjCRuntime.NSObject arg_txt_record, sbyte* arg_key) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, Network.nw_txt_record_find_key_t>) ObjCRuntime.Export(ref Cache_nw_txt_record_find_key.Value, Native.Library, "nw_txt_record_find_key"))(arg_txt_record, arg_key);
+        (Network.nw_txt_record_find_key_t)PommeFrameworksDispatch.call_nint_ptr_uint(ObjCRuntime.Export(ref Cache_nw_txt_record_find_key.Value, Native.Library, "nw_txt_record_find_key"), arg_txt_record.Handle, arg_key, "nw_txt_record_find_key");
     private static class Cache_nw_txt_record_access_key { internal static nint Value; }
     public static bool nw_txt_record_access_key(ObjCRuntime.NSObject arg_txt_record, sbyte* arg_key, nint arg_access_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, nint, bool>) ObjCRuntime.Export(ref Cache_nw_txt_record_access_key.Value, Native.Library, "nw_txt_record_access_key"))(arg_txt_record, arg_key, arg_access_value);
+        PommeFrameworksDispatch.call_nint_ptr_nint_bool(ObjCRuntime.Export(ref Cache_nw_txt_record_access_key.Value, Native.Library, "nw_txt_record_access_key"), arg_txt_record.Handle, arg_key, arg_access_value, "nw_txt_record_access_key");
     private static class Cache_nw_txt_record_set_key { internal static nint Value; }
     public static bool nw_txt_record_set_key(ObjCRuntime.NSObject arg_txt_record, sbyte* arg_key, byte* arg_value, nuint arg_value_len) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, byte*, nuint, bool>) ObjCRuntime.Export(ref Cache_nw_txt_record_set_key.Value, Native.Library, "nw_txt_record_set_key"))(arg_txt_record, arg_key, arg_value, arg_value_len);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_nuint_bool(ObjCRuntime.Export(ref Cache_nw_txt_record_set_key.Value, Native.Library, "nw_txt_record_set_key"), arg_txt_record.Handle, arg_key, arg_value, arg_value_len, "nw_txt_record_set_key");
     private static class Cache_nw_txt_record_remove_key { internal static nint Value; }
     public static bool nw_txt_record_remove_key(ObjCRuntime.NSObject arg_txt_record, sbyte* arg_key) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, bool>) ObjCRuntime.Export(ref Cache_nw_txt_record_remove_key.Value, Native.Library, "nw_txt_record_remove_key"))(arg_txt_record, arg_key);
+        PommeFrameworksDispatch.call_nint_ptr_bool(ObjCRuntime.Export(ref Cache_nw_txt_record_remove_key.Value, Native.Library, "nw_txt_record_remove_key"), arg_txt_record.Handle, arg_key, "nw_txt_record_remove_key");
     private static class Cache_nw_txt_record_get_key_count { internal static nint Value; }
     public static nuint nw_txt_record_get_key_count(ObjCRuntime.NSObject arg_txt_record) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint>) ObjCRuntime.Export(ref Cache_nw_txt_record_get_key_count.Value, Native.Library, "nw_txt_record_get_key_count"))(arg_txt_record);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_nw_txt_record_get_key_count.Value, Native.Library, "nw_txt_record_get_key_count"), arg_txt_record.Handle, "nw_txt_record_get_key_count");
     private static class Cache_nw_txt_record_access_bytes { internal static nint Value; }
     public static bool nw_txt_record_access_bytes(ObjCRuntime.NSObject arg_txt_record, nint arg_access_bytes) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, bool>) ObjCRuntime.Export(ref Cache_nw_txt_record_access_bytes.Value, Native.Library, "nw_txt_record_access_bytes"))(arg_txt_record, arg_access_bytes);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_txt_record_access_bytes.Value, Native.Library, "nw_txt_record_access_bytes"), arg_txt_record.Handle, arg_access_bytes, "nw_txt_record_access_bytes");
     private static class Cache_nw_txt_record_apply { internal static nint Value; }
     public static bool nw_txt_record_apply(ObjCRuntime.NSObject arg_txt_record, nint arg_applier) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, bool>) ObjCRuntime.Export(ref Cache_nw_txt_record_apply.Value, Native.Library, "nw_txt_record_apply"))(arg_txt_record, arg_applier);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_txt_record_apply.Value, Native.Library, "nw_txt_record_apply"), arg_txt_record.Handle, arg_applier, "nw_txt_record_apply");
     private static class Cache_nw_txt_record_is_equal { internal static nint Value; }
     public static bool nw_txt_record_is_equal(ObjCRuntime.NSObject arg_left, ObjCRuntime.NSObject arg_right) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_txt_record_is_equal.Value, Native.Library, "nw_txt_record_is_equal"))(arg_left, arg_right);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_txt_record_is_equal.Value, Native.Library, "nw_txt_record_is_equal"), arg_left.Handle, arg_right.Handle, "nw_txt_record_is_equal");
     private static class Cache_nw_txt_record_is_dictionary { internal static nint Value; }
     public static bool nw_txt_record_is_dictionary(ObjCRuntime.NSObject arg_txt_record) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_txt_record_is_dictionary.Value, Native.Library, "nw_txt_record_is_dictionary"))(arg_txt_record);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_txt_record_is_dictionary.Value, Native.Library, "nw_txt_record_is_dictionary"), arg_txt_record.Handle, "nw_txt_record_is_dictionary");
     private static class Cache_nw_advertise_descriptor_create_bonjour_service { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_advertise_descriptor_create_bonjour_service(sbyte* arg_name, sbyte* arg_type, sbyte* arg_domain) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_create_bonjour_service.Value, Native.Library, "nw_advertise_descriptor_create_bonjour_service"))(arg_name, arg_type, arg_domain);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_ptr_ptr_nint(ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_create_bonjour_service.Value, Native.Library, "nw_advertise_descriptor_create_bonjour_service"), arg_name, arg_type, arg_domain, "nw_advertise_descriptor_create_bonjour_service"));
     private static class Cache_nw_advertise_descriptor_set_txt_record { internal static nint Value; }
     public static void nw_advertise_descriptor_set_txt_record(ObjCRuntime.NSObject arg_advertise_descriptor, void* arg_txt_record, nuint arg_txt_length) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*, nuint, void>) ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_set_txt_record.Value, Native.Library, "nw_advertise_descriptor_set_txt_record"))(arg_advertise_descriptor, arg_txt_record, arg_txt_length);
+        PommeFrameworksDispatch.call_nint_ptr_nuint_void(ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_set_txt_record.Value, Native.Library, "nw_advertise_descriptor_set_txt_record"), arg_advertise_descriptor.Handle, arg_txt_record, arg_txt_length, "nw_advertise_descriptor_set_txt_record");
     private static class Cache_nw_advertise_descriptor_set_no_auto_rename { internal static nint Value; }
     public static void nw_advertise_descriptor_set_no_auto_rename(ObjCRuntime.NSObject arg_advertise_descriptor, bool arg_no_auto_rename) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_set_no_auto_rename.Value, Native.Library, "nw_advertise_descriptor_set_no_auto_rename"))(arg_advertise_descriptor, arg_no_auto_rename);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_set_no_auto_rename.Value, Native.Library, "nw_advertise_descriptor_set_no_auto_rename"), arg_advertise_descriptor.Handle, arg_no_auto_rename, "nw_advertise_descriptor_set_no_auto_rename");
     private static class Cache_nw_advertise_descriptor_get_no_auto_rename { internal static nint Value; }
     public static bool nw_advertise_descriptor_get_no_auto_rename(ObjCRuntime.NSObject arg_advertise_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_get_no_auto_rename.Value, Native.Library, "nw_advertise_descriptor_get_no_auto_rename"))(arg_advertise_descriptor);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_get_no_auto_rename.Value, Native.Library, "nw_advertise_descriptor_get_no_auto_rename"), arg_advertise_descriptor.Handle, "nw_advertise_descriptor_get_no_auto_rename");
     private static class Cache_nw_advertise_descriptor_set_txt_record_object { internal static nint Value; }
     public static void nw_advertise_descriptor_set_txt_record_object(ObjCRuntime.NSObject arg_advertise_descriptor, ObjCRuntime.NSObject arg_txt_record) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_set_txt_record_object.Value, Native.Library, "nw_advertise_descriptor_set_txt_record_object"))(arg_advertise_descriptor, arg_txt_record);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_set_txt_record_object.Value, Native.Library, "nw_advertise_descriptor_set_txt_record_object"), arg_advertise_descriptor.Handle, arg_txt_record.Handle, "nw_advertise_descriptor_set_txt_record_object");
     private static class Cache_nw_advertise_descriptor_copy_txt_record_object { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_advertise_descriptor_copy_txt_record_object(ObjCRuntime.NSObject arg_advertise_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_copy_txt_record_object.Value, Native.Library, "nw_advertise_descriptor_copy_txt_record_object"))(arg_advertise_descriptor);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_copy_txt_record_object.Value, Native.Library, "nw_advertise_descriptor_copy_txt_record_object"), arg_advertise_descriptor.Handle, "nw_advertise_descriptor_copy_txt_record_object"));
     private static class Cache_nw_advertise_descriptor_create_application_service { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_advertise_descriptor_create_application_service(sbyte* arg_application_service_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_create_application_service.Value, Native.Library, "nw_advertise_descriptor_create_application_service"))(arg_application_service_name);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_create_application_service.Value, Native.Library, "nw_advertise_descriptor_create_application_service"), arg_application_service_name, "nw_advertise_descriptor_create_application_service"));
     private static class Cache_nw_advertise_descriptor_get_application_service_name { internal static nint Value; }
     public static sbyte* nw_advertise_descriptor_get_application_service_name(ObjCRuntime.NSObject arg_advertise_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_get_application_service_name.Value, Native.Library, "nw_advertise_descriptor_get_application_service_name"))(arg_advertise_descriptor);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_advertise_descriptor_get_application_service_name.Value, Native.Library, "nw_advertise_descriptor_get_application_service_name"), arg_advertise_descriptor.Handle, "nw_advertise_descriptor_get_application_service_name");
     private static class Cache_nw_protocol_definition_is_equal { internal static nint Value; }
     public static bool nw_protocol_definition_is_equal(ObjCRuntime.NSObject arg_definition1, ObjCRuntime.NSObject arg_definition2) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_definition_is_equal.Value, Native.Library, "nw_protocol_definition_is_equal"))(arg_definition1, arg_definition2);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_definition_is_equal.Value, Native.Library, "nw_protocol_definition_is_equal"), arg_definition1.Handle, arg_definition2.Handle, "nw_protocol_definition_is_equal");
     private static class Cache_nw_protocol_options_copy_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_options_copy_definition(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_options_copy_definition.Value, Native.Library, "nw_protocol_options_copy_definition"))(arg_options);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_protocol_options_copy_definition.Value, Native.Library, "nw_protocol_options_copy_definition"), arg_options.Handle, "nw_protocol_options_copy_definition"));
     private static class Cache_nw_protocol_metadata_copy_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_metadata_copy_definition(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_metadata_copy_definition.Value, Native.Library, "nw_protocol_metadata_copy_definition"))(arg_metadata);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_protocol_metadata_copy_definition.Value, Native.Library, "nw_protocol_metadata_copy_definition"), arg_metadata.Handle, "nw_protocol_metadata_copy_definition"));
     private static class Cache_nw_interface_get_type { internal static nint Value; }
     public static Network.nw_interface_type_t nw_interface_get_type(ObjCRuntime.NSObject arg_interface) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_interface_type_t>) ObjCRuntime.Export(ref Cache_nw_interface_get_type.Value, Native.Library, "nw_interface_get_type"))(arg_interface);
+        (Network.nw_interface_type_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_interface_get_type.Value, Native.Library, "nw_interface_get_type"), arg_interface.Handle, "nw_interface_get_type");
     private static class Cache_nw_interface_get_name { internal static nint Value; }
     public static sbyte* nw_interface_get_name(ObjCRuntime.NSObject arg_interface) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_interface_get_name.Value, Native.Library, "nw_interface_get_name"))(arg_interface);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_interface_get_name.Value, Native.Library, "nw_interface_get_name"), arg_interface.Handle, "nw_interface_get_name");
     private static class Cache_nw_interface_get_index { internal static nint Value; }
     public static uint nw_interface_get_index(ObjCRuntime.NSObject arg_interface) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_interface_get_index.Value, Native.Library, "nw_interface_get_index"))(arg_interface);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_interface_get_index.Value, Native.Library, "nw_interface_get_index"), arg_interface.Handle, "nw_interface_get_index");
     private static class Cache_nw_endpoint_get_type { internal static nint Value; }
     public static Network.nw_endpoint_type_t nw_endpoint_get_type(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_endpoint_type_t>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_type.Value, Native.Library, "nw_endpoint_get_type"))(arg_endpoint);
+        (Network.nw_endpoint_type_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_endpoint_get_type.Value, Native.Library, "nw_endpoint_get_type"), arg_endpoint.Handle, "nw_endpoint_get_type");
     private static class Cache_nw_endpoint_create_host { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_endpoint_create_host(sbyte* arg_hostname, sbyte* arg_port) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_endpoint_create_host.Value, Native.Library, "nw_endpoint_create_host"))(arg_hostname, arg_port);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_ptr_nint(ObjCRuntime.Export(ref Cache_nw_endpoint_create_host.Value, Native.Library, "nw_endpoint_create_host"), arg_hostname, arg_port, "nw_endpoint_create_host"));
     private static class Cache_nw_endpoint_get_hostname { internal static nint Value; }
     public static sbyte* nw_endpoint_get_hostname(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_hostname.Value, Native.Library, "nw_endpoint_get_hostname"))(arg_endpoint);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_get_hostname.Value, Native.Library, "nw_endpoint_get_hostname"), arg_endpoint.Handle, "nw_endpoint_get_hostname");
     private static class Cache_nw_endpoint_copy_port_string { internal static nint Value; }
     public static sbyte* nw_endpoint_copy_port_string(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_endpoint_copy_port_string.Value, Native.Library, "nw_endpoint_copy_port_string"))(arg_endpoint);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_copy_port_string.Value, Native.Library, "nw_endpoint_copy_port_string"), arg_endpoint.Handle, "nw_endpoint_copy_port_string");
     private static class Cache_nw_endpoint_get_port { internal static nint Value; }
     public static ushort nw_endpoint_get_port(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_port.Value, Native.Library, "nw_endpoint_get_port"))(arg_endpoint);
+        PommeFrameworksDispatch.call_nint_ushort(ObjCRuntime.Export(ref Cache_nw_endpoint_get_port.Value, Native.Library, "nw_endpoint_get_port"), arg_endpoint.Handle, "nw_endpoint_get_port");
     private static class Cache_nw_endpoint_create_address { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_endpoint_create_address(void* arg_address) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_endpoint_create_address.Value, Native.Library, "nw_endpoint_create_address"))(arg_address);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_nw_endpoint_create_address.Value, Native.Library, "nw_endpoint_create_address"), arg_address, "nw_endpoint_create_address"));
     private static class Cache_nw_endpoint_copy_address_string { internal static nint Value; }
     public static sbyte* nw_endpoint_copy_address_string(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_endpoint_copy_address_string.Value, Native.Library, "nw_endpoint_copy_address_string"))(arg_endpoint);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_copy_address_string.Value, Native.Library, "nw_endpoint_copy_address_string"), arg_endpoint.Handle, "nw_endpoint_copy_address_string");
     private static class Cache_nw_endpoint_get_address { internal static nint Value; }
     public static void* nw_endpoint_get_address(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_address.Value, Native.Library, "nw_endpoint_get_address"))(arg_endpoint);
+        PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_get_address.Value, Native.Library, "nw_endpoint_get_address"), arg_endpoint.Handle, "nw_endpoint_get_address");
     private static class Cache_nw_endpoint_create_bonjour_service { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_endpoint_create_bonjour_service(sbyte* arg_name, sbyte* arg_type, sbyte* arg_domain) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_endpoint_create_bonjour_service.Value, Native.Library, "nw_endpoint_create_bonjour_service"))(arg_name, arg_type, arg_domain);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_ptr_ptr_nint(ObjCRuntime.Export(ref Cache_nw_endpoint_create_bonjour_service.Value, Native.Library, "nw_endpoint_create_bonjour_service"), arg_name, arg_type, arg_domain, "nw_endpoint_create_bonjour_service"));
     private static class Cache_nw_endpoint_get_bonjour_service_name { internal static nint Value; }
     public static sbyte* nw_endpoint_get_bonjour_service_name(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_bonjour_service_name.Value, Native.Library, "nw_endpoint_get_bonjour_service_name"))(arg_endpoint);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_get_bonjour_service_name.Value, Native.Library, "nw_endpoint_get_bonjour_service_name"), arg_endpoint.Handle, "nw_endpoint_get_bonjour_service_name");
     private static class Cache_nw_endpoint_get_bonjour_service_type { internal static nint Value; }
     public static sbyte* nw_endpoint_get_bonjour_service_type(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_bonjour_service_type.Value, Native.Library, "nw_endpoint_get_bonjour_service_type"))(arg_endpoint);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_get_bonjour_service_type.Value, Native.Library, "nw_endpoint_get_bonjour_service_type"), arg_endpoint.Handle, "nw_endpoint_get_bonjour_service_type");
     private static class Cache_nw_endpoint_get_bonjour_service_domain { internal static nint Value; }
     public static sbyte* nw_endpoint_get_bonjour_service_domain(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_bonjour_service_domain.Value, Native.Library, "nw_endpoint_get_bonjour_service_domain"))(arg_endpoint);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_get_bonjour_service_domain.Value, Native.Library, "nw_endpoint_get_bonjour_service_domain"), arg_endpoint.Handle, "nw_endpoint_get_bonjour_service_domain");
     private static class Cache_nw_endpoint_create_url { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_endpoint_create_url(sbyte* arg_url) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_endpoint_create_url.Value, Native.Library, "nw_endpoint_create_url"))(arg_url);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_nw_endpoint_create_url.Value, Native.Library, "nw_endpoint_create_url"), arg_url, "nw_endpoint_create_url"));
     private static class Cache_nw_endpoint_get_url { internal static nint Value; }
     public static sbyte* nw_endpoint_get_url(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_url.Value, Native.Library, "nw_endpoint_get_url"))(arg_endpoint);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_get_url.Value, Native.Library, "nw_endpoint_get_url"), arg_endpoint.Handle, "nw_endpoint_get_url");
     private static class Cache_nw_endpoint_copy_txt_record { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_endpoint_copy_txt_record(ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_endpoint_copy_txt_record.Value, Native.Library, "nw_endpoint_copy_txt_record"))(arg_endpoint);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_endpoint_copy_txt_record.Value, Native.Library, "nw_endpoint_copy_txt_record"), arg_endpoint.Handle, "nw_endpoint_copy_txt_record"));
     private static class Cache_nw_endpoint_get_signature { internal static nint Value; }
     public static byte* nw_endpoint_get_signature(ObjCRuntime.NSObject arg_endpoint, nuint* arg_out_signature_length) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint*, byte*>) ObjCRuntime.Export(ref Cache_nw_endpoint_get_signature.Value, Native.Library, "nw_endpoint_get_signature"))(arg_endpoint, arg_out_signature_length);
+        (byte*)PommeFrameworksDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_nw_endpoint_get_signature.Value, Native.Library, "nw_endpoint_get_signature"), arg_endpoint.Handle, arg_out_signature_length, "nw_endpoint_get_signature");
     private static class Cache_nw_resolver_config_create_https { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_resolver_config_create_https(ObjCRuntime.NSObject arg_url_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_resolver_config_create_https.Value, Native.Library, "nw_resolver_config_create_https"))(arg_url_endpoint);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_resolver_config_create_https.Value, Native.Library, "nw_resolver_config_create_https"), arg_url_endpoint.Handle, "nw_resolver_config_create_https"));
     private static class Cache_nw_resolver_config_create_tls { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_resolver_config_create_tls(ObjCRuntime.NSObject arg_server_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_resolver_config_create_tls.Value, Native.Library, "nw_resolver_config_create_tls"))(arg_server_endpoint);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_resolver_config_create_tls.Value, Native.Library, "nw_resolver_config_create_tls"), arg_server_endpoint.Handle, "nw_resolver_config_create_tls"));
     private static class Cache_nw_resolver_config_add_server_address { internal static nint Value; }
     public static void nw_resolver_config_add_server_address(ObjCRuntime.NSObject arg_config, ObjCRuntime.NSObject arg_server_address) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_resolver_config_add_server_address.Value, Native.Library, "nw_resolver_config_add_server_address"))(arg_config, arg_server_address);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_resolver_config_add_server_address.Value, Native.Library, "nw_resolver_config_add_server_address"), arg_config.Handle, arg_server_address.Handle, "nw_resolver_config_add_server_address");
     private static class Cache_nw_relay_hop_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_relay_hop_create(ObjCRuntime.NSObject arg_http3_relay_endpoint, ObjCRuntime.NSObject arg_http2_relay_endpoint, ObjCRuntime.NSObject arg_relay_tls_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_relay_hop_create.Value, Native.Library, "nw_relay_hop_create"))(arg_http3_relay_endpoint, arg_http2_relay_endpoint, arg_relay_tls_options);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_relay_hop_create.Value, Native.Library, "nw_relay_hop_create"), arg_http3_relay_endpoint.Handle, arg_http2_relay_endpoint.Handle, arg_relay_tls_options.Handle, "nw_relay_hop_create"));
     private static class Cache_nw_relay_hop_add_additional_http_header_field { internal static nint Value; }
     public static void nw_relay_hop_add_additional_http_header_field(ObjCRuntime.NSObject arg_relay_hop, sbyte* arg_field_name, sbyte* arg_field_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_relay_hop_add_additional_http_header_field.Value, Native.Library, "nw_relay_hop_add_additional_http_header_field"))(arg_relay_hop, arg_field_name, arg_field_value);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_nw_relay_hop_add_additional_http_header_field.Value, Native.Library, "nw_relay_hop_add_additional_http_header_field"), arg_relay_hop.Handle, arg_field_name, arg_field_value, "nw_relay_hop_add_additional_http_header_field");
     private static class Cache_nw_proxy_config_create_relay { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_proxy_config_create_relay(ObjCRuntime.NSObject arg_first_hop, ObjCRuntime.NSObject arg_second_hop) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_proxy_config_create_relay.Value, Native.Library, "nw_proxy_config_create_relay"))(arg_first_hop, arg_second_hop);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_proxy_config_create_relay.Value, Native.Library, "nw_proxy_config_create_relay"), arg_first_hop.Handle, arg_second_hop.Handle, "nw_proxy_config_create_relay"));
     private static class Cache_nw_proxy_config_create_oblivious_http { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_proxy_config_create_oblivious_http(ObjCRuntime.NSObject arg_relay, sbyte* arg_relay_resource_path, byte* arg_gateway_key_config, nuint arg_gateway_key_config_length) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, byte*, nuint, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_proxy_config_create_oblivious_http.Value, Native.Library, "nw_proxy_config_create_oblivious_http"))(arg_relay, arg_relay_resource_path, arg_gateway_key_config, arg_gateway_key_config_length);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_ptr_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_nw_proxy_config_create_oblivious_http.Value, Native.Library, "nw_proxy_config_create_oblivious_http"), arg_relay.Handle, arg_relay_resource_path, arg_gateway_key_config, arg_gateway_key_config_length, "nw_proxy_config_create_oblivious_http"));
     private static class Cache_nw_proxy_config_create_http_connect { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_proxy_config_create_http_connect(ObjCRuntime.NSObject arg_proxy_endpoint, ObjCRuntime.NSObject arg_proxy_tls_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_proxy_config_create_http_connect.Value, Native.Library, "nw_proxy_config_create_http_connect"))(arg_proxy_endpoint, arg_proxy_tls_options);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_proxy_config_create_http_connect.Value, Native.Library, "nw_proxy_config_create_http_connect"), arg_proxy_endpoint.Handle, arg_proxy_tls_options.Handle, "nw_proxy_config_create_http_connect"));
     private static class Cache_nw_proxy_config_create_socksv5 { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_proxy_config_create_socksv5(ObjCRuntime.NSObject arg_proxy_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_proxy_config_create_socksv5.Value, Native.Library, "nw_proxy_config_create_socksv5"))(arg_proxy_endpoint);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_proxy_config_create_socksv5.Value, Native.Library, "nw_proxy_config_create_socksv5"), arg_proxy_endpoint.Handle, "nw_proxy_config_create_socksv5"));
     private static class Cache_nw_proxy_config_set_username_and_password { internal static nint Value; }
     public static void nw_proxy_config_set_username_and_password(ObjCRuntime.NSObject arg_proxy_config, sbyte* arg_username, sbyte* arg_password) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_proxy_config_set_username_and_password.Value, Native.Library, "nw_proxy_config_set_username_and_password"))(arg_proxy_config, arg_username, arg_password);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_nw_proxy_config_set_username_and_password.Value, Native.Library, "nw_proxy_config_set_username_and_password"), arg_proxy_config.Handle, arg_username, arg_password, "nw_proxy_config_set_username_and_password");
     private static class Cache_nw_proxy_config_set_failover_allowed { internal static nint Value; }
     public static void nw_proxy_config_set_failover_allowed(ObjCRuntime.NSObject arg_proxy_config, bool arg_failover_allowed) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_proxy_config_set_failover_allowed.Value, Native.Library, "nw_proxy_config_set_failover_allowed"))(arg_proxy_config, arg_failover_allowed);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_proxy_config_set_failover_allowed.Value, Native.Library, "nw_proxy_config_set_failover_allowed"), arg_proxy_config.Handle, arg_failover_allowed, "nw_proxy_config_set_failover_allowed");
     private static class Cache_nw_proxy_config_get_failover_allowed { internal static nint Value; }
     public static bool nw_proxy_config_get_failover_allowed(ObjCRuntime.NSObject arg_proxy_config) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_proxy_config_get_failover_allowed.Value, Native.Library, "nw_proxy_config_get_failover_allowed"))(arg_proxy_config);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_proxy_config_get_failover_allowed.Value, Native.Library, "nw_proxy_config_get_failover_allowed"), arg_proxy_config.Handle, "nw_proxy_config_get_failover_allowed");
     private static class Cache_nw_proxy_config_add_match_domain { internal static nint Value; }
     public static void nw_proxy_config_add_match_domain(ObjCRuntime.NSObject arg_config, sbyte* arg_match_domain) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_proxy_config_add_match_domain.Value, Native.Library, "nw_proxy_config_add_match_domain"))(arg_config, arg_match_domain);
+        PommeFrameworksDispatch.call_nint_ptr_void(ObjCRuntime.Export(ref Cache_nw_proxy_config_add_match_domain.Value, Native.Library, "nw_proxy_config_add_match_domain"), arg_config.Handle, arg_match_domain, "nw_proxy_config_add_match_domain");
     private static class Cache_nw_proxy_config_clear_match_domains { internal static nint Value; }
     public static void nw_proxy_config_clear_match_domains(ObjCRuntime.NSObject arg_config) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_proxy_config_clear_match_domains.Value, Native.Library, "nw_proxy_config_clear_match_domains"))(arg_config);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_proxy_config_clear_match_domains.Value, Native.Library, "nw_proxy_config_clear_match_domains"), arg_config.Handle, "nw_proxy_config_clear_match_domains");
     private static class Cache_nw_proxy_config_add_excluded_domain { internal static nint Value; }
     public static void nw_proxy_config_add_excluded_domain(ObjCRuntime.NSObject arg_config, sbyte* arg_excluded_domain) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_proxy_config_add_excluded_domain.Value, Native.Library, "nw_proxy_config_add_excluded_domain"))(arg_config, arg_excluded_domain);
+        PommeFrameworksDispatch.call_nint_ptr_void(ObjCRuntime.Export(ref Cache_nw_proxy_config_add_excluded_domain.Value, Native.Library, "nw_proxy_config_add_excluded_domain"), arg_config.Handle, arg_excluded_domain, "nw_proxy_config_add_excluded_domain");
     private static class Cache_nw_proxy_config_clear_excluded_domains { internal static nint Value; }
     public static void nw_proxy_config_clear_excluded_domains(ObjCRuntime.NSObject arg_config) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_proxy_config_clear_excluded_domains.Value, Native.Library, "nw_proxy_config_clear_excluded_domains"))(arg_config);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_proxy_config_clear_excluded_domains.Value, Native.Library, "nw_proxy_config_clear_excluded_domains"), arg_config.Handle, "nw_proxy_config_clear_excluded_domains");
     private static class Cache_nw_proxy_config_enumerate_match_domains { internal static nint Value; }
     public static void nw_proxy_config_enumerate_match_domains(ObjCRuntime.NSObject arg_config, nint arg_enumerator) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_proxy_config_enumerate_match_domains.Value, Native.Library, "nw_proxy_config_enumerate_match_domains"))(arg_config, arg_enumerator);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_proxy_config_enumerate_match_domains.Value, Native.Library, "nw_proxy_config_enumerate_match_domains"), arg_config.Handle, arg_enumerator, "nw_proxy_config_enumerate_match_domains");
     private static class Cache_nw_proxy_config_enumerate_excluded_domains { internal static nint Value; }
     public static void nw_proxy_config_enumerate_excluded_domains(ObjCRuntime.NSObject arg_config, nint arg_enumerator) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_proxy_config_enumerate_excluded_domains.Value, Native.Library, "nw_proxy_config_enumerate_excluded_domains"))(arg_config, arg_enumerator);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_proxy_config_enumerate_excluded_domains.Value, Native.Library, "nw_proxy_config_enumerate_excluded_domains"), arg_config.Handle, arg_enumerator, "nw_proxy_config_enumerate_excluded_domains");
     private static class Cache_nw_privacy_context_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_privacy_context_create(sbyte* arg_description) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_privacy_context_create.Value, Native.Library, "nw_privacy_context_create"))(arg_description);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_nw_privacy_context_create.Value, Native.Library, "nw_privacy_context_create"), arg_description, "nw_privacy_context_create"));
     private static class Cache_nw_privacy_context_flush_cache { internal static nint Value; }
     public static void nw_privacy_context_flush_cache(ObjCRuntime.NSObject arg_privacy_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_privacy_context_flush_cache.Value, Native.Library, "nw_privacy_context_flush_cache"))(arg_privacy_context);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_privacy_context_flush_cache.Value, Native.Library, "nw_privacy_context_flush_cache"), arg_privacy_context.Handle, "nw_privacy_context_flush_cache");
     private static class Cache_nw_privacy_context_disable_logging { internal static nint Value; }
     public static void nw_privacy_context_disable_logging(ObjCRuntime.NSObject arg_privacy_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_privacy_context_disable_logging.Value, Native.Library, "nw_privacy_context_disable_logging"))(arg_privacy_context);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_privacy_context_disable_logging.Value, Native.Library, "nw_privacy_context_disable_logging"), arg_privacy_context.Handle, "nw_privacy_context_disable_logging");
     private static class Cache_nw_privacy_context_require_encrypted_name_resolution { internal static nint Value; }
     public static void nw_privacy_context_require_encrypted_name_resolution(ObjCRuntime.NSObject arg_privacy_context, bool arg_require_encrypted_name_resolution, ObjCRuntime.NSObject arg_fallback_resolver_config) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_privacy_context_require_encrypted_name_resolution.Value, Native.Library, "nw_privacy_context_require_encrypted_name_resolution"))(arg_privacy_context, arg_require_encrypted_name_resolution, arg_fallback_resolver_config);
+        PommeFrameworksDispatch.call_nint_bool_nint_void(ObjCRuntime.Export(ref Cache_nw_privacy_context_require_encrypted_name_resolution.Value, Native.Library, "nw_privacy_context_require_encrypted_name_resolution"), arg_privacy_context.Handle, arg_require_encrypted_name_resolution, arg_fallback_resolver_config.Handle, "nw_privacy_context_require_encrypted_name_resolution");
     private static class Cache_nw_privacy_context_add_proxy { internal static nint Value; }
     public static void nw_privacy_context_add_proxy(ObjCRuntime.NSObject arg_privacy_context, ObjCRuntime.NSObject arg_proxy_config) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_privacy_context_add_proxy.Value, Native.Library, "nw_privacy_context_add_proxy"))(arg_privacy_context, arg_proxy_config);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_privacy_context_add_proxy.Value, Native.Library, "nw_privacy_context_add_proxy"), arg_privacy_context.Handle, arg_proxy_config.Handle, "nw_privacy_context_add_proxy");
     private static class Cache_nw_privacy_context_clear_proxies { internal static nint Value; }
     public static void nw_privacy_context_clear_proxies(ObjCRuntime.NSObject arg_privacy_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_privacy_context_clear_proxies.Value, Native.Library, "nw_privacy_context_clear_proxies"))(arg_privacy_context);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_privacy_context_clear_proxies.Value, Native.Library, "nw_privacy_context_clear_proxies"), arg_privacy_context.Handle, "nw_privacy_context_clear_proxies");
     private static class Cache_nw_parameters_create_secure_tcp { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_create_secure_tcp(nint arg_configure_tls, nint arg_configure_tcp) =>
-        ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_create_secure_tcp.Value, Native.Library, "nw_parameters_create_secure_tcp"))(arg_configure_tls, arg_configure_tcp);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_parameters_create_secure_tcp.Value, Native.Library, "nw_parameters_create_secure_tcp"), arg_configure_tls, arg_configure_tcp, "nw_parameters_create_secure_tcp"));
     private static class Cache_nw_parameters_create_secure_udp { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_create_secure_udp(nint arg_configure_dtls, nint arg_configure_udp) =>
-        ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_create_secure_udp.Value, Native.Library, "nw_parameters_create_secure_udp"))(arg_configure_dtls, arg_configure_udp);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_parameters_create_secure_udp.Value, Native.Library, "nw_parameters_create_secure_udp"), arg_configure_dtls, arg_configure_udp, "nw_parameters_create_secure_udp"));
     private static class Cache_nw_parameters_create_custom_ip { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_create_custom_ip(byte arg_custom_ip_protocol_number, nint arg_configure_ip) =>
-        ((delegate* unmanaged<byte, nint, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_create_custom_ip.Value, Native.Library, "nw_parameters_create_custom_ip"))(arg_custom_ip_protocol_number, arg_configure_ip);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_byte_nint_nint(ObjCRuntime.Export(ref Cache_nw_parameters_create_custom_ip.Value, Native.Library, "nw_parameters_create_custom_ip"), arg_custom_ip_protocol_number, arg_configure_ip, "nw_parameters_create_custom_ip"));
     private static class Cache_nw_parameters_create_quic { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_create_quic(nint arg_configure_quic) =>
-        ((delegate* unmanaged<nint, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_create_quic.Value, Native.Library, "nw_parameters_create_quic"))(arg_configure_quic);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_parameters_create_quic.Value, Native.Library, "nw_parameters_create_quic"), arg_configure_quic, "nw_parameters_create_quic"));
     private static class Cache_nw_parameters_create_application_service { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_create_application_service() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_create_application_service.Value, Native.Library, "nw_parameters_create_application_service"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_parameters_create_application_service.Value, Native.Library, "nw_parameters_create_application_service"), "nw_parameters_create_application_service"));
     private static class Cache_nw_parameters_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_create.Value, Native.Library, "nw_parameters_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_parameters_create.Value, Native.Library, "nw_parameters_create"), "nw_parameters_create"));
     private static class Cache_nw_parameters_copy { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_copy(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_copy.Value, Native.Library, "nw_parameters_copy"))(arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_parameters_copy.Value, Native.Library, "nw_parameters_copy"), arg_parameters.Handle, "nw_parameters_copy"));
     private static class Cache_nw_parameters_set_privacy_context { internal static nint Value; }
     public static void nw_parameters_set_privacy_context(ObjCRuntime.NSObject arg_parameters, ObjCRuntime.NSObject arg_privacy_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_privacy_context.Value, Native.Library, "nw_parameters_set_privacy_context"))(arg_parameters, arg_privacy_context);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_privacy_context.Value, Native.Library, "nw_parameters_set_privacy_context"), arg_parameters.Handle, arg_privacy_context.Handle, "nw_parameters_set_privacy_context");
     private static class Cache_nw_parameters_set_attribution { internal static nint Value; }
     public static void nw_parameters_set_attribution(ObjCRuntime.NSObject arg_parameters, Network.nw_parameters_attribution_t arg_attribution) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_parameters_attribution_t, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_attribution.Value, Native.Library, "nw_parameters_set_attribution"))(arg_parameters, arg_attribution);
+        PommeFrameworksDispatch.call_nint_byte_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_attribution.Value, Native.Library, "nw_parameters_set_attribution"), arg_parameters.Handle, (byte)arg_attribution, "nw_parameters_set_attribution");
     private static class Cache_nw_parameters_get_attribution { internal static nint Value; }
     public static Network.nw_parameters_attribution_t nw_parameters_get_attribution(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_parameters_attribution_t>) ObjCRuntime.Export(ref Cache_nw_parameters_get_attribution.Value, Native.Library, "nw_parameters_get_attribution"))(arg_parameters);
+        (Network.nw_parameters_attribution_t)PommeFrameworksDispatch.call_nint_byte(ObjCRuntime.Export(ref Cache_nw_parameters_get_attribution.Value, Native.Library, "nw_parameters_get_attribution"), arg_parameters.Handle, "nw_parameters_get_attribution");
     private static class Cache_nw_parameters_require_interface { internal static nint Value; }
     public static void nw_parameters_require_interface(ObjCRuntime.NSObject arg_parameters, ObjCRuntime.NSObject arg_interface) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_parameters_require_interface.Value, Native.Library, "nw_parameters_require_interface"))(arg_parameters, arg_interface);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_parameters_require_interface.Value, Native.Library, "nw_parameters_require_interface"), arg_parameters.Handle, arg_interface.Handle, "nw_parameters_require_interface");
     private static class Cache_nw_parameters_copy_required_interface { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_copy_required_interface(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_copy_required_interface.Value, Native.Library, "nw_parameters_copy_required_interface"))(arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_parameters_copy_required_interface.Value, Native.Library, "nw_parameters_copy_required_interface"), arg_parameters.Handle, "nw_parameters_copy_required_interface"));
     private static class Cache_nw_parameters_prohibit_interface { internal static nint Value; }
     public static void nw_parameters_prohibit_interface(ObjCRuntime.NSObject arg_parameters, ObjCRuntime.NSObject arg_interface) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_parameters_prohibit_interface.Value, Native.Library, "nw_parameters_prohibit_interface"))(arg_parameters, arg_interface);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_parameters_prohibit_interface.Value, Native.Library, "nw_parameters_prohibit_interface"), arg_parameters.Handle, arg_interface.Handle, "nw_parameters_prohibit_interface");
     private static class Cache_nw_parameters_clear_prohibited_interfaces { internal static nint Value; }
     public static void nw_parameters_clear_prohibited_interfaces(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_parameters_clear_prohibited_interfaces.Value, Native.Library, "nw_parameters_clear_prohibited_interfaces"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_parameters_clear_prohibited_interfaces.Value, Native.Library, "nw_parameters_clear_prohibited_interfaces"), arg_parameters.Handle, "nw_parameters_clear_prohibited_interfaces");
     private static class Cache_nw_parameters_iterate_prohibited_interfaces { internal static nint Value; }
     public static void nw_parameters_iterate_prohibited_interfaces(ObjCRuntime.NSObject arg_parameters, nint arg_iterate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_parameters_iterate_prohibited_interfaces.Value, Native.Library, "nw_parameters_iterate_prohibited_interfaces"))(arg_parameters, arg_iterate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_parameters_iterate_prohibited_interfaces.Value, Native.Library, "nw_parameters_iterate_prohibited_interfaces"), arg_parameters.Handle, arg_iterate_block, "nw_parameters_iterate_prohibited_interfaces");
     private static class Cache_nw_parameters_set_required_interface_type { internal static nint Value; }
     public static void nw_parameters_set_required_interface_type(ObjCRuntime.NSObject arg_parameters, Network.nw_interface_type_t arg_interface_type) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_interface_type_t, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_required_interface_type.Value, Native.Library, "nw_parameters_set_required_interface_type"))(arg_parameters, arg_interface_type);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_required_interface_type.Value, Native.Library, "nw_parameters_set_required_interface_type"), arg_parameters.Handle, (uint)arg_interface_type, "nw_parameters_set_required_interface_type");
     private static class Cache_nw_parameters_get_required_interface_type { internal static nint Value; }
     public static Network.nw_interface_type_t nw_parameters_get_required_interface_type(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_interface_type_t>) ObjCRuntime.Export(ref Cache_nw_parameters_get_required_interface_type.Value, Native.Library, "nw_parameters_get_required_interface_type"))(arg_parameters);
+        (Network.nw_interface_type_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_parameters_get_required_interface_type.Value, Native.Library, "nw_parameters_get_required_interface_type"), arg_parameters.Handle, "nw_parameters_get_required_interface_type");
     private static class Cache_nw_parameters_prohibit_interface_type { internal static nint Value; }
     public static void nw_parameters_prohibit_interface_type(ObjCRuntime.NSObject arg_parameters, Network.nw_interface_type_t arg_interface_type) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_interface_type_t, void>) ObjCRuntime.Export(ref Cache_nw_parameters_prohibit_interface_type.Value, Native.Library, "nw_parameters_prohibit_interface_type"))(arg_parameters, arg_interface_type);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_parameters_prohibit_interface_type.Value, Native.Library, "nw_parameters_prohibit_interface_type"), arg_parameters.Handle, (uint)arg_interface_type, "nw_parameters_prohibit_interface_type");
     private static class Cache_nw_parameters_clear_prohibited_interface_types { internal static nint Value; }
     public static void nw_parameters_clear_prohibited_interface_types(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_parameters_clear_prohibited_interface_types.Value, Native.Library, "nw_parameters_clear_prohibited_interface_types"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_parameters_clear_prohibited_interface_types.Value, Native.Library, "nw_parameters_clear_prohibited_interface_types"), arg_parameters.Handle, "nw_parameters_clear_prohibited_interface_types");
     private static class Cache_nw_parameters_iterate_prohibited_interface_types { internal static nint Value; }
     public static void nw_parameters_iterate_prohibited_interface_types(ObjCRuntime.NSObject arg_parameters, nint arg_iterate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_parameters_iterate_prohibited_interface_types.Value, Native.Library, "nw_parameters_iterate_prohibited_interface_types"))(arg_parameters, arg_iterate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_parameters_iterate_prohibited_interface_types.Value, Native.Library, "nw_parameters_iterate_prohibited_interface_types"), arg_parameters.Handle, arg_iterate_block, "nw_parameters_iterate_prohibited_interface_types");
     private static class Cache_nw_parameters_set_prohibit_expensive { internal static nint Value; }
     public static void nw_parameters_set_prohibit_expensive(ObjCRuntime.NSObject arg_parameters, bool arg_prohibit_expensive) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_prohibit_expensive.Value, Native.Library, "nw_parameters_set_prohibit_expensive"))(arg_parameters, arg_prohibit_expensive);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_prohibit_expensive.Value, Native.Library, "nw_parameters_set_prohibit_expensive"), arg_parameters.Handle, arg_prohibit_expensive, "nw_parameters_set_prohibit_expensive");
     private static class Cache_nw_parameters_get_prohibit_expensive { internal static nint Value; }
     public static bool nw_parameters_get_prohibit_expensive(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_get_prohibit_expensive.Value, Native.Library, "nw_parameters_get_prohibit_expensive"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_get_prohibit_expensive.Value, Native.Library, "nw_parameters_get_prohibit_expensive"), arg_parameters.Handle, "nw_parameters_get_prohibit_expensive");
     private static class Cache_nw_parameters_set_prohibit_constrained { internal static nint Value; }
     public static void nw_parameters_set_prohibit_constrained(ObjCRuntime.NSObject arg_parameters, bool arg_prohibit_constrained) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_prohibit_constrained.Value, Native.Library, "nw_parameters_set_prohibit_constrained"))(arg_parameters, arg_prohibit_constrained);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_prohibit_constrained.Value, Native.Library, "nw_parameters_set_prohibit_constrained"), arg_parameters.Handle, arg_prohibit_constrained, "nw_parameters_set_prohibit_constrained");
     private static class Cache_nw_parameters_get_prohibit_constrained { internal static nint Value; }
     public static bool nw_parameters_get_prohibit_constrained(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_get_prohibit_constrained.Value, Native.Library, "nw_parameters_get_prohibit_constrained"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_get_prohibit_constrained.Value, Native.Library, "nw_parameters_get_prohibit_constrained"), arg_parameters.Handle, "nw_parameters_get_prohibit_constrained");
     private static class Cache_nw_parameters_set_allow_ultra_constrained { internal static nint Value; }
     public static void nw_parameters_set_allow_ultra_constrained(ObjCRuntime.NSObject arg_parameters, bool arg_allow_ultra_constrained) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_allow_ultra_constrained.Value, Native.Library, "nw_parameters_set_allow_ultra_constrained"))(arg_parameters, arg_allow_ultra_constrained);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_allow_ultra_constrained.Value, Native.Library, "nw_parameters_set_allow_ultra_constrained"), arg_parameters.Handle, arg_allow_ultra_constrained, "nw_parameters_set_allow_ultra_constrained");
     private static class Cache_nw_parameters_get_allow_ultra_constrained { internal static nint Value; }
     public static bool nw_parameters_get_allow_ultra_constrained(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_get_allow_ultra_constrained.Value, Native.Library, "nw_parameters_get_allow_ultra_constrained"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_get_allow_ultra_constrained.Value, Native.Library, "nw_parameters_get_allow_ultra_constrained"), arg_parameters.Handle, "nw_parameters_get_allow_ultra_constrained");
     private static class Cache_nw_parameters_set_reuse_local_address { internal static nint Value; }
     public static void nw_parameters_set_reuse_local_address(ObjCRuntime.NSObject arg_parameters, bool arg_reuse_local_address) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_reuse_local_address.Value, Native.Library, "nw_parameters_set_reuse_local_address"))(arg_parameters, arg_reuse_local_address);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_reuse_local_address.Value, Native.Library, "nw_parameters_set_reuse_local_address"), arg_parameters.Handle, arg_reuse_local_address, "nw_parameters_set_reuse_local_address");
     private static class Cache_nw_parameters_get_reuse_local_address { internal static nint Value; }
     public static bool nw_parameters_get_reuse_local_address(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_get_reuse_local_address.Value, Native.Library, "nw_parameters_get_reuse_local_address"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_get_reuse_local_address.Value, Native.Library, "nw_parameters_get_reuse_local_address"), arg_parameters.Handle, "nw_parameters_get_reuse_local_address");
     private static class Cache_nw_parameters_set_local_endpoint { internal static nint Value; }
     public static void nw_parameters_set_local_endpoint(ObjCRuntime.NSObject arg_parameters, ObjCRuntime.NSObject arg_local_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_local_endpoint.Value, Native.Library, "nw_parameters_set_local_endpoint"))(arg_parameters, arg_local_endpoint);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_local_endpoint.Value, Native.Library, "nw_parameters_set_local_endpoint"), arg_parameters.Handle, arg_local_endpoint.Handle, "nw_parameters_set_local_endpoint");
     private static class Cache_nw_parameters_copy_local_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_copy_local_endpoint(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_copy_local_endpoint.Value, Native.Library, "nw_parameters_copy_local_endpoint"))(arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_parameters_copy_local_endpoint.Value, Native.Library, "nw_parameters_copy_local_endpoint"), arg_parameters.Handle, "nw_parameters_copy_local_endpoint"));
     private static class Cache_nw_parameters_set_include_peer_to_peer { internal static nint Value; }
     public static void nw_parameters_set_include_peer_to_peer(ObjCRuntime.NSObject arg_parameters, bool arg_include_peer_to_peer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_include_peer_to_peer.Value, Native.Library, "nw_parameters_set_include_peer_to_peer"))(arg_parameters, arg_include_peer_to_peer);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_include_peer_to_peer.Value, Native.Library, "nw_parameters_set_include_peer_to_peer"), arg_parameters.Handle, arg_include_peer_to_peer, "nw_parameters_set_include_peer_to_peer");
     private static class Cache_nw_parameters_get_include_peer_to_peer { internal static nint Value; }
     public static bool nw_parameters_get_include_peer_to_peer(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_get_include_peer_to_peer.Value, Native.Library, "nw_parameters_get_include_peer_to_peer"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_get_include_peer_to_peer.Value, Native.Library, "nw_parameters_get_include_peer_to_peer"), arg_parameters.Handle, "nw_parameters_get_include_peer_to_peer");
     private static class Cache_nw_parameters_set_fast_open_enabled { internal static nint Value; }
     public static void nw_parameters_set_fast_open_enabled(ObjCRuntime.NSObject arg_parameters, bool arg_fast_open_enabled) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_fast_open_enabled.Value, Native.Library, "nw_parameters_set_fast_open_enabled"))(arg_parameters, arg_fast_open_enabled);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_fast_open_enabled.Value, Native.Library, "nw_parameters_set_fast_open_enabled"), arg_parameters.Handle, arg_fast_open_enabled, "nw_parameters_set_fast_open_enabled");
     private static class Cache_nw_parameters_get_fast_open_enabled { internal static nint Value; }
     public static bool nw_parameters_get_fast_open_enabled(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_get_fast_open_enabled.Value, Native.Library, "nw_parameters_get_fast_open_enabled"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_get_fast_open_enabled.Value, Native.Library, "nw_parameters_get_fast_open_enabled"), arg_parameters.Handle, "nw_parameters_get_fast_open_enabled");
     private static class Cache_nw_parameters_set_service_class { internal static nint Value; }
     public static void nw_parameters_set_service_class(ObjCRuntime.NSObject arg_parameters, Network.nw_service_class_t arg_service_class) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_service_class_t, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_service_class.Value, Native.Library, "nw_parameters_set_service_class"))(arg_parameters, arg_service_class);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_service_class.Value, Native.Library, "nw_parameters_set_service_class"), arg_parameters.Handle, (uint)arg_service_class, "nw_parameters_set_service_class");
     private static class Cache_nw_parameters_get_service_class { internal static nint Value; }
     public static Network.nw_service_class_t nw_parameters_get_service_class(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_service_class_t>) ObjCRuntime.Export(ref Cache_nw_parameters_get_service_class.Value, Native.Library, "nw_parameters_get_service_class"))(arg_parameters);
+        (Network.nw_service_class_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_parameters_get_service_class.Value, Native.Library, "nw_parameters_get_service_class"), arg_parameters.Handle, "nw_parameters_get_service_class");
     private static class Cache_nw_parameters_set_multipath_service { internal static nint Value; }
     public static void nw_parameters_set_multipath_service(ObjCRuntime.NSObject arg_parameters, Network.nw_multipath_service_t arg_multipath_service) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_multipath_service_t, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_multipath_service.Value, Native.Library, "nw_parameters_set_multipath_service"))(arg_parameters, arg_multipath_service);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_multipath_service.Value, Native.Library, "nw_parameters_set_multipath_service"), arg_parameters.Handle, (uint)arg_multipath_service, "nw_parameters_set_multipath_service");
     private static class Cache_nw_parameters_get_multipath_service { internal static nint Value; }
     public static Network.nw_multipath_service_t nw_parameters_get_multipath_service(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_multipath_service_t>) ObjCRuntime.Export(ref Cache_nw_parameters_get_multipath_service.Value, Native.Library, "nw_parameters_get_multipath_service"))(arg_parameters);
+        (Network.nw_multipath_service_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_parameters_get_multipath_service.Value, Native.Library, "nw_parameters_get_multipath_service"), arg_parameters.Handle, "nw_parameters_get_multipath_service");
     private static class Cache_nw_parameters_copy_default_protocol_stack { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_parameters_copy_default_protocol_stack(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_parameters_copy_default_protocol_stack.Value, Native.Library, "nw_parameters_copy_default_protocol_stack"))(arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_parameters_copy_default_protocol_stack.Value, Native.Library, "nw_parameters_copy_default_protocol_stack"), arg_parameters.Handle, "nw_parameters_copy_default_protocol_stack"));
     private static class Cache_nw_protocol_stack_prepend_application_protocol { internal static nint Value; }
     public static void nw_protocol_stack_prepend_application_protocol(ObjCRuntime.NSObject arg_stack, ObjCRuntime.NSObject arg_protocol) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_protocol_stack_prepend_application_protocol.Value, Native.Library, "nw_protocol_stack_prepend_application_protocol"))(arg_stack, arg_protocol);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_protocol_stack_prepend_application_protocol.Value, Native.Library, "nw_protocol_stack_prepend_application_protocol"), arg_stack.Handle, arg_protocol.Handle, "nw_protocol_stack_prepend_application_protocol");
     private static class Cache_nw_protocol_stack_clear_application_protocols { internal static nint Value; }
     public static void nw_protocol_stack_clear_application_protocols(ObjCRuntime.NSObject arg_stack) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_protocol_stack_clear_application_protocols.Value, Native.Library, "nw_protocol_stack_clear_application_protocols"))(arg_stack);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_protocol_stack_clear_application_protocols.Value, Native.Library, "nw_protocol_stack_clear_application_protocols"), arg_stack.Handle, "nw_protocol_stack_clear_application_protocols");
     private static class Cache_nw_protocol_stack_iterate_application_protocols { internal static nint Value; }
     public static void nw_protocol_stack_iterate_application_protocols(ObjCRuntime.NSObject arg_stack, nint arg_iterate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_protocol_stack_iterate_application_protocols.Value, Native.Library, "nw_protocol_stack_iterate_application_protocols"))(arg_stack, arg_iterate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_protocol_stack_iterate_application_protocols.Value, Native.Library, "nw_protocol_stack_iterate_application_protocols"), arg_stack.Handle, arg_iterate_block, "nw_protocol_stack_iterate_application_protocols");
     private static class Cache_nw_protocol_stack_copy_transport_protocol { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_stack_copy_transport_protocol(ObjCRuntime.NSObject arg_stack) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_stack_copy_transport_protocol.Value, Native.Library, "nw_protocol_stack_copy_transport_protocol"))(arg_stack);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_protocol_stack_copy_transport_protocol.Value, Native.Library, "nw_protocol_stack_copy_transport_protocol"), arg_stack.Handle, "nw_protocol_stack_copy_transport_protocol"));
     private static class Cache_nw_protocol_stack_set_transport_protocol { internal static nint Value; }
     public static void nw_protocol_stack_set_transport_protocol(ObjCRuntime.NSObject arg_stack, ObjCRuntime.NSObject arg_protocol) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_protocol_stack_set_transport_protocol.Value, Native.Library, "nw_protocol_stack_set_transport_protocol"))(arg_stack, arg_protocol);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_protocol_stack_set_transport_protocol.Value, Native.Library, "nw_protocol_stack_set_transport_protocol"), arg_stack.Handle, arg_protocol.Handle, "nw_protocol_stack_set_transport_protocol");
     private static class Cache_nw_protocol_stack_copy_internet_protocol { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_stack_copy_internet_protocol(ObjCRuntime.NSObject arg_stack) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_stack_copy_internet_protocol.Value, Native.Library, "nw_protocol_stack_copy_internet_protocol"))(arg_stack);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_protocol_stack_copy_internet_protocol.Value, Native.Library, "nw_protocol_stack_copy_internet_protocol"), arg_stack.Handle, "nw_protocol_stack_copy_internet_protocol"));
     private static class Cache_nw_parameters_set_local_only { internal static nint Value; }
     public static void nw_parameters_set_local_only(ObjCRuntime.NSObject arg_parameters, bool arg_local_only) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_local_only.Value, Native.Library, "nw_parameters_set_local_only"))(arg_parameters, arg_local_only);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_local_only.Value, Native.Library, "nw_parameters_set_local_only"), arg_parameters.Handle, arg_local_only, "nw_parameters_set_local_only");
     private static class Cache_nw_parameters_get_local_only { internal static nint Value; }
     public static bool nw_parameters_get_local_only(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_get_local_only.Value, Native.Library, "nw_parameters_get_local_only"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_get_local_only.Value, Native.Library, "nw_parameters_get_local_only"), arg_parameters.Handle, "nw_parameters_get_local_only");
     private static class Cache_nw_parameters_set_prefer_no_proxy { internal static nint Value; }
     public static void nw_parameters_set_prefer_no_proxy(ObjCRuntime.NSObject arg_parameters, bool arg_prefer_no_proxy) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_prefer_no_proxy.Value, Native.Library, "nw_parameters_set_prefer_no_proxy"))(arg_parameters, arg_prefer_no_proxy);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_prefer_no_proxy.Value, Native.Library, "nw_parameters_set_prefer_no_proxy"), arg_parameters.Handle, arg_prefer_no_proxy, "nw_parameters_set_prefer_no_proxy");
     private static class Cache_nw_parameters_get_prefer_no_proxy { internal static nint Value; }
     public static bool nw_parameters_get_prefer_no_proxy(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_get_prefer_no_proxy.Value, Native.Library, "nw_parameters_get_prefer_no_proxy"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_get_prefer_no_proxy.Value, Native.Library, "nw_parameters_get_prefer_no_proxy"), arg_parameters.Handle, "nw_parameters_get_prefer_no_proxy");
     private static class Cache_nw_parameters_set_expired_dns_behavior { internal static nint Value; }
     public static void nw_parameters_set_expired_dns_behavior(ObjCRuntime.NSObject arg_parameters, Network.nw_parameters_expired_dns_behavior_t arg_expired_dns_behavior) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_parameters_expired_dns_behavior_t, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_expired_dns_behavior.Value, Native.Library, "nw_parameters_set_expired_dns_behavior"))(arg_parameters, arg_expired_dns_behavior);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_expired_dns_behavior.Value, Native.Library, "nw_parameters_set_expired_dns_behavior"), arg_parameters.Handle, (uint)arg_expired_dns_behavior, "nw_parameters_set_expired_dns_behavior");
     private static class Cache_nw_parameters_get_expired_dns_behavior { internal static nint Value; }
     public static Network.nw_parameters_expired_dns_behavior_t nw_parameters_get_expired_dns_behavior(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_parameters_expired_dns_behavior_t>) ObjCRuntime.Export(ref Cache_nw_parameters_get_expired_dns_behavior.Value, Native.Library, "nw_parameters_get_expired_dns_behavior"))(arg_parameters);
+        (Network.nw_parameters_expired_dns_behavior_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_parameters_get_expired_dns_behavior.Value, Native.Library, "nw_parameters_get_expired_dns_behavior"), arg_parameters.Handle, "nw_parameters_get_expired_dns_behavior");
     private static class Cache_nw_parameters_set_requires_dnssec_validation { internal static nint Value; }
     public static void nw_parameters_set_requires_dnssec_validation(ObjCRuntime.NSObject arg_parameters, bool arg_requires_dnssec_validation) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_parameters_set_requires_dnssec_validation.Value, Native.Library, "nw_parameters_set_requires_dnssec_validation"))(arg_parameters, arg_requires_dnssec_validation);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_parameters_set_requires_dnssec_validation.Value, Native.Library, "nw_parameters_set_requires_dnssec_validation"), arg_parameters.Handle, arg_requires_dnssec_validation, "nw_parameters_set_requires_dnssec_validation");
     private static class Cache_nw_parameters_requires_dnssec_validation { internal static nint Value; }
     public static bool nw_parameters_requires_dnssec_validation(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_parameters_requires_dnssec_validation.Value, Native.Library, "nw_parameters_requires_dnssec_validation"))(arg_parameters);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_parameters_requires_dnssec_validation.Value, Native.Library, "nw_parameters_requires_dnssec_validation"), arg_parameters.Handle, "nw_parameters_requires_dnssec_validation");
     private static class Cache_nw_browse_descriptor_create_bonjour_service { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_browse_descriptor_create_bonjour_service(sbyte* arg_type, sbyte* arg_domain) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_browse_descriptor_create_bonjour_service.Value, Native.Library, "nw_browse_descriptor_create_bonjour_service"))(arg_type, arg_domain);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_ptr_nint(ObjCRuntime.Export(ref Cache_nw_browse_descriptor_create_bonjour_service.Value, Native.Library, "nw_browse_descriptor_create_bonjour_service"), arg_type, arg_domain, "nw_browse_descriptor_create_bonjour_service"));
     private static class Cache_nw_browse_descriptor_get_bonjour_service_type { internal static nint Value; }
     public static sbyte* nw_browse_descriptor_get_bonjour_service_type(ObjCRuntime.NSObject arg_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_browse_descriptor_get_bonjour_service_type.Value, Native.Library, "nw_browse_descriptor_get_bonjour_service_type"))(arg_descriptor);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_browse_descriptor_get_bonjour_service_type.Value, Native.Library, "nw_browse_descriptor_get_bonjour_service_type"), arg_descriptor.Handle, "nw_browse_descriptor_get_bonjour_service_type");
     private static class Cache_nw_browse_descriptor_get_bonjour_service_domain { internal static nint Value; }
     public static sbyte* nw_browse_descriptor_get_bonjour_service_domain(ObjCRuntime.NSObject arg_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_browse_descriptor_get_bonjour_service_domain.Value, Native.Library, "nw_browse_descriptor_get_bonjour_service_domain"))(arg_descriptor);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_browse_descriptor_get_bonjour_service_domain.Value, Native.Library, "nw_browse_descriptor_get_bonjour_service_domain"), arg_descriptor.Handle, "nw_browse_descriptor_get_bonjour_service_domain");
     private static class Cache_nw_browse_descriptor_set_include_txt_record { internal static nint Value; }
     public static void nw_browse_descriptor_set_include_txt_record(ObjCRuntime.NSObject arg_descriptor, bool arg_include_txt_record) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_browse_descriptor_set_include_txt_record.Value, Native.Library, "nw_browse_descriptor_set_include_txt_record"))(arg_descriptor, arg_include_txt_record);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_browse_descriptor_set_include_txt_record.Value, Native.Library, "nw_browse_descriptor_set_include_txt_record"), arg_descriptor.Handle, arg_include_txt_record, "nw_browse_descriptor_set_include_txt_record");
     private static class Cache_nw_browse_descriptor_get_include_txt_record { internal static nint Value; }
     public static bool nw_browse_descriptor_get_include_txt_record(ObjCRuntime.NSObject arg_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_browse_descriptor_get_include_txt_record.Value, Native.Library, "nw_browse_descriptor_get_include_txt_record"))(arg_descriptor);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_browse_descriptor_get_include_txt_record.Value, Native.Library, "nw_browse_descriptor_get_include_txt_record"), arg_descriptor.Handle, "nw_browse_descriptor_get_include_txt_record");
     private static class Cache_nw_browse_descriptor_create_application_service { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_browse_descriptor_create_application_service(sbyte* arg_application_service_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_browse_descriptor_create_application_service.Value, Native.Library, "nw_browse_descriptor_create_application_service"))(arg_application_service_name);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_nw_browse_descriptor_create_application_service.Value, Native.Library, "nw_browse_descriptor_create_application_service"), arg_application_service_name, "nw_browse_descriptor_create_application_service"));
     private static class Cache_nw_browse_descriptor_get_application_service_name { internal static nint Value; }
     public static sbyte* nw_browse_descriptor_get_application_service_name(ObjCRuntime.NSObject arg_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_browse_descriptor_get_application_service_name.Value, Native.Library, "nw_browse_descriptor_get_application_service_name"))(arg_descriptor);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_browse_descriptor_get_application_service_name.Value, Native.Library, "nw_browse_descriptor_get_application_service_name"), arg_descriptor.Handle, "nw_browse_descriptor_get_application_service_name");
     private static class Cache_nw_browse_result_copy_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_browse_result_copy_endpoint(ObjCRuntime.NSObject arg_result) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_browse_result_copy_endpoint.Value, Native.Library, "nw_browse_result_copy_endpoint"))(arg_result);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_browse_result_copy_endpoint.Value, Native.Library, "nw_browse_result_copy_endpoint"), arg_result.Handle, "nw_browse_result_copy_endpoint"));
     private static class Cache_nw_browse_result_get_changes { internal static nint Value; }
     public static ulong nw_browse_result_get_changes(ObjCRuntime.NSObject arg_old_result, ObjCRuntime.NSObject arg_new_result) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_browse_result_get_changes.Value, Native.Library, "nw_browse_result_get_changes"))(arg_old_result, arg_new_result);
+        PommeFrameworksDispatch.call_nint_nint_ulong(ObjCRuntime.Export(ref Cache_nw_browse_result_get_changes.Value, Native.Library, "nw_browse_result_get_changes"), arg_old_result.Handle, arg_new_result.Handle, "nw_browse_result_get_changes");
     private static class Cache_nw_browse_result_get_interfaces_count { internal static nint Value; }
     public static nuint nw_browse_result_get_interfaces_count(ObjCRuntime.NSObject arg_result) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint>) ObjCRuntime.Export(ref Cache_nw_browse_result_get_interfaces_count.Value, Native.Library, "nw_browse_result_get_interfaces_count"))(arg_result);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_nw_browse_result_get_interfaces_count.Value, Native.Library, "nw_browse_result_get_interfaces_count"), arg_result.Handle, "nw_browse_result_get_interfaces_count");
     private static class Cache_nw_browse_result_copy_txt_record_object { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_browse_result_copy_txt_record_object(ObjCRuntime.NSObject arg_result) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_browse_result_copy_txt_record_object.Value, Native.Library, "nw_browse_result_copy_txt_record_object"))(arg_result);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_browse_result_copy_txt_record_object.Value, Native.Library, "nw_browse_result_copy_txt_record_object"), arg_result.Handle, "nw_browse_result_copy_txt_record_object"));
     private static class Cache_nw_browse_result_enumerate_interfaces { internal static nint Value; }
     public static void nw_browse_result_enumerate_interfaces(ObjCRuntime.NSObject arg_result, nint arg_enumerator) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_browse_result_enumerate_interfaces.Value, Native.Library, "nw_browse_result_enumerate_interfaces"))(arg_result, arg_enumerator);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_browse_result_enumerate_interfaces.Value, Native.Library, "nw_browse_result_enumerate_interfaces"), arg_result.Handle, arg_enumerator, "nw_browse_result_enumerate_interfaces");
     private static class Cache_nw_error_get_error_domain { internal static nint Value; }
     public static Network.nw_error_domain_t nw_error_get_error_domain(ObjCRuntime.NSObject arg_error) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_error_domain_t>) ObjCRuntime.Export(ref Cache_nw_error_get_error_domain.Value, Native.Library, "nw_error_get_error_domain"))(arg_error);
+        (Network.nw_error_domain_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_error_get_error_domain.Value, Native.Library, "nw_error_get_error_domain"), arg_error.Handle, "nw_error_get_error_domain");
     private static class Cache_nw_error_get_error_code { internal static nint Value; }
     public static int nw_error_get_error_code(ObjCRuntime.NSObject arg_error) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, int>) ObjCRuntime.Export(ref Cache_nw_error_get_error_code.Value, Native.Library, "nw_error_get_error_code"))(arg_error);
+        PommeFrameworksDispatch.call_nint_int(ObjCRuntime.Export(ref Cache_nw_error_get_error_code.Value, Native.Library, "nw_error_get_error_code"), arg_error.Handle, "nw_error_get_error_code");
     private static class Cache_nw_error_copy_cf_error { internal static nint Value; }
     public static void* nw_error_copy_cf_error(ObjCRuntime.NSObject arg_error) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*>) ObjCRuntime.Export(ref Cache_nw_error_copy_cf_error.Value, Native.Library, "nw_error_copy_cf_error"))(arg_error);
+        PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_error_copy_cf_error.Value, Native.Library, "nw_error_copy_cf_error"), arg_error.Handle, "nw_error_copy_cf_error");
     private static class Cache_nw_browser_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_browser_create(ObjCRuntime.NSObject arg_descriptor, ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_browser_create.Value, Native.Library, "nw_browser_create"))(arg_descriptor, arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_browser_create.Value, Native.Library, "nw_browser_create"), arg_descriptor.Handle, arg_parameters.Handle, "nw_browser_create"));
     private static class Cache_nw_browser_set_queue { internal static nint Value; }
     public static void nw_browser_set_queue(ObjCRuntime.NSObject arg_browser, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_browser_set_queue.Value, Native.Library, "nw_browser_set_queue"))(arg_browser, arg_queue);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_browser_set_queue.Value, Native.Library, "nw_browser_set_queue"), arg_browser.Handle, arg_queue.Handle, "nw_browser_set_queue");
     private static class Cache_nw_browser_set_browse_results_changed_handler { internal static nint Value; }
     public static void nw_browser_set_browse_results_changed_handler(ObjCRuntime.NSObject arg_browser, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_browser_set_browse_results_changed_handler.Value, Native.Library, "nw_browser_set_browse_results_changed_handler"))(arg_browser, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_browser_set_browse_results_changed_handler.Value, Native.Library, "nw_browser_set_browse_results_changed_handler"), arg_browser.Handle, arg_handler, "nw_browser_set_browse_results_changed_handler");
     private static class Cache_nw_browser_set_state_changed_handler { internal static nint Value; }
     public static void nw_browser_set_state_changed_handler(ObjCRuntime.NSObject arg_browser, nint arg_state_changed_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_browser_set_state_changed_handler.Value, Native.Library, "nw_browser_set_state_changed_handler"))(arg_browser, arg_state_changed_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_browser_set_state_changed_handler.Value, Native.Library, "nw_browser_set_state_changed_handler"), arg_browser.Handle, arg_state_changed_handler, "nw_browser_set_state_changed_handler");
     private static class Cache_nw_browser_start { internal static nint Value; }
     public static void nw_browser_start(ObjCRuntime.NSObject arg_browser) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_browser_start.Value, Native.Library, "nw_browser_start"))(arg_browser);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_browser_start.Value, Native.Library, "nw_browser_start"), arg_browser.Handle, "nw_browser_start");
     private static class Cache_nw_browser_cancel { internal static nint Value; }
     public static void nw_browser_cancel(ObjCRuntime.NSObject arg_browser) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_browser_cancel.Value, Native.Library, "nw_browser_cancel"))(arg_browser);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_browser_cancel.Value, Native.Library, "nw_browser_cancel"), arg_browser.Handle, "nw_browser_cancel");
     private static class Cache_nw_browser_copy_parameters { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_browser_copy_parameters(ObjCRuntime.NSObject arg_browser) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_browser_copy_parameters.Value, Native.Library, "nw_browser_copy_parameters"))(arg_browser);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_browser_copy_parameters.Value, Native.Library, "nw_browser_copy_parameters"), arg_browser.Handle, "nw_browser_copy_parameters"));
     private static class Cache_nw_browser_copy_browse_descriptor { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_browser_copy_browse_descriptor(ObjCRuntime.NSObject arg_browser) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_browser_copy_browse_descriptor.Value, Native.Library, "nw_browser_copy_browse_descriptor"))(arg_browser);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_browser_copy_browse_descriptor.Value, Native.Library, "nw_browser_copy_browse_descriptor"), arg_browser.Handle, "nw_browser_copy_browse_descriptor"));
     private static class Cache_nw_path_get_status { internal static nint Value; }
     public static Network.nw_path_status_t nw_path_get_status(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_path_status_t>) ObjCRuntime.Export(ref Cache_nw_path_get_status.Value, Native.Library, "nw_path_get_status"))(arg_path);
+        (Network.nw_path_status_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_path_get_status.Value, Native.Library, "nw_path_get_status"), arg_path.Handle, "nw_path_get_status");
     private static class Cache_nw_path_get_unsatisfied_reason { internal static nint Value; }
     public static Network.nw_path_unsatisfied_reason_t nw_path_get_unsatisfied_reason(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_path_unsatisfied_reason_t>) ObjCRuntime.Export(ref Cache_nw_path_get_unsatisfied_reason.Value, Native.Library, "nw_path_get_unsatisfied_reason"))(arg_path);
+        (Network.nw_path_unsatisfied_reason_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_path_get_unsatisfied_reason.Value, Native.Library, "nw_path_get_unsatisfied_reason"), arg_path.Handle, "nw_path_get_unsatisfied_reason");
     private static class Cache_nw_path_enumerate_interfaces { internal static nint Value; }
     public static void nw_path_enumerate_interfaces(ObjCRuntime.NSObject arg_path, nint arg_enumerate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_path_enumerate_interfaces.Value, Native.Library, "nw_path_enumerate_interfaces"))(arg_path, arg_enumerate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_path_enumerate_interfaces.Value, Native.Library, "nw_path_enumerate_interfaces"), arg_path.Handle, arg_enumerate_block, "nw_path_enumerate_interfaces");
     private static class Cache_nw_path_is_equal { internal static nint Value; }
     public static bool nw_path_is_equal(ObjCRuntime.NSObject arg_path, ObjCRuntime.NSObject arg_other_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_path_is_equal.Value, Native.Library, "nw_path_is_equal"))(arg_path, arg_other_path);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_path_is_equal.Value, Native.Library, "nw_path_is_equal"), arg_path.Handle, arg_other_path.Handle, "nw_path_is_equal");
     private static class Cache_nw_path_is_expensive { internal static nint Value; }
     public static bool nw_path_is_expensive(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_path_is_expensive.Value, Native.Library, "nw_path_is_expensive"))(arg_path);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_path_is_expensive.Value, Native.Library, "nw_path_is_expensive"), arg_path.Handle, "nw_path_is_expensive");
     private static class Cache_nw_path_is_constrained { internal static nint Value; }
     public static bool nw_path_is_constrained(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_path_is_constrained.Value, Native.Library, "nw_path_is_constrained"))(arg_path);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_path_is_constrained.Value, Native.Library, "nw_path_is_constrained"), arg_path.Handle, "nw_path_is_constrained");
     private static class Cache_nw_path_is_ultra_constrained { internal static nint Value; }
     public static bool nw_path_is_ultra_constrained(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_path_is_ultra_constrained.Value, Native.Library, "nw_path_is_ultra_constrained"))(arg_path);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_path_is_ultra_constrained.Value, Native.Library, "nw_path_is_ultra_constrained"), arg_path.Handle, "nw_path_is_ultra_constrained");
     private static class Cache_nw_path_has_ipv4 { internal static nint Value; }
     public static bool nw_path_has_ipv4(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_path_has_ipv4.Value, Native.Library, "nw_path_has_ipv4"))(arg_path);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_path_has_ipv4.Value, Native.Library, "nw_path_has_ipv4"), arg_path.Handle, "nw_path_has_ipv4");
     private static class Cache_nw_path_has_ipv6 { internal static nint Value; }
     public static bool nw_path_has_ipv6(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_path_has_ipv6.Value, Native.Library, "nw_path_has_ipv6"))(arg_path);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_path_has_ipv6.Value, Native.Library, "nw_path_has_ipv6"), arg_path.Handle, "nw_path_has_ipv6");
     private static class Cache_nw_path_has_dns { internal static nint Value; }
     public static bool nw_path_has_dns(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_path_has_dns.Value, Native.Library, "nw_path_has_dns"))(arg_path);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_path_has_dns.Value, Native.Library, "nw_path_has_dns"), arg_path.Handle, "nw_path_has_dns");
     private static class Cache_nw_path_uses_interface_type { internal static nint Value; }
     public static bool nw_path_uses_interface_type(ObjCRuntime.NSObject arg_path, Network.nw_interface_type_t arg_interface_type) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_interface_type_t, bool>) ObjCRuntime.Export(ref Cache_nw_path_uses_interface_type.Value, Native.Library, "nw_path_uses_interface_type"))(arg_path, arg_interface_type);
+        PommeFrameworksDispatch.call_nint_uint_bool(ObjCRuntime.Export(ref Cache_nw_path_uses_interface_type.Value, Native.Library, "nw_path_uses_interface_type"), arg_path.Handle, (uint)arg_interface_type, "nw_path_uses_interface_type");
     private static class Cache_nw_path_copy_effective_local_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_path_copy_effective_local_endpoint(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_path_copy_effective_local_endpoint.Value, Native.Library, "nw_path_copy_effective_local_endpoint"))(arg_path);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_path_copy_effective_local_endpoint.Value, Native.Library, "nw_path_copy_effective_local_endpoint"), arg_path.Handle, "nw_path_copy_effective_local_endpoint"));
     private static class Cache_nw_path_copy_effective_remote_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_path_copy_effective_remote_endpoint(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_path_copy_effective_remote_endpoint.Value, Native.Library, "nw_path_copy_effective_remote_endpoint"))(arg_path);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_path_copy_effective_remote_endpoint.Value, Native.Library, "nw_path_copy_effective_remote_endpoint"), arg_path.Handle, "nw_path_copy_effective_remote_endpoint"));
     private static class Cache_nw_path_enumerate_gateways { internal static nint Value; }
     public static void nw_path_enumerate_gateways(ObjCRuntime.NSObject arg_path, nint arg_enumerate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_path_enumerate_gateways.Value, Native.Library, "nw_path_enumerate_gateways"))(arg_path, arg_enumerate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_path_enumerate_gateways.Value, Native.Library, "nw_path_enumerate_gateways"), arg_path.Handle, arg_enumerate_block, "nw_path_enumerate_gateways");
     private static class Cache_nw_path_get_link_quality { internal static nint Value; }
     public static Network.nw_link_quality_t nw_path_get_link_quality(ObjCRuntime.NSObject arg_path) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_link_quality_t>) ObjCRuntime.Export(ref Cache_nw_path_get_link_quality.Value, Native.Library, "nw_path_get_link_quality"))(arg_path);
+        (Network.nw_link_quality_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_path_get_link_quality.Value, Native.Library, "nw_path_get_link_quality"), arg_path.Handle, "nw_path_get_link_quality");
     private static class Cache_nw_content_context_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_content_context_create(sbyte* arg_context_identifier) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_content_context_create.Value, Native.Library, "nw_content_context_create"))(arg_context_identifier);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_nw_content_context_create.Value, Native.Library, "nw_content_context_create"), arg_context_identifier, "nw_content_context_create"));
     private static class Cache_nw_content_context_get_identifier { internal static nint Value; }
     public static sbyte* nw_content_context_get_identifier(ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_content_context_get_identifier.Value, Native.Library, "nw_content_context_get_identifier"))(arg_context);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_content_context_get_identifier.Value, Native.Library, "nw_content_context_get_identifier"), arg_context.Handle, "nw_content_context_get_identifier");
     private static class Cache_nw_content_context_get_is_final { internal static nint Value; }
     public static bool nw_content_context_get_is_final(ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_content_context_get_is_final.Value, Native.Library, "nw_content_context_get_is_final"))(arg_context);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_content_context_get_is_final.Value, Native.Library, "nw_content_context_get_is_final"), arg_context.Handle, "nw_content_context_get_is_final");
     private static class Cache_nw_content_context_set_is_final { internal static nint Value; }
     public static void nw_content_context_set_is_final(ObjCRuntime.NSObject arg_context, bool arg_is_final) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_content_context_set_is_final.Value, Native.Library, "nw_content_context_set_is_final"))(arg_context, arg_is_final);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_content_context_set_is_final.Value, Native.Library, "nw_content_context_set_is_final"), arg_context.Handle, arg_is_final, "nw_content_context_set_is_final");
     private static class Cache_nw_content_context_get_expiration_milliseconds { internal static nint Value; }
     public static ulong nw_content_context_get_expiration_milliseconds(ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_content_context_get_expiration_milliseconds.Value, Native.Library, "nw_content_context_get_expiration_milliseconds"))(arg_context);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_content_context_get_expiration_milliseconds.Value, Native.Library, "nw_content_context_get_expiration_milliseconds"), arg_context.Handle, "nw_content_context_get_expiration_milliseconds");
     private static class Cache_nw_content_context_set_expiration_milliseconds { internal static nint Value; }
     public static void nw_content_context_set_expiration_milliseconds(ObjCRuntime.NSObject arg_context, ulong arg_expiration_milliseconds) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_content_context_set_expiration_milliseconds.Value, Native.Library, "nw_content_context_set_expiration_milliseconds"))(arg_context, arg_expiration_milliseconds);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_content_context_set_expiration_milliseconds.Value, Native.Library, "nw_content_context_set_expiration_milliseconds"), arg_context.Handle, arg_expiration_milliseconds, "nw_content_context_set_expiration_milliseconds");
     private static class Cache_nw_content_context_get_relative_priority { internal static nint Value; }
     public static double nw_content_context_get_relative_priority(ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, double>) ObjCRuntime.Export(ref Cache_nw_content_context_get_relative_priority.Value, Native.Library, "nw_content_context_get_relative_priority"))(arg_context);
+        PommeFrameworksDispatch.call_nint_double(ObjCRuntime.Export(ref Cache_nw_content_context_get_relative_priority.Value, Native.Library, "nw_content_context_get_relative_priority"), arg_context.Handle, "nw_content_context_get_relative_priority");
     private static class Cache_nw_content_context_set_relative_priority { internal static nint Value; }
     public static void nw_content_context_set_relative_priority(ObjCRuntime.NSObject arg_context, double arg_relative_priority) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, double, void>) ObjCRuntime.Export(ref Cache_nw_content_context_set_relative_priority.Value, Native.Library, "nw_content_context_set_relative_priority"))(arg_context, arg_relative_priority);
+        PommeFrameworksDispatch.call_nint_double_void(ObjCRuntime.Export(ref Cache_nw_content_context_set_relative_priority.Value, Native.Library, "nw_content_context_set_relative_priority"), arg_context.Handle, arg_relative_priority, "nw_content_context_set_relative_priority");
     private static class Cache_nw_content_context_set_antecedent { internal static nint Value; }
     public static void nw_content_context_set_antecedent(ObjCRuntime.NSObject arg_context, ObjCRuntime.NSObject arg_antecedent_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_content_context_set_antecedent.Value, Native.Library, "nw_content_context_set_antecedent"))(arg_context, arg_antecedent_context);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_content_context_set_antecedent.Value, Native.Library, "nw_content_context_set_antecedent"), arg_context.Handle, arg_antecedent_context.Handle, "nw_content_context_set_antecedent");
     private static class Cache_nw_content_context_copy_antecedent { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_content_context_copy_antecedent(ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_content_context_copy_antecedent.Value, Native.Library, "nw_content_context_copy_antecedent"))(arg_context);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_content_context_copy_antecedent.Value, Native.Library, "nw_content_context_copy_antecedent"), arg_context.Handle, "nw_content_context_copy_antecedent"));
     private static class Cache_nw_content_context_set_metadata_for_protocol { internal static nint Value; }
     public static void nw_content_context_set_metadata_for_protocol(ObjCRuntime.NSObject arg_context, ObjCRuntime.NSObject arg_protocol_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_content_context_set_metadata_for_protocol.Value, Native.Library, "nw_content_context_set_metadata_for_protocol"))(arg_context, arg_protocol_metadata);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_content_context_set_metadata_for_protocol.Value, Native.Library, "nw_content_context_set_metadata_for_protocol"), arg_context.Handle, arg_protocol_metadata.Handle, "nw_content_context_set_metadata_for_protocol");
     private static class Cache_nw_content_context_copy_protocol_metadata { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_content_context_copy_protocol_metadata(ObjCRuntime.NSObject arg_context, ObjCRuntime.NSObject arg_protocol) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_content_context_copy_protocol_metadata.Value, Native.Library, "nw_content_context_copy_protocol_metadata"))(arg_context, arg_protocol);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_content_context_copy_protocol_metadata.Value, Native.Library, "nw_content_context_copy_protocol_metadata"), arg_context.Handle, arg_protocol.Handle, "nw_content_context_copy_protocol_metadata"));
     private static class Cache_nw_content_context_foreach_protocol_metadata { internal static nint Value; }
     public static void nw_content_context_foreach_protocol_metadata(ObjCRuntime.NSObject arg_context, nint arg_foreach_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_content_context_foreach_protocol_metadata.Value, Native.Library, "nw_content_context_foreach_protocol_metadata"))(arg_context, arg_foreach_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_content_context_foreach_protocol_metadata.Value, Native.Library, "nw_content_context_foreach_protocol_metadata"), arg_context.Handle, arg_foreach_block, "nw_content_context_foreach_protocol_metadata");
     private static class Cache_nw_connection_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_create(ObjCRuntime.NSObject arg_endpoint, ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_create.Value, Native.Library, "nw_connection_create"))(arg_endpoint, arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_create.Value, Native.Library, "nw_connection_create"), arg_endpoint.Handle, arg_parameters.Handle, "nw_connection_create"));
     private static class Cache_nw_connection_copy_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_copy_endpoint(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_copy_endpoint.Value, Native.Library, "nw_connection_copy_endpoint"))(arg_connection);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_copy_endpoint.Value, Native.Library, "nw_connection_copy_endpoint"), arg_connection.Handle, "nw_connection_copy_endpoint"));
     private static class Cache_nw_connection_copy_parameters { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_copy_parameters(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_copy_parameters.Value, Native.Library, "nw_connection_copy_parameters"))(arg_connection);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_copy_parameters.Value, Native.Library, "nw_connection_copy_parameters"), arg_connection.Handle, "nw_connection_copy_parameters"));
     private static class Cache_nw_connection_set_state_changed_handler { internal static nint Value; }
     public static void nw_connection_set_state_changed_handler(ObjCRuntime.NSObject arg_connection, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_set_state_changed_handler.Value, Native.Library, "nw_connection_set_state_changed_handler"))(arg_connection, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_set_state_changed_handler.Value, Native.Library, "nw_connection_set_state_changed_handler"), arg_connection.Handle, arg_handler, "nw_connection_set_state_changed_handler");
     private static class Cache_nw_connection_set_viability_changed_handler { internal static nint Value; }
     public static void nw_connection_set_viability_changed_handler(ObjCRuntime.NSObject arg_connection, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_set_viability_changed_handler.Value, Native.Library, "nw_connection_set_viability_changed_handler"))(arg_connection, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_set_viability_changed_handler.Value, Native.Library, "nw_connection_set_viability_changed_handler"), arg_connection.Handle, arg_handler, "nw_connection_set_viability_changed_handler");
     private static class Cache_nw_connection_set_better_path_available_handler { internal static nint Value; }
     public static void nw_connection_set_better_path_available_handler(ObjCRuntime.NSObject arg_connection, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_set_better_path_available_handler.Value, Native.Library, "nw_connection_set_better_path_available_handler"))(arg_connection, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_set_better_path_available_handler.Value, Native.Library, "nw_connection_set_better_path_available_handler"), arg_connection.Handle, arg_handler, "nw_connection_set_better_path_available_handler");
     private static class Cache_nw_connection_set_path_changed_handler { internal static nint Value; }
     public static void nw_connection_set_path_changed_handler(ObjCRuntime.NSObject arg_connection, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_set_path_changed_handler.Value, Native.Library, "nw_connection_set_path_changed_handler"))(arg_connection, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_set_path_changed_handler.Value, Native.Library, "nw_connection_set_path_changed_handler"), arg_connection.Handle, arg_handler, "nw_connection_set_path_changed_handler");
     private static class Cache_nw_connection_set_queue { internal static nint Value; }
     public static void nw_connection_set_queue(ObjCRuntime.NSObject arg_connection, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_set_queue.Value, Native.Library, "nw_connection_set_queue"))(arg_connection, arg_queue);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_set_queue.Value, Native.Library, "nw_connection_set_queue"), arg_connection.Handle, arg_queue.Handle, "nw_connection_set_queue");
     private static class Cache_nw_connection_start { internal static nint Value; }
     public static void nw_connection_start(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_start.Value, Native.Library, "nw_connection_start"))(arg_connection);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_start.Value, Native.Library, "nw_connection_start"), arg_connection.Handle, "nw_connection_start");
     private static class Cache_nw_connection_restart { internal static nint Value; }
     public static void nw_connection_restart(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_restart.Value, Native.Library, "nw_connection_restart"))(arg_connection);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_restart.Value, Native.Library, "nw_connection_restart"), arg_connection.Handle, "nw_connection_restart");
     private static class Cache_nw_connection_cancel { internal static nint Value; }
     public static void nw_connection_cancel(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_cancel.Value, Native.Library, "nw_connection_cancel"))(arg_connection);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_cancel.Value, Native.Library, "nw_connection_cancel"), arg_connection.Handle, "nw_connection_cancel");
     private static class Cache_nw_connection_force_cancel { internal static nint Value; }
     public static void nw_connection_force_cancel(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_force_cancel.Value, Native.Library, "nw_connection_force_cancel"))(arg_connection);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_force_cancel.Value, Native.Library, "nw_connection_force_cancel"), arg_connection.Handle, "nw_connection_force_cancel");
     private static class Cache_nw_connection_cancel_current_endpoint { internal static nint Value; }
     public static void nw_connection_cancel_current_endpoint(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_cancel_current_endpoint.Value, Native.Library, "nw_connection_cancel_current_endpoint"))(arg_connection);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_cancel_current_endpoint.Value, Native.Library, "nw_connection_cancel_current_endpoint"), arg_connection.Handle, "nw_connection_cancel_current_endpoint");
     private static class Cache_nw_connection_receive { internal static nint Value; }
     public static void nw_connection_receive(ObjCRuntime.NSObject arg_connection, uint arg_minimum_incomplete_length, uint arg_maximum_length, nint arg_completion) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, uint, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_receive.Value, Native.Library, "nw_connection_receive"))(arg_connection, arg_minimum_incomplete_length, arg_maximum_length, arg_completion);
+        PommeFrameworksDispatch.call_nint_uint_uint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_receive.Value, Native.Library, "nw_connection_receive"), arg_connection.Handle, arg_minimum_incomplete_length, arg_maximum_length, arg_completion, "nw_connection_receive");
     private static class Cache_nw_connection_receive_message { internal static nint Value; }
     public static void nw_connection_receive_message(ObjCRuntime.NSObject arg_connection, nint arg_completion) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_receive_message.Value, Native.Library, "nw_connection_receive_message"))(arg_connection, arg_completion);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_receive_message.Value, Native.Library, "nw_connection_receive_message"), arg_connection.Handle, arg_completion, "nw_connection_receive_message");
     private static class Cache_nw_connection_send { internal static nint Value; }
     public static void nw_connection_send(ObjCRuntime.NSObject arg_connection, ObjCRuntime.NSObject arg_content, ObjCRuntime.NSObject arg_context, bool arg_is_complete, nint arg_completion) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject, bool, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_send.Value, Native.Library, "nw_connection_send"))(arg_connection, arg_content, arg_context, arg_is_complete, arg_completion);
+        PommeFrameworksDispatch.call_nint_nint_nint_bool_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_send.Value, Native.Library, "nw_connection_send"), arg_connection.Handle, arg_content.Handle, arg_context.Handle, arg_is_complete, arg_completion, "nw_connection_send");
     private static class Cache_nw_connection_batch { internal static nint Value; }
     public static void nw_connection_batch(ObjCRuntime.NSObject arg_connection, nint arg_batch_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_batch.Value, Native.Library, "nw_connection_batch"))(arg_connection, arg_batch_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_batch.Value, Native.Library, "nw_connection_batch"), arg_connection.Handle, arg_batch_block, "nw_connection_batch");
     private static class Cache_nw_connection_copy_description { internal static nint Value; }
     public static sbyte* nw_connection_copy_description(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_connection_copy_description.Value, Native.Library, "nw_connection_copy_description"))(arg_connection);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_connection_copy_description.Value, Native.Library, "nw_connection_copy_description"), arg_connection.Handle, "nw_connection_copy_description");
     private static class Cache_nw_connection_copy_current_path { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_copy_current_path(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_copy_current_path.Value, Native.Library, "nw_connection_copy_current_path"))(arg_connection);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_copy_current_path.Value, Native.Library, "nw_connection_copy_current_path"), arg_connection.Handle, "nw_connection_copy_current_path"));
     private static class Cache_nw_connection_copy_protocol_metadata { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_copy_protocol_metadata(ObjCRuntime.NSObject arg_connection, ObjCRuntime.NSObject arg_definition) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_copy_protocol_metadata.Value, Native.Library, "nw_connection_copy_protocol_metadata"))(arg_connection, arg_definition);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_copy_protocol_metadata.Value, Native.Library, "nw_connection_copy_protocol_metadata"), arg_connection.Handle, arg_definition.Handle, "nw_connection_copy_protocol_metadata"));
     private static class Cache_nw_connection_get_maximum_datagram_size { internal static nint Value; }
     public static uint nw_connection_get_maximum_datagram_size(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_connection_get_maximum_datagram_size.Value, Native.Library, "nw_connection_get_maximum_datagram_size"))(arg_connection);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_connection_get_maximum_datagram_size.Value, Native.Library, "nw_connection_get_maximum_datagram_size"), arg_connection.Handle, "nw_connection_get_maximum_datagram_size");
     private static class Cache_nw_group_descriptor_create_multiplex { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_group_descriptor_create_multiplex(ObjCRuntime.NSObject arg_remote_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_group_descriptor_create_multiplex.Value, Native.Library, "nw_group_descriptor_create_multiplex"))(arg_remote_endpoint);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_group_descriptor_create_multiplex.Value, Native.Library, "nw_group_descriptor_create_multiplex"), arg_remote_endpoint.Handle, "nw_group_descriptor_create_multiplex"));
     private static class Cache_nw_group_descriptor_create_multicast { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_group_descriptor_create_multicast(ObjCRuntime.NSObject arg_multicast_group) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_group_descriptor_create_multicast.Value, Native.Library, "nw_group_descriptor_create_multicast"))(arg_multicast_group);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_group_descriptor_create_multicast.Value, Native.Library, "nw_group_descriptor_create_multicast"), arg_multicast_group.Handle, "nw_group_descriptor_create_multicast"));
     private static class Cache_nw_group_descriptor_add_endpoint { internal static nint Value; }
     public static bool nw_group_descriptor_add_endpoint(ObjCRuntime.NSObject arg_descriptor, ObjCRuntime.NSObject arg_endpoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_group_descriptor_add_endpoint.Value, Native.Library, "nw_group_descriptor_add_endpoint"))(arg_descriptor, arg_endpoint);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_group_descriptor_add_endpoint.Value, Native.Library, "nw_group_descriptor_add_endpoint"), arg_descriptor.Handle, arg_endpoint.Handle, "nw_group_descriptor_add_endpoint");
     private static class Cache_nw_group_descriptor_enumerate_endpoints { internal static nint Value; }
     public static void nw_group_descriptor_enumerate_endpoints(ObjCRuntime.NSObject arg_descriptor, nint arg_enumerate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_group_descriptor_enumerate_endpoints.Value, Native.Library, "nw_group_descriptor_enumerate_endpoints"))(arg_descriptor, arg_enumerate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_group_descriptor_enumerate_endpoints.Value, Native.Library, "nw_group_descriptor_enumerate_endpoints"), arg_descriptor.Handle, arg_enumerate_block, "nw_group_descriptor_enumerate_endpoints");
     private static class Cache_nw_multicast_group_descriptor_set_specific_source { internal static nint Value; }
     public static void nw_multicast_group_descriptor_set_specific_source(ObjCRuntime.NSObject arg_multicast_descriptor, ObjCRuntime.NSObject arg_source) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_multicast_group_descriptor_set_specific_source.Value, Native.Library, "nw_multicast_group_descriptor_set_specific_source"))(arg_multicast_descriptor, arg_source);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_multicast_group_descriptor_set_specific_source.Value, Native.Library, "nw_multicast_group_descriptor_set_specific_source"), arg_multicast_descriptor.Handle, arg_source.Handle, "nw_multicast_group_descriptor_set_specific_source");
     private static class Cache_nw_multicast_group_descriptor_set_disable_unicast_traffic { internal static nint Value; }
     public static void nw_multicast_group_descriptor_set_disable_unicast_traffic(ObjCRuntime.NSObject arg_multicast_descriptor, bool arg_disable_unicast_traffic) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_multicast_group_descriptor_set_disable_unicast_traffic.Value, Native.Library, "nw_multicast_group_descriptor_set_disable_unicast_traffic"))(arg_multicast_descriptor, arg_disable_unicast_traffic);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_multicast_group_descriptor_set_disable_unicast_traffic.Value, Native.Library, "nw_multicast_group_descriptor_set_disable_unicast_traffic"), arg_multicast_descriptor.Handle, arg_disable_unicast_traffic, "nw_multicast_group_descriptor_set_disable_unicast_traffic");
     private static class Cache_nw_multicast_group_descriptor_get_disable_unicast_traffic { internal static nint Value; }
     public static bool nw_multicast_group_descriptor_get_disable_unicast_traffic(ObjCRuntime.NSObject arg_multicast_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_multicast_group_descriptor_get_disable_unicast_traffic.Value, Native.Library, "nw_multicast_group_descriptor_get_disable_unicast_traffic"))(arg_multicast_descriptor);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_multicast_group_descriptor_get_disable_unicast_traffic.Value, Native.Library, "nw_multicast_group_descriptor_get_disable_unicast_traffic"), arg_multicast_descriptor.Handle, "nw_multicast_group_descriptor_get_disable_unicast_traffic");
     private static class Cache_nw_connection_group_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_create(ObjCRuntime.NSObject arg_group_descriptor, ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_create.Value, Native.Library, "nw_connection_group_create"))(arg_group_descriptor, arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_create.Value, Native.Library, "nw_connection_group_create"), arg_group_descriptor.Handle, arg_parameters.Handle, "nw_connection_group_create"));
     private static class Cache_nw_connection_group_copy_descriptor { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_copy_descriptor(ObjCRuntime.NSObject arg_group) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_copy_descriptor.Value, Native.Library, "nw_connection_group_copy_descriptor"))(arg_group);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_copy_descriptor.Value, Native.Library, "nw_connection_group_copy_descriptor"), arg_group.Handle, "nw_connection_group_copy_descriptor"));
     private static class Cache_nw_connection_group_copy_parameters { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_copy_parameters(ObjCRuntime.NSObject arg_group) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_copy_parameters.Value, Native.Library, "nw_connection_group_copy_parameters"))(arg_group);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_copy_parameters.Value, Native.Library, "nw_connection_group_copy_parameters"), arg_group.Handle, "nw_connection_group_copy_parameters"));
     private static class Cache_nw_connection_group_set_queue { internal static nint Value; }
     public static void nw_connection_group_set_queue(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_group_set_queue.Value, Native.Library, "nw_connection_group_set_queue"))(arg_group, arg_queue);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_group_set_queue.Value, Native.Library, "nw_connection_group_set_queue"), arg_group.Handle, arg_queue.Handle, "nw_connection_group_set_queue");
     private static class Cache_nw_connection_group_set_state_changed_handler { internal static nint Value; }
     public static void nw_connection_group_set_state_changed_handler(ObjCRuntime.NSObject arg_group, nint arg_state_changed_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_group_set_state_changed_handler.Value, Native.Library, "nw_connection_group_set_state_changed_handler"))(arg_group, arg_state_changed_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_group_set_state_changed_handler.Value, Native.Library, "nw_connection_group_set_state_changed_handler"), arg_group.Handle, arg_state_changed_handler, "nw_connection_group_set_state_changed_handler");
     private static class Cache_nw_connection_group_set_receive_handler { internal static nint Value; }
     public static void nw_connection_group_set_receive_handler(ObjCRuntime.NSObject arg_group, uint arg_maximum_message_size, bool arg_reject_oversized_messages, nint arg_receive_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, bool, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_group_set_receive_handler.Value, Native.Library, "nw_connection_group_set_receive_handler"))(arg_group, arg_maximum_message_size, arg_reject_oversized_messages, arg_receive_handler);
+        PommeFrameworksDispatch.call_nint_uint_bool_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_group_set_receive_handler.Value, Native.Library, "nw_connection_group_set_receive_handler"), arg_group.Handle, arg_maximum_message_size, arg_reject_oversized_messages, arg_receive_handler, "nw_connection_group_set_receive_handler");
     private static class Cache_nw_connection_group_start { internal static nint Value; }
     public static void nw_connection_group_start(ObjCRuntime.NSObject arg_group) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_group_start.Value, Native.Library, "nw_connection_group_start"))(arg_group);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_group_start.Value, Native.Library, "nw_connection_group_start"), arg_group.Handle, "nw_connection_group_start");
     private static class Cache_nw_connection_group_cancel { internal static nint Value; }
     public static void nw_connection_group_cancel(ObjCRuntime.NSObject arg_group) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_group_cancel.Value, Native.Library, "nw_connection_group_cancel"))(arg_group);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_group_cancel.Value, Native.Library, "nw_connection_group_cancel"), arg_group.Handle, "nw_connection_group_cancel");
     private static class Cache_nw_connection_group_copy_remote_endpoint_for_message { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_copy_remote_endpoint_for_message(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_copy_remote_endpoint_for_message.Value, Native.Library, "nw_connection_group_copy_remote_endpoint_for_message"))(arg_group, arg_context);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_copy_remote_endpoint_for_message.Value, Native.Library, "nw_connection_group_copy_remote_endpoint_for_message"), arg_group.Handle, arg_context.Handle, "nw_connection_group_copy_remote_endpoint_for_message"));
     private static class Cache_nw_connection_group_copy_local_endpoint_for_message { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_copy_local_endpoint_for_message(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_copy_local_endpoint_for_message.Value, Native.Library, "nw_connection_group_copy_local_endpoint_for_message"))(arg_group, arg_context);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_copy_local_endpoint_for_message.Value, Native.Library, "nw_connection_group_copy_local_endpoint_for_message"), arg_group.Handle, arg_context.Handle, "nw_connection_group_copy_local_endpoint_for_message"));
     private static class Cache_nw_connection_group_copy_path_for_message { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_copy_path_for_message(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_copy_path_for_message.Value, Native.Library, "nw_connection_group_copy_path_for_message"))(arg_group, arg_context);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_copy_path_for_message.Value, Native.Library, "nw_connection_group_copy_path_for_message"), arg_group.Handle, arg_context.Handle, "nw_connection_group_copy_path_for_message"));
     private static class Cache_nw_connection_group_copy_protocol_metadata_for_message { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_copy_protocol_metadata_for_message(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_context, ObjCRuntime.NSObject arg_definition) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_copy_protocol_metadata_for_message.Value, Native.Library, "nw_connection_group_copy_protocol_metadata_for_message"))(arg_group, arg_context, arg_definition);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_copy_protocol_metadata_for_message.Value, Native.Library, "nw_connection_group_copy_protocol_metadata_for_message"), arg_group.Handle, arg_context.Handle, arg_definition.Handle, "nw_connection_group_copy_protocol_metadata_for_message"));
     private static class Cache_nw_connection_group_extract_connection_for_message { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_extract_connection_for_message(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_context) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_extract_connection_for_message.Value, Native.Library, "nw_connection_group_extract_connection_for_message"))(arg_group, arg_context);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_extract_connection_for_message.Value, Native.Library, "nw_connection_group_extract_connection_for_message"), arg_group.Handle, arg_context.Handle, "nw_connection_group_extract_connection_for_message"));
     private static class Cache_nw_connection_group_reply { internal static nint Value; }
     public static void nw_connection_group_reply(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_inbound_message, ObjCRuntime.NSObject arg_outbound_message, ObjCRuntime.NSObject arg_content) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_connection_group_reply.Value, Native.Library, "nw_connection_group_reply"))(arg_group, arg_inbound_message, arg_outbound_message, arg_content);
+        PommeFrameworksDispatch.call_nint_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_group_reply.Value, Native.Library, "nw_connection_group_reply"), arg_group.Handle, arg_inbound_message.Handle, arg_outbound_message.Handle, arg_content.Handle, "nw_connection_group_reply");
     private static class Cache_nw_connection_group_extract_connection { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_extract_connection(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_endpoint, ObjCRuntime.NSObject arg_protocol_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_extract_connection.Value, Native.Library, "nw_connection_group_extract_connection"))(arg_group, arg_endpoint, arg_protocol_options);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_extract_connection.Value, Native.Library, "nw_connection_group_extract_connection"), arg_group.Handle, arg_endpoint.Handle, arg_protocol_options.Handle, "nw_connection_group_extract_connection"));
     private static class Cache_nw_connection_group_reinsert_extracted_connection { internal static nint Value; }
     public static bool nw_connection_group_reinsert_extracted_connection(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_connection_group_reinsert_extracted_connection.Value, Native.Library, "nw_connection_group_reinsert_extracted_connection"))(arg_group, arg_connection);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_connection_group_reinsert_extracted_connection.Value, Native.Library, "nw_connection_group_reinsert_extracted_connection"), arg_group.Handle, arg_connection.Handle, "nw_connection_group_reinsert_extracted_connection");
     private static class Cache_nw_connection_group_send_message { internal static nint Value; }
     public static void nw_connection_group_send_message(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_content, ObjCRuntime.NSObject arg_endpoint, ObjCRuntime.NSObject arg_context, nint arg_completion) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_group_send_message.Value, Native.Library, "nw_connection_group_send_message"))(arg_group, arg_content, arg_endpoint, arg_context, arg_completion);
+        PommeFrameworksDispatch.call_nint_nint_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_group_send_message.Value, Native.Library, "nw_connection_group_send_message"), arg_group.Handle, arg_content.Handle, arg_endpoint.Handle, arg_context.Handle, arg_completion, "nw_connection_group_send_message");
     private static class Cache_nw_connection_group_set_new_connection_handler { internal static nint Value; }
     public static void nw_connection_group_set_new_connection_handler(ObjCRuntime.NSObject arg_group, nint arg_new_connection_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_group_set_new_connection_handler.Value, Native.Library, "nw_connection_group_set_new_connection_handler"))(arg_group, arg_new_connection_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_group_set_new_connection_handler.Value, Native.Library, "nw_connection_group_set_new_connection_handler"), arg_group.Handle, arg_new_connection_handler, "nw_connection_group_set_new_connection_handler");
     private static class Cache_nw_connection_group_copy_protocol_metadata { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_group_copy_protocol_metadata(ObjCRuntime.NSObject arg_group, ObjCRuntime.NSObject arg_definition) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_group_copy_protocol_metadata.Value, Native.Library, "nw_connection_group_copy_protocol_metadata"))(arg_group, arg_definition);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_group_copy_protocol_metadata.Value, Native.Library, "nw_connection_group_copy_protocol_metadata"), arg_group.Handle, arg_definition.Handle, "nw_connection_group_copy_protocol_metadata"));
     private static class Cache_nw_connection_access_establishment_report { internal static nint Value; }
     public static void nw_connection_access_establishment_report(ObjCRuntime.NSObject arg_connection, ObjCRuntime.NSObject arg_queue, nint arg_access_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_connection_access_establishment_report.Value, Native.Library, "nw_connection_access_establishment_report"))(arg_connection, arg_queue, arg_access_block);
+        PommeFrameworksDispatch.call_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_connection_access_establishment_report.Value, Native.Library, "nw_connection_access_establishment_report"), arg_connection.Handle, arg_queue.Handle, arg_access_block, "nw_connection_access_establishment_report");
     private static class Cache_nw_establishment_report_get_duration_milliseconds { internal static nint Value; }
     public static ulong nw_establishment_report_get_duration_milliseconds(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_establishment_report_get_duration_milliseconds.Value, Native.Library, "nw_establishment_report_get_duration_milliseconds"))(arg_report);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_establishment_report_get_duration_milliseconds.Value, Native.Library, "nw_establishment_report_get_duration_milliseconds"), arg_report.Handle, "nw_establishment_report_get_duration_milliseconds");
     private static class Cache_nw_establishment_report_get_attempt_started_after_milliseconds { internal static nint Value; }
     public static ulong nw_establishment_report_get_attempt_started_after_milliseconds(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_establishment_report_get_attempt_started_after_milliseconds.Value, Native.Library, "nw_establishment_report_get_attempt_started_after_milliseconds"))(arg_report);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_establishment_report_get_attempt_started_after_milliseconds.Value, Native.Library, "nw_establishment_report_get_attempt_started_after_milliseconds"), arg_report.Handle, "nw_establishment_report_get_attempt_started_after_milliseconds");
     private static class Cache_nw_establishment_report_get_previous_attempt_count { internal static nint Value; }
     public static uint nw_establishment_report_get_previous_attempt_count(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_establishment_report_get_previous_attempt_count.Value, Native.Library, "nw_establishment_report_get_previous_attempt_count"))(arg_report);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_establishment_report_get_previous_attempt_count.Value, Native.Library, "nw_establishment_report_get_previous_attempt_count"), arg_report.Handle, "nw_establishment_report_get_previous_attempt_count");
     private static class Cache_nw_establishment_report_get_used_proxy { internal static nint Value; }
     public static bool nw_establishment_report_get_used_proxy(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_establishment_report_get_used_proxy.Value, Native.Library, "nw_establishment_report_get_used_proxy"))(arg_report);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_establishment_report_get_used_proxy.Value, Native.Library, "nw_establishment_report_get_used_proxy"), arg_report.Handle, "nw_establishment_report_get_used_proxy");
     private static class Cache_nw_establishment_report_get_proxy_configured { internal static nint Value; }
     public static bool nw_establishment_report_get_proxy_configured(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_establishment_report_get_proxy_configured.Value, Native.Library, "nw_establishment_report_get_proxy_configured"))(arg_report);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_establishment_report_get_proxy_configured.Value, Native.Library, "nw_establishment_report_get_proxy_configured"), arg_report.Handle, "nw_establishment_report_get_proxy_configured");
     private static class Cache_nw_establishment_report_copy_proxy_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_establishment_report_copy_proxy_endpoint(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_establishment_report_copy_proxy_endpoint.Value, Native.Library, "nw_establishment_report_copy_proxy_endpoint"))(arg_report);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_establishment_report_copy_proxy_endpoint.Value, Native.Library, "nw_establishment_report_copy_proxy_endpoint"), arg_report.Handle, "nw_establishment_report_copy_proxy_endpoint"));
     private static class Cache_nw_resolution_report_get_source { internal static nint Value; }
     public static Network.nw_report_resolution_source_t nw_resolution_report_get_source(ObjCRuntime.NSObject arg_resolution_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_report_resolution_source_t>) ObjCRuntime.Export(ref Cache_nw_resolution_report_get_source.Value, Native.Library, "nw_resolution_report_get_source"))(arg_resolution_report);
+        (Network.nw_report_resolution_source_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_resolution_report_get_source.Value, Native.Library, "nw_resolution_report_get_source"), arg_resolution_report.Handle, "nw_resolution_report_get_source");
     private static class Cache_nw_resolution_report_get_milliseconds { internal static nint Value; }
     public static ulong nw_resolution_report_get_milliseconds(ObjCRuntime.NSObject arg_resolution_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_resolution_report_get_milliseconds.Value, Native.Library, "nw_resolution_report_get_milliseconds"))(arg_resolution_report);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_resolution_report_get_milliseconds.Value, Native.Library, "nw_resolution_report_get_milliseconds"), arg_resolution_report.Handle, "nw_resolution_report_get_milliseconds");
     private static class Cache_nw_resolution_report_get_endpoint_count { internal static nint Value; }
     public static uint nw_resolution_report_get_endpoint_count(ObjCRuntime.NSObject arg_resolution_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_resolution_report_get_endpoint_count.Value, Native.Library, "nw_resolution_report_get_endpoint_count"))(arg_resolution_report);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_resolution_report_get_endpoint_count.Value, Native.Library, "nw_resolution_report_get_endpoint_count"), arg_resolution_report.Handle, "nw_resolution_report_get_endpoint_count");
     private static class Cache_nw_resolution_report_copy_successful_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_resolution_report_copy_successful_endpoint(ObjCRuntime.NSObject arg_resolution_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_resolution_report_copy_successful_endpoint.Value, Native.Library, "nw_resolution_report_copy_successful_endpoint"))(arg_resolution_report);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_resolution_report_copy_successful_endpoint.Value, Native.Library, "nw_resolution_report_copy_successful_endpoint"), arg_resolution_report.Handle, "nw_resolution_report_copy_successful_endpoint"));
     private static class Cache_nw_resolution_report_copy_preferred_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_resolution_report_copy_preferred_endpoint(ObjCRuntime.NSObject arg_resolution_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_resolution_report_copy_preferred_endpoint.Value, Native.Library, "nw_resolution_report_copy_preferred_endpoint"))(arg_resolution_report);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_resolution_report_copy_preferred_endpoint.Value, Native.Library, "nw_resolution_report_copy_preferred_endpoint"), arg_resolution_report.Handle, "nw_resolution_report_copy_preferred_endpoint"));
     private static class Cache_nw_resolution_report_get_protocol { internal static nint Value; }
     public static Network.nw_report_resolution_protocol_t nw_resolution_report_get_protocol(ObjCRuntime.NSObject arg_resolution_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_report_resolution_protocol_t>) ObjCRuntime.Export(ref Cache_nw_resolution_report_get_protocol.Value, Native.Library, "nw_resolution_report_get_protocol"))(arg_resolution_report);
+        (Network.nw_report_resolution_protocol_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_resolution_report_get_protocol.Value, Native.Library, "nw_resolution_report_get_protocol"), arg_resolution_report.Handle, "nw_resolution_report_get_protocol");
     private static class Cache_nw_establishment_report_enumerate_resolutions { internal static nint Value; }
     public static void nw_establishment_report_enumerate_resolutions(ObjCRuntime.NSObject arg_report, nint arg_enumerate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_establishment_report_enumerate_resolutions.Value, Native.Library, "nw_establishment_report_enumerate_resolutions"))(arg_report, arg_enumerate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_establishment_report_enumerate_resolutions.Value, Native.Library, "nw_establishment_report_enumerate_resolutions"), arg_report.Handle, arg_enumerate_block, "nw_establishment_report_enumerate_resolutions");
     private static class Cache_nw_establishment_report_enumerate_resolution_reports { internal static nint Value; }
     public static void nw_establishment_report_enumerate_resolution_reports(ObjCRuntime.NSObject arg_report, nint arg_enumerate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_establishment_report_enumerate_resolution_reports.Value, Native.Library, "nw_establishment_report_enumerate_resolution_reports"))(arg_report, arg_enumerate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_establishment_report_enumerate_resolution_reports.Value, Native.Library, "nw_establishment_report_enumerate_resolution_reports"), arg_report.Handle, arg_enumerate_block, "nw_establishment_report_enumerate_resolution_reports");
     private static class Cache_nw_establishment_report_enumerate_protocols { internal static nint Value; }
     public static void nw_establishment_report_enumerate_protocols(ObjCRuntime.NSObject arg_report, nint arg_enumerate_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_establishment_report_enumerate_protocols.Value, Native.Library, "nw_establishment_report_enumerate_protocols"))(arg_report, arg_enumerate_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_establishment_report_enumerate_protocols.Value, Native.Library, "nw_establishment_report_enumerate_protocols"), arg_report.Handle, arg_enumerate_block, "nw_establishment_report_enumerate_protocols");
     private static class Cache_nw_connection_create_new_data_transfer_report { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_connection_create_new_data_transfer_report(ObjCRuntime.NSObject arg_connection) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_connection_create_new_data_transfer_report.Value, Native.Library, "nw_connection_create_new_data_transfer_report"))(arg_connection);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_connection_create_new_data_transfer_report.Value, Native.Library, "nw_connection_create_new_data_transfer_report"), arg_connection.Handle, "nw_connection_create_new_data_transfer_report"));
     private static class Cache_nw_data_transfer_report_get_state { internal static nint Value; }
     public static Network.nw_data_transfer_report_state_t nw_data_transfer_report_get_state(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_data_transfer_report_state_t>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_state.Value, Native.Library, "nw_data_transfer_report_get_state"))(arg_report);
+        (Network.nw_data_transfer_report_state_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_state.Value, Native.Library, "nw_data_transfer_report_get_state"), arg_report.Handle, "nw_data_transfer_report_get_state");
     private static class Cache_nw_data_transfer_report_collect { internal static nint Value; }
     public static void nw_data_transfer_report_collect(ObjCRuntime.NSObject arg_report, ObjCRuntime.NSObject arg_queue, nint arg_collect_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_collect.Value, Native.Library, "nw_data_transfer_report_collect"))(arg_report, arg_queue, arg_collect_block);
+        PommeFrameworksDispatch.call_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_collect.Value, Native.Library, "nw_data_transfer_report_collect"), arg_report.Handle, arg_queue.Handle, arg_collect_block, "nw_data_transfer_report_collect");
     private static class Cache_nw_data_transfer_report_get_duration_milliseconds { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_duration_milliseconds(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_duration_milliseconds.Value, Native.Library, "nw_data_transfer_report_get_duration_milliseconds"))(arg_report);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_duration_milliseconds.Value, Native.Library, "nw_data_transfer_report_get_duration_milliseconds"), arg_report.Handle, "nw_data_transfer_report_get_duration_milliseconds");
     private static class Cache_nw_data_transfer_report_get_path_count { internal static nint Value; }
     public static uint nw_data_transfer_report_get_path_count(ObjCRuntime.NSObject arg_report) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_path_count.Value, Native.Library, "nw_data_transfer_report_get_path_count"))(arg_report);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_path_count.Value, Native.Library, "nw_data_transfer_report_get_path_count"), arg_report.Handle, "nw_data_transfer_report_get_path_count");
     private static class Cache_nw_data_transfer_report_get_received_ip_packet_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_received_ip_packet_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_ip_packet_count.Value, Native.Library, "nw_data_transfer_report_get_received_ip_packet_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_ip_packet_count.Value, Native.Library, "nw_data_transfer_report_get_received_ip_packet_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_received_ip_packet_count");
     private static class Cache_nw_data_transfer_report_get_sent_ip_packet_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_sent_ip_packet_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_sent_ip_packet_count.Value, Native.Library, "nw_data_transfer_report_get_sent_ip_packet_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_sent_ip_packet_count.Value, Native.Library, "nw_data_transfer_report_get_sent_ip_packet_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_sent_ip_packet_count");
     private static class Cache_nw_data_transfer_report_get_received_transport_byte_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_received_transport_byte_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_transport_byte_count.Value, Native.Library, "nw_data_transfer_report_get_received_transport_byte_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_transport_byte_count.Value, Native.Library, "nw_data_transfer_report_get_received_transport_byte_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_received_transport_byte_count");
     private static class Cache_nw_data_transfer_report_get_received_transport_duplicate_byte_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_received_transport_duplicate_byte_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_transport_duplicate_byte_count.Value, Native.Library, "nw_data_transfer_report_get_received_transport_duplicate_byte_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_transport_duplicate_byte_count.Value, Native.Library, "nw_data_transfer_report_get_received_transport_duplicate_byte_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_received_transport_duplicate_byte_count");
     private static class Cache_nw_data_transfer_report_get_received_transport_out_of_order_byte_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_received_transport_out_of_order_byte_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_transport_out_of_order_byte_count.Value, Native.Library, "nw_data_transfer_report_get_received_transport_out_of_order_byte_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_transport_out_of_order_byte_count.Value, Native.Library, "nw_data_transfer_report_get_received_transport_out_of_order_byte_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_received_transport_out_of_order_byte_count");
     private static class Cache_nw_data_transfer_report_get_sent_transport_byte_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_sent_transport_byte_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_sent_transport_byte_count.Value, Native.Library, "nw_data_transfer_report_get_sent_transport_byte_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_sent_transport_byte_count.Value, Native.Library, "nw_data_transfer_report_get_sent_transport_byte_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_sent_transport_byte_count");
     private static class Cache_nw_data_transfer_report_get_sent_transport_retransmitted_byte_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_sent_transport_retransmitted_byte_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_sent_transport_retransmitted_byte_count.Value, Native.Library, "nw_data_transfer_report_get_sent_transport_retransmitted_byte_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_sent_transport_retransmitted_byte_count.Value, Native.Library, "nw_data_transfer_report_get_sent_transport_retransmitted_byte_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_sent_transport_retransmitted_byte_count");
     private static class Cache_nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds.Value, Native.Library, "nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds.Value, Native.Library, "nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds");
     private static class Cache_nw_data_transfer_report_get_transport_minimum_rtt_milliseconds { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_transport_minimum_rtt_milliseconds(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_transport_minimum_rtt_milliseconds.Value, Native.Library, "nw_data_transfer_report_get_transport_minimum_rtt_milliseconds"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_transport_minimum_rtt_milliseconds.Value, Native.Library, "nw_data_transfer_report_get_transport_minimum_rtt_milliseconds"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_transport_minimum_rtt_milliseconds");
     private static class Cache_nw_data_transfer_report_get_transport_rtt_variance { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_transport_rtt_variance(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_transport_rtt_variance.Value, Native.Library, "nw_data_transfer_report_get_transport_rtt_variance"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_transport_rtt_variance.Value, Native.Library, "nw_data_transfer_report_get_transport_rtt_variance"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_transport_rtt_variance");
     private static class Cache_nw_data_transfer_report_get_received_application_byte_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_received_application_byte_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_application_byte_count.Value, Native.Library, "nw_data_transfer_report_get_received_application_byte_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_received_application_byte_count.Value, Native.Library, "nw_data_transfer_report_get_received_application_byte_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_received_application_byte_count");
     private static class Cache_nw_data_transfer_report_get_sent_application_byte_count { internal static nint Value; }
     public static ulong nw_data_transfer_report_get_sent_application_byte_count(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ulong>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_sent_application_byte_count.Value, Native.Library, "nw_data_transfer_report_get_sent_application_byte_count"))(arg_report, arg_path_index);
+        PommeFrameworksDispatch.call_nint_uint_ulong(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_sent_application_byte_count.Value, Native.Library, "nw_data_transfer_report_get_sent_application_byte_count"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_sent_application_byte_count");
     private static class Cache_nw_data_transfer_report_copy_path_interface { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_data_transfer_report_copy_path_interface(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_copy_path_interface.Value, Native.Library, "nw_data_transfer_report_copy_path_interface"))(arg_report, arg_path_index);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_uint_nint(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_copy_path_interface.Value, Native.Library, "nw_data_transfer_report_copy_path_interface"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_copy_path_interface"));
     private static class Cache_nw_data_transfer_report_get_path_radio_type { internal static nint Value; }
     public static Network.nw_interface_radio_type_t nw_data_transfer_report_get_path_radio_type(ObjCRuntime.NSObject arg_report, uint arg_path_index) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, Network.nw_interface_radio_type_t>) ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_path_radio_type.Value, Native.Library, "nw_data_transfer_report_get_path_radio_type"))(arg_report, arg_path_index);
+        (Network.nw_interface_radio_type_t)PommeFrameworksDispatch.call_nint_uint_uint(ObjCRuntime.Export(ref Cache_nw_data_transfer_report_get_path_radio_type.Value, Native.Library, "nw_data_transfer_report_get_path_radio_type"), arg_report.Handle, arg_path_index, "nw_data_transfer_report_get_path_radio_type");
     private static class Cache_nw_ethernet_channel_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_ethernet_channel_create(ushort arg_ether_type, ObjCRuntime.NSObject arg_interface) =>
-        ((delegate* unmanaged<ushort, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_create.Value, Native.Library, "nw_ethernet_channel_create"))(arg_ether_type, arg_interface);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ushort_nint_nint(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_create.Value, Native.Library, "nw_ethernet_channel_create"), arg_ether_type, arg_interface.Handle, "nw_ethernet_channel_create"));
     private static class Cache_nw_ethernet_channel_create_with_parameters { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_ethernet_channel_create_with_parameters(ushort arg_ether_type, ObjCRuntime.NSObject arg_interface, ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ushort, ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_create_with_parameters.Value, Native.Library, "nw_ethernet_channel_create_with_parameters"))(arg_ether_type, arg_interface, arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ushort_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_create_with_parameters.Value, Native.Library, "nw_ethernet_channel_create_with_parameters"), arg_ether_type, arg_interface.Handle, arg_parameters.Handle, "nw_ethernet_channel_create_with_parameters"));
     private static class Cache_nw_ethernet_channel_set_state_changed_handler { internal static nint Value; }
     public static void nw_ethernet_channel_set_state_changed_handler(ObjCRuntime.NSObject arg_ethernet_channel, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_set_state_changed_handler.Value, Native.Library, "nw_ethernet_channel_set_state_changed_handler"))(arg_ethernet_channel, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_set_state_changed_handler.Value, Native.Library, "nw_ethernet_channel_set_state_changed_handler"), arg_ethernet_channel.Handle, arg_handler, "nw_ethernet_channel_set_state_changed_handler");
     private static class Cache_nw_ethernet_channel_set_queue { internal static nint Value; }
     public static void nw_ethernet_channel_set_queue(ObjCRuntime.NSObject arg_ethernet_channel, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_set_queue.Value, Native.Library, "nw_ethernet_channel_set_queue"))(arg_ethernet_channel, arg_queue);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_set_queue.Value, Native.Library, "nw_ethernet_channel_set_queue"), arg_ethernet_channel.Handle, arg_queue.Handle, "nw_ethernet_channel_set_queue");
     private static class Cache_nw_ethernet_channel_get_maximum_payload_size { internal static nint Value; }
     public static uint nw_ethernet_channel_get_maximum_payload_size(ObjCRuntime.NSObject arg_ethernet_channel) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_get_maximum_payload_size.Value, Native.Library, "nw_ethernet_channel_get_maximum_payload_size"))(arg_ethernet_channel);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_get_maximum_payload_size.Value, Native.Library, "nw_ethernet_channel_get_maximum_payload_size"), arg_ethernet_channel.Handle, "nw_ethernet_channel_get_maximum_payload_size");
     private static class Cache_nw_ethernet_channel_start { internal static nint Value; }
     public static void nw_ethernet_channel_start(ObjCRuntime.NSObject arg_ethernet_channel) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_start.Value, Native.Library, "nw_ethernet_channel_start"))(arg_ethernet_channel);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_start.Value, Native.Library, "nw_ethernet_channel_start"), arg_ethernet_channel.Handle, "nw_ethernet_channel_start");
     private static class Cache_nw_ethernet_channel_cancel { internal static nint Value; }
     public static void nw_ethernet_channel_cancel(ObjCRuntime.NSObject arg_ethernet_channel) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_cancel.Value, Native.Library, "nw_ethernet_channel_cancel"))(arg_ethernet_channel);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_cancel.Value, Native.Library, "nw_ethernet_channel_cancel"), arg_ethernet_channel.Handle, "nw_ethernet_channel_cancel");
     private static class Cache_nw_ethernet_channel_set_receive_handler { internal static nint Value; }
     public static void nw_ethernet_channel_set_receive_handler(ObjCRuntime.NSObject arg_ethernet_channel, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_set_receive_handler.Value, Native.Library, "nw_ethernet_channel_set_receive_handler"))(arg_ethernet_channel, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_set_receive_handler.Value, Native.Library, "nw_ethernet_channel_set_receive_handler"), arg_ethernet_channel.Handle, arg_handler, "nw_ethernet_channel_set_receive_handler");
     private static class Cache_nw_ethernet_channel_send { internal static nint Value; }
     public static void nw_ethernet_channel_send(ObjCRuntime.NSObject arg_ethernet_channel, ObjCRuntime.NSObject arg_content, ushort arg_vlan_tag, byte* arg_remote_address, nint arg_completion) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ushort, byte*, nint, void>) ObjCRuntime.Export(ref Cache_nw_ethernet_channel_send.Value, Native.Library, "nw_ethernet_channel_send"))(arg_ethernet_channel, arg_content, arg_vlan_tag, arg_remote_address, arg_completion);
+        PommeFrameworksDispatch.call_nint_nint_ushort_ptr_nint_void(ObjCRuntime.Export(ref Cache_nw_ethernet_channel_send.Value, Native.Library, "nw_ethernet_channel_send"), arg_ethernet_channel.Handle, arg_content.Handle, arg_vlan_tag, arg_remote_address, arg_completion, "nw_ethernet_channel_send");
     private static class Cache_nw_framer_protocol_create_message { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_framer_protocol_create_message(ObjCRuntime.NSObject arg_definition) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_framer_protocol_create_message.Value, Native.Library, "nw_framer_protocol_create_message"))(arg_definition);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_framer_protocol_create_message.Value, Native.Library, "nw_framer_protocol_create_message"), arg_definition.Handle, "nw_framer_protocol_create_message"));
     private static class Cache_nw_protocol_metadata_is_framer_message { internal static nint Value; }
     public static bool nw_protocol_metadata_is_framer_message(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_framer_message.Value, Native.Library, "nw_protocol_metadata_is_framer_message"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_framer_message.Value, Native.Library, "nw_protocol_metadata_is_framer_message"), arg_metadata.Handle, "nw_protocol_metadata_is_framer_message");
     private static class Cache_nw_framer_message_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_framer_message_create(ObjCRuntime.NSObject arg_framer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_framer_message_create.Value, Native.Library, "nw_framer_message_create"))(arg_framer);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_framer_message_create.Value, Native.Library, "nw_framer_message_create"), arg_framer.Handle, "nw_framer_message_create"));
     private static class Cache_nw_framer_message_set_value { internal static nint Value; }
     public static void nw_framer_message_set_value(ObjCRuntime.NSObject arg_message, sbyte* arg_key, void* arg_value, nint arg_dispose_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, void*, nint, void>) ObjCRuntime.Export(ref Cache_nw_framer_message_set_value.Value, Native.Library, "nw_framer_message_set_value"))(arg_message, arg_key, arg_value, arg_dispose_value);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_message_set_value.Value, Native.Library, "nw_framer_message_set_value"), arg_message.Handle, arg_key, arg_value, arg_dispose_value, "nw_framer_message_set_value");
     private static class Cache_nw_framer_message_access_value { internal static nint Value; }
     public static bool nw_framer_message_access_value(ObjCRuntime.NSObject arg_message, sbyte* arg_key, nint arg_access_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, nint, bool>) ObjCRuntime.Export(ref Cache_nw_framer_message_access_value.Value, Native.Library, "nw_framer_message_access_value"))(arg_message, arg_key, arg_access_value);
+        PommeFrameworksDispatch.call_nint_ptr_nint_bool(ObjCRuntime.Export(ref Cache_nw_framer_message_access_value.Value, Native.Library, "nw_framer_message_access_value"), arg_message.Handle, arg_key, arg_access_value, "nw_framer_message_access_value");
     private static class Cache_nw_framer_message_set_object_value { internal static nint Value; }
     public static void nw_framer_message_set_object_value(ObjCRuntime.NSObject arg_message, sbyte* arg_key, ObjCRuntime.ObjCObject arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, ObjCRuntime.ObjCObject, void>) ObjCRuntime.Export(ref Cache_nw_framer_message_set_object_value.Value, Native.Library, "nw_framer_message_set_object_value"))(arg_message, arg_key, arg_value);
+        PommeFrameworksDispatch.call_nint_ptr_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_message_set_object_value.Value, Native.Library, "nw_framer_message_set_object_value"), arg_message.Handle, arg_key, arg_value.Handle, "nw_framer_message_set_object_value");
     private static class Cache_nw_framer_message_copy_object_value { internal static nint Value; }
     public static ObjCRuntime.ObjCObject nw_framer_message_copy_object_value(ObjCRuntime.NSObject arg_message, sbyte* arg_key) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_nw_framer_message_copy_object_value.Value, Native.Library, "nw_framer_message_copy_object_value"))(arg_message, arg_key);
+        new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.call_nint_ptr_nint(ObjCRuntime.Export(ref Cache_nw_framer_message_copy_object_value.Value, Native.Library, "nw_framer_message_copy_object_value"), arg_message.Handle, arg_key, "nw_framer_message_copy_object_value"));
     private static class Cache_nw_framer_create_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_framer_create_definition(sbyte* arg_identifier, uint arg_flags, nint arg_start_handler) =>
-        ((delegate* unmanaged<sbyte*, uint, nint, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_framer_create_definition.Value, Native.Library, "nw_framer_create_definition"))(arg_identifier, arg_flags, arg_start_handler);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_uint_nint_nint(ObjCRuntime.Export(ref Cache_nw_framer_create_definition.Value, Native.Library, "nw_framer_create_definition"), arg_identifier, arg_flags, arg_start_handler, "nw_framer_create_definition"));
     private static class Cache_nw_framer_create_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_framer_create_options(ObjCRuntime.NSObject arg_framer_definition) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_framer_create_options.Value, Native.Library, "nw_framer_create_options"))(arg_framer_definition);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_framer_create_options.Value, Native.Library, "nw_framer_create_options"), arg_framer_definition.Handle, "nw_framer_create_options"));
     private static class Cache_nw_framer_options_set_object_value { internal static nint Value; }
     public static void nw_framer_options_set_object_value(ObjCRuntime.NSObject arg_options, sbyte* arg_key, ObjCRuntime.ObjCObject arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, ObjCRuntime.ObjCObject, void>) ObjCRuntime.Export(ref Cache_nw_framer_options_set_object_value.Value, Native.Library, "nw_framer_options_set_object_value"))(arg_options, arg_key, arg_value);
+        PommeFrameworksDispatch.call_nint_ptr_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_options_set_object_value.Value, Native.Library, "nw_framer_options_set_object_value"), arg_options.Handle, arg_key, arg_value.Handle, "nw_framer_options_set_object_value");
     private static class Cache_nw_framer_options_copy_object_value { internal static nint Value; }
     public static ObjCRuntime.ObjCObject nw_framer_options_copy_object_value(ObjCRuntime.NSObject arg_options, sbyte* arg_key) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_nw_framer_options_copy_object_value.Value, Native.Library, "nw_framer_options_copy_object_value"))(arg_options, arg_key);
+        new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.call_nint_ptr_nint(ObjCRuntime.Export(ref Cache_nw_framer_options_copy_object_value.Value, Native.Library, "nw_framer_options_copy_object_value"), arg_options.Handle, arg_key, "nw_framer_options_copy_object_value"));
     private static class Cache_nw_framer_set_input_handler { internal static nint Value; }
     public static void nw_framer_set_input_handler(ObjCRuntime.NSObject arg_framer, nint arg_input_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_framer_set_input_handler.Value, Native.Library, "nw_framer_set_input_handler"))(arg_framer, arg_input_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_set_input_handler.Value, Native.Library, "nw_framer_set_input_handler"), arg_framer.Handle, arg_input_handler, "nw_framer_set_input_handler");
     private static class Cache_nw_framer_set_output_handler { internal static nint Value; }
     public static void nw_framer_set_output_handler(ObjCRuntime.NSObject arg_framer, nint arg_output_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_framer_set_output_handler.Value, Native.Library, "nw_framer_set_output_handler"))(arg_framer, arg_output_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_set_output_handler.Value, Native.Library, "nw_framer_set_output_handler"), arg_framer.Handle, arg_output_handler, "nw_framer_set_output_handler");
     private static class Cache_nw_framer_set_wakeup_handler { internal static nint Value; }
     public static void nw_framer_set_wakeup_handler(ObjCRuntime.NSObject arg_framer, nint arg_wakeup_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_framer_set_wakeup_handler.Value, Native.Library, "nw_framer_set_wakeup_handler"))(arg_framer, arg_wakeup_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_set_wakeup_handler.Value, Native.Library, "nw_framer_set_wakeup_handler"), arg_framer.Handle, arg_wakeup_handler, "nw_framer_set_wakeup_handler");
     private static class Cache_nw_framer_set_stop_handler { internal static nint Value; }
     public static void nw_framer_set_stop_handler(ObjCRuntime.NSObject arg_framer, nint arg_stop_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_framer_set_stop_handler.Value, Native.Library, "nw_framer_set_stop_handler"))(arg_framer, arg_stop_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_set_stop_handler.Value, Native.Library, "nw_framer_set_stop_handler"), arg_framer.Handle, arg_stop_handler, "nw_framer_set_stop_handler");
     private static class Cache_nw_framer_set_cleanup_handler { internal static nint Value; }
     public static void nw_framer_set_cleanup_handler(ObjCRuntime.NSObject arg_framer, nint arg_cleanup_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_framer_set_cleanup_handler.Value, Native.Library, "nw_framer_set_cleanup_handler"))(arg_framer, arg_cleanup_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_set_cleanup_handler.Value, Native.Library, "nw_framer_set_cleanup_handler"), arg_framer.Handle, arg_cleanup_handler, "nw_framer_set_cleanup_handler");
     private static class Cache_nw_framer_mark_ready { internal static nint Value; }
     public static void nw_framer_mark_ready(ObjCRuntime.NSObject arg_framer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_framer_mark_ready.Value, Native.Library, "nw_framer_mark_ready"))(arg_framer);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_mark_ready.Value, Native.Library, "nw_framer_mark_ready"), arg_framer.Handle, "nw_framer_mark_ready");
     private static class Cache_nw_framer_prepend_application_protocol { internal static nint Value; }
     public static bool nw_framer_prepend_application_protocol(ObjCRuntime.NSObject arg_framer, ObjCRuntime.NSObject arg_protocol_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_framer_prepend_application_protocol.Value, Native.Library, "nw_framer_prepend_application_protocol"))(arg_framer, arg_protocol_options);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_framer_prepend_application_protocol.Value, Native.Library, "nw_framer_prepend_application_protocol"), arg_framer.Handle, arg_protocol_options.Handle, "nw_framer_prepend_application_protocol");
     private static class Cache_nw_framer_mark_failed_with_error { internal static nint Value; }
     public static void nw_framer_mark_failed_with_error(ObjCRuntime.NSObject arg_framer, int arg_error_code) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, int, void>) ObjCRuntime.Export(ref Cache_nw_framer_mark_failed_with_error.Value, Native.Library, "nw_framer_mark_failed_with_error"))(arg_framer, arg_error_code);
+        PommeFrameworksDispatch.call_nint_int_void(ObjCRuntime.Export(ref Cache_nw_framer_mark_failed_with_error.Value, Native.Library, "nw_framer_mark_failed_with_error"), arg_framer.Handle, arg_error_code, "nw_framer_mark_failed_with_error");
     private static class Cache_nw_framer_parse_input { internal static nint Value; }
     public static bool nw_framer_parse_input(ObjCRuntime.NSObject arg_framer, nuint arg_minimum_incomplete_length, nuint arg_maximum_length, byte* arg_temp_buffer, nint arg_parse) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint, nuint, byte*, nint, bool>) ObjCRuntime.Export(ref Cache_nw_framer_parse_input.Value, Native.Library, "nw_framer_parse_input"))(arg_framer, arg_minimum_incomplete_length, arg_maximum_length, arg_temp_buffer, arg_parse);
+        PommeFrameworksDispatch.call_nint_nuint_nuint_ptr_nint_bool(ObjCRuntime.Export(ref Cache_nw_framer_parse_input.Value, Native.Library, "nw_framer_parse_input"), arg_framer.Handle, arg_minimum_incomplete_length, arg_maximum_length, arg_temp_buffer, arg_parse, "nw_framer_parse_input");
     private static class Cache_nw_framer_deliver_input { internal static nint Value; }
     public static void nw_framer_deliver_input(ObjCRuntime.NSObject arg_framer, byte* arg_input_buffer, nuint arg_input_length, ObjCRuntime.NSObject arg_message, bool arg_is_complete) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, byte*, nuint, ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_framer_deliver_input.Value, Native.Library, "nw_framer_deliver_input"))(arg_framer, arg_input_buffer, arg_input_length, arg_message, arg_is_complete);
+        PommeFrameworksDispatch.call_nint_ptr_nuint_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_framer_deliver_input.Value, Native.Library, "nw_framer_deliver_input"), arg_framer.Handle, arg_input_buffer, arg_input_length, arg_message.Handle, arg_is_complete, "nw_framer_deliver_input");
     private static class Cache_nw_framer_deliver_input_no_copy { internal static nint Value; }
     public static bool nw_framer_deliver_input_no_copy(ObjCRuntime.NSObject arg_framer, nuint arg_input_length, ObjCRuntime.NSObject arg_message, bool arg_is_complete) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint, ObjCRuntime.NSObject, bool, bool>) ObjCRuntime.Export(ref Cache_nw_framer_deliver_input_no_copy.Value, Native.Library, "nw_framer_deliver_input_no_copy"))(arg_framer, arg_input_length, arg_message, arg_is_complete);
+        PommeFrameworksDispatch.call_nint_nuint_nint_bool_bool(ObjCRuntime.Export(ref Cache_nw_framer_deliver_input_no_copy.Value, Native.Library, "nw_framer_deliver_input_no_copy"), arg_framer.Handle, arg_input_length, arg_message.Handle, arg_is_complete, "nw_framer_deliver_input_no_copy");
     private static class Cache_nw_framer_pass_through_input { internal static nint Value; }
     public static void nw_framer_pass_through_input(ObjCRuntime.NSObject arg_framer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_framer_pass_through_input.Value, Native.Library, "nw_framer_pass_through_input"))(arg_framer);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_pass_through_input.Value, Native.Library, "nw_framer_pass_through_input"), arg_framer.Handle, "nw_framer_pass_through_input");
     private static class Cache_nw_framer_parse_output { internal static nint Value; }
     public static bool nw_framer_parse_output(ObjCRuntime.NSObject arg_framer, nuint arg_minimum_incomplete_length, nuint arg_maximum_length, byte* arg_temp_buffer, nint arg_parse) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint, nuint, byte*, nint, bool>) ObjCRuntime.Export(ref Cache_nw_framer_parse_output.Value, Native.Library, "nw_framer_parse_output"))(arg_framer, arg_minimum_incomplete_length, arg_maximum_length, arg_temp_buffer, arg_parse);
+        PommeFrameworksDispatch.call_nint_nuint_nuint_ptr_nint_bool(ObjCRuntime.Export(ref Cache_nw_framer_parse_output.Value, Native.Library, "nw_framer_parse_output"), arg_framer.Handle, arg_minimum_incomplete_length, arg_maximum_length, arg_temp_buffer, arg_parse, "nw_framer_parse_output");
     private static class Cache_nw_framer_write_output { internal static nint Value; }
     public static void nw_framer_write_output(ObjCRuntime.NSObject arg_framer, byte* arg_output_buffer, nuint arg_output_length) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, byte*, nuint, void>) ObjCRuntime.Export(ref Cache_nw_framer_write_output.Value, Native.Library, "nw_framer_write_output"))(arg_framer, arg_output_buffer, arg_output_length);
+        PommeFrameworksDispatch.call_nint_ptr_nuint_void(ObjCRuntime.Export(ref Cache_nw_framer_write_output.Value, Native.Library, "nw_framer_write_output"), arg_framer.Handle, arg_output_buffer, arg_output_length, "nw_framer_write_output");
     private static class Cache_nw_framer_write_output_data { internal static nint Value; }
     public static void nw_framer_write_output_data(ObjCRuntime.NSObject arg_framer, ObjCRuntime.NSObject arg_output_data) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_framer_write_output_data.Value, Native.Library, "nw_framer_write_output_data"))(arg_framer, arg_output_data);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_write_output_data.Value, Native.Library, "nw_framer_write_output_data"), arg_framer.Handle, arg_output_data.Handle, "nw_framer_write_output_data");
     private static class Cache_nw_framer_write_output_no_copy { internal static nint Value; }
     public static bool nw_framer_write_output_no_copy(ObjCRuntime.NSObject arg_framer, nuint arg_output_length) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint, bool>) ObjCRuntime.Export(ref Cache_nw_framer_write_output_no_copy.Value, Native.Library, "nw_framer_write_output_no_copy"))(arg_framer, arg_output_length);
+        PommeFrameworksDispatch.call_nint_nuint_bool(ObjCRuntime.Export(ref Cache_nw_framer_write_output_no_copy.Value, Native.Library, "nw_framer_write_output_no_copy"), arg_framer.Handle, arg_output_length, "nw_framer_write_output_no_copy");
     private static class Cache_nw_framer_pass_through_output { internal static nint Value; }
     public static void nw_framer_pass_through_output(ObjCRuntime.NSObject arg_framer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_framer_pass_through_output.Value, Native.Library, "nw_framer_pass_through_output"))(arg_framer);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_pass_through_output.Value, Native.Library, "nw_framer_pass_through_output"), arg_framer.Handle, "nw_framer_pass_through_output");
     private static class Cache_nw_framer_schedule_wakeup { internal static nint Value; }
     public static void nw_framer_schedule_wakeup(ObjCRuntime.NSObject arg_framer, ulong arg_milliseconds) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_framer_schedule_wakeup.Value, Native.Library, "nw_framer_schedule_wakeup"))(arg_framer, arg_milliseconds);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_framer_schedule_wakeup.Value, Native.Library, "nw_framer_schedule_wakeup"), arg_framer.Handle, arg_milliseconds, "nw_framer_schedule_wakeup");
     private static class Cache_nw_framer_async { internal static nint Value; }
     public static void nw_framer_async(ObjCRuntime.NSObject arg_framer, nint arg_async_block) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_framer_async.Value, Native.Library, "nw_framer_async"))(arg_framer, arg_async_block);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_framer_async.Value, Native.Library, "nw_framer_async"), arg_framer.Handle, arg_async_block, "nw_framer_async");
     private static class Cache_nw_framer_copy_remote_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_framer_copy_remote_endpoint(ObjCRuntime.NSObject arg_framer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_framer_copy_remote_endpoint.Value, Native.Library, "nw_framer_copy_remote_endpoint"))(arg_framer);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_framer_copy_remote_endpoint.Value, Native.Library, "nw_framer_copy_remote_endpoint"), arg_framer.Handle, "nw_framer_copy_remote_endpoint"));
     private static class Cache_nw_framer_copy_local_endpoint { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_framer_copy_local_endpoint(ObjCRuntime.NSObject arg_framer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_framer_copy_local_endpoint.Value, Native.Library, "nw_framer_copy_local_endpoint"))(arg_framer);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_framer_copy_local_endpoint.Value, Native.Library, "nw_framer_copy_local_endpoint"), arg_framer.Handle, "nw_framer_copy_local_endpoint"));
     private static class Cache_nw_framer_copy_parameters { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_framer_copy_parameters(ObjCRuntime.NSObject arg_framer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_framer_copy_parameters.Value, Native.Library, "nw_framer_copy_parameters"))(arg_framer);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_framer_copy_parameters.Value, Native.Library, "nw_framer_copy_parameters"), arg_framer.Handle, "nw_framer_copy_parameters"));
     private static class Cache_nw_framer_copy_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_framer_copy_options(ObjCRuntime.NSObject arg_framer) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_framer_copy_options.Value, Native.Library, "nw_framer_copy_options"))(arg_framer);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_framer_copy_options.Value, Native.Library, "nw_framer_copy_options"), arg_framer.Handle, "nw_framer_copy_options"));
     private static class Cache_nw_protocol_copy_ip_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_copy_ip_definition() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_copy_ip_definition.Value, Native.Library, "nw_protocol_copy_ip_definition"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_protocol_copy_ip_definition.Value, Native.Library, "nw_protocol_copy_ip_definition"), "nw_protocol_copy_ip_definition"));
     private static class Cache_nw_ip_options_set_version { internal static nint Value; }
     public static void nw_ip_options_set_version(ObjCRuntime.NSObject arg_options, Network.nw_ip_version_t arg_version) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_ip_version_t, void>) ObjCRuntime.Export(ref Cache_nw_ip_options_set_version.Value, Native.Library, "nw_ip_options_set_version"))(arg_options, arg_version);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_ip_options_set_version.Value, Native.Library, "nw_ip_options_set_version"), arg_options.Handle, (uint)arg_version, "nw_ip_options_set_version");
     private static class Cache_nw_ip_options_set_hop_limit { internal static nint Value; }
     public static void nw_ip_options_set_hop_limit(ObjCRuntime.NSObject arg_options, byte arg_hop_limit) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, byte, void>) ObjCRuntime.Export(ref Cache_nw_ip_options_set_hop_limit.Value, Native.Library, "nw_ip_options_set_hop_limit"))(arg_options, arg_hop_limit);
+        PommeFrameworksDispatch.call_nint_byte_void(ObjCRuntime.Export(ref Cache_nw_ip_options_set_hop_limit.Value, Native.Library, "nw_ip_options_set_hop_limit"), arg_options.Handle, arg_hop_limit, "nw_ip_options_set_hop_limit");
     private static class Cache_nw_ip_options_set_use_minimum_mtu { internal static nint Value; }
     public static void nw_ip_options_set_use_minimum_mtu(ObjCRuntime.NSObject arg_options, bool arg_use_minimum_mtu) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_ip_options_set_use_minimum_mtu.Value, Native.Library, "nw_ip_options_set_use_minimum_mtu"))(arg_options, arg_use_minimum_mtu);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_ip_options_set_use_minimum_mtu.Value, Native.Library, "nw_ip_options_set_use_minimum_mtu"), arg_options.Handle, arg_use_minimum_mtu, "nw_ip_options_set_use_minimum_mtu");
     private static class Cache_nw_ip_options_set_disable_fragmentation { internal static nint Value; }
     public static void nw_ip_options_set_disable_fragmentation(ObjCRuntime.NSObject arg_options, bool arg_disable_fragmentation) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_ip_options_set_disable_fragmentation.Value, Native.Library, "nw_ip_options_set_disable_fragmentation"))(arg_options, arg_disable_fragmentation);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_ip_options_set_disable_fragmentation.Value, Native.Library, "nw_ip_options_set_disable_fragmentation"), arg_options.Handle, arg_disable_fragmentation, "nw_ip_options_set_disable_fragmentation");
     private static class Cache_nw_ip_options_set_calculate_receive_time { internal static nint Value; }
     public static void nw_ip_options_set_calculate_receive_time(ObjCRuntime.NSObject arg_options, bool arg_calculate_receive_time) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_ip_options_set_calculate_receive_time.Value, Native.Library, "nw_ip_options_set_calculate_receive_time"))(arg_options, arg_calculate_receive_time);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_ip_options_set_calculate_receive_time.Value, Native.Library, "nw_ip_options_set_calculate_receive_time"), arg_options.Handle, arg_calculate_receive_time, "nw_ip_options_set_calculate_receive_time");
     private static class Cache_nw_ip_options_set_local_address_preference { internal static nint Value; }
     public static void nw_ip_options_set_local_address_preference(ObjCRuntime.NSObject arg_options, Network.nw_ip_local_address_preference_t arg_preference) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_ip_local_address_preference_t, void>) ObjCRuntime.Export(ref Cache_nw_ip_options_set_local_address_preference.Value, Native.Library, "nw_ip_options_set_local_address_preference"))(arg_options, arg_preference);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_ip_options_set_local_address_preference.Value, Native.Library, "nw_ip_options_set_local_address_preference"), arg_options.Handle, (uint)arg_preference, "nw_ip_options_set_local_address_preference");
     private static class Cache_nw_ip_options_set_disable_multicast_loopback { internal static nint Value; }
     public static void nw_ip_options_set_disable_multicast_loopback(ObjCRuntime.NSObject arg_options, bool arg_disable_multicast_loopback) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_ip_options_set_disable_multicast_loopback.Value, Native.Library, "nw_ip_options_set_disable_multicast_loopback"))(arg_options, arg_disable_multicast_loopback);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_ip_options_set_disable_multicast_loopback.Value, Native.Library, "nw_ip_options_set_disable_multicast_loopback"), arg_options.Handle, arg_disable_multicast_loopback, "nw_ip_options_set_disable_multicast_loopback");
     private static class Cache_nw_ip_create_metadata { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_ip_create_metadata() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_ip_create_metadata.Value, Native.Library, "nw_ip_create_metadata"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_ip_create_metadata.Value, Native.Library, "nw_ip_create_metadata"), "nw_ip_create_metadata"));
     private static class Cache_nw_protocol_metadata_is_ip { internal static nint Value; }
     public static bool nw_protocol_metadata_is_ip(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_ip.Value, Native.Library, "nw_protocol_metadata_is_ip"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_ip.Value, Native.Library, "nw_protocol_metadata_is_ip"), arg_metadata.Handle, "nw_protocol_metadata_is_ip");
     private static class Cache_nw_ip_metadata_set_ecn_flag { internal static nint Value; }
     public static void nw_ip_metadata_set_ecn_flag(ObjCRuntime.NSObject arg_metadata, Network.nw_ip_ecn_flag_t arg_ecn_flag) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_ip_ecn_flag_t, void>) ObjCRuntime.Export(ref Cache_nw_ip_metadata_set_ecn_flag.Value, Native.Library, "nw_ip_metadata_set_ecn_flag"))(arg_metadata, arg_ecn_flag);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_ip_metadata_set_ecn_flag.Value, Native.Library, "nw_ip_metadata_set_ecn_flag"), arg_metadata.Handle, (uint)arg_ecn_flag, "nw_ip_metadata_set_ecn_flag");
     private static class Cache_nw_ip_metadata_get_ecn_flag { internal static nint Value; }
     public static Network.nw_ip_ecn_flag_t nw_ip_metadata_get_ecn_flag(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_ip_ecn_flag_t>) ObjCRuntime.Export(ref Cache_nw_ip_metadata_get_ecn_flag.Value, Native.Library, "nw_ip_metadata_get_ecn_flag"))(arg_metadata);
+        (Network.nw_ip_ecn_flag_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_ip_metadata_get_ecn_flag.Value, Native.Library, "nw_ip_metadata_get_ecn_flag"), arg_metadata.Handle, "nw_ip_metadata_get_ecn_flag");
     private static class Cache_nw_ip_metadata_set_service_class { internal static nint Value; }
     public static void nw_ip_metadata_set_service_class(ObjCRuntime.NSObject arg_metadata, Network.nw_service_class_t arg_service_class) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_service_class_t, void>) ObjCRuntime.Export(ref Cache_nw_ip_metadata_set_service_class.Value, Native.Library, "nw_ip_metadata_set_service_class"))(arg_metadata, arg_service_class);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_ip_metadata_set_service_class.Value, Native.Library, "nw_ip_metadata_set_service_class"), arg_metadata.Handle, (uint)arg_service_class, "nw_ip_metadata_set_service_class");
     private static class Cache_nw_ip_metadata_get_service_class { internal static nint Value; }
     public static Network.nw_service_class_t nw_ip_metadata_get_service_class(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_service_class_t>) ObjCRuntime.Export(ref Cache_nw_ip_metadata_get_service_class.Value, Native.Library, "nw_ip_metadata_get_service_class"))(arg_metadata);
+        (Network.nw_service_class_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_ip_metadata_get_service_class.Value, Native.Library, "nw_ip_metadata_get_service_class"), arg_metadata.Handle, "nw_ip_metadata_get_service_class");
     private static class Cache_nw_ip_metadata_get_receive_time { internal static nint Value; }
     public static ulong nw_ip_metadata_get_receive_time(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_ip_metadata_get_receive_time.Value, Native.Library, "nw_ip_metadata_get_receive_time"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_ip_metadata_get_receive_time.Value, Native.Library, "nw_ip_metadata_get_receive_time"), arg_metadata.Handle, "nw_ip_metadata_get_receive_time");
     private static class Cache_nw_listener_create_with_port { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_listener_create_with_port(sbyte* arg_port, ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_listener_create_with_port.Value, Native.Library, "nw_listener_create_with_port"))(arg_port, arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_nint_nint(ObjCRuntime.Export(ref Cache_nw_listener_create_with_port.Value, Native.Library, "nw_listener_create_with_port"), arg_port, arg_parameters.Handle, "nw_listener_create_with_port"));
     private static class Cache_nw_listener_create_with_launchd_key { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_listener_create_with_launchd_key(ObjCRuntime.NSObject arg_parameters, sbyte* arg_launchd_key) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_listener_create_with_launchd_key.Value, Native.Library, "nw_listener_create_with_launchd_key"))(arg_parameters, arg_launchd_key);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_ptr_nint(ObjCRuntime.Export(ref Cache_nw_listener_create_with_launchd_key.Value, Native.Library, "nw_listener_create_with_launchd_key"), arg_parameters.Handle, arg_launchd_key, "nw_listener_create_with_launchd_key"));
     private static class Cache_nw_listener_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_listener_create(ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_listener_create.Value, Native.Library, "nw_listener_create"))(arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_listener_create.Value, Native.Library, "nw_listener_create"), arg_parameters.Handle, "nw_listener_create"));
     private static class Cache_nw_listener_create_with_connection { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_listener_create_with_connection(ObjCRuntime.NSObject arg_connection, ObjCRuntime.NSObject arg_parameters) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_listener_create_with_connection.Value, Native.Library, "nw_listener_create_with_connection"))(arg_connection, arg_parameters);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_listener_create_with_connection.Value, Native.Library, "nw_listener_create_with_connection"), arg_connection.Handle, arg_parameters.Handle, "nw_listener_create_with_connection"));
     private static class Cache_nw_listener_set_queue { internal static nint Value; }
     public static void nw_listener_set_queue(ObjCRuntime.NSObject arg_listener, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_listener_set_queue.Value, Native.Library, "nw_listener_set_queue"))(arg_listener, arg_queue);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_listener_set_queue.Value, Native.Library, "nw_listener_set_queue"), arg_listener.Handle, arg_queue.Handle, "nw_listener_set_queue");
     private static class Cache_nw_listener_set_state_changed_handler { internal static nint Value; }
     public static void nw_listener_set_state_changed_handler(ObjCRuntime.NSObject arg_listener, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_listener_set_state_changed_handler.Value, Native.Library, "nw_listener_set_state_changed_handler"))(arg_listener, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_listener_set_state_changed_handler.Value, Native.Library, "nw_listener_set_state_changed_handler"), arg_listener.Handle, arg_handler, "nw_listener_set_state_changed_handler");
     private static class Cache_nw_listener_set_new_connection_handler { internal static nint Value; }
     public static void nw_listener_set_new_connection_handler(ObjCRuntime.NSObject arg_listener, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_listener_set_new_connection_handler.Value, Native.Library, "nw_listener_set_new_connection_handler"))(arg_listener, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_listener_set_new_connection_handler.Value, Native.Library, "nw_listener_set_new_connection_handler"), arg_listener.Handle, arg_handler, "nw_listener_set_new_connection_handler");
     private static class Cache_nw_listener_set_new_connection_group_handler { internal static nint Value; }
     public static void nw_listener_set_new_connection_group_handler(ObjCRuntime.NSObject arg_listener, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_listener_set_new_connection_group_handler.Value, Native.Library, "nw_listener_set_new_connection_group_handler"))(arg_listener, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_listener_set_new_connection_group_handler.Value, Native.Library, "nw_listener_set_new_connection_group_handler"), arg_listener.Handle, arg_handler, "nw_listener_set_new_connection_group_handler");
     private static class Cache_nw_listener_get_new_connection_limit { internal static nint Value; }
     public static uint nw_listener_get_new_connection_limit(ObjCRuntime.NSObject arg_listener) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_listener_get_new_connection_limit.Value, Native.Library, "nw_listener_get_new_connection_limit"))(arg_listener);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_listener_get_new_connection_limit.Value, Native.Library, "nw_listener_get_new_connection_limit"), arg_listener.Handle, "nw_listener_get_new_connection_limit");
     private static class Cache_nw_listener_set_new_connection_limit { internal static nint Value; }
     public static void nw_listener_set_new_connection_limit(ObjCRuntime.NSObject arg_listener, uint arg_new_connection_limit) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_listener_set_new_connection_limit.Value, Native.Library, "nw_listener_set_new_connection_limit"))(arg_listener, arg_new_connection_limit);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_listener_set_new_connection_limit.Value, Native.Library, "nw_listener_set_new_connection_limit"), arg_listener.Handle, arg_new_connection_limit, "nw_listener_set_new_connection_limit");
     private static class Cache_nw_listener_set_advertise_descriptor { internal static nint Value; }
     public static void nw_listener_set_advertise_descriptor(ObjCRuntime.NSObject arg_listener, ObjCRuntime.NSObject arg_advertise_descriptor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_listener_set_advertise_descriptor.Value, Native.Library, "nw_listener_set_advertise_descriptor"))(arg_listener, arg_advertise_descriptor);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_listener_set_advertise_descriptor.Value, Native.Library, "nw_listener_set_advertise_descriptor"), arg_listener.Handle, arg_advertise_descriptor.Handle, "nw_listener_set_advertise_descriptor");
     private static class Cache_nw_listener_set_advertised_endpoint_changed_handler { internal static nint Value; }
     public static void nw_listener_set_advertised_endpoint_changed_handler(ObjCRuntime.NSObject arg_listener, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_listener_set_advertised_endpoint_changed_handler.Value, Native.Library, "nw_listener_set_advertised_endpoint_changed_handler"))(arg_listener, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_listener_set_advertised_endpoint_changed_handler.Value, Native.Library, "nw_listener_set_advertised_endpoint_changed_handler"), arg_listener.Handle, arg_handler, "nw_listener_set_advertised_endpoint_changed_handler");
     private static class Cache_nw_listener_get_port { internal static nint Value; }
     public static ushort nw_listener_get_port(ObjCRuntime.NSObject arg_listener) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort>) ObjCRuntime.Export(ref Cache_nw_listener_get_port.Value, Native.Library, "nw_listener_get_port"))(arg_listener);
+        PommeFrameworksDispatch.call_nint_ushort(ObjCRuntime.Export(ref Cache_nw_listener_get_port.Value, Native.Library, "nw_listener_get_port"), arg_listener.Handle, "nw_listener_get_port");
     private static class Cache_nw_listener_start { internal static nint Value; }
     public static void nw_listener_start(ObjCRuntime.NSObject arg_listener) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_listener_start.Value, Native.Library, "nw_listener_start"))(arg_listener);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_listener_start.Value, Native.Library, "nw_listener_start"), arg_listener.Handle, "nw_listener_start");
     private static class Cache_nw_listener_cancel { internal static nint Value; }
     public static void nw_listener_cancel(ObjCRuntime.NSObject arg_listener) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_listener_cancel.Value, Native.Library, "nw_listener_cancel"))(arg_listener);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_listener_cancel.Value, Native.Library, "nw_listener_cancel"), arg_listener.Handle, "nw_listener_cancel");
     private static class Cache_nw_path_monitor_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_path_monitor_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_path_monitor_create.Value, Native.Library, "nw_path_monitor_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_path_monitor_create.Value, Native.Library, "nw_path_monitor_create"), "nw_path_monitor_create"));
     private static class Cache_nw_path_monitor_create_with_type { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_path_monitor_create_with_type(Network.nw_interface_type_t arg_required_interface_type) =>
-        ((delegate* unmanaged<Network.nw_interface_type_t, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_path_monitor_create_with_type.Value, Native.Library, "nw_path_monitor_create_with_type"))(arg_required_interface_type);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_uint_nint(ObjCRuntime.Export(ref Cache_nw_path_monitor_create_with_type.Value, Native.Library, "nw_path_monitor_create_with_type"), (uint)arg_required_interface_type, "nw_path_monitor_create_with_type"));
     private static class Cache_nw_path_monitor_create_for_ethernet_channel { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_path_monitor_create_for_ethernet_channel() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_path_monitor_create_for_ethernet_channel.Value, Native.Library, "nw_path_monitor_create_for_ethernet_channel"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_path_monitor_create_for_ethernet_channel.Value, Native.Library, "nw_path_monitor_create_for_ethernet_channel"), "nw_path_monitor_create_for_ethernet_channel"));
     private static class Cache_nw_path_monitor_prohibit_interface_type { internal static nint Value; }
     public static void nw_path_monitor_prohibit_interface_type(ObjCRuntime.NSObject arg_monitor, Network.nw_interface_type_t arg_interface_type) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_interface_type_t, void>) ObjCRuntime.Export(ref Cache_nw_path_monitor_prohibit_interface_type.Value, Native.Library, "nw_path_monitor_prohibit_interface_type"))(arg_monitor, arg_interface_type);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_path_monitor_prohibit_interface_type.Value, Native.Library, "nw_path_monitor_prohibit_interface_type"), arg_monitor.Handle, (uint)arg_interface_type, "nw_path_monitor_prohibit_interface_type");
     private static class Cache_nw_path_monitor_set_cancel_handler { internal static nint Value; }
     public static void nw_path_monitor_set_cancel_handler(ObjCRuntime.NSObject arg_monitor, nint arg_cancel_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_path_monitor_set_cancel_handler.Value, Native.Library, "nw_path_monitor_set_cancel_handler"))(arg_monitor, arg_cancel_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_path_monitor_set_cancel_handler.Value, Native.Library, "nw_path_monitor_set_cancel_handler"), arg_monitor.Handle, arg_cancel_handler, "nw_path_monitor_set_cancel_handler");
     private static class Cache_nw_path_monitor_set_update_handler { internal static nint Value; }
     public static void nw_path_monitor_set_update_handler(ObjCRuntime.NSObject arg_monitor, nint arg_update_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_path_monitor_set_update_handler.Value, Native.Library, "nw_path_monitor_set_update_handler"))(arg_monitor, arg_update_handler);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_path_monitor_set_update_handler.Value, Native.Library, "nw_path_monitor_set_update_handler"), arg_monitor.Handle, arg_update_handler, "nw_path_monitor_set_update_handler");
     private static class Cache_nw_path_monitor_set_queue { internal static nint Value; }
     public static void nw_path_monitor_set_queue(ObjCRuntime.NSObject arg_monitor, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_path_monitor_set_queue.Value, Native.Library, "nw_path_monitor_set_queue"))(arg_monitor, arg_queue);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_path_monitor_set_queue.Value, Native.Library, "nw_path_monitor_set_queue"), arg_monitor.Handle, arg_queue.Handle, "nw_path_monitor_set_queue");
     private static class Cache_nw_path_monitor_start { internal static nint Value; }
     public static void nw_path_monitor_start(ObjCRuntime.NSObject arg_monitor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_path_monitor_start.Value, Native.Library, "nw_path_monitor_start"))(arg_monitor);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_path_monitor_start.Value, Native.Library, "nw_path_monitor_start"), arg_monitor.Handle, "nw_path_monitor_start");
     private static class Cache_nw_path_monitor_cancel { internal static nint Value; }
     public static void nw_path_monitor_cancel(ObjCRuntime.NSObject arg_monitor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_nw_path_monitor_cancel.Value, Native.Library, "nw_path_monitor_cancel"))(arg_monitor);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_nw_path_monitor_cancel.Value, Native.Library, "nw_path_monitor_cancel"), arg_monitor.Handle, "nw_path_monitor_cancel");
     private static class Cache_nw_protocol_copy_quic_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_copy_quic_definition() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_copy_quic_definition.Value, Native.Library, "nw_protocol_copy_quic_definition"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_protocol_copy_quic_definition.Value, Native.Library, "nw_protocol_copy_quic_definition"), "nw_protocol_copy_quic_definition"));
     private static class Cache_nw_quic_create_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_quic_create_options() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_quic_create_options.Value, Native.Library, "nw_quic_create_options"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_quic_create_options.Value, Native.Library, "nw_quic_create_options"), "nw_quic_create_options"));
     private static class Cache_nw_protocol_options_is_quic { internal static nint Value; }
     public static bool nw_protocol_options_is_quic(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_options_is_quic.Value, Native.Library, "nw_protocol_options_is_quic"))(arg_options);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_options_is_quic.Value, Native.Library, "nw_protocol_options_is_quic"), arg_options.Handle, "nw_protocol_options_is_quic");
     private static class Cache_nw_quic_add_tls_application_protocol { internal static nint Value; }
     public static void nw_quic_add_tls_application_protocol(ObjCRuntime.NSObject arg_options, sbyte* arg_application_protocol) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_quic_add_tls_application_protocol.Value, Native.Library, "nw_quic_add_tls_application_protocol"))(arg_options, arg_application_protocol);
+        PommeFrameworksDispatch.call_nint_ptr_void(ObjCRuntime.Export(ref Cache_nw_quic_add_tls_application_protocol.Value, Native.Library, "nw_quic_add_tls_application_protocol"), arg_options.Handle, arg_application_protocol, "nw_quic_add_tls_application_protocol");
     private static class Cache_nw_quic_copy_sec_protocol_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_quic_copy_sec_protocol_options(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_quic_copy_sec_protocol_options.Value, Native.Library, "nw_quic_copy_sec_protocol_options"))(arg_options);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_quic_copy_sec_protocol_options.Value, Native.Library, "nw_quic_copy_sec_protocol_options"), arg_options.Handle, "nw_quic_copy_sec_protocol_options"));
     private static class Cache_nw_quic_get_stream_is_unidirectional { internal static nint Value; }
     public static bool nw_quic_get_stream_is_unidirectional(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_quic_get_stream_is_unidirectional.Value, Native.Library, "nw_quic_get_stream_is_unidirectional"))(arg_options);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_quic_get_stream_is_unidirectional.Value, Native.Library, "nw_quic_get_stream_is_unidirectional"), arg_options.Handle, "nw_quic_get_stream_is_unidirectional");
     private static class Cache_nw_quic_set_stream_is_unidirectional { internal static nint Value; }
     public static void nw_quic_set_stream_is_unidirectional(ObjCRuntime.NSObject arg_options, bool arg_is_unidirectional) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_stream_is_unidirectional.Value, Native.Library, "nw_quic_set_stream_is_unidirectional"))(arg_options, arg_is_unidirectional);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_quic_set_stream_is_unidirectional.Value, Native.Library, "nw_quic_set_stream_is_unidirectional"), arg_options.Handle, arg_is_unidirectional, "nw_quic_set_stream_is_unidirectional");
     private static class Cache_nw_quic_get_stream_is_datagram { internal static nint Value; }
     public static bool nw_quic_get_stream_is_datagram(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_quic_get_stream_is_datagram.Value, Native.Library, "nw_quic_get_stream_is_datagram"))(arg_options);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_quic_get_stream_is_datagram.Value, Native.Library, "nw_quic_get_stream_is_datagram"), arg_options.Handle, "nw_quic_get_stream_is_datagram");
     private static class Cache_nw_quic_set_stream_is_datagram { internal static nint Value; }
     public static void nw_quic_set_stream_is_datagram(ObjCRuntime.NSObject arg_options, bool arg_is_datagram) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_stream_is_datagram.Value, Native.Library, "nw_quic_set_stream_is_datagram"))(arg_options, arg_is_datagram);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_quic_set_stream_is_datagram.Value, Native.Library, "nw_quic_set_stream_is_datagram"), arg_options.Handle, arg_is_datagram, "nw_quic_set_stream_is_datagram");
     private static class Cache_nw_quic_get_initial_max_data { internal static nint Value; }
     public static ulong nw_quic_get_initial_max_data(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_data.Value, Native.Library, "nw_quic_get_initial_max_data"))(arg_options);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_data.Value, Native.Library, "nw_quic_get_initial_max_data"), arg_options.Handle, "nw_quic_get_initial_max_data");
     private static class Cache_nw_quic_set_initial_max_data { internal static nint Value; }
     public static void nw_quic_set_initial_max_data(ObjCRuntime.NSObject arg_options, ulong arg_initial_max_data) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_data.Value, Native.Library, "nw_quic_set_initial_max_data"))(arg_options, arg_initial_max_data);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_data.Value, Native.Library, "nw_quic_set_initial_max_data"), arg_options.Handle, arg_initial_max_data, "nw_quic_set_initial_max_data");
     private static class Cache_nw_quic_get_max_udp_payload_size { internal static nint Value; }
     public static ushort nw_quic_get_max_udp_payload_size(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort>) ObjCRuntime.Export(ref Cache_nw_quic_get_max_udp_payload_size.Value, Native.Library, "nw_quic_get_max_udp_payload_size"))(arg_options);
+        PommeFrameworksDispatch.call_nint_ushort(ObjCRuntime.Export(ref Cache_nw_quic_get_max_udp_payload_size.Value, Native.Library, "nw_quic_get_max_udp_payload_size"), arg_options.Handle, "nw_quic_get_max_udp_payload_size");
     private static class Cache_nw_quic_set_max_udp_payload_size { internal static nint Value; }
     public static void nw_quic_set_max_udp_payload_size(ObjCRuntime.NSObject arg_options, ushort arg_max_udp_payload_size) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_max_udp_payload_size.Value, Native.Library, "nw_quic_set_max_udp_payload_size"))(arg_options, arg_max_udp_payload_size);
+        PommeFrameworksDispatch.call_nint_ushort_void(ObjCRuntime.Export(ref Cache_nw_quic_set_max_udp_payload_size.Value, Native.Library, "nw_quic_set_max_udp_payload_size"), arg_options.Handle, arg_max_udp_payload_size, "nw_quic_set_max_udp_payload_size");
     private static class Cache_nw_quic_get_idle_timeout { internal static nint Value; }
     public static uint nw_quic_get_idle_timeout(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_quic_get_idle_timeout.Value, Native.Library, "nw_quic_get_idle_timeout"))(arg_options);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_quic_get_idle_timeout.Value, Native.Library, "nw_quic_get_idle_timeout"), arg_options.Handle, "nw_quic_get_idle_timeout");
     private static class Cache_nw_quic_set_idle_timeout { internal static nint Value; }
     public static void nw_quic_set_idle_timeout(ObjCRuntime.NSObject arg_options, uint arg_idle_timeout) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_idle_timeout.Value, Native.Library, "nw_quic_set_idle_timeout"))(arg_options, arg_idle_timeout);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_quic_set_idle_timeout.Value, Native.Library, "nw_quic_set_idle_timeout"), arg_options.Handle, arg_idle_timeout, "nw_quic_set_idle_timeout");
     private static class Cache_nw_quic_get_initial_max_streams_bidirectional { internal static nint Value; }
     public static ulong nw_quic_get_initial_max_streams_bidirectional(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_streams_bidirectional.Value, Native.Library, "nw_quic_get_initial_max_streams_bidirectional"))(arg_options);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_streams_bidirectional.Value, Native.Library, "nw_quic_get_initial_max_streams_bidirectional"), arg_options.Handle, "nw_quic_get_initial_max_streams_bidirectional");
     private static class Cache_nw_quic_set_initial_max_streams_bidirectional { internal static nint Value; }
     public static void nw_quic_set_initial_max_streams_bidirectional(ObjCRuntime.NSObject arg_options, ulong arg_initial_max_streams_bidirectional) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_streams_bidirectional.Value, Native.Library, "nw_quic_set_initial_max_streams_bidirectional"))(arg_options, arg_initial_max_streams_bidirectional);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_streams_bidirectional.Value, Native.Library, "nw_quic_set_initial_max_streams_bidirectional"), arg_options.Handle, arg_initial_max_streams_bidirectional, "nw_quic_set_initial_max_streams_bidirectional");
     private static class Cache_nw_quic_get_initial_max_streams_unidirectional { internal static nint Value; }
     public static ulong nw_quic_get_initial_max_streams_unidirectional(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_streams_unidirectional.Value, Native.Library, "nw_quic_get_initial_max_streams_unidirectional"))(arg_options);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_streams_unidirectional.Value, Native.Library, "nw_quic_get_initial_max_streams_unidirectional"), arg_options.Handle, "nw_quic_get_initial_max_streams_unidirectional");
     private static class Cache_nw_quic_set_initial_max_streams_unidirectional { internal static nint Value; }
     public static void nw_quic_set_initial_max_streams_unidirectional(ObjCRuntime.NSObject arg_options, ulong arg_initial_max_streams_unidirectional) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_streams_unidirectional.Value, Native.Library, "nw_quic_set_initial_max_streams_unidirectional"))(arg_options, arg_initial_max_streams_unidirectional);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_streams_unidirectional.Value, Native.Library, "nw_quic_set_initial_max_streams_unidirectional"), arg_options.Handle, arg_initial_max_streams_unidirectional, "nw_quic_set_initial_max_streams_unidirectional");
     private static class Cache_nw_quic_get_initial_max_stream_data_bidirectional_local { internal static nint Value; }
     public static ulong nw_quic_get_initial_max_stream_data_bidirectional_local(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_stream_data_bidirectional_local.Value, Native.Library, "nw_quic_get_initial_max_stream_data_bidirectional_local"))(arg_options);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_stream_data_bidirectional_local.Value, Native.Library, "nw_quic_get_initial_max_stream_data_bidirectional_local"), arg_options.Handle, "nw_quic_get_initial_max_stream_data_bidirectional_local");
     private static class Cache_nw_quic_set_initial_max_stream_data_bidirectional_local { internal static nint Value; }
     public static void nw_quic_set_initial_max_stream_data_bidirectional_local(ObjCRuntime.NSObject arg_options, ulong arg_initial_max_stream_data_bidirectional_local) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_stream_data_bidirectional_local.Value, Native.Library, "nw_quic_set_initial_max_stream_data_bidirectional_local"))(arg_options, arg_initial_max_stream_data_bidirectional_local);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_stream_data_bidirectional_local.Value, Native.Library, "nw_quic_set_initial_max_stream_data_bidirectional_local"), arg_options.Handle, arg_initial_max_stream_data_bidirectional_local, "nw_quic_set_initial_max_stream_data_bidirectional_local");
     private static class Cache_nw_quic_get_initial_max_stream_data_bidirectional_remote { internal static nint Value; }
     public static ulong nw_quic_get_initial_max_stream_data_bidirectional_remote(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_stream_data_bidirectional_remote.Value, Native.Library, "nw_quic_get_initial_max_stream_data_bidirectional_remote"))(arg_options);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_stream_data_bidirectional_remote.Value, Native.Library, "nw_quic_get_initial_max_stream_data_bidirectional_remote"), arg_options.Handle, "nw_quic_get_initial_max_stream_data_bidirectional_remote");
     private static class Cache_nw_quic_set_initial_max_stream_data_bidirectional_remote { internal static nint Value; }
     public static void nw_quic_set_initial_max_stream_data_bidirectional_remote(ObjCRuntime.NSObject arg_options, ulong arg_initial_max_stream_data_bidirectional_remote) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_stream_data_bidirectional_remote.Value, Native.Library, "nw_quic_set_initial_max_stream_data_bidirectional_remote"))(arg_options, arg_initial_max_stream_data_bidirectional_remote);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_stream_data_bidirectional_remote.Value, Native.Library, "nw_quic_set_initial_max_stream_data_bidirectional_remote"), arg_options.Handle, arg_initial_max_stream_data_bidirectional_remote, "nw_quic_set_initial_max_stream_data_bidirectional_remote");
     private static class Cache_nw_quic_get_initial_max_stream_data_unidirectional { internal static nint Value; }
     public static ulong nw_quic_get_initial_max_stream_data_unidirectional(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_stream_data_unidirectional.Value, Native.Library, "nw_quic_get_initial_max_stream_data_unidirectional"))(arg_options);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_initial_max_stream_data_unidirectional.Value, Native.Library, "nw_quic_get_initial_max_stream_data_unidirectional"), arg_options.Handle, "nw_quic_get_initial_max_stream_data_unidirectional");
     private static class Cache_nw_quic_set_initial_max_stream_data_unidirectional { internal static nint Value; }
     public static void nw_quic_set_initial_max_stream_data_unidirectional(ObjCRuntime.NSObject arg_options, ulong arg_initial_max_stream_data_unidirectional) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_stream_data_unidirectional.Value, Native.Library, "nw_quic_set_initial_max_stream_data_unidirectional"))(arg_options, arg_initial_max_stream_data_unidirectional);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_initial_max_stream_data_unidirectional.Value, Native.Library, "nw_quic_set_initial_max_stream_data_unidirectional"), arg_options.Handle, arg_initial_max_stream_data_unidirectional, "nw_quic_set_initial_max_stream_data_unidirectional");
     private static class Cache_nw_quic_get_max_datagram_frame_size { internal static nint Value; }
     public static ushort nw_quic_get_max_datagram_frame_size(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort>) ObjCRuntime.Export(ref Cache_nw_quic_get_max_datagram_frame_size.Value, Native.Library, "nw_quic_get_max_datagram_frame_size"))(arg_options);
+        PommeFrameworksDispatch.call_nint_ushort(ObjCRuntime.Export(ref Cache_nw_quic_get_max_datagram_frame_size.Value, Native.Library, "nw_quic_get_max_datagram_frame_size"), arg_options.Handle, "nw_quic_get_max_datagram_frame_size");
     private static class Cache_nw_quic_set_max_datagram_frame_size { internal static nint Value; }
     public static void nw_quic_set_max_datagram_frame_size(ObjCRuntime.NSObject arg_options, ushort arg_max_datagram_frame_size) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_max_datagram_frame_size.Value, Native.Library, "nw_quic_set_max_datagram_frame_size"))(arg_options, arg_max_datagram_frame_size);
+        PommeFrameworksDispatch.call_nint_ushort_void(ObjCRuntime.Export(ref Cache_nw_quic_set_max_datagram_frame_size.Value, Native.Library, "nw_quic_set_max_datagram_frame_size"), arg_options.Handle, arg_max_datagram_frame_size, "nw_quic_set_max_datagram_frame_size");
     private static class Cache_nw_protocol_metadata_is_quic { internal static nint Value; }
     public static bool nw_protocol_metadata_is_quic(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_quic.Value, Native.Library, "nw_protocol_metadata_is_quic"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_quic.Value, Native.Library, "nw_protocol_metadata_is_quic"), arg_metadata.Handle, "nw_protocol_metadata_is_quic");
     private static class Cache_nw_quic_copy_sec_protocol_metadata { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_quic_copy_sec_protocol_metadata(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_quic_copy_sec_protocol_metadata.Value, Native.Library, "nw_quic_copy_sec_protocol_metadata"))(arg_metadata);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_quic_copy_sec_protocol_metadata.Value, Native.Library, "nw_quic_copy_sec_protocol_metadata"), arg_metadata.Handle, "nw_quic_copy_sec_protocol_metadata"));
     private static class Cache_nw_quic_get_stream_id { internal static nint Value; }
     public static ulong nw_quic_get_stream_id(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_stream_id.Value, Native.Library, "nw_quic_get_stream_id"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_stream_id.Value, Native.Library, "nw_quic_get_stream_id"), arg_metadata.Handle, "nw_quic_get_stream_id");
     private static class Cache_nw_quic_get_stream_type { internal static nint Value; }
     public static byte nw_quic_get_stream_type(ObjCRuntime.NSObject arg_stream_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, byte>) ObjCRuntime.Export(ref Cache_nw_quic_get_stream_type.Value, Native.Library, "nw_quic_get_stream_type"))(arg_stream_metadata);
+        PommeFrameworksDispatch.call_nint_byte(ObjCRuntime.Export(ref Cache_nw_quic_get_stream_type.Value, Native.Library, "nw_quic_get_stream_type"), arg_stream_metadata.Handle, "nw_quic_get_stream_type");
     private static class Cache_nw_quic_get_stream_application_error { internal static nint Value; }
     public static ulong nw_quic_get_stream_application_error(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_stream_application_error.Value, Native.Library, "nw_quic_get_stream_application_error"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_stream_application_error.Value, Native.Library, "nw_quic_get_stream_application_error"), arg_metadata.Handle, "nw_quic_get_stream_application_error");
     private static class Cache_nw_quic_set_stream_application_error { internal static nint Value; }
     public static void nw_quic_set_stream_application_error(ObjCRuntime.NSObject arg_metadata, ulong arg_application_error) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_stream_application_error.Value, Native.Library, "nw_quic_set_stream_application_error"))(arg_metadata, arg_application_error);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_stream_application_error.Value, Native.Library, "nw_quic_set_stream_application_error"), arg_metadata.Handle, arg_application_error, "nw_quic_set_stream_application_error");
     private static class Cache_nw_quic_get_local_max_streams_bidirectional { internal static nint Value; }
     public static ulong nw_quic_get_local_max_streams_bidirectional(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_local_max_streams_bidirectional.Value, Native.Library, "nw_quic_get_local_max_streams_bidirectional"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_local_max_streams_bidirectional.Value, Native.Library, "nw_quic_get_local_max_streams_bidirectional"), arg_metadata.Handle, "nw_quic_get_local_max_streams_bidirectional");
     private static class Cache_nw_quic_set_local_max_streams_bidirectional { internal static nint Value; }
     public static void nw_quic_set_local_max_streams_bidirectional(ObjCRuntime.NSObject arg_metadata, ulong arg_max_streams_bidirectional) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_local_max_streams_bidirectional.Value, Native.Library, "nw_quic_set_local_max_streams_bidirectional"))(arg_metadata, arg_max_streams_bidirectional);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_local_max_streams_bidirectional.Value, Native.Library, "nw_quic_set_local_max_streams_bidirectional"), arg_metadata.Handle, arg_max_streams_bidirectional, "nw_quic_set_local_max_streams_bidirectional");
     private static class Cache_nw_quic_get_local_max_streams_unidirectional { internal static nint Value; }
     public static ulong nw_quic_get_local_max_streams_unidirectional(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_local_max_streams_unidirectional.Value, Native.Library, "nw_quic_get_local_max_streams_unidirectional"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_local_max_streams_unidirectional.Value, Native.Library, "nw_quic_get_local_max_streams_unidirectional"), arg_metadata.Handle, "nw_quic_get_local_max_streams_unidirectional");
     private static class Cache_nw_quic_set_local_max_streams_unidirectional { internal static nint Value; }
     public static void nw_quic_set_local_max_streams_unidirectional(ObjCRuntime.NSObject arg_metadata, ulong arg_max_streams_unidirectional) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_local_max_streams_unidirectional.Value, Native.Library, "nw_quic_set_local_max_streams_unidirectional"))(arg_metadata, arg_max_streams_unidirectional);
+        PommeFrameworksDispatch.call_nint_ulong_void(ObjCRuntime.Export(ref Cache_nw_quic_set_local_max_streams_unidirectional.Value, Native.Library, "nw_quic_set_local_max_streams_unidirectional"), arg_metadata.Handle, arg_max_streams_unidirectional, "nw_quic_set_local_max_streams_unidirectional");
     private static class Cache_nw_quic_get_remote_max_streams_bidirectional { internal static nint Value; }
     public static ulong nw_quic_get_remote_max_streams_bidirectional(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_remote_max_streams_bidirectional.Value, Native.Library, "nw_quic_get_remote_max_streams_bidirectional"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_remote_max_streams_bidirectional.Value, Native.Library, "nw_quic_get_remote_max_streams_bidirectional"), arg_metadata.Handle, "nw_quic_get_remote_max_streams_bidirectional");
     private static class Cache_nw_quic_get_remote_max_streams_unidirectional { internal static nint Value; }
     public static ulong nw_quic_get_remote_max_streams_unidirectional(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_remote_max_streams_unidirectional.Value, Native.Library, "nw_quic_get_remote_max_streams_unidirectional"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_remote_max_streams_unidirectional.Value, Native.Library, "nw_quic_get_remote_max_streams_unidirectional"), arg_metadata.Handle, "nw_quic_get_remote_max_streams_unidirectional");
     private static class Cache_nw_quic_get_stream_usable_datagram_frame_size { internal static nint Value; }
     public static ushort nw_quic_get_stream_usable_datagram_frame_size(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort>) ObjCRuntime.Export(ref Cache_nw_quic_get_stream_usable_datagram_frame_size.Value, Native.Library, "nw_quic_get_stream_usable_datagram_frame_size"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ushort(ObjCRuntime.Export(ref Cache_nw_quic_get_stream_usable_datagram_frame_size.Value, Native.Library, "nw_quic_get_stream_usable_datagram_frame_size"), arg_metadata.Handle, "nw_quic_get_stream_usable_datagram_frame_size");
     private static class Cache_nw_quic_get_application_error { internal static nint Value; }
     public static ulong nw_quic_get_application_error(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_application_error.Value, Native.Library, "nw_quic_get_application_error"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_application_error.Value, Native.Library, "nw_quic_get_application_error"), arg_metadata.Handle, "nw_quic_get_application_error");
     private static class Cache_nw_quic_get_application_error_reason { internal static nint Value; }
     public static sbyte* nw_quic_get_application_error_reason(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_quic_get_application_error_reason.Value, Native.Library, "nw_quic_get_application_error_reason"))(arg_metadata);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_quic_get_application_error_reason.Value, Native.Library, "nw_quic_get_application_error_reason"), arg_metadata.Handle, "nw_quic_get_application_error_reason");
     private static class Cache_nw_quic_set_application_error { internal static nint Value; }
     public static void nw_quic_set_application_error(ObjCRuntime.NSObject arg_metadata, ulong arg_application_error, sbyte* arg_reason) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_application_error.Value, Native.Library, "nw_quic_set_application_error"))(arg_metadata, arg_application_error, arg_reason);
+        PommeFrameworksDispatch.call_nint_ulong_ptr_void(ObjCRuntime.Export(ref Cache_nw_quic_set_application_error.Value, Native.Library, "nw_quic_set_application_error"), arg_metadata.Handle, arg_application_error, arg_reason, "nw_quic_set_application_error");
     private static class Cache_nw_quic_get_keepalive_interval { internal static nint Value; }
     public static ushort nw_quic_get_keepalive_interval(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort>) ObjCRuntime.Export(ref Cache_nw_quic_get_keepalive_interval.Value, Native.Library, "nw_quic_get_keepalive_interval"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ushort(ObjCRuntime.Export(ref Cache_nw_quic_get_keepalive_interval.Value, Native.Library, "nw_quic_get_keepalive_interval"), arg_metadata.Handle, "nw_quic_get_keepalive_interval");
     private static class Cache_nw_quic_set_keepalive_interval { internal static nint Value; }
     public static void nw_quic_set_keepalive_interval(ObjCRuntime.NSObject arg_metadata, ushort arg_keepalive_interval) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ushort, void>) ObjCRuntime.Export(ref Cache_nw_quic_set_keepalive_interval.Value, Native.Library, "nw_quic_set_keepalive_interval"))(arg_metadata, arg_keepalive_interval);
+        PommeFrameworksDispatch.call_nint_ushort_void(ObjCRuntime.Export(ref Cache_nw_quic_set_keepalive_interval.Value, Native.Library, "nw_quic_set_keepalive_interval"), arg_metadata.Handle, arg_keepalive_interval, "nw_quic_set_keepalive_interval");
     private static class Cache_nw_quic_get_remote_idle_timeout { internal static nint Value; }
     public static ulong nw_quic_get_remote_idle_timeout(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong>) ObjCRuntime.Export(ref Cache_nw_quic_get_remote_idle_timeout.Value, Native.Library, "nw_quic_get_remote_idle_timeout"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_nw_quic_get_remote_idle_timeout.Value, Native.Library, "nw_quic_get_remote_idle_timeout"), arg_metadata.Handle, "nw_quic_get_remote_idle_timeout");
     private static class Cache_nw_protocol_copy_tcp_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_copy_tcp_definition() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_copy_tcp_definition.Value, Native.Library, "nw_protocol_copy_tcp_definition"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_protocol_copy_tcp_definition.Value, Native.Library, "nw_protocol_copy_tcp_definition"), "nw_protocol_copy_tcp_definition"));
     private static class Cache_nw_tcp_create_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_tcp_create_options() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_tcp_create_options.Value, Native.Library, "nw_tcp_create_options"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_tcp_create_options.Value, Native.Library, "nw_tcp_create_options"), "nw_tcp_create_options"));
     private static class Cache_nw_tcp_options_set_no_delay { internal static nint Value; }
     public static void nw_tcp_options_set_no_delay(ObjCRuntime.NSObject arg_options, bool arg_no_delay) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_no_delay.Value, Native.Library, "nw_tcp_options_set_no_delay"))(arg_options, arg_no_delay);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_no_delay.Value, Native.Library, "nw_tcp_options_set_no_delay"), arg_options.Handle, arg_no_delay, "nw_tcp_options_set_no_delay");
     private static class Cache_nw_tcp_options_set_no_push { internal static nint Value; }
     public static void nw_tcp_options_set_no_push(ObjCRuntime.NSObject arg_options, bool arg_no_push) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_no_push.Value, Native.Library, "nw_tcp_options_set_no_push"))(arg_options, arg_no_push);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_no_push.Value, Native.Library, "nw_tcp_options_set_no_push"), arg_options.Handle, arg_no_push, "nw_tcp_options_set_no_push");
     private static class Cache_nw_tcp_options_set_no_options { internal static nint Value; }
     public static void nw_tcp_options_set_no_options(ObjCRuntime.NSObject arg_options, bool arg_no_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_no_options.Value, Native.Library, "nw_tcp_options_set_no_options"))(arg_options, arg_no_options);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_no_options.Value, Native.Library, "nw_tcp_options_set_no_options"), arg_options.Handle, arg_no_options, "nw_tcp_options_set_no_options");
     private static class Cache_nw_tcp_options_set_enable_keepalive { internal static nint Value; }
     public static void nw_tcp_options_set_enable_keepalive(ObjCRuntime.NSObject arg_options, bool arg_enable_keepalive) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_enable_keepalive.Value, Native.Library, "nw_tcp_options_set_enable_keepalive"))(arg_options, arg_enable_keepalive);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_enable_keepalive.Value, Native.Library, "nw_tcp_options_set_enable_keepalive"), arg_options.Handle, arg_enable_keepalive, "nw_tcp_options_set_enable_keepalive");
     private static class Cache_nw_tcp_options_set_keepalive_count { internal static nint Value; }
     public static void nw_tcp_options_set_keepalive_count(ObjCRuntime.NSObject arg_options, uint arg_keepalive_count) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_keepalive_count.Value, Native.Library, "nw_tcp_options_set_keepalive_count"))(arg_options, arg_keepalive_count);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_keepalive_count.Value, Native.Library, "nw_tcp_options_set_keepalive_count"), arg_options.Handle, arg_keepalive_count, "nw_tcp_options_set_keepalive_count");
     private static class Cache_nw_tcp_options_set_keepalive_idle_time { internal static nint Value; }
     public static void nw_tcp_options_set_keepalive_idle_time(ObjCRuntime.NSObject arg_options, uint arg_keepalive_idle_time) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_keepalive_idle_time.Value, Native.Library, "nw_tcp_options_set_keepalive_idle_time"))(arg_options, arg_keepalive_idle_time);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_keepalive_idle_time.Value, Native.Library, "nw_tcp_options_set_keepalive_idle_time"), arg_options.Handle, arg_keepalive_idle_time, "nw_tcp_options_set_keepalive_idle_time");
     private static class Cache_nw_tcp_options_set_keepalive_interval { internal static nint Value; }
     public static void nw_tcp_options_set_keepalive_interval(ObjCRuntime.NSObject arg_options, uint arg_keepalive_interval) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_keepalive_interval.Value, Native.Library, "nw_tcp_options_set_keepalive_interval"))(arg_options, arg_keepalive_interval);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_keepalive_interval.Value, Native.Library, "nw_tcp_options_set_keepalive_interval"), arg_options.Handle, arg_keepalive_interval, "nw_tcp_options_set_keepalive_interval");
     private static class Cache_nw_tcp_options_set_maximum_segment_size { internal static nint Value; }
     public static void nw_tcp_options_set_maximum_segment_size(ObjCRuntime.NSObject arg_options, uint arg_maximum_segment_size) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_maximum_segment_size.Value, Native.Library, "nw_tcp_options_set_maximum_segment_size"))(arg_options, arg_maximum_segment_size);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_maximum_segment_size.Value, Native.Library, "nw_tcp_options_set_maximum_segment_size"), arg_options.Handle, arg_maximum_segment_size, "nw_tcp_options_set_maximum_segment_size");
     private static class Cache_nw_tcp_options_set_connection_timeout { internal static nint Value; }
     public static void nw_tcp_options_set_connection_timeout(ObjCRuntime.NSObject arg_options, uint arg_connection_timeout) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_connection_timeout.Value, Native.Library, "nw_tcp_options_set_connection_timeout"))(arg_options, arg_connection_timeout);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_connection_timeout.Value, Native.Library, "nw_tcp_options_set_connection_timeout"), arg_options.Handle, arg_connection_timeout, "nw_tcp_options_set_connection_timeout");
     private static class Cache_nw_tcp_options_set_persist_timeout { internal static nint Value; }
     public static void nw_tcp_options_set_persist_timeout(ObjCRuntime.NSObject arg_options, uint arg_persist_timeout) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_persist_timeout.Value, Native.Library, "nw_tcp_options_set_persist_timeout"))(arg_options, arg_persist_timeout);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_persist_timeout.Value, Native.Library, "nw_tcp_options_set_persist_timeout"), arg_options.Handle, arg_persist_timeout, "nw_tcp_options_set_persist_timeout");
     private static class Cache_nw_tcp_options_set_retransmit_connection_drop_time { internal static nint Value; }
     public static void nw_tcp_options_set_retransmit_connection_drop_time(ObjCRuntime.NSObject arg_options, uint arg_retransmit_connection_drop_time) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_retransmit_connection_drop_time.Value, Native.Library, "nw_tcp_options_set_retransmit_connection_drop_time"))(arg_options, arg_retransmit_connection_drop_time);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_retransmit_connection_drop_time.Value, Native.Library, "nw_tcp_options_set_retransmit_connection_drop_time"), arg_options.Handle, arg_retransmit_connection_drop_time, "nw_tcp_options_set_retransmit_connection_drop_time");
     private static class Cache_nw_tcp_options_set_retransmit_fin_drop { internal static nint Value; }
     public static void nw_tcp_options_set_retransmit_fin_drop(ObjCRuntime.NSObject arg_options, bool arg_retransmit_fin_drop) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_retransmit_fin_drop.Value, Native.Library, "nw_tcp_options_set_retransmit_fin_drop"))(arg_options, arg_retransmit_fin_drop);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_retransmit_fin_drop.Value, Native.Library, "nw_tcp_options_set_retransmit_fin_drop"), arg_options.Handle, arg_retransmit_fin_drop, "nw_tcp_options_set_retransmit_fin_drop");
     private static class Cache_nw_tcp_options_set_disable_ack_stretching { internal static nint Value; }
     public static void nw_tcp_options_set_disable_ack_stretching(ObjCRuntime.NSObject arg_options, bool arg_disable_ack_stretching) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_disable_ack_stretching.Value, Native.Library, "nw_tcp_options_set_disable_ack_stretching"))(arg_options, arg_disable_ack_stretching);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_disable_ack_stretching.Value, Native.Library, "nw_tcp_options_set_disable_ack_stretching"), arg_options.Handle, arg_disable_ack_stretching, "nw_tcp_options_set_disable_ack_stretching");
     private static class Cache_nw_tcp_options_set_enable_fast_open { internal static nint Value; }
     public static void nw_tcp_options_set_enable_fast_open(ObjCRuntime.NSObject arg_options, bool arg_enable_fast_open) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_enable_fast_open.Value, Native.Library, "nw_tcp_options_set_enable_fast_open"))(arg_options, arg_enable_fast_open);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_enable_fast_open.Value, Native.Library, "nw_tcp_options_set_enable_fast_open"), arg_options.Handle, arg_enable_fast_open, "nw_tcp_options_set_enable_fast_open");
     private static class Cache_nw_tcp_options_set_disable_ecn { internal static nint Value; }
     public static void nw_tcp_options_set_disable_ecn(ObjCRuntime.NSObject arg_options, bool arg_disable_ecn) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_disable_ecn.Value, Native.Library, "nw_tcp_options_set_disable_ecn"))(arg_options, arg_disable_ecn);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_disable_ecn.Value, Native.Library, "nw_tcp_options_set_disable_ecn"), arg_options.Handle, arg_disable_ecn, "nw_tcp_options_set_disable_ecn");
     private static class Cache_nw_tcp_options_set_multipath_force_version { internal static nint Value; }
     public static void nw_tcp_options_set_multipath_force_version(ObjCRuntime.NSObject arg_options, Network.nw_multipath_version_t arg_multipath_force_version) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_multipath_version_t, void>) ObjCRuntime.Export(ref Cache_nw_tcp_options_set_multipath_force_version.Value, Native.Library, "nw_tcp_options_set_multipath_force_version"))(arg_options, arg_multipath_force_version);
+        PommeFrameworksDispatch.call_nint_int_void(ObjCRuntime.Export(ref Cache_nw_tcp_options_set_multipath_force_version.Value, Native.Library, "nw_tcp_options_set_multipath_force_version"), arg_options.Handle, (int)arg_multipath_force_version, "nw_tcp_options_set_multipath_force_version");
     private static class Cache_nw_protocol_metadata_is_tcp { internal static nint Value; }
     public static bool nw_protocol_metadata_is_tcp(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_tcp.Value, Native.Library, "nw_protocol_metadata_is_tcp"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_tcp.Value, Native.Library, "nw_protocol_metadata_is_tcp"), arg_metadata.Handle, "nw_protocol_metadata_is_tcp");
     private static class Cache_nw_tcp_get_available_receive_buffer { internal static nint Value; }
     public static uint nw_tcp_get_available_receive_buffer(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_tcp_get_available_receive_buffer.Value, Native.Library, "nw_tcp_get_available_receive_buffer"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_tcp_get_available_receive_buffer.Value, Native.Library, "nw_tcp_get_available_receive_buffer"), arg_metadata.Handle, "nw_tcp_get_available_receive_buffer");
     private static class Cache_nw_tcp_get_available_send_buffer { internal static nint Value; }
     public static uint nw_tcp_get_available_send_buffer(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint>) ObjCRuntime.Export(ref Cache_nw_tcp_get_available_send_buffer.Value, Native.Library, "nw_tcp_get_available_send_buffer"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_tcp_get_available_send_buffer.Value, Native.Library, "nw_tcp_get_available_send_buffer"), arg_metadata.Handle, "nw_tcp_get_available_send_buffer");
     private static class Cache_nw_protocol_copy_tls_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_copy_tls_definition() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_copy_tls_definition.Value, Native.Library, "nw_protocol_copy_tls_definition"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_protocol_copy_tls_definition.Value, Native.Library, "nw_protocol_copy_tls_definition"), "nw_protocol_copy_tls_definition"));
     private static class Cache_nw_tls_create_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_tls_create_options() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_tls_create_options.Value, Native.Library, "nw_tls_create_options"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_tls_create_options.Value, Native.Library, "nw_tls_create_options"), "nw_tls_create_options"));
     private static class Cache_nw_tls_copy_sec_protocol_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_tls_copy_sec_protocol_options(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_tls_copy_sec_protocol_options.Value, Native.Library, "nw_tls_copy_sec_protocol_options"))(arg_options);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_tls_copy_sec_protocol_options.Value, Native.Library, "nw_tls_copy_sec_protocol_options"), arg_options.Handle, "nw_tls_copy_sec_protocol_options"));
     private static class Cache_nw_protocol_metadata_is_tls { internal static nint Value; }
     public static bool nw_protocol_metadata_is_tls(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_tls.Value, Native.Library, "nw_protocol_metadata_is_tls"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_tls.Value, Native.Library, "nw_protocol_metadata_is_tls"), arg_metadata.Handle, "nw_protocol_metadata_is_tls");
     private static class Cache_nw_tls_copy_sec_protocol_metadata { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_tls_copy_sec_protocol_metadata(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_tls_copy_sec_protocol_metadata.Value, Native.Library, "nw_tls_copy_sec_protocol_metadata"))(arg_metadata);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_tls_copy_sec_protocol_metadata.Value, Native.Library, "nw_tls_copy_sec_protocol_metadata"), arg_metadata.Handle, "nw_tls_copy_sec_protocol_metadata"));
     private static class Cache_nw_protocol_copy_udp_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_copy_udp_definition() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_copy_udp_definition.Value, Native.Library, "nw_protocol_copy_udp_definition"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_protocol_copy_udp_definition.Value, Native.Library, "nw_protocol_copy_udp_definition"), "nw_protocol_copy_udp_definition"));
     private static class Cache_nw_udp_create_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_udp_create_options() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_udp_create_options.Value, Native.Library, "nw_udp_create_options"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_udp_create_options.Value, Native.Library, "nw_udp_create_options"), "nw_udp_create_options"));
     private static class Cache_nw_udp_options_set_prefer_no_checksum { internal static nint Value; }
     public static void nw_udp_options_set_prefer_no_checksum(ObjCRuntime.NSObject arg_options, bool arg_prefer_no_checksum) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_udp_options_set_prefer_no_checksum.Value, Native.Library, "nw_udp_options_set_prefer_no_checksum"))(arg_options, arg_prefer_no_checksum);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_udp_options_set_prefer_no_checksum.Value, Native.Library, "nw_udp_options_set_prefer_no_checksum"), arg_options.Handle, arg_prefer_no_checksum, "nw_udp_options_set_prefer_no_checksum");
     private static class Cache_nw_udp_create_metadata { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_udp_create_metadata() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_udp_create_metadata.Value, Native.Library, "nw_udp_create_metadata"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_udp_create_metadata.Value, Native.Library, "nw_udp_create_metadata"), "nw_udp_create_metadata"));
     private static class Cache_nw_protocol_metadata_is_udp { internal static nint Value; }
     public static bool nw_protocol_metadata_is_udp(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_udp.Value, Native.Library, "nw_protocol_metadata_is_udp"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_udp.Value, Native.Library, "nw_protocol_metadata_is_udp"), arg_metadata.Handle, "nw_protocol_metadata_is_udp");
     private static class Cache_nw_protocol_copy_ws_definition { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_protocol_copy_ws_definition() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_protocol_copy_ws_definition.Value, Native.Library, "nw_protocol_copy_ws_definition"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_nw_protocol_copy_ws_definition.Value, Native.Library, "nw_protocol_copy_ws_definition"), "nw_protocol_copy_ws_definition"));
     private static class Cache_nw_ws_create_options { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_ws_create_options(Network.nw_ws_version_t arg_version) =>
-        ((delegate* unmanaged<Network.nw_ws_version_t, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_ws_create_options.Value, Native.Library, "nw_ws_create_options"))(arg_version);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_uint_nint(ObjCRuntime.Export(ref Cache_nw_ws_create_options.Value, Native.Library, "nw_ws_create_options"), (uint)arg_version, "nw_ws_create_options"));
     private static class Cache_nw_ws_options_add_additional_header { internal static nint Value; }
     public static void nw_ws_options_add_additional_header(ObjCRuntime.NSObject arg_options, sbyte* arg_name, sbyte* arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_ws_options_add_additional_header.Value, Native.Library, "nw_ws_options_add_additional_header"))(arg_options, arg_name, arg_value);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_nw_ws_options_add_additional_header.Value, Native.Library, "nw_ws_options_add_additional_header"), arg_options.Handle, arg_name, arg_value, "nw_ws_options_add_additional_header");
     private static class Cache_nw_ws_options_add_subprotocol { internal static nint Value; }
     public static void nw_ws_options_add_subprotocol(ObjCRuntime.NSObject arg_options, sbyte* arg_subprotocol) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_ws_options_add_subprotocol.Value, Native.Library, "nw_ws_options_add_subprotocol"))(arg_options, arg_subprotocol);
+        PommeFrameworksDispatch.call_nint_ptr_void(ObjCRuntime.Export(ref Cache_nw_ws_options_add_subprotocol.Value, Native.Library, "nw_ws_options_add_subprotocol"), arg_options.Handle, arg_subprotocol, "nw_ws_options_add_subprotocol");
     private static class Cache_nw_ws_options_set_auto_reply_ping { internal static nint Value; }
     public static void nw_ws_options_set_auto_reply_ping(ObjCRuntime.NSObject arg_options, bool arg_auto_reply_ping) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_ws_options_set_auto_reply_ping.Value, Native.Library, "nw_ws_options_set_auto_reply_ping"))(arg_options, arg_auto_reply_ping);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_ws_options_set_auto_reply_ping.Value, Native.Library, "nw_ws_options_set_auto_reply_ping"), arg_options.Handle, arg_auto_reply_ping, "nw_ws_options_set_auto_reply_ping");
     private static class Cache_nw_ws_options_set_skip_handshake { internal static nint Value; }
     public static void nw_ws_options_set_skip_handshake(ObjCRuntime.NSObject arg_options, bool arg_skip_handshake) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_nw_ws_options_set_skip_handshake.Value, Native.Library, "nw_ws_options_set_skip_handshake"))(arg_options, arg_skip_handshake);
+        PommeFrameworksDispatch.call_nint_bool_void(ObjCRuntime.Export(ref Cache_nw_ws_options_set_skip_handshake.Value, Native.Library, "nw_ws_options_set_skip_handshake"), arg_options.Handle, arg_skip_handshake, "nw_ws_options_set_skip_handshake");
     private static class Cache_nw_ws_options_set_maximum_message_size { internal static nint Value; }
     public static void nw_ws_options_set_maximum_message_size(ObjCRuntime.NSObject arg_options, nuint arg_maximum_message_size) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint, void>) ObjCRuntime.Export(ref Cache_nw_ws_options_set_maximum_message_size.Value, Native.Library, "nw_ws_options_set_maximum_message_size"))(arg_options, arg_maximum_message_size);
+        PommeFrameworksDispatch.call_nint_nuint_void(ObjCRuntime.Export(ref Cache_nw_ws_options_set_maximum_message_size.Value, Native.Library, "nw_ws_options_set_maximum_message_size"), arg_options.Handle, arg_maximum_message_size, "nw_ws_options_set_maximum_message_size");
     private static class Cache_nw_protocol_metadata_is_ws { internal static nint Value; }
     public static bool nw_protocol_metadata_is_ws(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_ws.Value, Native.Library, "nw_protocol_metadata_is_ws"))(arg_metadata);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_nw_protocol_metadata_is_ws.Value, Native.Library, "nw_protocol_metadata_is_ws"), arg_metadata.Handle, "nw_protocol_metadata_is_ws");
     private static class Cache_nw_ws_create_metadata { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_ws_create_metadata(Network.nw_ws_opcode_t arg_opcode) =>
-        ((delegate* unmanaged<Network.nw_ws_opcode_t, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_ws_create_metadata.Value, Native.Library, "nw_ws_create_metadata"))(arg_opcode);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_int_nint(ObjCRuntime.Export(ref Cache_nw_ws_create_metadata.Value, Native.Library, "nw_ws_create_metadata"), (int)arg_opcode, "nw_ws_create_metadata"));
     private static class Cache_nw_ws_metadata_get_opcode { internal static nint Value; }
     public static Network.nw_ws_opcode_t nw_ws_metadata_get_opcode(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_ws_opcode_t>) ObjCRuntime.Export(ref Cache_nw_ws_metadata_get_opcode.Value, Native.Library, "nw_ws_metadata_get_opcode"))(arg_metadata);
+        (Network.nw_ws_opcode_t)PommeFrameworksDispatch.call_nint_int(ObjCRuntime.Export(ref Cache_nw_ws_metadata_get_opcode.Value, Native.Library, "nw_ws_metadata_get_opcode"), arg_metadata.Handle, "nw_ws_metadata_get_opcode");
     private static class Cache_nw_ws_metadata_set_close_code { internal static nint Value; }
     public static void nw_ws_metadata_set_close_code(ObjCRuntime.NSObject arg_metadata, Network.nw_ws_close_code_t arg_close_code) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_ws_close_code_t, void>) ObjCRuntime.Export(ref Cache_nw_ws_metadata_set_close_code.Value, Native.Library, "nw_ws_metadata_set_close_code"))(arg_metadata, arg_close_code);
+        PommeFrameworksDispatch.call_nint_uint_void(ObjCRuntime.Export(ref Cache_nw_ws_metadata_set_close_code.Value, Native.Library, "nw_ws_metadata_set_close_code"), arg_metadata.Handle, (uint)arg_close_code, "nw_ws_metadata_set_close_code");
     private static class Cache_nw_ws_metadata_get_close_code { internal static nint Value; }
     public static Network.nw_ws_close_code_t nw_ws_metadata_get_close_code(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_ws_close_code_t>) ObjCRuntime.Export(ref Cache_nw_ws_metadata_get_close_code.Value, Native.Library, "nw_ws_metadata_get_close_code"))(arg_metadata);
+        (Network.nw_ws_close_code_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_ws_metadata_get_close_code.Value, Native.Library, "nw_ws_metadata_get_close_code"), arg_metadata.Handle, "nw_ws_metadata_get_close_code");
     private static class Cache_nw_ws_metadata_set_pong_handler { internal static nint Value; }
     public static void nw_ws_metadata_set_pong_handler(ObjCRuntime.NSObject arg_metadata, ObjCRuntime.NSObject arg_client_queue, nint arg_pong_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_ws_metadata_set_pong_handler.Value, Native.Library, "nw_ws_metadata_set_pong_handler"))(arg_metadata, arg_client_queue, arg_pong_handler);
+        PommeFrameworksDispatch.call_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_ws_metadata_set_pong_handler.Value, Native.Library, "nw_ws_metadata_set_pong_handler"), arg_metadata.Handle, arg_client_queue.Handle, arg_pong_handler, "nw_ws_metadata_set_pong_handler");
     private static class Cache_nw_ws_request_enumerate_subprotocols { internal static nint Value; }
     public static bool nw_ws_request_enumerate_subprotocols(ObjCRuntime.NSObject arg_request, nint arg_enumerator) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, bool>) ObjCRuntime.Export(ref Cache_nw_ws_request_enumerate_subprotocols.Value, Native.Library, "nw_ws_request_enumerate_subprotocols"))(arg_request, arg_enumerator);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_ws_request_enumerate_subprotocols.Value, Native.Library, "nw_ws_request_enumerate_subprotocols"), arg_request.Handle, arg_enumerator, "nw_ws_request_enumerate_subprotocols");
     private static class Cache_nw_ws_request_enumerate_additional_headers { internal static nint Value; }
     public static bool nw_ws_request_enumerate_additional_headers(ObjCRuntime.NSObject arg_request, nint arg_enumerator) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, bool>) ObjCRuntime.Export(ref Cache_nw_ws_request_enumerate_additional_headers.Value, Native.Library, "nw_ws_request_enumerate_additional_headers"))(arg_request, arg_enumerator);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_ws_request_enumerate_additional_headers.Value, Native.Library, "nw_ws_request_enumerate_additional_headers"), arg_request.Handle, arg_enumerator, "nw_ws_request_enumerate_additional_headers");
     private static class Cache_nw_ws_response_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_ws_response_create(Network.nw_ws_response_status_t arg_status, sbyte* arg_selected_subprotocol) =>
-        ((delegate* unmanaged<Network.nw_ws_response_status_t, sbyte*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_ws_response_create.Value, Native.Library, "nw_ws_response_create"))(arg_status, arg_selected_subprotocol);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_uint_ptr_nint(ObjCRuntime.Export(ref Cache_nw_ws_response_create.Value, Native.Library, "nw_ws_response_create"), (uint)arg_status, arg_selected_subprotocol, "nw_ws_response_create"));
     private static class Cache_nw_ws_response_get_status { internal static nint Value; }
     public static Network.nw_ws_response_status_t nw_ws_response_get_status(ObjCRuntime.NSObject arg_response) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Network.nw_ws_response_status_t>) ObjCRuntime.Export(ref Cache_nw_ws_response_get_status.Value, Native.Library, "nw_ws_response_get_status"))(arg_response);
+        (Network.nw_ws_response_status_t)PommeFrameworksDispatch.call_nint_uint(ObjCRuntime.Export(ref Cache_nw_ws_response_get_status.Value, Native.Library, "nw_ws_response_get_status"), arg_response.Handle, "nw_ws_response_get_status");
     private static class Cache_nw_ws_response_get_selected_subprotocol { internal static nint Value; }
     public static sbyte* nw_ws_response_get_selected_subprotocol(ObjCRuntime.NSObject arg_response) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*>) ObjCRuntime.Export(ref Cache_nw_ws_response_get_selected_subprotocol.Value, Native.Library, "nw_ws_response_get_selected_subprotocol"))(arg_response);
+        (sbyte*)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_ws_response_get_selected_subprotocol.Value, Native.Library, "nw_ws_response_get_selected_subprotocol"), arg_response.Handle, "nw_ws_response_get_selected_subprotocol");
     private static class Cache_nw_ws_response_add_additional_header { internal static nint Value; }
     public static void nw_ws_response_add_additional_header(ObjCRuntime.NSObject arg_response, sbyte* arg_name, sbyte* arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, sbyte*, void>) ObjCRuntime.Export(ref Cache_nw_ws_response_add_additional_header.Value, Native.Library, "nw_ws_response_add_additional_header"))(arg_response, arg_name, arg_value);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_nw_ws_response_add_additional_header.Value, Native.Library, "nw_ws_response_add_additional_header"), arg_response.Handle, arg_name, arg_value, "nw_ws_response_add_additional_header");
     private static class Cache_nw_ws_metadata_copy_server_response { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_ws_metadata_copy_server_response(ObjCRuntime.NSObject arg_metadata) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_nw_ws_metadata_copy_server_response.Value, Native.Library, "nw_ws_metadata_copy_server_response"))(arg_metadata);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_nw_ws_metadata_copy_server_response.Value, Native.Library, "nw_ws_metadata_copy_server_response"), arg_metadata.Handle, "nw_ws_metadata_copy_server_response"));
     private static class Cache_nw_ws_response_enumerate_additional_headers { internal static nint Value; }
     public static bool nw_ws_response_enumerate_additional_headers(ObjCRuntime.NSObject arg_response, nint arg_enumerator) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, bool>) ObjCRuntime.Export(ref Cache_nw_ws_response_enumerate_additional_headers.Value, Native.Library, "nw_ws_response_enumerate_additional_headers"))(arg_response, arg_enumerator);
+        PommeFrameworksDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_nw_ws_response_enumerate_additional_headers.Value, Native.Library, "nw_ws_response_enumerate_additional_headers"), arg_response.Handle, arg_enumerator, "nw_ws_response_enumerate_additional_headers");
     private static class Cache_nw_ws_options_set_client_request_handler { internal static nint Value; }
     public static void nw_ws_options_set_client_request_handler(ObjCRuntime.NSObject arg_options, ObjCRuntime.NSObject arg_client_queue, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_nw_ws_options_set_client_request_handler.Value, Native.Library, "nw_ws_options_set_client_request_handler"))(arg_options, arg_client_queue, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_ws_options_set_client_request_handler.Value, Native.Library, "nw_ws_options_set_client_request_handler"), arg_options.Handle, arg_client_queue.Handle, arg_handler, "nw_ws_options_set_client_request_handler");
     private static class Cache_kNWErrorDomainPOSIX { internal static nint Value; }
     public static void* kNWErrorDomainPOSIX => *(void**)ObjCRuntime.Export(ref Cache_kNWErrorDomainPOSIX.Value, Native.Library, "kNWErrorDomainPOSIX");
     private static class Cache_kNWErrorDomainDNS { internal static nint Value; }

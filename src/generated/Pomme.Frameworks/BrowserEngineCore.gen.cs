@@ -15,24 +15,24 @@ public static unsafe partial class BrowserEngineCore
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithAudioSession { internal static nint Value; }
         public BEAudioSession InitWithAudioSession(AVFAudio.AVAudioSession arg_audioSession) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSession, BEAudioSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioSession.Value, Native.Library, "initWithAudioSession:"u8), arg_audioSession);
+            new BEAudioSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioSession.Value, Native.Library, "initWithAudioSession:"u8), arg_audioSession.Handle));
         private static class Cache_SetPreferredOutputError { internal static nint Value; }
         public bool SetPreferredOutputError(AVFAudio.AVAudioSessionPortDescription arg_outPort, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionPortDescription, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredOutputError.Value, Native.Library, "setPreferredOutput:error:"u8), arg_outPort, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredOutputError.Value, Native.Library, "setPreferredOutput:error:"u8), arg_outPort.Handle, arg_outError);
         private static class Cache_AvailableOutputs { internal static nint Value; }
         public Foundation.NSArray AvailableOutputs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableOutputs.Value, Native.Library, "availableOutputs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AvailableOutputs.Value, Native.Library, "availableOutputs"u8)));
         private static class Cache_PreferredOutput { internal static nint Value; }
         public AVFAudio.AVAudioSessionPortDescription PreferredOutput() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionPortDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredOutput.Value, Native.Library, "preferredOutput"u8));
+            new AVFAudio.AVAudioSessionPortDescription(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredOutput.Value, Native.Library, "preferredOutput"u8)));
     }
     private static class Cache_be_memory_inline_jit_restrict_rwx_to_rw_with_witness_impl { internal static nint Value; }
     public static void be_memory_inline_jit_restrict_rwx_to_rw_with_witness_impl() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_be_memory_inline_jit_restrict_rwx_to_rw_with_witness_impl.Value, Native.Library, "be_memory_inline_jit_restrict_rwx_to_rw_with_witness_impl"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_be_memory_inline_jit_restrict_rwx_to_rw_with_witness_impl.Value, Native.Library, "be_memory_inline_jit_restrict_rwx_to_rw_with_witness_impl"), "be_memory_inline_jit_restrict_rwx_to_rw_with_witness_impl");
     private static class Cache_be_memory_inline_jit_restrict_rwx_to_rx_with_witness_impl { internal static nint Value; }
     public static void be_memory_inline_jit_restrict_rwx_to_rx_with_witness_impl() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_be_memory_inline_jit_restrict_rwx_to_rx_with_witness_impl.Value, Native.Library, "be_memory_inline_jit_restrict_rwx_to_rx_with_witness_impl"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_be_memory_inline_jit_restrict_rwx_to_rx_with_witness_impl.Value, Native.Library, "be_memory_inline_jit_restrict_rwx_to_rx_with_witness_impl"), "be_memory_inline_jit_restrict_rwx_to_rx_with_witness_impl");
     private static class Cache_be_memory_inline_jit_restrict_with_witness_supported { internal static nint Value; }
     public static int be_memory_inline_jit_restrict_with_witness_supported() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_be_memory_inline_jit_restrict_with_witness_supported.Value, Native.Library, "be_memory_inline_jit_restrict_with_witness_supported"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_be_memory_inline_jit_restrict_with_witness_supported.Value, Native.Library, "be_memory_inline_jit_restrict_with_witness_supported"), "be_memory_inline_jit_restrict_with_witness_supported");
 }

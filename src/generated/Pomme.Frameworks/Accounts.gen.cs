@@ -15,34 +15,34 @@ public static unsafe partial class Accounts
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithAccountType { internal static nint Value; }
         public ACAccount InitWithAccountType(Accounts.ACAccountType arg_type) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccountType, ACAccount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAccountType.Value, Native.Library, "initWithAccountType:"u8), arg_type);
+            new ACAccount(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAccountType.Value, Native.Library, "initWithAccountType:"u8), arg_type.Handle));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_AccountType { internal static nint Value; }
         public Accounts.ACAccountType AccountType() =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccountType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountType.Value, Native.Library, "accountType"u8));
+            new Accounts.ACAccountType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountType.Value, Native.Library, "accountType"u8)));
         private static class Cache_SetAccountType { internal static nint Value; }
         public void SetAccountType(Accounts.ACAccountType arg_accountType) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccountType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccountType.Value, Native.Library, "setAccountType:"u8), arg_accountType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccountType.Value, Native.Library, "setAccountType:"u8), arg_accountType.Handle);
         private static class Cache_AccountDescription { internal static nint Value; }
         public Foundation.NSString AccountDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountDescription.Value, Native.Library, "accountDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountDescription.Value, Native.Library, "accountDescription"u8)));
         private static class Cache_SetAccountDescription { internal static nint Value; }
         public void SetAccountDescription(Foundation.NSString arg_accountDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccountDescription.Value, Native.Library, "setAccountDescription:"u8), arg_accountDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccountDescription.Value, Native.Library, "setAccountDescription:"u8), arg_accountDescription.Handle);
         private static class Cache_Username { internal static nint Value; }
         public Foundation.NSString Username() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8)));
         private static class Cache_SetUsername { internal static nint Value; }
         public void SetUsername(Foundation.NSString arg_username) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username.Handle);
         private static class Cache_Credential { internal static nint Value; }
         public Accounts.ACAccountCredential Credential() =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccountCredential>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Credential.Value, Native.Library, "credential"u8));
+            new Accounts.ACAccountCredential(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Credential.Value, Native.Library, "credential"u8)));
         private static class Cache_SetCredential { internal static nint Value; }
         public void SetCredential(Accounts.ACAccountCredential arg_credential) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccountCredential, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCredential.Value, Native.Library, "setCredential:"u8), arg_credential);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCredential.Value, Native.Library, "setCredential:"u8), arg_credential.Handle);
     }
     public readonly partial struct ACAccountType(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -53,13 +53,13 @@ public static unsafe partial class Accounts
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AccountTypeDescription { internal static nint Value; }
         public Foundation.NSString AccountTypeDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountTypeDescription.Value, Native.Library, "accountTypeDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountTypeDescription.Value, Native.Library, "accountTypeDescription"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_AccessGranted { internal static nint Value; }
         public bool AccessGranted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessGranted.Value, Native.Library, "accessGranted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AccessGranted.Value, Native.Library, "accessGranted"u8));
     }
     public readonly partial struct ACAccountCredential(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -70,16 +70,16 @@ public static unsafe partial class Accounts
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithOAuthTokenTokenSecret { internal static nint Value; }
         public ACAccountCredential InitWithOAuthTokenTokenSecret(Foundation.NSString arg_token, Foundation.NSString arg_secret) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, ACAccountCredential>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOAuthTokenTokenSecret.Value, Native.Library, "initWithOAuthToken:tokenSecret:"u8), arg_token, arg_secret);
+            new ACAccountCredential(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOAuthTokenTokenSecret.Value, Native.Library, "initWithOAuthToken:tokenSecret:"u8), arg_token.Handle, arg_secret.Handle));
         private static class Cache_InitWithOAuth2TokenRefreshTokenExpiryDate { internal static nint Value; }
         public ACAccountCredential InitWithOAuth2TokenRefreshTokenExpiryDate(Foundation.NSString arg_token, Foundation.NSString arg_refreshToken, Foundation.NSDate arg_expiryDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSDate, ACAccountCredential>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOAuth2TokenRefreshTokenExpiryDate.Value, Native.Library, "initWithOAuth2Token:refreshToken:expiryDate:"u8), arg_token, arg_refreshToken, arg_expiryDate);
+            new ACAccountCredential(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOAuth2TokenRefreshTokenExpiryDate.Value, Native.Library, "initWithOAuth2Token:refreshToken:expiryDate:"u8), arg_token.Handle, arg_refreshToken.Handle, arg_expiryDate.Handle));
         private static class Cache_OauthToken { internal static nint Value; }
         public Foundation.NSString OauthToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OauthToken.Value, Native.Library, "oauthToken"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OauthToken.Value, Native.Library, "oauthToken"u8)));
         private static class Cache_SetOauthToken { internal static nint Value; }
         public void SetOauthToken(Foundation.NSString arg_oauthToken) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOauthToken.Value, Native.Library, "setOauthToken:"u8), arg_oauthToken);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOauthToken.Value, Native.Library, "setOauthToken:"u8), arg_oauthToken.Handle);
     }
     public readonly partial struct ACAccountStore(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -90,28 +90,28 @@ public static unsafe partial class Accounts
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AccountWithIdentifier { internal static nint Value; }
         public Accounts.ACAccount AccountWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Accounts.ACAccount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountWithIdentifier.Value, Native.Library, "accountWithIdentifier:"u8), arg_identifier);
+            new Accounts.ACAccount(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountWithIdentifier.Value, Native.Library, "accountWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_AccountTypeWithAccountTypeIdentifier { internal static nint Value; }
         public Accounts.ACAccountType AccountTypeWithAccountTypeIdentifier(Foundation.NSString arg_typeIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Accounts.ACAccountType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountTypeWithAccountTypeIdentifier.Value, Native.Library, "accountTypeWithAccountTypeIdentifier:"u8), arg_typeIdentifier);
+            new Accounts.ACAccountType(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountTypeWithAccountTypeIdentifier.Value, Native.Library, "accountTypeWithAccountTypeIdentifier:"u8), arg_typeIdentifier.Handle));
         private static class Cache_AccountsWithAccountType { internal static nint Value; }
         public Foundation.NSArray AccountsWithAccountType(Accounts.ACAccountType arg_accountType) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccountType, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountsWithAccountType.Value, Native.Library, "accountsWithAccountType:"u8), arg_accountType);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountsWithAccountType.Value, Native.Library, "accountsWithAccountType:"u8), arg_accountType.Handle));
         private static class Cache_SaveAccountWithCompletionHandler { internal static nint Value; }
         public void SaveAccountWithCompletionHandler(Accounts.ACAccount arg_account, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccount, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveAccountWithCompletionHandler.Value, Native.Library, "saveAccount:withCompletionHandler:"u8), arg_account, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveAccountWithCompletionHandler.Value, Native.Library, "saveAccount:withCompletionHandler:"u8), arg_account.Handle, arg_completionHandler);
         private static class Cache_RequestAccessToAccountsWithTypeOptionsCompletion { internal static nint Value; }
         public void RequestAccessToAccountsWithTypeOptionsCompletion(Accounts.ACAccountType arg_accountType, Foundation.NSDictionary arg_options, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccountType, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestAccessToAccountsWithTypeOptionsCompletion.Value, Native.Library, "requestAccessToAccountsWithType:options:completion:"u8), arg_accountType, arg_options, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestAccessToAccountsWithTypeOptionsCompletion.Value, Native.Library, "requestAccessToAccountsWithType:options:completion:"u8), arg_accountType.Handle, arg_options.Handle, arg_completion);
         private static class Cache_RenewCredentialsForAccountCompletion { internal static nint Value; }
         public void RenewCredentialsForAccountCompletion(Accounts.ACAccount arg_account, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccount, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenewCredentialsForAccountCompletion.Value, Native.Library, "renewCredentialsForAccount:completion:"u8), arg_account, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RenewCredentialsForAccountCompletion.Value, Native.Library, "renewCredentialsForAccount:completion:"u8), arg_account.Handle, arg_completionHandler);
         private static class Cache_RemoveAccountWithCompletionHandler { internal static nint Value; }
         public void RemoveAccountWithCompletionHandler(Accounts.ACAccount arg_account, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccount, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAccountWithCompletionHandler.Value, Native.Library, "removeAccount:withCompletionHandler:"u8), arg_account, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAccountWithCompletionHandler.Value, Native.Library, "removeAccount:withCompletionHandler:"u8), arg_account.Handle, arg_completionHandler);
         private static class Cache_Accounts { internal static nint Value; }
         public Foundation.NSArray Accounts() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Accounts.Value, Native.Library, "accounts"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Accounts.Value, Native.Library, "accounts"u8)));
     }
     public enum ACAccountCredentialRenewResult : long
     {

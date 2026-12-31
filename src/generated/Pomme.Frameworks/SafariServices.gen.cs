@@ -15,10 +15,10 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReloadContentBlockerWithIdentifierCompletionHandler { internal static nint Value; }
         public static void ReloadContentBlockerWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReloadContentBlockerWithIdentifierCompletionHandler.Value, Native.Library, "reloadContentBlockerWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReloadContentBlockerWithIdentifierCompletionHandler.Value, Native.Library, "reloadContentBlockerWithIdentifier:completionHandler:"u8), arg_identifier.Handle, arg_completionHandler);
         private static class Cache_GetStateOfContentBlockerWithIdentifierCompletionHandler { internal static nint Value; }
         public static void GetStateOfContentBlockerWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetStateOfContentBlockerWithIdentifierCompletionHandler.Value, Native.Library, "getStateOfContentBlockerWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetStateOfContentBlockerWithIdentifierCompletionHandler.Value, Native.Library, "getStateOfContentBlockerWithIdentifier:completionHandler:"u8), arg_identifier.Handle, arg_completionHandler);
     }
     public readonly partial struct SFContentBlockerState(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -29,7 +29,7 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
     }
     public readonly partial struct SFSafariApplication(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -40,25 +40,25 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetActiveWindowWithCompletionHandler { internal static nint Value; }
         public static void GetActiveWindowWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetActiveWindowWithCompletionHandler.Value, Native.Library, "getActiveWindowWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetActiveWindowWithCompletionHandler.Value, Native.Library, "getActiveWindowWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GetAllWindowsWithCompletionHandler { internal static nint Value; }
         public static void GetAllWindowsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetAllWindowsWithCompletionHandler.Value, Native.Library, "getAllWindowsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetAllWindowsWithCompletionHandler.Value, Native.Library, "getAllWindowsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_OpenWindowWithURLCompletionHandler { internal static nint Value; }
         public static void OpenWindowWithURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenWindowWithURLCompletionHandler.Value, Native.Library, "openWindowWithURL:completionHandler:"u8), arg_url, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenWindowWithURLCompletionHandler.Value, Native.Library, "openWindowWithURL:completionHandler:"u8), arg_url.Handle, arg_completionHandler);
         private static class Cache_SetToolbarItemsNeedUpdate { internal static nint Value; }
         public static void SetToolbarItemsNeedUpdate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetToolbarItemsNeedUpdate.Value, Native.Library, "setToolbarItemsNeedUpdate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetToolbarItemsNeedUpdate.Value, Native.Library, "setToolbarItemsNeedUpdate"u8));
         private static class Cache_GetHostApplicationWithCompletionHandler { internal static nint Value; }
         public static void GetHostApplicationWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetHostApplicationWithCompletionHandler.Value, Native.Library, "getHostApplicationWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetHostApplicationWithCompletionHandler.Value, Native.Library, "getHostApplicationWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_ShowPreferencesForExtensionWithIdentifierCompletionHandler { internal static nint Value; }
         public static void ShowPreferencesForExtensionWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowPreferencesForExtensionWithIdentifierCompletionHandler.Value, Native.Library, "showPreferencesForExtensionWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowPreferencesForExtensionWithIdentifierCompletionHandler.Value, Native.Library, "showPreferencesForExtensionWithIdentifier:completionHandler:"u8), arg_identifier.Handle, arg_completionHandler);
         private static class Cache_DispatchMessageWithNameToExtensionWithIdentifierUserInfoCompletionHandler { internal static nint Value; }
         public static void DispatchMessageWithNameToExtensionWithIdentifierUserInfoCompletionHandler(Foundation.NSString arg_messageName, Foundation.NSString arg_identifier, Foundation.NSDictionary arg_userInfo, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DispatchMessageWithNameToExtensionWithIdentifierUserInfoCompletionHandler.Value, Native.Library, "dispatchMessageWithName:toExtensionWithIdentifier:userInfo:completionHandler:"u8), arg_messageName, arg_identifier, arg_userInfo, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DispatchMessageWithNameToExtensionWithIdentifierUserInfoCompletionHandler.Value, Native.Library, "dispatchMessageWithName:toExtensionWithIdentifier:userInfo:completionHandler:"u8), arg_messageName.Handle, arg_identifier.Handle, arg_userInfo.Handle, arg_completionHandler);
     }
     public readonly partial struct SFSafariWindow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -71,19 +71,19 @@ public static unsafe partial class SafariServices
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_GetActiveTabWithCompletionHandler { internal static nint Value; }
         public void GetActiveTabWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetActiveTabWithCompletionHandler.Value, Native.Library, "getActiveTabWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetActiveTabWithCompletionHandler.Value, Native.Library, "getActiveTabWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GetAllTabsWithCompletionHandler { internal static nint Value; }
         public void GetAllTabsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetAllTabsWithCompletionHandler.Value, Native.Library, "getAllTabsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetAllTabsWithCompletionHandler.Value, Native.Library, "getAllTabsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_OpenTabWithURLMakeActiveIfPossibleCompletionHandler { internal static nint Value; }
         public void OpenTabWithURLMakeActiveIfPossibleCompletionHandler(Foundation.NSURL arg_url, bool arg_activateTab, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpenTabWithURLMakeActiveIfPossibleCompletionHandler.Value, Native.Library, "openTabWithURL:makeActiveIfPossible:completionHandler:"u8), arg_url, arg_activateTab, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_OpenTabWithURLMakeActiveIfPossibleCompletionHandler.Value, Native.Library, "openTabWithURL:makeActiveIfPossible:completionHandler:"u8), arg_url.Handle, arg_activateTab, arg_completionHandler);
         private static class Cache_GetToolbarItemWithCompletionHandler { internal static nint Value; }
         public void GetToolbarItemWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetToolbarItemWithCompletionHandler.Value, Native.Library, "getToolbarItemWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetToolbarItemWithCompletionHandler.Value, Native.Library, "getToolbarItemWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Close { internal static nint Value; }
         public void Close() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
     }
     public readonly partial struct SFSafariTab(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -96,22 +96,22 @@ public static unsafe partial class SafariServices
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_GetActivePageWithCompletionHandler { internal static nint Value; }
         public void GetActivePageWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetActivePageWithCompletionHandler.Value, Native.Library, "getActivePageWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetActivePageWithCompletionHandler.Value, Native.Library, "getActivePageWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GetPagesWithCompletionHandler { internal static nint Value; }
         public void GetPagesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPagesWithCompletionHandler.Value, Native.Library, "getPagesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetPagesWithCompletionHandler.Value, Native.Library, "getPagesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GetContainingWindowWithCompletionHandler { internal static nint Value; }
         public void GetContainingWindowWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetContainingWindowWithCompletionHandler.Value, Native.Library, "getContainingWindowWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetContainingWindowWithCompletionHandler.Value, Native.Library, "getContainingWindowWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_ActivateWithCompletionHandler { internal static nint Value; }
         public void ActivateWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivateWithCompletionHandler.Value, Native.Library, "activateWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ActivateWithCompletionHandler.Value, Native.Library, "activateWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_NavigateToURL { internal static nint Value; }
         public void NavigateToURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NavigateToURL.Value, Native.Library, "navigateToURL:"u8), arg_url);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_NavigateToURL.Value, Native.Library, "navigateToURL:"u8), arg_url.Handle);
         private static class Cache_Close { internal static nint Value; }
         public void Close() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
     }
     public readonly partial struct SFSafariPage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -124,19 +124,19 @@ public static unsafe partial class SafariServices
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DispatchMessageToScriptWithNameUserInfo { internal static nint Value; }
         public void DispatchMessageToScriptWithNameUserInfo(Foundation.NSString arg_messageName, Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DispatchMessageToScriptWithNameUserInfo.Value, Native.Library, "dispatchMessageToScriptWithName:userInfo:"u8), arg_messageName, arg_userInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DispatchMessageToScriptWithNameUserInfo.Value, Native.Library, "dispatchMessageToScriptWithName:userInfo:"u8), arg_messageName.Handle, arg_userInfo.Handle);
         private static class Cache_Reload { internal static nint Value; }
         public void Reload() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reload.Value, Native.Library, "reload"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reload.Value, Native.Library, "reload"u8));
         private static class Cache_GetPagePropertiesWithCompletionHandler { internal static nint Value; }
         public void GetPagePropertiesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPagePropertiesWithCompletionHandler.Value, Native.Library, "getPagePropertiesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetPagePropertiesWithCompletionHandler.Value, Native.Library, "getPagePropertiesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GetContainingTabWithCompletionHandler { internal static nint Value; }
         public void GetContainingTabWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetContainingTabWithCompletionHandler.Value, Native.Library, "getContainingTabWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetContainingTabWithCompletionHandler.Value, Native.Library, "getContainingTabWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GetScreenshotOfVisibleAreaWithCompletionHandler { internal static nint Value; }
         public void GetScreenshotOfVisibleAreaWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetScreenshotOfVisibleAreaWithCompletionHandler.Value, Native.Library, "getScreenshotOfVisibleAreaWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetScreenshotOfVisibleAreaWithCompletionHandler.Value, Native.Library, "getScreenshotOfVisibleAreaWithCompletionHandler:"u8), arg_completionHandler);
     }
     public readonly partial struct SFSafariPageProperties(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -147,16 +147,16 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_UsesPrivateBrowsing { internal static nint Value; }
         public bool UsesPrivateBrowsing() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesPrivateBrowsing.Value, Native.Library, "usesPrivateBrowsing"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesPrivateBrowsing.Value, Native.Library, "usesPrivateBrowsing"u8));
         private static class Cache_IsActive { internal static nint Value; }
         public bool IsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
     }
     public readonly partial struct SFSafariToolbarItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -169,22 +169,22 @@ public static unsafe partial class SafariServices
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SetEnabledWithBadgeText { internal static nint Value; }
         public void SetEnabledWithBadgeText(bool arg_enabled, Foundation.NSString arg_badgeText) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledWithBadgeText.Value, Native.Library, "setEnabled:withBadgeText:"u8), arg_enabled, arg_badgeText);
+            PommeFrameworksDispatch.msg_nint_nint_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledWithBadgeText.Value, Native.Library, "setEnabled:withBadgeText:"u8), arg_enabled, arg_badgeText.Handle);
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_SetBadgeText { internal static nint Value; }
         public void SetBadgeText(Foundation.NSString arg_badgeText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBadgeText.Value, Native.Library, "setBadgeText:"u8), arg_badgeText);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBadgeText.Value, Native.Library, "setBadgeText:"u8), arg_badgeText.Handle);
         private static class Cache_SetImage { internal static nint Value; }
         public void SetImage(AppKit.NSImage arg_image) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImage.Value, Native.Library, "setImage:"u8), arg_image);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImage.Value, Native.Library, "setImage:"u8), arg_image.Handle);
         private static class Cache_SetLabel { internal static nint Value; }
         public void SetLabel(Foundation.NSString arg_label) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLabel.Value, Native.Library, "setLabel:"u8), arg_label);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLabel.Value, Native.Library, "setLabel:"u8), arg_label.Handle);
         private static class Cache_ShowPopover { internal static nint Value; }
         public void ShowPopover() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowPopover.Value, Native.Library, "showPopover"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ShowPopover.Value, Native.Library, "showPopover"u8));
     }
     public readonly partial struct SFSafariExtension(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -195,7 +195,7 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetBaseURIWithCompletionHandler { internal static nint Value; }
         public static void GetBaseURIWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetBaseURIWithCompletionHandler.Value, Native.Library, "getBaseURIWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetBaseURIWithCompletionHandler.Value, Native.Library, "getBaseURIWithCompletionHandler:"u8), arg_completionHandler);
     }
     public readonly partial struct SFSafariExtensionHandlingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -208,62 +208,62 @@ public static unsafe partial class SafariServices
         public bool CanInvoke_MessageReceivedWithNameFromPageUserInfo() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MessageReceivedWithNameFromPageUserInfo.Value, Native.Library, "messageReceivedWithName:fromPage:userInfo:"u8)));
         public void MessageReceivedWithNameFromPageUserInfo(Foundation.NSString arg_messageName, SafariServices.SFSafariPage arg_page, Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SafariServices.SFSafariPage, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageReceivedWithNameFromPageUserInfo.Value, Native.Library, "messageReceivedWithName:fromPage:userInfo:"u8), arg_messageName, arg_page, arg_userInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MessageReceivedWithNameFromPageUserInfo.Value, Native.Library, "messageReceivedWithName:fromPage:userInfo:"u8), arg_messageName.Handle, arg_page.Handle, arg_userInfo.Handle);
         private static class Cache_MessageReceivedFromContainingAppWithNameUserInfo { internal static nint Value; }
         public bool CanInvoke_MessageReceivedFromContainingAppWithNameUserInfo() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MessageReceivedFromContainingAppWithNameUserInfo.Value, Native.Library, "messageReceivedFromContainingAppWithName:userInfo:"u8)));
         public void MessageReceivedFromContainingAppWithNameUserInfo(Foundation.NSString arg_messageName, Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageReceivedFromContainingAppWithNameUserInfo.Value, Native.Library, "messageReceivedFromContainingAppWithName:userInfo:"u8), arg_messageName, arg_userInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MessageReceivedFromContainingAppWithNameUserInfo.Value, Native.Library, "messageReceivedFromContainingAppWithName:userInfo:"u8), arg_messageName.Handle, arg_userInfo.Handle);
         private static class Cache_ToolbarItemClickedInWindow { internal static nint Value; }
         public bool CanInvoke_ToolbarItemClickedInWindow() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ToolbarItemClickedInWindow.Value, Native.Library, "toolbarItemClickedInWindow:"u8)));
         public void ToolbarItemClickedInWindow(SafariServices.SFSafariWindow arg_window) =>
-            ((delegate* unmanaged<nint, nint, SafariServices.SFSafariWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ToolbarItemClickedInWindow.Value, Native.Library, "toolbarItemClickedInWindow:"u8), arg_window);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ToolbarItemClickedInWindow.Value, Native.Library, "toolbarItemClickedInWindow:"u8), arg_window.Handle);
         private static class Cache_ValidateToolbarItemInWindowValidationHandler { internal static nint Value; }
         public bool CanInvoke_ValidateToolbarItemInWindowValidationHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ValidateToolbarItemInWindowValidationHandler.Value, Native.Library, "validateToolbarItemInWindow:validationHandler:"u8)));
         public void ValidateToolbarItemInWindowValidationHandler(SafariServices.SFSafariWindow arg_window, nint arg_validationHandler) =>
-            ((delegate* unmanaged<nint, nint, SafariServices.SFSafariWindow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidateToolbarItemInWindowValidationHandler.Value, Native.Library, "validateToolbarItemInWindow:validationHandler:"u8), arg_window, arg_validationHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ValidateToolbarItemInWindowValidationHandler.Value, Native.Library, "validateToolbarItemInWindow:validationHandler:"u8), arg_window.Handle, arg_validationHandler);
         private static class Cache_ContextMenuItemSelectedWithCommandInPageUserInfo { internal static nint Value; }
         public bool CanInvoke_ContextMenuItemSelectedWithCommandInPageUserInfo() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContextMenuItemSelectedWithCommandInPageUserInfo.Value, Native.Library, "contextMenuItemSelectedWithCommand:inPage:userInfo:"u8)));
         public void ContextMenuItemSelectedWithCommandInPageUserInfo(Foundation.NSString arg_command, SafariServices.SFSafariPage arg_page, Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SafariServices.SFSafariPage, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContextMenuItemSelectedWithCommandInPageUserInfo.Value, Native.Library, "contextMenuItemSelectedWithCommand:inPage:userInfo:"u8), arg_command, arg_page, arg_userInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ContextMenuItemSelectedWithCommandInPageUserInfo.Value, Native.Library, "contextMenuItemSelectedWithCommand:inPage:userInfo:"u8), arg_command.Handle, arg_page.Handle, arg_userInfo.Handle);
         private static class Cache_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler { internal static nint Value; }
         public bool CanInvoke_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler.Value, Native.Library, "validateContextMenuItemWithCommand:inPage:userInfo:validationHandler:"u8)));
         public void ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler(Foundation.NSString arg_command, SafariServices.SFSafariPage arg_page, Foundation.NSDictionary arg_userInfo, nint arg_validationHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SafariServices.SFSafariPage, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler.Value, Native.Library, "validateContextMenuItemWithCommand:inPage:userInfo:validationHandler:"u8), arg_command, arg_page, arg_userInfo, arg_validationHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler.Value, Native.Library, "validateContextMenuItemWithCommand:inPage:userInfo:validationHandler:"u8), arg_command.Handle, arg_page.Handle, arg_userInfo.Handle, arg_validationHandler);
         private static class Cache_PopoverWillShowInWindow { internal static nint Value; }
         public bool CanInvoke_PopoverWillShowInWindow() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PopoverWillShowInWindow.Value, Native.Library, "popoverWillShowInWindow:"u8)));
         public void PopoverWillShowInWindow(SafariServices.SFSafariWindow arg_window) =>
-            ((delegate* unmanaged<nint, nint, SafariServices.SFSafariWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PopoverWillShowInWindow.Value, Native.Library, "popoverWillShowInWindow:"u8), arg_window);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PopoverWillShowInWindow.Value, Native.Library, "popoverWillShowInWindow:"u8), arg_window.Handle);
         private static class Cache_PopoverDidCloseInWindow { internal static nint Value; }
         public bool CanInvoke_PopoverDidCloseInWindow() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PopoverDidCloseInWindow.Value, Native.Library, "popoverDidCloseInWindow:"u8)));
         public void PopoverDidCloseInWindow(SafariServices.SFSafariWindow arg_window) =>
-            ((delegate* unmanaged<nint, nint, SafariServices.SFSafariWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PopoverDidCloseInWindow.Value, Native.Library, "popoverDidCloseInWindow:"u8), arg_window);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PopoverDidCloseInWindow.Value, Native.Library, "popoverDidCloseInWindow:"u8), arg_window.Handle);
         private static class Cache_PopoverViewController { internal static nint Value; }
         public bool CanInvoke_PopoverViewController() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PopoverViewController.Value, Native.Library, "popoverViewController"u8)));
         public SafariServices.SFSafariExtensionViewController PopoverViewController() =>
-            ((delegate* unmanaged<nint, nint, SafariServices.SFSafariExtensionViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PopoverViewController.Value, Native.Library, "popoverViewController"u8));
+            new SafariServices.SFSafariExtensionViewController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PopoverViewController.Value, Native.Library, "popoverViewController"u8)));
         private static class Cache_AdditionalRequestHeadersForURLCompletionHandler { internal static nint Value; }
         public bool CanInvoke_AdditionalRequestHeadersForURLCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdditionalRequestHeadersForURLCompletionHandler.Value, Native.Library, "additionalRequestHeadersForURL:completionHandler:"u8)));
         public void AdditionalRequestHeadersForURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdditionalRequestHeadersForURLCompletionHandler.Value, Native.Library, "additionalRequestHeadersForURL:completionHandler:"u8), arg_url, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AdditionalRequestHeadersForURLCompletionHandler.Value, Native.Library, "additionalRequestHeadersForURL:completionHandler:"u8), arg_url.Handle, arg_completionHandler);
         private static class Cache_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage { internal static nint Value; }
         public bool CanInvoke_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage.Value, Native.Library, "contentBlockerWithIdentifier:blockedResourcesWithURLs:onPage:"u8)));
         public void ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage(Foundation.NSString arg_contentBlockerIdentifier, Foundation.NSArray arg_urls, SafariServices.SFSafariPage arg_page) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, SafariServices.SFSafariPage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage.Value, Native.Library, "contentBlockerWithIdentifier:blockedResourcesWithURLs:onPage:"u8), arg_contentBlockerIdentifier, arg_urls, arg_page);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage.Value, Native.Library, "contentBlockerWithIdentifier:blockedResourcesWithURLs:onPage:"u8), arg_contentBlockerIdentifier.Handle, arg_urls.Handle, arg_page.Handle);
         private static class Cache_PageWillNavigateToURL { internal static nint Value; }
         public bool CanInvoke_PageWillNavigateToURL() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PageWillNavigateToURL.Value, Native.Library, "page:willNavigateToURL:"u8)));
         public void PageWillNavigateToURL(SafariServices.SFSafariPage arg_page, Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, SafariServices.SFSafariPage, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PageWillNavigateToURL.Value, Native.Library, "page:willNavigateToURL:"u8), arg_page, arg_url);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PageWillNavigateToURL.Value, Native.Library, "page:willNavigateToURL:"u8), arg_page.Handle, arg_url.Handle);
     }
     public readonly partial struct SFSafariExtensionViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -274,7 +274,7 @@ public static unsafe partial class SafariServices
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_DismissPopover { internal static nint Value; }
         public void DismissPopover() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DismissPopover.Value, Native.Library, "dismissPopover"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DismissPopover.Value, Native.Library, "dismissPopover"u8));
     }
     public readonly partial struct SFSafariExtensionHandler(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -295,7 +295,7 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetStateOfSafariExtensionWithIdentifierCompletionHandler { internal static nint Value; }
         public static void GetStateOfSafariExtensionWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetStateOfSafariExtensionWithIdentifierCompletionHandler.Value, Native.Library, "getStateOfSafariExtensionWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetStateOfSafariExtensionWithIdentifierCompletionHandler.Value, Native.Library, "getStateOfSafariExtensionWithIdentifier:completionHandler:"u8), arg_identifier.Handle, arg_completionHandler);
     }
     public readonly partial struct SFSafariExtensionState(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -306,7 +306,7 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
     }
     public readonly partial struct SFUniversalLink(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -317,19 +317,19 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithWebpageURL { internal static nint Value; }
         public SFUniversalLink InitWithWebpageURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SFUniversalLink>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithWebpageURL.Value, Native.Library, "initWithWebpageURL:"u8), arg_url);
+            new SFUniversalLink(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithWebpageURL.Value, Native.Library, "initWithWebpageURL:"u8), arg_url.Handle));
         private static class Cache_WebpageURL { internal static nint Value; }
         public Foundation.NSURL WebpageURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebpageURL.Value, Native.Library, "webpageURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WebpageURL.Value, Native.Library, "webpageURL"u8)));
         private static class Cache_ApplicationURL { internal static nint Value; }
         public Foundation.NSURL ApplicationURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationURL.Value, Native.Library, "applicationURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationURL.Value, Native.Library, "applicationURL"u8)));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
     }
     public enum SFErrorCode : long
     {

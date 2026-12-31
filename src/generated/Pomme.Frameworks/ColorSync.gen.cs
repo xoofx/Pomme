@@ -43,169 +43,169 @@ public static unsafe partial class ColorSync
     public const uint kColorSyncByteOrder32Big = unchecked((uint)16384);
     private static class Cache_ColorSyncProfileGetTypeID { internal static nint Value; }
     public static ulong ColorSyncProfileGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_ColorSyncProfileGetTypeID.Value, Native.Library, "ColorSyncProfileGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetTypeID.Value, Native.Library, "ColorSyncProfileGetTypeID"), "ColorSyncProfileGetTypeID");
     private static class Cache_ColorSyncProfileCreate { internal static nint Value; }
     public static void* ColorSyncProfileCreate(void* arg_data, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreate.Value, Native.Library, "ColorSyncProfileCreate"))(arg_data, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreate.Value, Native.Library, "ColorSyncProfileCreate"), arg_data, arg_error, "ColorSyncProfileCreate");
     private static class Cache_ColorSyncProfileCreateWithURL { internal static nint Value; }
     public static void* ColorSyncProfileCreateWithURL(void* arg_url, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithURL.Value, Native.Library, "ColorSyncProfileCreateWithURL"))(arg_url, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithURL.Value, Native.Library, "ColorSyncProfileCreateWithURL"), arg_url, arg_error, "ColorSyncProfileCreateWithURL");
     private static class Cache_ColorSyncProfileCreateWithURLAndOptions { internal static nint Value; }
     public static void* ColorSyncProfileCreateWithURLAndOptions(void* arg_url, void* arg_options, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithURLAndOptions.Value, Native.Library, "ColorSyncProfileCreateWithURLAndOptions"))(arg_url, arg_options, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithURLAndOptions.Value, Native.Library, "ColorSyncProfileCreateWithURLAndOptions"), arg_url, arg_options, arg_error, "ColorSyncProfileCreateWithURLAndOptions");
     private static class Cache_ColorSyncProfileCreateWithName { internal static nint Value; }
     public static void* ColorSyncProfileCreateWithName(void* arg_name) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithName.Value, Native.Library, "ColorSyncProfileCreateWithName"))(arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithName.Value, Native.Library, "ColorSyncProfileCreateWithName"), arg_name, "ColorSyncProfileCreateWithName");
     private static class Cache_ColorSyncProfileCreateWithDisplayID { internal static nint Value; }
     public static void* ColorSyncProfileCreateWithDisplayID(uint arg_displayID) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithDisplayID.Value, Native.Library, "ColorSyncProfileCreateWithDisplayID"))(arg_displayID);
+        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithDisplayID.Value, Native.Library, "ColorSyncProfileCreateWithDisplayID"), arg_displayID, "ColorSyncProfileCreateWithDisplayID");
     private static class Cache_ColorSyncProfileCreateDeviceProfile { internal static nint Value; }
     public static void* ColorSyncProfileCreateDeviceProfile(void* arg_deviceClass, void* arg_deviceID, void* arg_profileID) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateDeviceProfile.Value, Native.Library, "ColorSyncProfileCreateDeviceProfile"))(arg_deviceClass, arg_deviceID, arg_profileID);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateDeviceProfile.Value, Native.Library, "ColorSyncProfileCreateDeviceProfile"), arg_deviceClass, arg_deviceID, arg_profileID, "ColorSyncProfileCreateDeviceProfile");
     private static class Cache_ColorSyncProfileCreateMutable { internal static nint Value; }
     public static void* ColorSyncProfileCreateMutable() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateMutable.Value, Native.Library, "ColorSyncProfileCreateMutable"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateMutable.Value, Native.Library, "ColorSyncProfileCreateMutable"), "ColorSyncProfileCreateMutable");
     private static class Cache_ColorSyncProfileCreateMutableCopy { internal static nint Value; }
     public static void* ColorSyncProfileCreateMutableCopy(void* arg_prof) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateMutableCopy.Value, Native.Library, "ColorSyncProfileCreateMutableCopy"))(arg_prof);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateMutableCopy.Value, Native.Library, "ColorSyncProfileCreateMutableCopy"), arg_prof, "ColorSyncProfileCreateMutableCopy");
     private static class Cache_ColorSyncProfileCreateLink { internal static nint Value; }
     public static void* ColorSyncProfileCreateLink(void* arg_profileInfo, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateLink.Value, Native.Library, "ColorSyncProfileCreateLink"))(arg_profileInfo, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateLink.Value, Native.Library, "ColorSyncProfileCreateLink"), arg_profileInfo, arg_options, "ColorSyncProfileCreateLink");
     private static class Cache_ColorSyncProfileVerify { internal static nint Value; }
     public static bool ColorSyncProfileVerify(void* arg_prof, void** arg_errors, void** arg_warnings) =>
-        ((delegate* unmanaged<void*, void**, void**, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileVerify.Value, Native.Library, "ColorSyncProfileVerify"))(arg_prof, arg_errors, arg_warnings);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileVerify.Value, Native.Library, "ColorSyncProfileVerify"), arg_prof, arg_errors, arg_warnings, "ColorSyncProfileVerify");
     private static class Cache_ColorSyncProfileIsWideGamut { internal static nint Value; }
     public static bool ColorSyncProfileIsWideGamut(void* arg0) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileIsWideGamut.Value, Native.Library, "ColorSyncProfileIsWideGamut"))(arg0);
+        PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileIsWideGamut.Value, Native.Library, "ColorSyncProfileIsWideGamut"), arg0, "ColorSyncProfileIsWideGamut");
     private static class Cache_ColorSyncProfileIsMatrixBased { internal static nint Value; }
     public static bool ColorSyncProfileIsMatrixBased(void* arg0) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileIsMatrixBased.Value, Native.Library, "ColorSyncProfileIsMatrixBased"))(arg0);
+        PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileIsMatrixBased.Value, Native.Library, "ColorSyncProfileIsMatrixBased"), arg0, "ColorSyncProfileIsMatrixBased");
     private static class Cache_ColorSyncProfileIsPQBased { internal static nint Value; }
     public static bool ColorSyncProfileIsPQBased(void* arg0) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileIsPQBased.Value, Native.Library, "ColorSyncProfileIsPQBased"))(arg0);
+        PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileIsPQBased.Value, Native.Library, "ColorSyncProfileIsPQBased"), arg0, "ColorSyncProfileIsPQBased");
     private static class Cache_ColorSyncProfileIsHLGBased { internal static nint Value; }
     public static bool ColorSyncProfileIsHLGBased(void* arg0) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileIsHLGBased.Value, Native.Library, "ColorSyncProfileIsHLGBased"))(arg0);
+        PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileIsHLGBased.Value, Native.Library, "ColorSyncProfileIsHLGBased"), arg0, "ColorSyncProfileIsHLGBased");
     private static class Cache_ColorSyncProfileEstimateGammaWithDisplayID { internal static nint Value; }
     public static float ColorSyncProfileEstimateGammaWithDisplayID(int arg_displayID, void** arg_error) =>
-        ((delegate* unmanaged<int, void**, float>) ObjCRuntime.Export(ref Cache_ColorSyncProfileEstimateGammaWithDisplayID.Value, Native.Library, "ColorSyncProfileEstimateGammaWithDisplayID"))(arg_displayID, arg_error);
+        PommeFrameworksDispatch.call_int_ptr_float(ObjCRuntime.Export(ref Cache_ColorSyncProfileEstimateGammaWithDisplayID.Value, Native.Library, "ColorSyncProfileEstimateGammaWithDisplayID"), arg_displayID, arg_error, "ColorSyncProfileEstimateGammaWithDisplayID");
     private static class Cache_ColorSyncProfileGetDisplayTransferFormulaFromVCGT { internal static nint Value; }
     public static bool ColorSyncProfileGetDisplayTransferFormulaFromVCGT(void* arg_profile, float* arg_redMin, float* arg_redMax, float* arg_redGamma, float* arg_greenMin, float* arg_greenMax, float* arg_greenGamma, float* arg_blueMin, float* arg_blueMax, float* arg_blueGamma) =>
-        ((delegate* unmanaged<void*, float*, float*, float*, float*, float*, float*, float*, float*, float*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileGetDisplayTransferFormulaFromVCGT.Value, Native.Library, "ColorSyncProfileGetDisplayTransferFormulaFromVCGT"))(arg_profile, arg_redMin, arg_redMax, arg_redGamma, arg_greenMin, arg_greenMax, arg_greenGamma, arg_blueMin, arg_blueMax, arg_blueGamma);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetDisplayTransferFormulaFromVCGT.Value, Native.Library, "ColorSyncProfileGetDisplayTransferFormulaFromVCGT"), arg_profile, arg_redMin, arg_redMax, arg_redGamma, arg_greenMin, arg_greenMax, arg_greenGamma, arg_blueMin, arg_blueMax, arg_blueGamma, "ColorSyncProfileGetDisplayTransferFormulaFromVCGT");
     private static class Cache_ColorSyncProfileCreateDisplayTransferTablesFromVCGT { internal static nint Value; }
     public static void* ColorSyncProfileCreateDisplayTransferTablesFromVCGT(void* arg_profile, nuint* arg_nSamplesPerChannel) =>
-        ((delegate* unmanaged<void*, nuint*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateDisplayTransferTablesFromVCGT.Value, Native.Library, "ColorSyncProfileCreateDisplayTransferTablesFromVCGT"))(arg_profile, arg_nSamplesPerChannel);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateDisplayTransferTablesFromVCGT.Value, Native.Library, "ColorSyncProfileCreateDisplayTransferTablesFromVCGT"), arg_profile, arg_nSamplesPerChannel, "ColorSyncProfileCreateDisplayTransferTablesFromVCGT");
     private static class Cache_ColorSyncProfileEstimateGamma { internal static nint Value; }
     public static float ColorSyncProfileEstimateGamma(void* arg_prof, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, float>) ObjCRuntime.Export(ref Cache_ColorSyncProfileEstimateGamma.Value, Native.Library, "ColorSyncProfileEstimateGamma"))(arg_prof, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_float(ObjCRuntime.Export(ref Cache_ColorSyncProfileEstimateGamma.Value, Native.Library, "ColorSyncProfileEstimateGamma"), arg_prof, arg_error, "ColorSyncProfileEstimateGamma");
     private static class Cache_ColorSyncProfileGetMD5 { internal static nint Value; }
     public static ColorSync.ColorSyncMD5 ColorSyncProfileGetMD5(void* arg_prof) =>
-        ((delegate* unmanaged<void*, ColorSync.ColorSyncMD5>) ObjCRuntime.Export(ref Cache_ColorSyncProfileGetMD5.Value, Native.Library, "ColorSyncProfileGetMD5"))(arg_prof);
+        PommeFrameworksDispatch.call_ptr_ColorSync_ColorSyncMD5(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetMD5.Value, Native.Library, "ColorSyncProfileGetMD5"), arg_prof, "ColorSyncProfileGetMD5");
     private static class Cache_ColorSyncProfileCopyData { internal static nint Value; }
     public static void* ColorSyncProfileCopyData(void* arg_prof, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyData.Value, Native.Library, "ColorSyncProfileCopyData"))(arg_prof, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyData.Value, Native.Library, "ColorSyncProfileCopyData"), arg_prof, arg_error, "ColorSyncProfileCopyData");
     private static class Cache_ColorSyncProfileGetURL { internal static nint Value; }
     public static void* ColorSyncProfileGetURL(void* arg_prof, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileGetURL.Value, Native.Library, "ColorSyncProfileGetURL"))(arg_prof, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetURL.Value, Native.Library, "ColorSyncProfileGetURL"), arg_prof, arg_error, "ColorSyncProfileGetURL");
     private static class Cache_ColorSyncProfileCopyHeader { internal static nint Value; }
     public static void* ColorSyncProfileCopyHeader(void* arg_prof) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyHeader.Value, Native.Library, "ColorSyncProfileCopyHeader"))(arg_prof);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyHeader.Value, Native.Library, "ColorSyncProfileCopyHeader"), arg_prof, "ColorSyncProfileCopyHeader");
     private static class Cache_ColorSyncProfileSetHeader { internal static nint Value; }
     public static void ColorSyncProfileSetHeader(void* arg_prof, void* arg_header) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_ColorSyncProfileSetHeader.Value, Native.Library, "ColorSyncProfileSetHeader"))(arg_prof, arg_header);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncProfileSetHeader.Value, Native.Library, "ColorSyncProfileSetHeader"), arg_prof, arg_header, "ColorSyncProfileSetHeader");
     private static class Cache_ColorSyncProfileCopyDescriptionString { internal static nint Value; }
     public static void* ColorSyncProfileCopyDescriptionString(void* arg_prof) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyDescriptionString.Value, Native.Library, "ColorSyncProfileCopyDescriptionString"))(arg_prof);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyDescriptionString.Value, Native.Library, "ColorSyncProfileCopyDescriptionString"), arg_prof, "ColorSyncProfileCopyDescriptionString");
     private static class Cache_ColorSyncProfileCopyTagSignatures { internal static nint Value; }
     public static void* ColorSyncProfileCopyTagSignatures(void* arg_prof) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyTagSignatures.Value, Native.Library, "ColorSyncProfileCopyTagSignatures"))(arg_prof);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyTagSignatures.Value, Native.Library, "ColorSyncProfileCopyTagSignatures"), arg_prof, "ColorSyncProfileCopyTagSignatures");
     private static class Cache_ColorSyncProfileContainsTag { internal static nint Value; }
     public static bool ColorSyncProfileContainsTag(void* arg_prof, void* arg_signature) =>
-        ((delegate* unmanaged<void*, void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileContainsTag.Value, Native.Library, "ColorSyncProfileContainsTag"))(arg_prof, arg_signature);
+        PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileContainsTag.Value, Native.Library, "ColorSyncProfileContainsTag"), arg_prof, arg_signature, "ColorSyncProfileContainsTag");
     private static class Cache_ColorSyncProfileCopyTag { internal static nint Value; }
     public static void* ColorSyncProfileCopyTag(void* arg_prof, void* arg_signature) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyTag.Value, Native.Library, "ColorSyncProfileCopyTag"))(arg_prof, arg_signature);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyTag.Value, Native.Library, "ColorSyncProfileCopyTag"), arg_prof, arg_signature, "ColorSyncProfileCopyTag");
     private static class Cache_ColorSyncProfileSetTag { internal static nint Value; }
     public static void ColorSyncProfileSetTag(void* arg_prof, void* arg_signature, void* arg_data) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_ColorSyncProfileSetTag.Value, Native.Library, "ColorSyncProfileSetTag"))(arg_prof, arg_signature, arg_data);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncProfileSetTag.Value, Native.Library, "ColorSyncProfileSetTag"), arg_prof, arg_signature, arg_data, "ColorSyncProfileSetTag");
     private static class Cache_ColorSyncProfileRemoveTag { internal static nint Value; }
     public static void ColorSyncProfileRemoveTag(void* arg_prof, void* arg_signature) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_ColorSyncProfileRemoveTag.Value, Native.Library, "ColorSyncProfileRemoveTag"))(arg_prof, arg_signature);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncProfileRemoveTag.Value, Native.Library, "ColorSyncProfileRemoveTag"), arg_prof, arg_signature, "ColorSyncProfileRemoveTag");
     private static class Cache_ColorSyncIterateInstalledProfiles { internal static nint Value; }
     public static void ColorSyncIterateInstalledProfiles(void* arg_callBack, uint* arg_seed, void* arg_userInfo, void** arg_error) =>
-        ((delegate* unmanaged<void*, uint*, void*, void**, void>) ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledProfiles.Value, Native.Library, "ColorSyncIterateInstalledProfiles"))(arg_callBack, arg_seed, arg_userInfo, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledProfiles.Value, Native.Library, "ColorSyncIterateInstalledProfiles"), arg_callBack, arg_seed, arg_userInfo, arg_error, "ColorSyncIterateInstalledProfiles");
     private static class Cache_ColorSyncIterateInstalledProfilesWithOptions { internal static nint Value; }
     public static void ColorSyncIterateInstalledProfilesWithOptions(void* arg_callBack, uint* arg_seed, void* arg_userInfo, void* arg_options, void** arg_error) =>
-        ((delegate* unmanaged<void*, uint*, void*, void*, void**, void>) ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledProfilesWithOptions.Value, Native.Library, "ColorSyncIterateInstalledProfilesWithOptions"))(arg_callBack, arg_seed, arg_userInfo, arg_options, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledProfilesWithOptions.Value, Native.Library, "ColorSyncIterateInstalledProfilesWithOptions"), arg_callBack, arg_seed, arg_userInfo, arg_options, arg_error, "ColorSyncIterateInstalledProfilesWithOptions");
     private static class Cache_ColorSyncProfileInstall { internal static nint Value; }
     public static bool ColorSyncProfileInstall(void* arg_profile, void* arg_domain, void* arg_subpath, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileInstall.Value, Native.Library, "ColorSyncProfileInstall"))(arg_profile, arg_domain, arg_subpath, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileInstall.Value, Native.Library, "ColorSyncProfileInstall"), arg_profile, arg_domain, arg_subpath, arg_error, "ColorSyncProfileInstall");
     private static class Cache_ColorSyncProfileUninstall { internal static nint Value; }
     public static bool ColorSyncProfileUninstall(void* arg_profile, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, bool>) ObjCRuntime.Export(ref Cache_ColorSyncProfileUninstall.Value, Native.Library, "ColorSyncProfileUninstall"))(arg_profile, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileUninstall.Value, Native.Library, "ColorSyncProfileUninstall"), arg_profile, arg_error, "ColorSyncProfileUninstall");
     private static class Cache_ColorSyncTransformGetTypeID { internal static nint Value; }
     public static ulong ColorSyncTransformGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_ColorSyncTransformGetTypeID.Value, Native.Library, "ColorSyncTransformGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ColorSyncTransformGetTypeID.Value, Native.Library, "ColorSyncTransformGetTypeID"), "ColorSyncTransformGetTypeID");
     private static class Cache_ColorSyncTransformCreate { internal static nint Value; }
     public static void* ColorSyncTransformCreate(void* arg_profileSequence, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncTransformCreate.Value, Native.Library, "ColorSyncTransformCreate"))(arg_profileSequence, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncTransformCreate.Value, Native.Library, "ColorSyncTransformCreate"), arg_profileSequence, arg_options, "ColorSyncTransformCreate");
     private static class Cache_ColorSyncTransformCopyProperty { internal static nint Value; }
     public static void* ColorSyncTransformCopyProperty(void* arg_transform, void* arg_key, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncTransformCopyProperty.Value, Native.Library, "ColorSyncTransformCopyProperty"))(arg_transform, arg_key, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncTransformCopyProperty.Value, Native.Library, "ColorSyncTransformCopyProperty"), arg_transform, arg_key, arg_options, "ColorSyncTransformCopyProperty");
     private static class Cache_ColorSyncTransformSetProperty { internal static nint Value; }
     public static void ColorSyncTransformSetProperty(void* arg_transform, void* arg_key, void* arg_property) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_ColorSyncTransformSetProperty.Value, Native.Library, "ColorSyncTransformSetProperty"))(arg_transform, arg_key, arg_property);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncTransformSetProperty.Value, Native.Library, "ColorSyncTransformSetProperty"), arg_transform, arg_key, arg_property, "ColorSyncTransformSetProperty");
     private static class Cache_ColorSyncTransformGetProfileSequence { internal static nint Value; }
     public static void* ColorSyncTransformGetProfileSequence(void* arg_transform) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncTransformGetProfileSequence.Value, Native.Library, "ColorSyncTransformGetProfileSequence"))(arg_transform);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncTransformGetProfileSequence.Value, Native.Library, "ColorSyncTransformGetProfileSequence"), arg_transform, "ColorSyncTransformGetProfileSequence");
     private static class Cache_ColorSyncTransformConvert { internal static nint Value; }
     public static bool ColorSyncTransformConvert(void* arg_transform, nuint arg_width, nuint arg_height, void* arg_dst, ColorSync.ColorSyncDataDepth arg_dstDepth, uint arg_dstLayout, nuint arg_dstBytesPerRow, void* arg_src, ColorSync.ColorSyncDataDepth arg_srcDepth, uint arg_srcLayout, nuint arg_srcBytesPerRow, void* arg_options) =>
-        ((delegate* unmanaged<void*, nuint, nuint, void*, ColorSync.ColorSyncDataDepth, uint, nuint, void*, ColorSync.ColorSyncDataDepth, uint, nuint, void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncTransformConvert.Value, Native.Library, "ColorSyncTransformConvert"))(arg_transform, arg_width, arg_height, arg_dst, arg_dstDepth, arg_dstLayout, arg_dstBytesPerRow, arg_src, arg_srcDepth, arg_srcLayout, arg_srcBytesPerRow, arg_options);
+        PommeFrameworksDispatch.call_ptr_nuint_nuint_ptr_uint_uint_nuint_ptr_uint_uint_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncTransformConvert.Value, Native.Library, "ColorSyncTransformConvert"), arg_transform, arg_width, arg_height, arg_dst, (uint)arg_dstDepth, arg_dstLayout, arg_dstBytesPerRow, arg_src, (uint)arg_srcDepth, arg_srcLayout, arg_srcBytesPerRow, arg_options, "ColorSyncTransformConvert");
     private static class Cache_ColorSyncCreateCodeFragment { internal static nint Value; }
     public static void* ColorSyncCreateCodeFragment(void* arg_profileSequence, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncCreateCodeFragment.Value, Native.Library, "ColorSyncCreateCodeFragment"))(arg_profileSequence, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCreateCodeFragment.Value, Native.Library, "ColorSyncCreateCodeFragment"), arg_profileSequence, arg_options, "ColorSyncCreateCodeFragment");
     private static class Cache_ColorSyncCMMGetTypeID { internal static nint Value; }
     public static ulong ColorSyncCMMGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_ColorSyncCMMGetTypeID.Value, Native.Library, "ColorSyncCMMGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ColorSyncCMMGetTypeID.Value, Native.Library, "ColorSyncCMMGetTypeID"), "ColorSyncCMMGetTypeID");
     private static class Cache_ColorSyncCMMCreate { internal static nint Value; }
     public static void* ColorSyncCMMCreate(void* arg_cmmBundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncCMMCreate.Value, Native.Library, "ColorSyncCMMCreate"))(arg_cmmBundle);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCreate.Value, Native.Library, "ColorSyncCMMCreate"), arg_cmmBundle, "ColorSyncCMMCreate");
     private static class Cache_ColorSyncCMMGetBundle { internal static nint Value; }
     public static void* ColorSyncCMMGetBundle(void* arg0) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncCMMGetBundle.Value, Native.Library, "ColorSyncCMMGetBundle"))(arg0);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMGetBundle.Value, Native.Library, "ColorSyncCMMGetBundle"), arg0, "ColorSyncCMMGetBundle");
     private static class Cache_ColorSyncCMMCopyLocalizedName { internal static nint Value; }
     public static void* ColorSyncCMMCopyLocalizedName(void* arg0) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncCMMCopyLocalizedName.Value, Native.Library, "ColorSyncCMMCopyLocalizedName"))(arg0);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCopyLocalizedName.Value, Native.Library, "ColorSyncCMMCopyLocalizedName"), arg0, "ColorSyncCMMCopyLocalizedName");
     private static class Cache_ColorSyncCMMCopyCMMIdentifier { internal static nint Value; }
     public static void* ColorSyncCMMCopyCMMIdentifier(void* arg0) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncCMMCopyCMMIdentifier.Value, Native.Library, "ColorSyncCMMCopyCMMIdentifier"))(arg0);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCopyCMMIdentifier.Value, Native.Library, "ColorSyncCMMCopyCMMIdentifier"), arg0, "ColorSyncCMMCopyCMMIdentifier");
     private static class Cache_ColorSyncIterateInstalledCMMs { internal static nint Value; }
     public static void ColorSyncIterateInstalledCMMs(void* arg_callBack, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledCMMs.Value, Native.Library, "ColorSyncIterateInstalledCMMs"))(arg_callBack, arg_userInfo);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledCMMs.Value, Native.Library, "ColorSyncIterateInstalledCMMs"), arg_callBack, arg_userInfo, "ColorSyncIterateInstalledCMMs");
     private static class Cache_ColorSyncRegisterDevice { internal static nint Value; }
     public static bool ColorSyncRegisterDevice(void* arg_deviceClass, void* arg_deviceID, void* arg_deviceInfo) =>
-        ((delegate* unmanaged<void*, void*, void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncRegisterDevice.Value, Native.Library, "ColorSyncRegisterDevice"))(arg_deviceClass, arg_deviceID, arg_deviceInfo);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncRegisterDevice.Value, Native.Library, "ColorSyncRegisterDevice"), arg_deviceClass, arg_deviceID, arg_deviceInfo, "ColorSyncRegisterDevice");
     private static class Cache_ColorSyncUnregisterDevice { internal static nint Value; }
     public static bool ColorSyncUnregisterDevice(void* arg_deviceClass, void* arg_deviceID) =>
-        ((delegate* unmanaged<void*, void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncUnregisterDevice.Value, Native.Library, "ColorSyncUnregisterDevice"))(arg_deviceClass, arg_deviceID);
+        PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncUnregisterDevice.Value, Native.Library, "ColorSyncUnregisterDevice"), arg_deviceClass, arg_deviceID, "ColorSyncUnregisterDevice");
     private static class Cache_ColorSyncDeviceSetCustomProfiles { internal static nint Value; }
     public static bool ColorSyncDeviceSetCustomProfiles(void* arg_deviceClass, void* arg_deviceID, void* arg_profileInfo) =>
-        ((delegate* unmanaged<void*, void*, void*, bool>) ObjCRuntime.Export(ref Cache_ColorSyncDeviceSetCustomProfiles.Value, Native.Library, "ColorSyncDeviceSetCustomProfiles"))(arg_deviceClass, arg_deviceID, arg_profileInfo);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncDeviceSetCustomProfiles.Value, Native.Library, "ColorSyncDeviceSetCustomProfiles"), arg_deviceClass, arg_deviceID, arg_profileInfo, "ColorSyncDeviceSetCustomProfiles");
     private static class Cache_ColorSyncDeviceCopyDeviceInfo { internal static nint Value; }
     public static void* ColorSyncDeviceCopyDeviceInfo(void* arg_deviceClass, void* arg_devID) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_ColorSyncDeviceCopyDeviceInfo.Value, Native.Library, "ColorSyncDeviceCopyDeviceInfo"))(arg_deviceClass, arg_devID);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncDeviceCopyDeviceInfo.Value, Native.Library, "ColorSyncDeviceCopyDeviceInfo"), arg_deviceClass, arg_devID, "ColorSyncDeviceCopyDeviceInfo");
     private static class Cache_ColorSyncIterateDeviceProfiles { internal static nint Value; }
     public static void ColorSyncIterateDeviceProfiles(void* arg_callBack, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_ColorSyncIterateDeviceProfiles.Value, Native.Library, "ColorSyncIterateDeviceProfiles"))(arg_callBack, arg_userInfo);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncIterateDeviceProfiles.Value, Native.Library, "ColorSyncIterateDeviceProfiles"), arg_callBack, arg_userInfo, "ColorSyncIterateDeviceProfiles");
     private static class Cache_CGDisplayCreateUUIDFromDisplayID { internal static nint Value; }
     public static void* CGDisplayCreateUUIDFromDisplayID(uint arg_displayID) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayCreateUUIDFromDisplayID.Value, Native.Library, "CGDisplayCreateUUIDFromDisplayID"))(arg_displayID);
+        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGDisplayCreateUUIDFromDisplayID.Value, Native.Library, "CGDisplayCreateUUIDFromDisplayID"), arg_displayID, "CGDisplayCreateUUIDFromDisplayID");
     private static class Cache_CGDisplayGetDisplayIDFromUUID { internal static nint Value; }
     public static uint CGDisplayGetDisplayIDFromUUID(void* arg_uuid) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CGDisplayGetDisplayIDFromUUID.Value, Native.Library, "CGDisplayGetDisplayIDFromUUID"))(arg_uuid);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGDisplayGetDisplayIDFromUUID.Value, Native.Library, "CGDisplayGetDisplayIDFromUUID"), arg_uuid, "CGDisplayGetDisplayIDFromUUID");
     private static class Cache_ColorSyncAPIVersion { internal static nint Value; }
     public static uint ColorSyncAPIVersion() =>
-        ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_ColorSyncAPIVersion.Value, Native.Library, "ColorSyncAPIVersion"))();
+        PommeFrameworksDispatch.call_uint(ObjCRuntime.Export(ref Cache_ColorSyncAPIVersion.Value, Native.Library, "ColorSyncAPIVersion"), "ColorSyncAPIVersion");
     private static class Cache_kColorSyncGenericGrayProfile { internal static nint Value; }
     public static void* kColorSyncGenericGrayProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncGenericGrayProfile.Value, Native.Library, "kColorSyncGenericGrayProfile");
     private static class Cache_kColorSyncGenericGrayGamma22Profile { internal static nint Value; }

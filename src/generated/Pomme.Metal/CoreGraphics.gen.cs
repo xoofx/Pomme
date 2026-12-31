@@ -747,2128 +747,2128 @@ public static unsafe partial class CoreGraphics
     }
     private static class Cache_CGRectGetMinX { internal static nint Value; }
     public static double CGRectGetMinX(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double>) ObjCRuntime.Export(ref Cache_CGRectGetMinX.Value, Native.Library, "CGRectGetMinX"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double(ObjCRuntime.Export(ref Cache_CGRectGetMinX.Value, Native.Library, "CGRectGetMinX"), arg_rect, "CGRectGetMinX");
     private static class Cache_CGRectGetMidX { internal static nint Value; }
     public static double CGRectGetMidX(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double>) ObjCRuntime.Export(ref Cache_CGRectGetMidX.Value, Native.Library, "CGRectGetMidX"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double(ObjCRuntime.Export(ref Cache_CGRectGetMidX.Value, Native.Library, "CGRectGetMidX"), arg_rect, "CGRectGetMidX");
     private static class Cache_CGRectGetMaxX { internal static nint Value; }
     public static double CGRectGetMaxX(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double>) ObjCRuntime.Export(ref Cache_CGRectGetMaxX.Value, Native.Library, "CGRectGetMaxX"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double(ObjCRuntime.Export(ref Cache_CGRectGetMaxX.Value, Native.Library, "CGRectGetMaxX"), arg_rect, "CGRectGetMaxX");
     private static class Cache_CGRectGetMinY { internal static nint Value; }
     public static double CGRectGetMinY(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double>) ObjCRuntime.Export(ref Cache_CGRectGetMinY.Value, Native.Library, "CGRectGetMinY"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double(ObjCRuntime.Export(ref Cache_CGRectGetMinY.Value, Native.Library, "CGRectGetMinY"), arg_rect, "CGRectGetMinY");
     private static class Cache_CGRectGetMidY { internal static nint Value; }
     public static double CGRectGetMidY(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double>) ObjCRuntime.Export(ref Cache_CGRectGetMidY.Value, Native.Library, "CGRectGetMidY"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double(ObjCRuntime.Export(ref Cache_CGRectGetMidY.Value, Native.Library, "CGRectGetMidY"), arg_rect, "CGRectGetMidY");
     private static class Cache_CGRectGetMaxY { internal static nint Value; }
     public static double CGRectGetMaxY(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double>) ObjCRuntime.Export(ref Cache_CGRectGetMaxY.Value, Native.Library, "CGRectGetMaxY"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double(ObjCRuntime.Export(ref Cache_CGRectGetMaxY.Value, Native.Library, "CGRectGetMaxY"), arg_rect, "CGRectGetMaxY");
     private static class Cache_CGRectGetWidth { internal static nint Value; }
     public static double CGRectGetWidth(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double>) ObjCRuntime.Export(ref Cache_CGRectGetWidth.Value, Native.Library, "CGRectGetWidth"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double(ObjCRuntime.Export(ref Cache_CGRectGetWidth.Value, Native.Library, "CGRectGetWidth"), arg_rect, "CGRectGetWidth");
     private static class Cache_CGRectGetHeight { internal static nint Value; }
     public static double CGRectGetHeight(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double>) ObjCRuntime.Export(ref Cache_CGRectGetHeight.Value, Native.Library, "CGRectGetHeight"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double(ObjCRuntime.Export(ref Cache_CGRectGetHeight.Value, Native.Library, "CGRectGetHeight"), arg_rect, "CGRectGetHeight");
     private static class Cache_CGPointEqualToPoint { internal static nint Value; }
     public static bool CGPointEqualToPoint(CoreFoundation.CGPoint arg_point1, CoreFoundation.CGPoint arg_point2) =>
-        ((delegate* unmanaged<CoreFoundation.CGPoint, CoreFoundation.CGPoint, bool>) ObjCRuntime.Export(ref Cache_CGPointEqualToPoint.Value, Native.Library, "CGPointEqualToPoint"))(arg_point1, arg_point2);
+        PommeMetalDispatch.call_CoreFoundation_CGPoint_CoreFoundation_CGPoint_bool(ObjCRuntime.Export(ref Cache_CGPointEqualToPoint.Value, Native.Library, "CGPointEqualToPoint"), arg_point1, arg_point2, "CGPointEqualToPoint");
     private static class Cache_CGSizeEqualToSize { internal static nint Value; }
     public static bool CGSizeEqualToSize(CoreFoundation.CGSize arg_size1, CoreFoundation.CGSize arg_size2) =>
-        ((delegate* unmanaged<CoreFoundation.CGSize, CoreFoundation.CGSize, bool>) ObjCRuntime.Export(ref Cache_CGSizeEqualToSize.Value, Native.Library, "CGSizeEqualToSize"))(arg_size1, arg_size2);
+        PommeMetalDispatch.call_CoreFoundation_CGSize_CoreFoundation_CGSize_bool(ObjCRuntime.Export(ref Cache_CGSizeEqualToSize.Value, Native.Library, "CGSizeEqualToSize"), arg_size1, arg_size2, "CGSizeEqualToSize");
     private static class Cache_CGRectEqualToRect { internal static nint Value; }
     public static bool CGRectEqualToRect(CoreFoundation.CGRect arg_rect1, CoreFoundation.CGRect arg_rect2) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGRect, bool>) ObjCRuntime.Export(ref Cache_CGRectEqualToRect.Value, Native.Library, "CGRectEqualToRect"))(arg_rect1, arg_rect2);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGRect_bool(ObjCRuntime.Export(ref Cache_CGRectEqualToRect.Value, Native.Library, "CGRectEqualToRect"), arg_rect1, arg_rect2, "CGRectEqualToRect");
     private static class Cache_CGRectStandardize { internal static nint Value; }
     public static CoreFoundation.CGRect CGRectStandardize(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGRectStandardize.Value, Native.Library, "CGRectStandardize"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGRectStandardize.Value, Native.Library, "CGRectStandardize"), arg_rect, "CGRectStandardize");
     private static class Cache_CGRectIsEmpty { internal static nint Value; }
     public static bool CGRectIsEmpty(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, bool>) ObjCRuntime.Export(ref Cache_CGRectIsEmpty.Value, Native.Library, "CGRectIsEmpty"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_bool(ObjCRuntime.Export(ref Cache_CGRectIsEmpty.Value, Native.Library, "CGRectIsEmpty"), arg_rect, "CGRectIsEmpty");
     private static class Cache_CGRectIsNull { internal static nint Value; }
     public static bool CGRectIsNull(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, bool>) ObjCRuntime.Export(ref Cache_CGRectIsNull.Value, Native.Library, "CGRectIsNull"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_bool(ObjCRuntime.Export(ref Cache_CGRectIsNull.Value, Native.Library, "CGRectIsNull"), arg_rect, "CGRectIsNull");
     private static class Cache_CGRectIsInfinite { internal static nint Value; }
     public static bool CGRectIsInfinite(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, bool>) ObjCRuntime.Export(ref Cache_CGRectIsInfinite.Value, Native.Library, "CGRectIsInfinite"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_bool(ObjCRuntime.Export(ref Cache_CGRectIsInfinite.Value, Native.Library, "CGRectIsInfinite"), arg_rect, "CGRectIsInfinite");
     private static class Cache_CGRectInset { internal static nint Value; }
     public static CoreFoundation.CGRect CGRectInset(CoreFoundation.CGRect arg_rect, double arg_dx, double arg_dy) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double, double, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGRectInset.Value, Native.Library, "CGRectInset"))(arg_rect, arg_dx, arg_dy);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double_double_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGRectInset.Value, Native.Library, "CGRectInset"), arg_rect, arg_dx, arg_dy, "CGRectInset");
     private static class Cache_CGRectIntegral { internal static nint Value; }
     public static CoreFoundation.CGRect CGRectIntegral(CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGRectIntegral.Value, Native.Library, "CGRectIntegral"))(arg_rect);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGRectIntegral.Value, Native.Library, "CGRectIntegral"), arg_rect, "CGRectIntegral");
     private static class Cache_CGRectUnion { internal static nint Value; }
     public static CoreFoundation.CGRect CGRectUnion(CoreFoundation.CGRect arg_r1, CoreFoundation.CGRect arg_r2) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGRect, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGRectUnion.Value, Native.Library, "CGRectUnion"))(arg_r1, arg_r2);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGRect_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGRectUnion.Value, Native.Library, "CGRectUnion"), arg_r1, arg_r2, "CGRectUnion");
     private static class Cache_CGRectIntersection { internal static nint Value; }
     public static CoreFoundation.CGRect CGRectIntersection(CoreFoundation.CGRect arg_r1, CoreFoundation.CGRect arg_r2) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGRect, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGRectIntersection.Value, Native.Library, "CGRectIntersection"))(arg_r1, arg_r2);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGRect_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGRectIntersection.Value, Native.Library, "CGRectIntersection"), arg_r1, arg_r2, "CGRectIntersection");
     private static class Cache_CGRectOffset { internal static nint Value; }
     public static CoreFoundation.CGRect CGRectOffset(CoreFoundation.CGRect arg_rect, double arg_dx, double arg_dy) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double, double, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGRectOffset.Value, Native.Library, "CGRectOffset"))(arg_rect, arg_dx, arg_dy);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double_double_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGRectOffset.Value, Native.Library, "CGRectOffset"), arg_rect, arg_dx, arg_dy, "CGRectOffset");
     private static class Cache_CGRectDivide { internal static nint Value; }
     public static void CGRectDivide(CoreFoundation.CGRect arg_rect, CoreFoundation.CGRect* arg_slice, CoreFoundation.CGRect* arg_remainder, double arg_amount, CoreFoundation.CGRectEdge arg_edge) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGRect*, CoreFoundation.CGRect*, double, CoreFoundation.CGRectEdge, void>) ObjCRuntime.Export(ref Cache_CGRectDivide.Value, Native.Library, "CGRectDivide"))(arg_rect, arg_slice, arg_remainder, arg_amount, arg_edge);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_ptr_ptr_double_uint_void(ObjCRuntime.Export(ref Cache_CGRectDivide.Value, Native.Library, "CGRectDivide"), arg_rect, arg_slice, arg_remainder, arg_amount, (uint)arg_edge, "CGRectDivide");
     private static class Cache_CGRectContainsPoint { internal static nint Value; }
     public static bool CGRectContainsPoint(CoreFoundation.CGRect arg_rect, CoreFoundation.CGPoint arg_point) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGPoint, bool>) ObjCRuntime.Export(ref Cache_CGRectContainsPoint.Value, Native.Library, "CGRectContainsPoint"))(arg_rect, arg_point);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGPoint_bool(ObjCRuntime.Export(ref Cache_CGRectContainsPoint.Value, Native.Library, "CGRectContainsPoint"), arg_rect, arg_point, "CGRectContainsPoint");
     private static class Cache_CGRectContainsRect { internal static nint Value; }
     public static bool CGRectContainsRect(CoreFoundation.CGRect arg_rect1, CoreFoundation.CGRect arg_rect2) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGRect, bool>) ObjCRuntime.Export(ref Cache_CGRectContainsRect.Value, Native.Library, "CGRectContainsRect"))(arg_rect1, arg_rect2);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGRect_bool(ObjCRuntime.Export(ref Cache_CGRectContainsRect.Value, Native.Library, "CGRectContainsRect"), arg_rect1, arg_rect2, "CGRectContainsRect");
     private static class Cache_CGRectIntersectsRect { internal static nint Value; }
     public static bool CGRectIntersectsRect(CoreFoundation.CGRect arg_rect1, CoreFoundation.CGRect arg_rect2) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGRect, bool>) ObjCRuntime.Export(ref Cache_CGRectIntersectsRect.Value, Native.Library, "CGRectIntersectsRect"))(arg_rect1, arg_rect2);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGRect_bool(ObjCRuntime.Export(ref Cache_CGRectIntersectsRect.Value, Native.Library, "CGRectIntersectsRect"), arg_rect1, arg_rect2, "CGRectIntersectsRect");
     private static class Cache_CGPointCreateDictionaryRepresentation { internal static nint Value; }
     public static void* CGPointCreateDictionaryRepresentation(CoreFoundation.CGPoint arg_point) =>
-        ((delegate* unmanaged<CoreFoundation.CGPoint, void*>) ObjCRuntime.Export(ref Cache_CGPointCreateDictionaryRepresentation.Value, Native.Library, "CGPointCreateDictionaryRepresentation"))(arg_point);
+        PommeMetalDispatch.call_CoreFoundation_CGPoint_ptr(ObjCRuntime.Export(ref Cache_CGPointCreateDictionaryRepresentation.Value, Native.Library, "CGPointCreateDictionaryRepresentation"), arg_point, "CGPointCreateDictionaryRepresentation");
     private static class Cache_CGPointMakeWithDictionaryRepresentation { internal static nint Value; }
     public static bool CGPointMakeWithDictionaryRepresentation(void* arg_dict, CoreFoundation.CGPoint* arg_point) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint*, bool>) ObjCRuntime.Export(ref Cache_CGPointMakeWithDictionaryRepresentation.Value, Native.Library, "CGPointMakeWithDictionaryRepresentation"))(arg_dict, arg_point);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPointMakeWithDictionaryRepresentation.Value, Native.Library, "CGPointMakeWithDictionaryRepresentation"), arg_dict, arg_point, "CGPointMakeWithDictionaryRepresentation");
     private static class Cache_CGSizeCreateDictionaryRepresentation { internal static nint Value; }
     public static void* CGSizeCreateDictionaryRepresentation(CoreFoundation.CGSize arg_size) =>
-        ((delegate* unmanaged<CoreFoundation.CGSize, void*>) ObjCRuntime.Export(ref Cache_CGSizeCreateDictionaryRepresentation.Value, Native.Library, "CGSizeCreateDictionaryRepresentation"))(arg_size);
+        PommeMetalDispatch.call_CoreFoundation_CGSize_ptr(ObjCRuntime.Export(ref Cache_CGSizeCreateDictionaryRepresentation.Value, Native.Library, "CGSizeCreateDictionaryRepresentation"), arg_size, "CGSizeCreateDictionaryRepresentation");
     private static class Cache_CGSizeMakeWithDictionaryRepresentation { internal static nint Value; }
     public static bool CGSizeMakeWithDictionaryRepresentation(void* arg_dict, CoreFoundation.CGSize* arg_size) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize*, bool>) ObjCRuntime.Export(ref Cache_CGSizeMakeWithDictionaryRepresentation.Value, Native.Library, "CGSizeMakeWithDictionaryRepresentation"))(arg_dict, arg_size);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGSizeMakeWithDictionaryRepresentation.Value, Native.Library, "CGSizeMakeWithDictionaryRepresentation"), arg_dict, arg_size, "CGSizeMakeWithDictionaryRepresentation");
     private static class Cache_CGRectCreateDictionaryRepresentation { internal static nint Value; }
     public static void* CGRectCreateDictionaryRepresentation(CoreFoundation.CGRect arg0) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, void*>) ObjCRuntime.Export(ref Cache_CGRectCreateDictionaryRepresentation.Value, Native.Library, "CGRectCreateDictionaryRepresentation"))(arg0);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_ptr(ObjCRuntime.Export(ref Cache_CGRectCreateDictionaryRepresentation.Value, Native.Library, "CGRectCreateDictionaryRepresentation"), arg0, "CGRectCreateDictionaryRepresentation");
     private static class Cache_CGRectMakeWithDictionaryRepresentation { internal static nint Value; }
     public static bool CGRectMakeWithDictionaryRepresentation(void* arg_dict, CoreFoundation.CGRect* arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, bool>) ObjCRuntime.Export(ref Cache_CGRectMakeWithDictionaryRepresentation.Value, Native.Library, "CGRectMakeWithDictionaryRepresentation"))(arg_dict, arg_rect);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGRectMakeWithDictionaryRepresentation.Value, Native.Library, "CGRectMakeWithDictionaryRepresentation"), arg_dict, arg_rect, "CGRectMakeWithDictionaryRepresentation");
     private static class Cache_CGAffineTransformMake { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformMake(double arg_a, double arg_b, double arg_c, double arg_d, double arg_tx, double arg_ty) =>
-        ((delegate* unmanaged<double, double, double, double, double, double, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformMake.Value, Native.Library, "CGAffineTransformMake"))(arg_a, arg_b, arg_c, arg_d, arg_tx, arg_ty);
+        PommeMetalDispatch.call_double_double_double_double_double_double_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformMake.Value, Native.Library, "CGAffineTransformMake"), arg_a, arg_b, arg_c, arg_d, arg_tx, arg_ty, "CGAffineTransformMake");
     private static class Cache_CGAffineTransformMakeTranslation { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformMakeTranslation(double arg_tx, double arg_ty) =>
-        ((delegate* unmanaged<double, double, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformMakeTranslation.Value, Native.Library, "CGAffineTransformMakeTranslation"))(arg_tx, arg_ty);
+        PommeMetalDispatch.call_double_double_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformMakeTranslation.Value, Native.Library, "CGAffineTransformMakeTranslation"), arg_tx, arg_ty, "CGAffineTransformMakeTranslation");
     private static class Cache_CGAffineTransformMakeScale { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformMakeScale(double arg_sx, double arg_sy) =>
-        ((delegate* unmanaged<double, double, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformMakeScale.Value, Native.Library, "CGAffineTransformMakeScale"))(arg_sx, arg_sy);
+        PommeMetalDispatch.call_double_double_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformMakeScale.Value, Native.Library, "CGAffineTransformMakeScale"), arg_sx, arg_sy, "CGAffineTransformMakeScale");
     private static class Cache_CGAffineTransformMakeRotation { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformMakeRotation(double arg_angle) =>
-        ((delegate* unmanaged<double, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformMakeRotation.Value, Native.Library, "CGAffineTransformMakeRotation"))(arg_angle);
+        PommeMetalDispatch.call_double_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformMakeRotation.Value, Native.Library, "CGAffineTransformMakeRotation"), arg_angle, "CGAffineTransformMakeRotation");
     private static class Cache_CGAffineTransformIsIdentity { internal static nint Value; }
     public static bool CGAffineTransformIsIdentity(CoreFoundation.CGAffineTransform arg_t) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransform, bool>) ObjCRuntime.Export(ref Cache_CGAffineTransformIsIdentity.Value, Native.Library, "CGAffineTransformIsIdentity"))(arg_t);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransform_bool(ObjCRuntime.Export(ref Cache_CGAffineTransformIsIdentity.Value, Native.Library, "CGAffineTransformIsIdentity"), arg_t, "CGAffineTransformIsIdentity");
     private static class Cache_CGAffineTransformTranslate { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformTranslate(CoreFoundation.CGAffineTransform arg_t, double arg_tx, double arg_ty) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransform, double, double, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformTranslate.Value, Native.Library, "CGAffineTransformTranslate"))(arg_t, arg_tx, arg_ty);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransform_double_double_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformTranslate.Value, Native.Library, "CGAffineTransformTranslate"), arg_t, arg_tx, arg_ty, "CGAffineTransformTranslate");
     private static class Cache_CGAffineTransformScale { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformScale(CoreFoundation.CGAffineTransform arg_t, double arg_sx, double arg_sy) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransform, double, double, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformScale.Value, Native.Library, "CGAffineTransformScale"))(arg_t, arg_sx, arg_sy);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransform_double_double_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformScale.Value, Native.Library, "CGAffineTransformScale"), arg_t, arg_sx, arg_sy, "CGAffineTransformScale");
     private static class Cache_CGAffineTransformRotate { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformRotate(CoreFoundation.CGAffineTransform arg_t, double arg_angle) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransform, double, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformRotate.Value, Native.Library, "CGAffineTransformRotate"))(arg_t, arg_angle);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransform_double_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformRotate.Value, Native.Library, "CGAffineTransformRotate"), arg_t, arg_angle, "CGAffineTransformRotate");
     private static class Cache_CGAffineTransformInvert { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformInvert(CoreFoundation.CGAffineTransform arg_t) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransform, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformInvert.Value, Native.Library, "CGAffineTransformInvert"))(arg_t);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransform_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformInvert.Value, Native.Library, "CGAffineTransformInvert"), arg_t, "CGAffineTransformInvert");
     private static class Cache_CGAffineTransformConcat { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformConcat(CoreFoundation.CGAffineTransform arg_t1, CoreFoundation.CGAffineTransform arg_t2) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransform, CoreFoundation.CGAffineTransform, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformConcat.Value, Native.Library, "CGAffineTransformConcat"))(arg_t1, arg_t2);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransform_CoreFoundation_CGAffineTransform_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformConcat.Value, Native.Library, "CGAffineTransformConcat"), arg_t1, arg_t2, "CGAffineTransformConcat");
     private static class Cache_CGAffineTransformEqualToTransform { internal static nint Value; }
     public static bool CGAffineTransformEqualToTransform(CoreFoundation.CGAffineTransform arg_t1, CoreFoundation.CGAffineTransform arg_t2) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransform, CoreFoundation.CGAffineTransform, bool>) ObjCRuntime.Export(ref Cache_CGAffineTransformEqualToTransform.Value, Native.Library, "CGAffineTransformEqualToTransform"))(arg_t1, arg_t2);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransform_CoreFoundation_CGAffineTransform_bool(ObjCRuntime.Export(ref Cache_CGAffineTransformEqualToTransform.Value, Native.Library, "CGAffineTransformEqualToTransform"), arg_t1, arg_t2, "CGAffineTransformEqualToTransform");
     private static class Cache_CGPointApplyAffineTransform { internal static nint Value; }
     public static CoreFoundation.CGPoint CGPointApplyAffineTransform(CoreFoundation.CGPoint arg_point, CoreFoundation.CGAffineTransform arg_t) =>
-        ((delegate* unmanaged<CoreFoundation.CGPoint, CoreFoundation.CGAffineTransform, CoreFoundation.CGPoint>) ObjCRuntime.Export(ref Cache_CGPointApplyAffineTransform.Value, Native.Library, "CGPointApplyAffineTransform"))(arg_point, arg_t);
+        PommeMetalDispatch.call_CoreFoundation_CGPoint_CoreFoundation_CGAffineTransform_CoreFoundation_CGPoint(ObjCRuntime.Export(ref Cache_CGPointApplyAffineTransform.Value, Native.Library, "CGPointApplyAffineTransform"), arg_point, arg_t, "CGPointApplyAffineTransform");
     private static class Cache_CGSizeApplyAffineTransform { internal static nint Value; }
     public static CoreFoundation.CGSize CGSizeApplyAffineTransform(CoreFoundation.CGSize arg_size, CoreFoundation.CGAffineTransform arg_t) =>
-        ((delegate* unmanaged<CoreFoundation.CGSize, CoreFoundation.CGAffineTransform, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_CGSizeApplyAffineTransform.Value, Native.Library, "CGSizeApplyAffineTransform"))(arg_size, arg_t);
+        PommeMetalDispatch.call_CoreFoundation_CGSize_CoreFoundation_CGAffineTransform_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CGSizeApplyAffineTransform.Value, Native.Library, "CGSizeApplyAffineTransform"), arg_size, arg_t, "CGSizeApplyAffineTransform");
     private static class Cache_CGRectApplyAffineTransform { internal static nint Value; }
     public static CoreFoundation.CGRect CGRectApplyAffineTransform(CoreFoundation.CGRect arg_rect, CoreFoundation.CGAffineTransform arg_t) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGAffineTransform, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGRectApplyAffineTransform.Value, Native.Library, "CGRectApplyAffineTransform"))(arg_rect, arg_t);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_CoreFoundation_CGAffineTransform_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGRectApplyAffineTransform.Value, Native.Library, "CGRectApplyAffineTransform"), arg_rect, arg_t, "CGRectApplyAffineTransform");
     private static class Cache_CGAffineTransformDecompose { internal static nint Value; }
     public static CoreFoundation.CGAffineTransformComponents CGAffineTransformDecompose(CoreFoundation.CGAffineTransform arg_transform) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransform, CoreFoundation.CGAffineTransformComponents>) ObjCRuntime.Export(ref Cache_CGAffineTransformDecompose.Value, Native.Library, "CGAffineTransformDecompose"))(arg_transform);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransform_CoreFoundation_CGAffineTransformComponents(ObjCRuntime.Export(ref Cache_CGAffineTransformDecompose.Value, Native.Library, "CGAffineTransformDecompose"), arg_transform, "CGAffineTransformDecompose");
     private static class Cache_CGAffineTransformMakeWithComponents { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGAffineTransformMakeWithComponents(CoreFoundation.CGAffineTransformComponents arg_components) =>
-        ((delegate* unmanaged<CoreFoundation.CGAffineTransformComponents, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGAffineTransformMakeWithComponents.Value, Native.Library, "CGAffineTransformMakeWithComponents"))(arg_components);
+        PommeMetalDispatch.call_CoreFoundation_CGAffineTransformComponents_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGAffineTransformMakeWithComponents.Value, Native.Library, "CGAffineTransformMakeWithComponents"), arg_components, "CGAffineTransformMakeWithComponents");
     private static class Cache_CGDataProviderGetTypeID { internal static nint Value; }
     public static ulong CGDataProviderGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGDataProviderGetTypeID.Value, Native.Library, "CGDataProviderGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGDataProviderGetTypeID.Value, Native.Library, "CGDataProviderGetTypeID"), "CGDataProviderGetTypeID");
     private static class Cache_CGDataProviderCreateSequential { internal static nint Value; }
     public static void* CGDataProviderCreateSequential(void* arg_info, CoreGraphics.CGDataProviderSequentialCallbacks* arg_callbacks) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGDataProviderSequentialCallbacks*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderCreateSequential.Value, Native.Library, "CGDataProviderCreateSequential"))(arg_info, arg_callbacks);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderCreateSequential.Value, Native.Library, "CGDataProviderCreateSequential"), arg_info, arg_callbacks, "CGDataProviderCreateSequential");
     private static class Cache_CGDataProviderCreateDirect { internal static nint Value; }
     public static void* CGDataProviderCreateDirect(void* arg_info, long arg_size, CoreGraphics.CGDataProviderDirectCallbacks* arg_callbacks) =>
-        ((delegate* unmanaged<void*, long, CoreGraphics.CGDataProviderDirectCallbacks*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderCreateDirect.Value, Native.Library, "CGDataProviderCreateDirect"))(arg_info, arg_size, arg_callbacks);
+        PommeMetalDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderCreateDirect.Value, Native.Library, "CGDataProviderCreateDirect"), arg_info, arg_size, arg_callbacks, "CGDataProviderCreateDirect");
     private static class Cache_CGDataProviderCreateWithData { internal static nint Value; }
     public static void* CGDataProviderCreateWithData(void* arg_info, void* arg_data, nuint arg_size, void* arg_releaseData) =>
-        ((delegate* unmanaged<void*, void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderCreateWithData.Value, Native.Library, "CGDataProviderCreateWithData"))(arg_info, arg_data, arg_size, arg_releaseData);
+        PommeMetalDispatch.call_ptr_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderCreateWithData.Value, Native.Library, "CGDataProviderCreateWithData"), arg_info, arg_data, arg_size, arg_releaseData, "CGDataProviderCreateWithData");
     private static class Cache_CGDataProviderCreateWithCFData { internal static nint Value; }
     public static void* CGDataProviderCreateWithCFData(void* arg_data) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderCreateWithCFData.Value, Native.Library, "CGDataProviderCreateWithCFData"))(arg_data);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderCreateWithCFData.Value, Native.Library, "CGDataProviderCreateWithCFData"), arg_data, "CGDataProviderCreateWithCFData");
     private static class Cache_CGDataProviderCreateWithURL { internal static nint Value; }
     public static void* CGDataProviderCreateWithURL(void* arg_url) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderCreateWithURL.Value, Native.Library, "CGDataProviderCreateWithURL"))(arg_url);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderCreateWithURL.Value, Native.Library, "CGDataProviderCreateWithURL"), arg_url, "CGDataProviderCreateWithURL");
     private static class Cache_CGDataProviderCreateWithFilename { internal static nint Value; }
     public static void* CGDataProviderCreateWithFilename(sbyte* arg_filename) =>
-        ((delegate* unmanaged<sbyte*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderCreateWithFilename.Value, Native.Library, "CGDataProviderCreateWithFilename"))(arg_filename);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderCreateWithFilename.Value, Native.Library, "CGDataProviderCreateWithFilename"), arg_filename, "CGDataProviderCreateWithFilename");
     private static class Cache_CGDataProviderRetain { internal static nint Value; }
     public static void* CGDataProviderRetain(void* arg_provider) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderRetain.Value, Native.Library, "CGDataProviderRetain"))(arg_provider);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderRetain.Value, Native.Library, "CGDataProviderRetain"), arg_provider, "CGDataProviderRetain");
     private static class Cache_CGDataProviderRelease { internal static nint Value; }
     public static void CGDataProviderRelease(void* arg_provider) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGDataProviderRelease.Value, Native.Library, "CGDataProviderRelease"))(arg_provider);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGDataProviderRelease.Value, Native.Library, "CGDataProviderRelease"), arg_provider, "CGDataProviderRelease");
     private static class Cache_CGDataProviderCopyData { internal static nint Value; }
     public static void* CGDataProviderCopyData(void* arg_provider) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderCopyData.Value, Native.Library, "CGDataProviderCopyData"))(arg_provider);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderCopyData.Value, Native.Library, "CGDataProviderCopyData"), arg_provider, "CGDataProviderCopyData");
     private static class Cache_CGDataProviderGetInfo { internal static nint Value; }
     public static void* CGDataProviderGetInfo(void* arg_provider) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDataProviderGetInfo.Value, Native.Library, "CGDataProviderGetInfo"))(arg_provider);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataProviderGetInfo.Value, Native.Library, "CGDataProviderGetInfo"), arg_provider, "CGDataProviderGetInfo");
     private static class Cache_CGColorSpaceCreateDeviceGray { internal static nint Value; }
     public static void* CGColorSpaceCreateDeviceGray() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateDeviceGray.Value, Native.Library, "CGColorSpaceCreateDeviceGray"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateDeviceGray.Value, Native.Library, "CGColorSpaceCreateDeviceGray"), "CGColorSpaceCreateDeviceGray");
     private static class Cache_CGColorSpaceCreateDeviceRGB { internal static nint Value; }
     public static void* CGColorSpaceCreateDeviceRGB() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateDeviceRGB.Value, Native.Library, "CGColorSpaceCreateDeviceRGB"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateDeviceRGB.Value, Native.Library, "CGColorSpaceCreateDeviceRGB"), "CGColorSpaceCreateDeviceRGB");
     private static class Cache_CGColorSpaceCreateDeviceCMYK { internal static nint Value; }
     public static void* CGColorSpaceCreateDeviceCMYK() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateDeviceCMYK.Value, Native.Library, "CGColorSpaceCreateDeviceCMYK"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateDeviceCMYK.Value, Native.Library, "CGColorSpaceCreateDeviceCMYK"), "CGColorSpaceCreateDeviceCMYK");
     private static class Cache_CGColorSpaceCreateCalibratedGray { internal static nint Value; }
     public static void* CGColorSpaceCreateCalibratedGray(double* arg_whitePoint, double* arg_blackPoint, double arg_gamma) =>
-        ((delegate* unmanaged<double*, double*, double, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateCalibratedGray.Value, Native.Library, "CGColorSpaceCreateCalibratedGray"))(arg_whitePoint, arg_blackPoint, arg_gamma);
+        PommeMetalDispatch.call_ptr_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateCalibratedGray.Value, Native.Library, "CGColorSpaceCreateCalibratedGray"), arg_whitePoint, arg_blackPoint, arg_gamma, "CGColorSpaceCreateCalibratedGray");
     private static class Cache_CGColorSpaceCreateCalibratedRGB { internal static nint Value; }
     public static void* CGColorSpaceCreateCalibratedRGB(double* arg_whitePoint, double* arg_blackPoint, double* arg_gamma, double* arg_matrix) =>
-        ((delegate* unmanaged<double*, double*, double*, double*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateCalibratedRGB.Value, Native.Library, "CGColorSpaceCreateCalibratedRGB"))(arg_whitePoint, arg_blackPoint, arg_gamma, arg_matrix);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateCalibratedRGB.Value, Native.Library, "CGColorSpaceCreateCalibratedRGB"), arg_whitePoint, arg_blackPoint, arg_gamma, arg_matrix, "CGColorSpaceCreateCalibratedRGB");
     private static class Cache_CGColorSpaceCreateLab { internal static nint Value; }
     public static void* CGColorSpaceCreateLab(double* arg_whitePoint, double* arg_blackPoint, double* arg_range) =>
-        ((delegate* unmanaged<double*, double*, double*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateLab.Value, Native.Library, "CGColorSpaceCreateLab"))(arg_whitePoint, arg_blackPoint, arg_range);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateLab.Value, Native.Library, "CGColorSpaceCreateLab"), arg_whitePoint, arg_blackPoint, arg_range, "CGColorSpaceCreateLab");
     private static class Cache_CGColorSpaceCreateWithICCData { internal static nint Value; }
     public static void* CGColorSpaceCreateWithICCData(void* arg_data) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithICCData.Value, Native.Library, "CGColorSpaceCreateWithICCData"))(arg_data);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithICCData.Value, Native.Library, "CGColorSpaceCreateWithICCData"), arg_data, "CGColorSpaceCreateWithICCData");
     private static class Cache_CGColorSpaceCreateICCBased { internal static nint Value; }
     public static void* CGColorSpaceCreateICCBased(nuint arg_nComponents, double* arg_range, void* arg_profile, void* arg_alternate) =>
-        ((delegate* unmanaged<nuint, double*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateICCBased.Value, Native.Library, "CGColorSpaceCreateICCBased"))(arg_nComponents, arg_range, arg_profile, arg_alternate);
+        PommeMetalDispatch.call_nuint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateICCBased.Value, Native.Library, "CGColorSpaceCreateICCBased"), arg_nComponents, arg_range, arg_profile, arg_alternate, "CGColorSpaceCreateICCBased");
     private static class Cache_CGColorSpaceCreateIndexed { internal static nint Value; }
     public static void* CGColorSpaceCreateIndexed(void* arg_baseSpace, nuint arg_lastIndex, byte* arg_colorTable) =>
-        ((delegate* unmanaged<void*, nuint, byte*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateIndexed.Value, Native.Library, "CGColorSpaceCreateIndexed"))(arg_baseSpace, arg_lastIndex, arg_colorTable);
+        PommeMetalDispatch.call_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateIndexed.Value, Native.Library, "CGColorSpaceCreateIndexed"), arg_baseSpace, arg_lastIndex, arg_colorTable, "CGColorSpaceCreateIndexed");
     private static class Cache_CGColorSpaceCreatePattern { internal static nint Value; }
     public static void* CGColorSpaceCreatePattern(void* arg_baseSpace) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreatePattern.Value, Native.Library, "CGColorSpaceCreatePattern"))(arg_baseSpace);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreatePattern.Value, Native.Library, "CGColorSpaceCreatePattern"), arg_baseSpace, "CGColorSpaceCreatePattern");
     private static class Cache_CGColorSpaceCreateWithColorSyncProfile { internal static nint Value; }
     public static void* CGColorSpaceCreateWithColorSyncProfile(void* arg0, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithColorSyncProfile.Value, Native.Library, "CGColorSpaceCreateWithColorSyncProfile"))(arg0, arg_options);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithColorSyncProfile.Value, Native.Library, "CGColorSpaceCreateWithColorSyncProfile"), arg0, arg_options, "CGColorSpaceCreateWithColorSyncProfile");
     private static class Cache_CGColorSpaceCreateWithName { internal static nint Value; }
     public static void* CGColorSpaceCreateWithName(void* arg_name) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithName.Value, Native.Library, "CGColorSpaceCreateWithName"))(arg_name);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithName.Value, Native.Library, "CGColorSpaceCreateWithName"), arg_name, "CGColorSpaceCreateWithName");
     private static class Cache_CGColorSpaceRetain { internal static nint Value; }
     public static void* CGColorSpaceRetain(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceRetain.Value, Native.Library, "CGColorSpaceRetain"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceRetain.Value, Native.Library, "CGColorSpaceRetain"), arg_space, "CGColorSpaceRetain");
     private static class Cache_CGColorSpaceRelease { internal static nint Value; }
     public static void CGColorSpaceRelease(void* arg_space) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGColorSpaceRelease.Value, Native.Library, "CGColorSpaceRelease"))(arg_space);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGColorSpaceRelease.Value, Native.Library, "CGColorSpaceRelease"), arg_space, "CGColorSpaceRelease");
     private static class Cache_CGColorSpaceGetName { internal static nint Value; }
     public static void* CGColorSpaceGetName(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceGetName.Value, Native.Library, "CGColorSpaceGetName"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceGetName.Value, Native.Library, "CGColorSpaceGetName"), arg_space, "CGColorSpaceGetName");
     private static class Cache_CGColorSpaceCopyName { internal static nint Value; }
     public static void* CGColorSpaceCopyName(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCopyName.Value, Native.Library, "CGColorSpaceCopyName"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCopyName.Value, Native.Library, "CGColorSpaceCopyName"), arg_space, "CGColorSpaceCopyName");
     private static class Cache_CGColorSpaceGetTypeID { internal static nint Value; }
     public static ulong CGColorSpaceGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGColorSpaceGetTypeID.Value, Native.Library, "CGColorSpaceGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGColorSpaceGetTypeID.Value, Native.Library, "CGColorSpaceGetTypeID"), "CGColorSpaceGetTypeID");
     private static class Cache_CGColorSpaceGetNumberOfComponents { internal static nint Value; }
     public static nuint CGColorSpaceGetNumberOfComponents(void* arg_space) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGColorSpaceGetNumberOfComponents.Value, Native.Library, "CGColorSpaceGetNumberOfComponents"))(arg_space);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGColorSpaceGetNumberOfComponents.Value, Native.Library, "CGColorSpaceGetNumberOfComponents"), arg_space, "CGColorSpaceGetNumberOfComponents");
     private static class Cache_CGColorSpaceGetModel { internal static nint Value; }
     public static CoreGraphics.CGColorSpaceModel CGColorSpaceGetModel(void* arg_space) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGColorSpaceModel>) ObjCRuntime.Export(ref Cache_CGColorSpaceGetModel.Value, Native.Library, "CGColorSpaceGetModel"))(arg_space);
+        (CoreGraphics.CGColorSpaceModel)PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGColorSpaceGetModel.Value, Native.Library, "CGColorSpaceGetModel"), arg_space, "CGColorSpaceGetModel");
     private static class Cache_CGColorSpaceGetBaseColorSpace { internal static nint Value; }
     public static void* CGColorSpaceGetBaseColorSpace(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceGetBaseColorSpace.Value, Native.Library, "CGColorSpaceGetBaseColorSpace"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceGetBaseColorSpace.Value, Native.Library, "CGColorSpaceGetBaseColorSpace"), arg_space, "CGColorSpaceGetBaseColorSpace");
     private static class Cache_CGColorSpaceCopyBaseColorSpace { internal static nint Value; }
     public static void* CGColorSpaceCopyBaseColorSpace(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCopyBaseColorSpace.Value, Native.Library, "CGColorSpaceCopyBaseColorSpace"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCopyBaseColorSpace.Value, Native.Library, "CGColorSpaceCopyBaseColorSpace"), arg_space, "CGColorSpaceCopyBaseColorSpace");
     private static class Cache_CGColorSpaceGetColorTableCount { internal static nint Value; }
     public static nuint CGColorSpaceGetColorTableCount(void* arg_space) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGColorSpaceGetColorTableCount.Value, Native.Library, "CGColorSpaceGetColorTableCount"))(arg_space);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGColorSpaceGetColorTableCount.Value, Native.Library, "CGColorSpaceGetColorTableCount"), arg_space, "CGColorSpaceGetColorTableCount");
     private static class Cache_CGColorSpaceGetColorTable { internal static nint Value; }
     public static void CGColorSpaceGetColorTable(void* arg_space, byte* arg_table) =>
-        ((delegate* unmanaged<void*, byte*, void>) ObjCRuntime.Export(ref Cache_CGColorSpaceGetColorTable.Value, Native.Library, "CGColorSpaceGetColorTable"))(arg_space, arg_table);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGColorSpaceGetColorTable.Value, Native.Library, "CGColorSpaceGetColorTable"), arg_space, arg_table, "CGColorSpaceGetColorTable");
     private static class Cache_CGColorSpaceCopyICCData { internal static nint Value; }
     public static void* CGColorSpaceCopyICCData(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCopyICCData.Value, Native.Library, "CGColorSpaceCopyICCData"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCopyICCData.Value, Native.Library, "CGColorSpaceCopyICCData"), arg_space, "CGColorSpaceCopyICCData");
     private static class Cache_CGColorSpaceIsWideGamutRGB { internal static nint Value; }
     public static bool CGColorSpaceIsWideGamutRGB(void* arg0) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGColorSpaceIsWideGamutRGB.Value, Native.Library, "CGColorSpaceIsWideGamutRGB"))(arg0);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorSpaceIsWideGamutRGB.Value, Native.Library, "CGColorSpaceIsWideGamutRGB"), arg0, "CGColorSpaceIsWideGamutRGB");
     private static class Cache_CGColorSpaceIsHDR { internal static nint Value; }
     public static bool CGColorSpaceIsHDR(void* arg0) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGColorSpaceIsHDR.Value, Native.Library, "CGColorSpaceIsHDR"))(arg0);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorSpaceIsHDR.Value, Native.Library, "CGColorSpaceIsHDR"), arg0, "CGColorSpaceIsHDR");
     private static class Cache_CGColorSpaceUsesITUR_2100TF { internal static nint Value; }
     public static bool CGColorSpaceUsesITUR_2100TF(void* arg0) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGColorSpaceUsesITUR_2100TF.Value, Native.Library, "CGColorSpaceUsesITUR_2100TF"))(arg0);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorSpaceUsesITUR_2100TF.Value, Native.Library, "CGColorSpaceUsesITUR_2100TF"), arg0, "CGColorSpaceUsesITUR_2100TF");
     private static class Cache_CGColorSpaceIsPQBased { internal static nint Value; }
     public static bool CGColorSpaceIsPQBased(void* arg_s) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGColorSpaceIsPQBased.Value, Native.Library, "CGColorSpaceIsPQBased"))(arg_s);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorSpaceIsPQBased.Value, Native.Library, "CGColorSpaceIsPQBased"), arg_s, "CGColorSpaceIsPQBased");
     private static class Cache_CGColorSpaceIsHLGBased { internal static nint Value; }
     public static bool CGColorSpaceIsHLGBased(void* arg_s) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGColorSpaceIsHLGBased.Value, Native.Library, "CGColorSpaceIsHLGBased"))(arg_s);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorSpaceIsHLGBased.Value, Native.Library, "CGColorSpaceIsHLGBased"), arg_s, "CGColorSpaceIsHLGBased");
     private static class Cache_CGColorSpaceSupportsOutput { internal static nint Value; }
     public static bool CGColorSpaceSupportsOutput(void* arg_space) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGColorSpaceSupportsOutput.Value, Native.Library, "CGColorSpaceSupportsOutput"))(arg_space);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorSpaceSupportsOutput.Value, Native.Library, "CGColorSpaceSupportsOutput"), arg_space, "CGColorSpaceSupportsOutput");
     private static class Cache_CGColorSpaceCopyPropertyList { internal static nint Value; }
     public static void* CGColorSpaceCopyPropertyList(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCopyPropertyList.Value, Native.Library, "CGColorSpaceCopyPropertyList"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCopyPropertyList.Value, Native.Library, "CGColorSpaceCopyPropertyList"), arg_space, "CGColorSpaceCopyPropertyList");
     private static class Cache_CGColorSpaceCreateWithPropertyList { internal static nint Value; }
     public static void* CGColorSpaceCreateWithPropertyList(void* arg_plist) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithPropertyList.Value, Native.Library, "CGColorSpaceCreateWithPropertyList"))(arg_plist);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithPropertyList.Value, Native.Library, "CGColorSpaceCreateWithPropertyList"), arg_plist, "CGColorSpaceCreateWithPropertyList");
     private static class Cache_CGColorSpaceUsesExtendedRange { internal static nint Value; }
     public static bool CGColorSpaceUsesExtendedRange(void* arg_space) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGColorSpaceUsesExtendedRange.Value, Native.Library, "CGColorSpaceUsesExtendedRange"))(arg_space);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorSpaceUsesExtendedRange.Value, Native.Library, "CGColorSpaceUsesExtendedRange"), arg_space, "CGColorSpaceUsesExtendedRange");
     private static class Cache_CGColorSpaceCreateLinearized { internal static nint Value; }
     public static void* CGColorSpaceCreateLinearized(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateLinearized.Value, Native.Library, "CGColorSpaceCreateLinearized"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateLinearized.Value, Native.Library, "CGColorSpaceCreateLinearized"), arg_space, "CGColorSpaceCreateLinearized");
     private static class Cache_CGColorSpaceCreateExtended { internal static nint Value; }
     public static void* CGColorSpaceCreateExtended(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateExtended.Value, Native.Library, "CGColorSpaceCreateExtended"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateExtended.Value, Native.Library, "CGColorSpaceCreateExtended"), arg_space, "CGColorSpaceCreateExtended");
     private static class Cache_CGColorSpaceCreateExtendedLinearized { internal static nint Value; }
     public static void* CGColorSpaceCreateExtendedLinearized(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateExtendedLinearized.Value, Native.Library, "CGColorSpaceCreateExtendedLinearized"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateExtendedLinearized.Value, Native.Library, "CGColorSpaceCreateExtendedLinearized"), arg_space, "CGColorSpaceCreateExtendedLinearized");
     private static class Cache_CGColorSpaceCreateCopyWithStandardRange { internal static nint Value; }
     public static void* CGColorSpaceCreateCopyWithStandardRange(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateCopyWithStandardRange.Value, Native.Library, "CGColorSpaceCreateCopyWithStandardRange"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateCopyWithStandardRange.Value, Native.Library, "CGColorSpaceCreateCopyWithStandardRange"), arg_space, "CGColorSpaceCreateCopyWithStandardRange");
     private static class Cache_CGColorSpaceCreateWithICCProfile { internal static nint Value; }
     public static void* CGColorSpaceCreateWithICCProfile(void* arg_data) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithICCProfile.Value, Native.Library, "CGColorSpaceCreateWithICCProfile"))(arg_data);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithICCProfile.Value, Native.Library, "CGColorSpaceCreateWithICCProfile"), arg_data, "CGColorSpaceCreateWithICCProfile");
     private static class Cache_CGColorSpaceCopyICCProfile { internal static nint Value; }
     public static void* CGColorSpaceCopyICCProfile(void* arg_space) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCopyICCProfile.Value, Native.Library, "CGColorSpaceCopyICCProfile"))(arg_space);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCopyICCProfile.Value, Native.Library, "CGColorSpaceCopyICCProfile"), arg_space, "CGColorSpaceCopyICCProfile");
     private static class Cache_CGColorSpaceCreateWithPlatformColorSpace { internal static nint Value; }
     public static void* CGColorSpaceCreateWithPlatformColorSpace(void* arg_ref) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithPlatformColorSpace.Value, Native.Library, "CGColorSpaceCreateWithPlatformColorSpace"))(arg_ref);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceCreateWithPlatformColorSpace.Value, Native.Library, "CGColorSpaceCreateWithPlatformColorSpace"), arg_ref, "CGColorSpaceCreateWithPlatformColorSpace");
     private static class Cache_CGPatternGetTypeID { internal static nint Value; }
     public static ulong CGPatternGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGPatternGetTypeID.Value, Native.Library, "CGPatternGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGPatternGetTypeID.Value, Native.Library, "CGPatternGetTypeID"), "CGPatternGetTypeID");
     private static class Cache_CGPatternCreate { internal static nint Value; }
     public static void* CGPatternCreate(void* arg_info, CoreFoundation.CGRect arg_bounds, CoreFoundation.CGAffineTransform arg_matrix, double arg_xStep, double arg_yStep, CoreGraphics.CGPatternTiling arg_tiling, bool arg_isColored, CoreGraphics.CGPatternCallbacks* arg_callbacks) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, CoreFoundation.CGAffineTransform, double, double, CoreGraphics.CGPatternTiling, bool, CoreGraphics.CGPatternCallbacks*, void*>) ObjCRuntime.Export(ref Cache_CGPatternCreate.Value, Native.Library, "CGPatternCreate"))(arg_info, arg_bounds, arg_matrix, arg_xStep, arg_yStep, arg_tiling, arg_isColored, arg_callbacks);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_CoreFoundation_CGAffineTransform_double_double_int_bool_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPatternCreate.Value, Native.Library, "CGPatternCreate"), arg_info, arg_bounds, arg_matrix, arg_xStep, arg_yStep, (int)arg_tiling, arg_isColored, arg_callbacks, "CGPatternCreate");
     private static class Cache_CGPatternRetain { internal static nint Value; }
     public static void* CGPatternRetain(void* arg_pattern) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPatternRetain.Value, Native.Library, "CGPatternRetain"))(arg_pattern);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPatternRetain.Value, Native.Library, "CGPatternRetain"), arg_pattern, "CGPatternRetain");
     private static class Cache_CGPatternRelease { internal static nint Value; }
     public static void CGPatternRelease(void* arg_pattern) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPatternRelease.Value, Native.Library, "CGPatternRelease"))(arg_pattern);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPatternRelease.Value, Native.Library, "CGPatternRelease"), arg_pattern, "CGPatternRelease");
     private static class Cache_CGColorCreate { internal static nint Value; }
     public static void* CGColorCreate(void* arg_space, double* arg_components) =>
-        ((delegate* unmanaged<void*, double*, void*>) ObjCRuntime.Export(ref Cache_CGColorCreate.Value, Native.Library, "CGColorCreate"))(arg_space, arg_components);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorCreate.Value, Native.Library, "CGColorCreate"), arg_space, arg_components, "CGColorCreate");
     private static class Cache_CGColorCreateGenericGray { internal static nint Value; }
     public static void* CGColorCreateGenericGray(double arg_gray, double arg_alpha) =>
-        ((delegate* unmanaged<double, double, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateGenericGray.Value, Native.Library, "CGColorCreateGenericGray"))(arg_gray, arg_alpha);
+        PommeMetalDispatch.call_double_double_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateGenericGray.Value, Native.Library, "CGColorCreateGenericGray"), arg_gray, arg_alpha, "CGColorCreateGenericGray");
     private static class Cache_CGColorCreateGenericRGB { internal static nint Value; }
     public static void* CGColorCreateGenericRGB(double arg_red, double arg_green, double arg_blue, double arg_alpha) =>
-        ((delegate* unmanaged<double, double, double, double, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateGenericRGB.Value, Native.Library, "CGColorCreateGenericRGB"))(arg_red, arg_green, arg_blue, arg_alpha);
+        PommeMetalDispatch.call_double_double_double_double_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateGenericRGB.Value, Native.Library, "CGColorCreateGenericRGB"), arg_red, arg_green, arg_blue, arg_alpha, "CGColorCreateGenericRGB");
     private static class Cache_CGColorCreateGenericCMYK { internal static nint Value; }
     public static void* CGColorCreateGenericCMYK(double arg_cyan, double arg_magenta, double arg_yellow, double arg_black, double arg_alpha) =>
-        ((delegate* unmanaged<double, double, double, double, double, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateGenericCMYK.Value, Native.Library, "CGColorCreateGenericCMYK"))(arg_cyan, arg_magenta, arg_yellow, arg_black, arg_alpha);
+        PommeMetalDispatch.call_double_double_double_double_double_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateGenericCMYK.Value, Native.Library, "CGColorCreateGenericCMYK"), arg_cyan, arg_magenta, arg_yellow, arg_black, arg_alpha, "CGColorCreateGenericCMYK");
     private static class Cache_CGColorCreateGenericGrayGamma2_2 { internal static nint Value; }
     public static void* CGColorCreateGenericGrayGamma2_2(double arg_gray, double arg_alpha) =>
-        ((delegate* unmanaged<double, double, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateGenericGrayGamma2_2.Value, Native.Library, "CGColorCreateGenericGrayGamma2_2"))(arg_gray, arg_alpha);
+        PommeMetalDispatch.call_double_double_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateGenericGrayGamma2_2.Value, Native.Library, "CGColorCreateGenericGrayGamma2_2"), arg_gray, arg_alpha, "CGColorCreateGenericGrayGamma2_2");
     private static class Cache_CGColorCreateSRGB { internal static nint Value; }
     public static void* CGColorCreateSRGB(double arg_red, double arg_green, double arg_blue, double arg_alpha) =>
-        ((delegate* unmanaged<double, double, double, double, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateSRGB.Value, Native.Library, "CGColorCreateSRGB"))(arg_red, arg_green, arg_blue, arg_alpha);
+        PommeMetalDispatch.call_double_double_double_double_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateSRGB.Value, Native.Library, "CGColorCreateSRGB"), arg_red, arg_green, arg_blue, arg_alpha, "CGColorCreateSRGB");
     private static class Cache_CGColorCreateWithContentHeadroom { internal static nint Value; }
     public static void* CGColorCreateWithContentHeadroom(float arg_headroom, void* arg_space, double arg_red, double arg_green, double arg_blue, double arg_alpha) =>
-        ((delegate* unmanaged<float, void*, double, double, double, double, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateWithContentHeadroom.Value, Native.Library, "CGColorCreateWithContentHeadroom"))(arg_headroom, arg_space, arg_red, arg_green, arg_blue, arg_alpha);
+        PommeMetalDispatch.call_float_ptr_double_double_double_double_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateWithContentHeadroom.Value, Native.Library, "CGColorCreateWithContentHeadroom"), arg_headroom, arg_space, arg_red, arg_green, arg_blue, arg_alpha, "CGColorCreateWithContentHeadroom");
     private static class Cache_CGColorGetContentHeadroom { internal static nint Value; }
     public static float CGColorGetContentHeadroom(void* arg_color) =>
-        ((delegate* unmanaged<void*, float>) ObjCRuntime.Export(ref Cache_CGColorGetContentHeadroom.Value, Native.Library, "CGColorGetContentHeadroom"))(arg_color);
+        PommeMetalDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_CGColorGetContentHeadroom.Value, Native.Library, "CGColorGetContentHeadroom"), arg_color, "CGColorGetContentHeadroom");
     private static class Cache_CGColorGetConstantColor { internal static nint Value; }
     public static void* CGColorGetConstantColor(void* arg_colorName) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorGetConstantColor.Value, Native.Library, "CGColorGetConstantColor"))(arg_colorName);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorGetConstantColor.Value, Native.Library, "CGColorGetConstantColor"), arg_colorName, "CGColorGetConstantColor");
     private static class Cache_CGColorCreateWithPattern { internal static nint Value; }
     public static void* CGColorCreateWithPattern(void* arg_space, void* arg_pattern, double* arg_components) =>
-        ((delegate* unmanaged<void*, void*, double*, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateWithPattern.Value, Native.Library, "CGColorCreateWithPattern"))(arg_space, arg_pattern, arg_components);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateWithPattern.Value, Native.Library, "CGColorCreateWithPattern"), arg_space, arg_pattern, arg_components, "CGColorCreateWithPattern");
     private static class Cache_CGColorCreateCopy { internal static nint Value; }
     public static void* CGColorCreateCopy(void* arg_color) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateCopy.Value, Native.Library, "CGColorCreateCopy"))(arg_color);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateCopy.Value, Native.Library, "CGColorCreateCopy"), arg_color, "CGColorCreateCopy");
     private static class Cache_CGColorCreateCopyWithAlpha { internal static nint Value; }
     public static void* CGColorCreateCopyWithAlpha(void* arg_color, double arg_alpha) =>
-        ((delegate* unmanaged<void*, double, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateCopyWithAlpha.Value, Native.Library, "CGColorCreateCopyWithAlpha"))(arg_color, arg_alpha);
+        PommeMetalDispatch.call_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateCopyWithAlpha.Value, Native.Library, "CGColorCreateCopyWithAlpha"), arg_color, arg_alpha, "CGColorCreateCopyWithAlpha");
     private static class Cache_CGColorCreateCopyByMatchingToColorSpace { internal static nint Value; }
     public static void* CGColorCreateCopyByMatchingToColorSpace(void* arg0, CoreGraphics.CGColorRenderingIntent arg_intent, void* arg_color, void* arg_options) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGColorRenderingIntent, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGColorCreateCopyByMatchingToColorSpace.Value, Native.Library, "CGColorCreateCopyByMatchingToColorSpace"))(arg0, arg_intent, arg_color, arg_options);
+        PommeMetalDispatch.call_ptr_int_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorCreateCopyByMatchingToColorSpace.Value, Native.Library, "CGColorCreateCopyByMatchingToColorSpace"), arg0, (int)arg_intent, arg_color, arg_options, "CGColorCreateCopyByMatchingToColorSpace");
     private static class Cache_CGColorRetain { internal static nint Value; }
     public static void* CGColorRetain(void* arg_color) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorRetain.Value, Native.Library, "CGColorRetain"))(arg_color);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorRetain.Value, Native.Library, "CGColorRetain"), arg_color, "CGColorRetain");
     private static class Cache_CGColorRelease { internal static nint Value; }
     public static void CGColorRelease(void* arg_color) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGColorRelease.Value, Native.Library, "CGColorRelease"))(arg_color);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGColorRelease.Value, Native.Library, "CGColorRelease"), arg_color, "CGColorRelease");
     private static class Cache_CGColorEqualToColor { internal static nint Value; }
     public static bool CGColorEqualToColor(void* arg_color1, void* arg_color2) =>
-        ((delegate* unmanaged<void*, void*, bool>) ObjCRuntime.Export(ref Cache_CGColorEqualToColor.Value, Native.Library, "CGColorEqualToColor"))(arg_color1, arg_color2);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorEqualToColor.Value, Native.Library, "CGColorEqualToColor"), arg_color1, arg_color2, "CGColorEqualToColor");
     private static class Cache_CGColorGetNumberOfComponents { internal static nint Value; }
     public static nuint CGColorGetNumberOfComponents(void* arg_color) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGColorGetNumberOfComponents.Value, Native.Library, "CGColorGetNumberOfComponents"))(arg_color);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGColorGetNumberOfComponents.Value, Native.Library, "CGColorGetNumberOfComponents"), arg_color, "CGColorGetNumberOfComponents");
     private static class Cache_CGColorGetComponents { internal static nint Value; }
     public static double* CGColorGetComponents(void* arg_color) =>
-        ((delegate* unmanaged<void*, double*>) ObjCRuntime.Export(ref Cache_CGColorGetComponents.Value, Native.Library, "CGColorGetComponents"))(arg_color);
+        (double*)PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorGetComponents.Value, Native.Library, "CGColorGetComponents"), arg_color, "CGColorGetComponents");
     private static class Cache_CGColorGetAlpha { internal static nint Value; }
     public static double CGColorGetAlpha(void* arg_color) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CGColorGetAlpha.Value, Native.Library, "CGColorGetAlpha"))(arg_color);
+        PommeMetalDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CGColorGetAlpha.Value, Native.Library, "CGColorGetAlpha"), arg_color, "CGColorGetAlpha");
     private static class Cache_CGColorGetColorSpace { internal static nint Value; }
     public static void* CGColorGetColorSpace(void* arg_color) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorGetColorSpace.Value, Native.Library, "CGColorGetColorSpace"))(arg_color);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorGetColorSpace.Value, Native.Library, "CGColorGetColorSpace"), arg_color, "CGColorGetColorSpace");
     private static class Cache_CGColorGetPattern { internal static nint Value; }
     public static void* CGColorGetPattern(void* arg_color) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGColorGetPattern.Value, Native.Library, "CGColorGetPattern"))(arg_color);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorGetPattern.Value, Native.Library, "CGColorGetPattern"), arg_color, "CGColorGetPattern");
     private static class Cache_CGColorGetTypeID { internal static nint Value; }
     public static ulong CGColorGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGColorGetTypeID.Value, Native.Library, "CGColorGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGColorGetTypeID.Value, Native.Library, "CGColorGetTypeID"), "CGColorGetTypeID");
     private static class Cache_CGFontGetTypeID { internal static nint Value; }
     public static ulong CGFontGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGFontGetTypeID.Value, Native.Library, "CGFontGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGFontGetTypeID.Value, Native.Library, "CGFontGetTypeID"), "CGFontGetTypeID");
     private static class Cache_CGFontCreateWithPlatformFont { internal static nint Value; }
     public static void* CGFontCreateWithPlatformFont(void* arg_platformFontReference) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCreateWithPlatformFont.Value, Native.Library, "CGFontCreateWithPlatformFont"))(arg_platformFontReference);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCreateWithPlatformFont.Value, Native.Library, "CGFontCreateWithPlatformFont"), arg_platformFontReference, "CGFontCreateWithPlatformFont");
     private static class Cache_CGFontCreateWithDataProvider { internal static nint Value; }
     public static void* CGFontCreateWithDataProvider(void* arg_provider) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCreateWithDataProvider.Value, Native.Library, "CGFontCreateWithDataProvider"))(arg_provider);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCreateWithDataProvider.Value, Native.Library, "CGFontCreateWithDataProvider"), arg_provider, "CGFontCreateWithDataProvider");
     private static class Cache_CGFontCreateWithFontName { internal static nint Value; }
     public static void* CGFontCreateWithFontName(void* arg_name) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCreateWithFontName.Value, Native.Library, "CGFontCreateWithFontName"))(arg_name);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCreateWithFontName.Value, Native.Library, "CGFontCreateWithFontName"), arg_name, "CGFontCreateWithFontName");
     private static class Cache_CGFontCreateCopyWithVariations { internal static nint Value; }
     public static void* CGFontCreateCopyWithVariations(void* arg_font, void* arg_variations) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCreateCopyWithVariations.Value, Native.Library, "CGFontCreateCopyWithVariations"))(arg_font, arg_variations);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCreateCopyWithVariations.Value, Native.Library, "CGFontCreateCopyWithVariations"), arg_font, arg_variations, "CGFontCreateCopyWithVariations");
     private static class Cache_CGFontRetain { internal static nint Value; }
     public static void* CGFontRetain(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontRetain.Value, Native.Library, "CGFontRetain"))(arg_font);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontRetain.Value, Native.Library, "CGFontRetain"), arg_font, "CGFontRetain");
     private static class Cache_CGFontRelease { internal static nint Value; }
     public static void CGFontRelease(void* arg_font) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGFontRelease.Value, Native.Library, "CGFontRelease"))(arg_font);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGFontRelease.Value, Native.Library, "CGFontRelease"), arg_font, "CGFontRelease");
     private static class Cache_CGFontGetNumberOfGlyphs { internal static nint Value; }
     public static nuint CGFontGetNumberOfGlyphs(void* arg_font) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGFontGetNumberOfGlyphs.Value, Native.Library, "CGFontGetNumberOfGlyphs"))(arg_font);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGFontGetNumberOfGlyphs.Value, Native.Library, "CGFontGetNumberOfGlyphs"), arg_font, "CGFontGetNumberOfGlyphs");
     private static class Cache_CGFontGetUnitsPerEm { internal static nint Value; }
     public static int CGFontGetUnitsPerEm(void* arg_font) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGFontGetUnitsPerEm.Value, Native.Library, "CGFontGetUnitsPerEm"))(arg_font);
+        PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGFontGetUnitsPerEm.Value, Native.Library, "CGFontGetUnitsPerEm"), arg_font, "CGFontGetUnitsPerEm");
     private static class Cache_CGFontCopyPostScriptName { internal static nint Value; }
     public static void* CGFontCopyPostScriptName(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCopyPostScriptName.Value, Native.Library, "CGFontCopyPostScriptName"))(arg_font);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCopyPostScriptName.Value, Native.Library, "CGFontCopyPostScriptName"), arg_font, "CGFontCopyPostScriptName");
     private static class Cache_CGFontCopyFullName { internal static nint Value; }
     public static void* CGFontCopyFullName(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCopyFullName.Value, Native.Library, "CGFontCopyFullName"))(arg_font);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCopyFullName.Value, Native.Library, "CGFontCopyFullName"), arg_font, "CGFontCopyFullName");
     private static class Cache_CGFontGetAscent { internal static nint Value; }
     public static int CGFontGetAscent(void* arg_font) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGFontGetAscent.Value, Native.Library, "CGFontGetAscent"))(arg_font);
+        PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGFontGetAscent.Value, Native.Library, "CGFontGetAscent"), arg_font, "CGFontGetAscent");
     private static class Cache_CGFontGetDescent { internal static nint Value; }
     public static int CGFontGetDescent(void* arg_font) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGFontGetDescent.Value, Native.Library, "CGFontGetDescent"))(arg_font);
+        PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGFontGetDescent.Value, Native.Library, "CGFontGetDescent"), arg_font, "CGFontGetDescent");
     private static class Cache_CGFontGetLeading { internal static nint Value; }
     public static int CGFontGetLeading(void* arg_font) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGFontGetLeading.Value, Native.Library, "CGFontGetLeading"))(arg_font);
+        PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGFontGetLeading.Value, Native.Library, "CGFontGetLeading"), arg_font, "CGFontGetLeading");
     private static class Cache_CGFontGetCapHeight { internal static nint Value; }
     public static int CGFontGetCapHeight(void* arg_font) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGFontGetCapHeight.Value, Native.Library, "CGFontGetCapHeight"))(arg_font);
+        PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGFontGetCapHeight.Value, Native.Library, "CGFontGetCapHeight"), arg_font, "CGFontGetCapHeight");
     private static class Cache_CGFontGetXHeight { internal static nint Value; }
     public static int CGFontGetXHeight(void* arg_font) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGFontGetXHeight.Value, Native.Library, "CGFontGetXHeight"))(arg_font);
+        PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGFontGetXHeight.Value, Native.Library, "CGFontGetXHeight"), arg_font, "CGFontGetXHeight");
     private static class Cache_CGFontGetFontBBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGFontGetFontBBox(void* arg_font) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGFontGetFontBBox.Value, Native.Library, "CGFontGetFontBBox"))(arg_font);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGFontGetFontBBox.Value, Native.Library, "CGFontGetFontBBox"), arg_font, "CGFontGetFontBBox");
     private static class Cache_CGFontGetItalicAngle { internal static nint Value; }
     public static double CGFontGetItalicAngle(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CGFontGetItalicAngle.Value, Native.Library, "CGFontGetItalicAngle"))(arg_font);
+        PommeMetalDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CGFontGetItalicAngle.Value, Native.Library, "CGFontGetItalicAngle"), arg_font, "CGFontGetItalicAngle");
     private static class Cache_CGFontGetStemV { internal static nint Value; }
     public static double CGFontGetStemV(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CGFontGetStemV.Value, Native.Library, "CGFontGetStemV"))(arg_font);
+        PommeMetalDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CGFontGetStemV.Value, Native.Library, "CGFontGetStemV"), arg_font, "CGFontGetStemV");
     private static class Cache_CGFontCopyVariationAxes { internal static nint Value; }
     public static void* CGFontCopyVariationAxes(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCopyVariationAxes.Value, Native.Library, "CGFontCopyVariationAxes"))(arg_font);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCopyVariationAxes.Value, Native.Library, "CGFontCopyVariationAxes"), arg_font, "CGFontCopyVariationAxes");
     private static class Cache_CGFontCopyVariations { internal static nint Value; }
     public static void* CGFontCopyVariations(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCopyVariations.Value, Native.Library, "CGFontCopyVariations"))(arg_font);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCopyVariations.Value, Native.Library, "CGFontCopyVariations"), arg_font, "CGFontCopyVariations");
     private static class Cache_CGFontGetGlyphAdvances { internal static nint Value; }
     public static bool CGFontGetGlyphAdvances(void* arg_font, ushort* arg_glyphs, nuint arg_count, int* arg_advances) =>
-        ((delegate* unmanaged<void*, ushort*, nuint, int*, bool>) ObjCRuntime.Export(ref Cache_CGFontGetGlyphAdvances.Value, Native.Library, "CGFontGetGlyphAdvances"))(arg_font, arg_glyphs, arg_count, arg_advances);
+        PommeMetalDispatch.call_ptr_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGFontGetGlyphAdvances.Value, Native.Library, "CGFontGetGlyphAdvances"), arg_font, arg_glyphs, arg_count, arg_advances, "CGFontGetGlyphAdvances");
     private static class Cache_CGFontGetGlyphBBoxes { internal static nint Value; }
     public static bool CGFontGetGlyphBBoxes(void* arg_font, ushort* arg_glyphs, nuint arg_count, CoreFoundation.CGRect* arg_bboxes) =>
-        ((delegate* unmanaged<void*, ushort*, nuint, CoreFoundation.CGRect*, bool>) ObjCRuntime.Export(ref Cache_CGFontGetGlyphBBoxes.Value, Native.Library, "CGFontGetGlyphBBoxes"))(arg_font, arg_glyphs, arg_count, arg_bboxes);
+        PommeMetalDispatch.call_ptr_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGFontGetGlyphBBoxes.Value, Native.Library, "CGFontGetGlyphBBoxes"), arg_font, arg_glyphs, arg_count, arg_bboxes, "CGFontGetGlyphBBoxes");
     private static class Cache_CGFontGetGlyphWithGlyphName { internal static nint Value; }
     public static ushort CGFontGetGlyphWithGlyphName(void* arg_font, void* arg_name) =>
-        ((delegate* unmanaged<void*, void*, ushort>) ObjCRuntime.Export(ref Cache_CGFontGetGlyphWithGlyphName.Value, Native.Library, "CGFontGetGlyphWithGlyphName"))(arg_font, arg_name);
+        PommeMetalDispatch.call_ptr_ptr_ushort(ObjCRuntime.Export(ref Cache_CGFontGetGlyphWithGlyphName.Value, Native.Library, "CGFontGetGlyphWithGlyphName"), arg_font, arg_name, "CGFontGetGlyphWithGlyphName");
     private static class Cache_CGFontCopyGlyphNameForGlyph { internal static nint Value; }
     public static void* CGFontCopyGlyphNameForGlyph(void* arg_font, ushort arg_glyph) =>
-        ((delegate* unmanaged<void*, ushort, void*>) ObjCRuntime.Export(ref Cache_CGFontCopyGlyphNameForGlyph.Value, Native.Library, "CGFontCopyGlyphNameForGlyph"))(arg_font, arg_glyph);
+        PommeMetalDispatch.call_ptr_ushort_ptr(ObjCRuntime.Export(ref Cache_CGFontCopyGlyphNameForGlyph.Value, Native.Library, "CGFontCopyGlyphNameForGlyph"), arg_font, arg_glyph, "CGFontCopyGlyphNameForGlyph");
     private static class Cache_CGFontCanCreatePostScriptSubset { internal static nint Value; }
     public static bool CGFontCanCreatePostScriptSubset(void* arg_font, CoreGraphics.CGFontPostScriptFormat arg_format) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGFontPostScriptFormat, bool>) ObjCRuntime.Export(ref Cache_CGFontCanCreatePostScriptSubset.Value, Native.Library, "CGFontCanCreatePostScriptSubset"))(arg_font, arg_format);
+        PommeMetalDispatch.call_ptr_int_bool(ObjCRuntime.Export(ref Cache_CGFontCanCreatePostScriptSubset.Value, Native.Library, "CGFontCanCreatePostScriptSubset"), arg_font, (int)arg_format, "CGFontCanCreatePostScriptSubset");
     private static class Cache_CGFontCreatePostScriptSubset { internal static nint Value; }
     public static void* CGFontCreatePostScriptSubset(void* arg_font, void* arg_subsetName, CoreGraphics.CGFontPostScriptFormat arg_format, ushort* arg_glyphs, nuint arg_count, ushort* arg_encoding) =>
-        ((delegate* unmanaged<void*, void*, CoreGraphics.CGFontPostScriptFormat, ushort*, nuint, ushort*, void*>) ObjCRuntime.Export(ref Cache_CGFontCreatePostScriptSubset.Value, Native.Library, "CGFontCreatePostScriptSubset"))(arg_font, arg_subsetName, arg_format, arg_glyphs, arg_count, arg_encoding);
+        PommeMetalDispatch.call_ptr_ptr_int_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCreatePostScriptSubset.Value, Native.Library, "CGFontCreatePostScriptSubset"), arg_font, arg_subsetName, (int)arg_format, arg_glyphs, arg_count, arg_encoding, "CGFontCreatePostScriptSubset");
     private static class Cache_CGFontCreatePostScriptEncoding { internal static nint Value; }
     public static void* CGFontCreatePostScriptEncoding(void* arg_font, ushort* arg_encoding) =>
-        ((delegate* unmanaged<void*, ushort*, void*>) ObjCRuntime.Export(ref Cache_CGFontCreatePostScriptEncoding.Value, Native.Library, "CGFontCreatePostScriptEncoding"))(arg_font, arg_encoding);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCreatePostScriptEncoding.Value, Native.Library, "CGFontCreatePostScriptEncoding"), arg_font, arg_encoding, "CGFontCreatePostScriptEncoding");
     private static class Cache_CGFontCopyTableTags { internal static nint Value; }
     public static void* CGFontCopyTableTags(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFontCopyTableTags.Value, Native.Library, "CGFontCopyTableTags"))(arg_font);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFontCopyTableTags.Value, Native.Library, "CGFontCopyTableTags"), arg_font, "CGFontCopyTableTags");
     private static class Cache_CGFontCopyTableForTag { internal static nint Value; }
     public static void* CGFontCopyTableForTag(void* arg_font, uint arg_tag) =>
-        ((delegate* unmanaged<void*, uint, void*>) ObjCRuntime.Export(ref Cache_CGFontCopyTableForTag.Value, Native.Library, "CGFontCopyTableForTag"))(arg_font, arg_tag);
+        PommeMetalDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CGFontCopyTableForTag.Value, Native.Library, "CGFontCopyTableForTag"), arg_font, arg_tag, "CGFontCopyTableForTag");
     private static class Cache_CGGradientGetTypeID { internal static nint Value; }
     public static ulong CGGradientGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGGradientGetTypeID.Value, Native.Library, "CGGradientGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGGradientGetTypeID.Value, Native.Library, "CGGradientGetTypeID"), "CGGradientGetTypeID");
     private static class Cache_CGGradientCreateWithColorComponents { internal static nint Value; }
     public static void* CGGradientCreateWithColorComponents(void* arg_space, double* arg_components, double* arg_locations, nuint arg_count) =>
-        ((delegate* unmanaged<void*, double*, double*, nuint, void*>) ObjCRuntime.Export(ref Cache_CGGradientCreateWithColorComponents.Value, Native.Library, "CGGradientCreateWithColorComponents"))(arg_space, arg_components, arg_locations, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_CGGradientCreateWithColorComponents.Value, Native.Library, "CGGradientCreateWithColorComponents"), arg_space, arg_components, arg_locations, arg_count, "CGGradientCreateWithColorComponents");
     private static class Cache_CGGradientCreateWithContentHeadroom { internal static nint Value; }
     public static void* CGGradientCreateWithContentHeadroom(float arg_headroom, void* arg_space, double* arg_components, double* arg_locations, nuint arg_count) =>
-        ((delegate* unmanaged<float, void*, double*, double*, nuint, void*>) ObjCRuntime.Export(ref Cache_CGGradientCreateWithContentHeadroom.Value, Native.Library, "CGGradientCreateWithContentHeadroom"))(arg_headroom, arg_space, arg_components, arg_locations, arg_count);
+        PommeMetalDispatch.call_float_ptr_ptr_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_CGGradientCreateWithContentHeadroom.Value, Native.Library, "CGGradientCreateWithContentHeadroom"), arg_headroom, arg_space, arg_components, arg_locations, arg_count, "CGGradientCreateWithContentHeadroom");
     private static class Cache_CGGradientCreateWithColors { internal static nint Value; }
     public static void* CGGradientCreateWithColors(void* arg_space, void* arg_colors, double* arg_locations) =>
-        ((delegate* unmanaged<void*, void*, double*, void*>) ObjCRuntime.Export(ref Cache_CGGradientCreateWithColors.Value, Native.Library, "CGGradientCreateWithColors"))(arg_space, arg_colors, arg_locations);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGGradientCreateWithColors.Value, Native.Library, "CGGradientCreateWithColors"), arg_space, arg_colors, arg_locations, "CGGradientCreateWithColors");
     private static class Cache_CGGradientRetain { internal static nint Value; }
     public static void* CGGradientRetain(void* arg_gradient) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGGradientRetain.Value, Native.Library, "CGGradientRetain"))(arg_gradient);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGGradientRetain.Value, Native.Library, "CGGradientRetain"), arg_gradient, "CGGradientRetain");
     private static class Cache_CGGradientRelease { internal static nint Value; }
     public static void CGGradientRelease(void* arg_gradient) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGGradientRelease.Value, Native.Library, "CGGradientRelease"))(arg_gradient);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGGradientRelease.Value, Native.Library, "CGGradientRelease"), arg_gradient, "CGGradientRelease");
     private static class Cache_CGGradientGetContentHeadroom { internal static nint Value; }
     public static float CGGradientGetContentHeadroom(void* arg_gradient) =>
-        ((delegate* unmanaged<void*, float>) ObjCRuntime.Export(ref Cache_CGGradientGetContentHeadroom.Value, Native.Library, "CGGradientGetContentHeadroom"))(arg_gradient);
+        PommeMetalDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_CGGradientGetContentHeadroom.Value, Native.Library, "CGGradientGetContentHeadroom"), arg_gradient, "CGGradientGetContentHeadroom");
     private static class Cache_CGImageGetTypeID { internal static nint Value; }
     public static ulong CGImageGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGImageGetTypeID.Value, Native.Library, "CGImageGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGImageGetTypeID.Value, Native.Library, "CGImageGetTypeID"), "CGImageGetTypeID");
     private static class Cache_CGImageCreate { internal static nint Value; }
     public static void* CGImageCreate(nuint arg_width, nuint arg_height, nuint arg_bitsPerComponent, nuint arg_bitsPerPixel, nuint arg_bytesPerRow, void* arg_space, CoreGraphics.CGBitmapInfo arg_bitmapInfo, void* arg_provider, double* arg_decode, bool arg_shouldInterpolate, CoreGraphics.CGColorRenderingIntent arg_intent) =>
-        ((delegate* unmanaged<nuint, nuint, nuint, nuint, nuint, void*, CoreGraphics.CGBitmapInfo, void*, double*, bool, CoreGraphics.CGColorRenderingIntent, void*>) ObjCRuntime.Export(ref Cache_CGImageCreate.Value, Native.Library, "CGImageCreate"))(arg_width, arg_height, arg_bitsPerComponent, arg_bitsPerPixel, arg_bytesPerRow, arg_space, arg_bitmapInfo, arg_provider, arg_decode, arg_shouldInterpolate, arg_intent);
+        PommeMetalDispatch.call_nuint_nuint_nuint_nuint_nuint_ptr_uint_ptr_ptr_bool_int_ptr(ObjCRuntime.Export(ref Cache_CGImageCreate.Value, Native.Library, "CGImageCreate"), arg_width, arg_height, arg_bitsPerComponent, arg_bitsPerPixel, arg_bytesPerRow, arg_space, (uint)arg_bitmapInfo, arg_provider, arg_decode, arg_shouldInterpolate, (int)arg_intent, "CGImageCreate");
     private static class Cache_CGImageMaskCreate { internal static nint Value; }
     public static void* CGImageMaskCreate(nuint arg_width, nuint arg_height, nuint arg_bitsPerComponent, nuint arg_bitsPerPixel, nuint arg_bytesPerRow, void* arg_provider, double* arg_decode, bool arg_shouldInterpolate) =>
-        ((delegate* unmanaged<nuint, nuint, nuint, nuint, nuint, void*, double*, bool, void*>) ObjCRuntime.Export(ref Cache_CGImageMaskCreate.Value, Native.Library, "CGImageMaskCreate"))(arg_width, arg_height, arg_bitsPerComponent, arg_bitsPerPixel, arg_bytesPerRow, arg_provider, arg_decode, arg_shouldInterpolate);
+        PommeMetalDispatch.call_nuint_nuint_nuint_nuint_nuint_ptr_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGImageMaskCreate.Value, Native.Library, "CGImageMaskCreate"), arg_width, arg_height, arg_bitsPerComponent, arg_bitsPerPixel, arg_bytesPerRow, arg_provider, arg_decode, arg_shouldInterpolate, "CGImageMaskCreate");
     private static class Cache_CGImageCreateCopy { internal static nint Value; }
     public static void* CGImageCreateCopy(void* arg_image) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateCopy.Value, Native.Library, "CGImageCreateCopy"))(arg_image);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateCopy.Value, Native.Library, "CGImageCreateCopy"), arg_image, "CGImageCreateCopy");
     private static class Cache_CGImageCreateWithJPEGDataProvider { internal static nint Value; }
     public static void* CGImageCreateWithJPEGDataProvider(void* arg_source, double* arg_decode, bool arg_shouldInterpolate, CoreGraphics.CGColorRenderingIntent arg_intent) =>
-        ((delegate* unmanaged<void*, double*, bool, CoreGraphics.CGColorRenderingIntent, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateWithJPEGDataProvider.Value, Native.Library, "CGImageCreateWithJPEGDataProvider"))(arg_source, arg_decode, arg_shouldInterpolate, arg_intent);
+        PommeMetalDispatch.call_ptr_ptr_bool_int_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateWithJPEGDataProvider.Value, Native.Library, "CGImageCreateWithJPEGDataProvider"), arg_source, arg_decode, arg_shouldInterpolate, (int)arg_intent, "CGImageCreateWithJPEGDataProvider");
     private static class Cache_CGImageCreateWithPNGDataProvider { internal static nint Value; }
     public static void* CGImageCreateWithPNGDataProvider(void* arg_source, double* arg_decode, bool arg_shouldInterpolate, CoreGraphics.CGColorRenderingIntent arg_intent) =>
-        ((delegate* unmanaged<void*, double*, bool, CoreGraphics.CGColorRenderingIntent, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateWithPNGDataProvider.Value, Native.Library, "CGImageCreateWithPNGDataProvider"))(arg_source, arg_decode, arg_shouldInterpolate, arg_intent);
+        PommeMetalDispatch.call_ptr_ptr_bool_int_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateWithPNGDataProvider.Value, Native.Library, "CGImageCreateWithPNGDataProvider"), arg_source, arg_decode, arg_shouldInterpolate, (int)arg_intent, "CGImageCreateWithPNGDataProvider");
     private static class Cache_CGImageCreateWithImageInRect { internal static nint Value; }
     public static void* CGImageCreateWithImageInRect(void* arg_image, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateWithImageInRect.Value, Native.Library, "CGImageCreateWithImageInRect"))(arg_image, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateWithImageInRect.Value, Native.Library, "CGImageCreateWithImageInRect"), arg_image, arg_rect, "CGImageCreateWithImageInRect");
     private static class Cache_CGImageCreateWithMask { internal static nint Value; }
     public static void* CGImageCreateWithMask(void* arg_image, void* arg_mask) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateWithMask.Value, Native.Library, "CGImageCreateWithMask"))(arg_image, arg_mask);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateWithMask.Value, Native.Library, "CGImageCreateWithMask"), arg_image, arg_mask, "CGImageCreateWithMask");
     private static class Cache_CGImageCreateWithMaskingColors { internal static nint Value; }
     public static void* CGImageCreateWithMaskingColors(void* arg_image, double* arg_components) =>
-        ((delegate* unmanaged<void*, double*, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateWithMaskingColors.Value, Native.Library, "CGImageCreateWithMaskingColors"))(arg_image, arg_components);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateWithMaskingColors.Value, Native.Library, "CGImageCreateWithMaskingColors"), arg_image, arg_components, "CGImageCreateWithMaskingColors");
     private static class Cache_CGImageCreateCopyWithColorSpace { internal static nint Value; }
     public static void* CGImageCreateCopyWithColorSpace(void* arg_image, void* arg_space) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateCopyWithColorSpace.Value, Native.Library, "CGImageCreateCopyWithColorSpace"))(arg_image, arg_space);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateCopyWithColorSpace.Value, Native.Library, "CGImageCreateCopyWithColorSpace"), arg_image, arg_space, "CGImageCreateCopyWithColorSpace");
     private static class Cache_CGImageCreateWithContentHeadroom { internal static nint Value; }
     public static void* CGImageCreateWithContentHeadroom(float arg_headroom, nuint arg_width, nuint arg_height, nuint arg_bitsPerComponent, nuint arg_bitsPerPixel, nuint arg_bytesPerRow, void* arg_space, CoreGraphics.CGBitmapInfo arg_bitmapInfo, void* arg_provider, double* arg_decode, bool arg_shouldInterpolate, CoreGraphics.CGColorRenderingIntent arg_intent) =>
-        ((delegate* unmanaged<float, nuint, nuint, nuint, nuint, nuint, void*, CoreGraphics.CGBitmapInfo, void*, double*, bool, CoreGraphics.CGColorRenderingIntent, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateWithContentHeadroom.Value, Native.Library, "CGImageCreateWithContentHeadroom"))(arg_headroom, arg_width, arg_height, arg_bitsPerComponent, arg_bitsPerPixel, arg_bytesPerRow, arg_space, arg_bitmapInfo, arg_provider, arg_decode, arg_shouldInterpolate, arg_intent);
+        PommeMetalDispatch.call_float_nuint_nuint_nuint_nuint_nuint_ptr_uint_ptr_ptr_bool_int_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateWithContentHeadroom.Value, Native.Library, "CGImageCreateWithContentHeadroom"), arg_headroom, arg_width, arg_height, arg_bitsPerComponent, arg_bitsPerPixel, arg_bytesPerRow, arg_space, (uint)arg_bitmapInfo, arg_provider, arg_decode, arg_shouldInterpolate, (int)arg_intent, "CGImageCreateWithContentHeadroom");
     private static class Cache_CGImageCreateCopyWithContentHeadroom { internal static nint Value; }
     public static void* CGImageCreateCopyWithContentHeadroom(float arg_headroom, void* arg_image) =>
-        ((delegate* unmanaged<float, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateCopyWithContentHeadroom.Value, Native.Library, "CGImageCreateCopyWithContentHeadroom"))(arg_headroom, arg_image);
+        PommeMetalDispatch.call_float_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateCopyWithContentHeadroom.Value, Native.Library, "CGImageCreateCopyWithContentHeadroom"), arg_headroom, arg_image, "CGImageCreateCopyWithContentHeadroom");
     private static class Cache_CGImageGetContentHeadroom { internal static nint Value; }
     public static float CGImageGetContentHeadroom(void* arg_image) =>
-        ((delegate* unmanaged<void*, float>) ObjCRuntime.Export(ref Cache_CGImageGetContentHeadroom.Value, Native.Library, "CGImageGetContentHeadroom"))(arg_image);
+        PommeMetalDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_CGImageGetContentHeadroom.Value, Native.Library, "CGImageGetContentHeadroom"), arg_image, "CGImageGetContentHeadroom");
     private static class Cache_CGImageCalculateContentHeadroom { internal static nint Value; }
     public static float CGImageCalculateContentHeadroom(void* arg_image) =>
-        ((delegate* unmanaged<void*, float>) ObjCRuntime.Export(ref Cache_CGImageCalculateContentHeadroom.Value, Native.Library, "CGImageCalculateContentHeadroom"))(arg_image);
+        PommeMetalDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_CGImageCalculateContentHeadroom.Value, Native.Library, "CGImageCalculateContentHeadroom"), arg_image, "CGImageCalculateContentHeadroom");
     private static class Cache_CGImageGetContentAverageLightLevel { internal static nint Value; }
     public static float CGImageGetContentAverageLightLevel(void* arg_image) =>
-        ((delegate* unmanaged<void*, float>) ObjCRuntime.Export(ref Cache_CGImageGetContentAverageLightLevel.Value, Native.Library, "CGImageGetContentAverageLightLevel"))(arg_image);
+        PommeMetalDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_CGImageGetContentAverageLightLevel.Value, Native.Library, "CGImageGetContentAverageLightLevel"), arg_image, "CGImageGetContentAverageLightLevel");
     private static class Cache_CGImageCalculateContentAverageLightLevel { internal static nint Value; }
     public static float CGImageCalculateContentAverageLightLevel(void* arg_image) =>
-        ((delegate* unmanaged<void*, float>) ObjCRuntime.Export(ref Cache_CGImageCalculateContentAverageLightLevel.Value, Native.Library, "CGImageCalculateContentAverageLightLevel"))(arg_image);
+        PommeMetalDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_CGImageCalculateContentAverageLightLevel.Value, Native.Library, "CGImageCalculateContentAverageLightLevel"), arg_image, "CGImageCalculateContentAverageLightLevel");
     private static class Cache_CGImageCreateCopyWithContentAverageLightLevel { internal static nint Value; }
     public static void* CGImageCreateCopyWithContentAverageLightLevel(void* arg_image, float arg_avll) =>
-        ((delegate* unmanaged<void*, float, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateCopyWithContentAverageLightLevel.Value, Native.Library, "CGImageCreateCopyWithContentAverageLightLevel"))(arg_image, arg_avll);
+        PommeMetalDispatch.call_ptr_float_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateCopyWithContentAverageLightLevel.Value, Native.Library, "CGImageCreateCopyWithContentAverageLightLevel"), arg_image, arg_avll, "CGImageCreateCopyWithContentAverageLightLevel");
     private static class Cache_CGImageCreateCopyWithCalculatedHDRStats { internal static nint Value; }
     public static void* CGImageCreateCopyWithCalculatedHDRStats(void* arg_image) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageCreateCopyWithCalculatedHDRStats.Value, Native.Library, "CGImageCreateCopyWithCalculatedHDRStats"))(arg_image);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageCreateCopyWithCalculatedHDRStats.Value, Native.Library, "CGImageCreateCopyWithCalculatedHDRStats"), arg_image, "CGImageCreateCopyWithCalculatedHDRStats");
     private static class Cache_CGImageRetain { internal static nint Value; }
     public static void* CGImageRetain(void* arg_image) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageRetain.Value, Native.Library, "CGImageRetain"))(arg_image);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageRetain.Value, Native.Library, "CGImageRetain"), arg_image, "CGImageRetain");
     private static class Cache_CGImageRelease { internal static nint Value; }
     public static void CGImageRelease(void* arg_image) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGImageRelease.Value, Native.Library, "CGImageRelease"))(arg_image);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGImageRelease.Value, Native.Library, "CGImageRelease"), arg_image, "CGImageRelease");
     private static class Cache_CGImageIsMask { internal static nint Value; }
     public static bool CGImageIsMask(void* arg_image) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGImageIsMask.Value, Native.Library, "CGImageIsMask"))(arg_image);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageIsMask.Value, Native.Library, "CGImageIsMask"), arg_image, "CGImageIsMask");
     private static class Cache_CGImageGetWidth { internal static nint Value; }
     public static nuint CGImageGetWidth(void* arg_image) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGImageGetWidth.Value, Native.Library, "CGImageGetWidth"))(arg_image);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGImageGetWidth.Value, Native.Library, "CGImageGetWidth"), arg_image, "CGImageGetWidth");
     private static class Cache_CGImageGetHeight { internal static nint Value; }
     public static nuint CGImageGetHeight(void* arg_image) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGImageGetHeight.Value, Native.Library, "CGImageGetHeight"))(arg_image);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGImageGetHeight.Value, Native.Library, "CGImageGetHeight"), arg_image, "CGImageGetHeight");
     private static class Cache_CGImageGetBitsPerComponent { internal static nint Value; }
     public static nuint CGImageGetBitsPerComponent(void* arg_image) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGImageGetBitsPerComponent.Value, Native.Library, "CGImageGetBitsPerComponent"))(arg_image);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGImageGetBitsPerComponent.Value, Native.Library, "CGImageGetBitsPerComponent"), arg_image, "CGImageGetBitsPerComponent");
     private static class Cache_CGImageGetBitsPerPixel { internal static nint Value; }
     public static nuint CGImageGetBitsPerPixel(void* arg_image) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGImageGetBitsPerPixel.Value, Native.Library, "CGImageGetBitsPerPixel"))(arg_image);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGImageGetBitsPerPixel.Value, Native.Library, "CGImageGetBitsPerPixel"), arg_image, "CGImageGetBitsPerPixel");
     private static class Cache_CGImageGetBytesPerRow { internal static nint Value; }
     public static nuint CGImageGetBytesPerRow(void* arg_image) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGImageGetBytesPerRow.Value, Native.Library, "CGImageGetBytesPerRow"))(arg_image);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGImageGetBytesPerRow.Value, Native.Library, "CGImageGetBytesPerRow"), arg_image, "CGImageGetBytesPerRow");
     private static class Cache_CGImageGetColorSpace { internal static nint Value; }
     public static void* CGImageGetColorSpace(void* arg_image) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageGetColorSpace.Value, Native.Library, "CGImageGetColorSpace"))(arg_image);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageGetColorSpace.Value, Native.Library, "CGImageGetColorSpace"), arg_image, "CGImageGetColorSpace");
     private static class Cache_CGImageGetAlphaInfo { internal static nint Value; }
     public static CoreGraphics.CGImageAlphaInfo CGImageGetAlphaInfo(void* arg_image) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGImageAlphaInfo>) ObjCRuntime.Export(ref Cache_CGImageGetAlphaInfo.Value, Native.Library, "CGImageGetAlphaInfo"))(arg_image);
+        (CoreGraphics.CGImageAlphaInfo)PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGImageGetAlphaInfo.Value, Native.Library, "CGImageGetAlphaInfo"), arg_image, "CGImageGetAlphaInfo");
     private static class Cache_CGImageGetDataProvider { internal static nint Value; }
     public static void* CGImageGetDataProvider(void* arg_image) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageGetDataProvider.Value, Native.Library, "CGImageGetDataProvider"))(arg_image);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageGetDataProvider.Value, Native.Library, "CGImageGetDataProvider"), arg_image, "CGImageGetDataProvider");
     private static class Cache_CGImageGetDecode { internal static nint Value; }
     public static double* CGImageGetDecode(void* arg_image) =>
-        ((delegate* unmanaged<void*, double*>) ObjCRuntime.Export(ref Cache_CGImageGetDecode.Value, Native.Library, "CGImageGetDecode"))(arg_image);
+        (double*)PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageGetDecode.Value, Native.Library, "CGImageGetDecode"), arg_image, "CGImageGetDecode");
     private static class Cache_CGImageGetShouldInterpolate { internal static nint Value; }
     public static bool CGImageGetShouldInterpolate(void* arg_image) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGImageGetShouldInterpolate.Value, Native.Library, "CGImageGetShouldInterpolate"))(arg_image);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageGetShouldInterpolate.Value, Native.Library, "CGImageGetShouldInterpolate"), arg_image, "CGImageGetShouldInterpolate");
     private static class Cache_CGImageGetRenderingIntent { internal static nint Value; }
     public static CoreGraphics.CGColorRenderingIntent CGImageGetRenderingIntent(void* arg_image) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGColorRenderingIntent>) ObjCRuntime.Export(ref Cache_CGImageGetRenderingIntent.Value, Native.Library, "CGImageGetRenderingIntent"))(arg_image);
+        (CoreGraphics.CGColorRenderingIntent)PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGImageGetRenderingIntent.Value, Native.Library, "CGImageGetRenderingIntent"), arg_image, "CGImageGetRenderingIntent");
     private static class Cache_CGImageGetBitmapInfo { internal static nint Value; }
     public static CoreGraphics.CGBitmapInfo CGImageGetBitmapInfo(void* arg_image) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGBitmapInfo>) ObjCRuntime.Export(ref Cache_CGImageGetBitmapInfo.Value, Native.Library, "CGImageGetBitmapInfo"))(arg_image);
+        (CoreGraphics.CGBitmapInfo)PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGImageGetBitmapInfo.Value, Native.Library, "CGImageGetBitmapInfo"), arg_image, "CGImageGetBitmapInfo");
     private static class Cache_CGImageGetByteOrderInfo { internal static nint Value; }
     public static CoreGraphics.CGImageByteOrderInfo CGImageGetByteOrderInfo(void* arg_image) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGImageByteOrderInfo>) ObjCRuntime.Export(ref Cache_CGImageGetByteOrderInfo.Value, Native.Library, "CGImageGetByteOrderInfo"))(arg_image);
+        (CoreGraphics.CGImageByteOrderInfo)PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGImageGetByteOrderInfo.Value, Native.Library, "CGImageGetByteOrderInfo"), arg_image, "CGImageGetByteOrderInfo");
     private static class Cache_CGImageGetPixelFormatInfo { internal static nint Value; }
     public static CoreGraphics.CGImagePixelFormatInfo CGImageGetPixelFormatInfo(void* arg_image) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGImagePixelFormatInfo>) ObjCRuntime.Export(ref Cache_CGImageGetPixelFormatInfo.Value, Native.Library, "CGImageGetPixelFormatInfo"))(arg_image);
+        (CoreGraphics.CGImagePixelFormatInfo)PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGImageGetPixelFormatInfo.Value, Native.Library, "CGImageGetPixelFormatInfo"), arg_image, "CGImageGetPixelFormatInfo");
     private static class Cache_CGImageShouldToneMap { internal static nint Value; }
     public static bool CGImageShouldToneMap(void* arg_image) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGImageShouldToneMap.Value, Native.Library, "CGImageShouldToneMap"))(arg_image);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageShouldToneMap.Value, Native.Library, "CGImageShouldToneMap"), arg_image, "CGImageShouldToneMap");
     private static class Cache_CGImageContainsImageSpecificToneMappingMetadata { internal static nint Value; }
     public static bool CGImageContainsImageSpecificToneMappingMetadata(void* arg_image) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGImageContainsImageSpecificToneMappingMetadata.Value, Native.Library, "CGImageContainsImageSpecificToneMappingMetadata"))(arg_image);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageContainsImageSpecificToneMappingMetadata.Value, Native.Library, "CGImageContainsImageSpecificToneMappingMetadata"), arg_image, "CGImageContainsImageSpecificToneMappingMetadata");
     private static class Cache_CGImageGetUTType { internal static nint Value; }
     public static void* CGImageGetUTType(void* arg_image) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageGetUTType.Value, Native.Library, "CGImageGetUTType"))(arg_image);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageGetUTType.Value, Native.Library, "CGImageGetUTType"), arg_image, "CGImageGetUTType");
     private static class Cache_CGPathGetTypeID { internal static nint Value; }
     public static ulong CGPathGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGPathGetTypeID.Value, Native.Library, "CGPathGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGPathGetTypeID.Value, Native.Library, "CGPathGetTypeID"), "CGPathGetTypeID");
     private static class Cache_CGPathCreateMutable { internal static nint Value; }
     public static void* CGPathCreateMutable() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGPathCreateMutable.Value, Native.Library, "CGPathCreateMutable"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateMutable.Value, Native.Library, "CGPathCreateMutable"), "CGPathCreateMutable");
     private static class Cache_CGPathCreateCopy { internal static nint Value; }
     public static void* CGPathCreateCopy(void* arg_path) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopy.Value, Native.Library, "CGPathCreateCopy"))(arg_path);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopy.Value, Native.Library, "CGPathCreateCopy"), arg_path, "CGPathCreateCopy");
     private static class Cache_CGPathCreateCopyByTransformingPath { internal static nint Value; }
     public static void* CGPathCreateCopyByTransformingPath(void* arg_path, CoreFoundation.CGAffineTransform* arg_transform) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyByTransformingPath.Value, Native.Library, "CGPathCreateCopyByTransformingPath"))(arg_path, arg_transform);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyByTransformingPath.Value, Native.Library, "CGPathCreateCopyByTransformingPath"), arg_path, arg_transform, "CGPathCreateCopyByTransformingPath");
     private static class Cache_CGPathCreateMutableCopy { internal static nint Value; }
     public static void* CGPathCreateMutableCopy(void* arg_path) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateMutableCopy.Value, Native.Library, "CGPathCreateMutableCopy"))(arg_path);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateMutableCopy.Value, Native.Library, "CGPathCreateMutableCopy"), arg_path, "CGPathCreateMutableCopy");
     private static class Cache_CGPathCreateMutableCopyByTransformingPath { internal static nint Value; }
     public static void* CGPathCreateMutableCopyByTransformingPath(void* arg_path, CoreFoundation.CGAffineTransform* arg_transform) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateMutableCopyByTransformingPath.Value, Native.Library, "CGPathCreateMutableCopyByTransformingPath"))(arg_path, arg_transform);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateMutableCopyByTransformingPath.Value, Native.Library, "CGPathCreateMutableCopyByTransformingPath"), arg_path, arg_transform, "CGPathCreateMutableCopyByTransformingPath");
     private static class Cache_CGPathCreateWithRect { internal static nint Value; }
     public static void* CGPathCreateWithRect(CoreFoundation.CGRect arg_rect, CoreFoundation.CGAffineTransform* arg_transform) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGAffineTransform*, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateWithRect.Value, Native.Library, "CGPathCreateWithRect"))(arg_rect, arg_transform);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateWithRect.Value, Native.Library, "CGPathCreateWithRect"), arg_rect, arg_transform, "CGPathCreateWithRect");
     private static class Cache_CGPathCreateWithEllipseInRect { internal static nint Value; }
     public static void* CGPathCreateWithEllipseInRect(CoreFoundation.CGRect arg_rect, CoreFoundation.CGAffineTransform* arg_transform) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreFoundation.CGAffineTransform*, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateWithEllipseInRect.Value, Native.Library, "CGPathCreateWithEllipseInRect"))(arg_rect, arg_transform);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateWithEllipseInRect.Value, Native.Library, "CGPathCreateWithEllipseInRect"), arg_rect, arg_transform, "CGPathCreateWithEllipseInRect");
     private static class Cache_CGPathCreateWithRoundedRect { internal static nint Value; }
     public static void* CGPathCreateWithRoundedRect(CoreFoundation.CGRect arg_rect, double arg_cornerWidth, double arg_cornerHeight, CoreFoundation.CGAffineTransform* arg_transform) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, double, double, CoreFoundation.CGAffineTransform*, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateWithRoundedRect.Value, Native.Library, "CGPathCreateWithRoundedRect"))(arg_rect, arg_cornerWidth, arg_cornerHeight, arg_transform);
+        PommeMetalDispatch.call_CoreFoundation_CGRect_double_double_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateWithRoundedRect.Value, Native.Library, "CGPathCreateWithRoundedRect"), arg_rect, arg_cornerWidth, arg_cornerHeight, arg_transform, "CGPathCreateWithRoundedRect");
     private static class Cache_CGPathAddRoundedRect { internal static nint Value; }
     public static void CGPathAddRoundedRect(void* arg_path, CoreFoundation.CGAffineTransform* arg_transform, CoreFoundation.CGRect arg_rect, double arg_cornerWidth, double arg_cornerHeight) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, CoreFoundation.CGRect, double, double, void>) ObjCRuntime.Export(ref Cache_CGPathAddRoundedRect.Value, Native.Library, "CGPathAddRoundedRect"))(arg_path, arg_transform, arg_rect, arg_cornerWidth, arg_cornerHeight);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGRect_double_double_void(ObjCRuntime.Export(ref Cache_CGPathAddRoundedRect.Value, Native.Library, "CGPathAddRoundedRect"), arg_path, arg_transform, arg_rect, arg_cornerWidth, arg_cornerHeight, "CGPathAddRoundedRect");
     private static class Cache_CGPathCreateCopyByDashingPath { internal static nint Value; }
     public static void* CGPathCreateCopyByDashingPath(void* arg_path, CoreFoundation.CGAffineTransform* arg_transform, double arg_phase, double* arg_lengths, nuint arg_count) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, double*, nuint, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyByDashingPath.Value, Native.Library, "CGPathCreateCopyByDashingPath"))(arg_path, arg_transform, arg_phase, arg_lengths, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_double_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyByDashingPath.Value, Native.Library, "CGPathCreateCopyByDashingPath"), arg_path, arg_transform, arg_phase, arg_lengths, arg_count, "CGPathCreateCopyByDashingPath");
     private static class Cache_CGPathCreateCopyByStrokingPath { internal static nint Value; }
     public static void* CGPathCreateCopyByStrokingPath(void* arg_path, CoreFoundation.CGAffineTransform* arg_transform, double arg_lineWidth, CoreGraphics.CGLineCap arg_lineCap, CoreGraphics.CGLineJoin arg_lineJoin, double arg_miterLimit) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, CoreGraphics.CGLineCap, CoreGraphics.CGLineJoin, double, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyByStrokingPath.Value, Native.Library, "CGPathCreateCopyByStrokingPath"))(arg_path, arg_transform, arg_lineWidth, arg_lineCap, arg_lineJoin, arg_miterLimit);
+        PommeMetalDispatch.call_ptr_ptr_double_int_int_double_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyByStrokingPath.Value, Native.Library, "CGPathCreateCopyByStrokingPath"), arg_path, arg_transform, arg_lineWidth, (int)arg_lineCap, (int)arg_lineJoin, arg_miterLimit, "CGPathCreateCopyByStrokingPath");
     private static class Cache_CGPathRetain { internal static nint Value; }
     public static void* CGPathRetain(void* arg_path) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPathRetain.Value, Native.Library, "CGPathRetain"))(arg_path);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPathRetain.Value, Native.Library, "CGPathRetain"), arg_path, "CGPathRetain");
     private static class Cache_CGPathRelease { internal static nint Value; }
     public static void CGPathRelease(void* arg_path) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPathRelease.Value, Native.Library, "CGPathRelease"))(arg_path);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPathRelease.Value, Native.Library, "CGPathRelease"), arg_path, "CGPathRelease");
     private static class Cache_CGPathEqualToPath { internal static nint Value; }
     public static bool CGPathEqualToPath(void* arg_path1, void* arg_path2) =>
-        ((delegate* unmanaged<void*, void*, bool>) ObjCRuntime.Export(ref Cache_CGPathEqualToPath.Value, Native.Library, "CGPathEqualToPath"))(arg_path1, arg_path2);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPathEqualToPath.Value, Native.Library, "CGPathEqualToPath"), arg_path1, arg_path2, "CGPathEqualToPath");
     private static class Cache_CGPathMoveToPoint { internal static nint Value; }
     public static void CGPathMoveToPoint(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, double, void>) ObjCRuntime.Export(ref Cache_CGPathMoveToPoint.Value, Native.Library, "CGPathMoveToPoint"))(arg_path, arg_m, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGPathMoveToPoint.Value, Native.Library, "CGPathMoveToPoint"), arg_path, arg_m, arg_x, arg_y, "CGPathMoveToPoint");
     private static class Cache_CGPathAddLineToPoint { internal static nint Value; }
     public static void CGPathAddLineToPoint(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, double, void>) ObjCRuntime.Export(ref Cache_CGPathAddLineToPoint.Value, Native.Library, "CGPathAddLineToPoint"))(arg_path, arg_m, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGPathAddLineToPoint.Value, Native.Library, "CGPathAddLineToPoint"), arg_path, arg_m, arg_x, arg_y, "CGPathAddLineToPoint");
     private static class Cache_CGPathAddQuadCurveToPoint { internal static nint Value; }
     public static void CGPathAddQuadCurveToPoint(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, double arg_cpx, double arg_cpy, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGPathAddQuadCurveToPoint.Value, Native.Library, "CGPathAddQuadCurveToPoint"))(arg_path, arg_m, arg_cpx, arg_cpy, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_ptr_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGPathAddQuadCurveToPoint.Value, Native.Library, "CGPathAddQuadCurveToPoint"), arg_path, arg_m, arg_cpx, arg_cpy, arg_x, arg_y, "CGPathAddQuadCurveToPoint");
     private static class Cache_CGPathAddCurveToPoint { internal static nint Value; }
     public static void CGPathAddCurveToPoint(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, double arg_cp1x, double arg_cp1y, double arg_cp2x, double arg_cp2y, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, double, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGPathAddCurveToPoint.Value, Native.Library, "CGPathAddCurveToPoint"))(arg_path, arg_m, arg_cp1x, arg_cp1y, arg_cp2x, arg_cp2y, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_ptr_double_double_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGPathAddCurveToPoint.Value, Native.Library, "CGPathAddCurveToPoint"), arg_path, arg_m, arg_cp1x, arg_cp1y, arg_cp2x, arg_cp2y, arg_x, arg_y, "CGPathAddCurveToPoint");
     private static class Cache_CGPathCloseSubpath { internal static nint Value; }
     public static void CGPathCloseSubpath(void* arg_path) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPathCloseSubpath.Value, Native.Library, "CGPathCloseSubpath"))(arg_path);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPathCloseSubpath.Value, Native.Library, "CGPathCloseSubpath"), arg_path, "CGPathCloseSubpath");
     private static class Cache_CGPathAddRect { internal static nint Value; }
     public static void CGPathAddRect(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGPathAddRect.Value, Native.Library, "CGPathAddRect"))(arg_path, arg_m, arg_rect);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGPathAddRect.Value, Native.Library, "CGPathAddRect"), arg_path, arg_m, arg_rect, "CGPathAddRect");
     private static class Cache_CGPathAddRects { internal static nint Value; }
     public static void CGPathAddRects(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, CoreFoundation.CGRect* arg_rects, nuint arg_count) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, CoreFoundation.CGRect*, nuint, void>) ObjCRuntime.Export(ref Cache_CGPathAddRects.Value, Native.Library, "CGPathAddRects"))(arg_path, arg_m, arg_rects, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGPathAddRects.Value, Native.Library, "CGPathAddRects"), arg_path, arg_m, arg_rects, arg_count, "CGPathAddRects");
     private static class Cache_CGPathAddLines { internal static nint Value; }
     public static void CGPathAddLines(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, CoreFoundation.CGPoint* arg_points, nuint arg_count) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, CoreFoundation.CGPoint*, nuint, void>) ObjCRuntime.Export(ref Cache_CGPathAddLines.Value, Native.Library, "CGPathAddLines"))(arg_path, arg_m, arg_points, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGPathAddLines.Value, Native.Library, "CGPathAddLines"), arg_path, arg_m, arg_points, arg_count, "CGPathAddLines");
     private static class Cache_CGPathAddEllipseInRect { internal static nint Value; }
     public static void CGPathAddEllipseInRect(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGPathAddEllipseInRect.Value, Native.Library, "CGPathAddEllipseInRect"))(arg_path, arg_m, arg_rect);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGPathAddEllipseInRect.Value, Native.Library, "CGPathAddEllipseInRect"), arg_path, arg_m, arg_rect, "CGPathAddEllipseInRect");
     private static class Cache_CGPathAddRelativeArc { internal static nint Value; }
     public static void CGPathAddRelativeArc(void* arg_path, CoreFoundation.CGAffineTransform* arg_matrix, double arg_x, double arg_y, double arg_radius, double arg_startAngle, double arg_delta) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGPathAddRelativeArc.Value, Native.Library, "CGPathAddRelativeArc"))(arg_path, arg_matrix, arg_x, arg_y, arg_radius, arg_startAngle, arg_delta);
+        PommeMetalDispatch.call_ptr_ptr_double_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGPathAddRelativeArc.Value, Native.Library, "CGPathAddRelativeArc"), arg_path, arg_matrix, arg_x, arg_y, arg_radius, arg_startAngle, arg_delta, "CGPathAddRelativeArc");
     private static class Cache_CGPathAddArc { internal static nint Value; }
     public static void CGPathAddArc(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, double arg_x, double arg_y, double arg_radius, double arg_startAngle, double arg_endAngle, bool arg_clockwise) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, double, double, double, double, bool, void>) ObjCRuntime.Export(ref Cache_CGPathAddArc.Value, Native.Library, "CGPathAddArc"))(arg_path, arg_m, arg_x, arg_y, arg_radius, arg_startAngle, arg_endAngle, arg_clockwise);
+        PommeMetalDispatch.call_ptr_ptr_double_double_double_double_double_bool_void(ObjCRuntime.Export(ref Cache_CGPathAddArc.Value, Native.Library, "CGPathAddArc"), arg_path, arg_m, arg_x, arg_y, arg_radius, arg_startAngle, arg_endAngle, arg_clockwise, "CGPathAddArc");
     private static class Cache_CGPathAddArcToPoint { internal static nint Value; }
     public static void CGPathAddArcToPoint(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, double arg_x1, double arg_y1, double arg_x2, double arg_y2, double arg_radius) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, double, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGPathAddArcToPoint.Value, Native.Library, "CGPathAddArcToPoint"))(arg_path, arg_m, arg_x1, arg_y1, arg_x2, arg_y2, arg_radius);
+        PommeMetalDispatch.call_ptr_ptr_double_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGPathAddArcToPoint.Value, Native.Library, "CGPathAddArcToPoint"), arg_path, arg_m, arg_x1, arg_y1, arg_x2, arg_y2, arg_radius, "CGPathAddArcToPoint");
     private static class Cache_CGPathAddPath { internal static nint Value; }
     public static void CGPathAddPath(void* arg_path1, CoreFoundation.CGAffineTransform* arg_m, void* arg_path2) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, void*, void>) ObjCRuntime.Export(ref Cache_CGPathAddPath.Value, Native.Library, "CGPathAddPath"))(arg_path1, arg_m, arg_path2);
+        PommeMetalDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPathAddPath.Value, Native.Library, "CGPathAddPath"), arg_path1, arg_m, arg_path2, "CGPathAddPath");
     private static class Cache_CGPathIsEmpty { internal static nint Value; }
     public static bool CGPathIsEmpty(void* arg_path) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGPathIsEmpty.Value, Native.Library, "CGPathIsEmpty"))(arg_path);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGPathIsEmpty.Value, Native.Library, "CGPathIsEmpty"), arg_path, "CGPathIsEmpty");
     private static class Cache_CGPathIsRect { internal static nint Value; }
     public static bool CGPathIsRect(void* arg_path, CoreFoundation.CGRect* arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, bool>) ObjCRuntime.Export(ref Cache_CGPathIsRect.Value, Native.Library, "CGPathIsRect"))(arg_path, arg_rect);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPathIsRect.Value, Native.Library, "CGPathIsRect"), arg_path, arg_rect, "CGPathIsRect");
     private static class Cache_CGPathGetCurrentPoint { internal static nint Value; }
     public static CoreFoundation.CGPoint CGPathGetCurrentPoint(void* arg_path) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint>) ObjCRuntime.Export(ref Cache_CGPathGetCurrentPoint.Value, Native.Library, "CGPathGetCurrentPoint"))(arg_path);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint(ObjCRuntime.Export(ref Cache_CGPathGetCurrentPoint.Value, Native.Library, "CGPathGetCurrentPoint"), arg_path, "CGPathGetCurrentPoint");
     private static class Cache_CGPathGetBoundingBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGPathGetBoundingBox(void* arg_path) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGPathGetBoundingBox.Value, Native.Library, "CGPathGetBoundingBox"))(arg_path);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGPathGetBoundingBox.Value, Native.Library, "CGPathGetBoundingBox"), arg_path, "CGPathGetBoundingBox");
     private static class Cache_CGPathGetPathBoundingBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGPathGetPathBoundingBox(void* arg_path) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGPathGetPathBoundingBox.Value, Native.Library, "CGPathGetPathBoundingBox"))(arg_path);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGPathGetPathBoundingBox.Value, Native.Library, "CGPathGetPathBoundingBox"), arg_path, "CGPathGetPathBoundingBox");
     private static class Cache_CGPathContainsPoint { internal static nint Value; }
     public static bool CGPathContainsPoint(void* arg_path, CoreFoundation.CGAffineTransform* arg_m, CoreFoundation.CGPoint arg_point, bool arg_eoFill) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, CoreFoundation.CGPoint, bool, bool>) ObjCRuntime.Export(ref Cache_CGPathContainsPoint.Value, Native.Library, "CGPathContainsPoint"))(arg_path, arg_m, arg_point, arg_eoFill);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGPoint_bool_bool(ObjCRuntime.Export(ref Cache_CGPathContainsPoint.Value, Native.Library, "CGPathContainsPoint"), arg_path, arg_m, arg_point, arg_eoFill, "CGPathContainsPoint");
     private static class Cache_CGPathApply { internal static nint Value; }
     public static void CGPathApply(void* arg_path, void* arg_info, void* arg_function) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CGPathApply.Value, Native.Library, "CGPathApply"))(arg_path, arg_info, arg_function);
+        PommeMetalDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPathApply.Value, Native.Library, "CGPathApply"), arg_path, arg_info, arg_function, "CGPathApply");
     private static class Cache_CGPathApplyWithBlock { internal static nint Value; }
     public static void CGPathApplyWithBlock(void* arg_path, nint arg_block) =>
-        ((delegate* unmanaged<void*, nint, void>) ObjCRuntime.Export(ref Cache_CGPathApplyWithBlock.Value, Native.Library, "CGPathApplyWithBlock"))(arg_path, arg_block);
+        PommeMetalDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_CGPathApplyWithBlock.Value, Native.Library, "CGPathApplyWithBlock"), arg_path, arg_block, "CGPathApplyWithBlock");
     private static class Cache_CGPathCreateCopyByNormalizing { internal static nint Value; }
     public static void* CGPathCreateCopyByNormalizing(void* arg_path, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, bool, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyByNormalizing.Value, Native.Library, "CGPathCreateCopyByNormalizing"))(arg_path, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyByNormalizing.Value, Native.Library, "CGPathCreateCopyByNormalizing"), arg_path, arg_evenOddFillRule, "CGPathCreateCopyByNormalizing");
     private static class Cache_CGPathCreateCopyByUnioningPath { internal static nint Value; }
     public static void* CGPathCreateCopyByUnioningPath(void* arg_path, void* arg_maskPath, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, void*, bool, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyByUnioningPath.Value, Native.Library, "CGPathCreateCopyByUnioningPath"))(arg_path, arg_maskPath, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyByUnioningPath.Value, Native.Library, "CGPathCreateCopyByUnioningPath"), arg_path, arg_maskPath, arg_evenOddFillRule, "CGPathCreateCopyByUnioningPath");
     private static class Cache_CGPathCreateCopyByIntersectingPath { internal static nint Value; }
     public static void* CGPathCreateCopyByIntersectingPath(void* arg_path, void* arg_maskPath, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, void*, bool, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyByIntersectingPath.Value, Native.Library, "CGPathCreateCopyByIntersectingPath"))(arg_path, arg_maskPath, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyByIntersectingPath.Value, Native.Library, "CGPathCreateCopyByIntersectingPath"), arg_path, arg_maskPath, arg_evenOddFillRule, "CGPathCreateCopyByIntersectingPath");
     private static class Cache_CGPathCreateCopyBySubtractingPath { internal static nint Value; }
     public static void* CGPathCreateCopyBySubtractingPath(void* arg_path, void* arg_maskPath, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, void*, bool, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyBySubtractingPath.Value, Native.Library, "CGPathCreateCopyBySubtractingPath"))(arg_path, arg_maskPath, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyBySubtractingPath.Value, Native.Library, "CGPathCreateCopyBySubtractingPath"), arg_path, arg_maskPath, arg_evenOddFillRule, "CGPathCreateCopyBySubtractingPath");
     private static class Cache_CGPathCreateCopyBySymmetricDifferenceOfPath { internal static nint Value; }
     public static void* CGPathCreateCopyBySymmetricDifferenceOfPath(void* arg_path, void* arg_maskPath, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, void*, bool, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyBySymmetricDifferenceOfPath.Value, Native.Library, "CGPathCreateCopyBySymmetricDifferenceOfPath"))(arg_path, arg_maskPath, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyBySymmetricDifferenceOfPath.Value, Native.Library, "CGPathCreateCopyBySymmetricDifferenceOfPath"), arg_path, arg_maskPath, arg_evenOddFillRule, "CGPathCreateCopyBySymmetricDifferenceOfPath");
     private static class Cache_CGPathCreateCopyOfLineBySubtractingPath { internal static nint Value; }
     public static void* CGPathCreateCopyOfLineBySubtractingPath(void* arg_path, void* arg_maskPath, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, void*, bool, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyOfLineBySubtractingPath.Value, Native.Library, "CGPathCreateCopyOfLineBySubtractingPath"))(arg_path, arg_maskPath, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyOfLineBySubtractingPath.Value, Native.Library, "CGPathCreateCopyOfLineBySubtractingPath"), arg_path, arg_maskPath, arg_evenOddFillRule, "CGPathCreateCopyOfLineBySubtractingPath");
     private static class Cache_CGPathCreateCopyOfLineByIntersectingPath { internal static nint Value; }
     public static void* CGPathCreateCopyOfLineByIntersectingPath(void* arg_path, void* arg_maskPath, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, void*, bool, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyOfLineByIntersectingPath.Value, Native.Library, "CGPathCreateCopyOfLineByIntersectingPath"))(arg_path, arg_maskPath, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyOfLineByIntersectingPath.Value, Native.Library, "CGPathCreateCopyOfLineByIntersectingPath"), arg_path, arg_maskPath, arg_evenOddFillRule, "CGPathCreateCopyOfLineByIntersectingPath");
     private static class Cache_CGPathCreateSeparateComponents { internal static nint Value; }
     public static void* CGPathCreateSeparateComponents(void* arg_path, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, bool, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateSeparateComponents.Value, Native.Library, "CGPathCreateSeparateComponents"))(arg_path, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateSeparateComponents.Value, Native.Library, "CGPathCreateSeparateComponents"), arg_path, arg_evenOddFillRule, "CGPathCreateSeparateComponents");
     private static class Cache_CGPathCreateCopyByFlattening { internal static nint Value; }
     public static void* CGPathCreateCopyByFlattening(void* arg_path, double arg_flatteningThreshold) =>
-        ((delegate* unmanaged<void*, double, void*>) ObjCRuntime.Export(ref Cache_CGPathCreateCopyByFlattening.Value, Native.Library, "CGPathCreateCopyByFlattening"))(arg_path, arg_flatteningThreshold);
+        PommeMetalDispatch.call_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CGPathCreateCopyByFlattening.Value, Native.Library, "CGPathCreateCopyByFlattening"), arg_path, arg_flatteningThreshold, "CGPathCreateCopyByFlattening");
     private static class Cache_CGPathIntersectsPath { internal static nint Value; }
     public static bool CGPathIntersectsPath(void* arg_path1, void* arg_path2, bool arg_evenOddFillRule) =>
-        ((delegate* unmanaged<void*, void*, bool, bool>) ObjCRuntime.Export(ref Cache_CGPathIntersectsPath.Value, Native.Library, "CGPathIntersectsPath"))(arg_path1, arg_path2, arg_evenOddFillRule);
+        PommeMetalDispatch.call_ptr_ptr_bool_bool(ObjCRuntime.Export(ref Cache_CGPathIntersectsPath.Value, Native.Library, "CGPathIntersectsPath"), arg_path1, arg_path2, arg_evenOddFillRule, "CGPathIntersectsPath");
     private static class Cache_CGPDFObjectGetType { internal static nint Value; }
     public static CoreGraphics.CGPDFObjectType CGPDFObjectGetType(void* arg_object) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPDFObjectType>) ObjCRuntime.Export(ref Cache_CGPDFObjectGetType.Value, Native.Library, "CGPDFObjectGetType"))(arg_object);
+        (CoreGraphics.CGPDFObjectType)PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGPDFObjectGetType.Value, Native.Library, "CGPDFObjectGetType"), arg_object, "CGPDFObjectGetType");
     private static class Cache_CGPDFObjectGetValue { internal static nint Value; }
     public static bool CGPDFObjectGetValue(void* arg_object, CoreGraphics.CGPDFObjectType arg_type, void* arg_value) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPDFObjectType, void*, bool>) ObjCRuntime.Export(ref Cache_CGPDFObjectGetValue.Value, Native.Library, "CGPDFObjectGetValue"))(arg_object, arg_type, arg_value);
+        PommeMetalDispatch.call_ptr_int_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFObjectGetValue.Value, Native.Library, "CGPDFObjectGetValue"), arg_object, (int)arg_type, arg_value, "CGPDFObjectGetValue");
     private static class Cache_CGPDFStreamGetDictionary { internal static nint Value; }
     public static void* CGPDFStreamGetDictionary(void* arg_stream) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFStreamGetDictionary.Value, Native.Library, "CGPDFStreamGetDictionary"))(arg_stream);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFStreamGetDictionary.Value, Native.Library, "CGPDFStreamGetDictionary"), arg_stream, "CGPDFStreamGetDictionary");
     private static class Cache_CGPDFStreamCopyData { internal static nint Value; }
     public static void* CGPDFStreamCopyData(void* arg_stream, CoreGraphics.CGPDFDataFormat* arg_format) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPDFDataFormat*, void*>) ObjCRuntime.Export(ref Cache_CGPDFStreamCopyData.Value, Native.Library, "CGPDFStreamCopyData"))(arg_stream, arg_format);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFStreamCopyData.Value, Native.Library, "CGPDFStreamCopyData"), arg_stream, arg_format, "CGPDFStreamCopyData");
     private static class Cache_CGPDFStringGetLength { internal static nint Value; }
     public static nuint CGPDFStringGetLength(void* arg_string) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGPDFStringGetLength.Value, Native.Library, "CGPDFStringGetLength"))(arg_string);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGPDFStringGetLength.Value, Native.Library, "CGPDFStringGetLength"), arg_string, "CGPDFStringGetLength");
     private static class Cache_CGPDFStringGetBytePtr { internal static nint Value; }
     public static byte* CGPDFStringGetBytePtr(void* arg_string) =>
-        ((delegate* unmanaged<void*, byte*>) ObjCRuntime.Export(ref Cache_CGPDFStringGetBytePtr.Value, Native.Library, "CGPDFStringGetBytePtr"))(arg_string);
+        (byte*)PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFStringGetBytePtr.Value, Native.Library, "CGPDFStringGetBytePtr"), arg_string, "CGPDFStringGetBytePtr");
     private static class Cache_CGPDFStringCopyTextString { internal static nint Value; }
     public static void* CGPDFStringCopyTextString(void* arg_string) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFStringCopyTextString.Value, Native.Library, "CGPDFStringCopyTextString"))(arg_string);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFStringCopyTextString.Value, Native.Library, "CGPDFStringCopyTextString"), arg_string, "CGPDFStringCopyTextString");
     private static class Cache_CGPDFStringCopyDate { internal static nint Value; }
     public static void* CGPDFStringCopyDate(void* arg_string) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFStringCopyDate.Value, Native.Library, "CGPDFStringCopyDate"))(arg_string);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFStringCopyDate.Value, Native.Library, "CGPDFStringCopyDate"), arg_string, "CGPDFStringCopyDate");
     private static class Cache_CGPDFArrayGetCount { internal static nint Value; }
     public static nuint CGPDFArrayGetCount(void* arg_array) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetCount.Value, Native.Library, "CGPDFArrayGetCount"))(arg_array);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGPDFArrayGetCount.Value, Native.Library, "CGPDFArrayGetCount"), arg_array, "CGPDFArrayGetCount");
     private static class Cache_CGPDFArrayGetObject { internal static nint Value; }
     public static bool CGPDFArrayGetObject(void* arg_array, nuint arg_index, void** arg_value) =>
-        ((delegate* unmanaged<void*, nuint, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetObject.Value, Native.Library, "CGPDFArrayGetObject"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetObject.Value, Native.Library, "CGPDFArrayGetObject"), arg_array, arg_index, arg_value, "CGPDFArrayGetObject");
     private static class Cache_CGPDFArrayGetNull { internal static nint Value; }
     public static bool CGPDFArrayGetNull(void* arg_array, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetNull.Value, Native.Library, "CGPDFArrayGetNull"))(arg_array, arg_index);
+        PommeMetalDispatch.call_ptr_nuint_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetNull.Value, Native.Library, "CGPDFArrayGetNull"), arg_array, arg_index, "CGPDFArrayGetNull");
     private static class Cache_CGPDFArrayGetBoolean { internal static nint Value; }
     public static bool CGPDFArrayGetBoolean(void* arg_array, nuint arg_index, byte* arg_value) =>
-        ((delegate* unmanaged<void*, nuint, byte*, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetBoolean.Value, Native.Library, "CGPDFArrayGetBoolean"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetBoolean.Value, Native.Library, "CGPDFArrayGetBoolean"), arg_array, arg_index, arg_value, "CGPDFArrayGetBoolean");
     private static class Cache_CGPDFArrayGetInteger { internal static nint Value; }
     public static bool CGPDFArrayGetInteger(void* arg_array, nuint arg_index, long* arg_value) =>
-        ((delegate* unmanaged<void*, nuint, long*, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetInteger.Value, Native.Library, "CGPDFArrayGetInteger"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetInteger.Value, Native.Library, "CGPDFArrayGetInteger"), arg_array, arg_index, arg_value, "CGPDFArrayGetInteger");
     private static class Cache_CGPDFArrayGetNumber { internal static nint Value; }
     public static bool CGPDFArrayGetNumber(void* arg_array, nuint arg_index, double* arg_value) =>
-        ((delegate* unmanaged<void*, nuint, double*, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetNumber.Value, Native.Library, "CGPDFArrayGetNumber"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetNumber.Value, Native.Library, "CGPDFArrayGetNumber"), arg_array, arg_index, arg_value, "CGPDFArrayGetNumber");
     private static class Cache_CGPDFArrayGetName { internal static nint Value; }
     public static bool CGPDFArrayGetName(void* arg_array, nuint arg_index, sbyte** arg_value) =>
-        ((delegate* unmanaged<void*, nuint, sbyte**, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetName.Value, Native.Library, "CGPDFArrayGetName"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetName.Value, Native.Library, "CGPDFArrayGetName"), arg_array, arg_index, arg_value, "CGPDFArrayGetName");
     private static class Cache_CGPDFArrayGetString { internal static nint Value; }
     public static bool CGPDFArrayGetString(void* arg_array, nuint arg_index, void** arg_value) =>
-        ((delegate* unmanaged<void*, nuint, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetString.Value, Native.Library, "CGPDFArrayGetString"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetString.Value, Native.Library, "CGPDFArrayGetString"), arg_array, arg_index, arg_value, "CGPDFArrayGetString");
     private static class Cache_CGPDFArrayGetArray { internal static nint Value; }
     public static bool CGPDFArrayGetArray(void* arg_array, nuint arg_index, void** arg_value) =>
-        ((delegate* unmanaged<void*, nuint, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetArray.Value, Native.Library, "CGPDFArrayGetArray"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetArray.Value, Native.Library, "CGPDFArrayGetArray"), arg_array, arg_index, arg_value, "CGPDFArrayGetArray");
     private static class Cache_CGPDFArrayGetDictionary { internal static nint Value; }
     public static bool CGPDFArrayGetDictionary(void* arg_array, nuint arg_index, void** arg_value) =>
-        ((delegate* unmanaged<void*, nuint, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetDictionary.Value, Native.Library, "CGPDFArrayGetDictionary"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetDictionary.Value, Native.Library, "CGPDFArrayGetDictionary"), arg_array, arg_index, arg_value, "CGPDFArrayGetDictionary");
     private static class Cache_CGPDFArrayGetStream { internal static nint Value; }
     public static bool CGPDFArrayGetStream(void* arg_array, nuint arg_index, void** arg_value) =>
-        ((delegate* unmanaged<void*, nuint, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFArrayGetStream.Value, Native.Library, "CGPDFArrayGetStream"))(arg_array, arg_index, arg_value);
+        PommeMetalDispatch.call_ptr_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFArrayGetStream.Value, Native.Library, "CGPDFArrayGetStream"), arg_array, arg_index, arg_value, "CGPDFArrayGetStream");
     private static class Cache_CGPDFArrayApplyBlock { internal static nint Value; }
     public static void CGPDFArrayApplyBlock(void* arg_array, nint arg_block, void* arg_info) =>
-        ((delegate* unmanaged<void*, nint, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFArrayApplyBlock.Value, Native.Library, "CGPDFArrayApplyBlock"))(arg_array, arg_block, arg_info);
+        PommeMetalDispatch.call_ptr_nint_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFArrayApplyBlock.Value, Native.Library, "CGPDFArrayApplyBlock"), arg_array, arg_block, arg_info, "CGPDFArrayApplyBlock");
     private static class Cache_CGPDFDictionaryGetCount { internal static nint Value; }
     public static nuint CGPDFDictionaryGetCount(void* arg_dict) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetCount.Value, Native.Library, "CGPDFDictionaryGetCount"))(arg_dict);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetCount.Value, Native.Library, "CGPDFDictionaryGetCount"), arg_dict, "CGPDFDictionaryGetCount");
     private static class Cache_CGPDFDictionaryGetObject { internal static nint Value; }
     public static bool CGPDFDictionaryGetObject(void* arg_dict, sbyte* arg_key, void** arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetObject.Value, Native.Library, "CGPDFDictionaryGetObject"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetObject.Value, Native.Library, "CGPDFDictionaryGetObject"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetObject");
     private static class Cache_CGPDFDictionaryGetBoolean { internal static nint Value; }
     public static bool CGPDFDictionaryGetBoolean(void* arg_dict, sbyte* arg_key, byte* arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, byte*, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetBoolean.Value, Native.Library, "CGPDFDictionaryGetBoolean"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetBoolean.Value, Native.Library, "CGPDFDictionaryGetBoolean"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetBoolean");
     private static class Cache_CGPDFDictionaryGetInteger { internal static nint Value; }
     public static bool CGPDFDictionaryGetInteger(void* arg_dict, sbyte* arg_key, long* arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, long*, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetInteger.Value, Native.Library, "CGPDFDictionaryGetInteger"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetInteger.Value, Native.Library, "CGPDFDictionaryGetInteger"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetInteger");
     private static class Cache_CGPDFDictionaryGetNumber { internal static nint Value; }
     public static bool CGPDFDictionaryGetNumber(void* arg_dict, sbyte* arg_key, double* arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, double*, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetNumber.Value, Native.Library, "CGPDFDictionaryGetNumber"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetNumber.Value, Native.Library, "CGPDFDictionaryGetNumber"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetNumber");
     private static class Cache_CGPDFDictionaryGetName { internal static nint Value; }
     public static bool CGPDFDictionaryGetName(void* arg_dict, sbyte* arg_key, sbyte** arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, sbyte**, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetName.Value, Native.Library, "CGPDFDictionaryGetName"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetName.Value, Native.Library, "CGPDFDictionaryGetName"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetName");
     private static class Cache_CGPDFDictionaryGetString { internal static nint Value; }
     public static bool CGPDFDictionaryGetString(void* arg_dict, sbyte* arg_key, void** arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetString.Value, Native.Library, "CGPDFDictionaryGetString"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetString.Value, Native.Library, "CGPDFDictionaryGetString"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetString");
     private static class Cache_CGPDFDictionaryGetArray { internal static nint Value; }
     public static bool CGPDFDictionaryGetArray(void* arg_dict, sbyte* arg_key, void** arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetArray.Value, Native.Library, "CGPDFDictionaryGetArray"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetArray.Value, Native.Library, "CGPDFDictionaryGetArray"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetArray");
     private static class Cache_CGPDFDictionaryGetDictionary { internal static nint Value; }
     public static bool CGPDFDictionaryGetDictionary(void* arg_dict, sbyte* arg_key, void** arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetDictionary.Value, Native.Library, "CGPDFDictionaryGetDictionary"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetDictionary.Value, Native.Library, "CGPDFDictionaryGetDictionary"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetDictionary");
     private static class Cache_CGPDFDictionaryGetStream { internal static nint Value; }
     public static bool CGPDFDictionaryGetStream(void* arg_dict, sbyte* arg_key, void** arg_value) =>
-        ((delegate* unmanaged<void*, sbyte*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetStream.Value, Native.Library, "CGPDFDictionaryGetStream"))(arg_dict, arg_key, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDictionaryGetStream.Value, Native.Library, "CGPDFDictionaryGetStream"), arg_dict, arg_key, arg_value, "CGPDFDictionaryGetStream");
     private static class Cache_CGPDFDictionaryApplyFunction { internal static nint Value; }
     public static void CGPDFDictionaryApplyFunction(void* arg_dict, void* arg_function, void* arg_info) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryApplyFunction.Value, Native.Library, "CGPDFDictionaryApplyFunction"))(arg_dict, arg_function, arg_info);
+        PommeMetalDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFDictionaryApplyFunction.Value, Native.Library, "CGPDFDictionaryApplyFunction"), arg_dict, arg_function, arg_info, "CGPDFDictionaryApplyFunction");
     private static class Cache_CGPDFDictionaryApplyBlock { internal static nint Value; }
     public static void CGPDFDictionaryApplyBlock(void* arg_dict, nint arg_block, void* arg_info) =>
-        ((delegate* unmanaged<void*, nint, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFDictionaryApplyBlock.Value, Native.Library, "CGPDFDictionaryApplyBlock"))(arg_dict, arg_block, arg_info);
+        PommeMetalDispatch.call_ptr_nint_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFDictionaryApplyBlock.Value, Native.Library, "CGPDFDictionaryApplyBlock"), arg_dict, arg_block, arg_info, "CGPDFDictionaryApplyBlock");
     private static class Cache_CGPDFPageRetain { internal static nint Value; }
     public static void* CGPDFPageRetain(void* arg_page) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFPageRetain.Value, Native.Library, "CGPDFPageRetain"))(arg_page);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFPageRetain.Value, Native.Library, "CGPDFPageRetain"), arg_page, "CGPDFPageRetain");
     private static class Cache_CGPDFPageRelease { internal static nint Value; }
     public static void CGPDFPageRelease(void* arg_page) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFPageRelease.Value, Native.Library, "CGPDFPageRelease"))(arg_page);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFPageRelease.Value, Native.Library, "CGPDFPageRelease"), arg_page, "CGPDFPageRelease");
     private static class Cache_CGPDFPageGetDocument { internal static nint Value; }
     public static void* CGPDFPageGetDocument(void* arg_page) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFPageGetDocument.Value, Native.Library, "CGPDFPageGetDocument"))(arg_page);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFPageGetDocument.Value, Native.Library, "CGPDFPageGetDocument"), arg_page, "CGPDFPageGetDocument");
     private static class Cache_CGPDFPageGetPageNumber { internal static nint Value; }
     public static nuint CGPDFPageGetPageNumber(void* arg_page) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGPDFPageGetPageNumber.Value, Native.Library, "CGPDFPageGetPageNumber"))(arg_page);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGPDFPageGetPageNumber.Value, Native.Library, "CGPDFPageGetPageNumber"), arg_page, "CGPDFPageGetPageNumber");
     private static class Cache_CGPDFPageGetBoxRect { internal static nint Value; }
     public static CoreFoundation.CGRect CGPDFPageGetBoxRect(void* arg_page, CoreGraphics.CGPDFBox arg_box) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPDFBox, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGPDFPageGetBoxRect.Value, Native.Library, "CGPDFPageGetBoxRect"))(arg_page, arg_box);
+        PommeMetalDispatch.call_ptr_int_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGPDFPageGetBoxRect.Value, Native.Library, "CGPDFPageGetBoxRect"), arg_page, (int)arg_box, "CGPDFPageGetBoxRect");
     private static class Cache_CGPDFPageGetRotationAngle { internal static nint Value; }
     public static int CGPDFPageGetRotationAngle(void* arg_page) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGPDFPageGetRotationAngle.Value, Native.Library, "CGPDFPageGetRotationAngle"))(arg_page);
+        PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGPDFPageGetRotationAngle.Value, Native.Library, "CGPDFPageGetRotationAngle"), arg_page, "CGPDFPageGetRotationAngle");
     private static class Cache_CGPDFPageGetDrawingTransform { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGPDFPageGetDrawingTransform(void* arg_page, CoreGraphics.CGPDFBox arg_box, CoreFoundation.CGRect arg_rect, int arg_rotate, bool arg_preserveAspectRatio) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPDFBox, CoreFoundation.CGRect, int, bool, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGPDFPageGetDrawingTransform.Value, Native.Library, "CGPDFPageGetDrawingTransform"))(arg_page, arg_box, arg_rect, arg_rotate, arg_preserveAspectRatio);
+        PommeMetalDispatch.call_ptr_int_CoreFoundation_CGRect_int_bool_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGPDFPageGetDrawingTransform.Value, Native.Library, "CGPDFPageGetDrawingTransform"), arg_page, (int)arg_box, arg_rect, arg_rotate, arg_preserveAspectRatio, "CGPDFPageGetDrawingTransform");
     private static class Cache_CGPDFPageGetDictionary { internal static nint Value; }
     public static void* CGPDFPageGetDictionary(void* arg_page) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFPageGetDictionary.Value, Native.Library, "CGPDFPageGetDictionary"))(arg_page);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFPageGetDictionary.Value, Native.Library, "CGPDFPageGetDictionary"), arg_page, "CGPDFPageGetDictionary");
     private static class Cache_CGPDFPageGetTypeID { internal static nint Value; }
     public static ulong CGPDFPageGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGPDFPageGetTypeID.Value, Native.Library, "CGPDFPageGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGPDFPageGetTypeID.Value, Native.Library, "CGPDFPageGetTypeID"), "CGPDFPageGetTypeID");
     private static class Cache_CGPDFDocumentCreateWithProvider { internal static nint Value; }
     public static void* CGPDFDocumentCreateWithProvider(void* arg_provider) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFDocumentCreateWithProvider.Value, Native.Library, "CGPDFDocumentCreateWithProvider"))(arg_provider);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFDocumentCreateWithProvider.Value, Native.Library, "CGPDFDocumentCreateWithProvider"), arg_provider, "CGPDFDocumentCreateWithProvider");
     private static class Cache_CGPDFDocumentCreateWithURL { internal static nint Value; }
     public static void* CGPDFDocumentCreateWithURL(void* arg_url) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFDocumentCreateWithURL.Value, Native.Library, "CGPDFDocumentCreateWithURL"))(arg_url);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFDocumentCreateWithURL.Value, Native.Library, "CGPDFDocumentCreateWithURL"), arg_url, "CGPDFDocumentCreateWithURL");
     private static class Cache_CGPDFDocumentRetain { internal static nint Value; }
     public static void* CGPDFDocumentRetain(void* arg_document) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFDocumentRetain.Value, Native.Library, "CGPDFDocumentRetain"))(arg_document);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFDocumentRetain.Value, Native.Library, "CGPDFDocumentRetain"), arg_document, "CGPDFDocumentRetain");
     private static class Cache_CGPDFDocumentRelease { internal static nint Value; }
     public static void CGPDFDocumentRelease(void* arg_document) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFDocumentRelease.Value, Native.Library, "CGPDFDocumentRelease"))(arg_document);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFDocumentRelease.Value, Native.Library, "CGPDFDocumentRelease"), arg_document, "CGPDFDocumentRelease");
     private static class Cache_CGPDFDocumentGetVersion { internal static nint Value; }
     public static void CGPDFDocumentGetVersion(void* arg_document, int* arg_majorVersion, int* arg_minorVersion) =>
-        ((delegate* unmanaged<void*, int*, int*, void>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetVersion.Value, Native.Library, "CGPDFDocumentGetVersion"))(arg_document, arg_majorVersion, arg_minorVersion);
+        PommeMetalDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetVersion.Value, Native.Library, "CGPDFDocumentGetVersion"), arg_document, arg_majorVersion, arg_minorVersion, "CGPDFDocumentGetVersion");
     private static class Cache_CGPDFDocumentIsEncrypted { internal static nint Value; }
     public static bool CGPDFDocumentIsEncrypted(void* arg_document) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGPDFDocumentIsEncrypted.Value, Native.Library, "CGPDFDocumentIsEncrypted"))(arg_document);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDocumentIsEncrypted.Value, Native.Library, "CGPDFDocumentIsEncrypted"), arg_document, "CGPDFDocumentIsEncrypted");
     private static class Cache_CGPDFDocumentUnlockWithPassword { internal static nint Value; }
     public static bool CGPDFDocumentUnlockWithPassword(void* arg_document, sbyte* arg_password) =>
-        ((delegate* unmanaged<void*, sbyte*, bool>) ObjCRuntime.Export(ref Cache_CGPDFDocumentUnlockWithPassword.Value, Native.Library, "CGPDFDocumentUnlockWithPassword"))(arg_document, arg_password);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDocumentUnlockWithPassword.Value, Native.Library, "CGPDFDocumentUnlockWithPassword"), arg_document, arg_password, "CGPDFDocumentUnlockWithPassword");
     private static class Cache_CGPDFDocumentIsUnlocked { internal static nint Value; }
     public static bool CGPDFDocumentIsUnlocked(void* arg_document) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGPDFDocumentIsUnlocked.Value, Native.Library, "CGPDFDocumentIsUnlocked"))(arg_document);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDocumentIsUnlocked.Value, Native.Library, "CGPDFDocumentIsUnlocked"), arg_document, "CGPDFDocumentIsUnlocked");
     private static class Cache_CGPDFDocumentAllowsPrinting { internal static nint Value; }
     public static bool CGPDFDocumentAllowsPrinting(void* arg_document) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGPDFDocumentAllowsPrinting.Value, Native.Library, "CGPDFDocumentAllowsPrinting"))(arg_document);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDocumentAllowsPrinting.Value, Native.Library, "CGPDFDocumentAllowsPrinting"), arg_document, "CGPDFDocumentAllowsPrinting");
     private static class Cache_CGPDFDocumentAllowsCopying { internal static nint Value; }
     public static bool CGPDFDocumentAllowsCopying(void* arg_document) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGPDFDocumentAllowsCopying.Value, Native.Library, "CGPDFDocumentAllowsCopying"))(arg_document);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFDocumentAllowsCopying.Value, Native.Library, "CGPDFDocumentAllowsCopying"), arg_document, "CGPDFDocumentAllowsCopying");
     private static class Cache_CGPDFDocumentGetNumberOfPages { internal static nint Value; }
     public static nuint CGPDFDocumentGetNumberOfPages(void* arg_document) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetNumberOfPages.Value, Native.Library, "CGPDFDocumentGetNumberOfPages"))(arg_document);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetNumberOfPages.Value, Native.Library, "CGPDFDocumentGetNumberOfPages"), arg_document, "CGPDFDocumentGetNumberOfPages");
     private static class Cache_CGPDFDocumentGetPage { internal static nint Value; }
     public static void* CGPDFDocumentGetPage(void* arg_document, nuint arg_pageNumber) =>
-        ((delegate* unmanaged<void*, nuint, void*>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetPage.Value, Native.Library, "CGPDFDocumentGetPage"))(arg_document, arg_pageNumber);
+        PommeMetalDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetPage.Value, Native.Library, "CGPDFDocumentGetPage"), arg_document, arg_pageNumber, "CGPDFDocumentGetPage");
     private static class Cache_CGPDFDocumentGetCatalog { internal static nint Value; }
     public static void* CGPDFDocumentGetCatalog(void* arg_document) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetCatalog.Value, Native.Library, "CGPDFDocumentGetCatalog"))(arg_document);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetCatalog.Value, Native.Library, "CGPDFDocumentGetCatalog"), arg_document, "CGPDFDocumentGetCatalog");
     private static class Cache_CGPDFDocumentGetInfo { internal static nint Value; }
     public static void* CGPDFDocumentGetInfo(void* arg_document) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetInfo.Value, Native.Library, "CGPDFDocumentGetInfo"))(arg_document);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetInfo.Value, Native.Library, "CGPDFDocumentGetInfo"), arg_document, "CGPDFDocumentGetInfo");
     private static class Cache_CGPDFDocumentGetID { internal static nint Value; }
     public static void* CGPDFDocumentGetID(void* arg_document) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetID.Value, Native.Library, "CGPDFDocumentGetID"))(arg_document);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetID.Value, Native.Library, "CGPDFDocumentGetID"), arg_document, "CGPDFDocumentGetID");
     private static class Cache_CGPDFDocumentGetTypeID { internal static nint Value; }
     public static ulong CGPDFDocumentGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetTypeID.Value, Native.Library, "CGPDFDocumentGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetTypeID.Value, Native.Library, "CGPDFDocumentGetTypeID"), "CGPDFDocumentGetTypeID");
     private static class Cache_CGPDFDocumentGetOutline { internal static nint Value; }
     public static void* CGPDFDocumentGetOutline(void* arg_document) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetOutline.Value, Native.Library, "CGPDFDocumentGetOutline"))(arg_document);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetOutline.Value, Native.Library, "CGPDFDocumentGetOutline"), arg_document, "CGPDFDocumentGetOutline");
     private static class Cache_CGPDFDocumentGetAccessPermissions { internal static nint Value; }
     public static CoreGraphics.CGPDFAccessPermissions CGPDFDocumentGetAccessPermissions(void* arg_document) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPDFAccessPermissions>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetAccessPermissions.Value, Native.Library, "CGPDFDocumentGetAccessPermissions"))(arg_document);
+        (CoreGraphics.CGPDFAccessPermissions)PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetAccessPermissions.Value, Native.Library, "CGPDFDocumentGetAccessPermissions"), arg_document, "CGPDFDocumentGetAccessPermissions");
     private static class Cache_CGPDFDocumentGetMediaBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGPDFDocumentGetMediaBox(void* arg_document, int arg_page) =>
-        ((delegate* unmanaged<void*, int, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetMediaBox.Value, Native.Library, "CGPDFDocumentGetMediaBox"))(arg_document, arg_page);
+        PommeMetalDispatch.call_ptr_int_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetMediaBox.Value, Native.Library, "CGPDFDocumentGetMediaBox"), arg_document, arg_page, "CGPDFDocumentGetMediaBox");
     private static class Cache_CGPDFDocumentGetCropBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGPDFDocumentGetCropBox(void* arg_document, int arg_page) =>
-        ((delegate* unmanaged<void*, int, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetCropBox.Value, Native.Library, "CGPDFDocumentGetCropBox"))(arg_document, arg_page);
+        PommeMetalDispatch.call_ptr_int_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetCropBox.Value, Native.Library, "CGPDFDocumentGetCropBox"), arg_document, arg_page, "CGPDFDocumentGetCropBox");
     private static class Cache_CGPDFDocumentGetBleedBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGPDFDocumentGetBleedBox(void* arg_document, int arg_page) =>
-        ((delegate* unmanaged<void*, int, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetBleedBox.Value, Native.Library, "CGPDFDocumentGetBleedBox"))(arg_document, arg_page);
+        PommeMetalDispatch.call_ptr_int_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetBleedBox.Value, Native.Library, "CGPDFDocumentGetBleedBox"), arg_document, arg_page, "CGPDFDocumentGetBleedBox");
     private static class Cache_CGPDFDocumentGetTrimBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGPDFDocumentGetTrimBox(void* arg_document, int arg_page) =>
-        ((delegate* unmanaged<void*, int, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetTrimBox.Value, Native.Library, "CGPDFDocumentGetTrimBox"))(arg_document, arg_page);
+        PommeMetalDispatch.call_ptr_int_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetTrimBox.Value, Native.Library, "CGPDFDocumentGetTrimBox"), arg_document, arg_page, "CGPDFDocumentGetTrimBox");
     private static class Cache_CGPDFDocumentGetArtBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGPDFDocumentGetArtBox(void* arg_document, int arg_page) =>
-        ((delegate* unmanaged<void*, int, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetArtBox.Value, Native.Library, "CGPDFDocumentGetArtBox"))(arg_document, arg_page);
+        PommeMetalDispatch.call_ptr_int_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetArtBox.Value, Native.Library, "CGPDFDocumentGetArtBox"), arg_document, arg_page, "CGPDFDocumentGetArtBox");
     private static class Cache_CGPDFDocumentGetRotationAngle { internal static nint Value; }
     public static int CGPDFDocumentGetRotationAngle(void* arg_document, int arg_page) =>
-        ((delegate* unmanaged<void*, int, int>) ObjCRuntime.Export(ref Cache_CGPDFDocumentGetRotationAngle.Value, Native.Library, "CGPDFDocumentGetRotationAngle"))(arg_document, arg_page);
+        PommeMetalDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_CGPDFDocumentGetRotationAngle.Value, Native.Library, "CGPDFDocumentGetRotationAngle"), arg_document, arg_page, "CGPDFDocumentGetRotationAngle");
     private static class Cache_CGFunctionGetTypeID { internal static nint Value; }
     public static ulong CGFunctionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGFunctionGetTypeID.Value, Native.Library, "CGFunctionGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGFunctionGetTypeID.Value, Native.Library, "CGFunctionGetTypeID"), "CGFunctionGetTypeID");
     private static class Cache_CGFunctionCreate { internal static nint Value; }
     public static void* CGFunctionCreate(void* arg_info, nuint arg_domainDimension, double* arg_domain, nuint arg_rangeDimension, double* arg_range, CoreGraphics.CGFunctionCallbacks* arg_callbacks) =>
-        ((delegate* unmanaged<void*, nuint, double*, nuint, double*, CoreGraphics.CGFunctionCallbacks*, void*>) ObjCRuntime.Export(ref Cache_CGFunctionCreate.Value, Native.Library, "CGFunctionCreate"))(arg_info, arg_domainDimension, arg_domain, arg_rangeDimension, arg_range, arg_callbacks);
+        PommeMetalDispatch.call_ptr_nuint_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFunctionCreate.Value, Native.Library, "CGFunctionCreate"), arg_info, arg_domainDimension, arg_domain, arg_rangeDimension, arg_range, arg_callbacks, "CGFunctionCreate");
     private static class Cache_CGFunctionRetain { internal static nint Value; }
     public static void* CGFunctionRetain(void* arg_function) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGFunctionRetain.Value, Native.Library, "CGFunctionRetain"))(arg_function);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGFunctionRetain.Value, Native.Library, "CGFunctionRetain"), arg_function, "CGFunctionRetain");
     private static class Cache_CGFunctionRelease { internal static nint Value; }
     public static void CGFunctionRelease(void* arg_function) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGFunctionRelease.Value, Native.Library, "CGFunctionRelease"))(arg_function);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGFunctionRelease.Value, Native.Library, "CGFunctionRelease"), arg_function, "CGFunctionRelease");
     private static class Cache_CGShadingGetTypeID { internal static nint Value; }
     public static ulong CGShadingGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGShadingGetTypeID.Value, Native.Library, "CGShadingGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGShadingGetTypeID.Value, Native.Library, "CGShadingGetTypeID"), "CGShadingGetTypeID");
     private static class Cache_CGShadingCreateAxial { internal static nint Value; }
     public static void* CGShadingCreateAxial(void* arg_space, CoreFoundation.CGPoint arg_start, CoreFoundation.CGPoint arg_end, void* arg_function, bool arg_extendStart, bool arg_extendEnd) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint, CoreFoundation.CGPoint, void*, bool, bool, void*>) ObjCRuntime.Export(ref Cache_CGShadingCreateAxial.Value, Native.Library, "CGShadingCreateAxial"))(arg_space, arg_start, arg_end, arg_function, arg_extendStart, arg_extendEnd);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint_CoreFoundation_CGPoint_ptr_bool_bool_ptr(ObjCRuntime.Export(ref Cache_CGShadingCreateAxial.Value, Native.Library, "CGShadingCreateAxial"), arg_space, arg_start, arg_end, arg_function, arg_extendStart, arg_extendEnd, "CGShadingCreateAxial");
     private static class Cache_CGShadingCreateAxialWithContentHeadroom { internal static nint Value; }
     public static void* CGShadingCreateAxialWithContentHeadroom(float arg_headroom, void* arg_space, CoreFoundation.CGPoint arg_start, CoreFoundation.CGPoint arg_end, void* arg_function, bool arg_extendStart, bool arg_extendEnd) =>
-        ((delegate* unmanaged<float, void*, CoreFoundation.CGPoint, CoreFoundation.CGPoint, void*, bool, bool, void*>) ObjCRuntime.Export(ref Cache_CGShadingCreateAxialWithContentHeadroom.Value, Native.Library, "CGShadingCreateAxialWithContentHeadroom"))(arg_headroom, arg_space, arg_start, arg_end, arg_function, arg_extendStart, arg_extendEnd);
+        PommeMetalDispatch.call_float_ptr_CoreFoundation_CGPoint_CoreFoundation_CGPoint_ptr_bool_bool_ptr(ObjCRuntime.Export(ref Cache_CGShadingCreateAxialWithContentHeadroom.Value, Native.Library, "CGShadingCreateAxialWithContentHeadroom"), arg_headroom, arg_space, arg_start, arg_end, arg_function, arg_extendStart, arg_extendEnd, "CGShadingCreateAxialWithContentHeadroom");
     private static class Cache_CGShadingCreateRadial { internal static nint Value; }
     public static void* CGShadingCreateRadial(void* arg_space, CoreFoundation.CGPoint arg_start, double arg_startRadius, CoreFoundation.CGPoint arg_end, double arg_endRadius, void* arg_function, bool arg_extendStart, bool arg_extendEnd) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint, double, CoreFoundation.CGPoint, double, void*, bool, bool, void*>) ObjCRuntime.Export(ref Cache_CGShadingCreateRadial.Value, Native.Library, "CGShadingCreateRadial"))(arg_space, arg_start, arg_startRadius, arg_end, arg_endRadius, arg_function, arg_extendStart, arg_extendEnd);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint_double_CoreFoundation_CGPoint_double_ptr_bool_bool_ptr(ObjCRuntime.Export(ref Cache_CGShadingCreateRadial.Value, Native.Library, "CGShadingCreateRadial"), arg_space, arg_start, arg_startRadius, arg_end, arg_endRadius, arg_function, arg_extendStart, arg_extendEnd, "CGShadingCreateRadial");
     private static class Cache_CGShadingCreateRadialWithContentHeadroom { internal static nint Value; }
     public static void* CGShadingCreateRadialWithContentHeadroom(float arg_headroom, void* arg_space, CoreFoundation.CGPoint arg_start, double arg_startRadius, CoreFoundation.CGPoint arg_end, double arg_endRadius, void* arg_function, bool arg_extendStart, bool arg_extendEnd) =>
-        ((delegate* unmanaged<float, void*, CoreFoundation.CGPoint, double, CoreFoundation.CGPoint, double, void*, bool, bool, void*>) ObjCRuntime.Export(ref Cache_CGShadingCreateRadialWithContentHeadroom.Value, Native.Library, "CGShadingCreateRadialWithContentHeadroom"))(arg_headroom, arg_space, arg_start, arg_startRadius, arg_end, arg_endRadius, arg_function, arg_extendStart, arg_extendEnd);
+        PommeMetalDispatch.call_float_ptr_CoreFoundation_CGPoint_double_CoreFoundation_CGPoint_double_ptr_bool_bool_ptr(ObjCRuntime.Export(ref Cache_CGShadingCreateRadialWithContentHeadroom.Value, Native.Library, "CGShadingCreateRadialWithContentHeadroom"), arg_headroom, arg_space, arg_start, arg_startRadius, arg_end, arg_endRadius, arg_function, arg_extendStart, arg_extendEnd, "CGShadingCreateRadialWithContentHeadroom");
     private static class Cache_CGShadingRetain { internal static nint Value; }
     public static void* CGShadingRetain(void* arg_shading) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGShadingRetain.Value, Native.Library, "CGShadingRetain"))(arg_shading);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGShadingRetain.Value, Native.Library, "CGShadingRetain"), arg_shading, "CGShadingRetain");
     private static class Cache_CGShadingRelease { internal static nint Value; }
     public static void CGShadingRelease(void* arg_shading) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGShadingRelease.Value, Native.Library, "CGShadingRelease"))(arg_shading);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGShadingRelease.Value, Native.Library, "CGShadingRelease"), arg_shading, "CGShadingRelease");
     private static class Cache_CGShadingGetContentHeadroom { internal static nint Value; }
     public static float CGShadingGetContentHeadroom(void* arg_shading) =>
-        ((delegate* unmanaged<void*, float>) ObjCRuntime.Export(ref Cache_CGShadingGetContentHeadroom.Value, Native.Library, "CGShadingGetContentHeadroom"))(arg_shading);
+        PommeMetalDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_CGShadingGetContentHeadroom.Value, Native.Library, "CGShadingGetContentHeadroom"), arg_shading, "CGShadingGetContentHeadroom");
     private static class Cache_CGEXRToneMappingGammaGetDefaultOptions { internal static nint Value; }
     public static void* CGEXRToneMappingGammaGetDefaultOptions() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGEXRToneMappingGammaGetDefaultOptions.Value, Native.Library, "CGEXRToneMappingGammaGetDefaultOptions"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGEXRToneMappingGammaGetDefaultOptions.Value, Native.Library, "CGEXRToneMappingGammaGetDefaultOptions"), "CGEXRToneMappingGammaGetDefaultOptions");
     private static class Cache_CGContextGetTypeID { internal static nint Value; }
     public static ulong CGContextGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGContextGetTypeID.Value, Native.Library, "CGContextGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGContextGetTypeID.Value, Native.Library, "CGContextGetTypeID"), "CGContextGetTypeID");
     private static class Cache_CGContextSaveGState { internal static nint Value; }
     public static void CGContextSaveGState(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextSaveGState.Value, Native.Library, "CGContextSaveGState"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSaveGState.Value, Native.Library, "CGContextSaveGState"), arg_c, "CGContextSaveGState");
     private static class Cache_CGContextRestoreGState { internal static nint Value; }
     public static void CGContextRestoreGState(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextRestoreGState.Value, Native.Library, "CGContextRestoreGState"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextRestoreGState.Value, Native.Library, "CGContextRestoreGState"), arg_c, "CGContextRestoreGState");
     private static class Cache_CGContextScaleCTM { internal static nint Value; }
     public static void CGContextScaleCTM(void* arg_c, double arg_sx, double arg_sy) =>
-        ((delegate* unmanaged<void*, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextScaleCTM.Value, Native.Library, "CGContextScaleCTM"))(arg_c, arg_sx, arg_sy);
+        PommeMetalDispatch.call_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGContextScaleCTM.Value, Native.Library, "CGContextScaleCTM"), arg_c, arg_sx, arg_sy, "CGContextScaleCTM");
     private static class Cache_CGContextTranslateCTM { internal static nint Value; }
     public static void CGContextTranslateCTM(void* arg_c, double arg_tx, double arg_ty) =>
-        ((delegate* unmanaged<void*, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextTranslateCTM.Value, Native.Library, "CGContextTranslateCTM"))(arg_c, arg_tx, arg_ty);
+        PommeMetalDispatch.call_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGContextTranslateCTM.Value, Native.Library, "CGContextTranslateCTM"), arg_c, arg_tx, arg_ty, "CGContextTranslateCTM");
     private static class Cache_CGContextRotateCTM { internal static nint Value; }
     public static void CGContextRotateCTM(void* arg_c, double arg_angle) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGContextRotateCTM.Value, Native.Library, "CGContextRotateCTM"))(arg_c, arg_angle);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGContextRotateCTM.Value, Native.Library, "CGContextRotateCTM"), arg_c, arg_angle, "CGContextRotateCTM");
     private static class Cache_CGContextConcatCTM { internal static nint Value; }
     public static void CGContextConcatCTM(void* arg_c, CoreFoundation.CGAffineTransform arg_transform) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform, void>) ObjCRuntime.Export(ref Cache_CGContextConcatCTM.Value, Native.Library, "CGContextConcatCTM"))(arg_c, arg_transform);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGAffineTransform_void(ObjCRuntime.Export(ref Cache_CGContextConcatCTM.Value, Native.Library, "CGContextConcatCTM"), arg_c, arg_transform, "CGContextConcatCTM");
     private static class Cache_CGContextGetCTM { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGContextGetCTM(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGContextGetCTM.Value, Native.Library, "CGContextGetCTM"))(arg_c);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGContextGetCTM.Value, Native.Library, "CGContextGetCTM"), arg_c, "CGContextGetCTM");
     private static class Cache_CGContextSetLineWidth { internal static nint Value; }
     public static void CGContextSetLineWidth(void* arg_c, double arg_width) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetLineWidth.Value, Native.Library, "CGContextSetLineWidth"))(arg_c, arg_width);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGContextSetLineWidth.Value, Native.Library, "CGContextSetLineWidth"), arg_c, arg_width, "CGContextSetLineWidth");
     private static class Cache_CGContextSetLineCap { internal static nint Value; }
     public static void CGContextSetLineCap(void* arg_c, CoreGraphics.CGLineCap arg_cap) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGLineCap, void>) ObjCRuntime.Export(ref Cache_CGContextSetLineCap.Value, Native.Library, "CGContextSetLineCap"))(arg_c, arg_cap);
+        PommeMetalDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CGContextSetLineCap.Value, Native.Library, "CGContextSetLineCap"), arg_c, (int)arg_cap, "CGContextSetLineCap");
     private static class Cache_CGContextSetLineJoin { internal static nint Value; }
     public static void CGContextSetLineJoin(void* arg_c, CoreGraphics.CGLineJoin arg_join) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGLineJoin, void>) ObjCRuntime.Export(ref Cache_CGContextSetLineJoin.Value, Native.Library, "CGContextSetLineJoin"))(arg_c, arg_join);
+        PommeMetalDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CGContextSetLineJoin.Value, Native.Library, "CGContextSetLineJoin"), arg_c, (int)arg_join, "CGContextSetLineJoin");
     private static class Cache_CGContextSetMiterLimit { internal static nint Value; }
     public static void CGContextSetMiterLimit(void* arg_c, double arg_limit) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetMiterLimit.Value, Native.Library, "CGContextSetMiterLimit"))(arg_c, arg_limit);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGContextSetMiterLimit.Value, Native.Library, "CGContextSetMiterLimit"), arg_c, arg_limit, "CGContextSetMiterLimit");
     private static class Cache_CGContextSetLineDash { internal static nint Value; }
     public static void CGContextSetLineDash(void* arg_c, double arg_phase, double* arg_lengths, nuint arg_count) =>
-        ((delegate* unmanaged<void*, double, double*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextSetLineDash.Value, Native.Library, "CGContextSetLineDash"))(arg_c, arg_phase, arg_lengths, arg_count);
+        PommeMetalDispatch.call_ptr_double_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextSetLineDash.Value, Native.Library, "CGContextSetLineDash"), arg_c, arg_phase, arg_lengths, arg_count, "CGContextSetLineDash");
     private static class Cache_CGContextSetFlatness { internal static nint Value; }
     public static void CGContextSetFlatness(void* arg_c, double arg_flatness) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetFlatness.Value, Native.Library, "CGContextSetFlatness"))(arg_c, arg_flatness);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGContextSetFlatness.Value, Native.Library, "CGContextSetFlatness"), arg_c, arg_flatness, "CGContextSetFlatness");
     private static class Cache_CGContextSetAlpha { internal static nint Value; }
     public static void CGContextSetAlpha(void* arg_c, double arg_alpha) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetAlpha.Value, Native.Library, "CGContextSetAlpha"))(arg_c, arg_alpha);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGContextSetAlpha.Value, Native.Library, "CGContextSetAlpha"), arg_c, arg_alpha, "CGContextSetAlpha");
     private static class Cache_CGContextSetBlendMode { internal static nint Value; }
     public static void CGContextSetBlendMode(void* arg_c, CoreGraphics.CGBlendMode arg_mode) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGBlendMode, void>) ObjCRuntime.Export(ref Cache_CGContextSetBlendMode.Value, Native.Library, "CGContextSetBlendMode"))(arg_c, arg_mode);
+        PommeMetalDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CGContextSetBlendMode.Value, Native.Library, "CGContextSetBlendMode"), arg_c, (int)arg_mode, "CGContextSetBlendMode");
     private static class Cache_CGContextBeginPath { internal static nint Value; }
     public static void CGContextBeginPath(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextBeginPath.Value, Native.Library, "CGContextBeginPath"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextBeginPath.Value, Native.Library, "CGContextBeginPath"), arg_c, "CGContextBeginPath");
     private static class Cache_CGContextMoveToPoint { internal static nint Value; }
     public static void CGContextMoveToPoint(void* arg_c, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextMoveToPoint.Value, Native.Library, "CGContextMoveToPoint"))(arg_c, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGContextMoveToPoint.Value, Native.Library, "CGContextMoveToPoint"), arg_c, arg_x, arg_y, "CGContextMoveToPoint");
     private static class Cache_CGContextAddLineToPoint { internal static nint Value; }
     public static void CGContextAddLineToPoint(void* arg_c, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextAddLineToPoint.Value, Native.Library, "CGContextAddLineToPoint"))(arg_c, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGContextAddLineToPoint.Value, Native.Library, "CGContextAddLineToPoint"), arg_c, arg_x, arg_y, "CGContextAddLineToPoint");
     private static class Cache_CGContextAddCurveToPoint { internal static nint Value; }
     public static void CGContextAddCurveToPoint(void* arg_c, double arg_cp1x, double arg_cp1y, double arg_cp2x, double arg_cp2y, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, double, double, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextAddCurveToPoint.Value, Native.Library, "CGContextAddCurveToPoint"))(arg_c, arg_cp1x, arg_cp1y, arg_cp2x, arg_cp2y, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_double_double_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGContextAddCurveToPoint.Value, Native.Library, "CGContextAddCurveToPoint"), arg_c, arg_cp1x, arg_cp1y, arg_cp2x, arg_cp2y, arg_x, arg_y, "CGContextAddCurveToPoint");
     private static class Cache_CGContextAddQuadCurveToPoint { internal static nint Value; }
     public static void CGContextAddQuadCurveToPoint(void* arg_c, double arg_cpx, double arg_cpy, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextAddQuadCurveToPoint.Value, Native.Library, "CGContextAddQuadCurveToPoint"))(arg_c, arg_cpx, arg_cpy, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGContextAddQuadCurveToPoint.Value, Native.Library, "CGContextAddQuadCurveToPoint"), arg_c, arg_cpx, arg_cpy, arg_x, arg_y, "CGContextAddQuadCurveToPoint");
     private static class Cache_CGContextClosePath { internal static nint Value; }
     public static void CGContextClosePath(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextClosePath.Value, Native.Library, "CGContextClosePath"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextClosePath.Value, Native.Library, "CGContextClosePath"), arg_c, "CGContextClosePath");
     private static class Cache_CGContextAddRect { internal static nint Value; }
     public static void CGContextAddRect(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGContextAddRect.Value, Native.Library, "CGContextAddRect"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGContextAddRect.Value, Native.Library, "CGContextAddRect"), arg_c, arg_rect, "CGContextAddRect");
     private static class Cache_CGContextAddRects { internal static nint Value; }
     public static void CGContextAddRects(void* arg_c, CoreFoundation.CGRect* arg_rects, nuint arg_count) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextAddRects.Value, Native.Library, "CGContextAddRects"))(arg_c, arg_rects, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextAddRects.Value, Native.Library, "CGContextAddRects"), arg_c, arg_rects, arg_count, "CGContextAddRects");
     private static class Cache_CGContextAddLines { internal static nint Value; }
     public static void CGContextAddLines(void* arg_c, CoreFoundation.CGPoint* arg_points, nuint arg_count) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextAddLines.Value, Native.Library, "CGContextAddLines"))(arg_c, arg_points, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextAddLines.Value, Native.Library, "CGContextAddLines"), arg_c, arg_points, arg_count, "CGContextAddLines");
     private static class Cache_CGContextAddEllipseInRect { internal static nint Value; }
     public static void CGContextAddEllipseInRect(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGContextAddEllipseInRect.Value, Native.Library, "CGContextAddEllipseInRect"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGContextAddEllipseInRect.Value, Native.Library, "CGContextAddEllipseInRect"), arg_c, arg_rect, "CGContextAddEllipseInRect");
     private static class Cache_CGContextAddArc { internal static nint Value; }
     public static void CGContextAddArc(void* arg_c, double arg_x, double arg_y, double arg_radius, double arg_startAngle, double arg_endAngle, int arg_clockwise) =>
-        ((delegate* unmanaged<void*, double, double, double, double, double, int, void>) ObjCRuntime.Export(ref Cache_CGContextAddArc.Value, Native.Library, "CGContextAddArc"))(arg_c, arg_x, arg_y, arg_radius, arg_startAngle, arg_endAngle, arg_clockwise);
+        PommeMetalDispatch.call_ptr_double_double_double_double_double_int_void(ObjCRuntime.Export(ref Cache_CGContextAddArc.Value, Native.Library, "CGContextAddArc"), arg_c, arg_x, arg_y, arg_radius, arg_startAngle, arg_endAngle, arg_clockwise, "CGContextAddArc");
     private static class Cache_CGContextAddArcToPoint { internal static nint Value; }
     public static void CGContextAddArcToPoint(void* arg_c, double arg_x1, double arg_y1, double arg_x2, double arg_y2, double arg_radius) =>
-        ((delegate* unmanaged<void*, double, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextAddArcToPoint.Value, Native.Library, "CGContextAddArcToPoint"))(arg_c, arg_x1, arg_y1, arg_x2, arg_y2, arg_radius);
+        PommeMetalDispatch.call_ptr_double_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGContextAddArcToPoint.Value, Native.Library, "CGContextAddArcToPoint"), arg_c, arg_x1, arg_y1, arg_x2, arg_y2, arg_radius, "CGContextAddArcToPoint");
     private static class Cache_CGContextAddPath { internal static nint Value; }
     public static void CGContextAddPath(void* arg_c, void* arg_path) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextAddPath.Value, Native.Library, "CGContextAddPath"))(arg_c, arg_path);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextAddPath.Value, Native.Library, "CGContextAddPath"), arg_c, arg_path, "CGContextAddPath");
     private static class Cache_CGContextReplacePathWithStrokedPath { internal static nint Value; }
     public static void CGContextReplacePathWithStrokedPath(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextReplacePathWithStrokedPath.Value, Native.Library, "CGContextReplacePathWithStrokedPath"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextReplacePathWithStrokedPath.Value, Native.Library, "CGContextReplacePathWithStrokedPath"), arg_c, "CGContextReplacePathWithStrokedPath");
     private static class Cache_CGContextIsPathEmpty { internal static nint Value; }
     public static bool CGContextIsPathEmpty(void* arg_c) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGContextIsPathEmpty.Value, Native.Library, "CGContextIsPathEmpty"))(arg_c);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGContextIsPathEmpty.Value, Native.Library, "CGContextIsPathEmpty"), arg_c, "CGContextIsPathEmpty");
     private static class Cache_CGContextGetPathCurrentPoint { internal static nint Value; }
     public static CoreFoundation.CGPoint CGContextGetPathCurrentPoint(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint>) ObjCRuntime.Export(ref Cache_CGContextGetPathCurrentPoint.Value, Native.Library, "CGContextGetPathCurrentPoint"))(arg_c);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint(ObjCRuntime.Export(ref Cache_CGContextGetPathCurrentPoint.Value, Native.Library, "CGContextGetPathCurrentPoint"), arg_c, "CGContextGetPathCurrentPoint");
     private static class Cache_CGContextGetPathBoundingBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGContextGetPathBoundingBox(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGContextGetPathBoundingBox.Value, Native.Library, "CGContextGetPathBoundingBox"))(arg_c);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGContextGetPathBoundingBox.Value, Native.Library, "CGContextGetPathBoundingBox"), arg_c, "CGContextGetPathBoundingBox");
     private static class Cache_CGContextCopyPath { internal static nint Value; }
     public static void* CGContextCopyPath(void* arg_c) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGContextCopyPath.Value, Native.Library, "CGContextCopyPath"))(arg_c);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGContextCopyPath.Value, Native.Library, "CGContextCopyPath"), arg_c, "CGContextCopyPath");
     private static class Cache_CGContextPathContainsPoint { internal static nint Value; }
     public static bool CGContextPathContainsPoint(void* arg_c, CoreFoundation.CGPoint arg_point, CoreGraphics.CGPathDrawingMode arg_mode) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint, CoreGraphics.CGPathDrawingMode, bool>) ObjCRuntime.Export(ref Cache_CGContextPathContainsPoint.Value, Native.Library, "CGContextPathContainsPoint"))(arg_c, arg_point, arg_mode);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint_int_bool(ObjCRuntime.Export(ref Cache_CGContextPathContainsPoint.Value, Native.Library, "CGContextPathContainsPoint"), arg_c, arg_point, (int)arg_mode, "CGContextPathContainsPoint");
     private static class Cache_CGContextDrawPath { internal static nint Value; }
     public static void CGContextDrawPath(void* arg_c, CoreGraphics.CGPathDrawingMode arg_mode) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPathDrawingMode, void>) ObjCRuntime.Export(ref Cache_CGContextDrawPath.Value, Native.Library, "CGContextDrawPath"))(arg_c, arg_mode);
+        PommeMetalDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CGContextDrawPath.Value, Native.Library, "CGContextDrawPath"), arg_c, (int)arg_mode, "CGContextDrawPath");
     private static class Cache_CGContextFillPath { internal static nint Value; }
     public static void CGContextFillPath(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextFillPath.Value, Native.Library, "CGContextFillPath"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextFillPath.Value, Native.Library, "CGContextFillPath"), arg_c, "CGContextFillPath");
     private static class Cache_CGContextEOFillPath { internal static nint Value; }
     public static void CGContextEOFillPath(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextEOFillPath.Value, Native.Library, "CGContextEOFillPath"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextEOFillPath.Value, Native.Library, "CGContextEOFillPath"), arg_c, "CGContextEOFillPath");
     private static class Cache_CGContextStrokePath { internal static nint Value; }
     public static void CGContextStrokePath(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextStrokePath.Value, Native.Library, "CGContextStrokePath"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextStrokePath.Value, Native.Library, "CGContextStrokePath"), arg_c, "CGContextStrokePath");
     private static class Cache_CGContextFillRect { internal static nint Value; }
     public static void CGContextFillRect(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGContextFillRect.Value, Native.Library, "CGContextFillRect"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGContextFillRect.Value, Native.Library, "CGContextFillRect"), arg_c, arg_rect, "CGContextFillRect");
     private static class Cache_CGContextFillRects { internal static nint Value; }
     public static void CGContextFillRects(void* arg_c, CoreFoundation.CGRect* arg_rects, nuint arg_count) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextFillRects.Value, Native.Library, "CGContextFillRects"))(arg_c, arg_rects, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextFillRects.Value, Native.Library, "CGContextFillRects"), arg_c, arg_rects, arg_count, "CGContextFillRects");
     private static class Cache_CGContextStrokeRect { internal static nint Value; }
     public static void CGContextStrokeRect(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGContextStrokeRect.Value, Native.Library, "CGContextStrokeRect"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGContextStrokeRect.Value, Native.Library, "CGContextStrokeRect"), arg_c, arg_rect, "CGContextStrokeRect");
     private static class Cache_CGContextStrokeRectWithWidth { internal static nint Value; }
     public static void CGContextStrokeRectWithWidth(void* arg_c, CoreFoundation.CGRect arg_rect, double arg_width) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, double, void>) ObjCRuntime.Export(ref Cache_CGContextStrokeRectWithWidth.Value, Native.Library, "CGContextStrokeRectWithWidth"))(arg_c, arg_rect, arg_width);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_double_void(ObjCRuntime.Export(ref Cache_CGContextStrokeRectWithWidth.Value, Native.Library, "CGContextStrokeRectWithWidth"), arg_c, arg_rect, arg_width, "CGContextStrokeRectWithWidth");
     private static class Cache_CGContextClearRect { internal static nint Value; }
     public static void CGContextClearRect(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGContextClearRect.Value, Native.Library, "CGContextClearRect"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGContextClearRect.Value, Native.Library, "CGContextClearRect"), arg_c, arg_rect, "CGContextClearRect");
     private static class Cache_CGContextFillEllipseInRect { internal static nint Value; }
     public static void CGContextFillEllipseInRect(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGContextFillEllipseInRect.Value, Native.Library, "CGContextFillEllipseInRect"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGContextFillEllipseInRect.Value, Native.Library, "CGContextFillEllipseInRect"), arg_c, arg_rect, "CGContextFillEllipseInRect");
     private static class Cache_CGContextStrokeEllipseInRect { internal static nint Value; }
     public static void CGContextStrokeEllipseInRect(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGContextStrokeEllipseInRect.Value, Native.Library, "CGContextStrokeEllipseInRect"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGContextStrokeEllipseInRect.Value, Native.Library, "CGContextStrokeEllipseInRect"), arg_c, arg_rect, "CGContextStrokeEllipseInRect");
     private static class Cache_CGContextStrokeLineSegments { internal static nint Value; }
     public static void CGContextStrokeLineSegments(void* arg_c, CoreFoundation.CGPoint* arg_points, nuint arg_count) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextStrokeLineSegments.Value, Native.Library, "CGContextStrokeLineSegments"))(arg_c, arg_points, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextStrokeLineSegments.Value, Native.Library, "CGContextStrokeLineSegments"), arg_c, arg_points, arg_count, "CGContextStrokeLineSegments");
     private static class Cache_CGContextClip { internal static nint Value; }
     public static void CGContextClip(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextClip.Value, Native.Library, "CGContextClip"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextClip.Value, Native.Library, "CGContextClip"), arg_c, "CGContextClip");
     private static class Cache_CGContextEOClip { internal static nint Value; }
     public static void CGContextEOClip(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextEOClip.Value, Native.Library, "CGContextEOClip"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextEOClip.Value, Native.Library, "CGContextEOClip"), arg_c, "CGContextEOClip");
     private static class Cache_CGContextResetClip { internal static nint Value; }
     public static void CGContextResetClip(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextResetClip.Value, Native.Library, "CGContextResetClip"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextResetClip.Value, Native.Library, "CGContextResetClip"), arg_c, "CGContextResetClip");
     private static class Cache_CGContextClipToMask { internal static nint Value; }
     public static void CGContextClipToMask(void* arg_c, CoreFoundation.CGRect arg_rect, void* arg_mask) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void*, void>) ObjCRuntime.Export(ref Cache_CGContextClipToMask.Value, Native.Library, "CGContextClipToMask"))(arg_c, arg_rect, arg_mask);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_ptr_void(ObjCRuntime.Export(ref Cache_CGContextClipToMask.Value, Native.Library, "CGContextClipToMask"), arg_c, arg_rect, arg_mask, "CGContextClipToMask");
     private static class Cache_CGContextGetClipBoundingBox { internal static nint Value; }
     public static CoreFoundation.CGRect CGContextGetClipBoundingBox(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGContextGetClipBoundingBox.Value, Native.Library, "CGContextGetClipBoundingBox"))(arg_c);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGContextGetClipBoundingBox.Value, Native.Library, "CGContextGetClipBoundingBox"), arg_c, "CGContextGetClipBoundingBox");
     private static class Cache_CGContextClipToRect { internal static nint Value; }
     public static void CGContextClipToRect(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGContextClipToRect.Value, Native.Library, "CGContextClipToRect"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGContextClipToRect.Value, Native.Library, "CGContextClipToRect"), arg_c, arg_rect, "CGContextClipToRect");
     private static class Cache_CGContextClipToRects { internal static nint Value; }
     public static void CGContextClipToRects(void* arg_c, CoreFoundation.CGRect* arg_rects, nuint arg_count) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextClipToRects.Value, Native.Library, "CGContextClipToRects"))(arg_c, arg_rects, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextClipToRects.Value, Native.Library, "CGContextClipToRects"), arg_c, arg_rects, arg_count, "CGContextClipToRects");
     private static class Cache_CGContextSetFillColorWithColor { internal static nint Value; }
     public static void CGContextSetFillColorWithColor(void* arg_c, void* arg_color) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextSetFillColorWithColor.Value, Native.Library, "CGContextSetFillColorWithColor"))(arg_c, arg_color);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetFillColorWithColor.Value, Native.Library, "CGContextSetFillColorWithColor"), arg_c, arg_color, "CGContextSetFillColorWithColor");
     private static class Cache_CGContextSetStrokeColorWithColor { internal static nint Value; }
     public static void CGContextSetStrokeColorWithColor(void* arg_c, void* arg_color) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextSetStrokeColorWithColor.Value, Native.Library, "CGContextSetStrokeColorWithColor"))(arg_c, arg_color);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetStrokeColorWithColor.Value, Native.Library, "CGContextSetStrokeColorWithColor"), arg_c, arg_color, "CGContextSetStrokeColorWithColor");
     private static class Cache_CGContextSetFillColorSpace { internal static nint Value; }
     public static void CGContextSetFillColorSpace(void* arg_c, void* arg_space) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextSetFillColorSpace.Value, Native.Library, "CGContextSetFillColorSpace"))(arg_c, arg_space);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetFillColorSpace.Value, Native.Library, "CGContextSetFillColorSpace"), arg_c, arg_space, "CGContextSetFillColorSpace");
     private static class Cache_CGContextSetStrokeColorSpace { internal static nint Value; }
     public static void CGContextSetStrokeColorSpace(void* arg_c, void* arg_space) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextSetStrokeColorSpace.Value, Native.Library, "CGContextSetStrokeColorSpace"))(arg_c, arg_space);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetStrokeColorSpace.Value, Native.Library, "CGContextSetStrokeColorSpace"), arg_c, arg_space, "CGContextSetStrokeColorSpace");
     private static class Cache_CGContextSetFillColor { internal static nint Value; }
     public static void CGContextSetFillColor(void* arg_c, double* arg_components) =>
-        ((delegate* unmanaged<void*, double*, void>) ObjCRuntime.Export(ref Cache_CGContextSetFillColor.Value, Native.Library, "CGContextSetFillColor"))(arg_c, arg_components);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetFillColor.Value, Native.Library, "CGContextSetFillColor"), arg_c, arg_components, "CGContextSetFillColor");
     private static class Cache_CGContextSetStrokeColor { internal static nint Value; }
     public static void CGContextSetStrokeColor(void* arg_c, double* arg_components) =>
-        ((delegate* unmanaged<void*, double*, void>) ObjCRuntime.Export(ref Cache_CGContextSetStrokeColor.Value, Native.Library, "CGContextSetStrokeColor"))(arg_c, arg_components);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetStrokeColor.Value, Native.Library, "CGContextSetStrokeColor"), arg_c, arg_components, "CGContextSetStrokeColor");
     private static class Cache_CGContextSetFillPattern { internal static nint Value; }
     public static void CGContextSetFillPattern(void* arg_c, void* arg_pattern, double* arg_components) =>
-        ((delegate* unmanaged<void*, void*, double*, void>) ObjCRuntime.Export(ref Cache_CGContextSetFillPattern.Value, Native.Library, "CGContextSetFillPattern"))(arg_c, arg_pattern, arg_components);
+        PommeMetalDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetFillPattern.Value, Native.Library, "CGContextSetFillPattern"), arg_c, arg_pattern, arg_components, "CGContextSetFillPattern");
     private static class Cache_CGContextSetStrokePattern { internal static nint Value; }
     public static void CGContextSetStrokePattern(void* arg_c, void* arg_pattern, double* arg_components) =>
-        ((delegate* unmanaged<void*, void*, double*, void>) ObjCRuntime.Export(ref Cache_CGContextSetStrokePattern.Value, Native.Library, "CGContextSetStrokePattern"))(arg_c, arg_pattern, arg_components);
+        PommeMetalDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetStrokePattern.Value, Native.Library, "CGContextSetStrokePattern"), arg_c, arg_pattern, arg_components, "CGContextSetStrokePattern");
     private static class Cache_CGContextSetPatternPhase { internal static nint Value; }
     public static void CGContextSetPatternPhase(void* arg_c, CoreFoundation.CGSize arg_phase) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize, void>) ObjCRuntime.Export(ref Cache_CGContextSetPatternPhase.Value, Native.Library, "CGContextSetPatternPhase"))(arg_c, arg_phase);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGSize_void(ObjCRuntime.Export(ref Cache_CGContextSetPatternPhase.Value, Native.Library, "CGContextSetPatternPhase"), arg_c, arg_phase, "CGContextSetPatternPhase");
     private static class Cache_CGContextSetGrayFillColor { internal static nint Value; }
     public static void CGContextSetGrayFillColor(void* arg_c, double arg_gray, double arg_alpha) =>
-        ((delegate* unmanaged<void*, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetGrayFillColor.Value, Native.Library, "CGContextSetGrayFillColor"))(arg_c, arg_gray, arg_alpha);
+        PommeMetalDispatch.call_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGContextSetGrayFillColor.Value, Native.Library, "CGContextSetGrayFillColor"), arg_c, arg_gray, arg_alpha, "CGContextSetGrayFillColor");
     private static class Cache_CGContextSetGrayStrokeColor { internal static nint Value; }
     public static void CGContextSetGrayStrokeColor(void* arg_c, double arg_gray, double arg_alpha) =>
-        ((delegate* unmanaged<void*, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetGrayStrokeColor.Value, Native.Library, "CGContextSetGrayStrokeColor"))(arg_c, arg_gray, arg_alpha);
+        PommeMetalDispatch.call_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGContextSetGrayStrokeColor.Value, Native.Library, "CGContextSetGrayStrokeColor"), arg_c, arg_gray, arg_alpha, "CGContextSetGrayStrokeColor");
     private static class Cache_CGContextSetRGBFillColor { internal static nint Value; }
     public static void CGContextSetRGBFillColor(void* arg_c, double arg_red, double arg_green, double arg_blue, double arg_alpha) =>
-        ((delegate* unmanaged<void*, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetRGBFillColor.Value, Native.Library, "CGContextSetRGBFillColor"))(arg_c, arg_red, arg_green, arg_blue, arg_alpha);
+        PommeMetalDispatch.call_ptr_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGContextSetRGBFillColor.Value, Native.Library, "CGContextSetRGBFillColor"), arg_c, arg_red, arg_green, arg_blue, arg_alpha, "CGContextSetRGBFillColor");
     private static class Cache_CGContextSetRGBStrokeColor { internal static nint Value; }
     public static void CGContextSetRGBStrokeColor(void* arg_c, double arg_red, double arg_green, double arg_blue, double arg_alpha) =>
-        ((delegate* unmanaged<void*, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetRGBStrokeColor.Value, Native.Library, "CGContextSetRGBStrokeColor"))(arg_c, arg_red, arg_green, arg_blue, arg_alpha);
+        PommeMetalDispatch.call_ptr_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGContextSetRGBStrokeColor.Value, Native.Library, "CGContextSetRGBStrokeColor"), arg_c, arg_red, arg_green, arg_blue, arg_alpha, "CGContextSetRGBStrokeColor");
     private static class Cache_CGContextSetCMYKFillColor { internal static nint Value; }
     public static void CGContextSetCMYKFillColor(void* arg_c, double arg_cyan, double arg_magenta, double arg_yellow, double arg_black, double arg_alpha) =>
-        ((delegate* unmanaged<void*, double, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetCMYKFillColor.Value, Native.Library, "CGContextSetCMYKFillColor"))(arg_c, arg_cyan, arg_magenta, arg_yellow, arg_black, arg_alpha);
+        PommeMetalDispatch.call_ptr_double_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGContextSetCMYKFillColor.Value, Native.Library, "CGContextSetCMYKFillColor"), arg_c, arg_cyan, arg_magenta, arg_yellow, arg_black, arg_alpha, "CGContextSetCMYKFillColor");
     private static class Cache_CGContextSetCMYKStrokeColor { internal static nint Value; }
     public static void CGContextSetCMYKStrokeColor(void* arg_c, double arg_cyan, double arg_magenta, double arg_yellow, double arg_black, double arg_alpha) =>
-        ((delegate* unmanaged<void*, double, double, double, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetCMYKStrokeColor.Value, Native.Library, "CGContextSetCMYKStrokeColor"))(arg_c, arg_cyan, arg_magenta, arg_yellow, arg_black, arg_alpha);
+        PommeMetalDispatch.call_ptr_double_double_double_double_double_void(ObjCRuntime.Export(ref Cache_CGContextSetCMYKStrokeColor.Value, Native.Library, "CGContextSetCMYKStrokeColor"), arg_c, arg_cyan, arg_magenta, arg_yellow, arg_black, arg_alpha, "CGContextSetCMYKStrokeColor");
     private static class Cache_CGContextSetRenderingIntent { internal static nint Value; }
     public static void CGContextSetRenderingIntent(void* arg_c, CoreGraphics.CGColorRenderingIntent arg_intent) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGColorRenderingIntent, void>) ObjCRuntime.Export(ref Cache_CGContextSetRenderingIntent.Value, Native.Library, "CGContextSetRenderingIntent"))(arg_c, arg_intent);
+        PommeMetalDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CGContextSetRenderingIntent.Value, Native.Library, "CGContextSetRenderingIntent"), arg_c, (int)arg_intent, "CGContextSetRenderingIntent");
     private static class Cache_CGContextSetEDRTargetHeadroom { internal static nint Value; }
     public static bool CGContextSetEDRTargetHeadroom(void* arg_c, float arg_headroom) =>
-        ((delegate* unmanaged<void*, float, bool>) ObjCRuntime.Export(ref Cache_CGContextSetEDRTargetHeadroom.Value, Native.Library, "CGContextSetEDRTargetHeadroom"))(arg_c, arg_headroom);
+        PommeMetalDispatch.call_ptr_float_bool(ObjCRuntime.Export(ref Cache_CGContextSetEDRTargetHeadroom.Value, Native.Library, "CGContextSetEDRTargetHeadroom"), arg_c, arg_headroom, "CGContextSetEDRTargetHeadroom");
     private static class Cache_CGContextGetEDRTargetHeadroom { internal static nint Value; }
     public static float CGContextGetEDRTargetHeadroom(void* arg_c) =>
-        ((delegate* unmanaged<void*, float>) ObjCRuntime.Export(ref Cache_CGContextGetEDRTargetHeadroom.Value, Native.Library, "CGContextGetEDRTargetHeadroom"))(arg_c);
+        PommeMetalDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_CGContextGetEDRTargetHeadroom.Value, Native.Library, "CGContextGetEDRTargetHeadroom"), arg_c, "CGContextGetEDRTargetHeadroom");
     private static class Cache_CGContextDrawImage { internal static nint Value; }
     public static void CGContextDrawImage(void* arg_c, CoreFoundation.CGRect arg_rect, void* arg_image) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void*, void>) ObjCRuntime.Export(ref Cache_CGContextDrawImage.Value, Native.Library, "CGContextDrawImage"))(arg_c, arg_rect, arg_image);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_ptr_void(ObjCRuntime.Export(ref Cache_CGContextDrawImage.Value, Native.Library, "CGContextDrawImage"), arg_c, arg_rect, arg_image, "CGContextDrawImage");
     private static class Cache_CGContextDrawTiledImage { internal static nint Value; }
     public static void CGContextDrawTiledImage(void* arg_c, CoreFoundation.CGRect arg_rect, void* arg_image) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void*, void>) ObjCRuntime.Export(ref Cache_CGContextDrawTiledImage.Value, Native.Library, "CGContextDrawTiledImage"))(arg_c, arg_rect, arg_image);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_ptr_void(ObjCRuntime.Export(ref Cache_CGContextDrawTiledImage.Value, Native.Library, "CGContextDrawTiledImage"), arg_c, arg_rect, arg_image, "CGContextDrawTiledImage");
     private static class Cache_CGContextDrawImageApplyingToneMapping { internal static nint Value; }
     public static bool CGContextDrawImageApplyingToneMapping(void* arg_c, CoreFoundation.CGRect arg_r, void* arg_image, CoreGraphics.CGToneMapping arg_method, void* arg_options) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void*, CoreGraphics.CGToneMapping, void*, bool>) ObjCRuntime.Export(ref Cache_CGContextDrawImageApplyingToneMapping.Value, Native.Library, "CGContextDrawImageApplyingToneMapping"))(arg_c, arg_r, arg_image, arg_method, arg_options);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_ptr_uint_ptr_bool(ObjCRuntime.Export(ref Cache_CGContextDrawImageApplyingToneMapping.Value, Native.Library, "CGContextDrawImageApplyingToneMapping"), arg_c, arg_r, arg_image, (uint)arg_method, arg_options, "CGContextDrawImageApplyingToneMapping");
     private static class Cache_CGContextGetContentToneMappingInfo { internal static nint Value; }
     public static CoreGraphics.CGContentToneMappingInfo CGContextGetContentToneMappingInfo(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGContentToneMappingInfo>) ObjCRuntime.Export(ref Cache_CGContextGetContentToneMappingInfo.Value, Native.Library, "CGContextGetContentToneMappingInfo"))(arg_c);
+        PommeMetalDispatch.call_ptr_CoreGraphics_CGContentToneMappingInfo(ObjCRuntime.Export(ref Cache_CGContextGetContentToneMappingInfo.Value, Native.Library, "CGContextGetContentToneMappingInfo"), arg_c, "CGContextGetContentToneMappingInfo");
     private static class Cache_CGContextSetContentToneMappingInfo { internal static nint Value; }
     public static void CGContextSetContentToneMappingInfo(void* arg_c, CoreGraphics.CGContentToneMappingInfo arg_info) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGContentToneMappingInfo, void>) ObjCRuntime.Export(ref Cache_CGContextSetContentToneMappingInfo.Value, Native.Library, "CGContextSetContentToneMappingInfo"))(arg_c, arg_info);
+        PommeMetalDispatch.call_ptr_CoreGraphics_CGContentToneMappingInfo_void(ObjCRuntime.Export(ref Cache_CGContextSetContentToneMappingInfo.Value, Native.Library, "CGContextSetContentToneMappingInfo"), arg_c, arg_info, "CGContextSetContentToneMappingInfo");
     private static class Cache_CGContextGetInterpolationQuality { internal static nint Value; }
     public static CoreGraphics.CGInterpolationQuality CGContextGetInterpolationQuality(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGInterpolationQuality>) ObjCRuntime.Export(ref Cache_CGContextGetInterpolationQuality.Value, Native.Library, "CGContextGetInterpolationQuality"))(arg_c);
+        (CoreGraphics.CGInterpolationQuality)PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGContextGetInterpolationQuality.Value, Native.Library, "CGContextGetInterpolationQuality"), arg_c, "CGContextGetInterpolationQuality");
     private static class Cache_CGContextSetInterpolationQuality { internal static nint Value; }
     public static void CGContextSetInterpolationQuality(void* arg_c, CoreGraphics.CGInterpolationQuality arg_quality) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGInterpolationQuality, void>) ObjCRuntime.Export(ref Cache_CGContextSetInterpolationQuality.Value, Native.Library, "CGContextSetInterpolationQuality"))(arg_c, arg_quality);
+        PommeMetalDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CGContextSetInterpolationQuality.Value, Native.Library, "CGContextSetInterpolationQuality"), arg_c, (int)arg_quality, "CGContextSetInterpolationQuality");
     private static class Cache_CGContextSetShadowWithColor { internal static nint Value; }
     public static void CGContextSetShadowWithColor(void* arg_c, CoreFoundation.CGSize arg_offset, double arg_blur, void* arg_color) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize, double, void*, void>) ObjCRuntime.Export(ref Cache_CGContextSetShadowWithColor.Value, Native.Library, "CGContextSetShadowWithColor"))(arg_c, arg_offset, arg_blur, arg_color);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGSize_double_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetShadowWithColor.Value, Native.Library, "CGContextSetShadowWithColor"), arg_c, arg_offset, arg_blur, arg_color, "CGContextSetShadowWithColor");
     private static class Cache_CGContextSetShadow { internal static nint Value; }
     public static void CGContextSetShadow(void* arg_c, CoreFoundation.CGSize arg_offset, double arg_blur) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetShadow.Value, Native.Library, "CGContextSetShadow"))(arg_c, arg_offset, arg_blur);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGSize_double_void(ObjCRuntime.Export(ref Cache_CGContextSetShadow.Value, Native.Library, "CGContextSetShadow"), arg_c, arg_offset, arg_blur, "CGContextSetShadow");
     private static class Cache_CGContextDrawLinearGradient { internal static nint Value; }
     public static void CGContextDrawLinearGradient(void* arg_c, void* arg_gradient, CoreFoundation.CGPoint arg_startPoint, CoreFoundation.CGPoint arg_endPoint, CoreGraphics.CGGradientDrawingOptions arg_options) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGPoint, CoreFoundation.CGPoint, CoreGraphics.CGGradientDrawingOptions, void>) ObjCRuntime.Export(ref Cache_CGContextDrawLinearGradient.Value, Native.Library, "CGContextDrawLinearGradient"))(arg_c, arg_gradient, arg_startPoint, arg_endPoint, arg_options);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGPoint_CoreFoundation_CGPoint_uint_void(ObjCRuntime.Export(ref Cache_CGContextDrawLinearGradient.Value, Native.Library, "CGContextDrawLinearGradient"), arg_c, arg_gradient, arg_startPoint, arg_endPoint, (uint)arg_options, "CGContextDrawLinearGradient");
     private static class Cache_CGContextDrawRadialGradient { internal static nint Value; }
     public static void CGContextDrawRadialGradient(void* arg_c, void* arg_gradient, CoreFoundation.CGPoint arg_startCenter, double arg_startRadius, CoreFoundation.CGPoint arg_endCenter, double arg_endRadius, CoreGraphics.CGGradientDrawingOptions arg_options) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGPoint, double, CoreFoundation.CGPoint, double, CoreGraphics.CGGradientDrawingOptions, void>) ObjCRuntime.Export(ref Cache_CGContextDrawRadialGradient.Value, Native.Library, "CGContextDrawRadialGradient"))(arg_c, arg_gradient, arg_startCenter, arg_startRadius, arg_endCenter, arg_endRadius, arg_options);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGPoint_double_CoreFoundation_CGPoint_double_uint_void(ObjCRuntime.Export(ref Cache_CGContextDrawRadialGradient.Value, Native.Library, "CGContextDrawRadialGradient"), arg_c, arg_gradient, arg_startCenter, arg_startRadius, arg_endCenter, arg_endRadius, (uint)arg_options, "CGContextDrawRadialGradient");
     private static class Cache_CGContextDrawConicGradient { internal static nint Value; }
     public static void CGContextDrawConicGradient(void* arg_c, void* arg_gradient, CoreFoundation.CGPoint arg_center, double arg_angle) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGPoint, double, void>) ObjCRuntime.Export(ref Cache_CGContextDrawConicGradient.Value, Native.Library, "CGContextDrawConicGradient"))(arg_c, arg_gradient, arg_center, arg_angle);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGPoint_double_void(ObjCRuntime.Export(ref Cache_CGContextDrawConicGradient.Value, Native.Library, "CGContextDrawConicGradient"), arg_c, arg_gradient, arg_center, arg_angle, "CGContextDrawConicGradient");
     private static class Cache_CGContextDrawShading { internal static nint Value; }
     public static void CGContextDrawShading(void* arg_c, void* arg_shading) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextDrawShading.Value, Native.Library, "CGContextDrawShading"))(arg_c, arg_shading);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextDrawShading.Value, Native.Library, "CGContextDrawShading"), arg_c, arg_shading, "CGContextDrawShading");
     private static class Cache_CGContextSetCharacterSpacing { internal static nint Value; }
     public static void CGContextSetCharacterSpacing(void* arg_c, double arg_spacing) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetCharacterSpacing.Value, Native.Library, "CGContextSetCharacterSpacing"))(arg_c, arg_spacing);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGContextSetCharacterSpacing.Value, Native.Library, "CGContextSetCharacterSpacing"), arg_c, arg_spacing, "CGContextSetCharacterSpacing");
     private static class Cache_CGContextSetTextPosition { internal static nint Value; }
     public static void CGContextSetTextPosition(void* arg_c, double arg_x, double arg_y) =>
-        ((delegate* unmanaged<void*, double, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetTextPosition.Value, Native.Library, "CGContextSetTextPosition"))(arg_c, arg_x, arg_y);
+        PommeMetalDispatch.call_ptr_double_double_void(ObjCRuntime.Export(ref Cache_CGContextSetTextPosition.Value, Native.Library, "CGContextSetTextPosition"), arg_c, arg_x, arg_y, "CGContextSetTextPosition");
     private static class Cache_CGContextGetTextPosition { internal static nint Value; }
     public static CoreFoundation.CGPoint CGContextGetTextPosition(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint>) ObjCRuntime.Export(ref Cache_CGContextGetTextPosition.Value, Native.Library, "CGContextGetTextPosition"))(arg_c);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint(ObjCRuntime.Export(ref Cache_CGContextGetTextPosition.Value, Native.Library, "CGContextGetTextPosition"), arg_c, "CGContextGetTextPosition");
     private static class Cache_CGContextSetTextMatrix { internal static nint Value; }
     public static void CGContextSetTextMatrix(void* arg_c, CoreFoundation.CGAffineTransform arg_t) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform, void>) ObjCRuntime.Export(ref Cache_CGContextSetTextMatrix.Value, Native.Library, "CGContextSetTextMatrix"))(arg_c, arg_t);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGAffineTransform_void(ObjCRuntime.Export(ref Cache_CGContextSetTextMatrix.Value, Native.Library, "CGContextSetTextMatrix"), arg_c, arg_t, "CGContextSetTextMatrix");
     private static class Cache_CGContextGetTextMatrix { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGContextGetTextMatrix(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGContextGetTextMatrix.Value, Native.Library, "CGContextGetTextMatrix"))(arg_c);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGContextGetTextMatrix.Value, Native.Library, "CGContextGetTextMatrix"), arg_c, "CGContextGetTextMatrix");
     private static class Cache_CGContextSetTextDrawingMode { internal static nint Value; }
     public static void CGContextSetTextDrawingMode(void* arg_c, CoreGraphics.CGTextDrawingMode arg_mode) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGTextDrawingMode, void>) ObjCRuntime.Export(ref Cache_CGContextSetTextDrawingMode.Value, Native.Library, "CGContextSetTextDrawingMode"))(arg_c, arg_mode);
+        PommeMetalDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CGContextSetTextDrawingMode.Value, Native.Library, "CGContextSetTextDrawingMode"), arg_c, (int)arg_mode, "CGContextSetTextDrawingMode");
     private static class Cache_CGContextSetFont { internal static nint Value; }
     public static void CGContextSetFont(void* arg_c, void* arg_font) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextSetFont.Value, Native.Library, "CGContextSetFont"))(arg_c, arg_font);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSetFont.Value, Native.Library, "CGContextSetFont"), arg_c, arg_font, "CGContextSetFont");
     private static class Cache_CGContextSetFontSize { internal static nint Value; }
     public static void CGContextSetFontSize(void* arg_c, double arg_size) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGContextSetFontSize.Value, Native.Library, "CGContextSetFontSize"))(arg_c, arg_size);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGContextSetFontSize.Value, Native.Library, "CGContextSetFontSize"), arg_c, arg_size, "CGContextSetFontSize");
     private static class Cache_CGContextShowGlyphsAtPositions { internal static nint Value; }
     public static void CGContextShowGlyphsAtPositions(void* arg_c, ushort* arg_glyphs, CoreFoundation.CGPoint* arg_Lpositions, nuint arg_count) =>
-        ((delegate* unmanaged<void*, ushort*, CoreFoundation.CGPoint*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextShowGlyphsAtPositions.Value, Native.Library, "CGContextShowGlyphsAtPositions"))(arg_c, arg_glyphs, arg_Lpositions, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextShowGlyphsAtPositions.Value, Native.Library, "CGContextShowGlyphsAtPositions"), arg_c, arg_glyphs, arg_Lpositions, arg_count, "CGContextShowGlyphsAtPositions");
     private static class Cache_CGContextDrawPDFPage { internal static nint Value; }
     public static void CGContextDrawPDFPage(void* arg_c, void* arg_page) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextDrawPDFPage.Value, Native.Library, "CGContextDrawPDFPage"))(arg_c, arg_page);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextDrawPDFPage.Value, Native.Library, "CGContextDrawPDFPage"), arg_c, arg_page, "CGContextDrawPDFPage");
     private static class Cache_CGContextBeginPage { internal static nint Value; }
     public static void CGContextBeginPage(void* arg_c, CoreFoundation.CGRect* arg_mediaBox) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, void>) ObjCRuntime.Export(ref Cache_CGContextBeginPage.Value, Native.Library, "CGContextBeginPage"))(arg_c, arg_mediaBox);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextBeginPage.Value, Native.Library, "CGContextBeginPage"), arg_c, arg_mediaBox, "CGContextBeginPage");
     private static class Cache_CGContextEndPage { internal static nint Value; }
     public static void CGContextEndPage(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextEndPage.Value, Native.Library, "CGContextEndPage"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextEndPage.Value, Native.Library, "CGContextEndPage"), arg_c, "CGContextEndPage");
     private static class Cache_CGContextRetain { internal static nint Value; }
     public static void* CGContextRetain(void* arg_c) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGContextRetain.Value, Native.Library, "CGContextRetain"))(arg_c);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGContextRetain.Value, Native.Library, "CGContextRetain"), arg_c, "CGContextRetain");
     private static class Cache_CGContextRelease { internal static nint Value; }
     public static void CGContextRelease(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextRelease.Value, Native.Library, "CGContextRelease"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextRelease.Value, Native.Library, "CGContextRelease"), arg_c, "CGContextRelease");
     private static class Cache_CGContextFlush { internal static nint Value; }
     public static void CGContextFlush(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextFlush.Value, Native.Library, "CGContextFlush"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextFlush.Value, Native.Library, "CGContextFlush"), arg_c, "CGContextFlush");
     private static class Cache_CGContextSynchronize { internal static nint Value; }
     public static void CGContextSynchronize(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextSynchronize.Value, Native.Library, "CGContextSynchronize"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSynchronize.Value, Native.Library, "CGContextSynchronize"), arg_c, "CGContextSynchronize");
     private static class Cache_CGContextSynchronizeAttributes { internal static nint Value; }
     public static void CGContextSynchronizeAttributes(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextSynchronizeAttributes.Value, Native.Library, "CGContextSynchronizeAttributes"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextSynchronizeAttributes.Value, Native.Library, "CGContextSynchronizeAttributes"), arg_c, "CGContextSynchronizeAttributes");
     private static class Cache_CGContextSetShouldAntialias { internal static nint Value; }
     public static void CGContextSetShouldAntialias(void* arg_c, bool arg_shouldAntialias) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGContextSetShouldAntialias.Value, Native.Library, "CGContextSetShouldAntialias"))(arg_c, arg_shouldAntialias);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGContextSetShouldAntialias.Value, Native.Library, "CGContextSetShouldAntialias"), arg_c, arg_shouldAntialias, "CGContextSetShouldAntialias");
     private static class Cache_CGContextSetAllowsAntialiasing { internal static nint Value; }
     public static void CGContextSetAllowsAntialiasing(void* arg_c, bool arg_allowsAntialiasing) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGContextSetAllowsAntialiasing.Value, Native.Library, "CGContextSetAllowsAntialiasing"))(arg_c, arg_allowsAntialiasing);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGContextSetAllowsAntialiasing.Value, Native.Library, "CGContextSetAllowsAntialiasing"), arg_c, arg_allowsAntialiasing, "CGContextSetAllowsAntialiasing");
     private static class Cache_CGContextSetShouldSmoothFonts { internal static nint Value; }
     public static void CGContextSetShouldSmoothFonts(void* arg_c, bool arg_shouldSmoothFonts) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGContextSetShouldSmoothFonts.Value, Native.Library, "CGContextSetShouldSmoothFonts"))(arg_c, arg_shouldSmoothFonts);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGContextSetShouldSmoothFonts.Value, Native.Library, "CGContextSetShouldSmoothFonts"), arg_c, arg_shouldSmoothFonts, "CGContextSetShouldSmoothFonts");
     private static class Cache_CGContextSetAllowsFontSmoothing { internal static nint Value; }
     public static void CGContextSetAllowsFontSmoothing(void* arg_c, bool arg_allowsFontSmoothing) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGContextSetAllowsFontSmoothing.Value, Native.Library, "CGContextSetAllowsFontSmoothing"))(arg_c, arg_allowsFontSmoothing);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGContextSetAllowsFontSmoothing.Value, Native.Library, "CGContextSetAllowsFontSmoothing"), arg_c, arg_allowsFontSmoothing, "CGContextSetAllowsFontSmoothing");
     private static class Cache_CGContextSetShouldSubpixelPositionFonts { internal static nint Value; }
     public static void CGContextSetShouldSubpixelPositionFonts(void* arg_c, bool arg_shouldSubpixelPositionFonts) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGContextSetShouldSubpixelPositionFonts.Value, Native.Library, "CGContextSetShouldSubpixelPositionFonts"))(arg_c, arg_shouldSubpixelPositionFonts);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGContextSetShouldSubpixelPositionFonts.Value, Native.Library, "CGContextSetShouldSubpixelPositionFonts"), arg_c, arg_shouldSubpixelPositionFonts, "CGContextSetShouldSubpixelPositionFonts");
     private static class Cache_CGContextSetAllowsFontSubpixelPositioning { internal static nint Value; }
     public static void CGContextSetAllowsFontSubpixelPositioning(void* arg_c, bool arg_allowsFontSubpixelPositioning) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGContextSetAllowsFontSubpixelPositioning.Value, Native.Library, "CGContextSetAllowsFontSubpixelPositioning"))(arg_c, arg_allowsFontSubpixelPositioning);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGContextSetAllowsFontSubpixelPositioning.Value, Native.Library, "CGContextSetAllowsFontSubpixelPositioning"), arg_c, arg_allowsFontSubpixelPositioning, "CGContextSetAllowsFontSubpixelPositioning");
     private static class Cache_CGContextSetShouldSubpixelQuantizeFonts { internal static nint Value; }
     public static void CGContextSetShouldSubpixelQuantizeFonts(void* arg_c, bool arg_shouldSubpixelQuantizeFonts) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGContextSetShouldSubpixelQuantizeFonts.Value, Native.Library, "CGContextSetShouldSubpixelQuantizeFonts"))(arg_c, arg_shouldSubpixelQuantizeFonts);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGContextSetShouldSubpixelQuantizeFonts.Value, Native.Library, "CGContextSetShouldSubpixelQuantizeFonts"), arg_c, arg_shouldSubpixelQuantizeFonts, "CGContextSetShouldSubpixelQuantizeFonts");
     private static class Cache_CGContextSetAllowsFontSubpixelQuantization { internal static nint Value; }
     public static void CGContextSetAllowsFontSubpixelQuantization(void* arg_c, bool arg_allowsFontSubpixelQuantization) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGContextSetAllowsFontSubpixelQuantization.Value, Native.Library, "CGContextSetAllowsFontSubpixelQuantization"))(arg_c, arg_allowsFontSubpixelQuantization);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGContextSetAllowsFontSubpixelQuantization.Value, Native.Library, "CGContextSetAllowsFontSubpixelQuantization"), arg_c, arg_allowsFontSubpixelQuantization, "CGContextSetAllowsFontSubpixelQuantization");
     private static class Cache_CGContextBeginTransparencyLayer { internal static nint Value; }
     public static void CGContextBeginTransparencyLayer(void* arg_c, void* arg_auxiliaryInfo) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGContextBeginTransparencyLayer.Value, Native.Library, "CGContextBeginTransparencyLayer"))(arg_c, arg_auxiliaryInfo);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGContextBeginTransparencyLayer.Value, Native.Library, "CGContextBeginTransparencyLayer"), arg_c, arg_auxiliaryInfo, "CGContextBeginTransparencyLayer");
     private static class Cache_CGContextBeginTransparencyLayerWithRect { internal static nint Value; }
     public static void CGContextBeginTransparencyLayerWithRect(void* arg_c, CoreFoundation.CGRect arg_rect, void* arg_auxInfo) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void*, void>) ObjCRuntime.Export(ref Cache_CGContextBeginTransparencyLayerWithRect.Value, Native.Library, "CGContextBeginTransparencyLayerWithRect"))(arg_c, arg_rect, arg_auxInfo);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_ptr_void(ObjCRuntime.Export(ref Cache_CGContextBeginTransparencyLayerWithRect.Value, Native.Library, "CGContextBeginTransparencyLayerWithRect"), arg_c, arg_rect, arg_auxInfo, "CGContextBeginTransparencyLayerWithRect");
     private static class Cache_CGContextEndTransparencyLayer { internal static nint Value; }
     public static void CGContextEndTransparencyLayer(void* arg_c) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGContextEndTransparencyLayer.Value, Native.Library, "CGContextEndTransparencyLayer"))(arg_c);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGContextEndTransparencyLayer.Value, Native.Library, "CGContextEndTransparencyLayer"), arg_c, "CGContextEndTransparencyLayer");
     private static class Cache_CGContextGetUserSpaceToDeviceSpaceTransform { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CGContextGetUserSpaceToDeviceSpaceTransform(void* arg_c) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CGContextGetUserSpaceToDeviceSpaceTransform.Value, Native.Library, "CGContextGetUserSpaceToDeviceSpaceTransform"))(arg_c);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CGContextGetUserSpaceToDeviceSpaceTransform.Value, Native.Library, "CGContextGetUserSpaceToDeviceSpaceTransform"), arg_c, "CGContextGetUserSpaceToDeviceSpaceTransform");
     private static class Cache_CGContextConvertPointToDeviceSpace { internal static nint Value; }
     public static CoreFoundation.CGPoint CGContextConvertPointToDeviceSpace(void* arg_c, CoreFoundation.CGPoint arg_point) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint, CoreFoundation.CGPoint>) ObjCRuntime.Export(ref Cache_CGContextConvertPointToDeviceSpace.Value, Native.Library, "CGContextConvertPointToDeviceSpace"))(arg_c, arg_point);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint_CoreFoundation_CGPoint(ObjCRuntime.Export(ref Cache_CGContextConvertPointToDeviceSpace.Value, Native.Library, "CGContextConvertPointToDeviceSpace"), arg_c, arg_point, "CGContextConvertPointToDeviceSpace");
     private static class Cache_CGContextConvertPointToUserSpace { internal static nint Value; }
     public static CoreFoundation.CGPoint CGContextConvertPointToUserSpace(void* arg_c, CoreFoundation.CGPoint arg_point) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint, CoreFoundation.CGPoint>) ObjCRuntime.Export(ref Cache_CGContextConvertPointToUserSpace.Value, Native.Library, "CGContextConvertPointToUserSpace"))(arg_c, arg_point);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint_CoreFoundation_CGPoint(ObjCRuntime.Export(ref Cache_CGContextConvertPointToUserSpace.Value, Native.Library, "CGContextConvertPointToUserSpace"), arg_c, arg_point, "CGContextConvertPointToUserSpace");
     private static class Cache_CGContextConvertSizeToDeviceSpace { internal static nint Value; }
     public static CoreFoundation.CGSize CGContextConvertSizeToDeviceSpace(void* arg_c, CoreFoundation.CGSize arg_size) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_CGContextConvertSizeToDeviceSpace.Value, Native.Library, "CGContextConvertSizeToDeviceSpace"))(arg_c, arg_size);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGSize_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CGContextConvertSizeToDeviceSpace.Value, Native.Library, "CGContextConvertSizeToDeviceSpace"), arg_c, arg_size, "CGContextConvertSizeToDeviceSpace");
     private static class Cache_CGContextConvertSizeToUserSpace { internal static nint Value; }
     public static CoreFoundation.CGSize CGContextConvertSizeToUserSpace(void* arg_c, CoreFoundation.CGSize arg_size) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_CGContextConvertSizeToUserSpace.Value, Native.Library, "CGContextConvertSizeToUserSpace"))(arg_c, arg_size);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGSize_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CGContextConvertSizeToUserSpace.Value, Native.Library, "CGContextConvertSizeToUserSpace"), arg_c, arg_size, "CGContextConvertSizeToUserSpace");
     private static class Cache_CGContextConvertRectToDeviceSpace { internal static nint Value; }
     public static CoreFoundation.CGRect CGContextConvertRectToDeviceSpace(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGContextConvertRectToDeviceSpace.Value, Native.Library, "CGContextConvertRectToDeviceSpace"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGContextConvertRectToDeviceSpace.Value, Native.Library, "CGContextConvertRectToDeviceSpace"), arg_c, arg_rect, "CGContextConvertRectToDeviceSpace");
     private static class Cache_CGContextConvertRectToUserSpace { internal static nint Value; }
     public static CoreFoundation.CGRect CGContextConvertRectToUserSpace(void* arg_c, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGContextConvertRectToUserSpace.Value, Native.Library, "CGContextConvertRectToUserSpace"))(arg_c, arg_rect);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGContextConvertRectToUserSpace.Value, Native.Library, "CGContextConvertRectToUserSpace"), arg_c, arg_rect, "CGContextConvertRectToUserSpace");
     private static class Cache_CGContextSelectFont { internal static nint Value; }
     public static void CGContextSelectFont(void* arg_c, sbyte* arg_name, double arg_size, CoreGraphics.CGTextEncoding arg_textEncoding) =>
-        ((delegate* unmanaged<void*, sbyte*, double, CoreGraphics.CGTextEncoding, void>) ObjCRuntime.Export(ref Cache_CGContextSelectFont.Value, Native.Library, "CGContextSelectFont"))(arg_c, arg_name, arg_size, arg_textEncoding);
+        PommeMetalDispatch.call_ptr_ptr_double_int_void(ObjCRuntime.Export(ref Cache_CGContextSelectFont.Value, Native.Library, "CGContextSelectFont"), arg_c, arg_name, arg_size, (int)arg_textEncoding, "CGContextSelectFont");
     private static class Cache_CGContextShowText { internal static nint Value; }
     public static void CGContextShowText(void* arg_c, sbyte* arg_string, nuint arg_length) =>
-        ((delegate* unmanaged<void*, sbyte*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextShowText.Value, Native.Library, "CGContextShowText"))(arg_c, arg_string, arg_length);
+        PommeMetalDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextShowText.Value, Native.Library, "CGContextShowText"), arg_c, arg_string, arg_length, "CGContextShowText");
     private static class Cache_CGContextShowTextAtPoint { internal static nint Value; }
     public static void CGContextShowTextAtPoint(void* arg_c, double arg_x, double arg_y, sbyte* arg_string, nuint arg_length) =>
-        ((delegate* unmanaged<void*, double, double, sbyte*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextShowTextAtPoint.Value, Native.Library, "CGContextShowTextAtPoint"))(arg_c, arg_x, arg_y, arg_string, arg_length);
+        PommeMetalDispatch.call_ptr_double_double_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextShowTextAtPoint.Value, Native.Library, "CGContextShowTextAtPoint"), arg_c, arg_x, arg_y, arg_string, arg_length, "CGContextShowTextAtPoint");
     private static class Cache_CGContextShowGlyphs { internal static nint Value; }
     public static void CGContextShowGlyphs(void* arg_c, ushort* arg_g, nuint arg_count) =>
-        ((delegate* unmanaged<void*, ushort*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextShowGlyphs.Value, Native.Library, "CGContextShowGlyphs"))(arg_c, arg_g, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextShowGlyphs.Value, Native.Library, "CGContextShowGlyphs"), arg_c, arg_g, arg_count, "CGContextShowGlyphs");
     private static class Cache_CGContextShowGlyphsAtPoint { internal static nint Value; }
     public static void CGContextShowGlyphsAtPoint(void* arg_c, double arg_x, double arg_y, ushort* arg_glyphs, nuint arg_count) =>
-        ((delegate* unmanaged<void*, double, double, ushort*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextShowGlyphsAtPoint.Value, Native.Library, "CGContextShowGlyphsAtPoint"))(arg_c, arg_x, arg_y, arg_glyphs, arg_count);
+        PommeMetalDispatch.call_ptr_double_double_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextShowGlyphsAtPoint.Value, Native.Library, "CGContextShowGlyphsAtPoint"), arg_c, arg_x, arg_y, arg_glyphs, arg_count, "CGContextShowGlyphsAtPoint");
     private static class Cache_CGContextShowGlyphsWithAdvances { internal static nint Value; }
     public static void CGContextShowGlyphsWithAdvances(void* arg_c, ushort* arg_glyphs, CoreFoundation.CGSize* arg_advances, nuint arg_count) =>
-        ((delegate* unmanaged<void*, ushort*, CoreFoundation.CGSize*, nuint, void>) ObjCRuntime.Export(ref Cache_CGContextShowGlyphsWithAdvances.Value, Native.Library, "CGContextShowGlyphsWithAdvances"))(arg_c, arg_glyphs, arg_advances, arg_count);
+        PommeMetalDispatch.call_ptr_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGContextShowGlyphsWithAdvances.Value, Native.Library, "CGContextShowGlyphsWithAdvances"), arg_c, arg_glyphs, arg_advances, arg_count, "CGContextShowGlyphsWithAdvances");
     private static class Cache_CGContextDrawPDFDocument { internal static nint Value; }
     public static void CGContextDrawPDFDocument(void* arg_c, CoreFoundation.CGRect arg_rect, void* arg_document, int arg_page) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void*, int, void>) ObjCRuntime.Export(ref Cache_CGContextDrawPDFDocument.Value, Native.Library, "CGContextDrawPDFDocument"))(arg_c, arg_rect, arg_document, arg_page);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_ptr_int_void(ObjCRuntime.Export(ref Cache_CGContextDrawPDFDocument.Value, Native.Library, "CGContextDrawPDFDocument"), arg_c, arg_rect, arg_document, arg_page, "CGContextDrawPDFDocument");
     private static class Cache_CGRenderingBufferProviderCreate { internal static nint Value; }
     public static void* CGRenderingBufferProviderCreate(void* arg_info, nuint arg_size, nint arg_lockPointer, nint arg_unlockPointer, nint arg_releaseInfo) =>
-        ((delegate* unmanaged<void*, nuint, nint, nint, nint, void*>) ObjCRuntime.Export(ref Cache_CGRenderingBufferProviderCreate.Value, Native.Library, "CGRenderingBufferProviderCreate"))(arg_info, arg_size, arg_lockPointer, arg_unlockPointer, arg_releaseInfo);
+        PommeMetalDispatch.call_ptr_nuint_nint_nint_nint_ptr(ObjCRuntime.Export(ref Cache_CGRenderingBufferProviderCreate.Value, Native.Library, "CGRenderingBufferProviderCreate"), arg_info, arg_size, arg_lockPointer, arg_unlockPointer, arg_releaseInfo, "CGRenderingBufferProviderCreate");
     private static class Cache_CGRenderingBufferProviderCreateWithCFData { internal static nint Value; }
     public static void* CGRenderingBufferProviderCreateWithCFData(void* arg_data) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGRenderingBufferProviderCreateWithCFData.Value, Native.Library, "CGRenderingBufferProviderCreateWithCFData"))(arg_data);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGRenderingBufferProviderCreateWithCFData.Value, Native.Library, "CGRenderingBufferProviderCreateWithCFData"), arg_data, "CGRenderingBufferProviderCreateWithCFData");
     private static class Cache_CGRenderingBufferProviderGetSize { internal static nint Value; }
     public static nuint CGRenderingBufferProviderGetSize(void* arg_provider) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGRenderingBufferProviderGetSize.Value, Native.Library, "CGRenderingBufferProviderGetSize"))(arg_provider);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGRenderingBufferProviderGetSize.Value, Native.Library, "CGRenderingBufferProviderGetSize"), arg_provider, "CGRenderingBufferProviderGetSize");
     private static class Cache_CGRenderingBufferLockBytePtr { internal static nint Value; }
     public static void* CGRenderingBufferLockBytePtr(void* arg_provider) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGRenderingBufferLockBytePtr.Value, Native.Library, "CGRenderingBufferLockBytePtr"))(arg_provider);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGRenderingBufferLockBytePtr.Value, Native.Library, "CGRenderingBufferLockBytePtr"), arg_provider, "CGRenderingBufferLockBytePtr");
     private static class Cache_CGRenderingBufferUnlockBytePtr { internal static nint Value; }
     public static void CGRenderingBufferUnlockBytePtr(void* arg_provider) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGRenderingBufferUnlockBytePtr.Value, Native.Library, "CGRenderingBufferUnlockBytePtr"))(arg_provider);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGRenderingBufferUnlockBytePtr.Value, Native.Library, "CGRenderingBufferUnlockBytePtr"), arg_provider, "CGRenderingBufferUnlockBytePtr");
     private static class Cache_CGRenderingBufferProviderGetTypeID { internal static nint Value; }
     public static ulong CGRenderingBufferProviderGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGRenderingBufferProviderGetTypeID.Value, Native.Library, "CGRenderingBufferProviderGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGRenderingBufferProviderGetTypeID.Value, Native.Library, "CGRenderingBufferProviderGetTypeID"), "CGRenderingBufferProviderGetTypeID");
     private static class Cache_CGBitmapContextCreateWithData { internal static nint Value; }
     public static void* CGBitmapContextCreateWithData(void* arg_data, nuint arg_width, nuint arg_height, nuint arg_bitsPerComponent, nuint arg_bytesPerRow, void* arg_space, CoreGraphics.CGBitmapInfo arg_bitmapInfo, void* arg_releaseCallback, void* arg_releaseInfo) =>
-        ((delegate* unmanaged<void*, nuint, nuint, nuint, nuint, void*, CoreGraphics.CGBitmapInfo, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGBitmapContextCreateWithData.Value, Native.Library, "CGBitmapContextCreateWithData"))(arg_data, arg_width, arg_height, arg_bitsPerComponent, arg_bytesPerRow, arg_space, arg_bitmapInfo, arg_releaseCallback, arg_releaseInfo);
+        PommeMetalDispatch.call_ptr_nuint_nuint_nuint_nuint_ptr_uint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGBitmapContextCreateWithData.Value, Native.Library, "CGBitmapContextCreateWithData"), arg_data, arg_width, arg_height, arg_bitsPerComponent, arg_bytesPerRow, arg_space, (uint)arg_bitmapInfo, arg_releaseCallback, arg_releaseInfo, "CGBitmapContextCreateWithData");
     private static class Cache_CGBitmapContextCreate { internal static nint Value; }
     public static void* CGBitmapContextCreate(void* arg_data, nuint arg_width, nuint arg_height, nuint arg_bitsPerComponent, nuint arg_bytesPerRow, void* arg_space, CoreGraphics.CGBitmapInfo arg_bitmapInfo) =>
-        ((delegate* unmanaged<void*, nuint, nuint, nuint, nuint, void*, CoreGraphics.CGBitmapInfo, void*>) ObjCRuntime.Export(ref Cache_CGBitmapContextCreate.Value, Native.Library, "CGBitmapContextCreate"))(arg_data, arg_width, arg_height, arg_bitsPerComponent, arg_bytesPerRow, arg_space, arg_bitmapInfo);
+        PommeMetalDispatch.call_ptr_nuint_nuint_nuint_nuint_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CGBitmapContextCreate.Value, Native.Library, "CGBitmapContextCreate"), arg_data, arg_width, arg_height, arg_bitsPerComponent, arg_bytesPerRow, arg_space, (uint)arg_bitmapInfo, "CGBitmapContextCreate");
     private static class Cache_CGBitmapContextCreateAdaptive { internal static nint Value; }
     public static void* CGBitmapContextCreateAdaptive(nuint arg_width, nuint arg_height, void* arg_auxiliaryInfo, nint arg_onResolve, nint arg_onAllocate, nint arg_onFree, nint arg_onError) =>
-        ((delegate* unmanaged<nuint, nuint, void*, nint, nint, nint, nint, void*>) ObjCRuntime.Export(ref Cache_CGBitmapContextCreateAdaptive.Value, Native.Library, "CGBitmapContextCreateAdaptive"))(arg_width, arg_height, arg_auxiliaryInfo, arg_onResolve, arg_onAllocate, arg_onFree, arg_onError);
+        PommeMetalDispatch.call_nuint_nuint_ptr_nint_nint_nint_nint_ptr(ObjCRuntime.Export(ref Cache_CGBitmapContextCreateAdaptive.Value, Native.Library, "CGBitmapContextCreateAdaptive"), arg_width, arg_height, arg_auxiliaryInfo, arg_onResolve, arg_onAllocate, arg_onFree, arg_onError, "CGBitmapContextCreateAdaptive");
     private static class Cache_CGBitmapContextGetData { internal static nint Value; }
     public static void* CGBitmapContextGetData(void* arg_context) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetData.Value, Native.Library, "CGBitmapContextGetData"))(arg_context);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGBitmapContextGetData.Value, Native.Library, "CGBitmapContextGetData"), arg_context, "CGBitmapContextGetData");
     private static class Cache_CGBitmapContextGetWidth { internal static nint Value; }
     public static nuint CGBitmapContextGetWidth(void* arg_context) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetWidth.Value, Native.Library, "CGBitmapContextGetWidth"))(arg_context);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGBitmapContextGetWidth.Value, Native.Library, "CGBitmapContextGetWidth"), arg_context, "CGBitmapContextGetWidth");
     private static class Cache_CGBitmapContextGetHeight { internal static nint Value; }
     public static nuint CGBitmapContextGetHeight(void* arg_context) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetHeight.Value, Native.Library, "CGBitmapContextGetHeight"))(arg_context);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGBitmapContextGetHeight.Value, Native.Library, "CGBitmapContextGetHeight"), arg_context, "CGBitmapContextGetHeight");
     private static class Cache_CGBitmapContextGetBitsPerComponent { internal static nint Value; }
     public static nuint CGBitmapContextGetBitsPerComponent(void* arg_context) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetBitsPerComponent.Value, Native.Library, "CGBitmapContextGetBitsPerComponent"))(arg_context);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGBitmapContextGetBitsPerComponent.Value, Native.Library, "CGBitmapContextGetBitsPerComponent"), arg_context, "CGBitmapContextGetBitsPerComponent");
     private static class Cache_CGBitmapContextGetBitsPerPixel { internal static nint Value; }
     public static nuint CGBitmapContextGetBitsPerPixel(void* arg_context) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetBitsPerPixel.Value, Native.Library, "CGBitmapContextGetBitsPerPixel"))(arg_context);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGBitmapContextGetBitsPerPixel.Value, Native.Library, "CGBitmapContextGetBitsPerPixel"), arg_context, "CGBitmapContextGetBitsPerPixel");
     private static class Cache_CGBitmapContextGetBytesPerRow { internal static nint Value; }
     public static nuint CGBitmapContextGetBytesPerRow(void* arg_context) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetBytesPerRow.Value, Native.Library, "CGBitmapContextGetBytesPerRow"))(arg_context);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGBitmapContextGetBytesPerRow.Value, Native.Library, "CGBitmapContextGetBytesPerRow"), arg_context, "CGBitmapContextGetBytesPerRow");
     private static class Cache_CGBitmapContextGetColorSpace { internal static nint Value; }
     public static void* CGBitmapContextGetColorSpace(void* arg_context) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetColorSpace.Value, Native.Library, "CGBitmapContextGetColorSpace"))(arg_context);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGBitmapContextGetColorSpace.Value, Native.Library, "CGBitmapContextGetColorSpace"), arg_context, "CGBitmapContextGetColorSpace");
     private static class Cache_CGBitmapContextGetAlphaInfo { internal static nint Value; }
     public static CoreGraphics.CGImageAlphaInfo CGBitmapContextGetAlphaInfo(void* arg_context) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGImageAlphaInfo>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetAlphaInfo.Value, Native.Library, "CGBitmapContextGetAlphaInfo"))(arg_context);
+        (CoreGraphics.CGImageAlphaInfo)PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGBitmapContextGetAlphaInfo.Value, Native.Library, "CGBitmapContextGetAlphaInfo"), arg_context, "CGBitmapContextGetAlphaInfo");
     private static class Cache_CGBitmapContextGetBitmapInfo { internal static nint Value; }
     public static CoreGraphics.CGBitmapInfo CGBitmapContextGetBitmapInfo(void* arg_context) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGBitmapInfo>) ObjCRuntime.Export(ref Cache_CGBitmapContextGetBitmapInfo.Value, Native.Library, "CGBitmapContextGetBitmapInfo"))(arg_context);
+        (CoreGraphics.CGBitmapInfo)PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGBitmapContextGetBitmapInfo.Value, Native.Library, "CGBitmapContextGetBitmapInfo"), arg_context, "CGBitmapContextGetBitmapInfo");
     private static class Cache_CGBitmapContextCreateImage { internal static nint Value; }
     public static void* CGBitmapContextCreateImage(void* arg_context) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGBitmapContextCreateImage.Value, Native.Library, "CGBitmapContextCreateImage"))(arg_context);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGBitmapContextCreateImage.Value, Native.Library, "CGBitmapContextCreateImage"), arg_context, "CGBitmapContextCreateImage");
     private static class Cache_CGColorConversionInfoGetTypeID { internal static nint Value; }
     public static ulong CGColorConversionInfoGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGColorConversionInfoGetTypeID.Value, Native.Library, "CGColorConversionInfoGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGColorConversionInfoGetTypeID.Value, Native.Library, "CGColorConversionInfoGetTypeID"), "CGColorConversionInfoGetTypeID");
     private static class Cache_CGColorConversionInfoCreate { internal static nint Value; }
     public static void* CGColorConversionInfoCreate(void* arg_src, void* arg_dst) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGColorConversionInfoCreate.Value, Native.Library, "CGColorConversionInfoCreate"))(arg_src, arg_dst);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorConversionInfoCreate.Value, Native.Library, "CGColorConversionInfoCreate"), arg_src, arg_dst, "CGColorConversionInfoCreate");
     private static class Cache_CGColorConversionInfoCreateWithOptions { internal static nint Value; }
     public static void* CGColorConversionInfoCreateWithOptions(void* arg_src, void* arg_dst, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGColorConversionInfoCreateWithOptions.Value, Native.Library, "CGColorConversionInfoCreateWithOptions"))(arg_src, arg_dst, arg_options);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorConversionInfoCreateWithOptions.Value, Native.Library, "CGColorConversionInfoCreateWithOptions"), arg_src, arg_dst, arg_options, "CGColorConversionInfoCreateWithOptions");
     private static class Cache_CGColorConversionInfoCreateFromListWithArguments { internal static nint Value; }
     public static void* CGColorConversionInfoCreateFromListWithArguments(void* arg_options, void* arg1, CoreGraphics.CGColorConversionInfoTransformType arg2, CoreGraphics.CGColorRenderingIntent arg3, sbyte* arg4) =>
-        ((delegate* unmanaged<void*, void*, CoreGraphics.CGColorConversionInfoTransformType, CoreGraphics.CGColorRenderingIntent, sbyte*, void*>) ObjCRuntime.Export(ref Cache_CGColorConversionInfoCreateFromListWithArguments.Value, Native.Library, "CGColorConversionInfoCreateFromListWithArguments"))(arg_options, arg1, arg2, arg3, arg4);
+        PommeMetalDispatch.call_ptr_ptr_uint_int_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorConversionInfoCreateFromListWithArguments.Value, Native.Library, "CGColorConversionInfoCreateFromListWithArguments"), arg_options, arg1, (uint)arg2, (int)arg3, arg4, "CGColorConversionInfoCreateFromListWithArguments");
     private static class Cache_CGColorConversionInfoCreateForToneMapping { internal static nint Value; }
     public static void* CGColorConversionInfoCreateForToneMapping(void* arg_from, float arg_source_headroom, void* arg_to, float arg_target_headroom, CoreGraphics.CGToneMapping arg_method, void* arg_options, void** arg_error) =>
-        ((delegate* unmanaged<void*, float, void*, float, CoreGraphics.CGToneMapping, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CGColorConversionInfoCreateForToneMapping.Value, Native.Library, "CGColorConversionInfoCreateForToneMapping"))(arg_from, arg_source_headroom, arg_to, arg_target_headroom, arg_method, arg_options, arg_error);
+        PommeMetalDispatch.call_ptr_float_ptr_float_uint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorConversionInfoCreateForToneMapping.Value, Native.Library, "CGColorConversionInfoCreateForToneMapping"), arg_from, arg_source_headroom, arg_to, arg_target_headroom, (uint)arg_method, arg_options, arg_error, "CGColorConversionInfoCreateForToneMapping");
     private static class Cache_CGColorConversionInfoConvertData { internal static nint Value; }
     public static bool CGColorConversionInfoConvertData(void* arg_info, nuint arg_width, nuint arg_height, void* arg_dst_data, CoreGraphics.CGColorBufferFormat arg_dst_format, void* arg_src_data, CoreGraphics.CGColorBufferFormat arg_src_format, void* arg_options) =>
-        ((delegate* unmanaged<void*, nuint, nuint, void*, CoreGraphics.CGColorBufferFormat, void*, CoreGraphics.CGColorBufferFormat, void*, bool>) ObjCRuntime.Export(ref Cache_CGColorConversionInfoConvertData.Value, Native.Library, "CGColorConversionInfoConvertData"))(arg_info, arg_width, arg_height, arg_dst_data, arg_dst_format, arg_src_data, arg_src_format, arg_options);
+        PommeMetalDispatch.call_ptr_nuint_nuint_ptr_CoreGraphics_CGColorBufferFormat_ptr_CoreGraphics_CGColorBufferFormat_ptr_bool(ObjCRuntime.Export(ref Cache_CGColorConversionInfoConvertData.Value, Native.Library, "CGColorConversionInfoConvertData"), arg_info, arg_width, arg_height, arg_dst_data, arg_dst_format, arg_src_data, arg_src_format, arg_options, "CGColorConversionInfoConvertData");
     private static class Cache_CGConvertColorDataWithFormat { internal static nint Value; }
     public static bool CGConvertColorDataWithFormat(nuint arg_width, nuint arg_height, void* arg_dst_data, CoreGraphics.CGColorDataFormat arg_dst_format, void* arg_src_data, CoreGraphics.CGColorDataFormat arg_src_format, void* arg_options) =>
-        ((delegate* unmanaged<nuint, nuint, void*, CoreGraphics.CGColorDataFormat, void*, CoreGraphics.CGColorDataFormat, void*, bool>) ObjCRuntime.Export(ref Cache_CGConvertColorDataWithFormat.Value, Native.Library, "CGConvertColorDataWithFormat"))(arg_width, arg_height, arg_dst_data, arg_dst_format, arg_src_data, arg_src_format, arg_options);
+        PommeMetalDispatch.call_nuint_nuint_ptr_CoreGraphics_CGColorDataFormat_ptr_CoreGraphics_CGColorDataFormat_ptr_bool(ObjCRuntime.Export(ref Cache_CGConvertColorDataWithFormat.Value, Native.Library, "CGConvertColorDataWithFormat"), arg_width, arg_height, arg_dst_data, arg_dst_format, arg_src_data, arg_src_format, arg_options, "CGConvertColorDataWithFormat");
     private static class Cache_CGDataConsumerGetTypeID { internal static nint Value; }
     public static ulong CGDataConsumerGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGDataConsumerGetTypeID.Value, Native.Library, "CGDataConsumerGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGDataConsumerGetTypeID.Value, Native.Library, "CGDataConsumerGetTypeID"), "CGDataConsumerGetTypeID");
     private static class Cache_CGDataConsumerCreate { internal static nint Value; }
     public static void* CGDataConsumerCreate(void* arg_info, CoreGraphics.CGDataConsumerCallbacks* arg_cbks) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGDataConsumerCallbacks*, void*>) ObjCRuntime.Export(ref Cache_CGDataConsumerCreate.Value, Native.Library, "CGDataConsumerCreate"))(arg_info, arg_cbks);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataConsumerCreate.Value, Native.Library, "CGDataConsumerCreate"), arg_info, arg_cbks, "CGDataConsumerCreate");
     private static class Cache_CGDataConsumerCreateWithURL { internal static nint Value; }
     public static void* CGDataConsumerCreateWithURL(void* arg_url) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDataConsumerCreateWithURL.Value, Native.Library, "CGDataConsumerCreateWithURL"))(arg_url);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataConsumerCreateWithURL.Value, Native.Library, "CGDataConsumerCreateWithURL"), arg_url, "CGDataConsumerCreateWithURL");
     private static class Cache_CGDataConsumerCreateWithCFData { internal static nint Value; }
     public static void* CGDataConsumerCreateWithCFData(void* arg_data) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDataConsumerCreateWithCFData.Value, Native.Library, "CGDataConsumerCreateWithCFData"))(arg_data);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataConsumerCreateWithCFData.Value, Native.Library, "CGDataConsumerCreateWithCFData"), arg_data, "CGDataConsumerCreateWithCFData");
     private static class Cache_CGDataConsumerRetain { internal static nint Value; }
     public static void* CGDataConsumerRetain(void* arg_consumer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDataConsumerRetain.Value, Native.Library, "CGDataConsumerRetain"))(arg_consumer);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDataConsumerRetain.Value, Native.Library, "CGDataConsumerRetain"), arg_consumer, "CGDataConsumerRetain");
     private static class Cache_CGDataConsumerRelease { internal static nint Value; }
     public static void CGDataConsumerRelease(void* arg_consumer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGDataConsumerRelease.Value, Native.Library, "CGDataConsumerRelease"))(arg_consumer);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGDataConsumerRelease.Value, Native.Library, "CGDataConsumerRelease"), arg_consumer, "CGDataConsumerRelease");
     private static class Cache_CGErrorSetCallback { internal static nint Value; }
     public static void CGErrorSetCallback(void* arg_callback) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGErrorSetCallback.Value, Native.Library, "CGErrorSetCallback"))(arg_callback);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGErrorSetCallback.Value, Native.Library, "CGErrorSetCallback"), arg_callback, "CGErrorSetCallback");
     private static class Cache_CGLayerCreateWithContext { internal static nint Value; }
     public static void* CGLayerCreateWithContext(void* arg_context, CoreFoundation.CGSize arg_size, void* arg_auxiliaryInfo) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize, void*, void*>) ObjCRuntime.Export(ref Cache_CGLayerCreateWithContext.Value, Native.Library, "CGLayerCreateWithContext"))(arg_context, arg_size, arg_auxiliaryInfo);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGSize_ptr_ptr(ObjCRuntime.Export(ref Cache_CGLayerCreateWithContext.Value, Native.Library, "CGLayerCreateWithContext"), arg_context, arg_size, arg_auxiliaryInfo, "CGLayerCreateWithContext");
     private static class Cache_CGLayerRetain { internal static nint Value; }
     public static void* CGLayerRetain(void* arg_layer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGLayerRetain.Value, Native.Library, "CGLayerRetain"))(arg_layer);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGLayerRetain.Value, Native.Library, "CGLayerRetain"), arg_layer, "CGLayerRetain");
     private static class Cache_CGLayerRelease { internal static nint Value; }
     public static void CGLayerRelease(void* arg_layer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGLayerRelease.Value, Native.Library, "CGLayerRelease"))(arg_layer);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGLayerRelease.Value, Native.Library, "CGLayerRelease"), arg_layer, "CGLayerRelease");
     private static class Cache_CGLayerGetSize { internal static nint Value; }
     public static CoreFoundation.CGSize CGLayerGetSize(void* arg_layer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_CGLayerGetSize.Value, Native.Library, "CGLayerGetSize"))(arg_layer);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CGLayerGetSize.Value, Native.Library, "CGLayerGetSize"), arg_layer, "CGLayerGetSize");
     private static class Cache_CGLayerGetContext { internal static nint Value; }
     public static void* CGLayerGetContext(void* arg_layer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGLayerGetContext.Value, Native.Library, "CGLayerGetContext"))(arg_layer);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGLayerGetContext.Value, Native.Library, "CGLayerGetContext"), arg_layer, "CGLayerGetContext");
     private static class Cache_CGContextDrawLayerInRect { internal static nint Value; }
     public static void CGContextDrawLayerInRect(void* arg_context, CoreFoundation.CGRect arg_rect, void* arg_layer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, void*, void>) ObjCRuntime.Export(ref Cache_CGContextDrawLayerInRect.Value, Native.Library, "CGContextDrawLayerInRect"))(arg_context, arg_rect, arg_layer);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGRect_ptr_void(ObjCRuntime.Export(ref Cache_CGContextDrawLayerInRect.Value, Native.Library, "CGContextDrawLayerInRect"), arg_context, arg_rect, arg_layer, "CGContextDrawLayerInRect");
     private static class Cache_CGContextDrawLayerAtPoint { internal static nint Value; }
     public static void CGContextDrawLayerAtPoint(void* arg_context, CoreFoundation.CGPoint arg_point, void* arg_layer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint, void*, void>) ObjCRuntime.Export(ref Cache_CGContextDrawLayerAtPoint.Value, Native.Library, "CGContextDrawLayerAtPoint"))(arg_context, arg_point, arg_layer);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint_ptr_void(ObjCRuntime.Export(ref Cache_CGContextDrawLayerAtPoint.Value, Native.Library, "CGContextDrawLayerAtPoint"), arg_context, arg_point, arg_layer, "CGContextDrawLayerAtPoint");
     private static class Cache_CGLayerGetTypeID { internal static nint Value; }
     public static ulong CGLayerGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGLayerGetTypeID.Value, Native.Library, "CGLayerGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGLayerGetTypeID.Value, Native.Library, "CGLayerGetTypeID"), "CGLayerGetTypeID");
     private static class Cache_CGPDFContentStreamCreateWithPage { internal static nint Value; }
     public static void* CGPDFContentStreamCreateWithPage(void* arg_page) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFContentStreamCreateWithPage.Value, Native.Library, "CGPDFContentStreamCreateWithPage"))(arg_page);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFContentStreamCreateWithPage.Value, Native.Library, "CGPDFContentStreamCreateWithPage"), arg_page, "CGPDFContentStreamCreateWithPage");
     private static class Cache_CGPDFContentStreamCreateWithStream { internal static nint Value; }
     public static void* CGPDFContentStreamCreateWithStream(void* arg_stream, void* arg_streamResources, void* arg_parent) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFContentStreamCreateWithStream.Value, Native.Library, "CGPDFContentStreamCreateWithStream"))(arg_stream, arg_streamResources, arg_parent);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFContentStreamCreateWithStream.Value, Native.Library, "CGPDFContentStreamCreateWithStream"), arg_stream, arg_streamResources, arg_parent, "CGPDFContentStreamCreateWithStream");
     private static class Cache_CGPDFContentStreamRetain { internal static nint Value; }
     public static void* CGPDFContentStreamRetain(void* arg_cs) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFContentStreamRetain.Value, Native.Library, "CGPDFContentStreamRetain"))(arg_cs);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFContentStreamRetain.Value, Native.Library, "CGPDFContentStreamRetain"), arg_cs, "CGPDFContentStreamRetain");
     private static class Cache_CGPDFContentStreamRelease { internal static nint Value; }
     public static void CGPDFContentStreamRelease(void* arg_cs) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContentStreamRelease.Value, Native.Library, "CGPDFContentStreamRelease"))(arg_cs);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContentStreamRelease.Value, Native.Library, "CGPDFContentStreamRelease"), arg_cs, "CGPDFContentStreamRelease");
     private static class Cache_CGPDFContentStreamGetStreams { internal static nint Value; }
     public static void* CGPDFContentStreamGetStreams(void* arg_cs) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFContentStreamGetStreams.Value, Native.Library, "CGPDFContentStreamGetStreams"))(arg_cs);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFContentStreamGetStreams.Value, Native.Library, "CGPDFContentStreamGetStreams"), arg_cs, "CGPDFContentStreamGetStreams");
     private static class Cache_CGPDFContentStreamGetResource { internal static nint Value; }
     public static void* CGPDFContentStreamGetResource(void* arg_cs, sbyte* arg_category, sbyte* arg_name) =>
-        ((delegate* unmanaged<void*, sbyte*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_CGPDFContentStreamGetResource.Value, Native.Library, "CGPDFContentStreamGetResource"))(arg_cs, arg_category, arg_name);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFContentStreamGetResource.Value, Native.Library, "CGPDFContentStreamGetResource"), arg_cs, arg_category, arg_name, "CGPDFContentStreamGetResource");
     private static class Cache_CGPDFContextCreate { internal static nint Value; }
     public static void* CGPDFContextCreate(void* arg_consumer, CoreFoundation.CGRect* arg_mediaBox, void* arg_auxiliaryInfo) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFContextCreate.Value, Native.Library, "CGPDFContextCreate"))(arg_consumer, arg_mediaBox, arg_auxiliaryInfo);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFContextCreate.Value, Native.Library, "CGPDFContextCreate"), arg_consumer, arg_mediaBox, arg_auxiliaryInfo, "CGPDFContextCreate");
     private static class Cache_CGPDFContextCreateWithURL { internal static nint Value; }
     public static void* CGPDFContextCreateWithURL(void* arg_url, CoreFoundation.CGRect* arg_mediaBox, void* arg_auxiliaryInfo) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFContextCreateWithURL.Value, Native.Library, "CGPDFContextCreateWithURL"))(arg_url, arg_mediaBox, arg_auxiliaryInfo);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFContextCreateWithURL.Value, Native.Library, "CGPDFContextCreateWithURL"), arg_url, arg_mediaBox, arg_auxiliaryInfo, "CGPDFContextCreateWithURL");
     private static class Cache_CGPDFContextClose { internal static nint Value; }
     public static void CGPDFContextClose(void* arg_context) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextClose.Value, Native.Library, "CGPDFContextClose"))(arg_context);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextClose.Value, Native.Library, "CGPDFContextClose"), arg_context, "CGPDFContextClose");
     private static class Cache_CGPDFContextBeginPage { internal static nint Value; }
     public static void CGPDFContextBeginPage(void* arg_context, void* arg_pageInfo) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextBeginPage.Value, Native.Library, "CGPDFContextBeginPage"))(arg_context, arg_pageInfo);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextBeginPage.Value, Native.Library, "CGPDFContextBeginPage"), arg_context, arg_pageInfo, "CGPDFContextBeginPage");
     private static class Cache_CGPDFContextEndPage { internal static nint Value; }
     public static void CGPDFContextEndPage(void* arg_context) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextEndPage.Value, Native.Library, "CGPDFContextEndPage"))(arg_context);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextEndPage.Value, Native.Library, "CGPDFContextEndPage"), arg_context, "CGPDFContextEndPage");
     private static class Cache_CGPDFContextAddDocumentMetadata { internal static nint Value; }
     public static void CGPDFContextAddDocumentMetadata(void* arg_context, void* arg_metadata) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextAddDocumentMetadata.Value, Native.Library, "CGPDFContextAddDocumentMetadata"))(arg_context, arg_metadata);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextAddDocumentMetadata.Value, Native.Library, "CGPDFContextAddDocumentMetadata"), arg_context, arg_metadata, "CGPDFContextAddDocumentMetadata");
     private static class Cache_CGPDFContextSetParentTree { internal static nint Value; }
     public static void CGPDFContextSetParentTree(void* arg_context, void* arg_parentTreeDictionary) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextSetParentTree.Value, Native.Library, "CGPDFContextSetParentTree"))(arg_context, arg_parentTreeDictionary);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextSetParentTree.Value, Native.Library, "CGPDFContextSetParentTree"), arg_context, arg_parentTreeDictionary, "CGPDFContextSetParentTree");
     private static class Cache_CGPDFContextSetIDTree { internal static nint Value; }
     public static void CGPDFContextSetIDTree(void* arg_context, void* arg_IDTreeDictionary) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextSetIDTree.Value, Native.Library, "CGPDFContextSetIDTree"))(arg_context, arg_IDTreeDictionary);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextSetIDTree.Value, Native.Library, "CGPDFContextSetIDTree"), arg_context, arg_IDTreeDictionary, "CGPDFContextSetIDTree");
     private static class Cache_CGPDFContextSetPageTagStructureTree { internal static nint Value; }
     public static void CGPDFContextSetPageTagStructureTree(void* arg_context, void* arg_pageTagStructureTreeDictionary) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextSetPageTagStructureTree.Value, Native.Library, "CGPDFContextSetPageTagStructureTree"))(arg_context, arg_pageTagStructureTreeDictionary);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextSetPageTagStructureTree.Value, Native.Library, "CGPDFContextSetPageTagStructureTree"), arg_context, arg_pageTagStructureTreeDictionary, "CGPDFContextSetPageTagStructureTree");
     private static class Cache_CGPDFContextSetURLForRect { internal static nint Value; }
     public static void CGPDFContextSetURLForRect(void* arg_context, void* arg_url, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGPDFContextSetURLForRect.Value, Native.Library, "CGPDFContextSetURLForRect"))(arg_context, arg_url, arg_rect);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGPDFContextSetURLForRect.Value, Native.Library, "CGPDFContextSetURLForRect"), arg_context, arg_url, arg_rect, "CGPDFContextSetURLForRect");
     private static class Cache_CGPDFContextAddDestinationAtPoint { internal static nint Value; }
     public static void CGPDFContextAddDestinationAtPoint(void* arg_context, void* arg_name, CoreFoundation.CGPoint arg_point) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGPoint, void>) ObjCRuntime.Export(ref Cache_CGPDFContextAddDestinationAtPoint.Value, Native.Library, "CGPDFContextAddDestinationAtPoint"))(arg_context, arg_name, arg_point);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGPoint_void(ObjCRuntime.Export(ref Cache_CGPDFContextAddDestinationAtPoint.Value, Native.Library, "CGPDFContextAddDestinationAtPoint"), arg_context, arg_name, arg_point, "CGPDFContextAddDestinationAtPoint");
     private static class Cache_CGPDFContextSetDestinationForRect { internal static nint Value; }
     public static void CGPDFContextSetDestinationForRect(void* arg_context, void* arg_name, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_CGPDFContextSetDestinationForRect.Value, Native.Library, "CGPDFContextSetDestinationForRect"))(arg_context, arg_name, arg_rect);
+        PommeMetalDispatch.call_ptr_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_CGPDFContextSetDestinationForRect.Value, Native.Library, "CGPDFContextSetDestinationForRect"), arg_context, arg_name, arg_rect, "CGPDFContextSetDestinationForRect");
     private static class Cache_CGPDFContextSetOutline { internal static nint Value; }
     public static void CGPDFContextSetOutline(void* arg_context, void* arg_outline) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextSetOutline.Value, Native.Library, "CGPDFContextSetOutline"))(arg_context, arg_outline);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextSetOutline.Value, Native.Library, "CGPDFContextSetOutline"), arg_context, arg_outline, "CGPDFContextSetOutline");
     private static class Cache_CGPDFTagTypeGetName { internal static nint Value; }
     public static sbyte* CGPDFTagTypeGetName(CoreGraphics.CGPDFTagType arg_tagType) =>
-        ((delegate* unmanaged<CoreGraphics.CGPDFTagType, sbyte*>) ObjCRuntime.Export(ref Cache_CGPDFTagTypeGetName.Value, Native.Library, "CGPDFTagTypeGetName"))(arg_tagType);
+        (sbyte*)PommeMetalDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_CGPDFTagTypeGetName.Value, Native.Library, "CGPDFTagTypeGetName"), (int)arg_tagType, "CGPDFTagTypeGetName");
     private static class Cache_CGPDFContextBeginTag { internal static nint Value; }
     public static void CGPDFContextBeginTag(void* arg_context, CoreGraphics.CGPDFTagType arg_tagType, void* arg_tagProperties) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPDFTagType, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextBeginTag.Value, Native.Library, "CGPDFContextBeginTag"))(arg_context, arg_tagType, arg_tagProperties);
+        PommeMetalDispatch.call_ptr_int_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextBeginTag.Value, Native.Library, "CGPDFContextBeginTag"), arg_context, (int)arg_tagType, arg_tagProperties, "CGPDFContextBeginTag");
     private static class Cache_CGPDFContextEndTag { internal static nint Value; }
     public static void CGPDFContextEndTag(void* arg_context) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFContextEndTag.Value, Native.Library, "CGPDFContextEndTag"))(arg_context);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFContextEndTag.Value, Native.Library, "CGPDFContextEndTag"), arg_context, "CGPDFContextEndTag");
     private static class Cache_CGPDFScannerCreate { internal static nint Value; }
     public static void* CGPDFScannerCreate(void* arg_cs, void* arg_table, void* arg_info) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFScannerCreate.Value, Native.Library, "CGPDFScannerCreate"))(arg_cs, arg_table, arg_info);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFScannerCreate.Value, Native.Library, "CGPDFScannerCreate"), arg_cs, arg_table, arg_info, "CGPDFScannerCreate");
     private static class Cache_CGPDFScannerRetain { internal static nint Value; }
     public static void* CGPDFScannerRetain(void* arg_scanner) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFScannerRetain.Value, Native.Library, "CGPDFScannerRetain"))(arg_scanner);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFScannerRetain.Value, Native.Library, "CGPDFScannerRetain"), arg_scanner, "CGPDFScannerRetain");
     private static class Cache_CGPDFScannerRelease { internal static nint Value; }
     public static void CGPDFScannerRelease(void* arg_scanner) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFScannerRelease.Value, Native.Library, "CGPDFScannerRelease"))(arg_scanner);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFScannerRelease.Value, Native.Library, "CGPDFScannerRelease"), arg_scanner, "CGPDFScannerRelease");
     private static class Cache_CGPDFScannerScan { internal static nint Value; }
     public static bool CGPDFScannerScan(void* arg_scanner) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerScan.Value, Native.Library, "CGPDFScannerScan"))(arg_scanner);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerScan.Value, Native.Library, "CGPDFScannerScan"), arg_scanner, "CGPDFScannerScan");
     private static class Cache_CGPDFScannerGetContentStream { internal static nint Value; }
     public static void* CGPDFScannerGetContentStream(void* arg_scanner) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFScannerGetContentStream.Value, Native.Library, "CGPDFScannerGetContentStream"))(arg_scanner);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFScannerGetContentStream.Value, Native.Library, "CGPDFScannerGetContentStream"), arg_scanner, "CGPDFScannerGetContentStream");
     private static class Cache_CGPDFScannerPopObject { internal static nint Value; }
     public static bool CGPDFScannerPopObject(void* arg_scanner, void** arg_value) =>
-        ((delegate* unmanaged<void*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopObject.Value, Native.Library, "CGPDFScannerPopObject"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopObject.Value, Native.Library, "CGPDFScannerPopObject"), arg_scanner, arg_value, "CGPDFScannerPopObject");
     private static class Cache_CGPDFScannerPopBoolean { internal static nint Value; }
     public static bool CGPDFScannerPopBoolean(void* arg_scanner, byte* arg_value) =>
-        ((delegate* unmanaged<void*, byte*, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopBoolean.Value, Native.Library, "CGPDFScannerPopBoolean"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopBoolean.Value, Native.Library, "CGPDFScannerPopBoolean"), arg_scanner, arg_value, "CGPDFScannerPopBoolean");
     private static class Cache_CGPDFScannerPopInteger { internal static nint Value; }
     public static bool CGPDFScannerPopInteger(void* arg_scanner, long* arg_value) =>
-        ((delegate* unmanaged<void*, long*, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopInteger.Value, Native.Library, "CGPDFScannerPopInteger"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopInteger.Value, Native.Library, "CGPDFScannerPopInteger"), arg_scanner, arg_value, "CGPDFScannerPopInteger");
     private static class Cache_CGPDFScannerPopNumber { internal static nint Value; }
     public static bool CGPDFScannerPopNumber(void* arg_scanner, double* arg_value) =>
-        ((delegate* unmanaged<void*, double*, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopNumber.Value, Native.Library, "CGPDFScannerPopNumber"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopNumber.Value, Native.Library, "CGPDFScannerPopNumber"), arg_scanner, arg_value, "CGPDFScannerPopNumber");
     private static class Cache_CGPDFScannerPopName { internal static nint Value; }
     public static bool CGPDFScannerPopName(void* arg_scanner, sbyte** arg_value) =>
-        ((delegate* unmanaged<void*, sbyte**, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopName.Value, Native.Library, "CGPDFScannerPopName"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopName.Value, Native.Library, "CGPDFScannerPopName"), arg_scanner, arg_value, "CGPDFScannerPopName");
     private static class Cache_CGPDFScannerPopString { internal static nint Value; }
     public static bool CGPDFScannerPopString(void* arg_scanner, void** arg_value) =>
-        ((delegate* unmanaged<void*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopString.Value, Native.Library, "CGPDFScannerPopString"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopString.Value, Native.Library, "CGPDFScannerPopString"), arg_scanner, arg_value, "CGPDFScannerPopString");
     private static class Cache_CGPDFScannerPopArray { internal static nint Value; }
     public static bool CGPDFScannerPopArray(void* arg_scanner, void** arg_value) =>
-        ((delegate* unmanaged<void*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopArray.Value, Native.Library, "CGPDFScannerPopArray"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopArray.Value, Native.Library, "CGPDFScannerPopArray"), arg_scanner, arg_value, "CGPDFScannerPopArray");
     private static class Cache_CGPDFScannerPopDictionary { internal static nint Value; }
     public static bool CGPDFScannerPopDictionary(void* arg_scanner, void** arg_value) =>
-        ((delegate* unmanaged<void*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopDictionary.Value, Native.Library, "CGPDFScannerPopDictionary"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopDictionary.Value, Native.Library, "CGPDFScannerPopDictionary"), arg_scanner, arg_value, "CGPDFScannerPopDictionary");
     private static class Cache_CGPDFScannerPopStream { internal static nint Value; }
     public static bool CGPDFScannerPopStream(void* arg_scanner, void** arg_value) =>
-        ((delegate* unmanaged<void*, void**, bool>) ObjCRuntime.Export(ref Cache_CGPDFScannerPopStream.Value, Native.Library, "CGPDFScannerPopStream"))(arg_scanner, arg_value);
+        PommeMetalDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPDFScannerPopStream.Value, Native.Library, "CGPDFScannerPopStream"), arg_scanner, arg_value, "CGPDFScannerPopStream");
     private static class Cache_CGPDFScannerStop { internal static nint Value; }
     public static void CGPDFScannerStop(void* arg_s) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFScannerStop.Value, Native.Library, "CGPDFScannerStop"))(arg_s);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFScannerStop.Value, Native.Library, "CGPDFScannerStop"), arg_s, "CGPDFScannerStop");
     private static class Cache_CGPDFOperatorTableCreate { internal static nint Value; }
     public static void* CGPDFOperatorTableCreate() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGPDFOperatorTableCreate.Value, Native.Library, "CGPDFOperatorTableCreate"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGPDFOperatorTableCreate.Value, Native.Library, "CGPDFOperatorTableCreate"), "CGPDFOperatorTableCreate");
     private static class Cache_CGPDFOperatorTableRetain { internal static nint Value; }
     public static void* CGPDFOperatorTableRetain(void* arg_table) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGPDFOperatorTableRetain.Value, Native.Library, "CGPDFOperatorTableRetain"))(arg_table);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPDFOperatorTableRetain.Value, Native.Library, "CGPDFOperatorTableRetain"), arg_table, "CGPDFOperatorTableRetain");
     private static class Cache_CGPDFOperatorTableRelease { internal static nint Value; }
     public static void CGPDFOperatorTableRelease(void* arg_table) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGPDFOperatorTableRelease.Value, Native.Library, "CGPDFOperatorTableRelease"))(arg_table);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFOperatorTableRelease.Value, Native.Library, "CGPDFOperatorTableRelease"), arg_table, "CGPDFOperatorTableRelease");
     private static class Cache_CGPDFOperatorTableSetCallback { internal static nint Value; }
     public static void CGPDFOperatorTableSetCallback(void* arg_table, sbyte* arg_name, void* arg_callback) =>
-        ((delegate* unmanaged<void*, sbyte*, void*, void>) ObjCRuntime.Export(ref Cache_CGPDFOperatorTableSetCallback.Value, Native.Library, "CGPDFOperatorTableSetCallback"))(arg_table, arg_name, arg_callback);
+        PommeMetalDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGPDFOperatorTableSetCallback.Value, Native.Library, "CGPDFOperatorTableSetCallback"), arg_table, arg_name, arg_callback, "CGPDFOperatorTableSetCallback");
     private static class Cache_CGWindowListCopyWindowInfo { internal static nint Value; }
     public static void* CGWindowListCopyWindowInfo(CoreGraphics.CGWindowListOption arg_option, uint arg_relativeToWindow) =>
-        ((delegate* unmanaged<CoreGraphics.CGWindowListOption, uint, void*>) ObjCRuntime.Export(ref Cache_CGWindowListCopyWindowInfo.Value, Native.Library, "CGWindowListCopyWindowInfo"))(arg_option, arg_relativeToWindow);
+        PommeMetalDispatch.call_uint_uint_ptr(ObjCRuntime.Export(ref Cache_CGWindowListCopyWindowInfo.Value, Native.Library, "CGWindowListCopyWindowInfo"), (uint)arg_option, arg_relativeToWindow, "CGWindowListCopyWindowInfo");
     private static class Cache_CGWindowListCreate { internal static nint Value; }
     public static void* CGWindowListCreate(CoreGraphics.CGWindowListOption arg_option, uint arg_relativeToWindow) =>
-        ((delegate* unmanaged<CoreGraphics.CGWindowListOption, uint, void*>) ObjCRuntime.Export(ref Cache_CGWindowListCreate.Value, Native.Library, "CGWindowListCreate"))(arg_option, arg_relativeToWindow);
+        PommeMetalDispatch.call_uint_uint_ptr(ObjCRuntime.Export(ref Cache_CGWindowListCreate.Value, Native.Library, "CGWindowListCreate"), (uint)arg_option, arg_relativeToWindow, "CGWindowListCreate");
     private static class Cache_CGWindowListCreateDescriptionFromArray { internal static nint Value; }
     public static void* CGWindowListCreateDescriptionFromArray(void* arg_windowArray) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGWindowListCreateDescriptionFromArray.Value, Native.Library, "CGWindowListCreateDescriptionFromArray"))(arg_windowArray);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGWindowListCreateDescriptionFromArray.Value, Native.Library, "CGWindowListCreateDescriptionFromArray"), arg_windowArray, "CGWindowListCreateDescriptionFromArray");
     private static class Cache_CGPreflightScreenCaptureAccess { internal static nint Value; }
     public static bool CGPreflightScreenCaptureAccess() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_CGPreflightScreenCaptureAccess.Value, Native.Library, "CGPreflightScreenCaptureAccess"))();
+        PommeMetalDispatch.call_bool(ObjCRuntime.Export(ref Cache_CGPreflightScreenCaptureAccess.Value, Native.Library, "CGPreflightScreenCaptureAccess"), "CGPreflightScreenCaptureAccess");
     private static class Cache_CGRequestScreenCaptureAccess { internal static nint Value; }
     public static bool CGRequestScreenCaptureAccess() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_CGRequestScreenCaptureAccess.Value, Native.Library, "CGRequestScreenCaptureAccess"))();
+        PommeMetalDispatch.call_bool(ObjCRuntime.Export(ref Cache_CGRequestScreenCaptureAccess.Value, Native.Library, "CGRequestScreenCaptureAccess"), "CGRequestScreenCaptureAccess");
     private static class Cache_CGWindowLevelForKey { internal static nint Value; }
     public static int CGWindowLevelForKey(CoreGraphics.CGWindowLevelKey arg_key) =>
-        ((delegate* unmanaged<CoreGraphics.CGWindowLevelKey, int>) ObjCRuntime.Export(ref Cache_CGWindowLevelForKey.Value, Native.Library, "CGWindowLevelForKey"))(arg_key);
+        PommeMetalDispatch.call_int_int(ObjCRuntime.Export(ref Cache_CGWindowLevelForKey.Value, Native.Library, "CGWindowLevelForKey"), (int)arg_key, "CGWindowLevelForKey");
     private static class Cache_CGMainDisplayID { internal static nint Value; }
     public static uint CGMainDisplayID() =>
-        ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_CGMainDisplayID.Value, Native.Library, "CGMainDisplayID"))();
+        PommeMetalDispatch.call_uint(ObjCRuntime.Export(ref Cache_CGMainDisplayID.Value, Native.Library, "CGMainDisplayID"), "CGMainDisplayID");
     private static class Cache_CGGetDisplaysWithPoint { internal static nint Value; }
     public static CoreGraphics.CGError CGGetDisplaysWithPoint(CoreFoundation.CGPoint arg_point, uint arg_maxDisplays, uint* arg_displays, uint* arg_matchingDisplayCount) =>
-        ((delegate* unmanaged<CoreFoundation.CGPoint, uint, uint*, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGGetDisplaysWithPoint.Value, Native.Library, "CGGetDisplaysWithPoint"))(arg_point, arg_maxDisplays, arg_displays, arg_matchingDisplayCount);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_CoreFoundation_CGPoint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetDisplaysWithPoint.Value, Native.Library, "CGGetDisplaysWithPoint"), arg_point, arg_maxDisplays, arg_displays, arg_matchingDisplayCount, "CGGetDisplaysWithPoint");
     private static class Cache_CGGetDisplaysWithRect { internal static nint Value; }
     public static CoreGraphics.CGError CGGetDisplaysWithRect(CoreFoundation.CGRect arg_rect, uint arg_maxDisplays, uint* arg_displays, uint* arg_matchingDisplayCount) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, uint, uint*, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGGetDisplaysWithRect.Value, Native.Library, "CGGetDisplaysWithRect"))(arg_rect, arg_maxDisplays, arg_displays, arg_matchingDisplayCount);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_CoreFoundation_CGRect_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetDisplaysWithRect.Value, Native.Library, "CGGetDisplaysWithRect"), arg_rect, arg_maxDisplays, arg_displays, arg_matchingDisplayCount, "CGGetDisplaysWithRect");
     private static class Cache_CGGetDisplaysWithOpenGLDisplayMask { internal static nint Value; }
     public static CoreGraphics.CGError CGGetDisplaysWithOpenGLDisplayMask(uint arg_mask, uint arg_maxDisplays, uint* arg_displays, uint* arg_matchingDisplayCount) =>
-        ((delegate* unmanaged<uint, uint, uint*, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGGetDisplaysWithOpenGLDisplayMask.Value, Native.Library, "CGGetDisplaysWithOpenGLDisplayMask"))(arg_mask, arg_maxDisplays, arg_displays, arg_matchingDisplayCount);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetDisplaysWithOpenGLDisplayMask.Value, Native.Library, "CGGetDisplaysWithOpenGLDisplayMask"), arg_mask, arg_maxDisplays, arg_displays, arg_matchingDisplayCount, "CGGetDisplaysWithOpenGLDisplayMask");
     private static class Cache_CGGetActiveDisplayList { internal static nint Value; }
     public static CoreGraphics.CGError CGGetActiveDisplayList(uint arg_maxDisplays, uint* arg_activeDisplays, uint* arg_displayCount) =>
-        ((delegate* unmanaged<uint, uint*, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGGetActiveDisplayList.Value, Native.Library, "CGGetActiveDisplayList"))(arg_maxDisplays, arg_activeDisplays, arg_displayCount);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetActiveDisplayList.Value, Native.Library, "CGGetActiveDisplayList"), arg_maxDisplays, arg_activeDisplays, arg_displayCount, "CGGetActiveDisplayList");
     private static class Cache_CGGetOnlineDisplayList { internal static nint Value; }
     public static CoreGraphics.CGError CGGetOnlineDisplayList(uint arg_maxDisplays, uint* arg_onlineDisplays, uint* arg_displayCount) =>
-        ((delegate* unmanaged<uint, uint*, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGGetOnlineDisplayList.Value, Native.Library, "CGGetOnlineDisplayList"))(arg_maxDisplays, arg_onlineDisplays, arg_displayCount);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetOnlineDisplayList.Value, Native.Library, "CGGetOnlineDisplayList"), arg_maxDisplays, arg_onlineDisplays, arg_displayCount, "CGGetOnlineDisplayList");
     private static class Cache_CGDisplayIDToOpenGLDisplayMask { internal static nint Value; }
     public static uint CGDisplayIDToOpenGLDisplayMask(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplayIDToOpenGLDisplayMask.Value, Native.Library, "CGDisplayIDToOpenGLDisplayMask"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplayIDToOpenGLDisplayMask.Value, Native.Library, "CGDisplayIDToOpenGLDisplayMask"), arg_display, "CGDisplayIDToOpenGLDisplayMask");
     private static class Cache_CGOpenGLDisplayMaskToDisplayID { internal static nint Value; }
     public static uint CGOpenGLDisplayMaskToDisplayID(uint arg_mask) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGOpenGLDisplayMaskToDisplayID.Value, Native.Library, "CGOpenGLDisplayMaskToDisplayID"))(arg_mask);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGOpenGLDisplayMaskToDisplayID.Value, Native.Library, "CGOpenGLDisplayMaskToDisplayID"), arg_mask, "CGOpenGLDisplayMaskToDisplayID");
     private static class Cache_CGDisplayBounds { internal static nint Value; }
     public static CoreFoundation.CGRect CGDisplayBounds(uint arg_display) =>
-        ((delegate* unmanaged<uint, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CGDisplayBounds.Value, Native.Library, "CGDisplayBounds"))(arg_display);
+        PommeMetalDispatch.call_uint_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CGDisplayBounds.Value, Native.Library, "CGDisplayBounds"), arg_display, "CGDisplayBounds");
     private static class Cache_CGDisplayPixelsWide { internal static nint Value; }
     public static nuint CGDisplayPixelsWide(uint arg_display) =>
-        ((delegate* unmanaged<uint, nuint>) ObjCRuntime.Export(ref Cache_CGDisplayPixelsWide.Value, Native.Library, "CGDisplayPixelsWide"))(arg_display);
+        PommeMetalDispatch.call_uint_nuint(ObjCRuntime.Export(ref Cache_CGDisplayPixelsWide.Value, Native.Library, "CGDisplayPixelsWide"), arg_display, "CGDisplayPixelsWide");
     private static class Cache_CGDisplayPixelsHigh { internal static nint Value; }
     public static nuint CGDisplayPixelsHigh(uint arg_display) =>
-        ((delegate* unmanaged<uint, nuint>) ObjCRuntime.Export(ref Cache_CGDisplayPixelsHigh.Value, Native.Library, "CGDisplayPixelsHigh"))(arg_display);
+        PommeMetalDispatch.call_uint_nuint(ObjCRuntime.Export(ref Cache_CGDisplayPixelsHigh.Value, Native.Library, "CGDisplayPixelsHigh"), arg_display, "CGDisplayPixelsHigh");
     private static class Cache_CGDisplayCopyAllDisplayModes { internal static nint Value; }
     public static void* CGDisplayCopyAllDisplayModes(uint arg_display, void* arg_options) =>
-        ((delegate* unmanaged<uint, void*, void*>) ObjCRuntime.Export(ref Cache_CGDisplayCopyAllDisplayModes.Value, Native.Library, "CGDisplayCopyAllDisplayModes"))(arg_display, arg_options);
+        PommeMetalDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDisplayCopyAllDisplayModes.Value, Native.Library, "CGDisplayCopyAllDisplayModes"), arg_display, arg_options, "CGDisplayCopyAllDisplayModes");
     private static class Cache_CGDisplayCopyDisplayMode { internal static nint Value; }
     public static void* CGDisplayCopyDisplayMode(uint arg_display) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayCopyDisplayMode.Value, Native.Library, "CGDisplayCopyDisplayMode"))(arg_display);
+        PommeMetalDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGDisplayCopyDisplayMode.Value, Native.Library, "CGDisplayCopyDisplayMode"), arg_display, "CGDisplayCopyDisplayMode");
     private static class Cache_CGDisplaySetDisplayMode { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplaySetDisplayMode(uint arg_display, void* arg_mode, void* arg_options) =>
-        ((delegate* unmanaged<uint, void*, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplaySetDisplayMode.Value, Native.Library, "CGDisplaySetDisplayMode"))(arg_display, arg_mode, arg_options);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGDisplaySetDisplayMode.Value, Native.Library, "CGDisplaySetDisplayMode"), arg_display, arg_mode, arg_options, "CGDisplaySetDisplayMode");
     private static class Cache_CGDisplayModeGetWidth { internal static nint Value; }
     public static nuint CGDisplayModeGetWidth(void* arg_mode) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGDisplayModeGetWidth.Value, Native.Library, "CGDisplayModeGetWidth"))(arg_mode);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGDisplayModeGetWidth.Value, Native.Library, "CGDisplayModeGetWidth"), arg_mode, "CGDisplayModeGetWidth");
     private static class Cache_CGDisplayModeGetHeight { internal static nint Value; }
     public static nuint CGDisplayModeGetHeight(void* arg_mode) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGDisplayModeGetHeight.Value, Native.Library, "CGDisplayModeGetHeight"))(arg_mode);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGDisplayModeGetHeight.Value, Native.Library, "CGDisplayModeGetHeight"), arg_mode, "CGDisplayModeGetHeight");
     private static class Cache_CGDisplayModeCopyPixelEncoding { internal static nint Value; }
     public static void* CGDisplayModeCopyPixelEncoding(void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDisplayModeCopyPixelEncoding.Value, Native.Library, "CGDisplayModeCopyPixelEncoding"))(arg_mode);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDisplayModeCopyPixelEncoding.Value, Native.Library, "CGDisplayModeCopyPixelEncoding"), arg_mode, "CGDisplayModeCopyPixelEncoding");
     private static class Cache_CGDisplayModeGetRefreshRate { internal static nint Value; }
     public static double CGDisplayModeGetRefreshRate(void* arg_mode) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CGDisplayModeGetRefreshRate.Value, Native.Library, "CGDisplayModeGetRefreshRate"))(arg_mode);
+        PommeMetalDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CGDisplayModeGetRefreshRate.Value, Native.Library, "CGDisplayModeGetRefreshRate"), arg_mode, "CGDisplayModeGetRefreshRate");
     private static class Cache_CGDisplayModeGetIOFlags { internal static nint Value; }
     public static uint CGDisplayModeGetIOFlags(void* arg_mode) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CGDisplayModeGetIOFlags.Value, Native.Library, "CGDisplayModeGetIOFlags"))(arg_mode);
+        PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGDisplayModeGetIOFlags.Value, Native.Library, "CGDisplayModeGetIOFlags"), arg_mode, "CGDisplayModeGetIOFlags");
     private static class Cache_CGDisplayModeGetIODisplayModeID { internal static nint Value; }
     public static int CGDisplayModeGetIODisplayModeID(void* arg_mode) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGDisplayModeGetIODisplayModeID.Value, Native.Library, "CGDisplayModeGetIODisplayModeID"))(arg_mode);
+        PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGDisplayModeGetIODisplayModeID.Value, Native.Library, "CGDisplayModeGetIODisplayModeID"), arg_mode, "CGDisplayModeGetIODisplayModeID");
     private static class Cache_CGDisplayModeIsUsableForDesktopGUI { internal static nint Value; }
     public static bool CGDisplayModeIsUsableForDesktopGUI(void* arg_mode) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGDisplayModeIsUsableForDesktopGUI.Value, Native.Library, "CGDisplayModeIsUsableForDesktopGUI"))(arg_mode);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGDisplayModeIsUsableForDesktopGUI.Value, Native.Library, "CGDisplayModeIsUsableForDesktopGUI"), arg_mode, "CGDisplayModeIsUsableForDesktopGUI");
     private static class Cache_CGDisplayModeGetTypeID { internal static nint Value; }
     public static ulong CGDisplayModeGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGDisplayModeGetTypeID.Value, Native.Library, "CGDisplayModeGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGDisplayModeGetTypeID.Value, Native.Library, "CGDisplayModeGetTypeID"), "CGDisplayModeGetTypeID");
     private static class Cache_CGDisplayModeRetain { internal static nint Value; }
     public static void* CGDisplayModeRetain(void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDisplayModeRetain.Value, Native.Library, "CGDisplayModeRetain"))(arg_mode);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDisplayModeRetain.Value, Native.Library, "CGDisplayModeRetain"), arg_mode, "CGDisplayModeRetain");
     private static class Cache_CGDisplayModeRelease { internal static nint Value; }
     public static void CGDisplayModeRelease(void* arg_mode) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CGDisplayModeRelease.Value, Native.Library, "CGDisplayModeRelease"))(arg_mode);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGDisplayModeRelease.Value, Native.Library, "CGDisplayModeRelease"), arg_mode, "CGDisplayModeRelease");
     private static class Cache_CGDisplayModeGetPixelWidth { internal static nint Value; }
     public static nuint CGDisplayModeGetPixelWidth(void* arg_mode) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGDisplayModeGetPixelWidth.Value, Native.Library, "CGDisplayModeGetPixelWidth"))(arg_mode);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGDisplayModeGetPixelWidth.Value, Native.Library, "CGDisplayModeGetPixelWidth"), arg_mode, "CGDisplayModeGetPixelWidth");
     private static class Cache_CGDisplayModeGetPixelHeight { internal static nint Value; }
     public static nuint CGDisplayModeGetPixelHeight(void* arg_mode) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGDisplayModeGetPixelHeight.Value, Native.Library, "CGDisplayModeGetPixelHeight"))(arg_mode);
+        PommeMetalDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGDisplayModeGetPixelHeight.Value, Native.Library, "CGDisplayModeGetPixelHeight"), arg_mode, "CGDisplayModeGetPixelHeight");
     private static class Cache_CGSetDisplayTransferByFormula { internal static nint Value; }
     public static CoreGraphics.CGError CGSetDisplayTransferByFormula(uint arg_display, float arg_redMin, float arg_redMax, float arg_redGamma, float arg_greenMin, float arg_greenMax, float arg_greenGamma, float arg_blueMin, float arg_blueMax, float arg_blueGamma) =>
-        ((delegate* unmanaged<uint, float, float, float, float, float, float, float, float, float, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGSetDisplayTransferByFormula.Value, Native.Library, "CGSetDisplayTransferByFormula"))(arg_display, arg_redMin, arg_redMax, arg_redGamma, arg_greenMin, arg_greenMax, arg_greenGamma, arg_blueMin, arg_blueMax, arg_blueGamma);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_float_float_float_float_float_float_float_float_float_int(ObjCRuntime.Export(ref Cache_CGSetDisplayTransferByFormula.Value, Native.Library, "CGSetDisplayTransferByFormula"), arg_display, arg_redMin, arg_redMax, arg_redGamma, arg_greenMin, arg_greenMax, arg_greenGamma, arg_blueMin, arg_blueMax, arg_blueGamma, "CGSetDisplayTransferByFormula");
     private static class Cache_CGGetDisplayTransferByFormula { internal static nint Value; }
     public static CoreGraphics.CGError CGGetDisplayTransferByFormula(uint arg_display, float* arg_redMin, float* arg_redMax, float* arg_redGamma, float* arg_greenMin, float* arg_greenMax, float* arg_greenGamma, float* arg_blueMin, float* arg_blueMax, float* arg_blueGamma) =>
-        ((delegate* unmanaged<uint, float*, float*, float*, float*, float*, float*, float*, float*, float*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGGetDisplayTransferByFormula.Value, Native.Library, "CGGetDisplayTransferByFormula"))(arg_display, arg_redMin, arg_redMax, arg_redGamma, arg_greenMin, arg_greenMax, arg_greenGamma, arg_blueMin, arg_blueMax, arg_blueGamma);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetDisplayTransferByFormula.Value, Native.Library, "CGGetDisplayTransferByFormula"), arg_display, arg_redMin, arg_redMax, arg_redGamma, arg_greenMin, arg_greenMax, arg_greenGamma, arg_blueMin, arg_blueMax, arg_blueGamma, "CGGetDisplayTransferByFormula");
     private static class Cache_CGDisplayGammaTableCapacity { internal static nint Value; }
     public static uint CGDisplayGammaTableCapacity(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplayGammaTableCapacity.Value, Native.Library, "CGDisplayGammaTableCapacity"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplayGammaTableCapacity.Value, Native.Library, "CGDisplayGammaTableCapacity"), arg_display, "CGDisplayGammaTableCapacity");
     private static class Cache_CGSetDisplayTransferByTable { internal static nint Value; }
     public static CoreGraphics.CGError CGSetDisplayTransferByTable(uint arg_display, uint arg_tableSize, float* arg_redTable, float* arg_greenTable, float* arg_blueTable) =>
-        ((delegate* unmanaged<uint, uint, float*, float*, float*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGSetDisplayTransferByTable.Value, Native.Library, "CGSetDisplayTransferByTable"))(arg_display, arg_tableSize, arg_redTable, arg_greenTable, arg_blueTable);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGSetDisplayTransferByTable.Value, Native.Library, "CGSetDisplayTransferByTable"), arg_display, arg_tableSize, arg_redTable, arg_greenTable, arg_blueTable, "CGSetDisplayTransferByTable");
     private static class Cache_CGGetDisplayTransferByTable { internal static nint Value; }
     public static CoreGraphics.CGError CGGetDisplayTransferByTable(uint arg_display, uint arg_capacity, float* arg_redTable, float* arg_greenTable, float* arg_blueTable, uint* arg_sampleCount) =>
-        ((delegate* unmanaged<uint, uint, float*, float*, float*, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGGetDisplayTransferByTable.Value, Native.Library, "CGGetDisplayTransferByTable"))(arg_display, arg_capacity, arg_redTable, arg_greenTable, arg_blueTable, arg_sampleCount);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetDisplayTransferByTable.Value, Native.Library, "CGGetDisplayTransferByTable"), arg_display, arg_capacity, arg_redTable, arg_greenTable, arg_blueTable, arg_sampleCount, "CGGetDisplayTransferByTable");
     private static class Cache_CGSetDisplayTransferByByteTable { internal static nint Value; }
     public static CoreGraphics.CGError CGSetDisplayTransferByByteTable(uint arg_display, uint arg_tableSize, byte* arg_redTable, byte* arg_greenTable, byte* arg_blueTable) =>
-        ((delegate* unmanaged<uint, uint, byte*, byte*, byte*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGSetDisplayTransferByByteTable.Value, Native.Library, "CGSetDisplayTransferByByteTable"))(arg_display, arg_tableSize, arg_redTable, arg_greenTable, arg_blueTable);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGSetDisplayTransferByByteTable.Value, Native.Library, "CGSetDisplayTransferByByteTable"), arg_display, arg_tableSize, arg_redTable, arg_greenTable, arg_blueTable, "CGSetDisplayTransferByByteTable");
     private static class Cache_CGDisplayRestoreColorSyncSettings { internal static nint Value; }
     public static void CGDisplayRestoreColorSyncSettings() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_CGDisplayRestoreColorSyncSettings.Value, Native.Library, "CGDisplayRestoreColorSyncSettings"))();
+        PommeMetalDispatch.call_void(ObjCRuntime.Export(ref Cache_CGDisplayRestoreColorSyncSettings.Value, Native.Library, "CGDisplayRestoreColorSyncSettings"), "CGDisplayRestoreColorSyncSettings");
     private static class Cache_CGDisplayIsCaptured { internal static nint Value; }
     public static int CGDisplayIsCaptured(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsCaptured.Value, Native.Library, "CGDisplayIsCaptured"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsCaptured.Value, Native.Library, "CGDisplayIsCaptured"), arg_display, "CGDisplayIsCaptured");
     private static class Cache_CGDisplayCapture { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayCapture(uint arg_display) =>
-        ((delegate* unmanaged<uint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayCapture.Value, Native.Library, "CGDisplayCapture"))(arg_display);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayCapture.Value, Native.Library, "CGDisplayCapture"), arg_display, "CGDisplayCapture");
     private static class Cache_CGDisplayCaptureWithOptions { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayCaptureWithOptions(uint arg_display, CoreGraphics.CGCaptureOptions arg_options) =>
-        ((delegate* unmanaged<uint, CoreGraphics.CGCaptureOptions, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayCaptureWithOptions.Value, Native.Library, "CGDisplayCaptureWithOptions"))(arg_display, arg_options);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayCaptureWithOptions.Value, Native.Library, "CGDisplayCaptureWithOptions"), arg_display, (uint)arg_options, "CGDisplayCaptureWithOptions");
     private static class Cache_CGDisplayRelease { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayRelease(uint arg_display) =>
-        ((delegate* unmanaged<uint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayRelease.Value, Native.Library, "CGDisplayRelease"))(arg_display);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayRelease.Value, Native.Library, "CGDisplayRelease"), arg_display, "CGDisplayRelease");
     private static class Cache_CGCaptureAllDisplays { internal static nint Value; }
     public static CoreGraphics.CGError CGCaptureAllDisplays() =>
-        ((delegate* unmanaged<CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGCaptureAllDisplays.Value, Native.Library, "CGCaptureAllDisplays"))();
+        (CoreGraphics.CGError)PommeMetalDispatch.call_int(ObjCRuntime.Export(ref Cache_CGCaptureAllDisplays.Value, Native.Library, "CGCaptureAllDisplays"), "CGCaptureAllDisplays");
     private static class Cache_CGCaptureAllDisplaysWithOptions { internal static nint Value; }
     public static CoreGraphics.CGError CGCaptureAllDisplaysWithOptions(CoreGraphics.CGCaptureOptions arg_options) =>
-        ((delegate* unmanaged<CoreGraphics.CGCaptureOptions, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGCaptureAllDisplaysWithOptions.Value, Native.Library, "CGCaptureAllDisplaysWithOptions"))(arg_options);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGCaptureAllDisplaysWithOptions.Value, Native.Library, "CGCaptureAllDisplaysWithOptions"), (uint)arg_options, "CGCaptureAllDisplaysWithOptions");
     private static class Cache_CGReleaseAllDisplays { internal static nint Value; }
     public static CoreGraphics.CGError CGReleaseAllDisplays() =>
-        ((delegate* unmanaged<CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGReleaseAllDisplays.Value, Native.Library, "CGReleaseAllDisplays"))();
+        (CoreGraphics.CGError)PommeMetalDispatch.call_int(ObjCRuntime.Export(ref Cache_CGReleaseAllDisplays.Value, Native.Library, "CGReleaseAllDisplays"), "CGReleaseAllDisplays");
     private static class Cache_CGShieldingWindowID { internal static nint Value; }
     public static uint CGShieldingWindowID(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGShieldingWindowID.Value, Native.Library, "CGShieldingWindowID"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGShieldingWindowID.Value, Native.Library, "CGShieldingWindowID"), arg_display, "CGShieldingWindowID");
     private static class Cache_CGShieldingWindowLevel { internal static nint Value; }
     public static int CGShieldingWindowLevel() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_CGShieldingWindowLevel.Value, Native.Library, "CGShieldingWindowLevel"))();
+        PommeMetalDispatch.call_int(ObjCRuntime.Export(ref Cache_CGShieldingWindowLevel.Value, Native.Library, "CGShieldingWindowLevel"), "CGShieldingWindowLevel");
     private static class Cache_CGDisplayHideCursor { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayHideCursor(uint arg_display) =>
-        ((delegate* unmanaged<uint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayHideCursor.Value, Native.Library, "CGDisplayHideCursor"))(arg_display);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayHideCursor.Value, Native.Library, "CGDisplayHideCursor"), arg_display, "CGDisplayHideCursor");
     private static class Cache_CGDisplayShowCursor { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayShowCursor(uint arg_display) =>
-        ((delegate* unmanaged<uint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayShowCursor.Value, Native.Library, "CGDisplayShowCursor"))(arg_display);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayShowCursor.Value, Native.Library, "CGDisplayShowCursor"), arg_display, "CGDisplayShowCursor");
     private static class Cache_CGDisplayMoveCursorToPoint { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayMoveCursorToPoint(uint arg_display, CoreFoundation.CGPoint arg_point) =>
-        ((delegate* unmanaged<uint, CoreFoundation.CGPoint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayMoveCursorToPoint.Value, Native.Library, "CGDisplayMoveCursorToPoint"))(arg_display, arg_point);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_CoreFoundation_CGPoint_int(ObjCRuntime.Export(ref Cache_CGDisplayMoveCursorToPoint.Value, Native.Library, "CGDisplayMoveCursorToPoint"), arg_display, arg_point, "CGDisplayMoveCursorToPoint");
     private static class Cache_CGGetLastMouseDelta { internal static nint Value; }
     public static void CGGetLastMouseDelta(int* arg_deltaX, int* arg_deltaY) =>
-        ((delegate* unmanaged<int*, int*, void>) ObjCRuntime.Export(ref Cache_CGGetLastMouseDelta.Value, Native.Library, "CGGetLastMouseDelta"))(arg_deltaX, arg_deltaY);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGGetLastMouseDelta.Value, Native.Library, "CGGetLastMouseDelta"), arg_deltaX, arg_deltaY, "CGGetLastMouseDelta");
     private static class Cache_CGDisplayGetDrawingContext { internal static nint Value; }
     public static void* CGDisplayGetDrawingContext(uint arg_display) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayGetDrawingContext.Value, Native.Library, "CGDisplayGetDrawingContext"))(arg_display);
+        PommeMetalDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGDisplayGetDrawingContext.Value, Native.Library, "CGDisplayGetDrawingContext"), arg_display, "CGDisplayGetDrawingContext");
     private static class Cache_CGDisplayAvailableModes { internal static nint Value; }
     public static void* CGDisplayAvailableModes(uint arg_dsp) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayAvailableModes.Value, Native.Library, "CGDisplayAvailableModes"))(arg_dsp);
+        PommeMetalDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGDisplayAvailableModes.Value, Native.Library, "CGDisplayAvailableModes"), arg_dsp, "CGDisplayAvailableModes");
     private static class Cache_CGDisplayBestModeForParameters { internal static nint Value; }
     public static void* CGDisplayBestModeForParameters(uint arg_display, nuint arg_bitsPerPixel, nuint arg_width, nuint arg_height, int* arg_exactMatch) =>
-        ((delegate* unmanaged<uint, nuint, nuint, nuint, int*, void*>) ObjCRuntime.Export(ref Cache_CGDisplayBestModeForParameters.Value, Native.Library, "CGDisplayBestModeForParameters"))(arg_display, arg_bitsPerPixel, arg_width, arg_height, arg_exactMatch);
+        PommeMetalDispatch.call_uint_nuint_nuint_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDisplayBestModeForParameters.Value, Native.Library, "CGDisplayBestModeForParameters"), arg_display, arg_bitsPerPixel, arg_width, arg_height, arg_exactMatch, "CGDisplayBestModeForParameters");
     private static class Cache_CGDisplayBestModeForParametersAndRefreshRate { internal static nint Value; }
     public static void* CGDisplayBestModeForParametersAndRefreshRate(uint arg_display, nuint arg_bitsPerPixel, nuint arg_width, nuint arg_height, double arg_refreshRate, int* arg_exactMatch) =>
-        ((delegate* unmanaged<uint, nuint, nuint, nuint, double, int*, void*>) ObjCRuntime.Export(ref Cache_CGDisplayBestModeForParametersAndRefreshRate.Value, Native.Library, "CGDisplayBestModeForParametersAndRefreshRate"))(arg_display, arg_bitsPerPixel, arg_width, arg_height, arg_refreshRate, arg_exactMatch);
+        PommeMetalDispatch.call_uint_nuint_nuint_nuint_double_ptr_ptr(ObjCRuntime.Export(ref Cache_CGDisplayBestModeForParametersAndRefreshRate.Value, Native.Library, "CGDisplayBestModeForParametersAndRefreshRate"), arg_display, arg_bitsPerPixel, arg_width, arg_height, arg_refreshRate, arg_exactMatch, "CGDisplayBestModeForParametersAndRefreshRate");
     private static class Cache_CGDisplayCurrentMode { internal static nint Value; }
     public static void* CGDisplayCurrentMode(uint arg_display) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayCurrentMode.Value, Native.Library, "CGDisplayCurrentMode"))(arg_display);
+        PommeMetalDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGDisplayCurrentMode.Value, Native.Library, "CGDisplayCurrentMode"), arg_display, "CGDisplayCurrentMode");
     private static class Cache_CGDisplaySwitchToMode { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplaySwitchToMode(uint arg_display, void* arg_mode) =>
-        ((delegate* unmanaged<uint, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplaySwitchToMode.Value, Native.Library, "CGDisplaySwitchToMode"))(arg_display, arg_mode);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_CGDisplaySwitchToMode.Value, Native.Library, "CGDisplaySwitchToMode"), arg_display, arg_mode, "CGDisplaySwitchToMode");
     private static class Cache_CGBeginDisplayConfiguration { internal static nint Value; }
     public static CoreGraphics.CGError CGBeginDisplayConfiguration(void** arg_config) =>
-        ((delegate* unmanaged<void**, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGBeginDisplayConfiguration.Value, Native.Library, "CGBeginDisplayConfiguration"))(arg_config);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGBeginDisplayConfiguration.Value, Native.Library, "CGBeginDisplayConfiguration"), arg_config, "CGBeginDisplayConfiguration");
     private static class Cache_CGConfigureDisplayOrigin { internal static nint Value; }
     public static CoreGraphics.CGError CGConfigureDisplayOrigin(void* arg_config, uint arg_display, int arg_x, int arg_y) =>
-        ((delegate* unmanaged<void*, uint, int, int, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGConfigureDisplayOrigin.Value, Native.Library, "CGConfigureDisplayOrigin"))(arg_config, arg_display, arg_x, arg_y);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_uint_int_int_int(ObjCRuntime.Export(ref Cache_CGConfigureDisplayOrigin.Value, Native.Library, "CGConfigureDisplayOrigin"), arg_config, arg_display, arg_x, arg_y, "CGConfigureDisplayOrigin");
     private static class Cache_CGConfigureDisplayWithDisplayMode { internal static nint Value; }
     public static CoreGraphics.CGError CGConfigureDisplayWithDisplayMode(void* arg_config, uint arg_display, void* arg_mode, void* arg_options) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGConfigureDisplayWithDisplayMode.Value, Native.Library, "CGConfigureDisplayWithDisplayMode"))(arg_config, arg_display, arg_mode, arg_options);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGConfigureDisplayWithDisplayMode.Value, Native.Library, "CGConfigureDisplayWithDisplayMode"), arg_config, arg_display, arg_mode, arg_options, "CGConfigureDisplayWithDisplayMode");
     private static class Cache_CGConfigureDisplayStereoOperation { internal static nint Value; }
     public static CoreGraphics.CGError CGConfigureDisplayStereoOperation(void* arg_config, uint arg_display, int arg_stereo, int arg_forceBlueLine) =>
-        ((delegate* unmanaged<void*, uint, int, int, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGConfigureDisplayStereoOperation.Value, Native.Library, "CGConfigureDisplayStereoOperation"))(arg_config, arg_display, arg_stereo, arg_forceBlueLine);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_uint_int_int_int(ObjCRuntime.Export(ref Cache_CGConfigureDisplayStereoOperation.Value, Native.Library, "CGConfigureDisplayStereoOperation"), arg_config, arg_display, arg_stereo, arg_forceBlueLine, "CGConfigureDisplayStereoOperation");
     private static class Cache_CGConfigureDisplayMirrorOfDisplay { internal static nint Value; }
     public static CoreGraphics.CGError CGConfigureDisplayMirrorOfDisplay(void* arg_config, uint arg_display, uint arg_master) =>
-        ((delegate* unmanaged<void*, uint, uint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGConfigureDisplayMirrorOfDisplay.Value, Native.Library, "CGConfigureDisplayMirrorOfDisplay"))(arg_config, arg_display, arg_master);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_CGConfigureDisplayMirrorOfDisplay.Value, Native.Library, "CGConfigureDisplayMirrorOfDisplay"), arg_config, arg_display, arg_master, "CGConfigureDisplayMirrorOfDisplay");
     private static class Cache_CGCancelDisplayConfiguration { internal static nint Value; }
     public static CoreGraphics.CGError CGCancelDisplayConfiguration(void* arg_config) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGCancelDisplayConfiguration.Value, Native.Library, "CGCancelDisplayConfiguration"))(arg_config);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGCancelDisplayConfiguration.Value, Native.Library, "CGCancelDisplayConfiguration"), arg_config, "CGCancelDisplayConfiguration");
     private static class Cache_CGCompleteDisplayConfiguration { internal static nint Value; }
     public static CoreGraphics.CGError CGCompleteDisplayConfiguration(void* arg_config, CoreGraphics.CGConfigureOption arg_option) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGConfigureOption, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGCompleteDisplayConfiguration.Value, Native.Library, "CGCompleteDisplayConfiguration"))(arg_config, arg_option);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_CGCompleteDisplayConfiguration.Value, Native.Library, "CGCompleteDisplayConfiguration"), arg_config, (uint)arg_option, "CGCompleteDisplayConfiguration");
     private static class Cache_CGRestorePermanentDisplayConfiguration { internal static nint Value; }
     public static void CGRestorePermanentDisplayConfiguration() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_CGRestorePermanentDisplayConfiguration.Value, Native.Library, "CGRestorePermanentDisplayConfiguration"))();
+        PommeMetalDispatch.call_void(ObjCRuntime.Export(ref Cache_CGRestorePermanentDisplayConfiguration.Value, Native.Library, "CGRestorePermanentDisplayConfiguration"), "CGRestorePermanentDisplayConfiguration");
     private static class Cache_CGDisplayRegisterReconfigurationCallback { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayRegisterReconfigurationCallback(void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayRegisterReconfigurationCallback.Value, Native.Library, "CGDisplayRegisterReconfigurationCallback"))(arg_callback, arg_userInfo);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGDisplayRegisterReconfigurationCallback.Value, Native.Library, "CGDisplayRegisterReconfigurationCallback"), arg_callback, arg_userInfo, "CGDisplayRegisterReconfigurationCallback");
     private static class Cache_CGDisplayRemoveReconfigurationCallback { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayRemoveReconfigurationCallback(void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayRemoveReconfigurationCallback.Value, Native.Library, "CGDisplayRemoveReconfigurationCallback"))(arg_callback, arg_userInfo);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGDisplayRemoveReconfigurationCallback.Value, Native.Library, "CGDisplayRemoveReconfigurationCallback"), arg_callback, arg_userInfo, "CGDisplayRemoveReconfigurationCallback");
     private static class Cache_CGDisplaySetStereoOperation { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplaySetStereoOperation(uint arg_display, int arg_stereo, int arg_forceBlueLine, CoreGraphics.CGConfigureOption arg_option) =>
-        ((delegate* unmanaged<uint, int, int, CoreGraphics.CGConfigureOption, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplaySetStereoOperation.Value, Native.Library, "CGDisplaySetStereoOperation"))(arg_display, arg_stereo, arg_forceBlueLine, arg_option);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_int_int_uint_int(ObjCRuntime.Export(ref Cache_CGDisplaySetStereoOperation.Value, Native.Library, "CGDisplaySetStereoOperation"), arg_display, arg_stereo, arg_forceBlueLine, (uint)arg_option, "CGDisplaySetStereoOperation");
     private static class Cache_CGDisplayIsActive { internal static nint Value; }
     public static int CGDisplayIsActive(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsActive.Value, Native.Library, "CGDisplayIsActive"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsActive.Value, Native.Library, "CGDisplayIsActive"), arg_display, "CGDisplayIsActive");
     private static class Cache_CGDisplayIsAsleep { internal static nint Value; }
     public static int CGDisplayIsAsleep(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsAsleep.Value, Native.Library, "CGDisplayIsAsleep"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsAsleep.Value, Native.Library, "CGDisplayIsAsleep"), arg_display, "CGDisplayIsAsleep");
     private static class Cache_CGDisplayIsOnline { internal static nint Value; }
     public static int CGDisplayIsOnline(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsOnline.Value, Native.Library, "CGDisplayIsOnline"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsOnline.Value, Native.Library, "CGDisplayIsOnline"), arg_display, "CGDisplayIsOnline");
     private static class Cache_CGDisplayIsMain { internal static nint Value; }
     public static int CGDisplayIsMain(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsMain.Value, Native.Library, "CGDisplayIsMain"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsMain.Value, Native.Library, "CGDisplayIsMain"), arg_display, "CGDisplayIsMain");
     private static class Cache_CGDisplayIsBuiltin { internal static nint Value; }
     public static int CGDisplayIsBuiltin(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsBuiltin.Value, Native.Library, "CGDisplayIsBuiltin"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsBuiltin.Value, Native.Library, "CGDisplayIsBuiltin"), arg_display, "CGDisplayIsBuiltin");
     private static class Cache_CGDisplayIsInMirrorSet { internal static nint Value; }
     public static int CGDisplayIsInMirrorSet(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsInMirrorSet.Value, Native.Library, "CGDisplayIsInMirrorSet"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsInMirrorSet.Value, Native.Library, "CGDisplayIsInMirrorSet"), arg_display, "CGDisplayIsInMirrorSet");
     private static class Cache_CGDisplayIsAlwaysInMirrorSet { internal static nint Value; }
     public static int CGDisplayIsAlwaysInMirrorSet(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsAlwaysInMirrorSet.Value, Native.Library, "CGDisplayIsAlwaysInMirrorSet"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsAlwaysInMirrorSet.Value, Native.Library, "CGDisplayIsAlwaysInMirrorSet"), arg_display, "CGDisplayIsAlwaysInMirrorSet");
     private static class Cache_CGDisplayIsInHWMirrorSet { internal static nint Value; }
     public static int CGDisplayIsInHWMirrorSet(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsInHWMirrorSet.Value, Native.Library, "CGDisplayIsInHWMirrorSet"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsInHWMirrorSet.Value, Native.Library, "CGDisplayIsInHWMirrorSet"), arg_display, "CGDisplayIsInHWMirrorSet");
     private static class Cache_CGDisplayMirrorsDisplay { internal static nint Value; }
     public static uint CGDisplayMirrorsDisplay(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplayMirrorsDisplay.Value, Native.Library, "CGDisplayMirrorsDisplay"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplayMirrorsDisplay.Value, Native.Library, "CGDisplayMirrorsDisplay"), arg_display, "CGDisplayMirrorsDisplay");
     private static class Cache_CGDisplayUsesOpenGLAcceleration { internal static nint Value; }
     public static int CGDisplayUsesOpenGLAcceleration(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayUsesOpenGLAcceleration.Value, Native.Library, "CGDisplayUsesOpenGLAcceleration"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayUsesOpenGLAcceleration.Value, Native.Library, "CGDisplayUsesOpenGLAcceleration"), arg_display, "CGDisplayUsesOpenGLAcceleration");
     private static class Cache_CGDisplayIsStereo { internal static nint Value; }
     public static int CGDisplayIsStereo(uint arg_display) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_CGDisplayIsStereo.Value, Native.Library, "CGDisplayIsStereo"))(arg_display);
+        PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGDisplayIsStereo.Value, Native.Library, "CGDisplayIsStereo"), arg_display, "CGDisplayIsStereo");
     private static class Cache_CGDisplayPrimaryDisplay { internal static nint Value; }
     public static uint CGDisplayPrimaryDisplay(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplayPrimaryDisplay.Value, Native.Library, "CGDisplayPrimaryDisplay"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplayPrimaryDisplay.Value, Native.Library, "CGDisplayPrimaryDisplay"), arg_display, "CGDisplayPrimaryDisplay");
     private static class Cache_CGDisplayUnitNumber { internal static nint Value; }
     public static uint CGDisplayUnitNumber(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplayUnitNumber.Value, Native.Library, "CGDisplayUnitNumber"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplayUnitNumber.Value, Native.Library, "CGDisplayUnitNumber"), arg_display, "CGDisplayUnitNumber");
     private static class Cache_CGDisplayVendorNumber { internal static nint Value; }
     public static uint CGDisplayVendorNumber(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplayVendorNumber.Value, Native.Library, "CGDisplayVendorNumber"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplayVendorNumber.Value, Native.Library, "CGDisplayVendorNumber"), arg_display, "CGDisplayVendorNumber");
     private static class Cache_CGDisplayModelNumber { internal static nint Value; }
     public static uint CGDisplayModelNumber(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplayModelNumber.Value, Native.Library, "CGDisplayModelNumber"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplayModelNumber.Value, Native.Library, "CGDisplayModelNumber"), arg_display, "CGDisplayModelNumber");
     private static class Cache_CGDisplaySerialNumber { internal static nint Value; }
     public static uint CGDisplaySerialNumber(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplaySerialNumber.Value, Native.Library, "CGDisplaySerialNumber"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplaySerialNumber.Value, Native.Library, "CGDisplaySerialNumber"), arg_display, "CGDisplaySerialNumber");
     private static class Cache_CGDisplayIOServicePort { internal static nint Value; }
     public static uint CGDisplayIOServicePort(uint arg_display) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CGDisplayIOServicePort.Value, Native.Library, "CGDisplayIOServicePort"))(arg_display);
+        PommeMetalDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CGDisplayIOServicePort.Value, Native.Library, "CGDisplayIOServicePort"), arg_display, "CGDisplayIOServicePort");
     private static class Cache_CGDisplayScreenSize { internal static nint Value; }
     public static CoreFoundation.CGSize CGDisplayScreenSize(uint arg_display) =>
-        ((delegate* unmanaged<uint, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_CGDisplayScreenSize.Value, Native.Library, "CGDisplayScreenSize"))(arg_display);
+        PommeMetalDispatch.call_uint_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CGDisplayScreenSize.Value, Native.Library, "CGDisplayScreenSize"), arg_display, "CGDisplayScreenSize");
     private static class Cache_CGDisplayRotation { internal static nint Value; }
     public static double CGDisplayRotation(uint arg_display) =>
-        ((delegate* unmanaged<uint, double>) ObjCRuntime.Export(ref Cache_CGDisplayRotation.Value, Native.Library, "CGDisplayRotation"))(arg_display);
+        PommeMetalDispatch.call_uint_double(ObjCRuntime.Export(ref Cache_CGDisplayRotation.Value, Native.Library, "CGDisplayRotation"), arg_display, "CGDisplayRotation");
     private static class Cache_CGDisplayCopyColorSpace { internal static nint Value; }
     public static void* CGDisplayCopyColorSpace(uint arg_display) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayCopyColorSpace.Value, Native.Library, "CGDisplayCopyColorSpace"))(arg_display);
+        PommeMetalDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGDisplayCopyColorSpace.Value, Native.Library, "CGDisplayCopyColorSpace"), arg_display, "CGDisplayCopyColorSpace");
     private static class Cache_CGConfigureDisplayMode { internal static nint Value; }
     public static CoreGraphics.CGError CGConfigureDisplayMode(void* arg_config, uint arg_display, void* arg_mode) =>
-        ((delegate* unmanaged<void*, uint, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGConfigureDisplayMode.Value, Native.Library, "CGConfigureDisplayMode"))(arg_config, arg_display, arg_mode);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CGConfigureDisplayMode.Value, Native.Library, "CGConfigureDisplayMode"), arg_config, arg_display, arg_mode, "CGConfigureDisplayMode");
     private static class Cache_CGConfigureDisplayFadeEffect { internal static nint Value; }
     public static CoreGraphics.CGError CGConfigureDisplayFadeEffect(void* arg_config, float arg_fadeOutSeconds, float arg_fadeInSeconds, float arg_fadeRed, float arg_fadeGreen, float arg_fadeBlue) =>
-        ((delegate* unmanaged<void*, float, float, float, float, float, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGConfigureDisplayFadeEffect.Value, Native.Library, "CGConfigureDisplayFadeEffect"))(arg_config, arg_fadeOutSeconds, arg_fadeInSeconds, arg_fadeRed, arg_fadeGreen, arg_fadeBlue);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_float_float_float_float_float_int(ObjCRuntime.Export(ref Cache_CGConfigureDisplayFadeEffect.Value, Native.Library, "CGConfigureDisplayFadeEffect"), arg_config, arg_fadeOutSeconds, arg_fadeInSeconds, arg_fadeRed, arg_fadeGreen, arg_fadeBlue, "CGConfigureDisplayFadeEffect");
     private static class Cache_CGAcquireDisplayFadeReservation { internal static nint Value; }
     public static CoreGraphics.CGError CGAcquireDisplayFadeReservation(float arg_seconds, uint* arg_token) =>
-        ((delegate* unmanaged<float, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGAcquireDisplayFadeReservation.Value, Native.Library, "CGAcquireDisplayFadeReservation"))(arg_seconds, arg_token);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_float_ptr_int(ObjCRuntime.Export(ref Cache_CGAcquireDisplayFadeReservation.Value, Native.Library, "CGAcquireDisplayFadeReservation"), arg_seconds, arg_token, "CGAcquireDisplayFadeReservation");
     private static class Cache_CGReleaseDisplayFadeReservation { internal static nint Value; }
     public static CoreGraphics.CGError CGReleaseDisplayFadeReservation(uint arg_token) =>
-        ((delegate* unmanaged<uint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGReleaseDisplayFadeReservation.Value, Native.Library, "CGReleaseDisplayFadeReservation"))(arg_token);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_CGReleaseDisplayFadeReservation.Value, Native.Library, "CGReleaseDisplayFadeReservation"), arg_token, "CGReleaseDisplayFadeReservation");
     private static class Cache_CGDisplayFade { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayFade(uint arg_token, float arg_duration, float arg_startBlend, float arg_endBlend, float arg_redBlend, float arg_greenBlend, float arg_blueBlend, int arg_synchronous) =>
-        ((delegate* unmanaged<uint, float, float, float, float, float, float, int, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayFade.Value, Native.Library, "CGDisplayFade"))(arg_token, arg_duration, arg_startBlend, arg_endBlend, arg_redBlend, arg_greenBlend, arg_blueBlend, arg_synchronous);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_float_float_float_float_float_float_int_int(ObjCRuntime.Export(ref Cache_CGDisplayFade.Value, Native.Library, "CGDisplayFade"), arg_token, arg_duration, arg_startBlend, arg_endBlend, arg_redBlend, arg_greenBlend, arg_blueBlend, arg_synchronous, "CGDisplayFade");
     private static class Cache_CGDisplayFadeOperationInProgress { internal static nint Value; }
     public static int CGDisplayFadeOperationInProgress() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_CGDisplayFadeOperationInProgress.Value, Native.Library, "CGDisplayFadeOperationInProgress"))();
+        PommeMetalDispatch.call_int(ObjCRuntime.Export(ref Cache_CGDisplayFadeOperationInProgress.Value, Native.Library, "CGDisplayFadeOperationInProgress"), "CGDisplayFadeOperationInProgress");
     private static class Cache_CGRegisterScreenRefreshCallback { internal static nint Value; }
     public static CoreGraphics.CGError CGRegisterScreenRefreshCallback(void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGRegisterScreenRefreshCallback.Value, Native.Library, "CGRegisterScreenRefreshCallback"))(arg_callback, arg_userInfo);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGRegisterScreenRefreshCallback.Value, Native.Library, "CGRegisterScreenRefreshCallback"), arg_callback, arg_userInfo, "CGRegisterScreenRefreshCallback");
     private static class Cache_CGUnregisterScreenRefreshCallback { internal static nint Value; }
     public static void CGUnregisterScreenRefreshCallback(void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGUnregisterScreenRefreshCallback.Value, Native.Library, "CGUnregisterScreenRefreshCallback"))(arg_callback, arg_userInfo);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGUnregisterScreenRefreshCallback.Value, Native.Library, "CGUnregisterScreenRefreshCallback"), arg_callback, arg_userInfo, "CGUnregisterScreenRefreshCallback");
     private static class Cache_CGWaitForScreenRefreshRects { internal static nint Value; }
     public static CoreGraphics.CGError CGWaitForScreenRefreshRects(CoreFoundation.CGRect** arg_rects, uint* arg_count) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect**, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGWaitForScreenRefreshRects.Value, Native.Library, "CGWaitForScreenRefreshRects"))(arg_rects, arg_count);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGWaitForScreenRefreshRects.Value, Native.Library, "CGWaitForScreenRefreshRects"), arg_rects, arg_count, "CGWaitForScreenRefreshRects");
     private static class Cache_CGScreenRegisterMoveCallback { internal static nint Value; }
     public static CoreGraphics.CGError CGScreenRegisterMoveCallback(void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGScreenRegisterMoveCallback.Value, Native.Library, "CGScreenRegisterMoveCallback"))(arg_callback, arg_userInfo);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGScreenRegisterMoveCallback.Value, Native.Library, "CGScreenRegisterMoveCallback"), arg_callback, arg_userInfo, "CGScreenRegisterMoveCallback");
     private static class Cache_CGScreenUnregisterMoveCallback { internal static nint Value; }
     public static void CGScreenUnregisterMoveCallback(void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGScreenUnregisterMoveCallback.Value, Native.Library, "CGScreenUnregisterMoveCallback"))(arg_callback, arg_userInfo);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGScreenUnregisterMoveCallback.Value, Native.Library, "CGScreenUnregisterMoveCallback"), arg_callback, arg_userInfo, "CGScreenUnregisterMoveCallback");
     private static class Cache_CGWaitForScreenUpdateRects { internal static nint Value; }
     public static CoreGraphics.CGError CGWaitForScreenUpdateRects(CoreGraphics.CGScreenUpdateOperation arg_requestedOperations, CoreGraphics.CGScreenUpdateOperation* arg_currentOperation, CoreFoundation.CGRect** arg_rects, nuint* arg_rectCount, CoreGraphics.CGScreenUpdateMoveDelta* arg_delta) =>
-        ((delegate* unmanaged<CoreGraphics.CGScreenUpdateOperation, CoreGraphics.CGScreenUpdateOperation*, CoreFoundation.CGRect**, nuint*, CoreGraphics.CGScreenUpdateMoveDelta*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGWaitForScreenUpdateRects.Value, Native.Library, "CGWaitForScreenUpdateRects"))(arg_requestedOperations, arg_currentOperation, arg_rects, arg_rectCount, arg_delta);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGWaitForScreenUpdateRects.Value, Native.Library, "CGWaitForScreenUpdateRects"), (uint)arg_requestedOperations, arg_currentOperation, arg_rects, arg_rectCount, arg_delta, "CGWaitForScreenUpdateRects");
     private static class Cache_CGReleaseScreenRefreshRects { internal static nint Value; }
     public static void CGReleaseScreenRefreshRects(CoreFoundation.CGRect* arg_rects) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect*, void>) ObjCRuntime.Export(ref Cache_CGReleaseScreenRefreshRects.Value, Native.Library, "CGReleaseScreenRefreshRects"))(arg_rects);
+        PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGReleaseScreenRefreshRects.Value, Native.Library, "CGReleaseScreenRefreshRects"), arg_rects, "CGReleaseScreenRefreshRects");
     private static class Cache_CGCursorIsVisible { internal static nint Value; }
     public static int CGCursorIsVisible() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_CGCursorIsVisible.Value, Native.Library, "CGCursorIsVisible"))();
+        PommeMetalDispatch.call_int(ObjCRuntime.Export(ref Cache_CGCursorIsVisible.Value, Native.Library, "CGCursorIsVisible"), "CGCursorIsVisible");
     private static class Cache_CGCursorIsDrawnInFramebuffer { internal static nint Value; }
     public static int CGCursorIsDrawnInFramebuffer() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_CGCursorIsDrawnInFramebuffer.Value, Native.Library, "CGCursorIsDrawnInFramebuffer"))();
+        PommeMetalDispatch.call_int(ObjCRuntime.Export(ref Cache_CGCursorIsDrawnInFramebuffer.Value, Native.Library, "CGCursorIsDrawnInFramebuffer"), "CGCursorIsDrawnInFramebuffer");
     private static class Cache_CGWarpMouseCursorPosition { internal static nint Value; }
     public static CoreGraphics.CGError CGWarpMouseCursorPosition(CoreFoundation.CGPoint arg_newCursorPosition) =>
-        ((delegate* unmanaged<CoreFoundation.CGPoint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGWarpMouseCursorPosition.Value, Native.Library, "CGWarpMouseCursorPosition"))(arg_newCursorPosition);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_CoreFoundation_CGPoint_int(ObjCRuntime.Export(ref Cache_CGWarpMouseCursorPosition.Value, Native.Library, "CGWarpMouseCursorPosition"), arg_newCursorPosition, "CGWarpMouseCursorPosition");
     private static class Cache_CGAssociateMouseAndMouseCursorPosition { internal static nint Value; }
     public static CoreGraphics.CGError CGAssociateMouseAndMouseCursorPosition(int arg_connected) =>
-        ((delegate* unmanaged<int, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGAssociateMouseAndMouseCursorPosition.Value, Native.Library, "CGAssociateMouseAndMouseCursorPosition"))(arg_connected);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_int_int(ObjCRuntime.Export(ref Cache_CGAssociateMouseAndMouseCursorPosition.Value, Native.Library, "CGAssociateMouseAndMouseCursorPosition"), arg_connected, "CGAssociateMouseAndMouseCursorPosition");
     private static class Cache_CGWindowServerCreateServerPort { internal static nint Value; }
     public static void* CGWindowServerCreateServerPort() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGWindowServerCreateServerPort.Value, Native.Library, "CGWindowServerCreateServerPort"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGWindowServerCreateServerPort.Value, Native.Library, "CGWindowServerCreateServerPort"), "CGWindowServerCreateServerPort");
     private static class Cache_CGEnableEventStateCombining { internal static nint Value; }
     public static CoreGraphics.CGError CGEnableEventStateCombining(int arg_combineState) =>
-        ((delegate* unmanaged<int, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGEnableEventStateCombining.Value, Native.Library, "CGEnableEventStateCombining"))(arg_combineState);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_int_int(ObjCRuntime.Export(ref Cache_CGEnableEventStateCombining.Value, Native.Library, "CGEnableEventStateCombining"), arg_combineState, "CGEnableEventStateCombining");
     private static class Cache_CGInhibitLocalEvents { internal static nint Value; }
     public static CoreGraphics.CGError CGInhibitLocalEvents(int arg_inhibit) =>
-        ((delegate* unmanaged<int, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGInhibitLocalEvents.Value, Native.Library, "CGInhibitLocalEvents"))(arg_inhibit);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_int_int(ObjCRuntime.Export(ref Cache_CGInhibitLocalEvents.Value, Native.Library, "CGInhibitLocalEvents"), arg_inhibit, "CGInhibitLocalEvents");
     private static class Cache_CGPostKeyboardEvent { internal static nint Value; }
     public static CoreGraphics.CGError CGPostKeyboardEvent(ushort arg_keyChar, ushort arg_virtualKey, int arg_keyDown) =>
-        ((delegate* unmanaged<ushort, ushort, int, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGPostKeyboardEvent.Value, Native.Library, "CGPostKeyboardEvent"))(arg_keyChar, arg_virtualKey, arg_keyDown);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_ushort_ushort_int_int(ObjCRuntime.Export(ref Cache_CGPostKeyboardEvent.Value, Native.Library, "CGPostKeyboardEvent"), arg_keyChar, arg_virtualKey, arg_keyDown, "CGPostKeyboardEvent");
     private static class Cache_CGSetLocalEventsFilterDuringSuppressionState { internal static nint Value; }
     public static CoreGraphics.CGError CGSetLocalEventsFilterDuringSuppressionState(CoreGraphics.CGEventFilterMask arg_filter, CoreGraphics.CGEventSuppressionState arg_state) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventFilterMask, CoreGraphics.CGEventSuppressionState, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGSetLocalEventsFilterDuringSuppressionState.Value, Native.Library, "CGSetLocalEventsFilterDuringSuppressionState"))(arg_filter, arg_state);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_CGSetLocalEventsFilterDuringSuppressionState.Value, Native.Library, "CGSetLocalEventsFilterDuringSuppressionState"), (uint)arg_filter, (uint)arg_state, "CGSetLocalEventsFilterDuringSuppressionState");
     private static class Cache_CGSetLocalEventsSuppressionInterval { internal static nint Value; }
     public static CoreGraphics.CGError CGSetLocalEventsSuppressionInterval(double arg_seconds) =>
-        ((delegate* unmanaged<double, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGSetLocalEventsSuppressionInterval.Value, Native.Library, "CGSetLocalEventsSuppressionInterval"))(arg_seconds);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_double_int(ObjCRuntime.Export(ref Cache_CGSetLocalEventsSuppressionInterval.Value, Native.Library, "CGSetLocalEventsSuppressionInterval"), arg_seconds, "CGSetLocalEventsSuppressionInterval");
     private static class Cache_CGWindowServerCFMachPort { internal static nint Value; }
     public static void* CGWindowServerCFMachPort() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGWindowServerCFMachPort.Value, Native.Library, "CGWindowServerCFMachPort"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGWindowServerCFMachPort.Value, Native.Library, "CGWindowServerCFMachPort"), "CGWindowServerCFMachPort");
     private static class Cache_CGEventGetTypeID { internal static nint Value; }
     public static ulong CGEventGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGEventGetTypeID.Value, Native.Library, "CGEventGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGEventGetTypeID.Value, Native.Library, "CGEventGetTypeID"), "CGEventGetTypeID");
     private static class Cache_CGEventCreate { internal static nint Value; }
     public static void* CGEventCreate(void* arg_source) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGEventCreate.Value, Native.Library, "CGEventCreate"))(arg_source);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGEventCreate.Value, Native.Library, "CGEventCreate"), arg_source, "CGEventCreate");
     private static class Cache_CGEventCreateData { internal static nint Value; }
     public static void* CGEventCreateData(void* arg_allocator, void* arg_event) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGEventCreateData.Value, Native.Library, "CGEventCreateData"))(arg_allocator, arg_event);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGEventCreateData.Value, Native.Library, "CGEventCreateData"), arg_allocator, arg_event, "CGEventCreateData");
     private static class Cache_CGEventCreateFromData { internal static nint Value; }
     public static void* CGEventCreateFromData(void* arg_allocator, void* arg_data) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGEventCreateFromData.Value, Native.Library, "CGEventCreateFromData"))(arg_allocator, arg_data);
+        PommeMetalDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGEventCreateFromData.Value, Native.Library, "CGEventCreateFromData"), arg_allocator, arg_data, "CGEventCreateFromData");
     private static class Cache_CGEventCreateMouseEvent { internal static nint Value; }
     public static void* CGEventCreateMouseEvent(void* arg_source, CoreGraphics.CGEventType arg_mouseType, CoreFoundation.CGPoint arg_mouseCursorPosition, CoreGraphics.CGMouseButton arg_mouseButton) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventType, CoreFoundation.CGPoint, CoreGraphics.CGMouseButton, void*>) ObjCRuntime.Export(ref Cache_CGEventCreateMouseEvent.Value, Native.Library, "CGEventCreateMouseEvent"))(arg_source, arg_mouseType, arg_mouseCursorPosition, arg_mouseButton);
+        PommeMetalDispatch.call_ptr_uint_CoreFoundation_CGPoint_uint_ptr(ObjCRuntime.Export(ref Cache_CGEventCreateMouseEvent.Value, Native.Library, "CGEventCreateMouseEvent"), arg_source, (uint)arg_mouseType, arg_mouseCursorPosition, (uint)arg_mouseButton, "CGEventCreateMouseEvent");
     private static class Cache_CGEventCreateKeyboardEvent { internal static nint Value; }
     public static void* CGEventCreateKeyboardEvent(void* arg_source, ushort arg_virtualKey, bool arg_keyDown) =>
-        ((delegate* unmanaged<void*, ushort, bool, void*>) ObjCRuntime.Export(ref Cache_CGEventCreateKeyboardEvent.Value, Native.Library, "CGEventCreateKeyboardEvent"))(arg_source, arg_virtualKey, arg_keyDown);
+        PommeMetalDispatch.call_ptr_ushort_bool_ptr(ObjCRuntime.Export(ref Cache_CGEventCreateKeyboardEvent.Value, Native.Library, "CGEventCreateKeyboardEvent"), arg_source, arg_virtualKey, arg_keyDown, "CGEventCreateKeyboardEvent");
     private static class Cache_CGEventCreateScrollWheelEvent2 { internal static nint Value; }
     public static void* CGEventCreateScrollWheelEvent2(void* arg_source, CoreGraphics.CGScrollEventUnit arg_units, uint arg_wheelCount, int arg_wheel1, int arg_wheel2, int arg_wheel3) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGScrollEventUnit, uint, int, int, int, void*>) ObjCRuntime.Export(ref Cache_CGEventCreateScrollWheelEvent2.Value, Native.Library, "CGEventCreateScrollWheelEvent2"))(arg_source, arg_units, arg_wheelCount, arg_wheel1, arg_wheel2, arg_wheel3);
+        PommeMetalDispatch.call_ptr_uint_uint_int_int_int_ptr(ObjCRuntime.Export(ref Cache_CGEventCreateScrollWheelEvent2.Value, Native.Library, "CGEventCreateScrollWheelEvent2"), arg_source, (uint)arg_units, arg_wheelCount, arg_wheel1, arg_wheel2, arg_wheel3, "CGEventCreateScrollWheelEvent2");
     private static class Cache_CGEventCreateCopy { internal static nint Value; }
     public static void* CGEventCreateCopy(void* arg_event) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGEventCreateCopy.Value, Native.Library, "CGEventCreateCopy"))(arg_event);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGEventCreateCopy.Value, Native.Library, "CGEventCreateCopy"), arg_event, "CGEventCreateCopy");
     private static class Cache_CGEventCreateSourceFromEvent { internal static nint Value; }
     public static void* CGEventCreateSourceFromEvent(void* arg_event) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGEventCreateSourceFromEvent.Value, Native.Library, "CGEventCreateSourceFromEvent"))(arg_event);
+        PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGEventCreateSourceFromEvent.Value, Native.Library, "CGEventCreateSourceFromEvent"), arg_event, "CGEventCreateSourceFromEvent");
     private static class Cache_CGEventSetSource { internal static nint Value; }
     public static void CGEventSetSource(void* arg_event, void* arg_source) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGEventSetSource.Value, Native.Library, "CGEventSetSource"))(arg_event, arg_source);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGEventSetSource.Value, Native.Library, "CGEventSetSource"), arg_event, arg_source, "CGEventSetSource");
     private static class Cache_CGEventGetType { internal static nint Value; }
     public static CoreGraphics.CGEventType CGEventGetType(void* arg_event) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventType>) ObjCRuntime.Export(ref Cache_CGEventGetType.Value, Native.Library, "CGEventGetType"))(arg_event);
+        (CoreGraphics.CGEventType)PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGEventGetType.Value, Native.Library, "CGEventGetType"), arg_event, "CGEventGetType");
     private static class Cache_CGEventSetType { internal static nint Value; }
     public static void CGEventSetType(void* arg_event, CoreGraphics.CGEventType arg_type) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventType, void>) ObjCRuntime.Export(ref Cache_CGEventSetType.Value, Native.Library, "CGEventSetType"))(arg_event, arg_type);
+        PommeMetalDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_CGEventSetType.Value, Native.Library, "CGEventSetType"), arg_event, (uint)arg_type, "CGEventSetType");
     private static class Cache_CGEventGetTimestamp { internal static nint Value; }
     public static ulong CGEventGetTimestamp(void* arg_event) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_CGEventGetTimestamp.Value, Native.Library, "CGEventGetTimestamp"))(arg_event);
+        PommeMetalDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CGEventGetTimestamp.Value, Native.Library, "CGEventGetTimestamp"), arg_event, "CGEventGetTimestamp");
     private static class Cache_CGEventSetTimestamp { internal static nint Value; }
     public static void CGEventSetTimestamp(void* arg_event, ulong arg_timestamp) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CGEventSetTimestamp.Value, Native.Library, "CGEventSetTimestamp"))(arg_event, arg_timestamp);
+        PommeMetalDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CGEventSetTimestamp.Value, Native.Library, "CGEventSetTimestamp"), arg_event, arg_timestamp, "CGEventSetTimestamp");
     private static class Cache_CGEventGetLocation { internal static nint Value; }
     public static CoreFoundation.CGPoint CGEventGetLocation(void* arg_event) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint>) ObjCRuntime.Export(ref Cache_CGEventGetLocation.Value, Native.Library, "CGEventGetLocation"))(arg_event);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint(ObjCRuntime.Export(ref Cache_CGEventGetLocation.Value, Native.Library, "CGEventGetLocation"), arg_event, "CGEventGetLocation");
     private static class Cache_CGEventGetUnflippedLocation { internal static nint Value; }
     public static CoreFoundation.CGPoint CGEventGetUnflippedLocation(void* arg_event) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint>) ObjCRuntime.Export(ref Cache_CGEventGetUnflippedLocation.Value, Native.Library, "CGEventGetUnflippedLocation"))(arg_event);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint(ObjCRuntime.Export(ref Cache_CGEventGetUnflippedLocation.Value, Native.Library, "CGEventGetUnflippedLocation"), arg_event, "CGEventGetUnflippedLocation");
     private static class Cache_CGEventSetLocation { internal static nint Value; }
     public static void CGEventSetLocation(void* arg_event, CoreFoundation.CGPoint arg_location) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint, void>) ObjCRuntime.Export(ref Cache_CGEventSetLocation.Value, Native.Library, "CGEventSetLocation"))(arg_event, arg_location);
+        PommeMetalDispatch.call_ptr_CoreFoundation_CGPoint_void(ObjCRuntime.Export(ref Cache_CGEventSetLocation.Value, Native.Library, "CGEventSetLocation"), arg_event, arg_location, "CGEventSetLocation");
     private static class Cache_CGEventGetFlags { internal static nint Value; }
     public static CoreGraphics.CGEventFlags CGEventGetFlags(void* arg_event) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventFlags>) ObjCRuntime.Export(ref Cache_CGEventGetFlags.Value, Native.Library, "CGEventGetFlags"))(arg_event);
+        (CoreGraphics.CGEventFlags)PommeMetalDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CGEventGetFlags.Value, Native.Library, "CGEventGetFlags"), arg_event, "CGEventGetFlags");
     private static class Cache_CGEventSetFlags { internal static nint Value; }
     public static void CGEventSetFlags(void* arg_event, CoreGraphics.CGEventFlags arg_flags) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventFlags, void>) ObjCRuntime.Export(ref Cache_CGEventSetFlags.Value, Native.Library, "CGEventSetFlags"))(arg_event, arg_flags);
+        PommeMetalDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CGEventSetFlags.Value, Native.Library, "CGEventSetFlags"), arg_event, (ulong)arg_flags, "CGEventSetFlags");
     private static class Cache_CGEventKeyboardGetUnicodeString { internal static nint Value; }
     public static void CGEventKeyboardGetUnicodeString(void* arg_event, ulong arg_maxStringLength, ulong* arg_actualStringLength, ushort* arg_unicodeString) =>
-        ((delegate* unmanaged<void*, ulong, ulong*, ushort*, void>) ObjCRuntime.Export(ref Cache_CGEventKeyboardGetUnicodeString.Value, Native.Library, "CGEventKeyboardGetUnicodeString"))(arg_event, arg_maxStringLength, arg_actualStringLength, arg_unicodeString);
+        PommeMetalDispatch.call_ptr_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGEventKeyboardGetUnicodeString.Value, Native.Library, "CGEventKeyboardGetUnicodeString"), arg_event, arg_maxStringLength, arg_actualStringLength, arg_unicodeString, "CGEventKeyboardGetUnicodeString");
     private static class Cache_CGEventKeyboardSetUnicodeString { internal static nint Value; }
     public static void CGEventKeyboardSetUnicodeString(void* arg_event, ulong arg_stringLength, ushort* arg_unicodeString) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, void>) ObjCRuntime.Export(ref Cache_CGEventKeyboardSetUnicodeString.Value, Native.Library, "CGEventKeyboardSetUnicodeString"))(arg_event, arg_stringLength, arg_unicodeString);
+        PommeMetalDispatch.call_ptr_ulong_ptr_void(ObjCRuntime.Export(ref Cache_CGEventKeyboardSetUnicodeString.Value, Native.Library, "CGEventKeyboardSetUnicodeString"), arg_event, arg_stringLength, arg_unicodeString, "CGEventKeyboardSetUnicodeString");
     private static class Cache_CGEventGetIntegerValueField { internal static nint Value; }
     public static long CGEventGetIntegerValueField(void* arg_event, CoreGraphics.CGEventField arg_field) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventField, long>) ObjCRuntime.Export(ref Cache_CGEventGetIntegerValueField.Value, Native.Library, "CGEventGetIntegerValueField"))(arg_event, arg_field);
+        PommeMetalDispatch.call_ptr_uint_long(ObjCRuntime.Export(ref Cache_CGEventGetIntegerValueField.Value, Native.Library, "CGEventGetIntegerValueField"), arg_event, (uint)arg_field, "CGEventGetIntegerValueField");
     private static class Cache_CGEventSetIntegerValueField { internal static nint Value; }
     public static void CGEventSetIntegerValueField(void* arg_event, CoreGraphics.CGEventField arg_field, long arg_value) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventField, long, void>) ObjCRuntime.Export(ref Cache_CGEventSetIntegerValueField.Value, Native.Library, "CGEventSetIntegerValueField"))(arg_event, arg_field, arg_value);
+        PommeMetalDispatch.call_ptr_uint_long_void(ObjCRuntime.Export(ref Cache_CGEventSetIntegerValueField.Value, Native.Library, "CGEventSetIntegerValueField"), arg_event, (uint)arg_field, arg_value, "CGEventSetIntegerValueField");
     private static class Cache_CGEventGetDoubleValueField { internal static nint Value; }
     public static double CGEventGetDoubleValueField(void* arg_event, CoreGraphics.CGEventField arg_field) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventField, double>) ObjCRuntime.Export(ref Cache_CGEventGetDoubleValueField.Value, Native.Library, "CGEventGetDoubleValueField"))(arg_event, arg_field);
+        PommeMetalDispatch.call_ptr_uint_double(ObjCRuntime.Export(ref Cache_CGEventGetDoubleValueField.Value, Native.Library, "CGEventGetDoubleValueField"), arg_event, (uint)arg_field, "CGEventGetDoubleValueField");
     private static class Cache_CGEventSetDoubleValueField { internal static nint Value; }
     public static void CGEventSetDoubleValueField(void* arg_event, CoreGraphics.CGEventField arg_field, double arg_value) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventField, double, void>) ObjCRuntime.Export(ref Cache_CGEventSetDoubleValueField.Value, Native.Library, "CGEventSetDoubleValueField"))(arg_event, arg_field, arg_value);
+        PommeMetalDispatch.call_ptr_uint_double_void(ObjCRuntime.Export(ref Cache_CGEventSetDoubleValueField.Value, Native.Library, "CGEventSetDoubleValueField"), arg_event, (uint)arg_field, arg_value, "CGEventSetDoubleValueField");
     private static class Cache_CGEventTapCreate { internal static nint Value; }
     public static void* CGEventTapCreate(CoreGraphics.CGEventTapLocation arg_tap, CoreGraphics.CGEventTapPlacement arg_place, CoreGraphics.CGEventTapOptions arg_options, ulong arg_eventsOfInterest, void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventTapLocation, CoreGraphics.CGEventTapPlacement, CoreGraphics.CGEventTapOptions, ulong, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGEventTapCreate.Value, Native.Library, "CGEventTapCreate"))(arg_tap, arg_place, arg_options, arg_eventsOfInterest, arg_callback, arg_userInfo);
+        PommeMetalDispatch.call_uint_uint_uint_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGEventTapCreate.Value, Native.Library, "CGEventTapCreate"), (uint)arg_tap, (uint)arg_place, (uint)arg_options, arg_eventsOfInterest, arg_callback, arg_userInfo, "CGEventTapCreate");
     private static class Cache_CGEventTapCreateForPSN { internal static nint Value; }
     public static void* CGEventTapCreateForPSN(void* arg_processSerialNumber, CoreGraphics.CGEventTapPlacement arg_place, CoreGraphics.CGEventTapOptions arg_options, ulong arg_eventsOfInterest, void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventTapPlacement, CoreGraphics.CGEventTapOptions, ulong, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGEventTapCreateForPSN.Value, Native.Library, "CGEventTapCreateForPSN"))(arg_processSerialNumber, arg_place, arg_options, arg_eventsOfInterest, arg_callback, arg_userInfo);
+        PommeMetalDispatch.call_ptr_uint_uint_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGEventTapCreateForPSN.Value, Native.Library, "CGEventTapCreateForPSN"), arg_processSerialNumber, (uint)arg_place, (uint)arg_options, arg_eventsOfInterest, arg_callback, arg_userInfo, "CGEventTapCreateForPSN");
     private static class Cache_CGEventTapCreateForPid { internal static nint Value; }
     public static void* CGEventTapCreateForPid(int arg_pid, CoreGraphics.CGEventTapPlacement arg_place, CoreGraphics.CGEventTapOptions arg_options, ulong arg_eventsOfInterest, void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<int, CoreGraphics.CGEventTapPlacement, CoreGraphics.CGEventTapOptions, ulong, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGEventTapCreateForPid.Value, Native.Library, "CGEventTapCreateForPid"))(arg_pid, arg_place, arg_options, arg_eventsOfInterest, arg_callback, arg_userInfo);
+        PommeMetalDispatch.call_int_uint_uint_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGEventTapCreateForPid.Value, Native.Library, "CGEventTapCreateForPid"), arg_pid, (uint)arg_place, (uint)arg_options, arg_eventsOfInterest, arg_callback, arg_userInfo, "CGEventTapCreateForPid");
     private static class Cache_CGEventTapEnable { internal static nint Value; }
     public static void CGEventTapEnable(void* arg_tap, bool arg_enable) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CGEventTapEnable.Value, Native.Library, "CGEventTapEnable"))(arg_tap, arg_enable);
+        PommeMetalDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGEventTapEnable.Value, Native.Library, "CGEventTapEnable"), arg_tap, arg_enable, "CGEventTapEnable");
     private static class Cache_CGEventTapIsEnabled { internal static nint Value; }
     public static bool CGEventTapIsEnabled(void* arg_tap) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGEventTapIsEnabled.Value, Native.Library, "CGEventTapIsEnabled"))(arg_tap);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGEventTapIsEnabled.Value, Native.Library, "CGEventTapIsEnabled"), arg_tap, "CGEventTapIsEnabled");
     private static class Cache_CGEventTapPostEvent { internal static nint Value; }
     public static void CGEventTapPostEvent(void* arg_proxy, void* arg_event) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGEventTapPostEvent.Value, Native.Library, "CGEventTapPostEvent"))(arg_proxy, arg_event);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGEventTapPostEvent.Value, Native.Library, "CGEventTapPostEvent"), arg_proxy, arg_event, "CGEventTapPostEvent");
     private static class Cache_CGEventPost { internal static nint Value; }
     public static void CGEventPost(CoreGraphics.CGEventTapLocation arg_tap, void* arg_event) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventTapLocation, void*, void>) ObjCRuntime.Export(ref Cache_CGEventPost.Value, Native.Library, "CGEventPost"))(arg_tap, arg_event);
+        PommeMetalDispatch.call_uint_ptr_void(ObjCRuntime.Export(ref Cache_CGEventPost.Value, Native.Library, "CGEventPost"), (uint)arg_tap, arg_event, "CGEventPost");
     private static class Cache_CGEventPostToPSN { internal static nint Value; }
     public static void CGEventPostToPSN(void* arg_processSerialNumber, void* arg_event) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGEventPostToPSN.Value, Native.Library, "CGEventPostToPSN"))(arg_processSerialNumber, arg_event);
+        PommeMetalDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGEventPostToPSN.Value, Native.Library, "CGEventPostToPSN"), arg_processSerialNumber, arg_event, "CGEventPostToPSN");
     private static class Cache_CGEventPostToPid { internal static nint Value; }
     public static void CGEventPostToPid(int arg_pid, void* arg_event) =>
-        ((delegate* unmanaged<int, void*, void>) ObjCRuntime.Export(ref Cache_CGEventPostToPid.Value, Native.Library, "CGEventPostToPid"))(arg_pid, arg_event);
+        PommeMetalDispatch.call_int_ptr_void(ObjCRuntime.Export(ref Cache_CGEventPostToPid.Value, Native.Library, "CGEventPostToPid"), arg_pid, arg_event, "CGEventPostToPid");
     private static class Cache_CGGetEventTapList { internal static nint Value; }
     public static CoreGraphics.CGError CGGetEventTapList(uint arg_maxNumberOfTaps, CoreGraphics.__CGEventTapInformation* arg_tapList, uint* arg_eventTapCount) =>
-        ((delegate* unmanaged<uint, CoreGraphics.__CGEventTapInformation*, uint*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGGetEventTapList.Value, Native.Library, "CGGetEventTapList"))(arg_maxNumberOfTaps, arg_tapList, arg_eventTapCount);
+        (CoreGraphics.CGError)PommeMetalDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetEventTapList.Value, Native.Library, "CGGetEventTapList"), arg_maxNumberOfTaps, arg_tapList, arg_eventTapCount, "CGGetEventTapList");
     private static class Cache_CGPreflightListenEventAccess { internal static nint Value; }
     public static bool CGPreflightListenEventAccess() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_CGPreflightListenEventAccess.Value, Native.Library, "CGPreflightListenEventAccess"))();
+        PommeMetalDispatch.call_bool(ObjCRuntime.Export(ref Cache_CGPreflightListenEventAccess.Value, Native.Library, "CGPreflightListenEventAccess"), "CGPreflightListenEventAccess");
     private static class Cache_CGRequestListenEventAccess { internal static nint Value; }
     public static bool CGRequestListenEventAccess() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_CGRequestListenEventAccess.Value, Native.Library, "CGRequestListenEventAccess"))();
+        PommeMetalDispatch.call_bool(ObjCRuntime.Export(ref Cache_CGRequestListenEventAccess.Value, Native.Library, "CGRequestListenEventAccess"), "CGRequestListenEventAccess");
     private static class Cache_CGPreflightPostEventAccess { internal static nint Value; }
     public static bool CGPreflightPostEventAccess() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_CGPreflightPostEventAccess.Value, Native.Library, "CGPreflightPostEventAccess"))();
+        PommeMetalDispatch.call_bool(ObjCRuntime.Export(ref Cache_CGPreflightPostEventAccess.Value, Native.Library, "CGPreflightPostEventAccess"), "CGPreflightPostEventAccess");
     private static class Cache_CGRequestPostEventAccess { internal static nint Value; }
     public static bool CGRequestPostEventAccess() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_CGRequestPostEventAccess.Value, Native.Library, "CGRequestPostEventAccess"))();
+        PommeMetalDispatch.call_bool(ObjCRuntime.Export(ref Cache_CGRequestPostEventAccess.Value, Native.Library, "CGRequestPostEventAccess"), "CGRequestPostEventAccess");
     private static class Cache_CGEventSourceGetTypeID { internal static nint Value; }
     public static ulong CGEventSourceGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGEventSourceGetTypeID.Value, Native.Library, "CGEventSourceGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGEventSourceGetTypeID.Value, Native.Library, "CGEventSourceGetTypeID"), "CGEventSourceGetTypeID");
     private static class Cache_CGEventSourceCreate { internal static nint Value; }
     public static void* CGEventSourceCreate(CoreGraphics.CGEventSourceStateID arg_stateID) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventSourceStateID, void*>) ObjCRuntime.Export(ref Cache_CGEventSourceCreate.Value, Native.Library, "CGEventSourceCreate"))(arg_stateID);
+        PommeMetalDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_CGEventSourceCreate.Value, Native.Library, "CGEventSourceCreate"), (int)arg_stateID, "CGEventSourceCreate");
     private static class Cache_CGEventSourceGetKeyboardType { internal static nint Value; }
     public static uint CGEventSourceGetKeyboardType(void* arg_source) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CGEventSourceGetKeyboardType.Value, Native.Library, "CGEventSourceGetKeyboardType"))(arg_source);
+        PommeMetalDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGEventSourceGetKeyboardType.Value, Native.Library, "CGEventSourceGetKeyboardType"), arg_source, "CGEventSourceGetKeyboardType");
     private static class Cache_CGEventSourceSetKeyboardType { internal static nint Value; }
     public static void CGEventSourceSetKeyboardType(void* arg_source, uint arg_keyboardType) =>
-        ((delegate* unmanaged<void*, uint, void>) ObjCRuntime.Export(ref Cache_CGEventSourceSetKeyboardType.Value, Native.Library, "CGEventSourceSetKeyboardType"))(arg_source, arg_keyboardType);
+        PommeMetalDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_CGEventSourceSetKeyboardType.Value, Native.Library, "CGEventSourceSetKeyboardType"), arg_source, arg_keyboardType, "CGEventSourceSetKeyboardType");
     private static class Cache_CGEventSourceGetPixelsPerLine { internal static nint Value; }
     public static double CGEventSourceGetPixelsPerLine(void* arg_source) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CGEventSourceGetPixelsPerLine.Value, Native.Library, "CGEventSourceGetPixelsPerLine"))(arg_source);
+        PommeMetalDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CGEventSourceGetPixelsPerLine.Value, Native.Library, "CGEventSourceGetPixelsPerLine"), arg_source, "CGEventSourceGetPixelsPerLine");
     private static class Cache_CGEventSourceSetPixelsPerLine { internal static nint Value; }
     public static void CGEventSourceSetPixelsPerLine(void* arg_source, double arg_pixelsPerLine) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGEventSourceSetPixelsPerLine.Value, Native.Library, "CGEventSourceSetPixelsPerLine"))(arg_source, arg_pixelsPerLine);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGEventSourceSetPixelsPerLine.Value, Native.Library, "CGEventSourceSetPixelsPerLine"), arg_source, arg_pixelsPerLine, "CGEventSourceSetPixelsPerLine");
     private static class Cache_CGEventSourceGetSourceStateID { internal static nint Value; }
     public static CoreGraphics.CGEventSourceStateID CGEventSourceGetSourceStateID(void* arg_source) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventSourceStateID>) ObjCRuntime.Export(ref Cache_CGEventSourceGetSourceStateID.Value, Native.Library, "CGEventSourceGetSourceStateID"))(arg_source);
+        (CoreGraphics.CGEventSourceStateID)PommeMetalDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGEventSourceGetSourceStateID.Value, Native.Library, "CGEventSourceGetSourceStateID"), arg_source, "CGEventSourceGetSourceStateID");
     private static class Cache_CGEventSourceButtonState { internal static nint Value; }
     public static bool CGEventSourceButtonState(CoreGraphics.CGEventSourceStateID arg_stateID, CoreGraphics.CGMouseButton arg_button) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventSourceStateID, CoreGraphics.CGMouseButton, bool>) ObjCRuntime.Export(ref Cache_CGEventSourceButtonState.Value, Native.Library, "CGEventSourceButtonState"))(arg_stateID, arg_button);
+        PommeMetalDispatch.call_int_uint_bool(ObjCRuntime.Export(ref Cache_CGEventSourceButtonState.Value, Native.Library, "CGEventSourceButtonState"), (int)arg_stateID, (uint)arg_button, "CGEventSourceButtonState");
     private static class Cache_CGEventSourceKeyState { internal static nint Value; }
     public static bool CGEventSourceKeyState(CoreGraphics.CGEventSourceStateID arg_stateID, ushort arg_key) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventSourceStateID, ushort, bool>) ObjCRuntime.Export(ref Cache_CGEventSourceKeyState.Value, Native.Library, "CGEventSourceKeyState"))(arg_stateID, arg_key);
+        PommeMetalDispatch.call_int_ushort_bool(ObjCRuntime.Export(ref Cache_CGEventSourceKeyState.Value, Native.Library, "CGEventSourceKeyState"), (int)arg_stateID, arg_key, "CGEventSourceKeyState");
     private static class Cache_CGEventSourceFlagsState { internal static nint Value; }
     public static CoreGraphics.CGEventFlags CGEventSourceFlagsState(CoreGraphics.CGEventSourceStateID arg_stateID) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventSourceStateID, CoreGraphics.CGEventFlags>) ObjCRuntime.Export(ref Cache_CGEventSourceFlagsState.Value, Native.Library, "CGEventSourceFlagsState"))(arg_stateID);
+        (CoreGraphics.CGEventFlags)PommeMetalDispatch.call_int_ulong(ObjCRuntime.Export(ref Cache_CGEventSourceFlagsState.Value, Native.Library, "CGEventSourceFlagsState"), (int)arg_stateID, "CGEventSourceFlagsState");
     private static class Cache_CGEventSourceSecondsSinceLastEventType { internal static nint Value; }
     public static double CGEventSourceSecondsSinceLastEventType(CoreGraphics.CGEventSourceStateID arg_stateID, CoreGraphics.CGEventType arg_eventType) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventSourceStateID, CoreGraphics.CGEventType, double>) ObjCRuntime.Export(ref Cache_CGEventSourceSecondsSinceLastEventType.Value, Native.Library, "CGEventSourceSecondsSinceLastEventType"))(arg_stateID, arg_eventType);
+        PommeMetalDispatch.call_int_uint_double(ObjCRuntime.Export(ref Cache_CGEventSourceSecondsSinceLastEventType.Value, Native.Library, "CGEventSourceSecondsSinceLastEventType"), (int)arg_stateID, (uint)arg_eventType, "CGEventSourceSecondsSinceLastEventType");
     private static class Cache_CGEventSourceCounterForEventType { internal static nint Value; }
     public static uint CGEventSourceCounterForEventType(CoreGraphics.CGEventSourceStateID arg_stateID, CoreGraphics.CGEventType arg_eventType) =>
-        ((delegate* unmanaged<CoreGraphics.CGEventSourceStateID, CoreGraphics.CGEventType, uint>) ObjCRuntime.Export(ref Cache_CGEventSourceCounterForEventType.Value, Native.Library, "CGEventSourceCounterForEventType"))(arg_stateID, arg_eventType);
+        PommeMetalDispatch.call_int_uint_uint(ObjCRuntime.Export(ref Cache_CGEventSourceCounterForEventType.Value, Native.Library, "CGEventSourceCounterForEventType"), (int)arg_stateID, (uint)arg_eventType, "CGEventSourceCounterForEventType");
     private static class Cache_CGEventSourceSetUserData { internal static nint Value; }
     public static void CGEventSourceSetUserData(void* arg_source, long arg_userData) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_CGEventSourceSetUserData.Value, Native.Library, "CGEventSourceSetUserData"))(arg_source, arg_userData);
+        PommeMetalDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CGEventSourceSetUserData.Value, Native.Library, "CGEventSourceSetUserData"), arg_source, arg_userData, "CGEventSourceSetUserData");
     private static class Cache_CGEventSourceGetUserData { internal static nint Value; }
     public static long CGEventSourceGetUserData(void* arg_source) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CGEventSourceGetUserData.Value, Native.Library, "CGEventSourceGetUserData"))(arg_source);
+        PommeMetalDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CGEventSourceGetUserData.Value, Native.Library, "CGEventSourceGetUserData"), arg_source, "CGEventSourceGetUserData");
     private static class Cache_CGEventSourceSetLocalEventsFilterDuringSuppressionState { internal static nint Value; }
     public static void CGEventSourceSetLocalEventsFilterDuringSuppressionState(void* arg_source, CoreGraphics.CGEventFilterMask arg_filter, CoreGraphics.CGEventSuppressionState arg_state) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventFilterMask, CoreGraphics.CGEventSuppressionState, void>) ObjCRuntime.Export(ref Cache_CGEventSourceSetLocalEventsFilterDuringSuppressionState.Value, Native.Library, "CGEventSourceSetLocalEventsFilterDuringSuppressionState"))(arg_source, arg_filter, arg_state);
+        PommeMetalDispatch.call_ptr_uint_uint_void(ObjCRuntime.Export(ref Cache_CGEventSourceSetLocalEventsFilterDuringSuppressionState.Value, Native.Library, "CGEventSourceSetLocalEventsFilterDuringSuppressionState"), arg_source, (uint)arg_filter, (uint)arg_state, "CGEventSourceSetLocalEventsFilterDuringSuppressionState");
     private static class Cache_CGEventSourceGetLocalEventsFilterDuringSuppressionState { internal static nint Value; }
     public static CoreGraphics.CGEventFilterMask CGEventSourceGetLocalEventsFilterDuringSuppressionState(void* arg_source, CoreGraphics.CGEventSuppressionState arg_state) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGEventSuppressionState, CoreGraphics.CGEventFilterMask>) ObjCRuntime.Export(ref Cache_CGEventSourceGetLocalEventsFilterDuringSuppressionState.Value, Native.Library, "CGEventSourceGetLocalEventsFilterDuringSuppressionState"))(arg_source, arg_state);
+        (CoreGraphics.CGEventFilterMask)PommeMetalDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGEventSourceGetLocalEventsFilterDuringSuppressionState.Value, Native.Library, "CGEventSourceGetLocalEventsFilterDuringSuppressionState"), arg_source, (uint)arg_state, "CGEventSourceGetLocalEventsFilterDuringSuppressionState");
     private static class Cache_CGEventSourceSetLocalEventsSuppressionInterval { internal static nint Value; }
     public static void CGEventSourceSetLocalEventsSuppressionInterval(void* arg_source, double arg_seconds) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CGEventSourceSetLocalEventsSuppressionInterval.Value, Native.Library, "CGEventSourceSetLocalEventsSuppressionInterval"))(arg_source, arg_seconds);
+        PommeMetalDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CGEventSourceSetLocalEventsSuppressionInterval.Value, Native.Library, "CGEventSourceSetLocalEventsSuppressionInterval"), arg_source, arg_seconds, "CGEventSourceSetLocalEventsSuppressionInterval");
     private static class Cache_CGEventSourceGetLocalEventsSuppressionInterval { internal static nint Value; }
     public static double CGEventSourceGetLocalEventsSuppressionInterval(void* arg_source) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CGEventSourceGetLocalEventsSuppressionInterval.Value, Native.Library, "CGEventSourceGetLocalEventsSuppressionInterval"))(arg_source);
+        PommeMetalDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CGEventSourceGetLocalEventsSuppressionInterval.Value, Native.Library, "CGEventSourceGetLocalEventsSuppressionInterval"), arg_source, "CGEventSourceGetLocalEventsSuppressionInterval");
     private static class Cache_CGPSConverterCreate { internal static nint Value; }
     public static void* CGPSConverterCreate(void* arg_info, CoreGraphics.CGPSConverterCallbacks* arg_callbacks, void* arg_options) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGPSConverterCallbacks*, void*, void*>) ObjCRuntime.Export(ref Cache_CGPSConverterCreate.Value, Native.Library, "CGPSConverterCreate"))(arg_info, arg_callbacks, arg_options);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGPSConverterCreate.Value, Native.Library, "CGPSConverterCreate"), arg_info, arg_callbacks, arg_options, "CGPSConverterCreate");
     private static class Cache_CGPSConverterConvert { internal static nint Value; }
     public static bool CGPSConverterConvert(void* arg_converter, void* arg_provider, void* arg_consumer, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, bool>) ObjCRuntime.Export(ref Cache_CGPSConverterConvert.Value, Native.Library, "CGPSConverterConvert"))(arg_converter, arg_provider, arg_consumer, arg_options);
+        PommeMetalDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGPSConverterConvert.Value, Native.Library, "CGPSConverterConvert"), arg_converter, arg_provider, arg_consumer, arg_options, "CGPSConverterConvert");
     private static class Cache_CGPSConverterAbort { internal static nint Value; }
     public static bool CGPSConverterAbort(void* arg_converter) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGPSConverterAbort.Value, Native.Library, "CGPSConverterAbort"))(arg_converter);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGPSConverterAbort.Value, Native.Library, "CGPSConverterAbort"), arg_converter, "CGPSConverterAbort");
     private static class Cache_CGPSConverterIsConverting { internal static nint Value; }
     public static bool CGPSConverterIsConverting(void* arg_converter) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGPSConverterIsConverting.Value, Native.Library, "CGPSConverterIsConverting"))(arg_converter);
+        PommeMetalDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGPSConverterIsConverting.Value, Native.Library, "CGPSConverterIsConverting"), arg_converter, "CGPSConverterIsConverting");
     private static class Cache_CGPSConverterGetTypeID { internal static nint Value; }
     public static ulong CGPSConverterGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGPSConverterGetTypeID.Value, Native.Library, "CGPSConverterGetTypeID"))();
+        PommeMetalDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGPSConverterGetTypeID.Value, Native.Library, "CGPSConverterGetTypeID"), "CGPSConverterGetTypeID");
     private static class Cache_CGSessionCopyCurrentDictionary { internal static nint Value; }
     public static void* CGSessionCopyCurrentDictionary() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGSessionCopyCurrentDictionary.Value, Native.Library, "CGSessionCopyCurrentDictionary"))();
+        PommeMetalDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGSessionCopyCurrentDictionary.Value, Native.Library, "CGSessionCopyCurrentDictionary"), "CGSessionCopyCurrentDictionary");
     private static class Cache_CGDirectDisplayCopyCurrentMetalDevice { internal static nint Value; }
     public static Metal.MTLDeviceProtocol CGDirectDisplayCopyCurrentMetalDevice(uint arg_display) =>
-        ((delegate* unmanaged<uint, Metal.MTLDeviceProtocol>) ObjCRuntime.Export(ref Cache_CGDirectDisplayCopyCurrentMetalDevice.Value, Native.Library, "CGDirectDisplayCopyCurrentMetalDevice"))(arg_display);
+        new Metal.MTLDeviceProtocol(PommeMetalDispatch.call_uint_nint(ObjCRuntime.Export(ref Cache_CGDirectDisplayCopyCurrentMetalDevice.Value, Native.Library, "CGDirectDisplayCopyCurrentMetalDevice"), arg_display, "CGDirectDisplayCopyCurrentMetalDevice"));
     private static class Cache_CGPointZero { internal static nint Value; }
     public static CoreFoundation.CGPoint CGPointZero => *(CoreFoundation.CGPoint*)ObjCRuntime.Export(ref Cache_CGPointZero.Value, Native.Library, "CGPointZero");
     private static class Cache_CGSizeZero { internal static nint Value; }

@@ -15,10 +15,10 @@ public static unsafe partial class ShazamKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MinimumQuerySignatureDuration { internal static nint Value; }
         public double MinimumQuerySignatureDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumQuerySignatureDuration.Value, Native.Library, "minimumQuerySignatureDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MinimumQuerySignatureDuration.Value, Native.Library, "minimumQuerySignatureDuration"u8));
         private static class Cache_MaximumQuerySignatureDuration { internal static nint Value; }
         public double MaximumQuerySignatureDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumQuerySignatureDuration.Value, Native.Library, "maximumQuerySignatureDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MaximumQuerySignatureDuration.Value, Native.Library, "maximumQuerySignatureDuration"u8));
     }
     public readonly partial struct SHSignature(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -31,16 +31,16 @@ public static unsafe partial class ShazamKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SignatureWithDataRepresentationError { internal static nint Value; }
         public static ShazamKit.SHSignature SignatureWithDataRepresentationError(Foundation.NSData arg_dataRepresentation, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, ShazamKit.SHSignature>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SignatureWithDataRepresentationError.Value, Native.Library, "signatureWithDataRepresentation:error:"u8), arg_dataRepresentation, arg_error);
+            new ShazamKit.SHSignature(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SignatureWithDataRepresentationError.Value, Native.Library, "signatureWithDataRepresentation:error:"u8), arg_dataRepresentation.Handle, arg_error));
         private static class Cache_InitWithDataRepresentationError { internal static nint Value; }
         public SHSignature InitWithDataRepresentationError(Foundation.NSData arg_dataRepresentation, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, SHSignature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentationError.Value, Native.Library, "initWithDataRepresentation:error:"u8), arg_dataRepresentation, arg_error);
+            new SHSignature(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentationError.Value, Native.Library, "initWithDataRepresentation:error:"u8), arg_dataRepresentation.Handle, arg_error));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
     }
     public readonly partial struct SHRange(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -53,16 +53,16 @@ public static unsafe partial class ShazamKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RangeWithLowerBoundUpperBound { internal static nint Value; }
         public static SHRange RangeWithLowerBoundUpperBound(double arg_lowerBound, double arg_upperBound) =>
-            ((delegate* unmanaged<nint, nint, double, double, SHRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithLowerBoundUpperBound.Value, Native.Library, "rangeWithLowerBound:upperBound:"u8), arg_lowerBound, arg_upperBound);
+            new SHRange(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithLowerBoundUpperBound.Value, Native.Library, "rangeWithLowerBound:upperBound:"u8), arg_lowerBound, arg_upperBound));
         private static class Cache_InitWithLowerBoundUpperBound { internal static nint Value; }
         public SHRange InitWithLowerBoundUpperBound(double arg_lowerBound, double arg_upperBound) =>
-            ((delegate* unmanaged<nint, nint, double, double, SHRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLowerBoundUpperBound.Value, Native.Library, "initWithLowerBound:upperBound:"u8), arg_lowerBound, arg_upperBound);
+            new SHRange(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLowerBoundUpperBound.Value, Native.Library, "initWithLowerBound:upperBound:"u8), arg_lowerBound, arg_upperBound));
         private static class Cache_LowerBound { internal static nint Value; }
         public double LowerBound() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowerBound.Value, Native.Library, "lowerBound"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LowerBound.Value, Native.Library, "lowerBound"u8));
         private static class Cache_UpperBound { internal static nint Value; }
         public double UpperBound() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpperBound.Value, Native.Library, "upperBound"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UpperBound.Value, Native.Library, "upperBound"u8));
     }
     public readonly partial struct SHMediaItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -75,61 +75,61 @@ public static unsafe partial class ShazamKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MediaItemWithProperties { internal static nint Value; }
         public static SHMediaItem MediaItemWithProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, SHMediaItem>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MediaItemWithProperties.Value, Native.Library, "mediaItemWithProperties:"u8), arg_properties);
+            new SHMediaItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MediaItemWithProperties.Value, Native.Library, "mediaItemWithProperties:"u8), arg_properties.Handle));
         private static class Cache_FetchMediaItemWithShazamIDCompletionHandler { internal static nint Value; }
         public static void FetchMediaItemWithShazamIDCompletionHandler(Foundation.NSString arg_shazamID, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchMediaItemWithShazamIDCompletionHandler.Value, Native.Library, "fetchMediaItemWithShazamID:completionHandler:"u8), arg_shazamID, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchMediaItemWithShazamIDCompletionHandler.Value, Native.Library, "fetchMediaItemWithShazamID:completionHandler:"u8), arg_shazamID.Handle, arg_completionHandler);
         private static class Cache_ValueForProperty { internal static nint Value; }
         public ObjCRuntime.ObjCObject ValueForProperty(Foundation.NSString arg_property) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForProperty.Value, Native.Library, "valueForProperty:"u8), arg_property);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForProperty.Value, Native.Library, "valueForProperty:"u8), arg_property.Handle));
         private static class Cache_ObjectForKeyedSubscript { internal static nint Value; }
         public ObjCRuntime.ObjCObject ObjectForKeyedSubscript(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key.Handle));
         private static class Cache_ShazamID { internal static nint Value; }
         public Foundation.NSString ShazamID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShazamID.Value, Native.Library, "shazamID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ShazamID.Value, Native.Library, "shazamID"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_Subtitle { internal static nint Value; }
         public Foundation.NSString Subtitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8)));
         private static class Cache_Artist { internal static nint Value; }
         public Foundation.NSString Artist() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Artist.Value, Native.Library, "artist"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Artist.Value, Native.Library, "artist"u8)));
         private static class Cache_Genres { internal static nint Value; }
         public Foundation.NSArray Genres() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Genres.Value, Native.Library, "genres"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Genres.Value, Native.Library, "genres"u8)));
         private static class Cache_AppleMusicID { internal static nint Value; }
         public Foundation.NSString AppleMusicID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppleMusicID.Value, Native.Library, "appleMusicID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppleMusicID.Value, Native.Library, "appleMusicID"u8)));
         private static class Cache_AppleMusicURL { internal static nint Value; }
         public Foundation.NSURL AppleMusicURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppleMusicURL.Value, Native.Library, "appleMusicURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppleMusicURL.Value, Native.Library, "appleMusicURL"u8)));
         private static class Cache_WebURL { internal static nint Value; }
         public Foundation.NSURL WebURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebURL.Value, Native.Library, "webURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WebURL.Value, Native.Library, "webURL"u8)));
         private static class Cache_ArtworkURL { internal static nint Value; }
         public Foundation.NSURL ArtworkURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArtworkURL.Value, Native.Library, "artworkURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ArtworkURL.Value, Native.Library, "artworkURL"u8)));
         private static class Cache_VideoURL { internal static nint Value; }
         public Foundation.NSURL VideoURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoURL.Value, Native.Library, "videoURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VideoURL.Value, Native.Library, "videoURL"u8)));
         private static class Cache_ExplicitContent { internal static nint Value; }
         public bool ExplicitContent() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExplicitContent.Value, Native.Library, "explicitContent"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExplicitContent.Value, Native.Library, "explicitContent"u8));
         private static class Cache_Isrc { internal static nint Value; }
         public Foundation.NSString Isrc() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Isrc.Value, Native.Library, "isrc"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Isrc.Value, Native.Library, "isrc"u8)));
         private static class Cache_TimeRanges { internal static nint Value; }
         public Foundation.NSArray TimeRanges() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRanges.Value, Native.Library, "timeRanges"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeRanges.Value, Native.Library, "timeRanges"u8)));
         private static class Cache_FrequencySkewRanges { internal static nint Value; }
         public Foundation.NSArray FrequencySkewRanges() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrequencySkewRanges.Value, Native.Library, "frequencySkewRanges"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrequencySkewRanges.Value, Native.Library, "frequencySkewRanges"u8)));
         private static class Cache_CreationDate { internal static nint Value; }
         public Foundation.NSDate CreationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8)));
     }
     public readonly partial struct SHCustomCatalog(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -140,25 +140,25 @@ public static unsafe partial class ShazamKit
         public ShazamKit.SHCatalog AsSHCatalog => new(Handle);
         private static class Cache_AddReferenceSignatureRepresentingMediaItemsError { internal static nint Value; }
         public bool AddReferenceSignatureRepresentingMediaItemsError(ShazamKit.SHSignature arg_signature, Foundation.NSArray arg_mediaItems, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHSignature, Foundation.NSArray, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddReferenceSignatureRepresentingMediaItemsError.Value, Native.Library, "addReferenceSignature:representingMediaItems:error:"u8), arg_signature, arg_mediaItems, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AddReferenceSignatureRepresentingMediaItemsError.Value, Native.Library, "addReferenceSignature:representingMediaItems:error:"u8), arg_signature.Handle, arg_mediaItems.Handle, arg_error);
         private static class Cache_AddCustomCatalogFromURLError { internal static nint Value; }
         public bool AddCustomCatalogFromURLError(Foundation.NSURL arg_customCatalogURL, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddCustomCatalogFromURLError.Value, Native.Library, "addCustomCatalogFromURL:error:"u8), arg_customCatalogURL, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AddCustomCatalogFromURLError.Value, Native.Library, "addCustomCatalogFromURL:error:"u8), arg_customCatalogURL.Handle, arg_error);
         private static class Cache_WriteToURLError { internal static nint Value; }
         public bool WriteToURLError(Foundation.NSURL arg_destinationURL, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLError.Value, Native.Library, "writeToURL:error:"u8), arg_destinationURL, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLError.Value, Native.Library, "writeToURL:error:"u8), arg_destinationURL.Handle, arg_error);
         private static class Cache_New { internal static nint Value; }
         public static SHCustomCatalog New() =>
-            ((delegate* unmanaged<nint, nint, SHCustomCatalog>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
+            new SHCustomCatalog(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         private static class Cache_Init { internal static nint Value; }
         public SHCustomCatalog Init() =>
-            ((delegate* unmanaged<nint, nint, SHCustomCatalog>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new SHCustomCatalog(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithDataRepresentationError { internal static nint Value; }
         public SHCustomCatalog InitWithDataRepresentationError(Foundation.NSData arg_dataRepresentation, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, SHCustomCatalog>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentationError.Value, Native.Library, "initWithDataRepresentation:error:"u8), arg_dataRepresentation, arg_error);
+            new SHCustomCatalog(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentationError.Value, Native.Library, "initWithDataRepresentation:error:"u8), arg_dataRepresentation.Handle, arg_error));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
     }
     public readonly partial struct SHMatchedMediaItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -170,16 +170,16 @@ public static unsafe partial class ShazamKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FrequencySkew { internal static nint Value; }
         public float FrequencySkew() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrequencySkew.Value, Native.Library, "frequencySkew"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FrequencySkew.Value, Native.Library, "frequencySkew"u8));
         private static class Cache_MatchOffset { internal static nint Value; }
         public double MatchOffset() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchOffset.Value, Native.Library, "matchOffset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MatchOffset.Value, Native.Library, "matchOffset"u8));
         private static class Cache_PredictedCurrentMatchOffset { internal static nint Value; }
         public double PredictedCurrentMatchOffset() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PredictedCurrentMatchOffset.Value, Native.Library, "predictedCurrentMatchOffset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PredictedCurrentMatchOffset.Value, Native.Library, "predictedCurrentMatchOffset"u8));
         private static class Cache_Confidence { internal static nint Value; }
         public float Confidence() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
     }
     public readonly partial struct SHMatch(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -191,10 +191,10 @@ public static unsafe partial class ShazamKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_MediaItems { internal static nint Value; }
         public Foundation.NSArray MediaItems() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaItems.Value, Native.Library, "mediaItems"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaItems.Value, Native.Library, "mediaItems"u8)));
         private static class Cache_QuerySignature { internal static nint Value; }
         public ShazamKit.SHSignature QuerySignature() =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHSignature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuerySignature.Value, Native.Library, "querySignature"u8));
+            new ShazamKit.SHSignature(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_QuerySignature.Value, Native.Library, "querySignature"u8)));
     }
     public readonly partial struct SHSessionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -207,12 +207,12 @@ public static unsafe partial class ShazamKit
         public bool CanInvoke_SessionDidFindMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidFindMatch.Value, Native.Library, "session:didFindMatch:"u8)));
         public void SessionDidFindMatch(ShazamKit.SHSession arg_session, ShazamKit.SHMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHSession, ShazamKit.SHMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidFindMatch.Value, Native.Library, "session:didFindMatch:"u8), arg_session, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidFindMatch.Value, Native.Library, "session:didFindMatch:"u8), arg_session.Handle, arg_match.Handle);
         private static class Cache_SessionDidNotFindMatchForSignatureError { internal static nint Value; }
         public bool CanInvoke_SessionDidNotFindMatchForSignatureError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidNotFindMatchForSignatureError.Value, Native.Library, "session:didNotFindMatchForSignature:error:"u8)));
         public void SessionDidNotFindMatchForSignatureError(ShazamKit.SHSession arg_session, ShazamKit.SHSignature arg_signature, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHSession, ShazamKit.SHSignature, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidNotFindMatchForSignatureError.Value, Native.Library, "session:didNotFindMatchForSignature:error:"u8), arg_session, arg_signature, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidNotFindMatchForSignatureError.Value, Native.Library, "session:didNotFindMatchForSignature:error:"u8), arg_session.Handle, arg_signature.Handle, arg_error.Handle);
     }
     public readonly partial struct SHSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -223,25 +223,25 @@ public static unsafe partial class ShazamKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public SHSession Init() =>
-            ((delegate* unmanaged<nint, nint, SHSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new SHSession(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithCatalog { internal static nint Value; }
         public SHSession InitWithCatalog(ShazamKit.SHCatalog arg_catalog) =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHCatalog, SHSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCatalog.Value, Native.Library, "initWithCatalog:"u8), arg_catalog);
+            new SHSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCatalog.Value, Native.Library, "initWithCatalog:"u8), arg_catalog.Handle));
         private static class Cache_MatchStreamingBufferAtTime { internal static nint Value; }
         public void MatchStreamingBufferAtTime(AVFAudio.AVAudioPCMBuffer arg_buffer, AVFAudio.AVAudioTime arg_time) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchStreamingBufferAtTime.Value, Native.Library, "matchStreamingBuffer:atTime:"u8), arg_buffer, arg_time);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchStreamingBufferAtTime.Value, Native.Library, "matchStreamingBuffer:atTime:"u8), arg_buffer.Handle, arg_time.Handle);
         private static class Cache_MatchSignature { internal static nint Value; }
         public void MatchSignature(ShazamKit.SHSignature arg_signature) =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHSignature, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchSignature.Value, Native.Library, "matchSignature:"u8), arg_signature);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchSignature.Value, Native.Library, "matchSignature:"u8), arg_signature.Handle);
         private static class Cache_Catalog { internal static nint Value; }
         public ShazamKit.SHCatalog Catalog() =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHCatalog>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Catalog.Value, Native.Library, "catalog"u8));
+            new ShazamKit.SHCatalog(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Catalog.Value, Native.Library, "catalog"u8)));
         private static class Cache_Delegate { internal static nint Value; }
         public ShazamKit.SHSessionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHSessionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ShazamKit.SHSessionDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ShazamKit.SHSessionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHSessionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct SHSignatureGenerator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -252,13 +252,13 @@ public static unsafe partial class ShazamKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GenerateSignatureFromAssetCompletionHandler { internal static nint Value; }
         public static void GenerateSignatureFromAssetCompletionHandler(AVFoundation.AVAsset arg_asset, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GenerateSignatureFromAssetCompletionHandler.Value, Native.Library, "generateSignatureFromAsset:completionHandler:"u8), arg_asset, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GenerateSignatureFromAssetCompletionHandler.Value, Native.Library, "generateSignatureFromAsset:completionHandler:"u8), arg_asset.Handle, arg_completionHandler);
         private static class Cache_AppendBufferAtTimeError { internal static nint Value; }
         public bool AppendBufferAtTimeError(AVFAudio.AVAudioPCMBuffer arg_buffer, AVFAudio.AVAudioTime arg_time, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioTime, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppendBufferAtTimeError.Value, Native.Library, "appendBuffer:atTime:error:"u8), arg_buffer, arg_time, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AppendBufferAtTimeError.Value, Native.Library, "appendBuffer:atTime:error:"u8), arg_buffer.Handle, arg_time.Handle, arg_error);
         private static class Cache_Signature { internal static nint Value; }
         public ShazamKit.SHSignature Signature() =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHSignature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Signature.Value, Native.Library, "signature"u8));
+            new ShazamKit.SHSignature(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Signature.Value, Native.Library, "signature"u8)));
     }
     public readonly partial struct SHMediaLibrary(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -269,10 +269,10 @@ public static unsafe partial class ShazamKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddMediaItemsCompletionHandler { internal static nint Value; }
         public void AddMediaItemsCompletionHandler(Foundation.NSArray arg_mediaItems, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddMediaItemsCompletionHandler.Value, Native.Library, "addMediaItems:completionHandler:"u8), arg_mediaItems, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddMediaItemsCompletionHandler.Value, Native.Library, "addMediaItems:completionHandler:"u8), arg_mediaItems.Handle, arg_completionHandler);
         private static class Cache_DefaultLibrary { internal static nint Value; }
         public static ShazamKit.SHMediaLibrary DefaultLibrary() =>
-            ((delegate* unmanaged<nint, nint, ShazamKit.SHMediaLibrary>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultLibrary.Value, Native.Library, "defaultLibrary"u8));
+            new ShazamKit.SHMediaLibrary(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultLibrary.Value, Native.Library, "defaultLibrary"u8)));
     }
     public enum SHErrorCode : long
     {
@@ -296,10 +296,10 @@ public static unsafe partial class ShazamKit
         public UniformTypeIdentifiers.UTType Receiver => new(Handle);
         private static class Cache_SHSignatureContentType { internal static nint Value; }
         public static UniformTypeIdentifiers.UTType SHSignatureContentType() =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SHSignatureContentType.Value, Native.Library, "SHSignatureContentType"u8));
+            new UniformTypeIdentifiers.UTType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SHSignatureContentType.Value, Native.Library, "SHSignatureContentType"u8)));
         private static class Cache_SHCustomCatalogContentType { internal static nint Value; }
         public static UniformTypeIdentifiers.UTType SHCustomCatalogContentType() =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SHCustomCatalogContentType.Value, Native.Library, "SHCustomCatalogContentType"u8));
+            new UniformTypeIdentifiers.UTType(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SHCustomCatalogContentType.Value, Native.Library, "SHCustomCatalogContentType"u8)));
     }
     private static class Cache_SHMediaItemShazamID { internal static nint Value; }
     public static Foundation.NSString SHMediaItemShazamID => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SHMediaItemShazamID.Value, Native.Library, "SHMediaItemShazamID");

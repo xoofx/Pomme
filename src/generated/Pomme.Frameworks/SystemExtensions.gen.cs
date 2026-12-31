@@ -15,22 +15,22 @@ public static unsafe partial class SystemExtensions
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ActivationRequestForExtensionQueue { internal static nint Value; }
         public static OSSystemExtensionRequest ActivationRequestForExtensionQueue(Foundation.NSString arg_identifier, ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.NSObject, OSSystemExtensionRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActivationRequestForExtensionQueue.Value, Native.Library, "activationRequestForExtension:queue:"u8), arg_identifier, arg_queue);
+            new OSSystemExtensionRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActivationRequestForExtensionQueue.Value, Native.Library, "activationRequestForExtension:queue:"u8), arg_identifier.Handle, arg_queue.Handle));
         private static class Cache_DeactivationRequestForExtensionQueue { internal static nint Value; }
         public static OSSystemExtensionRequest DeactivationRequestForExtensionQueue(Foundation.NSString arg_identifier, ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.NSObject, OSSystemExtensionRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeactivationRequestForExtensionQueue.Value, Native.Library, "deactivationRequestForExtension:queue:"u8), arg_identifier, arg_queue);
+            new OSSystemExtensionRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeactivationRequestForExtensionQueue.Value, Native.Library, "deactivationRequestForExtension:queue:"u8), arg_identifier.Handle, arg_queue.Handle));
         private static class Cache_PropertiesRequestForExtensionQueue { internal static nint Value; }
         public static OSSystemExtensionRequest PropertiesRequestForExtensionQueue(Foundation.NSString arg_identifier, ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.NSObject, OSSystemExtensionRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PropertiesRequestForExtensionQueue.Value, Native.Library, "propertiesRequestForExtension:queue:"u8), arg_identifier, arg_queue);
+            new OSSystemExtensionRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PropertiesRequestForExtensionQueue.Value, Native.Library, "propertiesRequestForExtension:queue:"u8), arg_identifier.Handle, arg_queue.Handle));
         private static class Cache_Delegate { internal static nint Value; }
         public SystemExtensions.OSSystemExtensionRequestDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequestDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new SystemExtensions.OSSystemExtensionRequestDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(SystemExtensions.OSSystemExtensionRequestDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequestDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
     }
     public readonly partial struct OSSystemExtensionRequestDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -41,21 +41,21 @@ public static unsafe partial class SystemExtensions
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RequestActionForReplacingExtensionWithExtension { internal static nint Value; }
         public SystemExtensions.OSSystemExtensionReplacementAction RequestActionForReplacingExtensionWithExtension(SystemExtensions.OSSystemExtensionRequest arg_request, SystemExtensions.OSSystemExtensionProperties arg_existing, SystemExtensions.OSSystemExtensionProperties arg_ext) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, SystemExtensions.OSSystemExtensionProperties, SystemExtensions.OSSystemExtensionProperties, SystemExtensions.OSSystemExtensionReplacementAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestActionForReplacingExtensionWithExtension.Value, Native.Library, "request:actionForReplacingExtension:withExtension:"u8), arg_request, arg_existing, arg_ext);
+            (SystemExtensions.OSSystemExtensionReplacementAction)PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RequestActionForReplacingExtensionWithExtension.Value, Native.Library, "request:actionForReplacingExtension:withExtension:"u8), arg_request.Handle, arg_existing.Handle, arg_ext.Handle);
         private static class Cache_RequestNeedsUserApproval { internal static nint Value; }
         public void RequestNeedsUserApproval(SystemExtensions.OSSystemExtensionRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestNeedsUserApproval.Value, Native.Library, "requestNeedsUserApproval:"u8), arg_request);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestNeedsUserApproval.Value, Native.Library, "requestNeedsUserApproval:"u8), arg_request.Handle);
         private static class Cache_RequestDidFinishWithResult { internal static nint Value; }
         public void RequestDidFinishWithResult(SystemExtensions.OSSystemExtensionRequest arg_request, SystemExtensions.OSSystemExtensionRequestResult arg_result) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, SystemExtensions.OSSystemExtensionRequestResult, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFinishWithResult.Value, Native.Library, "request:didFinishWithResult:"u8), arg_request, arg_result);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFinishWithResult.Value, Native.Library, "request:didFinishWithResult:"u8), arg_request.Handle, (long)arg_result);
         private static class Cache_RequestDidFailWithError { internal static nint Value; }
         public void RequestDidFailWithError(SystemExtensions.OSSystemExtensionRequest arg_request, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFailWithError.Value, Native.Library, "request:didFailWithError:"u8), arg_request, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFailWithError.Value, Native.Library, "request:didFailWithError:"u8), arg_request.Handle, arg_error.Handle);
         private static class Cache_RequestFoundProperties { internal static nint Value; }
         public bool CanInvoke_RequestFoundProperties() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequestFoundProperties.Value, Native.Library, "request:foundProperties:"u8)));
         public void RequestFoundProperties(SystemExtensions.OSSystemExtensionRequest arg_request, Foundation.NSArray arg_properties) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestFoundProperties.Value, Native.Library, "request:foundProperties:"u8), arg_request, arg_properties);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestFoundProperties.Value, Native.Library, "request:foundProperties:"u8), arg_request.Handle, arg_properties.Handle);
     }
     public readonly partial struct OSSystemExtensionProperties(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -66,25 +66,25 @@ public static unsafe partial class SystemExtensions
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_BundleIdentifier { internal static nint Value; }
         public Foundation.NSString BundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8)));
         private static class Cache_BundleVersion { internal static nint Value; }
         public Foundation.NSString BundleVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleVersion.Value, Native.Library, "bundleVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleVersion.Value, Native.Library, "bundleVersion"u8)));
         private static class Cache_BundleShortVersion { internal static nint Value; }
         public Foundation.NSString BundleShortVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleShortVersion.Value, Native.Library, "bundleShortVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleShortVersion.Value, Native.Library, "bundleShortVersion"u8)));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_IsAwaitingUserApproval { internal static nint Value; }
         public bool IsAwaitingUserApproval() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAwaitingUserApproval.Value, Native.Library, "isAwaitingUserApproval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAwaitingUserApproval.Value, Native.Library, "isAwaitingUserApproval"u8));
         private static class Cache_IsUninstalling { internal static nint Value; }
         public bool IsUninstalling() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUninstalling.Value, Native.Library, "isUninstalling"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUninstalling.Value, Native.Library, "isUninstalling"u8));
     }
     public readonly partial struct OSSystemExtensionManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -95,10 +95,10 @@ public static unsafe partial class SystemExtensions
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SubmitRequest { internal static nint Value; }
         public void SubmitRequest(SystemExtensions.OSSystemExtensionRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmitRequest.Value, Native.Library, "submitRequest:"u8), arg_request);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SubmitRequest.Value, Native.Library, "submitRequest:"u8), arg_request.Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static SystemExtensions.OSSystemExtensionManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new SystemExtensions.OSSystemExtensionManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
     }
     public readonly partial struct OSSystemExtensionInfo(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -109,13 +109,13 @@ public static unsafe partial class SystemExtensions
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BundleIdentifier { internal static nint Value; }
         public Foundation.NSString BundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8)));
         private static class Cache_BundleVersion { internal static nint Value; }
         public Foundation.NSString BundleVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleVersion.Value, Native.Library, "bundleVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleVersion.Value, Native.Library, "bundleVersion"u8)));
         private static class Cache_BundleShortVersion { internal static nint Value; }
         public Foundation.NSString BundleShortVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleShortVersion.Value, Native.Library, "bundleShortVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleShortVersion.Value, Native.Library, "bundleShortVersion"u8)));
     }
     public readonly partial struct OSSystemExtensionsWorkspaceObserverProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -128,17 +128,17 @@ public static unsafe partial class SystemExtensions
         public bool CanInvoke_SystemExtensionWillBecomeEnabled() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeEnabled.Value, Native.Library, "systemExtensionWillBecomeEnabled:"u8)));
         public void SystemExtensionWillBecomeEnabled(SystemExtensions.OSSystemExtensionInfo arg_systemExtensionInfo) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionInfo, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeEnabled.Value, Native.Library, "systemExtensionWillBecomeEnabled:"u8), arg_systemExtensionInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeEnabled.Value, Native.Library, "systemExtensionWillBecomeEnabled:"u8), arg_systemExtensionInfo.Handle);
         private static class Cache_SystemExtensionWillBecomeDisabled { internal static nint Value; }
         public bool CanInvoke_SystemExtensionWillBecomeDisabled() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeDisabled.Value, Native.Library, "systemExtensionWillBecomeDisabled:"u8)));
         public void SystemExtensionWillBecomeDisabled(SystemExtensions.OSSystemExtensionInfo arg_systemExtensionInfo) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionInfo, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeDisabled.Value, Native.Library, "systemExtensionWillBecomeDisabled:"u8), arg_systemExtensionInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeDisabled.Value, Native.Library, "systemExtensionWillBecomeDisabled:"u8), arg_systemExtensionInfo.Handle);
         private static class Cache_SystemExtensionWillBecomeInactive { internal static nint Value; }
         public bool CanInvoke_SystemExtensionWillBecomeInactive() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeInactive.Value, Native.Library, "systemExtensionWillBecomeInactive:"u8)));
         public void SystemExtensionWillBecomeInactive(SystemExtensions.OSSystemExtensionInfo arg_systemExtensionInfo) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionInfo, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeInactive.Value, Native.Library, "systemExtensionWillBecomeInactive:"u8), arg_systemExtensionInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeInactive.Value, Native.Library, "systemExtensionWillBecomeInactive:"u8), arg_systemExtensionInfo.Handle);
     }
     public readonly partial struct OSSystemExtensionsWorkspace(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -149,13 +149,13 @@ public static unsafe partial class SystemExtensions
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddObserverError { internal static nint Value; }
         public bool AddObserverError(SystemExtensions.OSSystemExtensionsWorkspaceObserverProtocol arg_observer, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionsWorkspaceObserverProtocol, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddObserverError.Value, Native.Library, "addObserver:error:"u8), arg_observer, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AddObserverError.Value, Native.Library, "addObserver:error:"u8), arg_observer.Handle, arg_error);
         private static class Cache_RemoveObserver { internal static nint Value; }
         public void RemoveObserver(SystemExtensions.OSSystemExtensionsWorkspaceObserverProtocol arg_observer) =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionsWorkspaceObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserver.Value, Native.Library, "removeObserver:"u8), arg_observer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserver.Value, Native.Library, "removeObserver:"u8), arg_observer.Handle);
         private static class Cache_SharedWorkspace { internal static nint Value; }
         public static SystemExtensions.OSSystemExtensionsWorkspace SharedWorkspace() =>
-            ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionsWorkspace>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedWorkspace.Value, Native.Library, "sharedWorkspace"u8));
+            new SystemExtensions.OSSystemExtensionsWorkspace(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedWorkspace.Value, Native.Library, "sharedWorkspace"u8)));
     }
     public enum OSSystemExtensionErrorCode : long
     {

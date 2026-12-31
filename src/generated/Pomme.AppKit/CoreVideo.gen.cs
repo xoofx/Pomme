@@ -242,388 +242,388 @@ public static unsafe partial class CoreVideo
     public const uint kCVVersatileBayer_BayerPattern_BGGR = unchecked((uint)3);
     private static class Cache_CVBufferRetain { internal static nint Value; }
     public static void* CVBufferRetain(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVBufferRetain.Value, Native.Library, "CVBufferRetain"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVBufferRetain.Value, Native.Library, "CVBufferRetain"), arg_buffer, "CVBufferRetain");
     private static class Cache_CVBufferRelease { internal static nint Value; }
     public static void CVBufferRelease(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVBufferRelease.Value, Native.Library, "CVBufferRelease"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVBufferRelease.Value, Native.Library, "CVBufferRelease"), arg_buffer, "CVBufferRelease");
     private static class Cache_CVBufferSetAttachment { internal static nint Value; }
     public static void CVBufferSetAttachment(void* arg_buffer, void* arg_key, void* arg_value, CoreVideo.CVAttachmentMode arg_attachmentMode) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreVideo.CVAttachmentMode, void>) ObjCRuntime.Export(ref Cache_CVBufferSetAttachment.Value, Native.Library, "CVBufferSetAttachment"))(arg_buffer, arg_key, arg_value, arg_attachmentMode);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_CVBufferSetAttachment.Value, Native.Library, "CVBufferSetAttachment"), arg_buffer, arg_key, arg_value, (uint)arg_attachmentMode, "CVBufferSetAttachment");
     private static class Cache_CVBufferGetAttachment { internal static nint Value; }
     public static void* CVBufferGetAttachment(void* arg_buffer, void* arg_key, CoreVideo.CVAttachmentMode* arg_attachmentMode) =>
-        ((delegate* unmanaged<void*, void*, CoreVideo.CVAttachmentMode*, void*>) ObjCRuntime.Export(ref Cache_CVBufferGetAttachment.Value, Native.Library, "CVBufferGetAttachment"))(arg_buffer, arg_key, arg_attachmentMode);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CVBufferGetAttachment.Value, Native.Library, "CVBufferGetAttachment"), arg_buffer, arg_key, arg_attachmentMode, "CVBufferGetAttachment");
     private static class Cache_CVBufferRemoveAttachment { internal static nint Value; }
     public static void CVBufferRemoveAttachment(void* arg_buffer, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CVBufferRemoveAttachment.Value, Native.Library, "CVBufferRemoveAttachment"))(arg_buffer, arg_key);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CVBufferRemoveAttachment.Value, Native.Library, "CVBufferRemoveAttachment"), arg_buffer, arg_key, "CVBufferRemoveAttachment");
     private static class Cache_CVBufferRemoveAllAttachments { internal static nint Value; }
     public static void CVBufferRemoveAllAttachments(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVBufferRemoveAllAttachments.Value, Native.Library, "CVBufferRemoveAllAttachments"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVBufferRemoveAllAttachments.Value, Native.Library, "CVBufferRemoveAllAttachments"), arg_buffer, "CVBufferRemoveAllAttachments");
     private static class Cache_CVBufferGetAttachments { internal static nint Value; }
     public static void* CVBufferGetAttachments(void* arg_buffer, CoreVideo.CVAttachmentMode arg_attachmentMode) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVAttachmentMode, void*>) ObjCRuntime.Export(ref Cache_CVBufferGetAttachments.Value, Native.Library, "CVBufferGetAttachments"))(arg_buffer, arg_attachmentMode);
+        PommeAppKitDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CVBufferGetAttachments.Value, Native.Library, "CVBufferGetAttachments"), arg_buffer, (uint)arg_attachmentMode, "CVBufferGetAttachments");
     private static class Cache_CVBufferSetAttachments { internal static nint Value; }
     public static void CVBufferSetAttachments(void* arg_buffer, void* arg_theAttachments, CoreVideo.CVAttachmentMode arg_attachmentMode) =>
-        ((delegate* unmanaged<void*, void*, CoreVideo.CVAttachmentMode, void>) ObjCRuntime.Export(ref Cache_CVBufferSetAttachments.Value, Native.Library, "CVBufferSetAttachments"))(arg_buffer, arg_theAttachments, arg_attachmentMode);
+        PommeAppKitDispatch.call_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_CVBufferSetAttachments.Value, Native.Library, "CVBufferSetAttachments"), arg_buffer, arg_theAttachments, (uint)arg_attachmentMode, "CVBufferSetAttachments");
     private static class Cache_CVBufferPropagateAttachments { internal static nint Value; }
     public static void CVBufferPropagateAttachments(void* arg_sourceBuffer, void* arg_destinationBuffer) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CVBufferPropagateAttachments.Value, Native.Library, "CVBufferPropagateAttachments"))(arg_sourceBuffer, arg_destinationBuffer);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CVBufferPropagateAttachments.Value, Native.Library, "CVBufferPropagateAttachments"), arg_sourceBuffer, arg_destinationBuffer, "CVBufferPropagateAttachments");
     private static class Cache_CVBufferCopyAttachments { internal static nint Value; }
     public static void* CVBufferCopyAttachments(void* arg_buffer, CoreVideo.CVAttachmentMode arg_attachmentMode) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVAttachmentMode, void*>) ObjCRuntime.Export(ref Cache_CVBufferCopyAttachments.Value, Native.Library, "CVBufferCopyAttachments"))(arg_buffer, arg_attachmentMode);
+        PommeAppKitDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CVBufferCopyAttachments.Value, Native.Library, "CVBufferCopyAttachments"), arg_buffer, (uint)arg_attachmentMode, "CVBufferCopyAttachments");
     private static class Cache_CVBufferCopyAttachment { internal static nint Value; }
     public static void* CVBufferCopyAttachment(void* arg_buffer, void* arg_key, CoreVideo.CVAttachmentMode* arg_attachmentMode) =>
-        ((delegate* unmanaged<void*, void*, CoreVideo.CVAttachmentMode*, void*>) ObjCRuntime.Export(ref Cache_CVBufferCopyAttachment.Value, Native.Library, "CVBufferCopyAttachment"))(arg_buffer, arg_key, arg_attachmentMode);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CVBufferCopyAttachment.Value, Native.Library, "CVBufferCopyAttachment"), arg_buffer, arg_key, arg_attachmentMode, "CVBufferCopyAttachment");
     private static class Cache_CVBufferHasAttachment { internal static nint Value; }
     public static byte CVBufferHasAttachment(void* arg_buffer, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CVBufferHasAttachment.Value, Native.Library, "CVBufferHasAttachment"))(arg_buffer, arg_key);
+        PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CVBufferHasAttachment.Value, Native.Library, "CVBufferHasAttachment"), arg_buffer, arg_key, "CVBufferHasAttachment");
     private static class Cache_CVYCbCrMatrixGetIntegerCodePointForString { internal static nint Value; }
     public static int CVYCbCrMatrixGetIntegerCodePointForString(void* arg_yCbCrMatrixString) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CVYCbCrMatrixGetIntegerCodePointForString.Value, Native.Library, "CVYCbCrMatrixGetIntegerCodePointForString"))(arg_yCbCrMatrixString);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CVYCbCrMatrixGetIntegerCodePointForString.Value, Native.Library, "CVYCbCrMatrixGetIntegerCodePointForString"), arg_yCbCrMatrixString, "CVYCbCrMatrixGetIntegerCodePointForString");
     private static class Cache_CVColorPrimariesGetIntegerCodePointForString { internal static nint Value; }
     public static int CVColorPrimariesGetIntegerCodePointForString(void* arg_colorPrimariesString) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CVColorPrimariesGetIntegerCodePointForString.Value, Native.Library, "CVColorPrimariesGetIntegerCodePointForString"))(arg_colorPrimariesString);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CVColorPrimariesGetIntegerCodePointForString.Value, Native.Library, "CVColorPrimariesGetIntegerCodePointForString"), arg_colorPrimariesString, "CVColorPrimariesGetIntegerCodePointForString");
     private static class Cache_CVTransferFunctionGetIntegerCodePointForString { internal static nint Value; }
     public static int CVTransferFunctionGetIntegerCodePointForString(void* arg_transferFunctionString) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CVTransferFunctionGetIntegerCodePointForString.Value, Native.Library, "CVTransferFunctionGetIntegerCodePointForString"))(arg_transferFunctionString);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CVTransferFunctionGetIntegerCodePointForString.Value, Native.Library, "CVTransferFunctionGetIntegerCodePointForString"), arg_transferFunctionString, "CVTransferFunctionGetIntegerCodePointForString");
     private static class Cache_CVYCbCrMatrixGetStringForIntegerCodePoint { internal static nint Value; }
     public static void* CVYCbCrMatrixGetStringForIntegerCodePoint(int arg_yCbCrMatrixCodePoint) =>
-        ((delegate* unmanaged<int, void*>) ObjCRuntime.Export(ref Cache_CVYCbCrMatrixGetStringForIntegerCodePoint.Value, Native.Library, "CVYCbCrMatrixGetStringForIntegerCodePoint"))(arg_yCbCrMatrixCodePoint);
+        PommeAppKitDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_CVYCbCrMatrixGetStringForIntegerCodePoint.Value, Native.Library, "CVYCbCrMatrixGetStringForIntegerCodePoint"), arg_yCbCrMatrixCodePoint, "CVYCbCrMatrixGetStringForIntegerCodePoint");
     private static class Cache_CVColorPrimariesGetStringForIntegerCodePoint { internal static nint Value; }
     public static void* CVColorPrimariesGetStringForIntegerCodePoint(int arg_colorPrimariesCodePoint) =>
-        ((delegate* unmanaged<int, void*>) ObjCRuntime.Export(ref Cache_CVColorPrimariesGetStringForIntegerCodePoint.Value, Native.Library, "CVColorPrimariesGetStringForIntegerCodePoint"))(arg_colorPrimariesCodePoint);
+        PommeAppKitDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_CVColorPrimariesGetStringForIntegerCodePoint.Value, Native.Library, "CVColorPrimariesGetStringForIntegerCodePoint"), arg_colorPrimariesCodePoint, "CVColorPrimariesGetStringForIntegerCodePoint");
     private static class Cache_CVTransferFunctionGetStringForIntegerCodePoint { internal static nint Value; }
     public static void* CVTransferFunctionGetStringForIntegerCodePoint(int arg_transferFunctionCodePoint) =>
-        ((delegate* unmanaged<int, void*>) ObjCRuntime.Export(ref Cache_CVTransferFunctionGetStringForIntegerCodePoint.Value, Native.Library, "CVTransferFunctionGetStringForIntegerCodePoint"))(arg_transferFunctionCodePoint);
+        PommeAppKitDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_CVTransferFunctionGetStringForIntegerCodePoint.Value, Native.Library, "CVTransferFunctionGetStringForIntegerCodePoint"), arg_transferFunctionCodePoint, "CVTransferFunctionGetStringForIntegerCodePoint");
     private static class Cache_CVImageBufferGetEncodedSize { internal static nint Value; }
     public static CoreFoundation.CGSize CVImageBufferGetEncodedSize(void* arg_imageBuffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_CVImageBufferGetEncodedSize.Value, Native.Library, "CVImageBufferGetEncodedSize"))(arg_imageBuffer);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CVImageBufferGetEncodedSize.Value, Native.Library, "CVImageBufferGetEncodedSize"), arg_imageBuffer, "CVImageBufferGetEncodedSize");
     private static class Cache_CVImageBufferGetDisplaySize { internal static nint Value; }
     public static CoreFoundation.CGSize CVImageBufferGetDisplaySize(void* arg_imageBuffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_CVImageBufferGetDisplaySize.Value, Native.Library, "CVImageBufferGetDisplaySize"))(arg_imageBuffer);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CVImageBufferGetDisplaySize.Value, Native.Library, "CVImageBufferGetDisplaySize"), arg_imageBuffer, "CVImageBufferGetDisplaySize");
     private static class Cache_CVImageBufferGetCleanRect { internal static nint Value; }
     public static CoreFoundation.CGRect CVImageBufferGetCleanRect(void* arg_imageBuffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CVImageBufferGetCleanRect.Value, Native.Library, "CVImageBufferGetCleanRect"))(arg_imageBuffer);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CVImageBufferGetCleanRect.Value, Native.Library, "CVImageBufferGetCleanRect"), arg_imageBuffer, "CVImageBufferGetCleanRect");
     private static class Cache_CVImageBufferIsFlipped { internal static nint Value; }
     public static byte CVImageBufferIsFlipped(void* arg_imageBuffer) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CVImageBufferIsFlipped.Value, Native.Library, "CVImageBufferIsFlipped"))(arg_imageBuffer);
+        PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CVImageBufferIsFlipped.Value, Native.Library, "CVImageBufferIsFlipped"), arg_imageBuffer, "CVImageBufferIsFlipped");
     private static class Cache_CVImageBufferGetColorSpace { internal static nint Value; }
     public static void* CVImageBufferGetColorSpace(void* arg_imageBuffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVImageBufferGetColorSpace.Value, Native.Library, "CVImageBufferGetColorSpace"))(arg_imageBuffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVImageBufferGetColorSpace.Value, Native.Library, "CVImageBufferGetColorSpace"), arg_imageBuffer, "CVImageBufferGetColorSpace");
     private static class Cache_CVImageBufferCreateColorSpaceFromAttachments { internal static nint Value; }
     public static void* CVImageBufferCreateColorSpaceFromAttachments(void* arg_attachments) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVImageBufferCreateColorSpaceFromAttachments.Value, Native.Library, "CVImageBufferCreateColorSpaceFromAttachments"))(arg_attachments);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVImageBufferCreateColorSpaceFromAttachments.Value, Native.Library, "CVImageBufferCreateColorSpaceFromAttachments"), arg_attachments, "CVImageBufferCreateColorSpaceFromAttachments");
     private static class Cache_CVPixelBufferGetTypeID { internal static nint Value; }
     public static ulong CVPixelBufferGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetTypeID.Value, Native.Library, "CVPixelBufferGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVPixelBufferGetTypeID.Value, Native.Library, "CVPixelBufferGetTypeID"), "CVPixelBufferGetTypeID");
     private static class Cache_CVPixelBufferRetain { internal static nint Value; }
     public static void* CVPixelBufferRetain(void* arg_texture) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVPixelBufferRetain.Value, Native.Library, "CVPixelBufferRetain"))(arg_texture);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVPixelBufferRetain.Value, Native.Library, "CVPixelBufferRetain"), arg_texture, "CVPixelBufferRetain");
     private static class Cache_CVPixelBufferRelease { internal static nint Value; }
     public static void CVPixelBufferRelease(void* arg_texture) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVPixelBufferRelease.Value, Native.Library, "CVPixelBufferRelease"))(arg_texture);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVPixelBufferRelease.Value, Native.Library, "CVPixelBufferRelease"), arg_texture, "CVPixelBufferRelease");
     private static class Cache_CVPixelBufferCreateResolvedAttributesDictionary { internal static nint Value; }
     public static int CVPixelBufferCreateResolvedAttributesDictionary(void* arg_allocator, void* arg_attributes, void** arg_resolvedDictionaryOut) =>
-        ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferCreateResolvedAttributesDictionary.Value, Native.Library, "CVPixelBufferCreateResolvedAttributesDictionary"))(arg_allocator, arg_attributes, arg_resolvedDictionaryOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferCreateResolvedAttributesDictionary.Value, Native.Library, "CVPixelBufferCreateResolvedAttributesDictionary"), arg_allocator, arg_attributes, arg_resolvedDictionaryOut, "CVPixelBufferCreateResolvedAttributesDictionary");
     private static class Cache_CVPixelBufferCreate { internal static nint Value; }
     public static int CVPixelBufferCreate(void* arg_allocator, nuint arg_width, nuint arg_height, uint arg_pixelFormatType, void* arg_pixelBufferAttributes, void** arg_pixelBufferOut) =>
-        ((delegate* unmanaged<void*, nuint, nuint, uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferCreate.Value, Native.Library, "CVPixelBufferCreate"))(arg_allocator, arg_width, arg_height, arg_pixelFormatType, arg_pixelBufferAttributes, arg_pixelBufferOut);
+        PommeAppKitDispatch.call_ptr_nuint_nuint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferCreate.Value, Native.Library, "CVPixelBufferCreate"), arg_allocator, arg_width, arg_height, arg_pixelFormatType, arg_pixelBufferAttributes, arg_pixelBufferOut, "CVPixelBufferCreate");
     private static class Cache_CVPixelBufferCreateWithBytes { internal static nint Value; }
     public static int CVPixelBufferCreateWithBytes(void* arg_allocator, nuint arg_width, nuint arg_height, uint arg_pixelFormatType, void* arg_baseAddress, nuint arg_bytesPerRow, void* arg_releaseCallback, void* arg_releaseRefCon, void* arg_pixelBufferAttributes, void** arg_pixelBufferOut) =>
-        ((delegate* unmanaged<void*, nuint, nuint, uint, void*, nuint, void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferCreateWithBytes.Value, Native.Library, "CVPixelBufferCreateWithBytes"))(arg_allocator, arg_width, arg_height, arg_pixelFormatType, arg_baseAddress, arg_bytesPerRow, arg_releaseCallback, arg_releaseRefCon, arg_pixelBufferAttributes, arg_pixelBufferOut);
+        PommeAppKitDispatch.call_ptr_nuint_nuint_uint_ptr_nuint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferCreateWithBytes.Value, Native.Library, "CVPixelBufferCreateWithBytes"), arg_allocator, arg_width, arg_height, arg_pixelFormatType, arg_baseAddress, arg_bytesPerRow, arg_releaseCallback, arg_releaseRefCon, arg_pixelBufferAttributes, arg_pixelBufferOut, "CVPixelBufferCreateWithBytes");
     private static class Cache_CVPixelBufferCreateWithPlanarBytes { internal static nint Value; }
     public static int CVPixelBufferCreateWithPlanarBytes(void* arg_allocator, nuint arg_width, nuint arg_height, uint arg_pixelFormatType, void* arg_dataPtr, nuint arg_dataSize, nuint arg_numberOfPlanes, void** arg_planeBaseAddress, nuint* arg_planeWidth, nuint* arg_planeHeight, nuint* arg_planeBytesPerRow, void* arg_releaseCallback, void* arg_releaseRefCon, void* arg_pixelBufferAttributes, void** arg_pixelBufferOut) =>
-        ((delegate* unmanaged<void*, nuint, nuint, uint, void*, nuint, nuint, void**, nuint*, nuint*, nuint*, void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferCreateWithPlanarBytes.Value, Native.Library, "CVPixelBufferCreateWithPlanarBytes"))(arg_allocator, arg_width, arg_height, arg_pixelFormatType, arg_dataPtr, arg_dataSize, arg_numberOfPlanes, arg_planeBaseAddress, arg_planeWidth, arg_planeHeight, arg_planeBytesPerRow, arg_releaseCallback, arg_releaseRefCon, arg_pixelBufferAttributes, arg_pixelBufferOut);
+        PommeAppKitDispatch.call_ptr_nuint_nuint_uint_ptr_nuint_nuint_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferCreateWithPlanarBytes.Value, Native.Library, "CVPixelBufferCreateWithPlanarBytes"), arg_allocator, arg_width, arg_height, arg_pixelFormatType, arg_dataPtr, arg_dataSize, arg_numberOfPlanes, arg_planeBaseAddress, arg_planeWidth, arg_planeHeight, arg_planeBytesPerRow, arg_releaseCallback, arg_releaseRefCon, arg_pixelBufferAttributes, arg_pixelBufferOut, "CVPixelBufferCreateWithPlanarBytes");
     private static class Cache_CVPixelBufferLockBaseAddress { internal static nint Value; }
     public static int CVPixelBufferLockBaseAddress(void* arg_pixelBuffer, CoreVideo.CVPixelBufferLockFlags arg_lockFlags) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVPixelBufferLockFlags, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferLockBaseAddress.Value, Native.Library, "CVPixelBufferLockBaseAddress"))(arg_pixelBuffer, arg_lockFlags);
+        PommeAppKitDispatch.call_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CVPixelBufferLockBaseAddress.Value, Native.Library, "CVPixelBufferLockBaseAddress"), arg_pixelBuffer, (ulong)arg_lockFlags, "CVPixelBufferLockBaseAddress");
     private static class Cache_CVPixelBufferUnlockBaseAddress { internal static nint Value; }
     public static int CVPixelBufferUnlockBaseAddress(void* arg_pixelBuffer, CoreVideo.CVPixelBufferLockFlags arg_unlockFlags) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVPixelBufferLockFlags, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferUnlockBaseAddress.Value, Native.Library, "CVPixelBufferUnlockBaseAddress"))(arg_pixelBuffer, arg_unlockFlags);
+        PommeAppKitDispatch.call_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CVPixelBufferUnlockBaseAddress.Value, Native.Library, "CVPixelBufferUnlockBaseAddress"), arg_pixelBuffer, (ulong)arg_unlockFlags, "CVPixelBufferUnlockBaseAddress");
     private static class Cache_CVPixelBufferGetWidth { internal static nint Value; }
     public static nuint CVPixelBufferGetWidth(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetWidth.Value, Native.Library, "CVPixelBufferGetWidth"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetWidth.Value, Native.Library, "CVPixelBufferGetWidth"), arg_pixelBuffer, "CVPixelBufferGetWidth");
     private static class Cache_CVPixelBufferGetHeight { internal static nint Value; }
     public static nuint CVPixelBufferGetHeight(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetHeight.Value, Native.Library, "CVPixelBufferGetHeight"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetHeight.Value, Native.Library, "CVPixelBufferGetHeight"), arg_pixelBuffer, "CVPixelBufferGetHeight");
     private static class Cache_CVPixelBufferGetPixelFormatType { internal static nint Value; }
     public static uint CVPixelBufferGetPixelFormatType(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetPixelFormatType.Value, Native.Library, "CVPixelBufferGetPixelFormatType"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetPixelFormatType.Value, Native.Library, "CVPixelBufferGetPixelFormatType"), arg_pixelBuffer, "CVPixelBufferGetPixelFormatType");
     private static class Cache_CVPixelBufferGetBaseAddress { internal static nint Value; }
     public static void* CVPixelBufferGetBaseAddress(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetBaseAddress.Value, Native.Library, "CVPixelBufferGetBaseAddress"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVPixelBufferGetBaseAddress.Value, Native.Library, "CVPixelBufferGetBaseAddress"), arg_pixelBuffer, "CVPixelBufferGetBaseAddress");
     private static class Cache_CVPixelBufferGetBytesPerRow { internal static nint Value; }
     public static nuint CVPixelBufferGetBytesPerRow(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetBytesPerRow.Value, Native.Library, "CVPixelBufferGetBytesPerRow"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetBytesPerRow.Value, Native.Library, "CVPixelBufferGetBytesPerRow"), arg_pixelBuffer, "CVPixelBufferGetBytesPerRow");
     private static class Cache_CVPixelBufferGetDataSize { internal static nint Value; }
     public static nuint CVPixelBufferGetDataSize(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetDataSize.Value, Native.Library, "CVPixelBufferGetDataSize"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetDataSize.Value, Native.Library, "CVPixelBufferGetDataSize"), arg_pixelBuffer, "CVPixelBufferGetDataSize");
     private static class Cache_CVPixelBufferIsPlanar { internal static nint Value; }
     public static byte CVPixelBufferIsPlanar(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CVPixelBufferIsPlanar.Value, Native.Library, "CVPixelBufferIsPlanar"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CVPixelBufferIsPlanar.Value, Native.Library, "CVPixelBufferIsPlanar"), arg_pixelBuffer, "CVPixelBufferIsPlanar");
     private static class Cache_CVPixelBufferGetPlaneCount { internal static nint Value; }
     public static nuint CVPixelBufferGetPlaneCount(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetPlaneCount.Value, Native.Library, "CVPixelBufferGetPlaneCount"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetPlaneCount.Value, Native.Library, "CVPixelBufferGetPlaneCount"), arg_pixelBuffer, "CVPixelBufferGetPlaneCount");
     private static class Cache_CVPixelBufferGetWidthOfPlane { internal static nint Value; }
     public static nuint CVPixelBufferGetWidthOfPlane(void* arg_pixelBuffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetWidthOfPlane.Value, Native.Library, "CVPixelBufferGetWidthOfPlane"))(arg_pixelBuffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetWidthOfPlane.Value, Native.Library, "CVPixelBufferGetWidthOfPlane"), arg_pixelBuffer, arg_planeIndex, "CVPixelBufferGetWidthOfPlane");
     private static class Cache_CVPixelBufferGetHeightOfPlane { internal static nint Value; }
     public static nuint CVPixelBufferGetHeightOfPlane(void* arg_pixelBuffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetHeightOfPlane.Value, Native.Library, "CVPixelBufferGetHeightOfPlane"))(arg_pixelBuffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetHeightOfPlane.Value, Native.Library, "CVPixelBufferGetHeightOfPlane"), arg_pixelBuffer, arg_planeIndex, "CVPixelBufferGetHeightOfPlane");
     private static class Cache_CVPixelBufferGetBaseAddressOfPlane { internal static nint Value; }
     public static void* CVPixelBufferGetBaseAddressOfPlane(void* arg_pixelBuffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, void*>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetBaseAddressOfPlane.Value, Native.Library, "CVPixelBufferGetBaseAddressOfPlane"))(arg_pixelBuffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_CVPixelBufferGetBaseAddressOfPlane.Value, Native.Library, "CVPixelBufferGetBaseAddressOfPlane"), arg_pixelBuffer, arg_planeIndex, "CVPixelBufferGetBaseAddressOfPlane");
     private static class Cache_CVPixelBufferGetBytesPerRowOfPlane { internal static nint Value; }
     public static nuint CVPixelBufferGetBytesPerRowOfPlane(void* arg_pixelBuffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetBytesPerRowOfPlane.Value, Native.Library, "CVPixelBufferGetBytesPerRowOfPlane"))(arg_pixelBuffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_CVPixelBufferGetBytesPerRowOfPlane.Value, Native.Library, "CVPixelBufferGetBytesPerRowOfPlane"), arg_pixelBuffer, arg_planeIndex, "CVPixelBufferGetBytesPerRowOfPlane");
     private static class Cache_CVPixelBufferGetExtendedPixels { internal static nint Value; }
     public static void CVPixelBufferGetExtendedPixels(void* arg_pixelBuffer, nuint* arg_extraColumnsOnLeft, nuint* arg_extraColumnsOnRight, nuint* arg_extraRowsOnTop, nuint* arg_extraRowsOnBottom) =>
-        ((delegate* unmanaged<void*, nuint*, nuint*, nuint*, nuint*, void>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetExtendedPixels.Value, Native.Library, "CVPixelBufferGetExtendedPixels"))(arg_pixelBuffer, arg_extraColumnsOnLeft, arg_extraColumnsOnRight, arg_extraRowsOnTop, arg_extraRowsOnBottom);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CVPixelBufferGetExtendedPixels.Value, Native.Library, "CVPixelBufferGetExtendedPixels"), arg_pixelBuffer, arg_extraColumnsOnLeft, arg_extraColumnsOnRight, arg_extraRowsOnTop, arg_extraRowsOnBottom, "CVPixelBufferGetExtendedPixels");
     private static class Cache_CVPixelBufferFillExtendedPixels { internal static nint Value; }
     public static int CVPixelBufferFillExtendedPixels(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferFillExtendedPixels.Value, Native.Library, "CVPixelBufferFillExtendedPixels"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferFillExtendedPixels.Value, Native.Library, "CVPixelBufferFillExtendedPixels"), arg_pixelBuffer, "CVPixelBufferFillExtendedPixels");
     private static class Cache_CVPixelBufferCopyCreationAttributes { internal static nint Value; }
     public static void* CVPixelBufferCopyCreationAttributes(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVPixelBufferCopyCreationAttributes.Value, Native.Library, "CVPixelBufferCopyCreationAttributes"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVPixelBufferCopyCreationAttributes.Value, Native.Library, "CVPixelBufferCopyCreationAttributes"), arg_pixelBuffer, "CVPixelBufferCopyCreationAttributes");
     private static class Cache_CVPixelBufferIsCompatibleWithAttributes { internal static nint Value; }
     public static byte CVPixelBufferIsCompatibleWithAttributes(void* arg_pixelBuffer, void* arg_attributes) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CVPixelBufferIsCompatibleWithAttributes.Value, Native.Library, "CVPixelBufferIsCompatibleWithAttributes"))(arg_pixelBuffer, arg_attributes);
+        PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CVPixelBufferIsCompatibleWithAttributes.Value, Native.Library, "CVPixelBufferIsCompatibleWithAttributes"), arg_pixelBuffer, arg_attributes, "CVPixelBufferIsCompatibleWithAttributes");
     private static class Cache_CVPixelBufferGetIOSurface { internal static nint Value; }
     public static void* CVPixelBufferGetIOSurface(void* arg_pixelBuffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVPixelBufferGetIOSurface.Value, Native.Library, "CVPixelBufferGetIOSurface"))(arg_pixelBuffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVPixelBufferGetIOSurface.Value, Native.Library, "CVPixelBufferGetIOSurface"), arg_pixelBuffer, "CVPixelBufferGetIOSurface");
     private static class Cache_CVPixelBufferCreateWithIOSurface { internal static nint Value; }
     public static int CVPixelBufferCreateWithIOSurface(void* arg_allocator, void* arg_surface, void* arg_pixelBufferAttributes, void** arg_pixelBufferOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferCreateWithIOSurface.Value, Native.Library, "CVPixelBufferCreateWithIOSurface"))(arg_allocator, arg_surface, arg_pixelBufferAttributes, arg_pixelBufferOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferCreateWithIOSurface.Value, Native.Library, "CVPixelBufferCreateWithIOSurface"), arg_allocator, arg_surface, arg_pixelBufferAttributes, arg_pixelBufferOut, "CVPixelBufferCreateWithIOSurface");
     private static class Cache_CVGetCurrentHostTime { internal static nint Value; }
     public static ulong CVGetCurrentHostTime() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVGetCurrentHostTime.Value, Native.Library, "CVGetCurrentHostTime"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVGetCurrentHostTime.Value, Native.Library, "CVGetCurrentHostTime"), "CVGetCurrentHostTime");
     private static class Cache_CVGetHostClockFrequency { internal static nint Value; }
     public static double CVGetHostClockFrequency() =>
-        ((delegate* unmanaged<double>) ObjCRuntime.Export(ref Cache_CVGetHostClockFrequency.Value, Native.Library, "CVGetHostClockFrequency"))();
+        PommeAppKitDispatch.call_double(ObjCRuntime.Export(ref Cache_CVGetHostClockFrequency.Value, Native.Library, "CVGetHostClockFrequency"), "CVGetHostClockFrequency");
     private static class Cache_CVGetHostClockMinimumTimeDelta { internal static nint Value; }
     public static uint CVGetHostClockMinimumTimeDelta() =>
-        ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_CVGetHostClockMinimumTimeDelta.Value, Native.Library, "CVGetHostClockMinimumTimeDelta"))();
+        PommeAppKitDispatch.call_uint(ObjCRuntime.Export(ref Cache_CVGetHostClockMinimumTimeDelta.Value, Native.Library, "CVGetHostClockMinimumTimeDelta"), "CVGetHostClockMinimumTimeDelta");
     private static class Cache_CVDisplayLinkGetTypeID { internal static nint Value; }
     public static ulong CVDisplayLinkGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVDisplayLinkGetTypeID.Value, Native.Library, "CVDisplayLinkGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVDisplayLinkGetTypeID.Value, Native.Library, "CVDisplayLinkGetTypeID"), "CVDisplayLinkGetTypeID");
     private static class Cache_CVDisplayLinkCreateWithCGDisplays { internal static nint Value; }
     public static int CVDisplayLinkCreateWithCGDisplays(uint* arg_displayArray, long arg_count, void** arg_displayLinkOut) =>
-        ((delegate* unmanaged<uint*, long, void**, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkCreateWithCGDisplays.Value, Native.Library, "CVDisplayLinkCreateWithCGDisplays"))(arg_displayArray, arg_count, arg_displayLinkOut);
+        PommeAppKitDispatch.call_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkCreateWithCGDisplays.Value, Native.Library, "CVDisplayLinkCreateWithCGDisplays"), arg_displayArray, arg_count, arg_displayLinkOut, "CVDisplayLinkCreateWithCGDisplays");
     private static class Cache_CVDisplayLinkCreateWithOpenGLDisplayMask { internal static nint Value; }
     public static int CVDisplayLinkCreateWithOpenGLDisplayMask(uint arg_mask, void** arg_displayLinkOut) =>
-        ((delegate* unmanaged<uint, void**, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkCreateWithOpenGLDisplayMask.Value, Native.Library, "CVDisplayLinkCreateWithOpenGLDisplayMask"))(arg_mask, arg_displayLinkOut);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkCreateWithOpenGLDisplayMask.Value, Native.Library, "CVDisplayLinkCreateWithOpenGLDisplayMask"), arg_mask, arg_displayLinkOut, "CVDisplayLinkCreateWithOpenGLDisplayMask");
     private static class Cache_CVDisplayLinkCreateWithCGDisplay { internal static nint Value; }
     public static int CVDisplayLinkCreateWithCGDisplay(uint arg_displayID, void** arg_displayLinkOut) =>
-        ((delegate* unmanaged<uint, void**, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkCreateWithCGDisplay.Value, Native.Library, "CVDisplayLinkCreateWithCGDisplay"))(arg_displayID, arg_displayLinkOut);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkCreateWithCGDisplay.Value, Native.Library, "CVDisplayLinkCreateWithCGDisplay"), arg_displayID, arg_displayLinkOut, "CVDisplayLinkCreateWithCGDisplay");
     private static class Cache_CVDisplayLinkCreateWithActiveCGDisplays { internal static nint Value; }
     public static int CVDisplayLinkCreateWithActiveCGDisplays(void** arg_displayLinkOut) =>
-        ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkCreateWithActiveCGDisplays.Value, Native.Library, "CVDisplayLinkCreateWithActiveCGDisplays"))(arg_displayLinkOut);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkCreateWithActiveCGDisplays.Value, Native.Library, "CVDisplayLinkCreateWithActiveCGDisplays"), arg_displayLinkOut, "CVDisplayLinkCreateWithActiveCGDisplays");
     private static class Cache_CVDisplayLinkSetCurrentCGDisplay { internal static nint Value; }
     public static int CVDisplayLinkSetCurrentCGDisplay(void* arg_displayLink, uint arg_displayID) =>
-        ((delegate* unmanaged<void*, uint, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkSetCurrentCGDisplay.Value, Native.Library, "CVDisplayLinkSetCurrentCGDisplay"))(arg_displayLink, arg_displayID);
+        PommeAppKitDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkSetCurrentCGDisplay.Value, Native.Library, "CVDisplayLinkSetCurrentCGDisplay"), arg_displayLink, arg_displayID, "CVDisplayLinkSetCurrentCGDisplay");
     private static class Cache_CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext { internal static nint Value; }
     public static int CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext(void* arg_displayLink, void* arg_cglContext, void* arg_cglPixelFormat) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext.Value, Native.Library, "CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext"))(arg_displayLink, arg_cglContext, arg_cglPixelFormat);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext.Value, Native.Library, "CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext"), arg_displayLink, arg_cglContext, arg_cglPixelFormat, "CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext");
     private static class Cache_CVDisplayLinkGetCurrentCGDisplay { internal static nint Value; }
     public static uint CVDisplayLinkGetCurrentCGDisplay(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CVDisplayLinkGetCurrentCGDisplay.Value, Native.Library, "CVDisplayLinkGetCurrentCGDisplay"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CVDisplayLinkGetCurrentCGDisplay.Value, Native.Library, "CVDisplayLinkGetCurrentCGDisplay"), arg_displayLink, "CVDisplayLinkGetCurrentCGDisplay");
     private static class Cache_CVDisplayLinkSetOutputCallback { internal static nint Value; }
     public static int CVDisplayLinkSetOutputCallback(void* arg_displayLink, void* arg_callback, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkSetOutputCallback.Value, Native.Library, "CVDisplayLinkSetOutputCallback"))(arg_displayLink, arg_callback, arg_userInfo);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkSetOutputCallback.Value, Native.Library, "CVDisplayLinkSetOutputCallback"), arg_displayLink, arg_callback, arg_userInfo, "CVDisplayLinkSetOutputCallback");
     private static class Cache_CVDisplayLinkSetOutputHandler { internal static nint Value; }
     public static int CVDisplayLinkSetOutputHandler(void* arg_displayLink, nint arg_handler) =>
-        ((delegate* unmanaged<void*, nint, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkSetOutputHandler.Value, Native.Library, "CVDisplayLinkSetOutputHandler"))(arg_displayLink, arg_handler);
+        PommeAppKitDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkSetOutputHandler.Value, Native.Library, "CVDisplayLinkSetOutputHandler"), arg_displayLink, arg_handler, "CVDisplayLinkSetOutputHandler");
     private static class Cache_CVDisplayLinkStart { internal static nint Value; }
     public static int CVDisplayLinkStart(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkStart.Value, Native.Library, "CVDisplayLinkStart"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkStart.Value, Native.Library, "CVDisplayLinkStart"), arg_displayLink, "CVDisplayLinkStart");
     private static class Cache_CVDisplayLinkStop { internal static nint Value; }
     public static int CVDisplayLinkStop(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkStop.Value, Native.Library, "CVDisplayLinkStop"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkStop.Value, Native.Library, "CVDisplayLinkStop"), arg_displayLink, "CVDisplayLinkStop");
     private static class Cache_CVDisplayLinkGetNominalOutputVideoRefreshPeriod { internal static nint Value; }
     public static CoreVideo.CVTime CVDisplayLinkGetNominalOutputVideoRefreshPeriod(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVTime>) ObjCRuntime.Export(ref Cache_CVDisplayLinkGetNominalOutputVideoRefreshPeriod.Value, Native.Library, "CVDisplayLinkGetNominalOutputVideoRefreshPeriod"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_CoreVideo_CVTime(ObjCRuntime.Export(ref Cache_CVDisplayLinkGetNominalOutputVideoRefreshPeriod.Value, Native.Library, "CVDisplayLinkGetNominalOutputVideoRefreshPeriod"), arg_displayLink, "CVDisplayLinkGetNominalOutputVideoRefreshPeriod");
     private static class Cache_CVDisplayLinkGetOutputVideoLatency { internal static nint Value; }
     public static CoreVideo.CVTime CVDisplayLinkGetOutputVideoLatency(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVTime>) ObjCRuntime.Export(ref Cache_CVDisplayLinkGetOutputVideoLatency.Value, Native.Library, "CVDisplayLinkGetOutputVideoLatency"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_CoreVideo_CVTime(ObjCRuntime.Export(ref Cache_CVDisplayLinkGetOutputVideoLatency.Value, Native.Library, "CVDisplayLinkGetOutputVideoLatency"), arg_displayLink, "CVDisplayLinkGetOutputVideoLatency");
     private static class Cache_CVDisplayLinkGetActualOutputVideoRefreshPeriod { internal static nint Value; }
     public static double CVDisplayLinkGetActualOutputVideoRefreshPeriod(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CVDisplayLinkGetActualOutputVideoRefreshPeriod.Value, Native.Library, "CVDisplayLinkGetActualOutputVideoRefreshPeriod"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CVDisplayLinkGetActualOutputVideoRefreshPeriod.Value, Native.Library, "CVDisplayLinkGetActualOutputVideoRefreshPeriod"), arg_displayLink, "CVDisplayLinkGetActualOutputVideoRefreshPeriod");
     private static class Cache_CVDisplayLinkIsRunning { internal static nint Value; }
     public static byte CVDisplayLinkIsRunning(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CVDisplayLinkIsRunning.Value, Native.Library, "CVDisplayLinkIsRunning"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CVDisplayLinkIsRunning.Value, Native.Library, "CVDisplayLinkIsRunning"), arg_displayLink, "CVDisplayLinkIsRunning");
     private static class Cache_CVDisplayLinkGetCurrentTime { internal static nint Value; }
     public static int CVDisplayLinkGetCurrentTime(void* arg_displayLink, CoreVideo.CVTimeStamp* arg_outTime) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVTimeStamp*, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkGetCurrentTime.Value, Native.Library, "CVDisplayLinkGetCurrentTime"))(arg_displayLink, arg_outTime);
+        PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkGetCurrentTime.Value, Native.Library, "CVDisplayLinkGetCurrentTime"), arg_displayLink, arg_outTime, "CVDisplayLinkGetCurrentTime");
     private static class Cache_CVDisplayLinkTranslateTime { internal static nint Value; }
     public static int CVDisplayLinkTranslateTime(void* arg_displayLink, CoreVideo.CVTimeStamp* arg_inTime, CoreVideo.CVTimeStamp* arg_outTime) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVTimeStamp*, CoreVideo.CVTimeStamp*, int>) ObjCRuntime.Export(ref Cache_CVDisplayLinkTranslateTime.Value, Native.Library, "CVDisplayLinkTranslateTime"))(arg_displayLink, arg_inTime, arg_outTime);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVDisplayLinkTranslateTime.Value, Native.Library, "CVDisplayLinkTranslateTime"), arg_displayLink, arg_inTime, arg_outTime, "CVDisplayLinkTranslateTime");
     private static class Cache_CVDisplayLinkRetain { internal static nint Value; }
     public static void* CVDisplayLinkRetain(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVDisplayLinkRetain.Value, Native.Library, "CVDisplayLinkRetain"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVDisplayLinkRetain.Value, Native.Library, "CVDisplayLinkRetain"), arg_displayLink, "CVDisplayLinkRetain");
     private static class Cache_CVDisplayLinkRelease { internal static nint Value; }
     public static void CVDisplayLinkRelease(void* arg_displayLink) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVDisplayLinkRelease.Value, Native.Library, "CVDisplayLinkRelease"))(arg_displayLink);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVDisplayLinkRelease.Value, Native.Library, "CVDisplayLinkRelease"), arg_displayLink, "CVDisplayLinkRelease");
     private static class Cache_CVPixelBufferPoolGetTypeID { internal static nint Value; }
     public static ulong CVPixelBufferPoolGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolGetTypeID.Value, Native.Library, "CVPixelBufferPoolGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolGetTypeID.Value, Native.Library, "CVPixelBufferPoolGetTypeID"), "CVPixelBufferPoolGetTypeID");
     private static class Cache_CVPixelBufferPoolRetain { internal static nint Value; }
     public static void* CVPixelBufferPoolRetain(void* arg_pixelBufferPool) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolRetain.Value, Native.Library, "CVPixelBufferPoolRetain"))(arg_pixelBufferPool);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolRetain.Value, Native.Library, "CVPixelBufferPoolRetain"), arg_pixelBufferPool, "CVPixelBufferPoolRetain");
     private static class Cache_CVPixelBufferPoolRelease { internal static nint Value; }
     public static void CVPixelBufferPoolRelease(void* arg_pixelBufferPool) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolRelease.Value, Native.Library, "CVPixelBufferPoolRelease"))(arg_pixelBufferPool);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolRelease.Value, Native.Library, "CVPixelBufferPoolRelease"), arg_pixelBufferPool, "CVPixelBufferPoolRelease");
     private static class Cache_CVPixelBufferPoolCreate { internal static nint Value; }
     public static int CVPixelBufferPoolCreate(void* arg_allocator, void* arg_poolAttributes, void* arg_pixelBufferAttributes, void** arg_poolOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolCreate.Value, Native.Library, "CVPixelBufferPoolCreate"))(arg_allocator, arg_poolAttributes, arg_pixelBufferAttributes, arg_poolOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolCreate.Value, Native.Library, "CVPixelBufferPoolCreate"), arg_allocator, arg_poolAttributes, arg_pixelBufferAttributes, arg_poolOut, "CVPixelBufferPoolCreate");
     private static class Cache_CVPixelBufferPoolGetAttributes { internal static nint Value; }
     public static void* CVPixelBufferPoolGetAttributes(void* arg_pool) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolGetAttributes.Value, Native.Library, "CVPixelBufferPoolGetAttributes"))(arg_pool);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolGetAttributes.Value, Native.Library, "CVPixelBufferPoolGetAttributes"), arg_pool, "CVPixelBufferPoolGetAttributes");
     private static class Cache_CVPixelBufferPoolGetPixelBufferAttributes { internal static nint Value; }
     public static void* CVPixelBufferPoolGetPixelBufferAttributes(void* arg_pool) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolGetPixelBufferAttributes.Value, Native.Library, "CVPixelBufferPoolGetPixelBufferAttributes"))(arg_pool);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolGetPixelBufferAttributes.Value, Native.Library, "CVPixelBufferPoolGetPixelBufferAttributes"), arg_pool, "CVPixelBufferPoolGetPixelBufferAttributes");
     private static class Cache_CVPixelBufferPoolCreatePixelBuffer { internal static nint Value; }
     public static int CVPixelBufferPoolCreatePixelBuffer(void* arg_allocator, void* arg_pixelBufferPool, void** arg_pixelBufferOut) =>
-        ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolCreatePixelBuffer.Value, Native.Library, "CVPixelBufferPoolCreatePixelBuffer"))(arg_allocator, arg_pixelBufferPool, arg_pixelBufferOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolCreatePixelBuffer.Value, Native.Library, "CVPixelBufferPoolCreatePixelBuffer"), arg_allocator, arg_pixelBufferPool, arg_pixelBufferOut, "CVPixelBufferPoolCreatePixelBuffer");
     private static class Cache_CVPixelBufferPoolCreatePixelBufferWithAuxAttributes { internal static nint Value; }
     public static int CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(void* arg_allocator, void* arg_pixelBufferPool, void* arg_auxAttributes, void** arg_pixelBufferOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolCreatePixelBufferWithAuxAttributes.Value, Native.Library, "CVPixelBufferPoolCreatePixelBufferWithAuxAttributes"))(arg_allocator, arg_pixelBufferPool, arg_auxAttributes, arg_pixelBufferOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolCreatePixelBufferWithAuxAttributes.Value, Native.Library, "CVPixelBufferPoolCreatePixelBufferWithAuxAttributes"), arg_allocator, arg_pixelBufferPool, arg_auxAttributes, arg_pixelBufferOut, "CVPixelBufferPoolCreatePixelBufferWithAuxAttributes");
     private static class Cache_CVPixelBufferPoolFlush { internal static nint Value; }
     public static void CVPixelBufferPoolFlush(void* arg_pool, CoreVideo.CVPixelBufferPoolFlushFlags arg_options) =>
-        ((delegate* unmanaged<void*, CoreVideo.CVPixelBufferPoolFlushFlags, void>) ObjCRuntime.Export(ref Cache_CVPixelBufferPoolFlush.Value, Native.Library, "CVPixelBufferPoolFlush"))(arg_pool, arg_options);
+        PommeAppKitDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CVPixelBufferPoolFlush.Value, Native.Library, "CVPixelBufferPoolFlush"), arg_pool, (ulong)arg_options, "CVPixelBufferPoolFlush");
     private static class Cache_CVOpenGLBufferGetTypeID { internal static nint Value; }
     public static ulong CVOpenGLBufferGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferGetTypeID.Value, Native.Library, "CVOpenGLBufferGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVOpenGLBufferGetTypeID.Value, Native.Library, "CVOpenGLBufferGetTypeID"), "CVOpenGLBufferGetTypeID");
     private static class Cache_CVOpenGLBufferRetain { internal static nint Value; }
     public static void* CVOpenGLBufferRetain(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferRetain.Value, Native.Library, "CVOpenGLBufferRetain"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVOpenGLBufferRetain.Value, Native.Library, "CVOpenGLBufferRetain"), arg_buffer, "CVOpenGLBufferRetain");
     private static class Cache_CVOpenGLBufferRelease { internal static nint Value; }
     public static void CVOpenGLBufferRelease(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferRelease.Value, Native.Library, "CVOpenGLBufferRelease"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVOpenGLBufferRelease.Value, Native.Library, "CVOpenGLBufferRelease"), arg_buffer, "CVOpenGLBufferRelease");
     private static class Cache_CVOpenGLBufferCreate { internal static nint Value; }
     public static int CVOpenGLBufferCreate(void* arg_allocator, nuint arg_width, nuint arg_height, void* arg_attributes, void** arg_bufferOut) =>
-        ((delegate* unmanaged<void*, nuint, nuint, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferCreate.Value, Native.Library, "CVOpenGLBufferCreate"))(arg_allocator, arg_width, arg_height, arg_attributes, arg_bufferOut);
+        PommeAppKitDispatch.call_ptr_nuint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVOpenGLBufferCreate.Value, Native.Library, "CVOpenGLBufferCreate"), arg_allocator, arg_width, arg_height, arg_attributes, arg_bufferOut, "CVOpenGLBufferCreate");
     private static class Cache_CVOpenGLBufferGetAttributes { internal static nint Value; }
     public static void* CVOpenGLBufferGetAttributes(void* arg_openGLBuffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferGetAttributes.Value, Native.Library, "CVOpenGLBufferGetAttributes"))(arg_openGLBuffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVOpenGLBufferGetAttributes.Value, Native.Library, "CVOpenGLBufferGetAttributes"), arg_openGLBuffer, "CVOpenGLBufferGetAttributes");
     private static class Cache_CVOpenGLBufferAttach { internal static nint Value; }
     public static int CVOpenGLBufferAttach(void* arg_openGLBuffer, void* arg_cglContext, uint arg_face, int arg_level, int arg_screen) =>
-        ((delegate* unmanaged<void*, void*, uint, int, int, int>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferAttach.Value, Native.Library, "CVOpenGLBufferAttach"))(arg_openGLBuffer, arg_cglContext, arg_face, arg_level, arg_screen);
+        PommeAppKitDispatch.call_ptr_ptr_uint_int_int_int(ObjCRuntime.Export(ref Cache_CVOpenGLBufferAttach.Value, Native.Library, "CVOpenGLBufferAttach"), arg_openGLBuffer, arg_cglContext, arg_face, arg_level, arg_screen, "CVOpenGLBufferAttach");
     private static class Cache_CVOpenGLBufferPoolGetTypeID { internal static nint Value; }
     public static ulong CVOpenGLBufferPoolGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolGetTypeID.Value, Native.Library, "CVOpenGLBufferPoolGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolGetTypeID.Value, Native.Library, "CVOpenGLBufferPoolGetTypeID"), "CVOpenGLBufferPoolGetTypeID");
     private static class Cache_CVOpenGLBufferPoolRetain { internal static nint Value; }
     public static void* CVOpenGLBufferPoolRetain(void* arg_openGLBufferPool) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolRetain.Value, Native.Library, "CVOpenGLBufferPoolRetain"))(arg_openGLBufferPool);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolRetain.Value, Native.Library, "CVOpenGLBufferPoolRetain"), arg_openGLBufferPool, "CVOpenGLBufferPoolRetain");
     private static class Cache_CVOpenGLBufferPoolRelease { internal static nint Value; }
     public static void CVOpenGLBufferPoolRelease(void* arg_openGLBufferPool) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolRelease.Value, Native.Library, "CVOpenGLBufferPoolRelease"))(arg_openGLBufferPool);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolRelease.Value, Native.Library, "CVOpenGLBufferPoolRelease"), arg_openGLBufferPool, "CVOpenGLBufferPoolRelease");
     private static class Cache_CVOpenGLBufferPoolCreate { internal static nint Value; }
     public static int CVOpenGLBufferPoolCreate(void* arg_allocator, void* arg_poolAttributes, void* arg_openGLBufferAttributes, void** arg_poolOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolCreate.Value, Native.Library, "CVOpenGLBufferPoolCreate"))(arg_allocator, arg_poolAttributes, arg_openGLBufferAttributes, arg_poolOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolCreate.Value, Native.Library, "CVOpenGLBufferPoolCreate"), arg_allocator, arg_poolAttributes, arg_openGLBufferAttributes, arg_poolOut, "CVOpenGLBufferPoolCreate");
     private static class Cache_CVOpenGLBufferPoolGetAttributes { internal static nint Value; }
     public static void* CVOpenGLBufferPoolGetAttributes(void* arg_pool) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolGetAttributes.Value, Native.Library, "CVOpenGLBufferPoolGetAttributes"))(arg_pool);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolGetAttributes.Value, Native.Library, "CVOpenGLBufferPoolGetAttributes"), arg_pool, "CVOpenGLBufferPoolGetAttributes");
     private static class Cache_CVOpenGLBufferPoolGetOpenGLBufferAttributes { internal static nint Value; }
     public static void* CVOpenGLBufferPoolGetOpenGLBufferAttributes(void* arg_pool) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolGetOpenGLBufferAttributes.Value, Native.Library, "CVOpenGLBufferPoolGetOpenGLBufferAttributes"))(arg_pool);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolGetOpenGLBufferAttributes.Value, Native.Library, "CVOpenGLBufferPoolGetOpenGLBufferAttributes"), arg_pool, "CVOpenGLBufferPoolGetOpenGLBufferAttributes");
     private static class Cache_CVOpenGLBufferPoolCreateOpenGLBuffer { internal static nint Value; }
     public static int CVOpenGLBufferPoolCreateOpenGLBuffer(void* arg_allocator, void* arg_openGLBufferPool, void** arg_openGLBufferOut) =>
-        ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolCreateOpenGLBuffer.Value, Native.Library, "CVOpenGLBufferPoolCreateOpenGLBuffer"))(arg_allocator, arg_openGLBufferPool, arg_openGLBufferOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVOpenGLBufferPoolCreateOpenGLBuffer.Value, Native.Library, "CVOpenGLBufferPoolCreateOpenGLBuffer"), arg_allocator, arg_openGLBufferPool, arg_openGLBufferOut, "CVOpenGLBufferPoolCreateOpenGLBuffer");
     private static class Cache_CVOpenGLTextureGetTypeID { internal static nint Value; }
     public static ulong CVOpenGLTextureGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureGetTypeID.Value, Native.Library, "CVOpenGLTextureGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVOpenGLTextureGetTypeID.Value, Native.Library, "CVOpenGLTextureGetTypeID"), "CVOpenGLTextureGetTypeID");
     private static class Cache_CVOpenGLTextureRetain { internal static nint Value; }
     public static void* CVOpenGLTextureRetain(void* arg_texture) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureRetain.Value, Native.Library, "CVOpenGLTextureRetain"))(arg_texture);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVOpenGLTextureRetain.Value, Native.Library, "CVOpenGLTextureRetain"), arg_texture, "CVOpenGLTextureRetain");
     private static class Cache_CVOpenGLTextureRelease { internal static nint Value; }
     public static void CVOpenGLTextureRelease(void* arg_texture) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureRelease.Value, Native.Library, "CVOpenGLTextureRelease"))(arg_texture);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVOpenGLTextureRelease.Value, Native.Library, "CVOpenGLTextureRelease"), arg_texture, "CVOpenGLTextureRelease");
     private static class Cache_CVOpenGLTextureGetTarget { internal static nint Value; }
     public static uint CVOpenGLTextureGetTarget(void* arg_image) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureGetTarget.Value, Native.Library, "CVOpenGLTextureGetTarget"))(arg_image);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CVOpenGLTextureGetTarget.Value, Native.Library, "CVOpenGLTextureGetTarget"), arg_image, "CVOpenGLTextureGetTarget");
     private static class Cache_CVOpenGLTextureGetName { internal static nint Value; }
     public static uint CVOpenGLTextureGetName(void* arg_image) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureGetName.Value, Native.Library, "CVOpenGLTextureGetName"))(arg_image);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CVOpenGLTextureGetName.Value, Native.Library, "CVOpenGLTextureGetName"), arg_image, "CVOpenGLTextureGetName");
     private static class Cache_CVOpenGLTextureIsFlipped { internal static nint Value; }
     public static byte CVOpenGLTextureIsFlipped(void* arg_image) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureIsFlipped.Value, Native.Library, "CVOpenGLTextureIsFlipped"))(arg_image);
+        PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CVOpenGLTextureIsFlipped.Value, Native.Library, "CVOpenGLTextureIsFlipped"), arg_image, "CVOpenGLTextureIsFlipped");
     private static class Cache_CVOpenGLTextureGetCleanTexCoords { internal static nint Value; }
     public static void CVOpenGLTextureGetCleanTexCoords(void* arg_image, float* arg_lowerLeft, float* arg_lowerRight, float* arg_upperRight, float* arg_upperLeft) =>
-        ((delegate* unmanaged<void*, float*, float*, float*, float*, void>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureGetCleanTexCoords.Value, Native.Library, "CVOpenGLTextureGetCleanTexCoords"))(arg_image, arg_lowerLeft, arg_lowerRight, arg_upperRight, arg_upperLeft);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CVOpenGLTextureGetCleanTexCoords.Value, Native.Library, "CVOpenGLTextureGetCleanTexCoords"), arg_image, arg_lowerLeft, arg_lowerRight, arg_upperRight, arg_upperLeft, "CVOpenGLTextureGetCleanTexCoords");
     private static class Cache_CVOpenGLTextureCacheGetTypeID { internal static nint Value; }
     public static ulong CVOpenGLTextureCacheGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheGetTypeID.Value, Native.Library, "CVOpenGLTextureCacheGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheGetTypeID.Value, Native.Library, "CVOpenGLTextureCacheGetTypeID"), "CVOpenGLTextureCacheGetTypeID");
     private static class Cache_CVOpenGLTextureCacheRetain { internal static nint Value; }
     public static void* CVOpenGLTextureCacheRetain(void* arg_textureCache) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheRetain.Value, Native.Library, "CVOpenGLTextureCacheRetain"))(arg_textureCache);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheRetain.Value, Native.Library, "CVOpenGLTextureCacheRetain"), arg_textureCache, "CVOpenGLTextureCacheRetain");
     private static class Cache_CVOpenGLTextureCacheRelease { internal static nint Value; }
     public static void CVOpenGLTextureCacheRelease(void* arg_textureCache) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheRelease.Value, Native.Library, "CVOpenGLTextureCacheRelease"))(arg_textureCache);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheRelease.Value, Native.Library, "CVOpenGLTextureCacheRelease"), arg_textureCache, "CVOpenGLTextureCacheRelease");
     private static class Cache_CVOpenGLTextureCacheCreate { internal static nint Value; }
     public static int CVOpenGLTextureCacheCreate(void* arg_allocator, void* arg_cacheAttributes, void* arg_cglContext, void* arg_cglPixelFormat, void* arg_textureAttributes, void** arg_cacheOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheCreate.Value, Native.Library, "CVOpenGLTextureCacheCreate"))(arg_allocator, arg_cacheAttributes, arg_cglContext, arg_cglPixelFormat, arg_textureAttributes, arg_cacheOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheCreate.Value, Native.Library, "CVOpenGLTextureCacheCreate"), arg_allocator, arg_cacheAttributes, arg_cglContext, arg_cglPixelFormat, arg_textureAttributes, arg_cacheOut, "CVOpenGLTextureCacheCreate");
     private static class Cache_CVOpenGLTextureCacheCreateTextureFromImage { internal static nint Value; }
     public static int CVOpenGLTextureCacheCreateTextureFromImage(void* arg_allocator, void* arg_textureCache, void* arg_sourceImage, void* arg_attributes, void** arg_textureOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheCreateTextureFromImage.Value, Native.Library, "CVOpenGLTextureCacheCreateTextureFromImage"))(arg_allocator, arg_textureCache, arg_sourceImage, arg_attributes, arg_textureOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheCreateTextureFromImage.Value, Native.Library, "CVOpenGLTextureCacheCreateTextureFromImage"), arg_allocator, arg_textureCache, arg_sourceImage, arg_attributes, arg_textureOut, "CVOpenGLTextureCacheCreateTextureFromImage");
     private static class Cache_CVOpenGLTextureCacheFlush { internal static nint Value; }
     public static void CVOpenGLTextureCacheFlush(void* arg_textureCache, ulong arg_options) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheFlush.Value, Native.Library, "CVOpenGLTextureCacheFlush"))(arg_textureCache, arg_options);
+        PommeAppKitDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CVOpenGLTextureCacheFlush.Value, Native.Library, "CVOpenGLTextureCacheFlush"), arg_textureCache, arg_options, "CVOpenGLTextureCacheFlush");
     private static class Cache_CVMetalTextureGetTypeID { internal static nint Value; }
     public static ulong CVMetalTextureGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVMetalTextureGetTypeID.Value, Native.Library, "CVMetalTextureGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVMetalTextureGetTypeID.Value, Native.Library, "CVMetalTextureGetTypeID"), "CVMetalTextureGetTypeID");
     private static class Cache_CVMetalTextureGetTexture { internal static nint Value; }
     public static Metal.MTLTextureProtocol CVMetalTextureGetTexture(void* arg_image) =>
-        ((delegate* unmanaged<void*, Metal.MTLTextureProtocol>) ObjCRuntime.Export(ref Cache_CVMetalTextureGetTexture.Value, Native.Library, "CVMetalTextureGetTexture"))(arg_image);
+        new Metal.MTLTextureProtocol(PommeAppKitDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_CVMetalTextureGetTexture.Value, Native.Library, "CVMetalTextureGetTexture"), arg_image, "CVMetalTextureGetTexture"));
     private static class Cache_CVMetalTextureIsFlipped { internal static nint Value; }
     public static byte CVMetalTextureIsFlipped(void* arg_image) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CVMetalTextureIsFlipped.Value, Native.Library, "CVMetalTextureIsFlipped"))(arg_image);
+        PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CVMetalTextureIsFlipped.Value, Native.Library, "CVMetalTextureIsFlipped"), arg_image, "CVMetalTextureIsFlipped");
     private static class Cache_CVMetalTextureGetCleanTexCoords { internal static nint Value; }
     public static void CVMetalTextureGetCleanTexCoords(void* arg_image, float* arg_lowerLeft, float* arg_lowerRight, float* arg_upperRight, float* arg_upperLeft) =>
-        ((delegate* unmanaged<void*, float*, float*, float*, float*, void>) ObjCRuntime.Export(ref Cache_CVMetalTextureGetCleanTexCoords.Value, Native.Library, "CVMetalTextureGetCleanTexCoords"))(arg_image, arg_lowerLeft, arg_lowerRight, arg_upperRight, arg_upperLeft);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CVMetalTextureGetCleanTexCoords.Value, Native.Library, "CVMetalTextureGetCleanTexCoords"), arg_image, arg_lowerLeft, arg_lowerRight, arg_upperRight, arg_upperLeft, "CVMetalTextureGetCleanTexCoords");
     private static class Cache_CVMetalTextureCacheGetTypeID { internal static nint Value; }
     public static ulong CVMetalTextureCacheGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVMetalTextureCacheGetTypeID.Value, Native.Library, "CVMetalTextureCacheGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVMetalTextureCacheGetTypeID.Value, Native.Library, "CVMetalTextureCacheGetTypeID"), "CVMetalTextureCacheGetTypeID");
     private static class Cache_CVMetalTextureCacheCreate { internal static nint Value; }
     public static int CVMetalTextureCacheCreate(void* arg_allocator, void* arg_cacheAttributes, Metal.MTLDeviceProtocol arg_metalDevice, void* arg_textureAttributes, void** arg_cacheOut) =>
-        ((delegate* unmanaged<void*, void*, Metal.MTLDeviceProtocol, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVMetalTextureCacheCreate.Value, Native.Library, "CVMetalTextureCacheCreate"))(arg_allocator, arg_cacheAttributes, arg_metalDevice, arg_textureAttributes, arg_cacheOut);
+        PommeAppKitDispatch.call_ptr_ptr_nint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVMetalTextureCacheCreate.Value, Native.Library, "CVMetalTextureCacheCreate"), arg_allocator, arg_cacheAttributes, arg_metalDevice.Handle, arg_textureAttributes, arg_cacheOut, "CVMetalTextureCacheCreate");
     private static class Cache_CVMetalTextureCacheCreateTextureFromImage { internal static nint Value; }
     public static int CVMetalTextureCacheCreateTextureFromImage(void* arg_allocator, void* arg_textureCache, void* arg_sourceImage, void* arg_textureAttributes, Metal.MTLPixelFormat arg_pixelFormat, nuint arg_width, nuint arg_height, nuint arg_planeIndex, void** arg_textureOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, Metal.MTLPixelFormat, nuint, nuint, nuint, void**, int>) ObjCRuntime.Export(ref Cache_CVMetalTextureCacheCreateTextureFromImage.Value, Native.Library, "CVMetalTextureCacheCreateTextureFromImage"))(arg_allocator, arg_textureCache, arg_sourceImage, arg_textureAttributes, arg_pixelFormat, arg_width, arg_height, arg_planeIndex, arg_textureOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ulong_nuint_nuint_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CVMetalTextureCacheCreateTextureFromImage.Value, Native.Library, "CVMetalTextureCacheCreateTextureFromImage"), arg_allocator, arg_textureCache, arg_sourceImage, arg_textureAttributes, (ulong)arg_pixelFormat, arg_width, arg_height, arg_planeIndex, arg_textureOut, "CVMetalTextureCacheCreateTextureFromImage");
     private static class Cache_CVMetalTextureCacheFlush { internal static nint Value; }
     public static void CVMetalTextureCacheFlush(void* arg_textureCache, ulong arg_options) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CVMetalTextureCacheFlush.Value, Native.Library, "CVMetalTextureCacheFlush"))(arg_textureCache, arg_options);
+        PommeAppKitDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CVMetalTextureCacheFlush.Value, Native.Library, "CVMetalTextureCacheFlush"), arg_textureCache, arg_options, "CVMetalTextureCacheFlush");
     private static class Cache_CVMetalBufferGetTypeID { internal static nint Value; }
     public static ulong CVMetalBufferGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVMetalBufferGetTypeID.Value, Native.Library, "CVMetalBufferGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVMetalBufferGetTypeID.Value, Native.Library, "CVMetalBufferGetTypeID"), "CVMetalBufferGetTypeID");
     private static class Cache_CVMetalBufferGetBuffer { internal static nint Value; }
     public static Metal.MTLBufferProtocol CVMetalBufferGetBuffer(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, Metal.MTLBufferProtocol>) ObjCRuntime.Export(ref Cache_CVMetalBufferGetBuffer.Value, Native.Library, "CVMetalBufferGetBuffer"))(arg_buffer);
+        new Metal.MTLBufferProtocol(PommeAppKitDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_CVMetalBufferGetBuffer.Value, Native.Library, "CVMetalBufferGetBuffer"), arg_buffer, "CVMetalBufferGetBuffer"));
     private static class Cache_CVMetalBufferCacheGetTypeID { internal static nint Value; }
     public static ulong CVMetalBufferCacheGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CVMetalBufferCacheGetTypeID.Value, Native.Library, "CVMetalBufferCacheGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CVMetalBufferCacheGetTypeID.Value, Native.Library, "CVMetalBufferCacheGetTypeID"), "CVMetalBufferCacheGetTypeID");
     private static class Cache_CVMetalBufferCacheCreate { internal static nint Value; }
     public static int CVMetalBufferCacheCreate(void* arg_allocator, void* arg_cacheAttributes, Metal.MTLDeviceProtocol arg_metalDevice, void** arg_cacheOut) =>
-        ((delegate* unmanaged<void*, void*, Metal.MTLDeviceProtocol, void**, int>) ObjCRuntime.Export(ref Cache_CVMetalBufferCacheCreate.Value, Native.Library, "CVMetalBufferCacheCreate"))(arg_allocator, arg_cacheAttributes, arg_metalDevice, arg_cacheOut);
+        PommeAppKitDispatch.call_ptr_ptr_nint_ptr_int(ObjCRuntime.Export(ref Cache_CVMetalBufferCacheCreate.Value, Native.Library, "CVMetalBufferCacheCreate"), arg_allocator, arg_cacheAttributes, arg_metalDevice.Handle, arg_cacheOut, "CVMetalBufferCacheCreate");
     private static class Cache_CVMetalBufferCacheCreateBufferFromImage { internal static nint Value; }
     public static int CVMetalBufferCacheCreateBufferFromImage(void* arg_allocator, void* arg_bufferCache, void* arg_imageBuffer, void** arg_bufferOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CVMetalBufferCacheCreateBufferFromImage.Value, Native.Library, "CVMetalBufferCacheCreateBufferFromImage"))(arg_allocator, arg_bufferCache, arg_imageBuffer, arg_bufferOut);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CVMetalBufferCacheCreateBufferFromImage.Value, Native.Library, "CVMetalBufferCacheCreateBufferFromImage"), arg_allocator, arg_bufferCache, arg_imageBuffer, arg_bufferOut, "CVMetalBufferCacheCreateBufferFromImage");
     private static class Cache_CVMetalBufferCacheFlush { internal static nint Value; }
     public static void CVMetalBufferCacheFlush(void* arg_bufferCache, ulong arg_options) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CVMetalBufferCacheFlush.Value, Native.Library, "CVMetalBufferCacheFlush"))(arg_bufferCache, arg_options);
+        PommeAppKitDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CVMetalBufferCacheFlush.Value, Native.Library, "CVMetalBufferCacheFlush"), arg_bufferCache, arg_options, "CVMetalBufferCacheFlush");
     private static class Cache_CVPixelFormatDescriptionCreateWithPixelFormatType { internal static nint Value; }
     public static void* CVPixelFormatDescriptionCreateWithPixelFormatType(void* arg_allocator, uint arg_pixelFormat) =>
-        ((delegate* unmanaged<void*, uint, void*>) ObjCRuntime.Export(ref Cache_CVPixelFormatDescriptionCreateWithPixelFormatType.Value, Native.Library, "CVPixelFormatDescriptionCreateWithPixelFormatType"))(arg_allocator, arg_pixelFormat);
+        PommeAppKitDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CVPixelFormatDescriptionCreateWithPixelFormatType.Value, Native.Library, "CVPixelFormatDescriptionCreateWithPixelFormatType"), arg_allocator, arg_pixelFormat, "CVPixelFormatDescriptionCreateWithPixelFormatType");
     private static class Cache_CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes { internal static nint Value; }
     public static void* CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes(void* arg_allocator) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes.Value, Native.Library, "CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes"))(arg_allocator);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes.Value, Native.Library, "CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes"), arg_allocator, "CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes");
     private static class Cache_CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType { internal static nint Value; }
     public static void CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(void* arg_description, uint arg_pixelFormat) =>
-        ((delegate* unmanaged<void*, uint, void>) ObjCRuntime.Export(ref Cache_CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType.Value, Native.Library, "CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType"))(arg_description, arg_pixelFormat);
+        PommeAppKitDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType.Value, Native.Library, "CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType"), arg_description, arg_pixelFormat, "CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType");
     private static class Cache_CVPixelFormatTypeCopyFourCharCodeString { internal static nint Value; }
     public static void* CVPixelFormatTypeCopyFourCharCodeString(uint arg_pixelFormat) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CVPixelFormatTypeCopyFourCharCodeString.Value, Native.Library, "CVPixelFormatTypeCopyFourCharCodeString"))(arg_pixelFormat);
+        PommeAppKitDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CVPixelFormatTypeCopyFourCharCodeString.Value, Native.Library, "CVPixelFormatTypeCopyFourCharCodeString"), arg_pixelFormat, "CVPixelFormatTypeCopyFourCharCodeString");
     private static class Cache_CVIsCompressedPixelFormatAvailable { internal static nint Value; }
     public static byte CVIsCompressedPixelFormatAvailable(uint arg_pixelFormatType) =>
-        ((delegate* unmanaged<uint, byte>) ObjCRuntime.Export(ref Cache_CVIsCompressedPixelFormatAvailable.Value, Native.Library, "CVIsCompressedPixelFormatAvailable"))(arg_pixelFormatType);
+        PommeAppKitDispatch.call_uint_byte(ObjCRuntime.Export(ref Cache_CVIsCompressedPixelFormatAvailable.Value, Native.Library, "CVIsCompressedPixelFormatAvailable"), arg_pixelFormatType, "CVIsCompressedPixelFormatAvailable");
     private static class Cache_kCVZeroTime { internal static nint Value; }
     public static CoreVideo.CVTime kCVZeroTime => *(CoreVideo.CVTime*)ObjCRuntime.Export(ref Cache_kCVZeroTime.Value, Native.Library, "kCVZeroTime");
     private static class Cache_kCVIndefiniteTime { internal static nint Value; }

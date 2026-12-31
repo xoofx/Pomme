@@ -15,19 +15,19 @@ public static unsafe partial class ExtensionKit
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_MakeXPCConnectionWithError { internal static nint Value; }
         public Foundation.NSXPCConnection MakeXPCConnectionWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, Foundation.NSXPCConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeXPCConnectionWithError.Value, Native.Library, "makeXPCConnectionWithError:"u8), arg_error);
+            new Foundation.NSXPCConnection(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_MakeXPCConnectionWithError.Value, Native.Library, "makeXPCConnectionWithError:"u8), arg_error));
         private static class Cache_Delegate { internal static nint Value; }
         public ExtensionKit.EXHostViewControllerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, ExtensionKit.EXHostViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ExtensionKit.EXHostViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ExtensionKit.EXHostViewControllerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ExtensionKit.EXHostViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_PlaceholderView { internal static nint Value; }
         public AppKit.NSView PlaceholderView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlaceholderView.Value, Native.Library, "placeholderView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlaceholderView.Value, Native.Library, "placeholderView"u8)));
         private static class Cache_SetPlaceholderView { internal static nint Value; }
         public void SetPlaceholderView(AppKit.NSView arg_placeholderView) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlaceholderView.Value, Native.Library, "setPlaceholderView:"u8), arg_placeholderView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlaceholderView.Value, Native.Library, "setPlaceholderView:"u8), arg_placeholderView.Handle);
     }
     public readonly partial struct EXHostViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -40,12 +40,12 @@ public static unsafe partial class ExtensionKit
         public bool CanInvoke_HostViewControllerDidActivate() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HostViewControllerDidActivate.Value, Native.Library, "hostViewControllerDidActivate:"u8)));
         public void HostViewControllerDidActivate(ExtensionKit.EXHostViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, ExtensionKit.EXHostViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostViewControllerDidActivate.Value, Native.Library, "hostViewControllerDidActivate:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HostViewControllerDidActivate.Value, Native.Library, "hostViewControllerDidActivate:"u8), arg_viewController.Handle);
         private static class Cache_HostViewControllerWillDeactivateError { internal static nint Value; }
         public bool CanInvoke_HostViewControllerWillDeactivateError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HostViewControllerWillDeactivateError.Value, Native.Library, "hostViewControllerWillDeactivate:error:"u8)));
         public void HostViewControllerWillDeactivateError(ExtensionKit.EXHostViewController arg_viewController, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, ExtensionKit.EXHostViewController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostViewControllerWillDeactivateError.Value, Native.Library, "hostViewControllerWillDeactivate:error:"u8), arg_viewController, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HostViewControllerWillDeactivateError.Value, Native.Library, "hostViewControllerWillDeactivate:error:"u8), arg_viewController.Handle, arg_error.Handle);
     }
     public readonly partial struct EXAppExtensionBrowserViewController(nint handle) : ObjCRuntime.IObjCObject
     {

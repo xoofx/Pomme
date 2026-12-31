@@ -23,16 +23,16 @@ public static unsafe partial class GameController
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithRedGreenBlue { internal static nint Value; }
         public GCColor InitWithRedGreenBlue(float arg_red, float arg_green, float arg_blue) =>
-            ((delegate* unmanaged<nint, nint, float, float, float, GCColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRedGreenBlue.Value, Native.Library, "initWithRed:green:blue:"u8), arg_red, arg_green, arg_blue);
+            new GCColor(PommeFrameworksDispatch.msg_nint_nint_float_float_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRedGreenBlue.Value, Native.Library, "initWithRed:green:blue:"u8), arg_red, arg_green, arg_blue));
         private static class Cache_Red { internal static nint Value; }
         public float Red() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Red.Value, Native.Library, "red"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Red.Value, Native.Library, "red"u8));
         private static class Cache_Green { internal static nint Value; }
         public float Green() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Green.Value, Native.Library, "green"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Green.Value, Native.Library, "green"u8));
         private static class Cache_Blue { internal static nint Value; }
         public float Blue() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Blue.Value, Native.Library, "blue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Blue.Value, Native.Library, "blue"u8));
     }
     public readonly partial struct GCDeviceProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -43,19 +43,19 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlerQueue { internal static nint Value; }
         public ObjCRuntime.NSObject HandlerQueue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlerQueue.Value, Native.Library, "handlerQueue"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HandlerQueue.Value, Native.Library, "handlerQueue"u8)));
         private static class Cache_SetHandlerQueue { internal static nint Value; }
         public void SetHandlerQueue(ObjCRuntime.NSObject arg_handlerQueue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHandlerQueue.Value, Native.Library, "setHandlerQueue:"u8), arg_handlerQueue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHandlerQueue.Value, Native.Library, "setHandlerQueue:"u8), arg_handlerQueue.Handle);
         private static class Cache_VendorName { internal static nint Value; }
         public Foundation.NSString VendorName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VendorName.Value, Native.Library, "vendorName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VendorName.Value, Native.Library, "vendorName"u8)));
         private static class Cache_ProductCategory { internal static nint Value; }
         public Foundation.NSString ProductCategory() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductCategory.Value, Native.Library, "productCategory"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProductCategory.Value, Native.Library, "productCategory"u8)));
         private static class Cache_PhysicalInputProfile { internal static nint Value; }
         public GameController.GCPhysicalInputProfile PhysicalInputProfile() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhysicalInputProfile.Value, Native.Library, "physicalInputProfile"u8));
+            new GameController.GCPhysicalInputProfile(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PhysicalInputProfile.Value, Native.Library, "physicalInputProfile"u8)));
     }
     public readonly partial struct GCPhysicalInputProfile(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -66,64 +66,64 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ObjectForKeyedSubscript { internal static nint Value; }
         public GameController.GCControllerElement ObjectForKeyedSubscript(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameController.GCControllerElement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key);
+            new GameController.GCControllerElement(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key.Handle));
         private static class Cache_Capture { internal static nint Value; }
         public GCPhysicalInputProfile Capture() =>
-            ((delegate* unmanaged<nint, nint, GCPhysicalInputProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8));
+            new GCPhysicalInputProfile(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8)));
         private static class Cache_SetStateFromPhysicalInput { internal static nint Value; }
         public void SetStateFromPhysicalInput(GameController.GCPhysicalInputProfile arg_physicalInput) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputProfile, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStateFromPhysicalInput.Value, Native.Library, "setStateFromPhysicalInput:"u8), arg_physicalInput);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStateFromPhysicalInput.Value, Native.Library, "setStateFromPhysicalInput:"u8), arg_physicalInput.Handle);
         private static class Cache_MappedElementAliasForPhysicalInputName { internal static nint Value; }
         public Foundation.NSString MappedElementAliasForPhysicalInputName(Foundation.NSString arg_inputName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MappedElementAliasForPhysicalInputName.Value, Native.Library, "mappedElementAliasForPhysicalInputName:"u8), arg_inputName);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MappedElementAliasForPhysicalInputName.Value, Native.Library, "mappedElementAliasForPhysicalInputName:"u8), arg_inputName.Handle));
         private static class Cache_MappedPhysicalInputNamesForElementAlias { internal static nint Value; }
         public Foundation.NSSet MappedPhysicalInputNamesForElementAlias(Foundation.NSString arg_elementAlias) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MappedPhysicalInputNamesForElementAlias.Value, Native.Library, "mappedPhysicalInputNamesForElementAlias:"u8), arg_elementAlias);
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MappedPhysicalInputNamesForElementAlias.Value, Native.Library, "mappedPhysicalInputNamesForElementAlias:"u8), arg_elementAlias.Handle));
         private static class Cache_Device { internal static nint Value; }
         public GameController.GCDeviceProtocol Device() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new GameController.GCDeviceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_LastEventTimestamp { internal static nint Value; }
         public double LastEventTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastEventTimestamp.Value, Native.Library, "lastEventTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastEventTimestamp.Value, Native.Library, "lastEventTimestamp"u8));
         private static class Cache_HasRemappedElements { internal static nint Value; }
         public bool HasRemappedElements() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasRemappedElements.Value, Native.Library, "hasRemappedElements"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasRemappedElements.Value, Native.Library, "hasRemappedElements"u8));
         private static class Cache_ValueDidChangeHandler { internal static nint Value; }
         public nint ValueDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueDidChangeHandler.Value, Native.Library, "valueDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueDidChangeHandler.Value, Native.Library, "valueDidChangeHandler"u8));
         private static class Cache_SetValueDidChangeHandler { internal static nint Value; }
         public void SetValueDidChangeHandler(nint arg_valueDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueDidChangeHandler.Value, Native.Library, "setValueDidChangeHandler:"u8), arg_valueDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueDidChangeHandler.Value, Native.Library, "setValueDidChangeHandler:"u8), arg_valueDidChangeHandler);
         private static class Cache_Elements { internal static nint Value; }
         public Foundation.NSDictionary Elements() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Elements.Value, Native.Library, "elements"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Elements.Value, Native.Library, "elements"u8)));
         private static class Cache_Buttons { internal static nint Value; }
         public Foundation.NSDictionary Buttons() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Buttons.Value, Native.Library, "buttons"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Buttons.Value, Native.Library, "buttons"u8)));
         private static class Cache_Axes { internal static nint Value; }
         public Foundation.NSDictionary Axes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Axes.Value, Native.Library, "axes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Axes.Value, Native.Library, "axes"u8)));
         private static class Cache_Dpads { internal static nint Value; }
         public Foundation.NSDictionary Dpads() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dpads.Value, Native.Library, "dpads"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Dpads.Value, Native.Library, "dpads"u8)));
         private static class Cache_Touchpads { internal static nint Value; }
         public Foundation.NSDictionary Touchpads() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Touchpads.Value, Native.Library, "touchpads"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Touchpads.Value, Native.Library, "touchpads"u8)));
         private static class Cache_AllElements { internal static nint Value; }
         public Foundation.NSSet AllElements() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllElements.Value, Native.Library, "allElements"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllElements.Value, Native.Library, "allElements"u8)));
         private static class Cache_AllButtons { internal static nint Value; }
         public Foundation.NSSet AllButtons() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllButtons.Value, Native.Library, "allButtons"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllButtons.Value, Native.Library, "allButtons"u8)));
         private static class Cache_AllAxes { internal static nint Value; }
         public Foundation.NSSet AllAxes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllAxes.Value, Native.Library, "allAxes"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllAxes.Value, Native.Library, "allAxes"u8)));
         private static class Cache_AllDpads { internal static nint Value; }
         public Foundation.NSSet AllDpads() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllDpads.Value, Native.Library, "allDpads"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllDpads.Value, Native.Library, "allDpads"u8)));
         private static class Cache_AllTouchpads { internal static nint Value; }
         public Foundation.NSSet AllTouchpads() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllTouchpads.Value, Native.Library, "allTouchpads"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllTouchpads.Value, Native.Library, "allTouchpads"u8)));
     }
     public readonly partial struct GCControllerElement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -134,46 +134,46 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Collection { internal static nint Value; }
         public GameController.GCControllerElement Collection() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerElement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Collection.Value, Native.Library, "collection"u8));
+            new GameController.GCControllerElement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Collection.Value, Native.Library, "collection"u8)));
         private static class Cache_IsAnalog { internal static nint Value; }
         public bool IsAnalog() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
         private static class Cache_IsBoundToSystemGesture { internal static nint Value; }
         public bool IsBoundToSystemGesture() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsBoundToSystemGesture.Value, Native.Library, "isBoundToSystemGesture"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsBoundToSystemGesture.Value, Native.Library, "isBoundToSystemGesture"u8));
         private static class Cache_PreferredSystemGestureState { internal static nint Value; }
         public GameController.GCSystemGestureState PreferredSystemGestureState() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCSystemGestureState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredSystemGestureState.Value, Native.Library, "preferredSystemGestureState"u8));
+            (GameController.GCSystemGestureState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PreferredSystemGestureState.Value, Native.Library, "preferredSystemGestureState"u8));
         private static class Cache_SetPreferredSystemGestureState { internal static nint Value; }
         public void SetPreferredSystemGestureState(GameController.GCSystemGestureState arg_preferredSystemGestureState) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCSystemGestureState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredSystemGestureState.Value, Native.Library, "setPreferredSystemGestureState:"u8), arg_preferredSystemGestureState);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredSystemGestureState.Value, Native.Library, "setPreferredSystemGestureState:"u8), (long)arg_preferredSystemGestureState);
         private static class Cache_SfSymbolsName { internal static nint Value; }
         public Foundation.NSString SfSymbolsName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SfSymbolsName.Value, Native.Library, "sfSymbolsName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SfSymbolsName.Value, Native.Library, "sfSymbolsName"u8)));
         private static class Cache_SetSfSymbolsName { internal static nint Value; }
         public void SetSfSymbolsName(Foundation.NSString arg_sfSymbolsName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSfSymbolsName.Value, Native.Library, "setSfSymbolsName:"u8), arg_sfSymbolsName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSfSymbolsName.Value, Native.Library, "setSfSymbolsName:"u8), arg_sfSymbolsName.Handle);
         private static class Cache_LocalizedName { internal static nint Value; }
         public Foundation.NSString LocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));
         private static class Cache_SetLocalizedName { internal static nint Value; }
         public void SetLocalizedName(Foundation.NSString arg_localizedName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedName.Value, Native.Library, "setLocalizedName:"u8), arg_localizedName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedName.Value, Native.Library, "setLocalizedName:"u8), arg_localizedName.Handle);
         private static class Cache_UnmappedSfSymbolsName { internal static nint Value; }
         public Foundation.NSString UnmappedSfSymbolsName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnmappedSfSymbolsName.Value, Native.Library, "unmappedSfSymbolsName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnmappedSfSymbolsName.Value, Native.Library, "unmappedSfSymbolsName"u8)));
         private static class Cache_SetUnmappedSfSymbolsName { internal static nint Value; }
         public void SetUnmappedSfSymbolsName(Foundation.NSString arg_unmappedSfSymbolsName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUnmappedSfSymbolsName.Value, Native.Library, "setUnmappedSfSymbolsName:"u8), arg_unmappedSfSymbolsName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUnmappedSfSymbolsName.Value, Native.Library, "setUnmappedSfSymbolsName:"u8), arg_unmappedSfSymbolsName.Handle);
         private static class Cache_UnmappedLocalizedName { internal static nint Value; }
         public Foundation.NSString UnmappedLocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnmappedLocalizedName.Value, Native.Library, "unmappedLocalizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnmappedLocalizedName.Value, Native.Library, "unmappedLocalizedName"u8)));
         private static class Cache_SetUnmappedLocalizedName { internal static nint Value; }
         public void SetUnmappedLocalizedName(Foundation.NSString arg_unmappedLocalizedName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUnmappedLocalizedName.Value, Native.Library, "setUnmappedLocalizedName:"u8), arg_unmappedLocalizedName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUnmappedLocalizedName.Value, Native.Library, "setUnmappedLocalizedName:"u8), arg_unmappedLocalizedName.Handle);
         private static class Cache_Aliases { internal static nint Value; }
         public Foundation.NSSet Aliases() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Aliases.Value, Native.Library, "aliases"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Aliases.Value, Native.Library, "aliases"u8)));
     }
     public readonly partial struct GCControllerButtonInput(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -184,34 +184,34 @@ public static unsafe partial class GameController
         public GameController.GCControllerElement AsGCControllerElement => new(Handle);
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(float arg_value) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
         private static class Cache_ValueChangedHandler { internal static nint Value; }
         public nint ValueChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
         private static class Cache_SetValueChangedHandler { internal static nint Value; }
         public void SetValueChangedHandler(nint arg_valueChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
         private static class Cache_PressedChangedHandler { internal static nint Value; }
         public nint PressedChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PressedChangedHandler.Value, Native.Library, "pressedChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PressedChangedHandler.Value, Native.Library, "pressedChangedHandler"u8));
         private static class Cache_SetPressedChangedHandler { internal static nint Value; }
         public void SetPressedChangedHandler(nint arg_pressedChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPressedChangedHandler.Value, Native.Library, "setPressedChangedHandler:"u8), arg_pressedChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPressedChangedHandler.Value, Native.Library, "setPressedChangedHandler:"u8), arg_pressedChangedHandler);
         private static class Cache_TouchedChangedHandler { internal static nint Value; }
         public nint TouchedChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchedChangedHandler.Value, Native.Library, "touchedChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchedChangedHandler.Value, Native.Library, "touchedChangedHandler"u8));
         private static class Cache_SetTouchedChangedHandler { internal static nint Value; }
         public void SetTouchedChangedHandler(nint arg_touchedChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTouchedChangedHandler.Value, Native.Library, "setTouchedChangedHandler:"u8), arg_touchedChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTouchedChangedHandler.Value, Native.Library, "setTouchedChangedHandler:"u8), arg_touchedChangedHandler);
         private static class Cache_Value { internal static nint Value; }
         public float Value() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
         private static class Cache_IsPressed { internal static nint Value; }
         public bool IsPressed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPressed.Value, Native.Library, "isPressed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPressed.Value, Native.Library, "isPressed"u8));
         private static class Cache_IsTouched { internal static nint Value; }
         public bool IsTouched() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsTouched.Value, Native.Library, "isTouched"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsTouched.Value, Native.Library, "isTouched"u8));
     }
     public readonly partial struct GCControllerAxisInput(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -222,16 +222,16 @@ public static unsafe partial class GameController
         public GameController.GCControllerElement AsGCControllerElement => new(Handle);
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(float arg_value) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
         private static class Cache_ValueChangedHandler { internal static nint Value; }
         public nint ValueChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
         private static class Cache_SetValueChangedHandler { internal static nint Value; }
         public void SetValueChangedHandler(nint arg_valueChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
         private static class Cache_Value { internal static nint Value; }
         public float Value() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
     }
     public readonly partial struct GCControllerDirectionPad(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -242,31 +242,31 @@ public static unsafe partial class GameController
         public GameController.GCControllerElement AsGCControllerElement => new(Handle);
         private static class Cache_SetValueForXAxisYAxis { internal static nint Value; }
         public void SetValueForXAxisYAxis(float arg_xAxis, float arg_yAxis) =>
-            ((delegate* unmanaged<nint, nint, float, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForXAxisYAxis.Value, Native.Library, "setValueForXAxis:yAxis:"u8), arg_xAxis, arg_yAxis);
+            PommeFrameworksDispatch.msg_nint_nint_float_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForXAxisYAxis.Value, Native.Library, "setValueForXAxis:yAxis:"u8), arg_xAxis, arg_yAxis);
         private static class Cache_ValueChangedHandler { internal static nint Value; }
         public nint ValueChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
         private static class Cache_SetValueChangedHandler { internal static nint Value; }
         public void SetValueChangedHandler(nint arg_valueChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
         private static class Cache_XAxis { internal static nint Value; }
         public GameController.GCControllerAxisInput XAxis() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerAxisInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XAxis.Value, Native.Library, "xAxis"u8));
+            new GameController.GCControllerAxisInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_XAxis.Value, Native.Library, "xAxis"u8)));
         private static class Cache_YAxis { internal static nint Value; }
         public GameController.GCControllerAxisInput YAxis() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerAxisInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_YAxis.Value, Native.Library, "yAxis"u8));
+            new GameController.GCControllerAxisInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_YAxis.Value, Native.Library, "yAxis"u8)));
         private static class Cache_Up { internal static nint Value; }
         public GameController.GCControllerButtonInput Up() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Up.Value, Native.Library, "up"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Up.Value, Native.Library, "up"u8)));
         private static class Cache_Down { internal static nint Value; }
         public GameController.GCControllerButtonInput Down() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Down.Value, Native.Library, "down"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Down.Value, Native.Library, "down"u8)));
         private static class Cache_Left { internal static nint Value; }
         public GameController.GCControllerButtonInput Left() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Left.Value, Native.Library, "left"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Left.Value, Native.Library, "left"u8)));
         private static class Cache_Right { internal static nint Value; }
         public GameController.GCControllerButtonInput Right() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Right.Value, Native.Library, "right"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Right.Value, Native.Library, "right"u8)));
     }
     public readonly partial struct GCControllerTouchpad(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -277,40 +277,40 @@ public static unsafe partial class GameController
         public GameController.GCControllerElement AsGCControllerElement => new(Handle);
         private static class Cache_SetValueForXAxisYAxisTouchDownButtonValue { internal static nint Value; }
         public void SetValueForXAxisYAxisTouchDownButtonValue(float arg_xAxis, float arg_yAxis, bool arg_touchDown, float arg_buttonValue) =>
-            ((delegate* unmanaged<nint, nint, float, float, bool, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForXAxisYAxisTouchDownButtonValue.Value, Native.Library, "setValueForXAxis:yAxis:touchDown:buttonValue:"u8), arg_xAxis, arg_yAxis, arg_touchDown, arg_buttonValue);
+            PommeFrameworksDispatch.msg_nint_nint_float_float_bool_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForXAxisYAxisTouchDownButtonValue.Value, Native.Library, "setValueForXAxis:yAxis:touchDown:buttonValue:"u8), arg_xAxis, arg_yAxis, arg_touchDown, arg_buttonValue);
         private static class Cache_Button { internal static nint Value; }
         public GameController.GCControllerButtonInput Button() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Button.Value, Native.Library, "button"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Button.Value, Native.Library, "button"u8)));
         private static class Cache_TouchDown { internal static nint Value; }
         public nint TouchDown() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchDown.Value, Native.Library, "touchDown"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchDown.Value, Native.Library, "touchDown"u8));
         private static class Cache_SetTouchDown { internal static nint Value; }
         public void SetTouchDown(nint arg_touchDown) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTouchDown.Value, Native.Library, "setTouchDown:"u8), arg_touchDown);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTouchDown.Value, Native.Library, "setTouchDown:"u8), arg_touchDown);
         private static class Cache_TouchMoved { internal static nint Value; }
         public nint TouchMoved() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchMoved.Value, Native.Library, "touchMoved"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchMoved.Value, Native.Library, "touchMoved"u8));
         private static class Cache_SetTouchMoved { internal static nint Value; }
         public void SetTouchMoved(nint arg_touchMoved) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTouchMoved.Value, Native.Library, "setTouchMoved:"u8), arg_touchMoved);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTouchMoved.Value, Native.Library, "setTouchMoved:"u8), arg_touchMoved);
         private static class Cache_TouchUp { internal static nint Value; }
         public nint TouchUp() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchUp.Value, Native.Library, "touchUp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchUp.Value, Native.Library, "touchUp"u8));
         private static class Cache_SetTouchUp { internal static nint Value; }
         public void SetTouchUp(nint arg_touchUp) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTouchUp.Value, Native.Library, "setTouchUp:"u8), arg_touchUp);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTouchUp.Value, Native.Library, "setTouchUp:"u8), arg_touchUp);
         private static class Cache_TouchSurface { internal static nint Value; }
         public GameController.GCControllerDirectionPad TouchSurface() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchSurface.Value, Native.Library, "touchSurface"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchSurface.Value, Native.Library, "touchSurface"u8)));
         private static class Cache_TouchState { internal static nint Value; }
         public GameController.GCTouchState TouchState() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCTouchState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchState.Value, Native.Library, "touchState"u8));
+            (GameController.GCTouchState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TouchState.Value, Native.Library, "touchState"u8));
         private static class Cache_ReportsAbsoluteTouchSurfaceValues { internal static nint Value; }
         public bool ReportsAbsoluteTouchSurfaceValues() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportsAbsoluteTouchSurfaceValues.Value, Native.Library, "reportsAbsoluteTouchSurfaceValues"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ReportsAbsoluteTouchSurfaceValues.Value, Native.Library, "reportsAbsoluteTouchSurfaceValues"u8));
         private static class Cache_SetReportsAbsoluteTouchSurfaceValues { internal static nint Value; }
         public void SetReportsAbsoluteTouchSurfaceValues(bool arg_reportsAbsoluteTouchSurfaceValues) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReportsAbsoluteTouchSurfaceValues.Value, Native.Library, "setReportsAbsoluteTouchSurfaceValues:"u8), arg_reportsAbsoluteTouchSurfaceValues);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetReportsAbsoluteTouchSurfaceValues.Value, Native.Library, "setReportsAbsoluteTouchSurfaceValues:"u8), arg_reportsAbsoluteTouchSurfaceValues);
     }
     public readonly partial struct GCPhysicalInputElementNameProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -360,13 +360,13 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Aliases { internal static nint Value; }
         public Foundation.NSSet Aliases() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Aliases.Value, Native.Library, "aliases"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Aliases.Value, Native.Library, "aliases"u8)));
         private static class Cache_LocalizedName { internal static nint Value; }
         public Foundation.NSString LocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));
         private static class Cache_SfSymbolsName { internal static nint Value; }
         public Foundation.NSString SfSymbolsName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SfSymbolsName.Value, Native.Library, "sfSymbolsName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SfSymbolsName.Value, Native.Library, "sfSymbolsName"u8)));
     }
     public readonly partial struct GCPhysicalInputElementCollection(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -378,16 +378,16 @@ public static unsafe partial class GameController
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
         private static class Cache_ElementForAlias { internal static nint Value; }
         public ObjCRuntime.ObjCObject ElementForAlias(ObjCRuntime.ObjCObject arg_alias) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementForAlias.Value, Native.Library, "elementForAlias:"u8), arg_alias);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementForAlias.Value, Native.Library, "elementForAlias:"u8), arg_alias.Handle));
         private static class Cache_ObjectForKeyedSubscript { internal static nint Value; }
         public ObjCRuntime.ObjCObject ObjectForKeyedSubscript(ObjCRuntime.ObjCObject arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key.Handle));
         private static class Cache_ElementEnumerator { internal static nint Value; }
         public Foundation.NSEnumerator ElementEnumerator() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSEnumerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementEnumerator.Value, Native.Library, "elementEnumerator"u8));
+            new Foundation.NSEnumerator(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementEnumerator.Value, Native.Library, "elementEnumerator"u8)));
         private static class Cache_Count { internal static nint Value; }
         public nuint Count() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
     }
     public readonly partial struct GCLinearInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -398,31 +398,31 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ValueDidChangeHandler { internal static nint Value; }
         public nint ValueDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueDidChangeHandler.Value, Native.Library, "valueDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueDidChangeHandler.Value, Native.Library, "valueDidChangeHandler"u8));
         private static class Cache_SetValueDidChangeHandler { internal static nint Value; }
         public void SetValueDidChangeHandler(nint arg_valueDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueDidChangeHandler.Value, Native.Library, "setValueDidChangeHandler:"u8), arg_valueDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueDidChangeHandler.Value, Native.Library, "setValueDidChangeHandler:"u8), arg_valueDidChangeHandler);
         private static class Cache_Value { internal static nint Value; }
         public float Value() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
         private static class Cache_IsAnalog { internal static nint Value; }
         public bool IsAnalog() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
         private static class Cache_CanWrap { internal static nint Value; }
         public bool CanWrap() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanWrap.Value, Native.Library, "canWrap"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanWrap.Value, Native.Library, "canWrap"u8));
         private static class Cache_LastValueTimestamp { internal static nint Value; }
         public double LastValueTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastValueTimestamp.Value, Native.Library, "lastValueTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastValueTimestamp.Value, Native.Library, "lastValueTimestamp"u8));
         private static class Cache_LastValueLatency { internal static nint Value; }
         public double LastValueLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastValueLatency.Value, Native.Library, "lastValueLatency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastValueLatency.Value, Native.Library, "lastValueLatency"u8));
         private static class Cache_PhysicalExtents { internal static nint Value; }
         public GameController.GCPhysicalInputExtentsProtocol PhysicalExtents() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputExtentsProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhysicalExtents.Value, Native.Library, "physicalExtents"u8));
+            new GameController.GCPhysicalInputExtentsProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PhysicalExtents.Value, Native.Library, "physicalExtents"u8)));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSSet Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct GCPhysicalInputExtentsProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -433,13 +433,13 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ScaledValue { internal static nint Value; }
         public double ScaledValue() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScaledValue.Value, Native.Library, "scaledValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ScaledValue.Value, Native.Library, "scaledValue"u8));
         private static class Cache_MinimumValue { internal static nint Value; }
         public double MinimumValue() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumValue.Value, Native.Library, "minimumValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MinimumValue.Value, Native.Library, "minimumValue"u8));
         private static class Cache_MaximumValue { internal static nint Value; }
         public double MaximumValue() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumValue.Value, Native.Library, "maximumValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MaximumValue.Value, Native.Library, "maximumValue"u8));
     }
     public readonly partial struct GCPhysicalInputSourceProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -450,16 +450,16 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ElementAliases { internal static nint Value; }
         public Foundation.NSSet ElementAliases() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementAliases.Value, Native.Library, "elementAliases"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementAliases.Value, Native.Library, "elementAliases"u8)));
         private static class Cache_ElementLocalizedName { internal static nint Value; }
         public Foundation.NSString ElementLocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementLocalizedName.Value, Native.Library, "elementLocalizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementLocalizedName.Value, Native.Library, "elementLocalizedName"u8)));
         private static class Cache_SfSymbolsName { internal static nint Value; }
         public Foundation.NSString SfSymbolsName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SfSymbolsName.Value, Native.Library, "sfSymbolsName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SfSymbolsName.Value, Native.Library, "sfSymbolsName"u8)));
         private static class Cache_Direction { internal static nint Value; }
         public GameController.GCPhysicalInputSourceDirection Direction() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputSourceDirection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
+            (GameController.GCPhysicalInputSourceDirection)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
     }
     public readonly partial struct GCPressedStateInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -470,22 +470,22 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PressedDidChangeHandler { internal static nint Value; }
         public nint PressedDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PressedDidChangeHandler.Value, Native.Library, "pressedDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PressedDidChangeHandler.Value, Native.Library, "pressedDidChangeHandler"u8));
         private static class Cache_SetPressedDidChangeHandler { internal static nint Value; }
         public void SetPressedDidChangeHandler(nint arg_pressedDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPressedDidChangeHandler.Value, Native.Library, "setPressedDidChangeHandler:"u8), arg_pressedDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPressedDidChangeHandler.Value, Native.Library, "setPressedDidChangeHandler:"u8), arg_pressedDidChangeHandler);
         private static class Cache_IsPressed { internal static nint Value; }
         public bool IsPressed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPressed.Value, Native.Library, "isPressed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPressed.Value, Native.Library, "isPressed"u8));
         private static class Cache_LastPressedStateTimestamp { internal static nint Value; }
         public double LastPressedStateTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastPressedStateTimestamp.Value, Native.Library, "lastPressedStateTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastPressedStateTimestamp.Value, Native.Library, "lastPressedStateTimestamp"u8));
         private static class Cache_LastPressedStateLatency { internal static nint Value; }
         public double LastPressedStateLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastPressedStateLatency.Value, Native.Library, "lastPressedStateLatency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastPressedStateLatency.Value, Native.Library, "lastPressedStateLatency"u8));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSSet Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct GCTouchedStateInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -496,22 +496,22 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TouchedDidChangeHandler { internal static nint Value; }
         public nint TouchedDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchedDidChangeHandler.Value, Native.Library, "touchedDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchedDidChangeHandler.Value, Native.Library, "touchedDidChangeHandler"u8));
         private static class Cache_SetTouchedDidChangeHandler { internal static nint Value; }
         public void SetTouchedDidChangeHandler(nint arg_touchedDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTouchedDidChangeHandler.Value, Native.Library, "setTouchedDidChangeHandler:"u8), arg_touchedDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTouchedDidChangeHandler.Value, Native.Library, "setTouchedDidChangeHandler:"u8), arg_touchedDidChangeHandler);
         private static class Cache_IsTouched { internal static nint Value; }
         public bool IsTouched() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsTouched.Value, Native.Library, "isTouched"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsTouched.Value, Native.Library, "isTouched"u8));
         private static class Cache_LastTouchedStateTimestamp { internal static nint Value; }
         public double LastTouchedStateTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastTouchedStateTimestamp.Value, Native.Library, "lastTouchedStateTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastTouchedStateTimestamp.Value, Native.Library, "lastTouchedStateTimestamp"u8));
         private static class Cache_LastTouchedStateLatency { internal static nint Value; }
         public double LastTouchedStateLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastTouchedStateLatency.Value, Native.Library, "lastTouchedStateLatency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastTouchedStateLatency.Value, Native.Library, "lastTouchedStateLatency"u8));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSSet Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct GCButtonElementProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -522,13 +522,13 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_PressedInput { internal static nint Value; }
         public ObjCRuntime.ObjCObject PressedInput() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PressedInput.Value, Native.Library, "pressedInput"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PressedInput.Value, Native.Library, "pressedInput"u8)));
         private static class Cache_TouchedInput { internal static nint Value; }
         public GameController.GCTouchedStateInputProtocol TouchedInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCTouchedStateInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchedInput.Value, Native.Library, "touchedInput"u8));
+            new GameController.GCTouchedStateInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchedInput.Value, Native.Library, "touchedInput"u8)));
         private static class Cache_ForceInput { internal static nint Value; }
         public GameController.GCLinearInputProtocol ForceInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCLinearInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ForceInput.Value, Native.Library, "forceInput"u8));
+            new GameController.GCLinearInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ForceInput.Value, Native.Library, "forceInput"u8)));
     }
     public readonly partial struct GCAxisInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -539,28 +539,28 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ValueDidChangeHandler { internal static nint Value; }
         public nint ValueDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueDidChangeHandler.Value, Native.Library, "valueDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueDidChangeHandler.Value, Native.Library, "valueDidChangeHandler"u8));
         private static class Cache_SetValueDidChangeHandler { internal static nint Value; }
         public void SetValueDidChangeHandler(nint arg_valueDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueDidChangeHandler.Value, Native.Library, "setValueDidChangeHandler:"u8), arg_valueDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueDidChangeHandler.Value, Native.Library, "setValueDidChangeHandler:"u8), arg_valueDidChangeHandler);
         private static class Cache_Value { internal static nint Value; }
         public float Value() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
         private static class Cache_IsAnalog { internal static nint Value; }
         public bool IsAnalog() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
         private static class Cache_CanWrap { internal static nint Value; }
         public bool CanWrap() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanWrap.Value, Native.Library, "canWrap"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanWrap.Value, Native.Library, "canWrap"u8));
         private static class Cache_LastValueTimestamp { internal static nint Value; }
         public double LastValueTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastValueTimestamp.Value, Native.Library, "lastValueTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastValueTimestamp.Value, Native.Library, "lastValueTimestamp"u8));
         private static class Cache_LastValueLatency { internal static nint Value; }
         public double LastValueLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastValueLatency.Value, Native.Library, "lastValueLatency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastValueLatency.Value, Native.Library, "lastValueLatency"u8));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSSet Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct GCRelativeInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -571,25 +571,25 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeltaDidChangeHandler { internal static nint Value; }
         public nint DeltaDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeltaDidChangeHandler.Value, Native.Library, "deltaDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeltaDidChangeHandler.Value, Native.Library, "deltaDidChangeHandler"u8));
         private static class Cache_SetDeltaDidChangeHandler { internal static nint Value; }
         public void SetDeltaDidChangeHandler(nint arg_deltaDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDeltaDidChangeHandler.Value, Native.Library, "setDeltaDidChangeHandler:"u8), arg_deltaDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDeltaDidChangeHandler.Value, Native.Library, "setDeltaDidChangeHandler:"u8), arg_deltaDidChangeHandler);
         private static class Cache_Delta { internal static nint Value; }
         public float Delta() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delta.Value, Native.Library, "delta"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Delta.Value, Native.Library, "delta"u8));
         private static class Cache_IsAnalog { internal static nint Value; }
         public bool IsAnalog() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
         private static class Cache_LastDeltaTimestamp { internal static nint Value; }
         public double LastDeltaTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastDeltaTimestamp.Value, Native.Library, "lastDeltaTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastDeltaTimestamp.Value, Native.Library, "lastDeltaTimestamp"u8));
         private static class Cache_LastDeltaLatency { internal static nint Value; }
         public double LastDeltaLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastDeltaLatency.Value, Native.Library, "lastDeltaLatency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastDeltaLatency.Value, Native.Library, "lastDeltaLatency"u8));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSSet Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct GCAxisElementProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -600,10 +600,10 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_AbsoluteInput { internal static nint Value; }
         public GameController.GCAxisInputProtocol AbsoluteInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAxisInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AbsoluteInput.Value, Native.Library, "absoluteInput"u8));
+            new GameController.GCAxisInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AbsoluteInput.Value, Native.Library, "absoluteInput"u8)));
         private static class Cache_RelativeInput { internal static nint Value; }
         public GameController.GCRelativeInputProtocol RelativeInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCRelativeInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelativeInput.Value, Native.Library, "relativeInput"u8));
+            new GameController.GCRelativeInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RelativeInput.Value, Native.Library, "relativeInput"u8)));
     }
     public readonly partial struct GCSwitchPositionInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -614,31 +614,31 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PositionDidChangeHandler { internal static nint Value; }
         public nint PositionDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PositionDidChangeHandler.Value, Native.Library, "positionDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PositionDidChangeHandler.Value, Native.Library, "positionDidChangeHandler"u8));
         private static class Cache_SetPositionDidChangeHandler { internal static nint Value; }
         public void SetPositionDidChangeHandler(nint arg_positionDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPositionDidChangeHandler.Value, Native.Library, "setPositionDidChangeHandler:"u8), arg_positionDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPositionDidChangeHandler.Value, Native.Library, "setPositionDidChangeHandler:"u8), arg_positionDidChangeHandler);
         private static class Cache_Position { internal static nint Value; }
         public nint Position() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
         private static class Cache_PositionRange { internal static nint Value; }
         public Foundation.NSRange PositionRange() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PositionRange.Value, Native.Library, "positionRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_PositionRange.Value, Native.Library, "positionRange"u8));
         private static class Cache_IsSequential { internal static nint Value; }
         public bool IsSequential() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSequential.Value, Native.Library, "isSequential"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSequential.Value, Native.Library, "isSequential"u8));
         private static class Cache_CanWrap { internal static nint Value; }
         public bool CanWrap() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanWrap.Value, Native.Library, "canWrap"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanWrap.Value, Native.Library, "canWrap"u8));
         private static class Cache_LastPositionTimestamp { internal static nint Value; }
         public double LastPositionTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastPositionTimestamp.Value, Native.Library, "lastPositionTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastPositionTimestamp.Value, Native.Library, "lastPositionTimestamp"u8));
         private static class Cache_LastPositionLatency { internal static nint Value; }
         public double LastPositionLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastPositionLatency.Value, Native.Library, "lastPositionLatency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastPositionLatency.Value, Native.Library, "lastPositionLatency"u8));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSSet Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct GCSwitchElementProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -649,7 +649,7 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_PositionInput { internal static nint Value; }
         public GameController.GCSwitchPositionInputProtocol PositionInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCSwitchPositionInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PositionInput.Value, Native.Library, "positionInput"u8));
+            new GameController.GCSwitchPositionInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PositionInput.Value, Native.Library, "positionInput"u8)));
     }
     public readonly partial struct GCAxis2DInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -660,28 +660,28 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ValueDidChangeHandler { internal static nint Value; }
         public nint ValueDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueDidChangeHandler.Value, Native.Library, "valueDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueDidChangeHandler.Value, Native.Library, "valueDidChangeHandler"u8));
         private static class Cache_SetValueDidChangeHandler { internal static nint Value; }
         public void SetValueDidChangeHandler(nint arg_valueDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueDidChangeHandler.Value, Native.Library, "setValueDidChangeHandler:"u8), arg_valueDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueDidChangeHandler.Value, Native.Library, "setValueDidChangeHandler:"u8), arg_valueDidChangeHandler);
         private static class Cache_Value { internal static nint Value; }
         public GameController.GCPoint2 Value() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPoint2>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCPoint2(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
         private static class Cache_IsAnalog { internal static nint Value; }
         public bool IsAnalog() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAnalog.Value, Native.Library, "isAnalog"u8));
         private static class Cache_CanWrap { internal static nint Value; }
         public bool CanWrap() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanWrap.Value, Native.Library, "canWrap"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanWrap.Value, Native.Library, "canWrap"u8));
         private static class Cache_LastValueTimestamp { internal static nint Value; }
         public double LastValueTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastValueTimestamp.Value, Native.Library, "lastValueTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastValueTimestamp.Value, Native.Library, "lastValueTimestamp"u8));
         private static class Cache_LastValueLatency { internal static nint Value; }
         public double LastValueLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastValueLatency.Value, Native.Library, "lastValueLatency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastValueLatency.Value, Native.Library, "lastValueLatency"u8));
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSSet Sources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8)));
     }
     public readonly partial struct GCDirectionPadElementProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -692,25 +692,25 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_XyAxes { internal static nint Value; }
         public GameController.GCAxis2DInputProtocol XyAxes() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAxis2DInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XyAxes.Value, Native.Library, "xyAxes"u8));
+            new GameController.GCAxis2DInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_XyAxes.Value, Native.Library, "xyAxes"u8)));
         private static class Cache_XAxis { internal static nint Value; }
         public GameController.GCAxisInputProtocol XAxis() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAxisInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XAxis.Value, Native.Library, "xAxis"u8));
+            new GameController.GCAxisInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_XAxis.Value, Native.Library, "xAxis"u8)));
         private static class Cache_YAxis { internal static nint Value; }
         public GameController.GCAxisInputProtocol YAxis() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAxisInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_YAxis.Value, Native.Library, "yAxis"u8));
+            new GameController.GCAxisInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_YAxis.Value, Native.Library, "yAxis"u8)));
         private static class Cache_Up { internal static nint Value; }
         public ObjCRuntime.ObjCObject Up() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Up.Value, Native.Library, "up"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Up.Value, Native.Library, "up"u8)));
         private static class Cache_Down { internal static nint Value; }
         public ObjCRuntime.ObjCObject Down() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Down.Value, Native.Library, "down"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Down.Value, Native.Library, "down"u8)));
         private static class Cache_Left { internal static nint Value; }
         public ObjCRuntime.ObjCObject Left() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Left.Value, Native.Library, "left"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Left.Value, Native.Library, "left"u8)));
         private static class Cache_Right { internal static nint Value; }
         public ObjCRuntime.ObjCObject Right() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Right.Value, Native.Library, "right"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Right.Value, Native.Library, "right"u8)));
     }
     public readonly partial struct GCDevicePhysicalInputStateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -721,31 +721,31 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ObjectForKeyedSubscript { internal static nint Value; }
         public GameController.GCPhysicalInputElementProtocol ObjectForKeyedSubscript(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameController.GCPhysicalInputElementProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key);
+            new GameController.GCPhysicalInputElementProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key.Handle));
         private static class Cache_Device { internal static nint Value; }
         public GameController.GCDeviceProtocol Device() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new GameController.GCDeviceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_LastEventTimestamp { internal static nint Value; }
         public double LastEventTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastEventTimestamp.Value, Native.Library, "lastEventTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastEventTimestamp.Value, Native.Library, "lastEventTimestamp"u8));
         private static class Cache_LastEventLatency { internal static nint Value; }
         public double LastEventLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastEventLatency.Value, Native.Library, "lastEventLatency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LastEventLatency.Value, Native.Library, "lastEventLatency"u8));
         private static class Cache_Elements { internal static nint Value; }
         public GameController.GCPhysicalInputElementCollection Elements() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputElementCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Elements.Value, Native.Library, "elements"u8));
+            new GameController.GCPhysicalInputElementCollection(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Elements.Value, Native.Library, "elements"u8)));
         private static class Cache_Buttons { internal static nint Value; }
         public GameController.GCPhysicalInputElementCollection Buttons() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputElementCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Buttons.Value, Native.Library, "buttons"u8));
+            new GameController.GCPhysicalInputElementCollection(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Buttons.Value, Native.Library, "buttons"u8)));
         private static class Cache_Axes { internal static nint Value; }
         public GameController.GCPhysicalInputElementCollection Axes() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputElementCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Axes.Value, Native.Library, "axes"u8));
+            new GameController.GCPhysicalInputElementCollection(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Axes.Value, Native.Library, "axes"u8)));
         private static class Cache_Switches { internal static nint Value; }
         public GameController.GCPhysicalInputElementCollection Switches() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputElementCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Switches.Value, Native.Library, "switches"u8));
+            new GameController.GCPhysicalInputElementCollection(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Switches.Value, Native.Library, "switches"u8)));
         private static class Cache_Dpads { internal static nint Value; }
         public GameController.GCPhysicalInputElementCollection Dpads() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputElementCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dpads.Value, Native.Library, "dpads"u8));
+            new GameController.GCPhysicalInputElementCollection(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Dpads.Value, Native.Library, "dpads"u8)));
     }
     public readonly partial struct GCDevicePhysicalInputStateDiffProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -756,10 +756,10 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ChangeForElement { internal static nint Value; }
         public GameController.GCDevicePhysicalInputElementChange ChangeForElement(GameController.GCPhysicalInputElementProtocol arg_element) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputElementProtocol, GameController.GCDevicePhysicalInputElementChange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangeForElement.Value, Native.Library, "changeForElement:"u8), arg_element);
+            (GameController.GCDevicePhysicalInputElementChange)PommeFrameworksDispatch.msg_nint_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ChangeForElement.Value, Native.Library, "changeForElement:"u8), arg_element.Handle);
         private static class Cache_ChangedElements { internal static nint Value; }
         public Foundation.NSEnumerator ChangedElements() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSEnumerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangedElements.Value, Native.Library, "changedElements"u8));
+            new Foundation.NSEnumerator(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChangedElements.Value, Native.Library, "changedElements"u8)));
     }
     public readonly partial struct GCDevicePhysicalInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -770,37 +770,37 @@ public static unsafe partial class GameController
         public GameController.GCDevicePhysicalInputStateProtocol AsGCDevicePhysicalInputStateProtocol => new(Handle);
         private static class Cache_Capture { internal static nint Value; }
         public GameController.GCDevicePhysicalInputStateProtocol Capture() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDevicePhysicalInputStateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8));
+            new GameController.GCDevicePhysicalInputStateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8)));
         private static class Cache_NextInputState { internal static nint Value; }
         public ObjCRuntime.ObjCObject NextInputState() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextInputState.Value, Native.Library, "nextInputState"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextInputState.Value, Native.Library, "nextInputState"u8)));
         private static class Cache_Device { internal static nint Value; }
         public GameController.GCDeviceProtocol Device() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new GameController.GCDeviceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_Queue { internal static nint Value; }
         public ObjCRuntime.NSObject Queue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8)));
         private static class Cache_SetQueue { internal static nint Value; }
         public void SetQueue(ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetQueue.Value, Native.Library, "setQueue:"u8), arg_queue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetQueue.Value, Native.Library, "setQueue:"u8), arg_queue.Handle);
         private static class Cache_ElementValueDidChangeHandler { internal static nint Value; }
         public nint ElementValueDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementValueDidChangeHandler.Value, Native.Library, "elementValueDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementValueDidChangeHandler.Value, Native.Library, "elementValueDidChangeHandler"u8));
         private static class Cache_SetElementValueDidChangeHandler { internal static nint Value; }
         public void SetElementValueDidChangeHandler(nint arg_elementValueDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetElementValueDidChangeHandler.Value, Native.Library, "setElementValueDidChangeHandler:"u8), arg_elementValueDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetElementValueDidChangeHandler.Value, Native.Library, "setElementValueDidChangeHandler:"u8), arg_elementValueDidChangeHandler);
         private static class Cache_InputStateAvailableHandler { internal static nint Value; }
         public nint InputStateAvailableHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputStateAvailableHandler.Value, Native.Library, "inputStateAvailableHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputStateAvailableHandler.Value, Native.Library, "inputStateAvailableHandler"u8));
         private static class Cache_SetInputStateAvailableHandler { internal static nint Value; }
         public void SetInputStateAvailableHandler(nint arg_inputStateAvailableHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputStateAvailableHandler.Value, Native.Library, "setInputStateAvailableHandler:"u8), arg_inputStateAvailableHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputStateAvailableHandler.Value, Native.Library, "setInputStateAvailableHandler:"u8), arg_inputStateAvailableHandler);
         private static class Cache_InputStateQueueDepth { internal static nint Value; }
         public nint InputStateQueueDepth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputStateQueueDepth.Value, Native.Library, "inputStateQueueDepth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputStateQueueDepth.Value, Native.Library, "inputStateQueueDepth"u8));
         private static class Cache_SetInputStateQueueDepth { internal static nint Value; }
         public void SetInputStateQueueDepth(nint arg_inputStateQueueDepth) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputStateQueueDepth.Value, Native.Library, "setInputStateQueueDepth:"u8), arg_inputStateQueueDepth);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputStateQueueDepth.Value, Native.Library, "setInputStateQueueDepth:"u8), arg_inputStateQueueDepth);
     }
     public readonly partial struct GCDeviceLight(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -811,10 +811,10 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Color { internal static nint Value; }
         public GameController.GCColor Color() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+            new GameController.GCColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8)));
         private static class Cache_SetColor { internal static nint Value; }
         public void SetColor(GameController.GCColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color.Handle);
     }
     public readonly partial struct GCDeviceBattery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -825,10 +825,10 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BatteryLevel { internal static nint Value; }
         public float BatteryLevel() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BatteryLevel.Value, Native.Library, "batteryLevel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BatteryLevel.Value, Native.Library, "batteryLevel"u8));
         private static class Cache_BatteryState { internal static nint Value; }
         public GameController.GCDeviceBatteryState BatteryState() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceBatteryState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BatteryState.Value, Native.Library, "batteryState"u8));
+            (GameController.GCDeviceBatteryState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BatteryState.Value, Native.Library, "batteryState"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 4)]
     public partial struct GCDualSenseAdaptiveTriggerPositionalAmplitudes
@@ -853,34 +853,34 @@ public static unsafe partial class GameController
         public GameController.GCControllerButtonInput AsGCControllerButtonInput => new(Handle);
         private static class Cache_SetModeSlopeFeedbackWithStartPositionEndPositionStartStrengthEndStrength { internal static nint Value; }
         public void SetModeSlopeFeedbackWithStartPositionEndPositionStartStrengthEndStrength(float arg_startPosition, float arg_endPosition, float arg_startStrength, float arg_endStrength) =>
-            ((delegate* unmanaged<nint, nint, float, float, float, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeSlopeFeedbackWithStartPositionEndPositionStartStrengthEndStrength.Value, Native.Library, "setModeSlopeFeedbackWithStartPosition:endPosition:startStrength:endStrength:"u8), arg_startPosition, arg_endPosition, arg_startStrength, arg_endStrength);
+            PommeFrameworksDispatch.msg_nint_nint_float_float_float_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetModeSlopeFeedbackWithStartPositionEndPositionStartStrengthEndStrength.Value, Native.Library, "setModeSlopeFeedbackWithStartPosition:endPosition:startStrength:endStrength:"u8), arg_startPosition, arg_endPosition, arg_startStrength, arg_endStrength);
         private static class Cache_SetModeFeedbackWithStartPositionResistiveStrength { internal static nint Value; }
         public void SetModeFeedbackWithStartPositionResistiveStrength(float arg_startPosition, float arg_resistiveStrength) =>
-            ((delegate* unmanaged<nint, nint, float, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeFeedbackWithStartPositionResistiveStrength.Value, Native.Library, "setModeFeedbackWithStartPosition:resistiveStrength:"u8), arg_startPosition, arg_resistiveStrength);
+            PommeFrameworksDispatch.msg_nint_nint_float_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetModeFeedbackWithStartPositionResistiveStrength.Value, Native.Library, "setModeFeedbackWithStartPosition:resistiveStrength:"u8), arg_startPosition, arg_resistiveStrength);
         private static class Cache_SetModeFeedbackWithResistiveStrengths { internal static nint Value; }
         public void SetModeFeedbackWithResistiveStrengths(GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths arg_positionalResistiveStrengths) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeFeedbackWithResistiveStrengths.Value, Native.Library, "setModeFeedbackWithResistiveStrengths:"u8), arg_positionalResistiveStrengths);
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCDualSenseAdaptiveTriggerPositionalResistiveStrengths_void(Handle, ObjCRuntime.Selector(ref Cache_SetModeFeedbackWithResistiveStrengths.Value, Native.Library, "setModeFeedbackWithResistiveStrengths:"u8), arg_positionalResistiveStrengths);
         private static class Cache_SetModeWeaponWithStartPositionEndPositionResistiveStrength { internal static nint Value; }
         public void SetModeWeaponWithStartPositionEndPositionResistiveStrength(float arg_startPosition, float arg_endPosition, float arg_resistiveStrength) =>
-            ((delegate* unmanaged<nint, nint, float, float, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeWeaponWithStartPositionEndPositionResistiveStrength.Value, Native.Library, "setModeWeaponWithStartPosition:endPosition:resistiveStrength:"u8), arg_startPosition, arg_endPosition, arg_resistiveStrength);
+            PommeFrameworksDispatch.msg_nint_nint_float_float_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetModeWeaponWithStartPositionEndPositionResistiveStrength.Value, Native.Library, "setModeWeaponWithStartPosition:endPosition:resistiveStrength:"u8), arg_startPosition, arg_endPosition, arg_resistiveStrength);
         private static class Cache_SetModeVibrationWithStartPositionAmplitudeFrequency { internal static nint Value; }
         public void SetModeVibrationWithStartPositionAmplitudeFrequency(float arg_startPosition, float arg_amplitude, float arg_frequency) =>
-            ((delegate* unmanaged<nint, nint, float, float, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeVibrationWithStartPositionAmplitudeFrequency.Value, Native.Library, "setModeVibrationWithStartPosition:amplitude:frequency:"u8), arg_startPosition, arg_amplitude, arg_frequency);
+            PommeFrameworksDispatch.msg_nint_nint_float_float_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetModeVibrationWithStartPositionAmplitudeFrequency.Value, Native.Library, "setModeVibrationWithStartPosition:amplitude:frequency:"u8), arg_startPosition, arg_amplitude, arg_frequency);
         private static class Cache_SetModeVibrationWithAmplitudesFrequency { internal static nint Value; }
         public void SetModeVibrationWithAmplitudesFrequency(GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes arg_positionalAmplitudes, float arg_frequency) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeVibrationWithAmplitudesFrequency.Value, Native.Library, "setModeVibrationWithAmplitudes:frequency:"u8), arg_positionalAmplitudes, arg_frequency);
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCDualSenseAdaptiveTriggerPositionalAmplitudes_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetModeVibrationWithAmplitudesFrequency.Value, Native.Library, "setModeVibrationWithAmplitudes:frequency:"u8), arg_positionalAmplitudes, arg_frequency);
         private static class Cache_SetModeOff { internal static nint Value; }
         public void SetModeOff() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeOff.Value, Native.Library, "setModeOff"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetModeOff.Value, Native.Library, "setModeOff"u8));
         private static class Cache_Mode { internal static nint Value; }
         public GameController.GCDualSenseAdaptiveTriggerMode Mode() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDualSenseAdaptiveTriggerMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
+            (GameController.GCDualSenseAdaptiveTriggerMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
         private static class Cache_Status { internal static nint Value; }
         public GameController.GCDualSenseAdaptiveTriggerStatus Status() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDualSenseAdaptiveTriggerStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (GameController.GCDualSenseAdaptiveTriggerStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_ArmPosition { internal static nint Value; }
         public float ArmPosition() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArmPosition.Value, Native.Library, "armPosition"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ArmPosition.Value, Native.Library, "armPosition"u8));
     }
     public readonly partial struct GCDeviceCursor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -928,67 +928,67 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetGravity { internal static nint Value; }
         public void SetGravity(GameController.GCAcceleration arg_gravity) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAcceleration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGravity.Value, Native.Library, "setGravity:"u8), arg_gravity);
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCAcceleration_void(Handle, ObjCRuntime.Selector(ref Cache_SetGravity.Value, Native.Library, "setGravity:"u8), arg_gravity);
         private static class Cache_SetUserAcceleration { internal static nint Value; }
         public void SetUserAcceleration(GameController.GCAcceleration arg_userAcceleration) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAcceleration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserAcceleration.Value, Native.Library, "setUserAcceleration:"u8), arg_userAcceleration);
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCAcceleration_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserAcceleration.Value, Native.Library, "setUserAcceleration:"u8), arg_userAcceleration);
         private static class Cache_SetAcceleration { internal static nint Value; }
         public void SetAcceleration(GameController.GCAcceleration arg_acceleration) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAcceleration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAcceleration.Value, Native.Library, "setAcceleration:"u8), arg_acceleration);
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCAcceleration_void(Handle, ObjCRuntime.Selector(ref Cache_SetAcceleration.Value, Native.Library, "setAcceleration:"u8), arg_acceleration);
         private static class Cache_SetAttitude { internal static nint Value; }
         public void SetAttitude(GameController.GCQuaternion arg_attitude) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCQuaternion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttitude.Value, Native.Library, "setAttitude:"u8), arg_attitude);
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCQuaternion_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttitude.Value, Native.Library, "setAttitude:"u8), arg_attitude);
         private static class Cache_SetRotationRate { internal static nint Value; }
         public void SetRotationRate(GameController.GCRotationRate arg_rotationRate) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCRotationRate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRotationRate.Value, Native.Library, "setRotationRate:"u8), arg_rotationRate);
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCRotationRate_void(Handle, ObjCRuntime.Selector(ref Cache_SetRotationRate.Value, Native.Library, "setRotationRate:"u8), arg_rotationRate);
         private static class Cache_SetStateFromMotion { internal static nint Value; }
         public void SetStateFromMotion(GameController.GCMotion arg_motion) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCMotion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStateFromMotion.Value, Native.Library, "setStateFromMotion:"u8), arg_motion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStateFromMotion.Value, Native.Library, "setStateFromMotion:"u8), arg_motion.Handle);
         private static class Cache_Controller { internal static nint Value; }
         public GameController.GCController Controller() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8));
+            new GameController.GCController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8)));
         private static class Cache_ValueChangedHandler { internal static nint Value; }
         public nint ValueChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
         private static class Cache_SetValueChangedHandler { internal static nint Value; }
         public void SetValueChangedHandler(nint arg_valueChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
         private static class Cache_SensorsRequireManualActivation { internal static nint Value; }
         public bool SensorsRequireManualActivation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorsRequireManualActivation.Value, Native.Library, "sensorsRequireManualActivation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SensorsRequireManualActivation.Value, Native.Library, "sensorsRequireManualActivation"u8));
         private static class Cache_SensorsActive { internal static nint Value; }
         public bool SensorsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorsActive.Value, Native.Library, "sensorsActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SensorsActive.Value, Native.Library, "sensorsActive"u8));
         private static class Cache_SetSensorsActive { internal static nint Value; }
         public void SetSensorsActive(bool arg_sensorsActive) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSensorsActive.Value, Native.Library, "setSensorsActive:"u8), arg_sensorsActive);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSensorsActive.Value, Native.Library, "setSensorsActive:"u8), arg_sensorsActive);
         private static class Cache_HasGravityAndUserAcceleration { internal static nint Value; }
         public bool HasGravityAndUserAcceleration() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasGravityAndUserAcceleration.Value, Native.Library, "hasGravityAndUserAcceleration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasGravityAndUserAcceleration.Value, Native.Library, "hasGravityAndUserAcceleration"u8));
         private static class Cache_Gravity { internal static nint Value; }
         public GameController.GCAcceleration Gravity() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAcceleration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gravity.Value, Native.Library, "gravity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCAcceleration(Handle, ObjCRuntime.Selector(ref Cache_Gravity.Value, Native.Library, "gravity"u8));
         private static class Cache_UserAcceleration { internal static nint Value; }
         public GameController.GCAcceleration UserAcceleration() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAcceleration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserAcceleration.Value, Native.Library, "userAcceleration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCAcceleration(Handle, ObjCRuntime.Selector(ref Cache_UserAcceleration.Value, Native.Library, "userAcceleration"u8));
         private static class Cache_Acceleration { internal static nint Value; }
         public GameController.GCAcceleration Acceleration() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCAcceleration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Acceleration.Value, Native.Library, "acceleration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCAcceleration(Handle, ObjCRuntime.Selector(ref Cache_Acceleration.Value, Native.Library, "acceleration"u8));
         private static class Cache_HasAttitudeAndRotationRate { internal static nint Value; }
         public bool HasAttitudeAndRotationRate() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasAttitudeAndRotationRate.Value, Native.Library, "hasAttitudeAndRotationRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasAttitudeAndRotationRate.Value, Native.Library, "hasAttitudeAndRotationRate"u8));
         private static class Cache_HasAttitude { internal static nint Value; }
         public bool HasAttitude() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasAttitude.Value, Native.Library, "hasAttitude"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasAttitude.Value, Native.Library, "hasAttitude"u8));
         private static class Cache_HasRotationRate { internal static nint Value; }
         public bool HasRotationRate() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasRotationRate.Value, Native.Library, "hasRotationRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasRotationRate.Value, Native.Library, "hasRotationRate"u8));
         private static class Cache_Attitude { internal static nint Value; }
         public GameController.GCQuaternion Attitude() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCQuaternion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attitude.Value, Native.Library, "attitude"u8));
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCQuaternion(Handle, ObjCRuntime.Selector(ref Cache_Attitude.Value, Native.Library, "attitude"u8));
         private static class Cache_RotationRate { internal static nint Value; }
         public GameController.GCRotationRate RotationRate() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCRotationRate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotationRate.Value, Native.Library, "rotationRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCRotationRate(Handle, ObjCRuntime.Selector(ref Cache_RotationRate.Value, Native.Library, "rotationRate"u8));
     }
     public readonly partial struct GCController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1000,79 +1000,79 @@ public static unsafe partial class GameController
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_Controllers { internal static nint Value; }
         public static Foundation.NSArray Controllers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Controllers.Value, Native.Library, "controllers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Controllers.Value, Native.Library, "controllers"u8)));
         private static class Cache_SupportsHIDDevice { internal static nint Value; }
         public static bool SupportsHIDDevice(void* arg_device) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsHIDDevice.Value, Native.Library, "supportsHIDDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsHIDDevice.Value, Native.Library, "supportsHIDDevice:"u8), arg_device);
         private static class Cache_Current { internal static nint Value; }
         public static GameController.GCController Current() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Current.Value, Native.Library, "current"u8));
+            new GameController.GCController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Current.Value, Native.Library, "current"u8)));
         private static class Cache_ControllerPausedHandler { internal static nint Value; }
         public nint ControllerPausedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerPausedHandler.Value, Native.Library, "controllerPausedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ControllerPausedHandler.Value, Native.Library, "controllerPausedHandler"u8));
         private static class Cache_SetControllerPausedHandler { internal static nint Value; }
         public void SetControllerPausedHandler(nint arg_controllerPausedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetControllerPausedHandler.Value, Native.Library, "setControllerPausedHandler:"u8), arg_controllerPausedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetControllerPausedHandler.Value, Native.Library, "setControllerPausedHandler:"u8), arg_controllerPausedHandler);
         private static class Cache_ShouldMonitorBackgroundEvents { internal static nint Value; }
         public static bool ShouldMonitorBackgroundEvents() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShouldMonitorBackgroundEvents.Value, Native.Library, "shouldMonitorBackgroundEvents"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShouldMonitorBackgroundEvents.Value, Native.Library, "shouldMonitorBackgroundEvents"u8));
         private static class Cache_SetShouldMonitorBackgroundEvents { internal static nint Value; }
         public static void SetShouldMonitorBackgroundEvents(bool arg_shouldMonitorBackgroundEvents) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetShouldMonitorBackgroundEvents.Value, Native.Library, "setShouldMonitorBackgroundEvents:"u8), arg_shouldMonitorBackgroundEvents);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetShouldMonitorBackgroundEvents.Value, Native.Library, "setShouldMonitorBackgroundEvents:"u8), arg_shouldMonitorBackgroundEvents);
         private static class Cache_IsAttachedToDevice { internal static nint Value; }
         public bool IsAttachedToDevice() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAttachedToDevice.Value, Native.Library, "isAttachedToDevice"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAttachedToDevice.Value, Native.Library, "isAttachedToDevice"u8));
         private static class Cache_PlayerIndex { internal static nint Value; }
         public GameController.GCControllerPlayerIndex PlayerIndex() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerPlayerIndex>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerIndex.Value, Native.Library, "playerIndex"u8));
+            (GameController.GCControllerPlayerIndex)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PlayerIndex.Value, Native.Library, "playerIndex"u8));
         private static class Cache_SetPlayerIndex { internal static nint Value; }
         public void SetPlayerIndex(GameController.GCControllerPlayerIndex arg_playerIndex) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerPlayerIndex, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerIndex.Value, Native.Library, "setPlayerIndex:"u8), arg_playerIndex);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerIndex.Value, Native.Library, "setPlayerIndex:"u8), (long)arg_playerIndex);
         private static class Cache_Input { internal static nint Value; }
         public GameController.GCControllerLiveInput Input() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerLiveInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Input.Value, Native.Library, "input"u8));
+            new GameController.GCControllerLiveInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Input.Value, Native.Library, "input"u8)));
         private static class Cache_Battery { internal static nint Value; }
         public GameController.GCDeviceBattery Battery() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceBattery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Battery.Value, Native.Library, "battery"u8));
+            new GameController.GCDeviceBattery(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Battery.Value, Native.Library, "battery"u8)));
         private static class Cache_PhysicalInputProfile { internal static nint Value; }
         public GameController.GCPhysicalInputProfile PhysicalInputProfile() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPhysicalInputProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhysicalInputProfile.Value, Native.Library, "physicalInputProfile"u8));
+            new GameController.GCPhysicalInputProfile(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PhysicalInputProfile.Value, Native.Library, "physicalInputProfile"u8)));
         private static class Cache_Gamepad { internal static nint Value; }
         public GameController.GCGamepad Gamepad() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCGamepad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gamepad.Value, Native.Library, "gamepad"u8));
+            new GameController.GCGamepad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Gamepad.Value, Native.Library, "gamepad"u8)));
         private static class Cache_MicroGamepad { internal static nint Value; }
         public GameController.GCMicroGamepad MicroGamepad() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCMicroGamepad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MicroGamepad.Value, Native.Library, "microGamepad"u8));
+            new GameController.GCMicroGamepad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MicroGamepad.Value, Native.Library, "microGamepad"u8)));
         private static class Cache_ExtendedGamepad { internal static nint Value; }
         public GameController.GCExtendedGamepad ExtendedGamepad() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCExtendedGamepad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtendedGamepad.Value, Native.Library, "extendedGamepad"u8));
+            new GameController.GCExtendedGamepad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExtendedGamepad.Value, Native.Library, "extendedGamepad"u8)));
         private static class Cache_Motion { internal static nint Value; }
         public GameController.GCMotion Motion() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCMotion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Motion.Value, Native.Library, "motion"u8));
+            new GameController.GCMotion(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Motion.Value, Native.Library, "motion"u8)));
         private static class Cache_Light { internal static nint Value; }
         public GameController.GCDeviceLight Light() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceLight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Light.Value, Native.Library, "light"u8));
+            new GameController.GCDeviceLight(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Light.Value, Native.Library, "light"u8)));
         private static class Cache_Haptics { internal static nint Value; }
         public GameController.GCDeviceHaptics Haptics() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceHaptics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Haptics.Value, Native.Library, "haptics"u8));
+            new GameController.GCDeviceHaptics(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Haptics.Value, Native.Library, "haptics"u8)));
         private static class Cache_Capture { internal static nint Value; }
         public GameController.GCController Capture() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8));
+            new GameController.GCController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8)));
         private static class Cache_ControllerWithMicroGamepad { internal static nint Value; }
         public static GameController.GCController ControllerWithMicroGamepad() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ControllerWithMicroGamepad.Value, Native.Library, "controllerWithMicroGamepad"u8));
+            new GameController.GCController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ControllerWithMicroGamepad.Value, Native.Library, "controllerWithMicroGamepad"u8)));
         private static class Cache_ControllerWithExtendedGamepad { internal static nint Value; }
         public static GameController.GCController ControllerWithExtendedGamepad() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ControllerWithExtendedGamepad.Value, Native.Library, "controllerWithExtendedGamepad"u8));
+            new GameController.GCController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ControllerWithExtendedGamepad.Value, Native.Library, "controllerWithExtendedGamepad"u8)));
         private static class Cache_IsSnapshot { internal static nint Value; }
         public bool IsSnapshot() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSnapshot.Value, Native.Library, "isSnapshot"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSnapshot.Value, Native.Library, "isSnapshot"u8));
         private static class Cache_StartWirelessControllerDiscoveryWithCompletionHandler { internal static nint Value; }
         public static void StartWirelessControllerDiscoveryWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartWirelessControllerDiscoveryWithCompletionHandler.Value, Native.Library, "startWirelessControllerDiscoveryWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartWirelessControllerDiscoveryWithCompletionHandler.Value, Native.Library, "startWirelessControllerDiscoveryWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_StopWirelessControllerDiscovery { internal static nint Value; }
         public static void StopWirelessControllerDiscovery() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StopWirelessControllerDiscovery.Value, Native.Library, "stopWirelessControllerDiscovery"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StopWirelessControllerDiscovery.Value, Native.Library, "stopWirelessControllerDiscovery"u8));
     }
     public readonly partial struct GCControllerLiveInput(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1084,13 +1084,13 @@ public static unsafe partial class GameController
         public GameController.GCDevicePhysicalInputProtocol AsGCDevicePhysicalInputProtocol => new(Handle);
         private static class Cache_Capture { internal static nint Value; }
         public GameController.GCControllerInputState Capture() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerInputState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8));
+            new GameController.GCControllerInputState(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8)));
         private static class Cache_NextInputState { internal static nint Value; }
         public GameController.GCControllerInputState NextInputState() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerInputState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextInputState.Value, Native.Library, "nextInputState"u8));
+            new GameController.GCControllerInputState(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextInputState.Value, Native.Library, "nextInputState"u8)));
         private static class Cache_UnmappedInput { internal static nint Value; }
         public GameController.GCControllerLiveInput UnmappedInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerLiveInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnmappedInput.Value, Native.Library, "unmappedInput"u8));
+            new GameController.GCControllerLiveInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnmappedInput.Value, Native.Library, "unmappedInput"u8)));
     }
     public readonly partial struct GCControllerInputState(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1110,37 +1110,37 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_SaveSnapshot { internal static nint Value; }
         public GameController.GCGamepadSnapshot SaveSnapshot() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveSnapshot.Value, Native.Library, "saveSnapshot"u8));
+            new GameController.GCGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SaveSnapshot.Value, Native.Library, "saveSnapshot"u8)));
         private static class Cache_Controller { internal static nint Value; }
         public GameController.GCController Controller() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8));
+            new GameController.GCController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8)));
         private static class Cache_ValueChangedHandler { internal static nint Value; }
         public nint ValueChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
         private static class Cache_SetValueChangedHandler { internal static nint Value; }
         public void SetValueChangedHandler(nint arg_valueChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
         private static class Cache_Dpad { internal static nint Value; }
         public GameController.GCControllerDirectionPad Dpad() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dpad.Value, Native.Library, "dpad"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Dpad.Value, Native.Library, "dpad"u8)));
         private static class Cache_ButtonA { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonA() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonA.Value, Native.Library, "buttonA"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonA.Value, Native.Library, "buttonA"u8)));
         private static class Cache_ButtonB { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonB() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonB.Value, Native.Library, "buttonB"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonB.Value, Native.Library, "buttonB"u8)));
         private static class Cache_ButtonX { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonX() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonX.Value, Native.Library, "buttonX"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonX.Value, Native.Library, "buttonX"u8)));
         private static class Cache_ButtonY { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonY() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonY.Value, Native.Library, "buttonY"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonY.Value, Native.Library, "buttonY"u8)));
         private static class Cache_LeftShoulder { internal static nint Value; }
         public GameController.GCControllerButtonInput LeftShoulder() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftShoulder.Value, Native.Library, "leftShoulder"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftShoulder.Value, Native.Library, "leftShoulder"u8)));
         private static class Cache_RightShoulder { internal static nint Value; }
         public GameController.GCControllerButtonInput RightShoulder() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightShoulder.Value, Native.Library, "rightShoulder"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightShoulder.Value, Native.Library, "rightShoulder"u8)));
     }
     public readonly partial struct GCGamepadSnapshot(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1151,16 +1151,16 @@ public static unsafe partial class GameController
         public GameController.GCGamepad AsGCGamepad => new(Handle);
         private static class Cache_InitWithSnapshotData { internal static nint Value; }
         public GCGamepadSnapshot InitWithSnapshotData(Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, GCGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotData.Value, Native.Library, "initWithSnapshotData:"u8), arg_data);
+            new GCGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotData.Value, Native.Library, "initWithSnapshotData:"u8), arg_data.Handle));
         private static class Cache_InitWithControllerSnapshotData { internal static nint Value; }
         public GCGamepadSnapshot InitWithControllerSnapshotData(GameController.GCController arg_controller, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController, Foundation.NSData, GCGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithControllerSnapshotData.Value, Native.Library, "initWithController:snapshotData:"u8), arg_controller, arg_data);
+            new GCGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithControllerSnapshotData.Value, Native.Library, "initWithController:snapshotData:"u8), arg_controller.Handle, arg_data.Handle));
         private static class Cache_SnapshotData { internal static nint Value; }
         public Foundation.NSData SnapshotData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SnapshotData.Value, Native.Library, "snapshotData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SnapshotData.Value, Native.Library, "snapshotData"u8)));
         private static class Cache_SetSnapshotData { internal static nint Value; }
         public void SetSnapshotData(Foundation.NSData arg_snapshotData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSnapshotData.Value, Native.Library, "setSnapshotData:"u8), arg_snapshotData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSnapshotData.Value, Native.Library, "setSnapshotData:"u8), arg_snapshotData.Handle);
     }
     public readonly partial struct GCMicroGamepad(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1171,43 +1171,43 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_SaveSnapshot { internal static nint Value; }
         public GameController.GCMicroGamepadSnapshot SaveSnapshot() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCMicroGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveSnapshot.Value, Native.Library, "saveSnapshot"u8));
+            new GameController.GCMicroGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SaveSnapshot.Value, Native.Library, "saveSnapshot"u8)));
         private static class Cache_SetStateFromMicroGamepad { internal static nint Value; }
         public void SetStateFromMicroGamepad(GameController.GCMicroGamepad arg_microGamepad) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCMicroGamepad, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStateFromMicroGamepad.Value, Native.Library, "setStateFromMicroGamepad:"u8), arg_microGamepad);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStateFromMicroGamepad.Value, Native.Library, "setStateFromMicroGamepad:"u8), arg_microGamepad.Handle);
         private static class Cache_Controller { internal static nint Value; }
         public GameController.GCController Controller() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8));
+            new GameController.GCController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8)));
         private static class Cache_ValueChangedHandler { internal static nint Value; }
         public nint ValueChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
         private static class Cache_SetValueChangedHandler { internal static nint Value; }
         public void SetValueChangedHandler(nint arg_valueChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
         private static class Cache_Dpad { internal static nint Value; }
         public GameController.GCControllerDirectionPad Dpad() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dpad.Value, Native.Library, "dpad"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Dpad.Value, Native.Library, "dpad"u8)));
         private static class Cache_ButtonA { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonA() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonA.Value, Native.Library, "buttonA"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonA.Value, Native.Library, "buttonA"u8)));
         private static class Cache_ButtonX { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonX() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonX.Value, Native.Library, "buttonX"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonX.Value, Native.Library, "buttonX"u8)));
         private static class Cache_ButtonMenu { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonMenu() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonMenu.Value, Native.Library, "buttonMenu"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonMenu.Value, Native.Library, "buttonMenu"u8)));
         private static class Cache_ReportsAbsoluteDpadValues { internal static nint Value; }
         public bool ReportsAbsoluteDpadValues() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportsAbsoluteDpadValues.Value, Native.Library, "reportsAbsoluteDpadValues"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ReportsAbsoluteDpadValues.Value, Native.Library, "reportsAbsoluteDpadValues"u8));
         private static class Cache_SetReportsAbsoluteDpadValues { internal static nint Value; }
         public void SetReportsAbsoluteDpadValues(bool arg_reportsAbsoluteDpadValues) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReportsAbsoluteDpadValues.Value, Native.Library, "setReportsAbsoluteDpadValues:"u8), arg_reportsAbsoluteDpadValues);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetReportsAbsoluteDpadValues.Value, Native.Library, "setReportsAbsoluteDpadValues:"u8), arg_reportsAbsoluteDpadValues);
         private static class Cache_AllowsRotation { internal static nint Value; }
         public bool AllowsRotation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsRotation.Value, Native.Library, "allowsRotation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsRotation.Value, Native.Library, "allowsRotation"u8));
         private static class Cache_SetAllowsRotation { internal static nint Value; }
         public void SetAllowsRotation(bool arg_allowsRotation) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsRotation.Value, Native.Library, "setAllowsRotation:"u8), arg_allowsRotation);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsRotation.Value, Native.Library, "setAllowsRotation:"u8), arg_allowsRotation);
     }
     public readonly partial struct GCMicroGamepadSnapshot(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1218,16 +1218,16 @@ public static unsafe partial class GameController
         public GameController.GCMicroGamepad AsGCMicroGamepad => new(Handle);
         private static class Cache_InitWithSnapshotData { internal static nint Value; }
         public GCMicroGamepadSnapshot InitWithSnapshotData(Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, GCMicroGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotData.Value, Native.Library, "initWithSnapshotData:"u8), arg_data);
+            new GCMicroGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotData.Value, Native.Library, "initWithSnapshotData:"u8), arg_data.Handle));
         private static class Cache_InitWithControllerSnapshotData { internal static nint Value; }
         public GCMicroGamepadSnapshot InitWithControllerSnapshotData(GameController.GCController arg_controller, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController, Foundation.NSData, GCMicroGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithControllerSnapshotData.Value, Native.Library, "initWithController:snapshotData:"u8), arg_controller, arg_data);
+            new GCMicroGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithControllerSnapshotData.Value, Native.Library, "initWithController:snapshotData:"u8), arg_controller.Handle, arg_data.Handle));
         private static class Cache_SnapshotData { internal static nint Value; }
         public Foundation.NSData SnapshotData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SnapshotData.Value, Native.Library, "snapshotData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SnapshotData.Value, Native.Library, "snapshotData"u8)));
         private static class Cache_SetSnapshotData { internal static nint Value; }
         public void SetSnapshotData(Foundation.NSData arg_snapshotData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSnapshotData.Value, Native.Library, "setSnapshotData:"u8), arg_snapshotData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSnapshotData.Value, Native.Library, "setSnapshotData:"u8), arg_snapshotData.Handle);
     }
     public readonly partial struct GCExtendedGamepad(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1238,67 +1238,67 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_SaveSnapshot { internal static nint Value; }
         public GameController.GCExtendedGamepadSnapshot SaveSnapshot() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCExtendedGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveSnapshot.Value, Native.Library, "saveSnapshot"u8));
+            new GameController.GCExtendedGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SaveSnapshot.Value, Native.Library, "saveSnapshot"u8)));
         private static class Cache_SetStateFromExtendedGamepad { internal static nint Value; }
         public void SetStateFromExtendedGamepad(GameController.GCExtendedGamepad arg_extendedGamepad) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCExtendedGamepad, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStateFromExtendedGamepad.Value, Native.Library, "setStateFromExtendedGamepad:"u8), arg_extendedGamepad);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStateFromExtendedGamepad.Value, Native.Library, "setStateFromExtendedGamepad:"u8), arg_extendedGamepad.Handle);
         private static class Cache_Controller { internal static nint Value; }
         public GameController.GCController Controller() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8));
+            new GameController.GCController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8)));
         private static class Cache_ValueChangedHandler { internal static nint Value; }
         public nint ValueChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueChangedHandler.Value, Native.Library, "valueChangedHandler"u8));
         private static class Cache_SetValueChangedHandler { internal static nint Value; }
         public void SetValueChangedHandler(nint arg_valueChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueChangedHandler.Value, Native.Library, "setValueChangedHandler:"u8), arg_valueChangedHandler);
         private static class Cache_Dpad { internal static nint Value; }
         public GameController.GCControllerDirectionPad Dpad() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dpad.Value, Native.Library, "dpad"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Dpad.Value, Native.Library, "dpad"u8)));
         private static class Cache_ButtonA { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonA() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonA.Value, Native.Library, "buttonA"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonA.Value, Native.Library, "buttonA"u8)));
         private static class Cache_ButtonB { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonB() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonB.Value, Native.Library, "buttonB"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonB.Value, Native.Library, "buttonB"u8)));
         private static class Cache_ButtonX { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonX() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonX.Value, Native.Library, "buttonX"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonX.Value, Native.Library, "buttonX"u8)));
         private static class Cache_ButtonY { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonY() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonY.Value, Native.Library, "buttonY"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonY.Value, Native.Library, "buttonY"u8)));
         private static class Cache_ButtonMenu { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonMenu() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonMenu.Value, Native.Library, "buttonMenu"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonMenu.Value, Native.Library, "buttonMenu"u8)));
         private static class Cache_ButtonOptions { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonOptions() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonOptions.Value, Native.Library, "buttonOptions"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonOptions.Value, Native.Library, "buttonOptions"u8)));
         private static class Cache_ButtonHome { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonHome() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonHome.Value, Native.Library, "buttonHome"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonHome.Value, Native.Library, "buttonHome"u8)));
         private static class Cache_LeftThumbstick { internal static nint Value; }
         public GameController.GCControllerDirectionPad LeftThumbstick() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftThumbstick.Value, Native.Library, "leftThumbstick"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftThumbstick.Value, Native.Library, "leftThumbstick"u8)));
         private static class Cache_RightThumbstick { internal static nint Value; }
         public GameController.GCControllerDirectionPad RightThumbstick() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightThumbstick.Value, Native.Library, "rightThumbstick"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightThumbstick.Value, Native.Library, "rightThumbstick"u8)));
         private static class Cache_LeftShoulder { internal static nint Value; }
         public GameController.GCControllerButtonInput LeftShoulder() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftShoulder.Value, Native.Library, "leftShoulder"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftShoulder.Value, Native.Library, "leftShoulder"u8)));
         private static class Cache_RightShoulder { internal static nint Value; }
         public GameController.GCControllerButtonInput RightShoulder() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightShoulder.Value, Native.Library, "rightShoulder"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightShoulder.Value, Native.Library, "rightShoulder"u8)));
         private static class Cache_LeftTrigger { internal static nint Value; }
         public GameController.GCControllerButtonInput LeftTrigger() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftTrigger.Value, Native.Library, "leftTrigger"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftTrigger.Value, Native.Library, "leftTrigger"u8)));
         private static class Cache_RightTrigger { internal static nint Value; }
         public GameController.GCControllerButtonInput RightTrigger() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightTrigger.Value, Native.Library, "rightTrigger"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightTrigger.Value, Native.Library, "rightTrigger"u8)));
         private static class Cache_LeftThumbstickButton { internal static nint Value; }
         public GameController.GCControllerButtonInput LeftThumbstickButton() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftThumbstickButton.Value, Native.Library, "leftThumbstickButton"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftThumbstickButton.Value, Native.Library, "leftThumbstickButton"u8)));
         private static class Cache_RightThumbstickButton { internal static nint Value; }
         public GameController.GCControllerButtonInput RightThumbstickButton() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightThumbstickButton.Value, Native.Library, "rightThumbstickButton"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightThumbstickButton.Value, Native.Library, "rightThumbstickButton"u8)));
     }
     public readonly partial struct GCExtendedGamepadSnapshot(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1309,16 +1309,16 @@ public static unsafe partial class GameController
         public GameController.GCExtendedGamepad AsGCExtendedGamepad => new(Handle);
         private static class Cache_InitWithSnapshotData { internal static nint Value; }
         public GCExtendedGamepadSnapshot InitWithSnapshotData(Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, GCExtendedGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotData.Value, Native.Library, "initWithSnapshotData:"u8), arg_data);
+            new GCExtendedGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotData.Value, Native.Library, "initWithSnapshotData:"u8), arg_data.Handle));
         private static class Cache_InitWithControllerSnapshotData { internal static nint Value; }
         public GCExtendedGamepadSnapshot InitWithControllerSnapshotData(GameController.GCController arg_controller, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCController, Foundation.NSData, GCExtendedGamepadSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithControllerSnapshotData.Value, Native.Library, "initWithController:snapshotData:"u8), arg_controller, arg_data);
+            new GCExtendedGamepadSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithControllerSnapshotData.Value, Native.Library, "initWithController:snapshotData:"u8), arg_controller.Handle, arg_data.Handle));
         private static class Cache_SnapshotData { internal static nint Value; }
         public Foundation.NSData SnapshotData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SnapshotData.Value, Native.Library, "snapshotData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SnapshotData.Value, Native.Library, "snapshotData"u8)));
         private static class Cache_SetSnapshotData { internal static nint Value; }
         public void SetSnapshotData(Foundation.NSData arg_snapshotData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSnapshotData.Value, Native.Library, "setSnapshotData:"u8), arg_snapshotData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSnapshotData.Value, Native.Library, "setSnapshotData:"u8), arg_snapshotData.Handle);
     }
     public readonly partial struct GCDeviceHaptics(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1329,10 +1329,10 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CreateEngineWithLocality { internal static nint Value; }
         public GameController.CHHapticEngine CreateEngineWithLocality(Foundation.NSString arg_locality) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameController.CHHapticEngine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateEngineWithLocality.Value, Native.Library, "createEngineWithLocality:"u8), arg_locality);
+            new GameController.CHHapticEngine(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateEngineWithLocality.Value, Native.Library, "createEngineWithLocality:"u8), arg_locality.Handle));
         private static class Cache_SupportedLocalities { internal static nint Value; }
         public Foundation.NSSet SupportedLocalities() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedLocalities.Value, Native.Library, "supportedLocalities"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SupportedLocalities.Value, Native.Library, "supportedLocalities"u8)));
     }
     public readonly partial struct CHHapticEngine(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1407,16 +1407,16 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_ButtonForKeyCode { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonForKeyCode(long arg_code) =>
-            ((delegate* unmanaged<nint, nint, long, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonForKeyCode.Value, Native.Library, "buttonForKeyCode:"u8), arg_code);
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonForKeyCode.Value, Native.Library, "buttonForKeyCode:"u8), arg_code));
         private static class Cache_KeyChangedHandler { internal static nint Value; }
         public nint KeyChangedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KeyChangedHandler.Value, Native.Library, "keyChangedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KeyChangedHandler.Value, Native.Library, "keyChangedHandler"u8));
         private static class Cache_SetKeyChangedHandler { internal static nint Value; }
         public void SetKeyChangedHandler(nint arg_keyChangedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKeyChangedHandler.Value, Native.Library, "setKeyChangedHandler:"u8), arg_keyChangedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyChangedHandler.Value, Native.Library, "setKeyChangedHandler:"u8), arg_keyChangedHandler);
         private static class Cache_IsAnyKeyPressed { internal static nint Value; }
         public bool IsAnyKeyPressed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAnyKeyPressed.Value, Native.Library, "isAnyKeyPressed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAnyKeyPressed.Value, Native.Library, "isAnyKeyPressed"u8));
     }
     public readonly partial struct GCMouseInput(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1427,25 +1427,25 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_MouseMovedHandler { internal static nint Value; }
         public nint MouseMovedHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MouseMovedHandler.Value, Native.Library, "mouseMovedHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MouseMovedHandler.Value, Native.Library, "mouseMovedHandler"u8));
         private static class Cache_SetMouseMovedHandler { internal static nint Value; }
         public void SetMouseMovedHandler(nint arg_mouseMovedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMouseMovedHandler.Value, Native.Library, "setMouseMovedHandler:"u8), arg_mouseMovedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMouseMovedHandler.Value, Native.Library, "setMouseMovedHandler:"u8), arg_mouseMovedHandler);
         private static class Cache_Scroll { internal static nint Value; }
         public GameController.GCDeviceCursor Scroll() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceCursor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scroll.Value, Native.Library, "scroll"u8));
+            new GameController.GCDeviceCursor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Scroll.Value, Native.Library, "scroll"u8)));
         private static class Cache_LeftButton { internal static nint Value; }
         public GameController.GCControllerButtonInput LeftButton() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftButton.Value, Native.Library, "leftButton"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftButton.Value, Native.Library, "leftButton"u8)));
         private static class Cache_RightButton { internal static nint Value; }
         public GameController.GCControllerButtonInput RightButton() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightButton.Value, Native.Library, "rightButton"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightButton.Value, Native.Library, "rightButton"u8)));
         private static class Cache_MiddleButton { internal static nint Value; }
         public GameController.GCControllerButtonInput MiddleButton() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MiddleButton.Value, Native.Library, "middleButton"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MiddleButton.Value, Native.Library, "middleButton"u8)));
         private static class Cache_AuxiliaryButtons { internal static nint Value; }
         public Foundation.NSArray AuxiliaryButtons() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuxiliaryButtons.Value, Native.Library, "auxiliaryButtons"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AuxiliaryButtons.Value, Native.Library, "auxiliaryButtons"u8)));
     }
     public readonly partial struct GCXboxGamepad(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1456,19 +1456,19 @@ public static unsafe partial class GameController
         public GameController.GCExtendedGamepad AsGCExtendedGamepad => new(Handle);
         private static class Cache_PaddleButton1 { internal static nint Value; }
         public GameController.GCControllerButtonInput PaddleButton1() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaddleButton1.Value, Native.Library, "paddleButton1"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PaddleButton1.Value, Native.Library, "paddleButton1"u8)));
         private static class Cache_PaddleButton2 { internal static nint Value; }
         public GameController.GCControllerButtonInput PaddleButton2() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaddleButton2.Value, Native.Library, "paddleButton2"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PaddleButton2.Value, Native.Library, "paddleButton2"u8)));
         private static class Cache_PaddleButton3 { internal static nint Value; }
         public GameController.GCControllerButtonInput PaddleButton3() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaddleButton3.Value, Native.Library, "paddleButton3"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PaddleButton3.Value, Native.Library, "paddleButton3"u8)));
         private static class Cache_PaddleButton4 { internal static nint Value; }
         public GameController.GCControllerButtonInput PaddleButton4() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaddleButton4.Value, Native.Library, "paddleButton4"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PaddleButton4.Value, Native.Library, "paddleButton4"u8)));
         private static class Cache_ButtonShare { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonShare() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonShare.Value, Native.Library, "buttonShare"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ButtonShare.Value, Native.Library, "buttonShare"u8)));
     }
     public readonly partial struct GCDualShockGamepad(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1479,13 +1479,13 @@ public static unsafe partial class GameController
         public GameController.GCExtendedGamepad AsGCExtendedGamepad => new(Handle);
         private static class Cache_TouchpadButton { internal static nint Value; }
         public GameController.GCControllerButtonInput TouchpadButton() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchpadButton.Value, Native.Library, "touchpadButton"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchpadButton.Value, Native.Library, "touchpadButton"u8)));
         private static class Cache_TouchpadPrimary { internal static nint Value; }
         public GameController.GCControllerDirectionPad TouchpadPrimary() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchpadPrimary.Value, Native.Library, "touchpadPrimary"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchpadPrimary.Value, Native.Library, "touchpadPrimary"u8)));
         private static class Cache_TouchpadSecondary { internal static nint Value; }
         public GameController.GCControllerDirectionPad TouchpadSecondary() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchpadSecondary.Value, Native.Library, "touchpadSecondary"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchpadSecondary.Value, Native.Library, "touchpadSecondary"u8)));
     }
     public readonly partial struct GCDualSenseGamepad(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1496,19 +1496,19 @@ public static unsafe partial class GameController
         public GameController.GCExtendedGamepad AsGCExtendedGamepad => new(Handle);
         private static class Cache_TouchpadButton { internal static nint Value; }
         public GameController.GCControllerButtonInput TouchpadButton() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerButtonInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchpadButton.Value, Native.Library, "touchpadButton"u8));
+            new GameController.GCControllerButtonInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchpadButton.Value, Native.Library, "touchpadButton"u8)));
         private static class Cache_TouchpadPrimary { internal static nint Value; }
         public GameController.GCControllerDirectionPad TouchpadPrimary() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchpadPrimary.Value, Native.Library, "touchpadPrimary"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchpadPrimary.Value, Native.Library, "touchpadPrimary"u8)));
         private static class Cache_TouchpadSecondary { internal static nint Value; }
         public GameController.GCControllerDirectionPad TouchpadSecondary() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCControllerDirectionPad>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchpadSecondary.Value, Native.Library, "touchpadSecondary"u8));
+            new GameController.GCControllerDirectionPad(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TouchpadSecondary.Value, Native.Library, "touchpadSecondary"u8)));
         private static class Cache_LeftTrigger { internal static nint Value; }
         public GameController.GCDualSenseAdaptiveTrigger LeftTrigger() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDualSenseAdaptiveTrigger>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeftTrigger.Value, Native.Library, "leftTrigger"u8));
+            new GameController.GCDualSenseAdaptiveTrigger(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeftTrigger.Value, Native.Library, "leftTrigger"u8)));
         private static class Cache_RightTrigger { internal static nint Value; }
         public GameController.GCDualSenseAdaptiveTrigger RightTrigger() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDualSenseAdaptiveTrigger>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightTrigger.Value, Native.Library, "rightTrigger"u8));
+            new GameController.GCDualSenseAdaptiveTrigger(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RightTrigger.Value, Native.Library, "rightTrigger"u8)));
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 1)]
     public partial struct GCMicroGamepadSnapshotData
@@ -1548,13 +1548,13 @@ public static unsafe partial class GameController
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_Input { internal static nint Value; }
         public GameController.GCDevicePhysicalInputProtocol Input() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDevicePhysicalInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Input.Value, Native.Library, "input"u8));
+            new GameController.GCDevicePhysicalInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Input.Value, Native.Library, "input"u8)));
         private static class Cache_Haptics { internal static nint Value; }
         public GameController.GCDeviceHaptics Haptics() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCDeviceHaptics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Haptics.Value, Native.Library, "haptics"u8));
+            new GameController.GCDeviceHaptics(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Haptics.Value, Native.Library, "haptics"u8)));
         private static class Cache_Styli { internal static nint Value; }
         public static Foundation.NSArray Styli() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Styli.Value, Native.Library, "styli"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Styli.Value, Native.Library, "styli"u8)));
     }
     public readonly partial struct GCKeyboard(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1566,10 +1566,10 @@ public static unsafe partial class GameController
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_KeyboardInput { internal static nint Value; }
         public GameController.GCKeyboardInput KeyboardInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCKeyboardInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KeyboardInput.Value, Native.Library, "keyboardInput"u8));
+            new GameController.GCKeyboardInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KeyboardInput.Value, Native.Library, "keyboardInput"u8)));
         private static class Cache_CoalescedKeyboard { internal static nint Value; }
         public static GameController.GCKeyboard CoalescedKeyboard() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCKeyboard>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CoalescedKeyboard.Value, Native.Library, "coalescedKeyboard"u8));
+            new GameController.GCKeyboard(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CoalescedKeyboard.Value, Native.Library, "coalescedKeyboard"u8)));
     }
     public readonly partial struct GCMouse(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1581,13 +1581,13 @@ public static unsafe partial class GameController
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_Mice { internal static nint Value; }
         public static Foundation.NSArray Mice() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Mice.Value, Native.Library, "mice"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Mice.Value, Native.Library, "mice"u8)));
         private static class Cache_MouseInput { internal static nint Value; }
         public GameController.GCMouseInput MouseInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCMouseInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MouseInput.Value, Native.Library, "mouseInput"u8));
+            new GameController.GCMouseInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MouseInput.Value, Native.Library, "mouseInput"u8)));
         private static class Cache_Current { internal static nint Value; }
         public static GameController.GCMouse Current() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCMouse>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Current.Value, Native.Library, "current"u8));
+            new GameController.GCMouse(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Current.Value, Native.Library, "current"u8)));
     }
     public readonly partial struct GCRacingWheel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1599,25 +1599,25 @@ public static unsafe partial class GameController
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_AcquireDeviceWithError { internal static nint Value; }
         public bool AcquireDeviceWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcquireDeviceWithError.Value, Native.Library, "acquireDeviceWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AcquireDeviceWithError.Value, Native.Library, "acquireDeviceWithError:"u8), arg_error);
         private static class Cache_RelinquishDevice { internal static nint Value; }
         public void RelinquishDevice() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelinquishDevice.Value, Native.Library, "relinquishDevice"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RelinquishDevice.Value, Native.Library, "relinquishDevice"u8));
         private static class Cache_Capture { internal static nint Value; }
         public GameController.GCRacingWheel Capture() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCRacingWheel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8));
+            new GameController.GCRacingWheel(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8)));
         private static class Cache_ConnectedRacingWheels { internal static nint Value; }
         public static Foundation.NSSet ConnectedRacingWheels() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConnectedRacingWheels.Value, Native.Library, "connectedRacingWheels"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConnectedRacingWheels.Value, Native.Library, "connectedRacingWheels"u8)));
         private static class Cache_IsAcquired { internal static nint Value; }
         public bool IsAcquired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAcquired.Value, Native.Library, "isAcquired"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAcquired.Value, Native.Library, "isAcquired"u8));
         private static class Cache_WheelInput { internal static nint Value; }
         public GameController.GCRacingWheelInput WheelInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCRacingWheelInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WheelInput.Value, Native.Library, "wheelInput"u8));
+            new GameController.GCRacingWheelInput(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WheelInput.Value, Native.Library, "wheelInput"u8)));
         private static class Cache_IsSnapshot { internal static nint Value; }
         public bool IsSnapshot() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSnapshot.Value, Native.Library, "isSnapshot"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSnapshot.Value, Native.Library, "isSnapshot"u8));
     }
     public readonly partial struct GCRacingWheelInput(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1629,10 +1629,10 @@ public static unsafe partial class GameController
         public GameController.GCDevicePhysicalInputProtocol AsGCDevicePhysicalInputProtocol => new(Handle);
         private static class Cache_Capture { internal static nint Value; }
         public GameController.GCRacingWheelInputState Capture() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCRacingWheelInputState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8));
+            new GameController.GCRacingWheelInputState(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Capture.Value, Native.Library, "capture"u8)));
         private static class Cache_NextInputState { internal static nint Value; }
         public GameController.GCRacingWheelInputState NextInputState() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCRacingWheelInputState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextInputState.Value, Native.Library, "nextInputState"u8));
+            new GameController.GCRacingWheelInputState(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextInputState.Value, Native.Library, "nextInputState"u8)));
     }
     public readonly partial struct GCRacingWheelInputState(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1644,19 +1644,19 @@ public static unsafe partial class GameController
         public GameController.GCDevicePhysicalInputStateProtocol AsGCDevicePhysicalInputStateProtocol => new(Handle);
         private static class Cache_Wheel { internal static nint Value; }
         public GameController.GCSteeringWheelElement Wheel() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCSteeringWheelElement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Wheel.Value, Native.Library, "wheel"u8));
+            new GameController.GCSteeringWheelElement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Wheel.Value, Native.Library, "wheel"u8)));
         private static class Cache_AcceleratorPedal { internal static nint Value; }
         public GameController.GCButtonElementProtocol AcceleratorPedal() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCButtonElementProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcceleratorPedal.Value, Native.Library, "acceleratorPedal"u8));
+            new GameController.GCButtonElementProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AcceleratorPedal.Value, Native.Library, "acceleratorPedal"u8)));
         private static class Cache_BrakePedal { internal static nint Value; }
         public GameController.GCButtonElementProtocol BrakePedal() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCButtonElementProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrakePedal.Value, Native.Library, "brakePedal"u8));
+            new GameController.GCButtonElementProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BrakePedal.Value, Native.Library, "brakePedal"u8)));
         private static class Cache_ClutchPedal { internal static nint Value; }
         public GameController.GCButtonElementProtocol ClutchPedal() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCButtonElementProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClutchPedal.Value, Native.Library, "clutchPedal"u8));
+            new GameController.GCButtonElementProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClutchPedal.Value, Native.Library, "clutchPedal"u8)));
         private static class Cache_Shifter { internal static nint Value; }
         public GameController.GCGearShifterElement Shifter() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCGearShifterElement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shifter.Value, Native.Library, "shifter"u8));
+            new GameController.GCGearShifterElement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Shifter.Value, Native.Library, "shifter"u8)));
     }
     public readonly partial struct GCSteeringWheelElement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1668,7 +1668,7 @@ public static unsafe partial class GameController
         public GameController.GCAxisElementProtocol AsGCAxisElementProtocol => new(Handle);
         private static class Cache_MaximumDegreesOfRotation { internal static nint Value; }
         public float MaximumDegreesOfRotation() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumDegreesOfRotation.Value, Native.Library, "maximumDegreesOfRotation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MaximumDegreesOfRotation.Value, Native.Library, "maximumDegreesOfRotation"u8));
     }
     public readonly partial struct GCGearShifterElement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1680,10 +1680,10 @@ public static unsafe partial class GameController
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_PatternInput { internal static nint Value; }
         public GameController.GCSwitchPositionInputProtocol PatternInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCSwitchPositionInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PatternInput.Value, Native.Library, "patternInput"u8));
+            new GameController.GCSwitchPositionInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PatternInput.Value, Native.Library, "patternInput"u8)));
         private static class Cache_SequentialInput { internal static nint Value; }
         public GameController.GCRelativeInputProtocol SequentialInput() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCRelativeInputProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SequentialInput.Value, Native.Library, "sequentialInput"u8));
+            new GameController.GCRelativeInputProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SequentialInput.Value, Native.Library, "sequentialInput"u8)));
     }
     public readonly partial struct GCEventViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1694,10 +1694,10 @@ public static unsafe partial class GameController
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_ControllerUserInteractionEnabled { internal static nint Value; }
         public bool ControllerUserInteractionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerUserInteractionEnabled.Value, Native.Library, "controllerUserInteractionEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ControllerUserInteractionEnabled.Value, Native.Library, "controllerUserInteractionEnabled"u8));
         private static class Cache_SetControllerUserInteractionEnabled { internal static nint Value; }
         public void SetControllerUserInteractionEnabled(bool arg_controllerUserInteractionEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetControllerUserInteractionEnabled.Value, Native.Library, "setControllerUserInteractionEnabled:"u8), arg_controllerUserInteractionEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetControllerUserInteractionEnabled.Value, Native.Library, "setControllerUserInteractionEnabled:"u8), arg_controllerUserInteractionEnabled);
     }
     public enum GCSystemGestureState : long
     {
@@ -1780,54 +1780,54 @@ public static unsafe partial class GameController
         public Foundation.NSValue Receiver => new(Handle);
         private static class Cache_ValueWithGCPoint2 { internal static nint Value; }
         public static Foundation.NSValue ValueWithGCPoint2(GameController.GCPoint2 arg_point) =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPoint2, Foundation.NSValue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithGCPoint2.Value, Native.Library, "valueWithGCPoint2:"u8), arg_point);
+            new Foundation.NSValue(PommeFrameworksDispatch.msg_nint_nint_GameController_GCPoint2_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithGCPoint2.Value, Native.Library, "valueWithGCPoint2:"u8), arg_point));
         private static class Cache_GCPoint2Value { internal static nint Value; }
         public GameController.GCPoint2 GCPoint2Value() =>
-            ((delegate* unmanaged<nint, nint, GameController.GCPoint2>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GCPoint2Value.Value, Native.Library, "GCPoint2Value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_GameController_GCPoint2(Handle, ObjCRuntime.Selector(ref Cache_GCPoint2Value.Value, Native.Library, "GCPoint2Value"u8));
     }
     public const uint GCDualSenseAdaptiveTriggerDiscretePositionCount = unchecked((uint)10);
     private static class Cache_NSStringFromGCPoint2 { internal static nint Value; }
     public static Foundation.NSString NSStringFromGCPoint2(GameController.GCPoint2 arg_point) =>
-        ((delegate* unmanaged<GameController.GCPoint2, Foundation.NSString>) ObjCRuntime.Export(ref Cache_NSStringFromGCPoint2.Value, Native.Library, "NSStringFromGCPoint2"))(arg_point);
+        new Foundation.NSString(PommeFrameworksDispatch.call_GameController_GCPoint2_nint(ObjCRuntime.Export(ref Cache_NSStringFromGCPoint2.Value, Native.Library, "NSStringFromGCPoint2"), arg_point, "NSStringFromGCPoint2"));
     private static class Cache_GCInputBackLeftButton { internal static nint Value; }
     public static Foundation.NSString GCInputBackLeftButton(nint arg_position) =>
-        ((delegate* unmanaged<nint, Foundation.NSString>) ObjCRuntime.Export(ref Cache_GCInputBackLeftButton.Value, Native.Library, "GCInputBackLeftButton"))(arg_position);
+        new Foundation.NSString(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_GCInputBackLeftButton.Value, Native.Library, "GCInputBackLeftButton"), arg_position, "GCInputBackLeftButton"));
     private static class Cache_GCInputBackRightButton { internal static nint Value; }
     public static Foundation.NSString GCInputBackRightButton(nint arg_position) =>
-        ((delegate* unmanaged<nint, Foundation.NSString>) ObjCRuntime.Export(ref Cache_GCInputBackRightButton.Value, Native.Library, "GCInputBackRightButton"))(arg_position);
+        new Foundation.NSString(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_GCInputBackRightButton.Value, Native.Library, "GCInputBackRightButton"), arg_position, "GCInputBackRightButton"));
     private static class Cache_GCInputArcadeButtonName { internal static nint Value; }
     public static Foundation.NSString GCInputArcadeButtonName(nint arg_row, nint arg_column) =>
-        ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.Export(ref Cache_GCInputArcadeButtonName.Value, Native.Library, "GCInputArcadeButtonName"))(arg_row, arg_column);
+        new Foundation.NSString(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_GCInputArcadeButtonName.Value, Native.Library, "GCInputArcadeButtonName"), arg_row, arg_column, "GCInputArcadeButtonName"));
     private static class Cache_GCGamepadSnapShotDataV100FromNSData { internal static nint Value; }
     public static bool GCGamepadSnapShotDataV100FromNSData(GameController.GCGamepadSnapShotDataV100* arg_snapshotData, Foundation.NSData arg_data) =>
-        ((delegate* unmanaged<GameController.GCGamepadSnapShotDataV100*, Foundation.NSData, bool>) ObjCRuntime.Export(ref Cache_GCGamepadSnapShotDataV100FromNSData.Value, Native.Library, "GCGamepadSnapShotDataV100FromNSData"))(arg_snapshotData, arg_data);
+        PommeFrameworksDispatch.call_ptr_nint_bool(ObjCRuntime.Export(ref Cache_GCGamepadSnapShotDataV100FromNSData.Value, Native.Library, "GCGamepadSnapShotDataV100FromNSData"), arg_snapshotData, arg_data.Handle, "GCGamepadSnapShotDataV100FromNSData");
     private static class Cache_NSDataFromGCGamepadSnapShotDataV100 { internal static nint Value; }
     public static Foundation.NSData NSDataFromGCGamepadSnapShotDataV100(GameController.GCGamepadSnapShotDataV100* arg_snapshotData) =>
-        ((delegate* unmanaged<GameController.GCGamepadSnapShotDataV100*, Foundation.NSData>) ObjCRuntime.Export(ref Cache_NSDataFromGCGamepadSnapShotDataV100.Value, Native.Library, "NSDataFromGCGamepadSnapShotDataV100"))(arg_snapshotData);
+        new Foundation.NSData(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_NSDataFromGCGamepadSnapShotDataV100.Value, Native.Library, "NSDataFromGCGamepadSnapShotDataV100"), arg_snapshotData, "NSDataFromGCGamepadSnapShotDataV100"));
     private static class Cache_GCExtendedGamepadSnapshotDataFromNSData { internal static nint Value; }
     public static bool GCExtendedGamepadSnapshotDataFromNSData(GameController.GCExtendedGamepadSnapshotData* arg_snapshotData, Foundation.NSData arg_data) =>
-        ((delegate* unmanaged<GameController.GCExtendedGamepadSnapshotData*, Foundation.NSData, bool>) ObjCRuntime.Export(ref Cache_GCExtendedGamepadSnapshotDataFromNSData.Value, Native.Library, "GCExtendedGamepadSnapshotDataFromNSData"))(arg_snapshotData, arg_data);
+        PommeFrameworksDispatch.call_ptr_nint_bool(ObjCRuntime.Export(ref Cache_GCExtendedGamepadSnapshotDataFromNSData.Value, Native.Library, "GCExtendedGamepadSnapshotDataFromNSData"), arg_snapshotData, arg_data.Handle, "GCExtendedGamepadSnapshotDataFromNSData");
     private static class Cache_NSDataFromGCExtendedGamepadSnapshotData { internal static nint Value; }
     public static Foundation.NSData NSDataFromGCExtendedGamepadSnapshotData(GameController.GCExtendedGamepadSnapshotData* arg_snapshotData) =>
-        ((delegate* unmanaged<GameController.GCExtendedGamepadSnapshotData*, Foundation.NSData>) ObjCRuntime.Export(ref Cache_NSDataFromGCExtendedGamepadSnapshotData.Value, Native.Library, "NSDataFromGCExtendedGamepadSnapshotData"))(arg_snapshotData);
+        new Foundation.NSData(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_NSDataFromGCExtendedGamepadSnapshotData.Value, Native.Library, "NSDataFromGCExtendedGamepadSnapshotData"), arg_snapshotData, "NSDataFromGCExtendedGamepadSnapshotData"));
     private static class Cache_GCExtendedGamepadSnapShotDataV100FromNSData { internal static nint Value; }
     public static bool GCExtendedGamepadSnapShotDataV100FromNSData(GameController.GCExtendedGamepadSnapShotDataV100* arg_snapshotData, Foundation.NSData arg_data) =>
-        ((delegate* unmanaged<GameController.GCExtendedGamepadSnapShotDataV100*, Foundation.NSData, bool>) ObjCRuntime.Export(ref Cache_GCExtendedGamepadSnapShotDataV100FromNSData.Value, Native.Library, "GCExtendedGamepadSnapShotDataV100FromNSData"))(arg_snapshotData, arg_data);
+        PommeFrameworksDispatch.call_ptr_nint_bool(ObjCRuntime.Export(ref Cache_GCExtendedGamepadSnapShotDataV100FromNSData.Value, Native.Library, "GCExtendedGamepadSnapShotDataV100FromNSData"), arg_snapshotData, arg_data.Handle, "GCExtendedGamepadSnapShotDataV100FromNSData");
     private static class Cache_NSDataFromGCExtendedGamepadSnapShotDataV100 { internal static nint Value; }
     public static Foundation.NSData NSDataFromGCExtendedGamepadSnapShotDataV100(GameController.GCExtendedGamepadSnapShotDataV100* arg_snapshotData) =>
-        ((delegate* unmanaged<GameController.GCExtendedGamepadSnapShotDataV100*, Foundation.NSData>) ObjCRuntime.Export(ref Cache_NSDataFromGCExtendedGamepadSnapShotDataV100.Value, Native.Library, "NSDataFromGCExtendedGamepadSnapShotDataV100"))(arg_snapshotData);
+        new Foundation.NSData(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_NSDataFromGCExtendedGamepadSnapShotDataV100.Value, Native.Library, "NSDataFromGCExtendedGamepadSnapShotDataV100"), arg_snapshotData, "NSDataFromGCExtendedGamepadSnapShotDataV100"));
     private static class Cache_GCMicroGamepadSnapshotDataFromNSData { internal static nint Value; }
     public static bool GCMicroGamepadSnapshotDataFromNSData(GameController.GCMicroGamepadSnapshotData* arg_snapshotData, Foundation.NSData arg_data) =>
-        ((delegate* unmanaged<GameController.GCMicroGamepadSnapshotData*, Foundation.NSData, bool>) ObjCRuntime.Export(ref Cache_GCMicroGamepadSnapshotDataFromNSData.Value, Native.Library, "GCMicroGamepadSnapshotDataFromNSData"))(arg_snapshotData, arg_data);
+        PommeFrameworksDispatch.call_ptr_nint_bool(ObjCRuntime.Export(ref Cache_GCMicroGamepadSnapshotDataFromNSData.Value, Native.Library, "GCMicroGamepadSnapshotDataFromNSData"), arg_snapshotData, arg_data.Handle, "GCMicroGamepadSnapshotDataFromNSData");
     private static class Cache_NSDataFromGCMicroGamepadSnapshotData { internal static nint Value; }
     public static Foundation.NSData NSDataFromGCMicroGamepadSnapshotData(GameController.GCMicroGamepadSnapshotData* arg_snapshotData) =>
-        ((delegate* unmanaged<GameController.GCMicroGamepadSnapshotData*, Foundation.NSData>) ObjCRuntime.Export(ref Cache_NSDataFromGCMicroGamepadSnapshotData.Value, Native.Library, "NSDataFromGCMicroGamepadSnapshotData"))(arg_snapshotData);
+        new Foundation.NSData(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_NSDataFromGCMicroGamepadSnapshotData.Value, Native.Library, "NSDataFromGCMicroGamepadSnapshotData"), arg_snapshotData, "NSDataFromGCMicroGamepadSnapshotData"));
     private static class Cache_GCMicroGamepadSnapShotDataV100FromNSData { internal static nint Value; }
     public static bool GCMicroGamepadSnapShotDataV100FromNSData(GameController.GCMicroGamepadSnapShotDataV100* arg_snapshotData, Foundation.NSData arg_data) =>
-        ((delegate* unmanaged<GameController.GCMicroGamepadSnapShotDataV100*, Foundation.NSData, bool>) ObjCRuntime.Export(ref Cache_GCMicroGamepadSnapShotDataV100FromNSData.Value, Native.Library, "GCMicroGamepadSnapShotDataV100FromNSData"))(arg_snapshotData, arg_data);
+        PommeFrameworksDispatch.call_ptr_nint_bool(ObjCRuntime.Export(ref Cache_GCMicroGamepadSnapShotDataV100FromNSData.Value, Native.Library, "GCMicroGamepadSnapShotDataV100FromNSData"), arg_snapshotData, arg_data.Handle, "GCMicroGamepadSnapShotDataV100FromNSData");
     private static class Cache_NSDataFromGCMicroGamepadSnapShotDataV100 { internal static nint Value; }
     public static Foundation.NSData NSDataFromGCMicroGamepadSnapShotDataV100(GameController.GCMicroGamepadSnapShotDataV100* arg_snapshotData) =>
-        ((delegate* unmanaged<GameController.GCMicroGamepadSnapShotDataV100*, Foundation.NSData>) ObjCRuntime.Export(ref Cache_NSDataFromGCMicroGamepadSnapShotDataV100.Value, Native.Library, "NSDataFromGCMicroGamepadSnapShotDataV100"))(arg_snapshotData);
+        new Foundation.NSData(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_NSDataFromGCMicroGamepadSnapShotDataV100.Value, Native.Library, "NSDataFromGCMicroGamepadSnapShotDataV100"), arg_snapshotData, "NSDataFromGCMicroGamepadSnapShotDataV100"));
     private static class Cache_GCPoint2Zero { internal static nint Value; }
     public static GameController.GCPoint2 GCPoint2Zero => *(GameController.GCPoint2*)ObjCRuntime.Export(ref Cache_GCPoint2Zero.Value, Native.Library, "GCPoint2Zero");
     private static class Cache_GCProductCategoryDualSense { internal static nint Value; }

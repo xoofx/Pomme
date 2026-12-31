@@ -15,67 +15,67 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CanEvaluatePolicyError { internal static nint Value; }
         public bool CanEvaluatePolicyError(LocalAuthentication.LAPolicy arg_policy, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAPolicy, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanEvaluatePolicyError.Value, Native.Library, "canEvaluatePolicy:error:"u8), arg_policy, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_long_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanEvaluatePolicyError.Value, Native.Library, "canEvaluatePolicy:error:"u8), (long)arg_policy, arg_error);
         private static class Cache_EvaluatePolicyLocalizedReasonReply { internal static nint Value; }
         public void EvaluatePolicyLocalizedReasonReply(LocalAuthentication.LAPolicy arg_policy, Foundation.NSString arg_localizedReason, nint arg_reply) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAPolicy, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EvaluatePolicyLocalizedReasonReply.Value, Native.Library, "evaluatePolicy:localizedReason:reply:"u8), arg_policy, arg_localizedReason, arg_reply);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EvaluatePolicyLocalizedReasonReply.Value, Native.Library, "evaluatePolicy:localizedReason:reply:"u8), (long)arg_policy, arg_localizedReason.Handle, arg_reply);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_SetCredentialType { internal static nint Value; }
         public bool SetCredentialType(Foundation.NSData arg_credential, LocalAuthentication.LACredentialType arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, LocalAuthentication.LACredentialType, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCredentialType.Value, Native.Library, "setCredential:type:"u8), arg_credential, arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_bool(Handle, ObjCRuntime.Selector(ref Cache_SetCredentialType.Value, Native.Library, "setCredential:type:"u8), arg_credential.Handle, (long)arg_type);
         private static class Cache_IsCredentialSet { internal static nint Value; }
         public bool IsCredentialSet(LocalAuthentication.LACredentialType arg_type) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LACredentialType, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCredentialSet.Value, Native.Library, "isCredentialSet:"u8), arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_long_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCredentialSet.Value, Native.Library, "isCredentialSet:"u8), (long)arg_type);
         private static class Cache_EvaluateAccessControlOperationLocalizedReasonReply { internal static nint Value; }
         public void EvaluateAccessControlOperationLocalizedReasonReply(void* arg_accessControl, LocalAuthentication.LAAccessControlOperation arg_operation, Foundation.NSString arg_localizedReason, nint arg_reply) =>
-            ((delegate* unmanaged<nint, nint, void*, LocalAuthentication.LAAccessControlOperation, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EvaluateAccessControlOperationLocalizedReasonReply.Value, Native.Library, "evaluateAccessControl:operation:localizedReason:reply:"u8), arg_accessControl, arg_operation, arg_localizedReason, arg_reply);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_long_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EvaluateAccessControlOperationLocalizedReasonReply.Value, Native.Library, "evaluateAccessControl:operation:localizedReason:reply:"u8), arg_accessControl, (long)arg_operation, arg_localizedReason.Handle, arg_reply);
         private static class Cache_LocalizedFallbackTitle { internal static nint Value; }
         public Foundation.NSString LocalizedFallbackTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedFallbackTitle.Value, Native.Library, "localizedFallbackTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedFallbackTitle.Value, Native.Library, "localizedFallbackTitle"u8)));
         private static class Cache_SetLocalizedFallbackTitle { internal static nint Value; }
         public void SetLocalizedFallbackTitle(Foundation.NSString arg_localizedFallbackTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedFallbackTitle.Value, Native.Library, "setLocalizedFallbackTitle:"u8), arg_localizedFallbackTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedFallbackTitle.Value, Native.Library, "setLocalizedFallbackTitle:"u8), arg_localizedFallbackTitle.Handle);
         private static class Cache_MaxBiometryFailures { internal static nint Value; }
         public Foundation.NSNumber MaxBiometryFailures() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxBiometryFailures.Value, Native.Library, "maxBiometryFailures"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaxBiometryFailures.Value, Native.Library, "maxBiometryFailures"u8)));
         private static class Cache_SetMaxBiometryFailures { internal static nint Value; }
         public void SetMaxBiometryFailures(Foundation.NSNumber arg_maxBiometryFailures) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaxBiometryFailures.Value, Native.Library, "setMaxBiometryFailures:"u8), arg_maxBiometryFailures);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaxBiometryFailures.Value, Native.Library, "setMaxBiometryFailures:"u8), arg_maxBiometryFailures.Handle);
         private static class Cache_LocalizedCancelTitle { internal static nint Value; }
         public Foundation.NSString LocalizedCancelTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedCancelTitle.Value, Native.Library, "localizedCancelTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedCancelTitle.Value, Native.Library, "localizedCancelTitle"u8)));
         private static class Cache_SetLocalizedCancelTitle { internal static nint Value; }
         public void SetLocalizedCancelTitle(Foundation.NSString arg_localizedCancelTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedCancelTitle.Value, Native.Library, "setLocalizedCancelTitle:"u8), arg_localizedCancelTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedCancelTitle.Value, Native.Library, "setLocalizedCancelTitle:"u8), arg_localizedCancelTitle.Handle);
         private static class Cache_TouchIDAuthenticationAllowableReuseDuration { internal static nint Value; }
         public double TouchIDAuthenticationAllowableReuseDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchIDAuthenticationAllowableReuseDuration.Value, Native.Library, "touchIDAuthenticationAllowableReuseDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TouchIDAuthenticationAllowableReuseDuration.Value, Native.Library, "touchIDAuthenticationAllowableReuseDuration"u8));
         private static class Cache_SetTouchIDAuthenticationAllowableReuseDuration { internal static nint Value; }
         public void SetTouchIDAuthenticationAllowableReuseDuration(double arg_touchIDAuthenticationAllowableReuseDuration) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTouchIDAuthenticationAllowableReuseDuration.Value, Native.Library, "setTouchIDAuthenticationAllowableReuseDuration:"u8), arg_touchIDAuthenticationAllowableReuseDuration);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetTouchIDAuthenticationAllowableReuseDuration.Value, Native.Library, "setTouchIDAuthenticationAllowableReuseDuration:"u8), arg_touchIDAuthenticationAllowableReuseDuration);
         private static class Cache_LocalizedReason { internal static nint Value; }
         public Foundation.NSString LocalizedReason() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedReason.Value, Native.Library, "localizedReason"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedReason.Value, Native.Library, "localizedReason"u8)));
         private static class Cache_SetLocalizedReason { internal static nint Value; }
         public void SetLocalizedReason(Foundation.NSString arg_localizedReason) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedReason.Value, Native.Library, "setLocalizedReason:"u8), arg_localizedReason);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedReason.Value, Native.Library, "setLocalizedReason:"u8), arg_localizedReason.Handle);
         private static class Cache_InteractionNotAllowed { internal static nint Value; }
         public bool InteractionNotAllowed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InteractionNotAllowed.Value, Native.Library, "interactionNotAllowed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_InteractionNotAllowed.Value, Native.Library, "interactionNotAllowed"u8));
         private static class Cache_SetInteractionNotAllowed { internal static nint Value; }
         public void SetInteractionNotAllowed(bool arg_interactionNotAllowed) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInteractionNotAllowed.Value, Native.Library, "setInteractionNotAllowed:"u8), arg_interactionNotAllowed);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetInteractionNotAllowed.Value, Native.Library, "setInteractionNotAllowed:"u8), arg_interactionNotAllowed);
         private static class Cache_BiometryType { internal static nint Value; }
         public LocalAuthentication.LABiometryType BiometryType() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LABiometryType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BiometryType.Value, Native.Library, "biometryType"u8));
+            (LocalAuthentication.LABiometryType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BiometryType.Value, Native.Library, "biometryType"u8));
         private static class Cache_EvaluatedPolicyDomainState { internal static nint Value; }
         public Foundation.NSData EvaluatedPolicyDomainState() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EvaluatedPolicyDomainState.Value, Native.Library, "evaluatedPolicyDomainState"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EvaluatedPolicyDomainState.Value, Native.Library, "evaluatedPolicyDomainState"u8)));
         private static class Cache_DomainState { internal static nint Value; }
         public LocalAuthentication.LADomainState DomainState() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LADomainState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DomainState.Value, Native.Library, "domainState"u8));
+            new LocalAuthentication.LADomainState(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DomainState.Value, Native.Library, "domainState"u8)));
     }
     public readonly partial struct LADomainState(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -86,13 +86,13 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Biometry { internal static nint Value; }
         public LocalAuthentication.LADomainStateBiometry Biometry() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LADomainStateBiometry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Biometry.Value, Native.Library, "biometry"u8));
+            new LocalAuthentication.LADomainStateBiometry(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Biometry.Value, Native.Library, "biometry"u8)));
         private static class Cache_Companion { internal static nint Value; }
         public LocalAuthentication.LADomainStateCompanion Companion() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LADomainStateCompanion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Companion.Value, Native.Library, "companion"u8));
+            new LocalAuthentication.LADomainStateCompanion(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Companion.Value, Native.Library, "companion"u8)));
         private static class Cache_StateHash { internal static nint Value; }
         public Foundation.NSData StateHash() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8)));
     }
     public readonly partial struct LADomainStateBiometry(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -103,10 +103,10 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BiometryType { internal static nint Value; }
         public LocalAuthentication.LABiometryType BiometryType() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LABiometryType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BiometryType.Value, Native.Library, "biometryType"u8));
+            (LocalAuthentication.LABiometryType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BiometryType.Value, Native.Library, "biometryType"u8));
         private static class Cache_StateHash { internal static nint Value; }
         public Foundation.NSData StateHash() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8)));
     }
     public readonly partial struct LADomainStateCompanion(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -117,13 +117,13 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StateHashForCompanionType { internal static nint Value; }
         public Foundation.NSData StateHashForCompanionType(LocalAuthentication.LACompanionType arg_companionType) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LACompanionType, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StateHashForCompanionType.Value, Native.Library, "stateHashForCompanionType:"u8), arg_companionType);
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_StateHashForCompanionType.Value, Native.Library, "stateHashForCompanionType:"u8), (long)arg_companionType));
         private static class Cache_AvailableCompanionTypes { internal static nint Value; }
         public Foundation.NSSet AvailableCompanionTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableCompanionTypes.Value, Native.Library, "availableCompanionTypes"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AvailableCompanionTypes.Value, Native.Library, "availableCompanionTypes"u8)));
         private static class Cache_StateHash { internal static nint Value; }
         public Foundation.NSData StateHash() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8)));
     }
     public readonly partial struct LAEnvironmentMechanism(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -134,13 +134,13 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsUsable { internal static nint Value; }
         public bool IsUsable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUsable.Value, Native.Library, "isUsable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUsable.Value, Native.Library, "isUsable"u8));
         private static class Cache_LocalizedName { internal static nint Value; }
         public Foundation.NSString LocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));
         private static class Cache_IconSystemName { internal static nint Value; }
         public Foundation.NSString IconSystemName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IconSystemName.Value, Native.Library, "iconSystemName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IconSystemName.Value, Native.Library, "iconSystemName"u8)));
     }
     public readonly partial struct LAEnvironmentMechanismBiometry(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -151,19 +151,19 @@ public static unsafe partial class LocalAuthentication
         public LocalAuthentication.LAEnvironmentMechanism AsLAEnvironmentMechanism => new(Handle);
         private static class Cache_BiometryType { internal static nint Value; }
         public LocalAuthentication.LABiometryType BiometryType() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LABiometryType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BiometryType.Value, Native.Library, "biometryType"u8));
+            (LocalAuthentication.LABiometryType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BiometryType.Value, Native.Library, "biometryType"u8));
         private static class Cache_IsEnrolled { internal static nint Value; }
         public bool IsEnrolled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnrolled.Value, Native.Library, "isEnrolled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnrolled.Value, Native.Library, "isEnrolled"u8));
         private static class Cache_IsLockedOut { internal static nint Value; }
         public bool IsLockedOut() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLockedOut.Value, Native.Library, "isLockedOut"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLockedOut.Value, Native.Library, "isLockedOut"u8));
         private static class Cache_StateHash { internal static nint Value; }
         public Foundation.NSData StateHash() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8)));
         private static class Cache_BuiltInSensorInaccessible { internal static nint Value; }
         public bool BuiltInSensorInaccessible() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BuiltInSensorInaccessible.Value, Native.Library, "builtInSensorInaccessible"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_BuiltInSensorInaccessible.Value, Native.Library, "builtInSensorInaccessible"u8));
     }
     public readonly partial struct LAEnvironmentMechanismCompanion(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -174,10 +174,10 @@ public static unsafe partial class LocalAuthentication
         public LocalAuthentication.LAEnvironmentMechanism AsLAEnvironmentMechanism => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public LocalAuthentication.LACompanionType Type() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LACompanionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (LocalAuthentication.LACompanionType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_StateHash { internal static nint Value; }
         public Foundation.NSData StateHash() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StateHash.Value, Native.Library, "stateHash"u8)));
     }
     public readonly partial struct LAEnvironmentMechanismUserPassword(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -188,7 +188,7 @@ public static unsafe partial class LocalAuthentication
         public LocalAuthentication.LAEnvironmentMechanism AsLAEnvironmentMechanism => new(Handle);
         private static class Cache_IsSet { internal static nint Value; }
         public bool IsSet() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSet.Value, Native.Library, "isSet"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSet.Value, Native.Library, "isSet"u8));
     }
     public readonly partial struct LAEnvironmentState(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -200,16 +200,16 @@ public static unsafe partial class LocalAuthentication
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Biometry { internal static nint Value; }
         public LocalAuthentication.LAEnvironmentMechanismBiometry Biometry() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironmentMechanismBiometry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Biometry.Value, Native.Library, "biometry"u8));
+            new LocalAuthentication.LAEnvironmentMechanismBiometry(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Biometry.Value, Native.Library, "biometry"u8)));
         private static class Cache_UserPassword { internal static nint Value; }
         public LocalAuthentication.LAEnvironmentMechanismUserPassword UserPassword() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironmentMechanismUserPassword>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserPassword.Value, Native.Library, "userPassword"u8));
+            new LocalAuthentication.LAEnvironmentMechanismUserPassword(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserPassword.Value, Native.Library, "userPassword"u8)));
         private static class Cache_Companions { internal static nint Value; }
         public Foundation.NSArray Companions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Companions.Value, Native.Library, "companions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Companions.Value, Native.Library, "companions"u8)));
         private static class Cache_AllMechanisms { internal static nint Value; }
         public Foundation.NSArray AllMechanisms() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllMechanisms.Value, Native.Library, "allMechanisms"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllMechanisms.Value, Native.Library, "allMechanisms"u8)));
     }
     public readonly partial struct LAEnvironment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -220,16 +220,16 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddObserver { internal static nint Value; }
         public void AddObserver(LocalAuthentication.LAEnvironmentObserverProtocol arg_observer) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironmentObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddObserver.Value, Native.Library, "addObserver:"u8), arg_observer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddObserver.Value, Native.Library, "addObserver:"u8), arg_observer.Handle);
         private static class Cache_RemoveObserver { internal static nint Value; }
         public void RemoveObserver(LocalAuthentication.LAEnvironmentObserverProtocol arg_observer) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironmentObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserver.Value, Native.Library, "removeObserver:"u8), arg_observer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserver.Value, Native.Library, "removeObserver:"u8), arg_observer.Handle);
         private static class Cache_CurrentUser { internal static nint Value; }
         public static LocalAuthentication.LAEnvironment CurrentUser() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentUser.Value, Native.Library, "currentUser"u8));
+            new LocalAuthentication.LAEnvironment(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentUser.Value, Native.Library, "currentUser"u8)));
         private static class Cache_State { internal static nint Value; }
         public LocalAuthentication.LAEnvironmentState State() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironmentState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            new LocalAuthentication.LAEnvironmentState(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8)));
     }
     public readonly partial struct LAEnvironmentObserverProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -242,7 +242,7 @@ public static unsafe partial class LocalAuthentication
         public bool CanInvoke_EnvironmentStateDidChangeFromOldState() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EnvironmentStateDidChangeFromOldState.Value, Native.Library, "environment:stateDidChangeFromOldState:"u8)));
         public void EnvironmentStateDidChangeFromOldState(LocalAuthentication.LAEnvironment arg_environment, LocalAuthentication.LAEnvironmentState arg_oldState) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironment, LocalAuthentication.LAEnvironmentState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnvironmentStateDidChangeFromOldState.Value, Native.Library, "environment:stateDidChangeFromOldState:"u8), arg_environment, arg_oldState);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnvironmentStateDidChangeFromOldState.Value, Native.Library, "environment:stateDidChangeFromOldState:"u8), arg_environment.Handle, arg_oldState.Handle);
     }
     public readonly partial struct LARight(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -253,28 +253,28 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public LARight Init() =>
-            ((delegate* unmanaged<nint, nint, LARight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new LARight(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithRequirement { internal static nint Value; }
         public LARight InitWithRequirement(LocalAuthentication.LAAuthenticationRequirement arg_requirement) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAAuthenticationRequirement, LARight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRequirement.Value, Native.Library, "initWithRequirement:"u8), arg_requirement);
+            new LARight(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRequirement.Value, Native.Library, "initWithRequirement:"u8), arg_requirement.Handle));
         private static class Cache_AuthorizeWithLocalizedReasonCompletion { internal static nint Value; }
         public void AuthorizeWithLocalizedReasonCompletion(Foundation.NSString arg_localizedReason, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizeWithLocalizedReasonCompletion.Value, Native.Library, "authorizeWithLocalizedReason:completion:"u8), arg_localizedReason, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AuthorizeWithLocalizedReasonCompletion.Value, Native.Library, "authorizeWithLocalizedReason:completion:"u8), arg_localizedReason.Handle, arg_handler);
         private static class Cache_CheckCanAuthorizeWithCompletion { internal static nint Value; }
         public void CheckCanAuthorizeWithCompletion(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CheckCanAuthorizeWithCompletion.Value, Native.Library, "checkCanAuthorizeWithCompletion:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CheckCanAuthorizeWithCompletion.Value, Native.Library, "checkCanAuthorizeWithCompletion:"u8), arg_handler);
         private static class Cache_DeauthorizeWithCompletion { internal static nint Value; }
         public void DeauthorizeWithCompletion(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeauthorizeWithCompletion.Value, Native.Library, "deauthorizeWithCompletion:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeauthorizeWithCompletion.Value, Native.Library, "deauthorizeWithCompletion:"u8), arg_handler);
         private static class Cache_State { internal static nint Value; }
         public LocalAuthentication.LARightState State() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LARightState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (LocalAuthentication.LARightState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_Tag { internal static nint Value; }
         public nint Tag() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tag.Value, Native.Library, "tag"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Tag.Value, Native.Library, "tag"u8));
         private static class Cache_SetTag { internal static nint Value; }
         public void SetTag(nint arg_tag) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTag.Value, Native.Library, "setTag:"u8), arg_tag);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTag.Value, Native.Library, "setTag:"u8), arg_tag);
     }
     public readonly partial struct LAAuthenticationRequirement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -285,16 +285,16 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BiometryRequirementWithFallback { internal static nint Value; }
         public static LAAuthenticationRequirement BiometryRequirementWithFallback(LocalAuthentication.LABiometryFallbackRequirement arg_fallback) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LABiometryFallbackRequirement, LAAuthenticationRequirement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BiometryRequirementWithFallback.Value, Native.Library, "biometryRequirementWithFallback:"u8), arg_fallback);
+            new LAAuthenticationRequirement(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BiometryRequirementWithFallback.Value, Native.Library, "biometryRequirementWithFallback:"u8), arg_fallback.Handle));
         private static class Cache_DefaultRequirement { internal static nint Value; }
         public static LocalAuthentication.LAAuthenticationRequirement DefaultRequirement() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAAuthenticationRequirement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRequirement.Value, Native.Library, "defaultRequirement"u8));
+            new LocalAuthentication.LAAuthenticationRequirement(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRequirement.Value, Native.Library, "defaultRequirement"u8)));
         private static class Cache_BiometryRequirement { internal static nint Value; }
         public static LocalAuthentication.LAAuthenticationRequirement BiometryRequirement() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAAuthenticationRequirement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BiometryRequirement.Value, Native.Library, "biometryRequirement"u8));
+            new LocalAuthentication.LAAuthenticationRequirement(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BiometryRequirement.Value, Native.Library, "biometryRequirement"u8)));
         private static class Cache_BiometryCurrentSetRequirement { internal static nint Value; }
         public static LocalAuthentication.LAAuthenticationRequirement BiometryCurrentSetRequirement() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAAuthenticationRequirement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BiometryCurrentSetRequirement.Value, Native.Library, "biometryCurrentSetRequirement"u8));
+            new LocalAuthentication.LAAuthenticationRequirement(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BiometryCurrentSetRequirement.Value, Native.Library, "biometryCurrentSetRequirement"u8)));
     }
     public readonly partial struct LABiometryFallbackRequirement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -305,10 +305,10 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultRequirement { internal static nint Value; }
         public static LocalAuthentication.LABiometryFallbackRequirement DefaultRequirement() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LABiometryFallbackRequirement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRequirement.Value, Native.Library, "defaultRequirement"u8));
+            new LocalAuthentication.LABiometryFallbackRequirement(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRequirement.Value, Native.Library, "defaultRequirement"u8)));
         private static class Cache_DevicePasscodeRequirement { internal static nint Value; }
         public static LocalAuthentication.LABiometryFallbackRequirement DevicePasscodeRequirement() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LABiometryFallbackRequirement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DevicePasscodeRequirement.Value, Native.Library, "devicePasscodeRequirement"u8));
+            new LocalAuthentication.LABiometryFallbackRequirement(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DevicePasscodeRequirement.Value, Native.Library, "devicePasscodeRequirement"u8)));
     }
     public readonly partial struct LAPersistedRight(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -319,10 +319,10 @@ public static unsafe partial class LocalAuthentication
         public LocalAuthentication.LARight AsLARight => new(Handle);
         private static class Cache_Key { internal static nint Value; }
         public LocalAuthentication.LAPrivateKey Key() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAPrivateKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Key.Value, Native.Library, "key"u8));
+            new LocalAuthentication.LAPrivateKey(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Key.Value, Native.Library, "key"u8)));
         private static class Cache_Secret { internal static nint Value; }
         public LocalAuthentication.LASecret Secret() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LASecret>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Secret.Value, Native.Library, "secret"u8));
+            new LocalAuthentication.LASecret(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Secret.Value, Native.Library, "secret"u8)));
     }
     public readonly partial struct LAPrivateKey(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -333,25 +333,25 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SignDataSecKeyAlgorithmCompletion { internal static nint Value; }
         public void SignDataSecKeyAlgorithmCompletion(Foundation.NSData arg_data, void* arg_algorithm, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void*, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignDataSecKeyAlgorithmCompletion.Value, Native.Library, "signData:secKeyAlgorithm:completion:"u8), arg_data, arg_algorithm, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SignDataSecKeyAlgorithmCompletion.Value, Native.Library, "signData:secKeyAlgorithm:completion:"u8), arg_data.Handle, arg_algorithm, arg_handler);
         private static class Cache_CanSignUsingSecKeyAlgorithm { internal static nint Value; }
         public bool CanSignUsingSecKeyAlgorithm(void* arg_algorithm) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanSignUsingSecKeyAlgorithm.Value, Native.Library, "canSignUsingSecKeyAlgorithm:"u8), arg_algorithm);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanSignUsingSecKeyAlgorithm.Value, Native.Library, "canSignUsingSecKeyAlgorithm:"u8), arg_algorithm);
         private static class Cache_DecryptDataSecKeyAlgorithmCompletion { internal static nint Value; }
         public void DecryptDataSecKeyAlgorithmCompletion(Foundation.NSData arg_data, void* arg_algorithm, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void*, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DecryptDataSecKeyAlgorithmCompletion.Value, Native.Library, "decryptData:secKeyAlgorithm:completion:"u8), arg_data, arg_algorithm, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DecryptDataSecKeyAlgorithmCompletion.Value, Native.Library, "decryptData:secKeyAlgorithm:completion:"u8), arg_data.Handle, arg_algorithm, arg_handler);
         private static class Cache_CanDecryptUsingSecKeyAlgorithm { internal static nint Value; }
         public bool CanDecryptUsingSecKeyAlgorithm(void* arg_algorithm) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanDecryptUsingSecKeyAlgorithm.Value, Native.Library, "canDecryptUsingSecKeyAlgorithm:"u8), arg_algorithm);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanDecryptUsingSecKeyAlgorithm.Value, Native.Library, "canDecryptUsingSecKeyAlgorithm:"u8), arg_algorithm);
         private static class Cache_ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion { internal static nint Value; }
         public void ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion(Foundation.NSData arg_publicKey, void* arg_algorithm, Foundation.NSDictionary arg_parameters, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void*, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion.Value, Native.Library, "exchangeKeysWithPublicKey:secKeyAlgorithm:secKeyParameters:completion:"u8), arg_publicKey, arg_algorithm, arg_parameters, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion.Value, Native.Library, "exchangeKeysWithPublicKey:secKeyAlgorithm:secKeyParameters:completion:"u8), arg_publicKey.Handle, arg_algorithm, arg_parameters.Handle, arg_handler);
         private static class Cache_CanExchangeKeysUsingSecKeyAlgorithm { internal static nint Value; }
         public bool CanExchangeKeysUsingSecKeyAlgorithm(void* arg_algorithm) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanExchangeKeysUsingSecKeyAlgorithm.Value, Native.Library, "canExchangeKeysUsingSecKeyAlgorithm:"u8), arg_algorithm);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanExchangeKeysUsingSecKeyAlgorithm.Value, Native.Library, "canExchangeKeysUsingSecKeyAlgorithm:"u8), arg_algorithm);
         private static class Cache_PublicKey { internal static nint Value; }
         public LocalAuthentication.LAPublicKey PublicKey() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAPublicKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PublicKey.Value, Native.Library, "publicKey"u8));
+            new LocalAuthentication.LAPublicKey(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PublicKey.Value, Native.Library, "publicKey"u8)));
     }
     public readonly partial struct LAPublicKey(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -362,19 +362,19 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ExportBytesWithCompletion { internal static nint Value; }
         public void ExportBytesWithCompletion(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExportBytesWithCompletion.Value, Native.Library, "exportBytesWithCompletion:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ExportBytesWithCompletion.Value, Native.Library, "exportBytesWithCompletion:"u8), arg_handler);
         private static class Cache_EncryptDataSecKeyAlgorithmCompletion { internal static nint Value; }
         public void EncryptDataSecKeyAlgorithmCompletion(Foundation.NSData arg_data, void* arg_algorithm, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void*, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncryptDataSecKeyAlgorithmCompletion.Value, Native.Library, "encryptData:secKeyAlgorithm:completion:"u8), arg_data, arg_algorithm, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncryptDataSecKeyAlgorithmCompletion.Value, Native.Library, "encryptData:secKeyAlgorithm:completion:"u8), arg_data.Handle, arg_algorithm, arg_handler);
         private static class Cache_CanEncryptUsingSecKeyAlgorithm { internal static nint Value; }
         public bool CanEncryptUsingSecKeyAlgorithm(void* arg_algorithm) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanEncryptUsingSecKeyAlgorithm.Value, Native.Library, "canEncryptUsingSecKeyAlgorithm:"u8), arg_algorithm);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanEncryptUsingSecKeyAlgorithm.Value, Native.Library, "canEncryptUsingSecKeyAlgorithm:"u8), arg_algorithm);
         private static class Cache_VerifyDataSignatureSecKeyAlgorithmCompletion { internal static nint Value; }
         public void VerifyDataSignatureSecKeyAlgorithmCompletion(Foundation.NSData arg_signedData, Foundation.NSData arg_signature, void* arg_algorithm, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSData, void*, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerifyDataSignatureSecKeyAlgorithmCompletion.Value, Native.Library, "verifyData:signature:secKeyAlgorithm:completion:"u8), arg_signedData, arg_signature, arg_algorithm, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VerifyDataSignatureSecKeyAlgorithmCompletion.Value, Native.Library, "verifyData:signature:secKeyAlgorithm:completion:"u8), arg_signedData.Handle, arg_signature.Handle, arg_algorithm, arg_handler);
         private static class Cache_CanVerifyUsingSecKeyAlgorithm { internal static nint Value; }
         public bool CanVerifyUsingSecKeyAlgorithm(void* arg_algorithm) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanVerifyUsingSecKeyAlgorithm.Value, Native.Library, "canVerifyUsingSecKeyAlgorithm:"u8), arg_algorithm);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanVerifyUsingSecKeyAlgorithm.Value, Native.Library, "canVerifyUsingSecKeyAlgorithm:"u8), arg_algorithm);
     }
     public readonly partial struct LASecret(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -385,7 +385,7 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadDataWithCompletion { internal static nint Value; }
         public void LoadDataWithCompletion(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadDataWithCompletion.Value, Native.Library, "loadDataWithCompletion:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadDataWithCompletion.Value, Native.Library, "loadDataWithCompletion:"u8), arg_handler);
     }
     public readonly partial struct LARightStore(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -396,25 +396,25 @@ public static unsafe partial class LocalAuthentication
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RightForIdentifierCompletion { internal static nint Value; }
         public void RightForIdentifierCompletion(Foundation.NSString arg_identifier, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RightForIdentifierCompletion.Value, Native.Library, "rightForIdentifier:completion:"u8), arg_identifier, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RightForIdentifierCompletion.Value, Native.Library, "rightForIdentifier:completion:"u8), arg_identifier.Handle, arg_handler);
         private static class Cache_SaveRightIdentifierCompletion { internal static nint Value; }
         public void SaveRightIdentifierCompletion(LocalAuthentication.LARight arg_right, Foundation.NSString arg_identifier, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LARight, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveRightIdentifierCompletion.Value, Native.Library, "saveRight:identifier:completion:"u8), arg_right, arg_identifier, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveRightIdentifierCompletion.Value, Native.Library, "saveRight:identifier:completion:"u8), arg_right.Handle, arg_identifier.Handle, arg_handler);
         private static class Cache_SaveRightIdentifierSecretCompletion { internal static nint Value; }
         public void SaveRightIdentifierSecretCompletion(LocalAuthentication.LARight arg_right, Foundation.NSString arg_identifier, Foundation.NSData arg_secret, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LARight, Foundation.NSString, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveRightIdentifierSecretCompletion.Value, Native.Library, "saveRight:identifier:secret:completion:"u8), arg_right, arg_identifier, arg_secret, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveRightIdentifierSecretCompletion.Value, Native.Library, "saveRight:identifier:secret:completion:"u8), arg_right.Handle, arg_identifier.Handle, arg_secret.Handle, arg_handler);
         private static class Cache_RemoveRightCompletion { internal static nint Value; }
         public void RemoveRightCompletion(LocalAuthentication.LAPersistedRight arg_right, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAPersistedRight, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveRightCompletion.Value, Native.Library, "removeRight:completion:"u8), arg_right, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveRightCompletion.Value, Native.Library, "removeRight:completion:"u8), arg_right.Handle, arg_handler);
         private static class Cache_RemoveRightForIdentifierCompletion { internal static nint Value; }
         public void RemoveRightForIdentifierCompletion(Foundation.NSString arg_identifier, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveRightForIdentifierCompletion.Value, Native.Library, "removeRightForIdentifier:completion:"u8), arg_identifier, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveRightForIdentifierCompletion.Value, Native.Library, "removeRightForIdentifier:completion:"u8), arg_identifier.Handle, arg_handler);
         private static class Cache_RemoveAllRightsWithCompletion { internal static nint Value; }
         public void RemoveAllRightsWithCompletion(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllRightsWithCompletion.Value, Native.Library, "removeAllRightsWithCompletion:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllRightsWithCompletion.Value, Native.Library, "removeAllRightsWithCompletion:"u8), arg_handler);
         private static class Cache_SharedStore { internal static nint Value; }
         public static LocalAuthentication.LARightStore SharedStore() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LARightStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedStore.Value, Native.Library, "sharedStore"u8));
+            new LocalAuthentication.LARightStore(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedStore.Value, Native.Library, "sharedStore"u8)));
     }
     public enum LAPolicy : long
     {

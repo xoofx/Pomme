@@ -14,16 +14,16 @@ public static unsafe partial class NearbyInteraction
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NIDeviceCapability"u8);
         private static class Cache_SupportsPreciseDistanceMeasurement { internal static nint Value; }
         public bool SupportsPreciseDistanceMeasurement() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsPreciseDistanceMeasurement.Value, Native.Library, "supportsPreciseDistanceMeasurement"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsPreciseDistanceMeasurement.Value, Native.Library, "supportsPreciseDistanceMeasurement"u8));
         private static class Cache_SupportsDirectionMeasurement { internal static nint Value; }
         public bool SupportsDirectionMeasurement() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsDirectionMeasurement.Value, Native.Library, "supportsDirectionMeasurement"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsDirectionMeasurement.Value, Native.Library, "supportsDirectionMeasurement"u8));
         private static class Cache_SupportsCameraAssistance { internal static nint Value; }
         public bool SupportsCameraAssistance() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsCameraAssistance.Value, Native.Library, "supportsCameraAssistance"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsCameraAssistance.Value, Native.Library, "supportsCameraAssistance"u8));
         private static class Cache_SupportsExtendedDistanceMeasurement { internal static nint Value; }
         public bool SupportsExtendedDistanceMeasurement() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsExtendedDistanceMeasurement.Value, Native.Library, "supportsExtendedDistanceMeasurement"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsExtendedDistanceMeasurement.Value, Native.Library, "supportsExtendedDistanceMeasurement"u8));
     }
     public readonly partial struct NIDiscoveryToken(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -36,7 +36,7 @@ public static unsafe partial class NearbyInteraction
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DeviceCapabilities { internal static nint Value; }
         public NearbyInteraction.NIDeviceCapabilityProtocol DeviceCapabilities() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIDeviceCapabilityProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceCapabilities.Value, Native.Library, "deviceCapabilities"u8));
+            new NearbyInteraction.NIDeviceCapabilityProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceCapabilities.Value, Native.Library, "deviceCapabilities"u8)));
     }
     public readonly partial struct NIConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -57,22 +57,22 @@ public static unsafe partial class NearbyInteraction
         public NearbyInteraction.NIConfiguration AsNIConfiguration => new(Handle);
         private static class Cache_InitWithPeerToken { internal static nint Value; }
         public NINearbyPeerConfiguration InitWithPeerToken(NearbyInteraction.NIDiscoveryToken arg_peerToken) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIDiscoveryToken, NINearbyPeerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerToken.Value, Native.Library, "initWithPeerToken:"u8), arg_peerToken);
+            new NINearbyPeerConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerToken.Value, Native.Library, "initWithPeerToken:"u8), arg_peerToken.Handle));
         private static class Cache_PeerDiscoveryToken { internal static nint Value; }
         public NearbyInteraction.NIDiscoveryToken PeerDiscoveryToken() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIDiscoveryToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeerDiscoveryToken.Value, Native.Library, "peerDiscoveryToken"u8));
+            new NearbyInteraction.NIDiscoveryToken(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PeerDiscoveryToken.Value, Native.Library, "peerDiscoveryToken"u8)));
         private static class Cache_IsCameraAssistanceEnabled { internal static nint Value; }
         public bool IsCameraAssistanceEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraAssistanceEnabled.Value, Native.Library, "isCameraAssistanceEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCameraAssistanceEnabled.Value, Native.Library, "isCameraAssistanceEnabled"u8));
         private static class Cache_SetCameraAssistanceEnabled { internal static nint Value; }
         public void SetCameraAssistanceEnabled(bool arg_cameraAssistanceEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraAssistanceEnabled.Value, Native.Library, "setCameraAssistanceEnabled:"u8), arg_cameraAssistanceEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCameraAssistanceEnabled.Value, Native.Library, "setCameraAssistanceEnabled:"u8), arg_cameraAssistanceEnabled);
         private static class Cache_IsExtendedDistanceMeasurementEnabled { internal static nint Value; }
         public bool IsExtendedDistanceMeasurementEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsExtendedDistanceMeasurementEnabled.Value, Native.Library, "isExtendedDistanceMeasurementEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsExtendedDistanceMeasurementEnabled.Value, Native.Library, "isExtendedDistanceMeasurementEnabled"u8));
         private static class Cache_SetExtendedDistanceMeasurementEnabled { internal static nint Value; }
         public void SetExtendedDistanceMeasurementEnabled(bool arg_extendedDistanceMeasurementEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExtendedDistanceMeasurementEnabled.Value, Native.Library, "setExtendedDistanceMeasurementEnabled:"u8), arg_extendedDistanceMeasurementEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetExtendedDistanceMeasurementEnabled.Value, Native.Library, "setExtendedDistanceMeasurementEnabled:"u8), arg_extendedDistanceMeasurementEnabled);
     }
     public readonly partial struct NINearbyAccessoryConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -83,16 +83,16 @@ public static unsafe partial class NearbyInteraction
         public NearbyInteraction.NIConfiguration AsNIConfiguration => new(Handle);
         private static class Cache_InitWithDataError { internal static nint Value; }
         public NINearbyAccessoryConfiguration InitWithDataError(Foundation.NSData arg_data, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, NINearbyAccessoryConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataError.Value, Native.Library, "initWithData:error:"u8), arg_data, arg_error);
+            new NINearbyAccessoryConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataError.Value, Native.Library, "initWithData:error:"u8), arg_data.Handle, arg_error));
         private static class Cache_AccessoryDiscoveryToken { internal static nint Value; }
         public NearbyInteraction.NIDiscoveryToken AccessoryDiscoveryToken() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIDiscoveryToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessoryDiscoveryToken.Value, Native.Library, "accessoryDiscoveryToken"u8));
+            new NearbyInteraction.NIDiscoveryToken(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessoryDiscoveryToken.Value, Native.Library, "accessoryDiscoveryToken"u8)));
         private static class Cache_IsCameraAssistanceEnabled { internal static nint Value; }
         public bool IsCameraAssistanceEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraAssistanceEnabled.Value, Native.Library, "isCameraAssistanceEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCameraAssistanceEnabled.Value, Native.Library, "isCameraAssistanceEnabled"u8));
         private static class Cache_SetCameraAssistanceEnabled { internal static nint Value; }
         public void SetCameraAssistanceEnabled(bool arg_cameraAssistanceEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraAssistanceEnabled.Value, Native.Library, "setCameraAssistanceEnabled:"u8), arg_cameraAssistanceEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCameraAssistanceEnabled.Value, Native.Library, "setCameraAssistanceEnabled:"u8), arg_cameraAssistanceEnabled);
     }
     public readonly partial struct NIDLTDOAConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -103,13 +103,13 @@ public static unsafe partial class NearbyInteraction
         public NearbyInteraction.NIConfiguration AsNIConfiguration => new(Handle);
         private static class Cache_InitWithNetworkIdentifier { internal static nint Value; }
         public NIDLTDOAConfiguration InitWithNetworkIdentifier(nint arg_networkIdentifier) =>
-            ((delegate* unmanaged<nint, nint, nint, NIDLTDOAConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNetworkIdentifier.Value, Native.Library, "initWithNetworkIdentifier:"u8), arg_networkIdentifier);
+            new NIDLTDOAConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNetworkIdentifier.Value, Native.Library, "initWithNetworkIdentifier:"u8), arg_networkIdentifier));
         private static class Cache_NetworkIdentifier { internal static nint Value; }
         public nint NetworkIdentifier() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkIdentifier.Value, Native.Library, "networkIdentifier"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkIdentifier.Value, Native.Library, "networkIdentifier"u8));
         private static class Cache_SetNetworkIdentifier { internal static nint Value; }
         public void SetNetworkIdentifier(nint arg_networkIdentifier) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkIdentifier.Value, Native.Library, "setNetworkIdentifier:"u8), arg_networkIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkIdentifier.Value, Native.Library, "setNetworkIdentifier:"u8), arg_networkIdentifier);
     }
     public readonly partial struct NINearbyObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -122,10 +122,10 @@ public static unsafe partial class NearbyInteraction
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DiscoveryToken { internal static nint Value; }
         public NearbyInteraction.NIDiscoveryToken DiscoveryToken() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIDiscoveryToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryToken.Value, Native.Library, "discoveryToken"u8));
+            new NearbyInteraction.NIDiscoveryToken(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryToken.Value, Native.Library, "discoveryToken"u8)));
         private static class Cache_Distance { internal static nint Value; }
         public float Distance() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Distance.Value, Native.Library, "distance"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Distance.Value, Native.Library, "distance"u8));
     }
     public readonly partial struct NIDLTDOAMeasurement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -138,25 +138,25 @@ public static unsafe partial class NearbyInteraction
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Address { internal static nint Value; }
         public nuint Address() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8));
         private static class Cache_MeasurementType { internal static nint Value; }
         public NearbyInteraction.NIDLTDOAMeasurementType MeasurementType() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIDLTDOAMeasurementType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MeasurementType.Value, Native.Library, "measurementType"u8));
+            (NearbyInteraction.NIDLTDOAMeasurementType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MeasurementType.Value, Native.Library, "measurementType"u8));
         private static class Cache_TransmitTime { internal static nint Value; }
         public double TransmitTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransmitTime.Value, Native.Library, "transmitTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TransmitTime.Value, Native.Library, "transmitTime"u8));
         private static class Cache_ReceiveTime { internal static nint Value; }
         public double ReceiveTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReceiveTime.Value, Native.Library, "receiveTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ReceiveTime.Value, Native.Library, "receiveTime"u8));
         private static class Cache_SignalStrength { internal static nint Value; }
         public double SignalStrength() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignalStrength.Value, Native.Library, "signalStrength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SignalStrength.Value, Native.Library, "signalStrength"u8));
         private static class Cache_CarrierFrequencyOffset { internal static nint Value; }
         public double CarrierFrequencyOffset() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CarrierFrequencyOffset.Value, Native.Library, "carrierFrequencyOffset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CarrierFrequencyOffset.Value, Native.Library, "carrierFrequencyOffset"u8));
         private static class Cache_CoordinatesType { internal static nint Value; }
         public NearbyInteraction.NIDLTDOACoordinatesType CoordinatesType() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIDLTDOACoordinatesType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CoordinatesType.Value, Native.Library, "coordinatesType"u8));
+            (NearbyInteraction.NIDLTDOACoordinatesType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CoordinatesType.Value, Native.Library, "coordinatesType"u8));
     }
     public readonly partial struct NISession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -167,34 +167,34 @@ public static unsafe partial class NearbyInteraction
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RunWithConfiguration { internal static nint Value; }
         public void RunWithConfiguration(NearbyInteraction.NIConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunWithConfiguration.Value, Native.Library, "runWithConfiguration:"u8), arg_configuration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunWithConfiguration.Value, Native.Library, "runWithConfiguration:"u8), arg_configuration.Handle);
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_SetARSession { internal static nint Value; }
         public void SetARSession(NearbyInteraction.ARSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.ARSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetARSession.Value, Native.Library, "setARSession:"u8), arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetARSession.Value, Native.Library, "setARSession:"u8), arg_session.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public NearbyInteraction.NISessionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NISessionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new NearbyInteraction.NISessionDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(NearbyInteraction.NISessionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NISessionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_DelegateQueue { internal static nint Value; }
         public ObjCRuntime.NSObject DelegateQueue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DelegateQueue.Value, Native.Library, "delegateQueue"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DelegateQueue.Value, Native.Library, "delegateQueue"u8)));
         private static class Cache_SetDelegateQueue { internal static nint Value; }
         public void SetDelegateQueue(ObjCRuntime.NSObject arg_delegateQueue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegateQueue:"u8), arg_delegateQueue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegateQueue:"u8), arg_delegateQueue.Handle);
         private static class Cache_DiscoveryToken { internal static nint Value; }
         public NearbyInteraction.NIDiscoveryToken DiscoveryToken() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIDiscoveryToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryToken.Value, Native.Library, "discoveryToken"u8));
+            new NearbyInteraction.NIDiscoveryToken(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryToken.Value, Native.Library, "discoveryToken"u8)));
         private static class Cache_Configuration { internal static nint Value; }
         public NearbyInteraction.NIConfiguration Configuration() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
+            new NearbyInteraction.NIConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
     }
     public readonly partial struct NISessionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -207,27 +207,27 @@ public static unsafe partial class NearbyInteraction
         public bool CanInvoke_SessionDidUpdateNearbyObjects() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidUpdateNearbyObjects.Value, Native.Library, "session:didUpdateNearbyObjects:"u8)));
         public void SessionDidUpdateNearbyObjects(NearbyInteraction.NISession arg_session, Foundation.NSArray arg_nearbyObjects) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NISession, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidUpdateNearbyObjects.Value, Native.Library, "session:didUpdateNearbyObjects:"u8), arg_session, arg_nearbyObjects);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidUpdateNearbyObjects.Value, Native.Library, "session:didUpdateNearbyObjects:"u8), arg_session.Handle, arg_nearbyObjects.Handle);
         private static class Cache_SessionDidRemoveNearbyObjectsWithReason { internal static nint Value; }
         public bool CanInvoke_SessionDidRemoveNearbyObjectsWithReason() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidRemoveNearbyObjectsWithReason.Value, Native.Library, "session:didRemoveNearbyObjects:withReason:"u8)));
         public void SessionDidRemoveNearbyObjectsWithReason(NearbyInteraction.NISession arg_session, Foundation.NSArray arg_nearbyObjects, NearbyInteraction.NINearbyObjectRemovalReason arg_reason) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NISession, Foundation.NSArray, NearbyInteraction.NINearbyObjectRemovalReason, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidRemoveNearbyObjectsWithReason.Value, Native.Library, "session:didRemoveNearbyObjects:withReason:"u8), arg_session, arg_nearbyObjects, arg_reason);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidRemoveNearbyObjectsWithReason.Value, Native.Library, "session:didRemoveNearbyObjects:withReason:"u8), arg_session.Handle, arg_nearbyObjects.Handle, (long)arg_reason);
         private static class Cache_SessionWasSuspended { internal static nint Value; }
         public bool CanInvoke_SessionWasSuspended() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionWasSuspended.Value, Native.Library, "sessionWasSuspended:"u8)));
         public void SessionWasSuspended(NearbyInteraction.NISession arg_session) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NISession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionWasSuspended.Value, Native.Library, "sessionWasSuspended:"u8), arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionWasSuspended.Value, Native.Library, "sessionWasSuspended:"u8), arg_session.Handle);
         private static class Cache_SessionSuspensionEnded { internal static nint Value; }
         public bool CanInvoke_SessionSuspensionEnded() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionSuspensionEnded.Value, Native.Library, "sessionSuspensionEnded:"u8)));
         public void SessionSuspensionEnded(NearbyInteraction.NISession arg_session) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NISession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionSuspensionEnded.Value, Native.Library, "sessionSuspensionEnded:"u8), arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionSuspensionEnded.Value, Native.Library, "sessionSuspensionEnded:"u8), arg_session.Handle);
         private static class Cache_SessionDidInvalidateWithError { internal static nint Value; }
         public bool CanInvoke_SessionDidInvalidateWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidInvalidateWithError.Value, Native.Library, "session:didInvalidateWithError:"u8)));
         public void SessionDidInvalidateWithError(NearbyInteraction.NISession arg_session, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NISession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidInvalidateWithError.Value, Native.Library, "session:didInvalidateWithError:"u8), arg_session, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidInvalidateWithError.Value, Native.Library, "session:didInvalidateWithError:"u8), arg_session.Handle, arg_error.Handle);
     }
     public readonly partial struct ARSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -247,10 +247,10 @@ public static unsafe partial class NearbyInteraction
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Status { internal static nint Value; }
         public NearbyInteraction.NIAlgorithmConvergenceStatus Status() =>
-            ((delegate* unmanaged<nint, nint, NearbyInteraction.NIAlgorithmConvergenceStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (NearbyInteraction.NIAlgorithmConvergenceStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_Reasons { internal static nint Value; }
         public Foundation.NSArray Reasons() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reasons.Value, Native.Library, "reasons"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Reasons.Value, Native.Library, "reasons"u8)));
     }
     public enum NIErrorCode : long
     {

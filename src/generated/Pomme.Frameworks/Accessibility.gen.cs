@@ -15,10 +15,10 @@ public static unsafe partial class Accessibility
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityChartDescriptor { internal static nint Value; }
         public Accessibility.AXChartDescriptor AccessibilityChartDescriptor() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXChartDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityChartDescriptor.Value, Native.Library, "accessibilityChartDescriptor"u8));
+            new Accessibility.AXChartDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityChartDescriptor.Value, Native.Library, "accessibilityChartDescriptor"u8)));
         private static class Cache_SetAccessibilityChartDescriptor { internal static nint Value; }
         public void SetAccessibilityChartDescriptor(Accessibility.AXChartDescriptor arg_accessibilityChartDescriptor) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXChartDescriptor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityChartDescriptor.Value, Native.Library, "setAccessibilityChartDescriptor:"u8), arg_accessibilityChartDescriptor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityChartDescriptor.Value, Native.Library, "setAccessibilityChartDescriptor:"u8), arg_accessibilityChartDescriptor.Handle);
     }
     public readonly partial struct AXChartDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -30,70 +30,70 @@ public static unsafe partial class Accessibility
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTitleSummaryXAxisDescriptorYAxisDescriptorSeries { internal static nint Value; }
         public AXChartDescriptor InitWithTitleSummaryXAxisDescriptorYAxisDescriptorSeries(Foundation.NSString arg_title, Foundation.NSString arg_summary, Accessibility.AXDataAxisDescriptorProtocol arg_xAxis, Accessibility.AXNumericDataAxisDescriptor arg_yAxis, Foundation.NSArray arg_series) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Accessibility.AXDataAxisDescriptorProtocol, Accessibility.AXNumericDataAxisDescriptor, Foundation.NSArray, AXChartDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleSummaryXAxisDescriptorYAxisDescriptorSeries.Value, Native.Library, "initWithTitle:summary:xAxisDescriptor:yAxisDescriptor:series:"u8), arg_title, arg_summary, arg_xAxis, arg_yAxis, arg_series);
+            new AXChartDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleSummaryXAxisDescriptorYAxisDescriptorSeries.Value, Native.Library, "initWithTitle:summary:xAxisDescriptor:yAxisDescriptor:series:"u8), arg_title.Handle, arg_summary.Handle, arg_xAxis.Handle, arg_yAxis.Handle, arg_series.Handle));
         private static class Cache_InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorSeries { internal static nint Value; }
         public AXChartDescriptor InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorSeries(Foundation.NSAttributedString arg_attributedTitle, Foundation.NSString arg_summary, Accessibility.AXDataAxisDescriptorProtocol arg_xAxis, Accessibility.AXNumericDataAxisDescriptor arg_yAxis, Foundation.NSArray arg_series) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, Foundation.NSString, Accessibility.AXDataAxisDescriptorProtocol, Accessibility.AXNumericDataAxisDescriptor, Foundation.NSArray, AXChartDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorSeries.Value, Native.Library, "initWithAttributedTitle:summary:xAxisDescriptor:yAxisDescriptor:series:"u8), arg_attributedTitle, arg_summary, arg_xAxis, arg_yAxis, arg_series);
+            new AXChartDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorSeries.Value, Native.Library, "initWithAttributedTitle:summary:xAxisDescriptor:yAxisDescriptor:series:"u8), arg_attributedTitle.Handle, arg_summary.Handle, arg_xAxis.Handle, arg_yAxis.Handle, arg_series.Handle));
         private static class Cache_InitWithTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries { internal static nint Value; }
         public AXChartDescriptor InitWithTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries(Foundation.NSString arg_title, Foundation.NSString arg_summary, Accessibility.AXDataAxisDescriptorProtocol arg_xAxis, Accessibility.AXNumericDataAxisDescriptor arg_yAxis, Foundation.NSArray arg_additionalAxes, Foundation.NSArray arg_series) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Accessibility.AXDataAxisDescriptorProtocol, Accessibility.AXNumericDataAxisDescriptor, Foundation.NSArray, Foundation.NSArray, AXChartDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries.Value, Native.Library, "initWithTitle:summary:xAxisDescriptor:yAxisDescriptor:additionalAxes:series:"u8), arg_title, arg_summary, arg_xAxis, arg_yAxis, arg_additionalAxes, arg_series);
+            new AXChartDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries.Value, Native.Library, "initWithTitle:summary:xAxisDescriptor:yAxisDescriptor:additionalAxes:series:"u8), arg_title.Handle, arg_summary.Handle, arg_xAxis.Handle, arg_yAxis.Handle, arg_additionalAxes.Handle, arg_series.Handle));
         private static class Cache_InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries { internal static nint Value; }
         public AXChartDescriptor InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries(Foundation.NSAttributedString arg_attributedTitle, Foundation.NSString arg_summary, Accessibility.AXDataAxisDescriptorProtocol arg_xAxis, Accessibility.AXNumericDataAxisDescriptor arg_yAxis, Foundation.NSArray arg_additionalAxes, Foundation.NSArray arg_series) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, Foundation.NSString, Accessibility.AXDataAxisDescriptorProtocol, Accessibility.AXNumericDataAxisDescriptor, Foundation.NSArray, Foundation.NSArray, AXChartDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries.Value, Native.Library, "initWithAttributedTitle:summary:xAxisDescriptor:yAxisDescriptor:additionalAxes:series:"u8), arg_attributedTitle, arg_summary, arg_xAxis, arg_yAxis, arg_additionalAxes, arg_series);
+            new AXChartDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries.Value, Native.Library, "initWithAttributedTitle:summary:xAxisDescriptor:yAxisDescriptor:additionalAxes:series:"u8), arg_attributedTitle.Handle, arg_summary.Handle, arg_xAxis.Handle, arg_yAxis.Handle, arg_additionalAxes.Handle, arg_series.Handle));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_AttributedTitle { internal static nint Value; }
         public Foundation.NSAttributedString AttributedTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributedTitle.Value, Native.Library, "attributedTitle"u8));
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributedTitle.Value, Native.Library, "attributedTitle"u8)));
         private static class Cache_SetAttributedTitle { internal static nint Value; }
         public void SetAttributedTitle(Foundation.NSAttributedString arg_attributedTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedTitle.Value, Native.Library, "setAttributedTitle:"u8), arg_attributedTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedTitle.Value, Native.Library, "setAttributedTitle:"u8), arg_attributedTitle.Handle);
         private static class Cache_Summary { internal static nint Value; }
         public Foundation.NSString Summary() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Summary.Value, Native.Library, "summary"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Summary.Value, Native.Library, "summary"u8)));
         private static class Cache_SetSummary { internal static nint Value; }
         public void SetSummary(Foundation.NSString arg_summary) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSummary.Value, Native.Library, "setSummary:"u8), arg_summary);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSummary.Value, Native.Library, "setSummary:"u8), arg_summary.Handle);
         private static class Cache_ContentDirection { internal static nint Value; }
         public Accessibility.AXChartDescriptorContentDirection ContentDirection() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXChartDescriptorContentDirection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentDirection.Value, Native.Library, "contentDirection"u8));
+            (Accessibility.AXChartDescriptorContentDirection)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ContentDirection.Value, Native.Library, "contentDirection"u8));
         private static class Cache_SetContentDirection { internal static nint Value; }
         public void SetContentDirection(Accessibility.AXChartDescriptorContentDirection arg_contentDirection) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXChartDescriptorContentDirection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContentDirection.Value, Native.Library, "setContentDirection:"u8), arg_contentDirection);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentDirection.Value, Native.Library, "setContentDirection:"u8), (long)arg_contentDirection);
         private static class Cache_ContentFrame { internal static nint Value; }
         public CoreFoundation.CGRect ContentFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentFrame.Value, Native.Library, "contentFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ContentFrame.Value, Native.Library, "contentFrame"u8));
         private static class Cache_SetContentFrame { internal static nint Value; }
         public void SetContentFrame(CoreFoundation.CGRect arg_contentFrame) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContentFrame.Value, Native.Library, "setContentFrame:"u8), arg_contentFrame);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentFrame.Value, Native.Library, "setContentFrame:"u8), arg_contentFrame);
         private static class Cache_Series { internal static nint Value; }
         public Foundation.NSArray Series() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Series.Value, Native.Library, "series"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Series.Value, Native.Library, "series"u8)));
         private static class Cache_SetSeries { internal static nint Value; }
         public void SetSeries(Foundation.NSArray arg_series) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSeries.Value, Native.Library, "setSeries:"u8), arg_series);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSeries.Value, Native.Library, "setSeries:"u8), arg_series.Handle);
         private static class Cache_XAxis { internal static nint Value; }
         public Accessibility.AXDataAxisDescriptorProtocol XAxis() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataAxisDescriptorProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XAxis.Value, Native.Library, "xAxis"u8));
+            new Accessibility.AXDataAxisDescriptorProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_XAxis.Value, Native.Library, "xAxis"u8)));
         private static class Cache_SetXAxis { internal static nint Value; }
         public void SetXAxis(Accessibility.AXDataAxisDescriptorProtocol arg_xAxis) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataAxisDescriptorProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetXAxis.Value, Native.Library, "setXAxis:"u8), arg_xAxis);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetXAxis.Value, Native.Library, "setXAxis:"u8), arg_xAxis.Handle);
         private static class Cache_YAxis { internal static nint Value; }
         public Accessibility.AXNumericDataAxisDescriptor YAxis() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXNumericDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_YAxis.Value, Native.Library, "yAxis"u8));
+            new Accessibility.AXNumericDataAxisDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_YAxis.Value, Native.Library, "yAxis"u8)));
         private static class Cache_SetYAxis { internal static nint Value; }
         public void SetYAxis(Accessibility.AXNumericDataAxisDescriptor arg_yAxis) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXNumericDataAxisDescriptor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetYAxis.Value, Native.Library, "setYAxis:"u8), arg_yAxis);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetYAxis.Value, Native.Library, "setYAxis:"u8), arg_yAxis.Handle);
         private static class Cache_AdditionalAxes { internal static nint Value; }
         public Foundation.NSArray AdditionalAxes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdditionalAxes.Value, Native.Library, "additionalAxes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdditionalAxes.Value, Native.Library, "additionalAxes"u8)));
         private static class Cache_SetAdditionalAxes { internal static nint Value; }
         public void SetAdditionalAxes(Foundation.NSArray arg_additionalAxes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalAxes.Value, Native.Library, "setAdditionalAxes:"u8), arg_additionalAxes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalAxes.Value, Native.Library, "setAdditionalAxes:"u8), arg_additionalAxes.Handle);
     }
     public readonly partial struct AXDataSeriesDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -105,34 +105,34 @@ public static unsafe partial class Accessibility
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameIsContinuousDataPoints { internal static nint Value; }
         public AXDataSeriesDescriptor InitWithNameIsContinuousDataPoints(Foundation.NSString arg_name, bool arg_isContinuous, Foundation.NSArray arg_dataPoints) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, Foundation.NSArray, AXDataSeriesDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameIsContinuousDataPoints.Value, Native.Library, "initWithName:isContinuous:dataPoints:"u8), arg_name, arg_isContinuous, arg_dataPoints);
+            new AXDataSeriesDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameIsContinuousDataPoints.Value, Native.Library, "initWithName:isContinuous:dataPoints:"u8), arg_name.Handle, arg_isContinuous, arg_dataPoints.Handle));
         private static class Cache_InitWithAttributedNameIsContinuousDataPoints { internal static nint Value; }
         public AXDataSeriesDescriptor InitWithAttributedNameIsContinuousDataPoints(Foundation.NSAttributedString arg_attributedName, bool arg_isContinuous, Foundation.NSArray arg_dataPoints) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, bool, Foundation.NSArray, AXDataSeriesDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedNameIsContinuousDataPoints.Value, Native.Library, "initWithAttributedName:isContinuous:dataPoints:"u8), arg_attributedName, arg_isContinuous, arg_dataPoints);
+            new AXDataSeriesDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedNameIsContinuousDataPoints.Value, Native.Library, "initWithAttributedName:isContinuous:dataPoints:"u8), arg_attributedName.Handle, arg_isContinuous, arg_dataPoints.Handle));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name.Handle);
         private static class Cache_AttributedName { internal static nint Value; }
         public Foundation.NSAttributedString AttributedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributedName.Value, Native.Library, "attributedName"u8));
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributedName.Value, Native.Library, "attributedName"u8)));
         private static class Cache_SetAttributedName { internal static nint Value; }
         public void SetAttributedName(Foundation.NSAttributedString arg_attributedName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedName.Value, Native.Library, "setAttributedName:"u8), arg_attributedName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedName.Value, Native.Library, "setAttributedName:"u8), arg_attributedName.Handle);
         private static class Cache_IsContinuous { internal static nint Value; }
         public bool IsContinuous() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsContinuous.Value, Native.Library, "isContinuous"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsContinuous.Value, Native.Library, "isContinuous"u8));
         private static class Cache_SetIsContinuous { internal static nint Value; }
         public void SetIsContinuous(bool arg_isContinuous) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIsContinuous.Value, Native.Library, "setIsContinuous:"u8), arg_isContinuous);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIsContinuous.Value, Native.Library, "setIsContinuous:"u8), arg_isContinuous);
         private static class Cache_DataPoints { internal static nint Value; }
         public Foundation.NSArray DataPoints() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataPoints.Value, Native.Library, "dataPoints"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataPoints.Value, Native.Library, "dataPoints"u8)));
         private static class Cache_SetDataPoints { internal static nint Value; }
         public void SetDataPoints(Foundation.NSArray arg_dataPoints) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDataPoints.Value, Native.Library, "setDataPoints:"u8), arg_dataPoints);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDataPoints.Value, Native.Library, "setDataPoints:"u8), arg_dataPoints.Handle);
     }
     public readonly partial struct AXDataPoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -144,43 +144,43 @@ public static unsafe partial class Accessibility
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithXY { internal static nint Value; }
         public AXDataPoint InitWithXY(Accessibility.AXDataPointValue arg_xValue, Accessibility.AXDataPointValue arg_yValue) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue, Accessibility.AXDataPointValue, AXDataPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithXY.Value, Native.Library, "initWithX:y:"u8), arg_xValue, arg_yValue);
+            new AXDataPoint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithXY.Value, Native.Library, "initWithX:y:"u8), arg_xValue.Handle, arg_yValue.Handle));
         private static class Cache_InitWithXYAdditionalValues { internal static nint Value; }
         public AXDataPoint InitWithXYAdditionalValues(Accessibility.AXDataPointValue arg_xValue, Accessibility.AXDataPointValue arg_yValue, Foundation.NSArray arg_additionalValues) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue, Accessibility.AXDataPointValue, Foundation.NSArray, AXDataPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithXYAdditionalValues.Value, Native.Library, "initWithX:y:additionalValues:"u8), arg_xValue, arg_yValue, arg_additionalValues);
+            new AXDataPoint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithXYAdditionalValues.Value, Native.Library, "initWithX:y:additionalValues:"u8), arg_xValue.Handle, arg_yValue.Handle, arg_additionalValues.Handle));
         private static class Cache_InitWithXYAdditionalValuesLabel { internal static nint Value; }
         public AXDataPoint InitWithXYAdditionalValuesLabel(Accessibility.AXDataPointValue arg_xValue, Accessibility.AXDataPointValue arg_yValue, Foundation.NSArray arg_additionalValues, Foundation.NSString arg_label) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue, Accessibility.AXDataPointValue, Foundation.NSArray, Foundation.NSString, AXDataPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithXYAdditionalValuesLabel.Value, Native.Library, "initWithX:y:additionalValues:label:"u8), arg_xValue, arg_yValue, arg_additionalValues, arg_label);
+            new AXDataPoint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithXYAdditionalValuesLabel.Value, Native.Library, "initWithX:y:additionalValues:label:"u8), arg_xValue.Handle, arg_yValue.Handle, arg_additionalValues.Handle, arg_label.Handle));
         private static class Cache_XValue { internal static nint Value; }
         public Accessibility.AXDataPointValue XValue() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XValue.Value, Native.Library, "xValue"u8));
+            new Accessibility.AXDataPointValue(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_XValue.Value, Native.Library, "xValue"u8)));
         private static class Cache_SetXValue { internal static nint Value; }
         public void SetXValue(Accessibility.AXDataPointValue arg_xValue) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetXValue.Value, Native.Library, "setXValue:"u8), arg_xValue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetXValue.Value, Native.Library, "setXValue:"u8), arg_xValue.Handle);
         private static class Cache_YValue { internal static nint Value; }
         public Accessibility.AXDataPointValue YValue() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_YValue.Value, Native.Library, "yValue"u8));
+            new Accessibility.AXDataPointValue(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_YValue.Value, Native.Library, "yValue"u8)));
         private static class Cache_SetYValue { internal static nint Value; }
         public void SetYValue(Accessibility.AXDataPointValue arg_yValue) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetYValue.Value, Native.Library, "setYValue:"u8), arg_yValue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetYValue.Value, Native.Library, "setYValue:"u8), arg_yValue.Handle);
         private static class Cache_AdditionalValues { internal static nint Value; }
         public Foundation.NSArray AdditionalValues() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdditionalValues.Value, Native.Library, "additionalValues"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdditionalValues.Value, Native.Library, "additionalValues"u8)));
         private static class Cache_SetAdditionalValues { internal static nint Value; }
         public void SetAdditionalValues(Foundation.NSArray arg_additionalValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalValues.Value, Native.Library, "setAdditionalValues:"u8), arg_additionalValues);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalValues.Value, Native.Library, "setAdditionalValues:"u8), arg_additionalValues.Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8)));
         private static class Cache_SetLabel { internal static nint Value; }
         public void SetLabel(Foundation.NSString arg_label) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLabel.Value, Native.Library, "setLabel:"u8), arg_label);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLabel.Value, Native.Library, "setLabel:"u8), arg_label.Handle);
         private static class Cache_AttributedLabel { internal static nint Value; }
         public Foundation.NSAttributedString AttributedLabel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributedLabel.Value, Native.Library, "attributedLabel"u8));
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributedLabel.Value, Native.Library, "attributedLabel"u8)));
         private static class Cache_SetAttributedLabel { internal static nint Value; }
         public void SetAttributedLabel(Foundation.NSAttributedString arg_attributedLabel) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedLabel.Value, Native.Library, "setAttributedLabel:"u8), arg_attributedLabel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedLabel.Value, Native.Library, "setAttributedLabel:"u8), arg_attributedLabel.Handle);
     }
     public readonly partial struct AXDataPointValue(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -192,22 +192,22 @@ public static unsafe partial class Accessibility
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ValueWithNumber { internal static nint Value; }
         public static AXDataPointValue ValueWithNumber(double arg_number) =>
-            ((delegate* unmanaged<nint, nint, double, AXDataPointValue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithNumber.Value, Native.Library, "valueWithNumber:"u8), arg_number);
+            new AXDataPointValue(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithNumber.Value, Native.Library, "valueWithNumber:"u8), arg_number));
         private static class Cache_ValueWithCategory { internal static nint Value; }
         public static AXDataPointValue ValueWithCategory(Foundation.NSString arg_category) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AXDataPointValue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithCategory.Value, Native.Library, "valueWithCategory:"u8), arg_category);
+            new AXDataPointValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithCategory.Value, Native.Library, "valueWithCategory:"u8), arg_category.Handle));
         private static class Cache_Number { internal static nint Value; }
         public double Number() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Number.Value, Native.Library, "number"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Number.Value, Native.Library, "number"u8));
         private static class Cache_SetNumber { internal static nint Value; }
         public void SetNumber(double arg_number) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumber.Value, Native.Library, "setNumber:"u8), arg_number);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumber.Value, Native.Library, "setNumber:"u8), arg_number);
         private static class Cache_Category { internal static nint Value; }
         public Foundation.NSString Category() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8)));
         private static class Cache_SetCategory { internal static nint Value; }
         public void SetCategory(Foundation.NSString arg_category) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category.Handle);
     }
     public readonly partial struct AXDataAxisDescriptorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -218,16 +218,16 @@ public static unsafe partial class Accessibility
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_AttributedTitle { internal static nint Value; }
         public Foundation.NSAttributedString AttributedTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributedTitle.Value, Native.Library, "attributedTitle"u8));
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributedTitle.Value, Native.Library, "attributedTitle"u8)));
         private static class Cache_SetAttributedTitle { internal static nint Value; }
         public void SetAttributedTitle(Foundation.NSAttributedString arg_attributedTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedTitle.Value, Native.Library, "setAttributedTitle:"u8), arg_attributedTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedTitle.Value, Native.Library, "setAttributedTitle:"u8), arg_attributedTitle.Handle);
     }
     public readonly partial struct AXNumericDataAxisDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -239,40 +239,40 @@ public static unsafe partial class Accessibility
         public Accessibility.AXDataAxisDescriptorProtocol AsAXDataAxisDescriptorProtocol => new(Handle);
         private static class Cache_InitWithTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider { internal static nint Value; }
         public AXNumericDataAxisDescriptor InitWithTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider(Foundation.NSString arg_title, double arg_lowerbound, double arg_upperBound, Foundation.NSArray arg_gridlinePositions, nint arg_valueDescriptionProvider) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double, double, Foundation.NSArray, nint, AXNumericDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider.Value, Native.Library, "initWithTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:"u8), arg_title, arg_lowerbound, arg_upperBound, arg_gridlinePositions, arg_valueDescriptionProvider);
+            new AXNumericDataAxisDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_double_double_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider.Value, Native.Library, "initWithTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:"u8), arg_title.Handle, arg_lowerbound, arg_upperBound, arg_gridlinePositions.Handle, arg_valueDescriptionProvider));
         private static class Cache_InitWithAttributedTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider { internal static nint Value; }
         public AXNumericDataAxisDescriptor InitWithAttributedTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider(Foundation.NSAttributedString arg_attributedTitle, double arg_lowerbound, double arg_upperBound, Foundation.NSArray arg_gridlinePositions, nint arg_valueDescriptionProvider) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, double, double, Foundation.NSArray, nint, AXNumericDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider.Value, Native.Library, "initWithAttributedTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:"u8), arg_attributedTitle, arg_lowerbound, arg_upperBound, arg_gridlinePositions, arg_valueDescriptionProvider);
+            new AXNumericDataAxisDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_double_double_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider.Value, Native.Library, "initWithAttributedTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:"u8), arg_attributedTitle.Handle, arg_lowerbound, arg_upperBound, arg_gridlinePositions.Handle, arg_valueDescriptionProvider));
         private static class Cache_ScaleType { internal static nint Value; }
         public Accessibility.AXNumericDataAxisDescriptorScale ScaleType() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXNumericDataAxisDescriptorScale>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScaleType.Value, Native.Library, "scaleType"u8));
+            (Accessibility.AXNumericDataAxisDescriptorScale)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ScaleType.Value, Native.Library, "scaleType"u8));
         private static class Cache_SetScaleType { internal static nint Value; }
         public void SetScaleType(Accessibility.AXNumericDataAxisDescriptorScale arg_scaleType) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXNumericDataAxisDescriptorScale, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScaleType.Value, Native.Library, "setScaleType:"u8), arg_scaleType);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetScaleType.Value, Native.Library, "setScaleType:"u8), (long)arg_scaleType);
         private static class Cache_LowerBound { internal static nint Value; }
         public double LowerBound() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowerBound.Value, Native.Library, "lowerBound"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LowerBound.Value, Native.Library, "lowerBound"u8));
         private static class Cache_SetLowerBound { internal static nint Value; }
         public void SetLowerBound(double arg_lowerBound) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLowerBound.Value, Native.Library, "setLowerBound:"u8), arg_lowerBound);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLowerBound.Value, Native.Library, "setLowerBound:"u8), arg_lowerBound);
         private static class Cache_UpperBound { internal static nint Value; }
         public double UpperBound() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpperBound.Value, Native.Library, "upperBound"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UpperBound.Value, Native.Library, "upperBound"u8));
         private static class Cache_SetUpperBound { internal static nint Value; }
         public void SetUpperBound(double arg_upperBound) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUpperBound.Value, Native.Library, "setUpperBound:"u8), arg_upperBound);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetUpperBound.Value, Native.Library, "setUpperBound:"u8), arg_upperBound);
         private static class Cache_ValueDescriptionProvider { internal static nint Value; }
         public nint ValueDescriptionProvider() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueDescriptionProvider.Value, Native.Library, "valueDescriptionProvider"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueDescriptionProvider.Value, Native.Library, "valueDescriptionProvider"u8));
         private static class Cache_SetValueDescriptionProvider { internal static nint Value; }
         public void SetValueDescriptionProvider(nint arg_valueDescriptionProvider) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueDescriptionProvider.Value, Native.Library, "setValueDescriptionProvider:"u8), arg_valueDescriptionProvider);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueDescriptionProvider.Value, Native.Library, "setValueDescriptionProvider:"u8), arg_valueDescriptionProvider);
         private static class Cache_GridlinePositions { internal static nint Value; }
         public Foundation.NSArray GridlinePositions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GridlinePositions.Value, Native.Library, "gridlinePositions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GridlinePositions.Value, Native.Library, "gridlinePositions"u8)));
         private static class Cache_SetGridlinePositions { internal static nint Value; }
         public void SetGridlinePositions(Foundation.NSArray arg_gridlinePositions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGridlinePositions.Value, Native.Library, "setGridlinePositions:"u8), arg_gridlinePositions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGridlinePositions.Value, Native.Library, "setGridlinePositions:"u8), arg_gridlinePositions.Handle);
     }
     public readonly partial struct AXCategoricalDataAxisDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -284,16 +284,16 @@ public static unsafe partial class Accessibility
         public Accessibility.AXDataAxisDescriptorProtocol AsAXDataAxisDescriptorProtocol => new(Handle);
         private static class Cache_InitWithTitleCategoryOrder { internal static nint Value; }
         public AXCategoricalDataAxisDescriptor InitWithTitleCategoryOrder(Foundation.NSString arg_title, Foundation.NSArray arg_categoryOrder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, AXCategoricalDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleCategoryOrder.Value, Native.Library, "initWithTitle:categoryOrder:"u8), arg_title, arg_categoryOrder);
+            new AXCategoricalDataAxisDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleCategoryOrder.Value, Native.Library, "initWithTitle:categoryOrder:"u8), arg_title.Handle, arg_categoryOrder.Handle));
         private static class Cache_InitWithAttributedTitleCategoryOrder { internal static nint Value; }
         public AXCategoricalDataAxisDescriptor InitWithAttributedTitleCategoryOrder(Foundation.NSAttributedString arg_attributedTitle, Foundation.NSArray arg_categoryOrder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, Foundation.NSArray, AXCategoricalDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleCategoryOrder.Value, Native.Library, "initWithAttributedTitle:categoryOrder:"u8), arg_attributedTitle, arg_categoryOrder);
+            new AXCategoricalDataAxisDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleCategoryOrder.Value, Native.Library, "initWithAttributedTitle:categoryOrder:"u8), arg_attributedTitle.Handle, arg_categoryOrder.Handle));
         private static class Cache_CategoryOrder { internal static nint Value; }
         public Foundation.NSArray CategoryOrder() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryOrder.Value, Native.Library, "categoryOrder"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CategoryOrder.Value, Native.Library, "categoryOrder"u8)));
         private static class Cache_SetCategoryOrder { internal static nint Value; }
         public void SetCategoryOrder(Foundation.NSArray arg_categoryOrder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryOrder.Value, Native.Library, "setCategoryOrder:"u8), arg_categoryOrder);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryOrder.Value, Native.Library, "setCategoryOrder:"u8), arg_categoryOrder.Handle);
     }
     public readonly partial struct AXLiveAudioGraph(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -304,13 +304,13 @@ public static unsafe partial class Accessibility
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Start { internal static nint Value; }
         public static void Start() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
         private static class Cache_UpdateValue { internal static nint Value; }
         public static void UpdateValue(double arg_value) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UpdateValue.Value, Native.Library, "updateValue:"u8), arg_value);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UpdateValue.Value, Native.Library, "updateValue:"u8), arg_value);
         private static class Cache_Stop { internal static nint Value; }
         public static void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
     }
     public readonly partial struct AXBrailleMap(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -323,16 +323,16 @@ public static unsafe partial class Accessibility
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SetHeightAtPoint { internal static nint Value; }
         public void SetHeightAtPoint(float arg_status, CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, float, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHeightAtPoint.Value, Native.Library, "setHeight:atPoint:"u8), arg_status, arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_float_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHeightAtPoint.Value, Native.Library, "setHeight:atPoint:"u8), arg_status, arg_point);
         private static class Cache_HeightAtPoint { internal static nint Value; }
         public float HeightAtPoint(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeightAtPoint.Value, Native.Library, "heightAtPoint:"u8), arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_float(Handle, ObjCRuntime.Selector(ref Cache_HeightAtPoint.Value, Native.Library, "heightAtPoint:"u8), arg_point);
         private static class Cache_PresentImage { internal static nint Value; }
         public void PresentImage(void* arg_image) =>
-            ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentImage.Value, Native.Library, "presentImage:"u8), arg_image);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_PresentImage.Value, Native.Library, "presentImage:"u8), arg_image);
         private static class Cache_Dimensions { internal static nint Value; }
         public CoreFoundation.CGSize Dimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dimensions.Value, Native.Library, "dimensions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Dimensions.Value, Native.Library, "dimensions"u8));
     }
     public readonly partial struct AXBrailleMapRendererProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -345,22 +345,22 @@ public static unsafe partial class Accessibility
         public bool CanInvoke_AccessibilityBrailleMapRenderRegion() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderRegion.Value, Native.Library, "accessibilityBrailleMapRenderRegion"u8)));
         public CoreFoundation.CGRect AccessibilityBrailleMapRenderRegion() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderRegion.Value, Native.Library, "accessibilityBrailleMapRenderRegion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderRegion.Value, Native.Library, "accessibilityBrailleMapRenderRegion"u8));
         private static class Cache_SetAccessibilityBrailleMapRenderRegion { internal static nint Value; }
         public bool CanInvoke_SetAccessibilityBrailleMapRenderRegion() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderRegion.Value, Native.Library, "setAccessibilityBrailleMapRenderRegion:"u8)));
         public void SetAccessibilityBrailleMapRenderRegion(CoreFoundation.CGRect arg_accessibilityBrailleMapRenderRegion) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderRegion.Value, Native.Library, "setAccessibilityBrailleMapRenderRegion:"u8), arg_accessibilityBrailleMapRenderRegion);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderRegion.Value, Native.Library, "setAccessibilityBrailleMapRenderRegion:"u8), arg_accessibilityBrailleMapRenderRegion);
         private static class Cache_AccessibilityBrailleMapRenderer { internal static nint Value; }
         public bool CanInvoke_AccessibilityBrailleMapRenderer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderer.Value, Native.Library, "accessibilityBrailleMapRenderer"u8)));
         public nint AccessibilityBrailleMapRenderer() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderer.Value, Native.Library, "accessibilityBrailleMapRenderer"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderer.Value, Native.Library, "accessibilityBrailleMapRenderer"u8));
         private static class Cache_SetAccessibilityBrailleMapRenderer { internal static nint Value; }
         public bool CanInvoke_SetAccessibilityBrailleMapRenderer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderer.Value, Native.Library, "setAccessibilityBrailleMapRenderer:"u8)));
         public void SetAccessibilityBrailleMapRenderer(nint arg_accessibilityBrailleMapRenderer) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderer.Value, Native.Library, "setAccessibilityBrailleMapRenderer:"u8), arg_accessibilityBrailleMapRenderer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderer.Value, Native.Library, "setAccessibilityBrailleMapRenderer:"u8), arg_accessibilityBrailleMapRenderer);
     }
     public readonly partial struct AXCustomContent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -373,28 +373,28 @@ public static unsafe partial class Accessibility
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CustomContentWithLabelValue { internal static nint Value; }
         public static AXCustomContent CustomContentWithLabelValue(Foundation.NSString arg_label, Foundation.NSString arg_value) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, AXCustomContent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomContentWithLabelValue.Value, Native.Library, "customContentWithLabel:value:"u8), arg_label, arg_value);
+            new AXCustomContent(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomContentWithLabelValue.Value, Native.Library, "customContentWithLabel:value:"u8), arg_label.Handle, arg_value.Handle));
         private static class Cache_CustomContentWithAttributedLabelAttributedValue { internal static nint Value; }
         public static AXCustomContent CustomContentWithAttributedLabelAttributedValue(Foundation.NSAttributedString arg_label, Foundation.NSAttributedString arg_value) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, Foundation.NSAttributedString, AXCustomContent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomContentWithAttributedLabelAttributedValue.Value, Native.Library, "customContentWithAttributedLabel:attributedValue:"u8), arg_label, arg_value);
+            new AXCustomContent(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomContentWithAttributedLabelAttributedValue.Value, Native.Library, "customContentWithAttributedLabel:attributedValue:"u8), arg_label.Handle, arg_value.Handle));
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8)));
         private static class Cache_AttributedLabel { internal static nint Value; }
         public Foundation.NSAttributedString AttributedLabel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributedLabel.Value, Native.Library, "attributedLabel"u8));
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributedLabel.Value, Native.Library, "attributedLabel"u8)));
         private static class Cache_Value { internal static nint Value; }
         public Foundation.NSString Value() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8)));
         private static class Cache_AttributedValue { internal static nint Value; }
         public Foundation.NSAttributedString AttributedValue() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributedValue.Value, Native.Library, "attributedValue"u8));
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributedValue.Value, Native.Library, "attributedValue"u8)));
         private static class Cache_Importance { internal static nint Value; }
         public Accessibility.AXCustomContentImportance Importance() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXCustomContentImportance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Importance.Value, Native.Library, "importance"u8));
+            (Accessibility.AXCustomContentImportance)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Importance.Value, Native.Library, "importance"u8));
         private static class Cache_SetImportance { internal static nint Value; }
         public void SetImportance(Accessibility.AXCustomContentImportance arg_importance) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXCustomContentImportance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImportance.Value, Native.Library, "setImportance:"u8), arg_importance);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetImportance.Value, Native.Library, "setImportance:"u8), (ulong)arg_importance);
     }
     public readonly partial struct AXCustomContentProviderProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -405,20 +405,20 @@ public static unsafe partial class Accessibility
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityCustomContent { internal static nint Value; }
         public Foundation.NSArray AccessibilityCustomContent() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCustomContent.Value, Native.Library, "accessibilityCustomContent"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCustomContent.Value, Native.Library, "accessibilityCustomContent"u8)));
         private static class Cache_SetAccessibilityCustomContent { internal static nint Value; }
         public void SetAccessibilityCustomContent(Foundation.NSArray arg_accessibilityCustomContent) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCustomContent.Value, Native.Library, "setAccessibilityCustomContent:"u8), arg_accessibilityCustomContent);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCustomContent.Value, Native.Library, "setAccessibilityCustomContent:"u8), arg_accessibilityCustomContent.Handle);
         private static class Cache_AccessibilityCustomContentBlock { internal static nint Value; }
         public bool CanInvoke_AccessibilityCustomContentBlock() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccessibilityCustomContentBlock.Value, Native.Library, "accessibilityCustomContentBlock"u8)));
         public nint AccessibilityCustomContentBlock() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCustomContentBlock.Value, Native.Library, "accessibilityCustomContentBlock"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCustomContentBlock.Value, Native.Library, "accessibilityCustomContentBlock"u8));
         private static class Cache_SetAccessibilityCustomContentBlock { internal static nint Value; }
         public bool CanInvoke_SetAccessibilityCustomContentBlock() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetAccessibilityCustomContentBlock.Value, Native.Library, "setAccessibilityCustomContentBlock:"u8)));
         public void SetAccessibilityCustomContentBlock(nint arg_accessibilityCustomContentBlock) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCustomContentBlock.Value, Native.Library, "setAccessibilityCustomContentBlock:"u8), arg_accessibilityCustomContentBlock);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCustomContentBlock.Value, Native.Library, "setAccessibilityCustomContentBlock:"u8), arg_accessibilityCustomContentBlock);
     }
     public readonly partial struct AXRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -431,10 +431,10 @@ public static unsafe partial class Accessibility
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CurrentRequest { internal static nint Value; }
         public static Accessibility.AXRequest CurrentRequest() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRequest.Value, Native.Library, "currentRequest"u8));
+            new Accessibility.AXRequest(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRequest.Value, Native.Library, "currentRequest"u8)));
         private static class Cache_Technology { internal static nint Value; }
         public Foundation.NSString Technology() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Technology.Value, Native.Library, "technology"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Technology.Value, Native.Library, "technology"u8)));
     }
     public readonly partial struct AXMathExpression(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -453,10 +453,10 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public AXMathExpressionNumber InitWithContent(Foundation.NSString arg_content) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AXMathExpressionNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContent.Value, Native.Library, "initWithContent:"u8), arg_content);
+            new AXMathExpressionNumber(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContent.Value, Native.Library, "initWithContent:"u8), arg_content.Handle));
         private static class Cache_Content { internal static nint Value; }
         public Foundation.NSString Content() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8)));
     }
     public readonly partial struct AXMathExpressionIdentifier(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -467,10 +467,10 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public AXMathExpressionIdentifier InitWithContent(Foundation.NSString arg_content) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AXMathExpressionIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContent.Value, Native.Library, "initWithContent:"u8), arg_content);
+            new AXMathExpressionIdentifier(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContent.Value, Native.Library, "initWithContent:"u8), arg_content.Handle));
         private static class Cache_Content { internal static nint Value; }
         public Foundation.NSString Content() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8)));
     }
     public readonly partial struct AXMathExpressionOperator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -481,10 +481,10 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public AXMathExpressionOperator InitWithContent(Foundation.NSString arg_content) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AXMathExpressionOperator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContent.Value, Native.Library, "initWithContent:"u8), arg_content);
+            new AXMathExpressionOperator(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContent.Value, Native.Library, "initWithContent:"u8), arg_content.Handle));
         private static class Cache_Content { internal static nint Value; }
         public Foundation.NSString Content() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8)));
     }
     public readonly partial struct AXMathExpressionText(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -495,10 +495,10 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public AXMathExpressionText InitWithContent(Foundation.NSString arg_content) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AXMathExpressionText>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContent.Value, Native.Library, "initWithContent:"u8), arg_content);
+            new AXMathExpressionText(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContent.Value, Native.Library, "initWithContent:"u8), arg_content.Handle));
         private static class Cache_Content { internal static nint Value; }
         public Foundation.NSString Content() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8)));
     }
     public readonly partial struct AXMathExpressionFenced(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -509,16 +509,16 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressionsOpenStringCloseString { internal static nint Value; }
         public AXMathExpressionFenced InitWithExpressionsOpenStringCloseString(Foundation.NSArray arg_expressions, Foundation.NSString arg_openString, Foundation.NSString arg_closeString) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, Foundation.NSString, AXMathExpressionFenced>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressionsOpenStringCloseString.Value, Native.Library, "initWithExpressions:openString:closeString:"u8), arg_expressions, arg_openString, arg_closeString);
+            new AXMathExpressionFenced(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressionsOpenStringCloseString.Value, Native.Library, "initWithExpressions:openString:closeString:"u8), arg_expressions.Handle, arg_openString.Handle, arg_closeString.Handle));
         private static class Cache_Expressions { internal static nint Value; }
         public Foundation.NSArray Expressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8)));
         private static class Cache_OpenString { internal static nint Value; }
         public Foundation.NSString OpenString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpenString.Value, Native.Library, "openString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OpenString.Value, Native.Library, "openString"u8)));
         private static class Cache_CloseString { internal static nint Value; }
         public Foundation.NSString CloseString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CloseString.Value, Native.Library, "closeString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CloseString.Value, Native.Library, "closeString"u8)));
     }
     public readonly partial struct AXMathExpressionRow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -529,10 +529,10 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressions { internal static nint Value; }
         public AXMathExpressionRow InitWithExpressions(Foundation.NSArray arg_expressions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, AXMathExpressionRow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressions.Value, Native.Library, "initWithExpressions:"u8), arg_expressions);
+            new AXMathExpressionRow(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressions.Value, Native.Library, "initWithExpressions:"u8), arg_expressions.Handle));
         private static class Cache_Expressions { internal static nint Value; }
         public Foundation.NSArray Expressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8)));
     }
     public readonly partial struct AXMathExpressionTable(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -543,10 +543,10 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressions { internal static nint Value; }
         public AXMathExpressionTable InitWithExpressions(Foundation.NSArray arg_expressions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, AXMathExpressionTable>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressions.Value, Native.Library, "initWithExpressions:"u8), arg_expressions);
+            new AXMathExpressionTable(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressions.Value, Native.Library, "initWithExpressions:"u8), arg_expressions.Handle));
         private static class Cache_Expressions { internal static nint Value; }
         public Foundation.NSArray Expressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8)));
     }
     public readonly partial struct AXMathExpressionTableRow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -557,10 +557,10 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressions { internal static nint Value; }
         public AXMathExpressionTableRow InitWithExpressions(Foundation.NSArray arg_expressions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, AXMathExpressionTableRow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressions.Value, Native.Library, "initWithExpressions:"u8), arg_expressions);
+            new AXMathExpressionTableRow(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressions.Value, Native.Library, "initWithExpressions:"u8), arg_expressions.Handle));
         private static class Cache_Expressions { internal static nint Value; }
         public Foundation.NSArray Expressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8)));
     }
     public readonly partial struct AXMathExpressionTableCell(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -571,10 +571,10 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressions { internal static nint Value; }
         public AXMathExpressionTableCell InitWithExpressions(Foundation.NSArray arg_expressions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, AXMathExpressionTableCell>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressions.Value, Native.Library, "initWithExpressions:"u8), arg_expressions);
+            new AXMathExpressionTableCell(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithExpressions.Value, Native.Library, "initWithExpressions:"u8), arg_expressions.Handle));
         private static class Cache_Expressions { internal static nint Value; }
         public Foundation.NSArray Expressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Expressions.Value, Native.Library, "expressions"u8)));
     }
     public readonly partial struct AXMathExpressionUnderOver(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -585,16 +585,16 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithBaseExpressionUnderExpressionOverExpression { internal static nint Value; }
         public AXMathExpressionUnderOver InitWithBaseExpressionUnderExpressionOverExpression(Accessibility.AXMathExpression arg_baseExpression, Accessibility.AXMathExpression arg_underExpression, Accessibility.AXMathExpression arg_overExpression) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression, Accessibility.AXMathExpression, Accessibility.AXMathExpression, AXMathExpressionUnderOver>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBaseExpressionUnderExpressionOverExpression.Value, Native.Library, "initWithBaseExpression:underExpression:overExpression:"u8), arg_baseExpression, arg_underExpression, arg_overExpression);
+            new AXMathExpressionUnderOver(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBaseExpressionUnderExpressionOverExpression.Value, Native.Library, "initWithBaseExpression:underExpression:overExpression:"u8), arg_baseExpression.Handle, arg_underExpression.Handle, arg_overExpression.Handle));
         private static class Cache_BaseExpression { internal static nint Value; }
         public Accessibility.AXMathExpression BaseExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseExpression.Value, Native.Library, "baseExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BaseExpression.Value, Native.Library, "baseExpression"u8)));
         private static class Cache_UnderExpression { internal static nint Value; }
         public Accessibility.AXMathExpression UnderExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnderExpression.Value, Native.Library, "underExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnderExpression.Value, Native.Library, "underExpression"u8)));
         private static class Cache_OverExpression { internal static nint Value; }
         public Accessibility.AXMathExpression OverExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OverExpression.Value, Native.Library, "overExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OverExpression.Value, Native.Library, "overExpression"u8)));
     }
     public readonly partial struct AXMathExpressionSubSuperscript(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -605,16 +605,16 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithBaseExpressionSubscriptExpressionsSuperscriptExpressions { internal static nint Value; }
         public AXMathExpressionSubSuperscript InitWithBaseExpressionSubscriptExpressionsSuperscriptExpressions(Foundation.NSArray arg_baseExpression, Foundation.NSArray arg_subscriptExpressions, Foundation.NSArray arg_superscriptExpressions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, Foundation.NSArray, AXMathExpressionSubSuperscript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBaseExpressionSubscriptExpressionsSuperscriptExpressions.Value, Native.Library, "initWithBaseExpression:subscriptExpressions:superscriptExpressions:"u8), arg_baseExpression, arg_subscriptExpressions, arg_superscriptExpressions);
+            new AXMathExpressionSubSuperscript(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBaseExpressionSubscriptExpressionsSuperscriptExpressions.Value, Native.Library, "initWithBaseExpression:subscriptExpressions:superscriptExpressions:"u8), arg_baseExpression.Handle, arg_subscriptExpressions.Handle, arg_superscriptExpressions.Handle));
         private static class Cache_BaseExpression { internal static nint Value; }
         public Accessibility.AXMathExpression BaseExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseExpression.Value, Native.Library, "baseExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BaseExpression.Value, Native.Library, "baseExpression"u8)));
         private static class Cache_SubscriptExpressions { internal static nint Value; }
         public Foundation.NSArray SubscriptExpressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubscriptExpressions.Value, Native.Library, "subscriptExpressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubscriptExpressions.Value, Native.Library, "subscriptExpressions"u8)));
         private static class Cache_SuperscriptExpressions { internal static nint Value; }
         public Foundation.NSArray SuperscriptExpressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SuperscriptExpressions.Value, Native.Library, "superscriptExpressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SuperscriptExpressions.Value, Native.Library, "superscriptExpressions"u8)));
     }
     public readonly partial struct AXMathExpressionFraction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -625,13 +625,13 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithNumeratorExpressionDenimonatorExpression { internal static nint Value; }
         public AXMathExpressionFraction InitWithNumeratorExpressionDenimonatorExpression(Accessibility.AXMathExpression arg_numeratorExpression, Accessibility.AXMathExpression arg_denimonatorExpression) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression, Accessibility.AXMathExpression, AXMathExpressionFraction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNumeratorExpressionDenimonatorExpression.Value, Native.Library, "initWithNumeratorExpression:denimonatorExpression:"u8), arg_numeratorExpression, arg_denimonatorExpression);
+            new AXMathExpressionFraction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNumeratorExpressionDenimonatorExpression.Value, Native.Library, "initWithNumeratorExpression:denimonatorExpression:"u8), arg_numeratorExpression.Handle, arg_denimonatorExpression.Handle));
         private static class Cache_NumeratorExpression { internal static nint Value; }
         public Accessibility.AXMathExpression NumeratorExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumeratorExpression.Value, Native.Library, "numeratorExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumeratorExpression.Value, Native.Library, "numeratorExpression"u8)));
         private static class Cache_DenimonatorExpression { internal static nint Value; }
         public Accessibility.AXMathExpression DenimonatorExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DenimonatorExpression.Value, Native.Library, "denimonatorExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DenimonatorExpression.Value, Native.Library, "denimonatorExpression"u8)));
     }
     public readonly partial struct AXMathExpressionMultiscript(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -642,16 +642,16 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithBaseExpressionPrescriptExpressionsPostscriptExpressions { internal static nint Value; }
         public AXMathExpressionMultiscript InitWithBaseExpressionPrescriptExpressionsPostscriptExpressions(Accessibility.AXMathExpression arg_baseExpression, Foundation.NSArray arg_prescriptExpressions, Foundation.NSArray arg_postscriptExpressions) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression, Foundation.NSArray, Foundation.NSArray, AXMathExpressionMultiscript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBaseExpressionPrescriptExpressionsPostscriptExpressions.Value, Native.Library, "initWithBaseExpression:prescriptExpressions:postscriptExpressions:"u8), arg_baseExpression, arg_prescriptExpressions, arg_postscriptExpressions);
+            new AXMathExpressionMultiscript(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBaseExpressionPrescriptExpressionsPostscriptExpressions.Value, Native.Library, "initWithBaseExpression:prescriptExpressions:postscriptExpressions:"u8), arg_baseExpression.Handle, arg_prescriptExpressions.Handle, arg_postscriptExpressions.Handle));
         private static class Cache_BaseExpression { internal static nint Value; }
         public Accessibility.AXMathExpression BaseExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseExpression.Value, Native.Library, "baseExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BaseExpression.Value, Native.Library, "baseExpression"u8)));
         private static class Cache_PrescriptExpressions { internal static nint Value; }
         public Foundation.NSArray PrescriptExpressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrescriptExpressions.Value, Native.Library, "prescriptExpressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PrescriptExpressions.Value, Native.Library, "prescriptExpressions"u8)));
         private static class Cache_PostscriptExpressions { internal static nint Value; }
         public Foundation.NSArray PostscriptExpressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PostscriptExpressions.Value, Native.Library, "postscriptExpressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PostscriptExpressions.Value, Native.Library, "postscriptExpressions"u8)));
     }
     public readonly partial struct AXMathExpressionRoot(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -662,13 +662,13 @@ public static unsafe partial class Accessibility
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithRadicandExpressionsRootIndexExpression { internal static nint Value; }
         public AXMathExpressionRoot InitWithRadicandExpressionsRootIndexExpression(Foundation.NSArray arg_radicandExpressions, Accessibility.AXMathExpression arg_rootIndexExpression) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Accessibility.AXMathExpression, AXMathExpressionRoot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRadicandExpressionsRootIndexExpression.Value, Native.Library, "initWithRadicandExpressions:rootIndexExpression:"u8), arg_radicandExpressions, arg_rootIndexExpression);
+            new AXMathExpressionRoot(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRadicandExpressionsRootIndexExpression.Value, Native.Library, "initWithRadicandExpressions:rootIndexExpression:"u8), arg_radicandExpressions.Handle, arg_rootIndexExpression.Handle));
         private static class Cache_RadicandExpressions { internal static nint Value; }
         public Foundation.NSArray RadicandExpressions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RadicandExpressions.Value, Native.Library, "radicandExpressions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RadicandExpressions.Value, Native.Library, "radicandExpressions"u8)));
         private static class Cache_RootIndexExpression { internal static nint Value; }
         public Accessibility.AXMathExpression RootIndexExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RootIndexExpression.Value, Native.Library, "rootIndexExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RootIndexExpression.Value, Native.Library, "rootIndexExpression"u8)));
     }
     public readonly partial struct AXMathExpressionProviderProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -679,7 +679,7 @@ public static unsafe partial class Accessibility
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityMathExpression { internal static nint Value; }
         public Accessibility.AXMathExpression AccessibilityMathExpression() =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXMathExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMathExpression.Value, Native.Library, "accessibilityMathExpression"u8));
+            new Accessibility.AXMathExpression(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMathExpression.Value, Native.Library, "accessibilityMathExpression"u8)));
     }
     public readonly partial struct AXBrailleTable(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -692,40 +692,40 @@ public static unsafe partial class Accessibility
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_SupportedLocales { internal static nint Value; }
         public static Foundation.NSSet SupportedLocales() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedLocales.Value, Native.Library, "supportedLocales"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedLocales.Value, Native.Library, "supportedLocales"u8)));
         private static class Cache_DefaultTableForLocale { internal static nint Value; }
         public static Accessibility.AXBrailleTable DefaultTableForLocale(Foundation.NSLocale arg_locale) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSLocale, Accessibility.AXBrailleTable>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultTableForLocale.Value, Native.Library, "defaultTableForLocale:"u8), arg_locale);
+            new Accessibility.AXBrailleTable(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultTableForLocale.Value, Native.Library, "defaultTableForLocale:"u8), arg_locale.Handle));
         private static class Cache_TablesForLocale { internal static nint Value; }
         public static Foundation.NSSet TablesForLocale(Foundation.NSLocale arg_locale) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSLocale, Foundation.NSSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TablesForLocale.Value, Native.Library, "tablesForLocale:"u8), arg_locale);
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TablesForLocale.Value, Native.Library, "tablesForLocale:"u8), arg_locale.Handle));
         private static class Cache_LanguageAgnosticTables { internal static nint Value; }
         public static Foundation.NSSet LanguageAgnosticTables() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LanguageAgnosticTables.Value, Native.Library, "languageAgnosticTables"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LanguageAgnosticTables.Value, Native.Library, "languageAgnosticTables"u8)));
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public AXBrailleTable InitWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AXBrailleTable>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier);
+            new AXBrailleTable(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_LocalizedName { internal static nint Value; }
         public Foundation.NSString LocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));
         private static class Cache_ProviderIdentifier { internal static nint Value; }
         public Foundation.NSString ProviderIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderIdentifier.Value, Native.Library, "providerIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderIdentifier.Value, Native.Library, "providerIdentifier"u8)));
         private static class Cache_LocalizedProviderName { internal static nint Value; }
         public Foundation.NSString LocalizedProviderName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedProviderName.Value, Native.Library, "localizedProviderName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedProviderName.Value, Native.Library, "localizedProviderName"u8)));
         private static class Cache_Language { internal static nint Value; }
         public Foundation.NSString Language() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_Locales { internal static nint Value; }
         public Foundation.NSSet Locales() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Locales.Value, Native.Library, "locales"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Locales.Value, Native.Library, "locales"u8)));
         private static class Cache_IsEightDot { internal static nint Value; }
         public bool IsEightDot() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEightDot.Value, Native.Library, "isEightDot"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEightDot.Value, Native.Library, "isEightDot"u8));
     }
     public readonly partial struct AXBrailleTranslationResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -738,10 +738,10 @@ public static unsafe partial class Accessibility
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_ResultString { internal static nint Value; }
         public Foundation.NSString ResultString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResultString.Value, Native.Library, "resultString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ResultString.Value, Native.Library, "resultString"u8)));
         private static class Cache_LocationMap { internal static nint Value; }
         public Foundation.NSArray LocationMap() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationMap.Value, Native.Library, "locationMap"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocationMap.Value, Native.Library, "locationMap"u8)));
     }
     public readonly partial struct AXBrailleTranslator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -752,13 +752,13 @@ public static unsafe partial class Accessibility
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBrailleTable { internal static nint Value; }
         public AXBrailleTranslator InitWithBrailleTable(Accessibility.AXBrailleTable arg_brailleTable) =>
-            ((delegate* unmanaged<nint, nint, Accessibility.AXBrailleTable, AXBrailleTranslator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBrailleTable.Value, Native.Library, "initWithBrailleTable:"u8), arg_brailleTable);
+            new AXBrailleTranslator(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBrailleTable.Value, Native.Library, "initWithBrailleTable:"u8), arg_brailleTable.Handle));
         private static class Cache_TranslatePrintText { internal static nint Value; }
         public Accessibility.AXBrailleTranslationResult TranslatePrintText(Foundation.NSString arg_printText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Accessibility.AXBrailleTranslationResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TranslatePrintText.Value, Native.Library, "translatePrintText:"u8), arg_printText);
+            new Accessibility.AXBrailleTranslationResult(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TranslatePrintText.Value, Native.Library, "translatePrintText:"u8), arg_printText.Handle));
         private static class Cache_BackTranslateBraille { internal static nint Value; }
         public Accessibility.AXBrailleTranslationResult BackTranslateBraille(Foundation.NSString arg_braille) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Accessibility.AXBrailleTranslationResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackTranslateBraille.Value, Native.Library, "backTranslateBraille:"u8), arg_braille);
+            new Accessibility.AXBrailleTranslationResult(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackTranslateBraille.Value, Native.Library, "backTranslateBraille:"u8), arg_braille.Handle));
     }
     public enum AXChartDescriptorContentDirection : long
     {
@@ -798,34 +798,34 @@ public static unsafe partial class Accessibility
     }
     private static class Cache_AXNameFromColor { internal static nint Value; }
     public static Foundation.NSString AXNameFromColor(void* arg_color) =>
-        ((delegate* unmanaged<void*, Foundation.NSString>) ObjCRuntime.Export(ref Cache_AXNameFromColor.Value, Native.Library, "AXNameFromColor"))(arg_color);
+        new Foundation.NSString(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_AXNameFromColor.Value, Native.Library, "AXNameFromColor"), arg_color, "AXNameFromColor"));
     private static class Cache_AXPrefersHorizontalTextLayout { internal static nint Value; }
     public static bool AXPrefersHorizontalTextLayout() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXPrefersHorizontalTextLayout.Value, Native.Library, "AXPrefersHorizontalTextLayout"))();
+        PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_AXPrefersHorizontalTextLayout.Value, Native.Library, "AXPrefersHorizontalTextLayout"), "AXPrefersHorizontalTextLayout");
     private static class Cache_AXAnimatedImagesEnabled { internal static nint Value; }
     public static bool AXAnimatedImagesEnabled() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXAnimatedImagesEnabled.Value, Native.Library, "AXAnimatedImagesEnabled"))();
+        PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_AXAnimatedImagesEnabled.Value, Native.Library, "AXAnimatedImagesEnabled"), "AXAnimatedImagesEnabled");
     private static class Cache_AXAssistiveAccessEnabled { internal static nint Value; }
     public static bool AXAssistiveAccessEnabled() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXAssistiveAccessEnabled.Value, Native.Library, "AXAssistiveAccessEnabled"))();
+        PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_AXAssistiveAccessEnabled.Value, Native.Library, "AXAssistiveAccessEnabled"), "AXAssistiveAccessEnabled");
     private static class Cache_AXPrefersNonBlinkingTextInsertionIndicator { internal static nint Value; }
     public static bool AXPrefersNonBlinkingTextInsertionIndicator() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXPrefersNonBlinkingTextInsertionIndicator.Value, Native.Library, "AXPrefersNonBlinkingTextInsertionIndicator"))();
+        PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_AXPrefersNonBlinkingTextInsertionIndicator.Value, Native.Library, "AXPrefersNonBlinkingTextInsertionIndicator"), "AXPrefersNonBlinkingTextInsertionIndicator");
     private static class Cache_AXPrefersActionSliderAlternative { internal static nint Value; }
     public static bool AXPrefersActionSliderAlternative() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXPrefersActionSliderAlternative.Value, Native.Library, "AXPrefersActionSliderAlternative"))();
+        PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_AXPrefersActionSliderAlternative.Value, Native.Library, "AXPrefersActionSliderAlternative"), "AXPrefersActionSliderAlternative");
     private static class Cache_AXShowBordersEnabled { internal static nint Value; }
     public static bool AXShowBordersEnabled() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXShowBordersEnabled.Value, Native.Library, "AXShowBordersEnabled"))();
+        PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_AXShowBordersEnabled.Value, Native.Library, "AXShowBordersEnabled"), "AXShowBordersEnabled");
     private static class Cache_AXReduceHighlightingEffectsEnabled { internal static nint Value; }
     public static bool AXReduceHighlightingEffectsEnabled() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXReduceHighlightingEffectsEnabled.Value, Native.Library, "AXReduceHighlightingEffectsEnabled"))();
+        PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_AXReduceHighlightingEffectsEnabled.Value, Native.Library, "AXReduceHighlightingEffectsEnabled"), "AXReduceHighlightingEffectsEnabled");
     private static class Cache_AXOpenSettingsFeature { internal static nint Value; }
     public static void AXOpenSettingsFeature(Accessibility.AXSettingsFeature arg_feature, nint arg_completionHandler) =>
-        ((delegate* unmanaged<Accessibility.AXSettingsFeature, nint, void>) ObjCRuntime.Export(ref Cache_AXOpenSettingsFeature.Value, Native.Library, "AXOpenSettingsFeature"))(arg_feature, arg_completionHandler);
+        PommeFrameworksDispatch.call_long_nint_void(ObjCRuntime.Export(ref Cache_AXOpenSettingsFeature.Value, Native.Library, "AXOpenSettingsFeature"), (long)arg_feature, arg_completionHandler, "AXOpenSettingsFeature");
     private static class Cache_AXOpenSettingsFeatureIsSupported { internal static nint Value; }
     public static byte AXOpenSettingsFeatureIsSupported(Accessibility.AXSettingsFeature arg_feature) =>
-        ((delegate* unmanaged<Accessibility.AXSettingsFeature, byte>) ObjCRuntime.Export(ref Cache_AXOpenSettingsFeatureIsSupported.Value, Native.Library, "AXOpenSettingsFeatureIsSupported"))(arg_feature);
+        PommeFrameworksDispatch.call_long_byte(ObjCRuntime.Export(ref Cache_AXOpenSettingsFeatureIsSupported.Value, Native.Library, "AXOpenSettingsFeatureIsSupported"), (long)arg_feature, "AXOpenSettingsFeatureIsSupported");
     private static class Cache_AXTechnologyVoiceOver { internal static nint Value; }
     public static Foundation.NSString AXTechnologyVoiceOver => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AXTechnologyVoiceOver.Value, Native.Library, "AXTechnologyVoiceOver");
     private static class Cache_AXTechnologySwitchControl { internal static nint Value; }

@@ -17,19 +17,19 @@ public static unsafe partial class Symbols
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BehaviorPeriodic { internal static nint Value; }
         public static NSSymbolEffectOptionsRepeatBehavior BehaviorPeriodic() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptionsRepeatBehavior>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodic.Value, Native.Library, "behaviorPeriodic"u8));
+            new NSSymbolEffectOptionsRepeatBehavior(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodic.Value, Native.Library, "behaviorPeriodic"u8)));
         private static class Cache_BehaviorPeriodicWithCount { internal static nint Value; }
         public static NSSymbolEffectOptionsRepeatBehavior BehaviorPeriodicWithCount(nint arg_count) =>
-            ((delegate* unmanaged<nint, nint, nint, NSSymbolEffectOptionsRepeatBehavior>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodicWithCount.Value, Native.Library, "behaviorPeriodicWithCount:"u8), arg_count);
+            new NSSymbolEffectOptionsRepeatBehavior(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodicWithCount.Value, Native.Library, "behaviorPeriodicWithCount:"u8), arg_count));
         private static class Cache_BehaviorPeriodicWithDelay { internal static nint Value; }
         public static NSSymbolEffectOptionsRepeatBehavior BehaviorPeriodicWithDelay(double arg_delay) =>
-            ((delegate* unmanaged<nint, nint, double, NSSymbolEffectOptionsRepeatBehavior>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodicWithDelay.Value, Native.Library, "behaviorPeriodicWithDelay:"u8), arg_delay);
+            new NSSymbolEffectOptionsRepeatBehavior(PommeAppKitDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodicWithDelay.Value, Native.Library, "behaviorPeriodicWithDelay:"u8), arg_delay));
         private static class Cache_BehaviorPeriodicWithCountDelay { internal static nint Value; }
         public static NSSymbolEffectOptionsRepeatBehavior BehaviorPeriodicWithCountDelay(nint arg_count, double arg_delay) =>
-            ((delegate* unmanaged<nint, nint, nint, double, NSSymbolEffectOptionsRepeatBehavior>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodicWithCountDelay.Value, Native.Library, "behaviorPeriodicWithCount:delay:"u8), arg_count, arg_delay);
+            new NSSymbolEffectOptionsRepeatBehavior(PommeAppKitDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodicWithCountDelay.Value, Native.Library, "behaviorPeriodicWithCount:delay:"u8), arg_count, arg_delay));
         private static class Cache_BehaviorContinuous { internal static nint Value; }
         public static NSSymbolEffectOptionsRepeatBehavior BehaviorContinuous() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptionsRepeatBehavior>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorContinuous.Value, Native.Library, "behaviorContinuous"u8));
+            new NSSymbolEffectOptionsRepeatBehavior(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorContinuous.Value, Native.Library, "behaviorContinuous"u8)));
     }
     public readonly partial struct NSSymbolEffectOptions(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -42,37 +42,37 @@ public static unsafe partial class Symbols
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Options { internal static nint Value; }
         public static NSSymbolEffectOptions Options() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8)));
         private static class Cache_OptionsWithRepeating { internal static nint Value; }
         public static NSSymbolEffectOptions OptionsWithRepeating() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithRepeating.Value, Native.Library, "optionsWithRepeating"u8));
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithRepeating.Value, Native.Library, "optionsWithRepeating"u8)));
         private static class Cache_InstanceOptionsWithRepeating { internal static nint Value; }
         public NSSymbolEffectOptions InstanceOptionsWithRepeating() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithRepeating.Value, Native.Library, "optionsWithRepeating"u8));
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithRepeating.Value, Native.Library, "optionsWithRepeating"u8)));
         private static class Cache_OptionsWithNonRepeating { internal static nint Value; }
         public static NSSymbolEffectOptions OptionsWithNonRepeating() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithNonRepeating.Value, Native.Library, "optionsWithNonRepeating"u8));
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithNonRepeating.Value, Native.Library, "optionsWithNonRepeating"u8)));
         private static class Cache_InstanceOptionsWithNonRepeating { internal static nint Value; }
         public NSSymbolEffectOptions InstanceOptionsWithNonRepeating() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithNonRepeating.Value, Native.Library, "optionsWithNonRepeating"u8));
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithNonRepeating.Value, Native.Library, "optionsWithNonRepeating"u8)));
         private static class Cache_OptionsWithRepeatCount { internal static nint Value; }
         public static NSSymbolEffectOptions OptionsWithRepeatCount(nint arg_count) =>
-            ((delegate* unmanaged<nint, nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithRepeatCount.Value, Native.Library, "optionsWithRepeatCount:"u8), arg_count);
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithRepeatCount.Value, Native.Library, "optionsWithRepeatCount:"u8), arg_count));
         private static class Cache_InstanceOptionsWithRepeatCount { internal static nint Value; }
         public NSSymbolEffectOptions InstanceOptionsWithRepeatCount(nint arg_count) =>
-            ((delegate* unmanaged<nint, nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithRepeatCount.Value, Native.Library, "optionsWithRepeatCount:"u8), arg_count);
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithRepeatCount.Value, Native.Library, "optionsWithRepeatCount:"u8), arg_count));
         private static class Cache_OptionsWithSpeed { internal static nint Value; }
         public static NSSymbolEffectOptions OptionsWithSpeed(double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, double, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithSpeed.Value, Native.Library, "optionsWithSpeed:"u8), arg_speed);
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithSpeed.Value, Native.Library, "optionsWithSpeed:"u8), arg_speed));
         private static class Cache_InstanceOptionsWithSpeed { internal static nint Value; }
         public NSSymbolEffectOptions InstanceOptionsWithSpeed(double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, double, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithSpeed.Value, Native.Library, "optionsWithSpeed:"u8), arg_speed);
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithSpeed.Value, Native.Library, "optionsWithSpeed:"u8), arg_speed));
         private static class Cache_OptionsWithRepeatBehavior { internal static nint Value; }
         public static NSSymbolEffectOptions OptionsWithRepeatBehavior(Symbols.NSSymbolEffectOptionsRepeatBehavior arg_behavior) =>
-            ((delegate* unmanaged<nint, nint, Symbols.NSSymbolEffectOptionsRepeatBehavior, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithRepeatBehavior.Value, Native.Library, "optionsWithRepeatBehavior:"u8), arg_behavior);
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsWithRepeatBehavior.Value, Native.Library, "optionsWithRepeatBehavior:"u8), arg_behavior.Handle));
         private static class Cache_InstanceOptionsWithRepeatBehavior { internal static nint Value; }
         public NSSymbolEffectOptions InstanceOptionsWithRepeatBehavior(Symbols.NSSymbolEffectOptionsRepeatBehavior arg_behavior) =>
-            ((delegate* unmanaged<nint, nint, Symbols.NSSymbolEffectOptionsRepeatBehavior, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithRepeatBehavior.Value, Native.Library, "optionsWithRepeatBehavior:"u8), arg_behavior);
+            new NSSymbolEffectOptions(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceOptionsWithRepeatBehavior.Value, Native.Library, "optionsWithRepeatBehavior:"u8), arg_behavior.Handle));
     }
     public readonly partial struct NSSymbolEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -93,13 +93,13 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolPulseEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolPulseEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolPulseEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolPulseEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolPulseEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolPulseEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolPulseEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolPulseEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolPulseEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
     }
     public readonly partial struct NSSymbolBounceEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -110,19 +110,19 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolBounceEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBounceEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolBounceEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_BounceUpEffect { internal static nint Value; }
         public static NSSymbolBounceEffect BounceUpEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBounceEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BounceUpEffect.Value, Native.Library, "bounceUpEffect"u8));
+            new NSSymbolBounceEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BounceUpEffect.Value, Native.Library, "bounceUpEffect"u8)));
         private static class Cache_BounceDownEffect { internal static nint Value; }
         public static NSSymbolBounceEffect BounceDownEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBounceEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BounceDownEffect.Value, Native.Library, "bounceDownEffect"u8));
+            new NSSymbolBounceEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BounceDownEffect.Value, Native.Library, "bounceDownEffect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolBounceEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBounceEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolBounceEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolBounceEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBounceEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolBounceEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
     }
     public readonly partial struct NSSymbolVariableColorEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -133,25 +133,25 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolVariableColorEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolVariableColorEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolVariableColorEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_EffectWithIterative { internal static nint Value; }
         public NSSymbolVariableColorEffect EffectWithIterative() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolVariableColorEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithIterative.Value, Native.Library, "effectWithIterative"u8));
+            new NSSymbolVariableColorEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithIterative.Value, Native.Library, "effectWithIterative"u8)));
         private static class Cache_EffectWithCumulative { internal static nint Value; }
         public NSSymbolVariableColorEffect EffectWithCumulative() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolVariableColorEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithCumulative.Value, Native.Library, "effectWithCumulative"u8));
+            new NSSymbolVariableColorEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithCumulative.Value, Native.Library, "effectWithCumulative"u8)));
         private static class Cache_EffectWithReversing { internal static nint Value; }
         public NSSymbolVariableColorEffect EffectWithReversing() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolVariableColorEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithReversing.Value, Native.Library, "effectWithReversing"u8));
+            new NSSymbolVariableColorEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithReversing.Value, Native.Library, "effectWithReversing"u8)));
         private static class Cache_EffectWithNonReversing { internal static nint Value; }
         public NSSymbolVariableColorEffect EffectWithNonReversing() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolVariableColorEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithNonReversing.Value, Native.Library, "effectWithNonReversing"u8));
+            new NSSymbolVariableColorEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithNonReversing.Value, Native.Library, "effectWithNonReversing"u8)));
         private static class Cache_EffectWithHideInactiveLayers { internal static nint Value; }
         public NSSymbolVariableColorEffect EffectWithHideInactiveLayers() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolVariableColorEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithHideInactiveLayers.Value, Native.Library, "effectWithHideInactiveLayers"u8));
+            new NSSymbolVariableColorEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithHideInactiveLayers.Value, Native.Library, "effectWithHideInactiveLayers"u8)));
         private static class Cache_EffectWithDimInactiveLayers { internal static nint Value; }
         public NSSymbolVariableColorEffect EffectWithDimInactiveLayers() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolVariableColorEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithDimInactiveLayers.Value, Native.Library, "effectWithDimInactiveLayers"u8));
+            new NSSymbolVariableColorEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithDimInactiveLayers.Value, Native.Library, "effectWithDimInactiveLayers"u8)));
     }
     public readonly partial struct NSSymbolScaleEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -162,19 +162,19 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolScaleEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolScaleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolScaleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_ScaleUpEffect { internal static nint Value; }
         public static NSSymbolScaleEffect ScaleUpEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolScaleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleUpEffect.Value, Native.Library, "scaleUpEffect"u8));
+            new NSSymbolScaleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleUpEffect.Value, Native.Library, "scaleUpEffect"u8)));
         private static class Cache_ScaleDownEffect { internal static nint Value; }
         public static NSSymbolScaleEffect ScaleDownEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolScaleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleDownEffect.Value, Native.Library, "scaleDownEffect"u8));
+            new NSSymbolScaleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleDownEffect.Value, Native.Library, "scaleDownEffect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolScaleEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolScaleEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolScaleEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolScaleEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolScaleEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolScaleEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
     }
     public readonly partial struct NSSymbolAppearEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -185,19 +185,19 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolAppearEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolAppearEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolAppearEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_AppearUpEffect { internal static nint Value; }
         public static NSSymbolAppearEffect AppearUpEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolAppearEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AppearUpEffect.Value, Native.Library, "appearUpEffect"u8));
+            new NSSymbolAppearEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AppearUpEffect.Value, Native.Library, "appearUpEffect"u8)));
         private static class Cache_AppearDownEffect { internal static nint Value; }
         public static NSSymbolAppearEffect AppearDownEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolAppearEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AppearDownEffect.Value, Native.Library, "appearDownEffect"u8));
+            new NSSymbolAppearEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AppearDownEffect.Value, Native.Library, "appearDownEffect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolAppearEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolAppearEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolAppearEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolAppearEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolAppearEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolAppearEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
     }
     public readonly partial struct NSSymbolDisappearEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -208,19 +208,19 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolDisappearEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDisappearEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolDisappearEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_DisappearUpEffect { internal static nint Value; }
         public static NSSymbolDisappearEffect DisappearUpEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDisappearEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisappearUpEffect.Value, Native.Library, "disappearUpEffect"u8));
+            new NSSymbolDisappearEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisappearUpEffect.Value, Native.Library, "disappearUpEffect"u8)));
         private static class Cache_DisappearDownEffect { internal static nint Value; }
         public static NSSymbolDisappearEffect DisappearDownEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDisappearEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisappearDownEffect.Value, Native.Library, "disappearDownEffect"u8));
+            new NSSymbolDisappearEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisappearDownEffect.Value, Native.Library, "disappearDownEffect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolDisappearEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDisappearEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolDisappearEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolDisappearEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDisappearEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolDisappearEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
     }
     public readonly partial struct NSSymbolWiggleEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -231,40 +231,40 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolWiggleEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_WiggleClockwiseEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleClockwiseEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleClockwiseEffect.Value, Native.Library, "wiggleClockwiseEffect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleClockwiseEffect.Value, Native.Library, "wiggleClockwiseEffect"u8)));
         private static class Cache_WiggleCounterClockwiseEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleCounterClockwiseEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleCounterClockwiseEffect.Value, Native.Library, "wiggleCounterClockwiseEffect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleCounterClockwiseEffect.Value, Native.Library, "wiggleCounterClockwiseEffect"u8)));
         private static class Cache_WiggleLeftEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleLeftEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleLeftEffect.Value, Native.Library, "wiggleLeftEffect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleLeftEffect.Value, Native.Library, "wiggleLeftEffect"u8)));
         private static class Cache_WiggleRightEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleRightEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleRightEffect.Value, Native.Library, "wiggleRightEffect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleRightEffect.Value, Native.Library, "wiggleRightEffect"u8)));
         private static class Cache_WiggleUpEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleUpEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleUpEffect.Value, Native.Library, "wiggleUpEffect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleUpEffect.Value, Native.Library, "wiggleUpEffect"u8)));
         private static class Cache_WiggleDownEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleDownEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleDownEffect.Value, Native.Library, "wiggleDownEffect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleDownEffect.Value, Native.Library, "wiggleDownEffect"u8)));
         private static class Cache_WiggleForwardEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleForwardEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleForwardEffect.Value, Native.Library, "wiggleForwardEffect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleForwardEffect.Value, Native.Library, "wiggleForwardEffect"u8)));
         private static class Cache_WiggleBackwardEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleBackwardEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleBackwardEffect.Value, Native.Library, "wiggleBackwardEffect"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleBackwardEffect.Value, Native.Library, "wiggleBackwardEffect"u8)));
         private static class Cache_WiggleCustomAngleEffect { internal static nint Value; }
         public static NSSymbolWiggleEffect WiggleCustomAngleEffect(double arg_angle) =>
-            ((delegate* unmanaged<nint, nint, double, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleCustomAngleEffect.Value, Native.Library, "wiggleCustomAngleEffect:"u8), arg_angle);
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WiggleCustomAngleEffect.Value, Native.Library, "wiggleCustomAngleEffect:"u8), arg_angle));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolWiggleEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolWiggleEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolWiggleEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolWiggleEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
     }
     public readonly partial struct NSSymbolRotateEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -275,19 +275,19 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolRotateEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolRotateEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolRotateEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_RotateClockwiseEffect { internal static nint Value; }
         public static NSSymbolRotateEffect RotateClockwiseEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolRotateEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateClockwiseEffect.Value, Native.Library, "rotateClockwiseEffect"u8));
+            new NSSymbolRotateEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateClockwiseEffect.Value, Native.Library, "rotateClockwiseEffect"u8)));
         private static class Cache_RotateCounterClockwiseEffect { internal static nint Value; }
         public static NSSymbolRotateEffect RotateCounterClockwiseEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolRotateEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateCounterClockwiseEffect.Value, Native.Library, "rotateCounterClockwiseEffect"u8));
+            new NSSymbolRotateEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateCounterClockwiseEffect.Value, Native.Library, "rotateCounterClockwiseEffect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolRotateEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolRotateEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolRotateEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolRotateEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolRotateEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolRotateEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
     }
     public readonly partial struct NSSymbolBreatheEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -298,19 +298,19 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolBreatheEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBreatheEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolBreatheEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_BreathePulseEffect { internal static nint Value; }
         public static NSSymbolBreatheEffect BreathePulseEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBreatheEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BreathePulseEffect.Value, Native.Library, "breathePulseEffect"u8));
+            new NSSymbolBreatheEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BreathePulseEffect.Value, Native.Library, "breathePulseEffect"u8)));
         private static class Cache_BreathePlainEffect { internal static nint Value; }
         public static NSSymbolBreatheEffect BreathePlainEffect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBreatheEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BreathePlainEffect.Value, Native.Library, "breathePlainEffect"u8));
+            new NSSymbolBreatheEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BreathePlainEffect.Value, Native.Library, "breathePlainEffect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolBreatheEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBreatheEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolBreatheEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolBreatheEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolBreatheEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolBreatheEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
     }
     public readonly partial struct NSSymbolDrawOnEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -321,16 +321,16 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolDrawOnEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOnEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolDrawOnEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolDrawOnEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOnEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolDrawOnEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolDrawOnEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOnEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolDrawOnEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
         private static class Cache_EffectWithIndividually { internal static nint Value; }
         public NSSymbolDrawOnEffect EffectWithIndividually() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOnEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithIndividually.Value, Native.Library, "effectWithIndividually"u8));
+            new NSSymbolDrawOnEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithIndividually.Value, Native.Library, "effectWithIndividually"u8)));
     }
     public readonly partial struct NSSymbolDrawOffEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -341,22 +341,22 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
         private static class Cache_Effect { internal static nint Value; }
         public static NSSymbolDrawOffEffect Effect() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOffEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8));
+            new NSSymbolDrawOffEffect(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Effect.Value, Native.Library, "effect"u8)));
         private static class Cache_EffectWithByLayer { internal static nint Value; }
         public NSSymbolDrawOffEffect EffectWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOffEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8));
+            new NSSymbolDrawOffEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithByLayer.Value, Native.Library, "effectWithByLayer"u8)));
         private static class Cache_EffectWithWholeSymbol { internal static nint Value; }
         public NSSymbolDrawOffEffect EffectWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOffEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8));
+            new NSSymbolDrawOffEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithWholeSymbol.Value, Native.Library, "effectWithWholeSymbol"u8)));
         private static class Cache_EffectWithIndividually { internal static nint Value; }
         public NSSymbolDrawOffEffect EffectWithIndividually() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOffEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithIndividually.Value, Native.Library, "effectWithIndividually"u8));
+            new NSSymbolDrawOffEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithIndividually.Value, Native.Library, "effectWithIndividually"u8)));
         private static class Cache_EffectWithReversed { internal static nint Value; }
         public NSSymbolDrawOffEffect EffectWithReversed() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOffEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithReversed.Value, Native.Library, "effectWithReversed"u8));
+            new NSSymbolDrawOffEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithReversed.Value, Native.Library, "effectWithReversed"u8)));
         private static class Cache_EffectWithNonReversed { internal static nint Value; }
         public NSSymbolDrawOffEffect EffectWithNonReversed() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolDrawOffEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectWithNonReversed.Value, Native.Library, "effectWithNonReversed"u8));
+            new NSSymbolDrawOffEffect(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EffectWithNonReversed.Value, Native.Library, "effectWithNonReversed"u8)));
     }
     public readonly partial struct NSSymbolContentTransition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -385,25 +385,25 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolContentTransition AsNSSymbolContentTransition => new(Handle);
         private static class Cache_Transition { internal static nint Value; }
         public static NSSymbolReplaceContentTransition Transition() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolReplaceContentTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Transition.Value, Native.Library, "transition"u8));
+            new NSSymbolReplaceContentTransition(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Transition.Value, Native.Library, "transition"u8)));
         private static class Cache_ReplaceDownUpTransition { internal static nint Value; }
         public static NSSymbolReplaceContentTransition ReplaceDownUpTransition() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolReplaceContentTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplaceDownUpTransition.Value, Native.Library, "replaceDownUpTransition"u8));
+            new NSSymbolReplaceContentTransition(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplaceDownUpTransition.Value, Native.Library, "replaceDownUpTransition"u8)));
         private static class Cache_ReplaceUpUpTransition { internal static nint Value; }
         public static NSSymbolReplaceContentTransition ReplaceUpUpTransition() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolReplaceContentTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplaceUpUpTransition.Value, Native.Library, "replaceUpUpTransition"u8));
+            new NSSymbolReplaceContentTransition(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplaceUpUpTransition.Value, Native.Library, "replaceUpUpTransition"u8)));
         private static class Cache_ReplaceOffUpTransition { internal static nint Value; }
         public static NSSymbolReplaceContentTransition ReplaceOffUpTransition() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolReplaceContentTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplaceOffUpTransition.Value, Native.Library, "replaceOffUpTransition"u8));
+            new NSSymbolReplaceContentTransition(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplaceOffUpTransition.Value, Native.Library, "replaceOffUpTransition"u8)));
         private static class Cache_TransitionWithByLayer { internal static nint Value; }
         public NSSymbolReplaceContentTransition TransitionWithByLayer() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolReplaceContentTransition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransitionWithByLayer.Value, Native.Library, "transitionWithByLayer"u8));
+            new NSSymbolReplaceContentTransition(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TransitionWithByLayer.Value, Native.Library, "transitionWithByLayer"u8)));
         private static class Cache_TransitionWithWholeSymbol { internal static nint Value; }
         public NSSymbolReplaceContentTransition TransitionWithWholeSymbol() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolReplaceContentTransition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransitionWithWholeSymbol.Value, Native.Library, "transitionWithWholeSymbol"u8));
+            new NSSymbolReplaceContentTransition(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TransitionWithWholeSymbol.Value, Native.Library, "transitionWithWholeSymbol"u8)));
         private static class Cache_MagicTransitionWithFallback { internal static nint Value; }
         public static Symbols.NSSymbolMagicReplaceContentTransition MagicTransitionWithFallback(Symbols.NSSymbolReplaceContentTransition arg_fallback) =>
-            ((delegate* unmanaged<nint, nint, Symbols.NSSymbolReplaceContentTransition, Symbols.NSSymbolMagicReplaceContentTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MagicTransitionWithFallback.Value, Native.Library, "magicTransitionWithFallback:"u8), arg_fallback);
+            new Symbols.NSSymbolMagicReplaceContentTransition(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MagicTransitionWithFallback.Value, Native.Library, "magicTransitionWithFallback:"u8), arg_fallback.Handle));
     }
     public readonly partial struct NSSymbolAutomaticContentTransition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -414,6 +414,6 @@ public static unsafe partial class Symbols
         public Symbols.NSSymbolContentTransition AsNSSymbolContentTransition => new(Handle);
         private static class Cache_Transition { internal static nint Value; }
         public static NSSymbolAutomaticContentTransition Transition() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolAutomaticContentTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Transition.Value, Native.Library, "transition"u8));
+            new NSSymbolAutomaticContentTransition(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Transition.Value, Native.Library, "transition"u8)));
     }
 }

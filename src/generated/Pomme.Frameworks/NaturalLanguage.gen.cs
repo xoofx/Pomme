@@ -15,82 +15,82 @@ public static unsafe partial class NaturalLanguage
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_WordEmbeddingForLanguage { internal static nint Value; }
         public static NaturalLanguage.NLEmbedding WordEmbeddingForLanguage(Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NaturalLanguage.NLEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WordEmbeddingForLanguage.Value, Native.Library, "wordEmbeddingForLanguage:"u8), arg_language);
+            new NaturalLanguage.NLEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WordEmbeddingForLanguage.Value, Native.Library, "wordEmbeddingForLanguage:"u8), arg_language.Handle));
         private static class Cache_WordEmbeddingForLanguageRevision { internal static nint Value; }
         public static NaturalLanguage.NLEmbedding WordEmbeddingForLanguageRevision(Foundation.NSString arg_language, nuint arg_revision) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, NaturalLanguage.NLEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WordEmbeddingForLanguageRevision.Value, Native.Library, "wordEmbeddingForLanguage:revision:"u8), arg_language, arg_revision);
+            new NaturalLanguage.NLEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WordEmbeddingForLanguageRevision.Value, Native.Library, "wordEmbeddingForLanguage:revision:"u8), arg_language.Handle, arg_revision));
         private static class Cache_SentenceEmbeddingForLanguage { internal static nint Value; }
         public static NaturalLanguage.NLEmbedding SentenceEmbeddingForLanguage(Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NaturalLanguage.NLEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SentenceEmbeddingForLanguage.Value, Native.Library, "sentenceEmbeddingForLanguage:"u8), arg_language);
+            new NaturalLanguage.NLEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SentenceEmbeddingForLanguage.Value, Native.Library, "sentenceEmbeddingForLanguage:"u8), arg_language.Handle));
         private static class Cache_SentenceEmbeddingForLanguageRevision { internal static nint Value; }
         public static NaturalLanguage.NLEmbedding SentenceEmbeddingForLanguageRevision(Foundation.NSString arg_language, nuint arg_revision) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, NaturalLanguage.NLEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SentenceEmbeddingForLanguageRevision.Value, Native.Library, "sentenceEmbeddingForLanguage:revision:"u8), arg_language, arg_revision);
+            new NaturalLanguage.NLEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SentenceEmbeddingForLanguageRevision.Value, Native.Library, "sentenceEmbeddingForLanguage:revision:"u8), arg_language.Handle, arg_revision));
         private static class Cache_EmbeddingWithContentsOfURLError { internal static nint Value; }
         public static NLEmbedding EmbeddingWithContentsOfURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, NLEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EmbeddingWithContentsOfURLError.Value, Native.Library, "embeddingWithContentsOfURL:error:"u8), arg_url, arg_error);
+            new NLEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EmbeddingWithContentsOfURLError.Value, Native.Library, "embeddingWithContentsOfURL:error:"u8), arg_url.Handle, arg_error));
         private static class Cache_ContainsString { internal static nint Value; }
         public bool ContainsString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsString.Value, Native.Library, "containsString:"u8), arg_string);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsString.Value, Native.Library, "containsString:"u8), arg_string.Handle);
         private static class Cache_DistanceBetweenStringAndStringDistanceType { internal static nint Value; }
         public double DistanceBetweenStringAndStringDistanceType(Foundation.NSString arg_firstString, Foundation.NSString arg_secondString, NaturalLanguage.NLDistanceType arg_distanceType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, NaturalLanguage.NLDistanceType, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceBetweenStringAndStringDistanceType.Value, Native.Library, "distanceBetweenString:andString:distanceType:"u8), arg_firstString, arg_secondString, arg_distanceType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_double(Handle, ObjCRuntime.Selector(ref Cache_DistanceBetweenStringAndStringDistanceType.Value, Native.Library, "distanceBetweenString:andString:distanceType:"u8), arg_firstString.Handle, arg_secondString.Handle, (long)arg_distanceType);
         private static class Cache_EnumerateNeighborsForStringMaximumCountDistanceTypeUsingBlock { internal static nint Value; }
         public void EnumerateNeighborsForStringMaximumCountDistanceTypeUsingBlock(Foundation.NSString arg_string, nuint arg_maxCount, NaturalLanguage.NLDistanceType arg_distanceType, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, NaturalLanguage.NLDistanceType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateNeighborsForStringMaximumCountDistanceTypeUsingBlock.Value, Native.Library, "enumerateNeighborsForString:maximumCount:distanceType:usingBlock:"u8), arg_string, arg_maxCount, arg_distanceType, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateNeighborsForStringMaximumCountDistanceTypeUsingBlock.Value, Native.Library, "enumerateNeighborsForString:maximumCount:distanceType:usingBlock:"u8), arg_string.Handle, arg_maxCount, (long)arg_distanceType, arg_block);
         private static class Cache_EnumerateNeighborsForStringMaximumCountMaximumDistanceDistanceTypeUsingBlock { internal static nint Value; }
         public void EnumerateNeighborsForStringMaximumCountMaximumDistanceDistanceTypeUsingBlock(Foundation.NSString arg_string, nuint arg_maxCount, double arg_maxDistance, NaturalLanguage.NLDistanceType arg_distanceType, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, double, NaturalLanguage.NLDistanceType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateNeighborsForStringMaximumCountMaximumDistanceDistanceTypeUsingBlock.Value, Native.Library, "enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:"u8), arg_string, arg_maxCount, arg_maxDistance, arg_distanceType, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_double_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateNeighborsForStringMaximumCountMaximumDistanceDistanceTypeUsingBlock.Value, Native.Library, "enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:"u8), arg_string.Handle, arg_maxCount, arg_maxDistance, (long)arg_distanceType, arg_block);
         private static class Cache_NeighborsForStringMaximumCountDistanceType { internal static nint Value; }
         public Foundation.NSArray NeighborsForStringMaximumCountDistanceType(Foundation.NSString arg_string, nuint arg_maxCount, NaturalLanguage.NLDistanceType arg_distanceType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, NaturalLanguage.NLDistanceType, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NeighborsForStringMaximumCountDistanceType.Value, Native.Library, "neighborsForString:maximumCount:distanceType:"u8), arg_string, arg_maxCount, arg_distanceType);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_NeighborsForStringMaximumCountDistanceType.Value, Native.Library, "neighborsForString:maximumCount:distanceType:"u8), arg_string.Handle, arg_maxCount, (long)arg_distanceType));
         private static class Cache_NeighborsForStringMaximumCountMaximumDistanceDistanceType { internal static nint Value; }
         public Foundation.NSArray NeighborsForStringMaximumCountMaximumDistanceDistanceType(Foundation.NSString arg_string, nuint arg_maxCount, double arg_maxDistance, NaturalLanguage.NLDistanceType arg_distanceType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, double, NaturalLanguage.NLDistanceType, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NeighborsForStringMaximumCountMaximumDistanceDistanceType.Value, Native.Library, "neighborsForString:maximumCount:maximumDistance:distanceType:"u8), arg_string, arg_maxCount, arg_maxDistance, arg_distanceType);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_double_long_nint(Handle, ObjCRuntime.Selector(ref Cache_NeighborsForStringMaximumCountMaximumDistanceDistanceType.Value, Native.Library, "neighborsForString:maximumCount:maximumDistance:distanceType:"u8), arg_string.Handle, arg_maxCount, arg_maxDistance, (long)arg_distanceType));
         private static class Cache_VectorForString { internal static nint Value; }
         public Foundation.NSArray VectorForString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VectorForString.Value, Native.Library, "vectorForString:"u8), arg_string);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VectorForString.Value, Native.Library, "vectorForString:"u8), arg_string.Handle));
         private static class Cache_GetVectorForString { internal static nint Value; }
         public bool GetVectorForString(float* arg_vector, Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, float*, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetVectorForString.Value, Native.Library, "getVector:forString:"u8), arg_vector, arg_string);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_GetVectorForString.Value, Native.Library, "getVector:forString:"u8), arg_vector, arg_string.Handle);
         private static class Cache_EnumerateNeighborsForVectorMaximumCountDistanceTypeUsingBlock { internal static nint Value; }
         public void EnumerateNeighborsForVectorMaximumCountDistanceTypeUsingBlock(Foundation.NSArray arg_vector, nuint arg_maxCount, NaturalLanguage.NLDistanceType arg_distanceType, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nuint, NaturalLanguage.NLDistanceType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateNeighborsForVectorMaximumCountDistanceTypeUsingBlock.Value, Native.Library, "enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:"u8), arg_vector, arg_maxCount, arg_distanceType, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateNeighborsForVectorMaximumCountDistanceTypeUsingBlock.Value, Native.Library, "enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:"u8), arg_vector.Handle, arg_maxCount, (long)arg_distanceType, arg_block);
         private static class Cache_EnumerateNeighborsForVectorMaximumCountMaximumDistanceDistanceTypeUsingBlock { internal static nint Value; }
         public void EnumerateNeighborsForVectorMaximumCountMaximumDistanceDistanceTypeUsingBlock(Foundation.NSArray arg_vector, nuint arg_maxCount, double arg_maxDistance, NaturalLanguage.NLDistanceType arg_distanceType, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nuint, double, NaturalLanguage.NLDistanceType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateNeighborsForVectorMaximumCountMaximumDistanceDistanceTypeUsingBlock.Value, Native.Library, "enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:"u8), arg_vector, arg_maxCount, arg_maxDistance, arg_distanceType, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_double_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateNeighborsForVectorMaximumCountMaximumDistanceDistanceTypeUsingBlock.Value, Native.Library, "enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:"u8), arg_vector.Handle, arg_maxCount, arg_maxDistance, (long)arg_distanceType, arg_block);
         private static class Cache_NeighborsForVectorMaximumCountDistanceType { internal static nint Value; }
         public Foundation.NSArray NeighborsForVectorMaximumCountDistanceType(Foundation.NSArray arg_vector, nuint arg_maxCount, NaturalLanguage.NLDistanceType arg_distanceType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nuint, NaturalLanguage.NLDistanceType, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NeighborsForVectorMaximumCountDistanceType.Value, Native.Library, "neighborsForVector:maximumCount:distanceType:"u8), arg_vector, arg_maxCount, arg_distanceType);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_NeighborsForVectorMaximumCountDistanceType.Value, Native.Library, "neighborsForVector:maximumCount:distanceType:"u8), arg_vector.Handle, arg_maxCount, (long)arg_distanceType));
         private static class Cache_NeighborsForVectorMaximumCountMaximumDistanceDistanceType { internal static nint Value; }
         public Foundation.NSArray NeighborsForVectorMaximumCountMaximumDistanceDistanceType(Foundation.NSArray arg_vector, nuint arg_maxCount, double arg_maxDistance, NaturalLanguage.NLDistanceType arg_distanceType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nuint, double, NaturalLanguage.NLDistanceType, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NeighborsForVectorMaximumCountMaximumDistanceDistanceType.Value, Native.Library, "neighborsForVector:maximumCount:maximumDistance:distanceType:"u8), arg_vector, arg_maxCount, arg_maxDistance, arg_distanceType);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_double_long_nint(Handle, ObjCRuntime.Selector(ref Cache_NeighborsForVectorMaximumCountMaximumDistanceDistanceType.Value, Native.Library, "neighborsForVector:maximumCount:maximumDistance:distanceType:"u8), arg_vector.Handle, arg_maxCount, arg_maxDistance, (long)arg_distanceType));
         private static class Cache_SupportedRevisionsForLanguage { internal static nint Value; }
         public static Foundation.NSIndexSet SupportedRevisionsForLanguage(Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisionsForLanguage.Value, Native.Library, "supportedRevisionsForLanguage:"u8), arg_language);
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisionsForLanguage.Value, Native.Library, "supportedRevisionsForLanguage:"u8), arg_language.Handle));
         private static class Cache_CurrentRevisionForLanguage { internal static nint Value; }
         public static nuint CurrentRevisionForLanguage(Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRevisionForLanguage.Value, Native.Library, "currentRevisionForLanguage:"u8), arg_language);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRevisionForLanguage.Value, Native.Library, "currentRevisionForLanguage:"u8), arg_language.Handle);
         private static class Cache_SupportedSentenceEmbeddingRevisionsForLanguage { internal static nint Value; }
         public static Foundation.NSIndexSet SupportedSentenceEmbeddingRevisionsForLanguage(Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedSentenceEmbeddingRevisionsForLanguage.Value, Native.Library, "supportedSentenceEmbeddingRevisionsForLanguage:"u8), arg_language);
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedSentenceEmbeddingRevisionsForLanguage.Value, Native.Library, "supportedSentenceEmbeddingRevisionsForLanguage:"u8), arg_language.Handle));
         private static class Cache_CurrentSentenceEmbeddingRevisionForLanguage { internal static nint Value; }
         public static nuint CurrentSentenceEmbeddingRevisionForLanguage(Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentSentenceEmbeddingRevisionForLanguage.Value, Native.Library, "currentSentenceEmbeddingRevisionForLanguage:"u8), arg_language);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentSentenceEmbeddingRevisionForLanguage.Value, Native.Library, "currentSentenceEmbeddingRevisionForLanguage:"u8), arg_language.Handle);
         private static class Cache_WriteEmbeddingForDictionaryLanguageRevisionToURLError { internal static nint Value; }
         public static bool WriteEmbeddingForDictionaryLanguageRevisionToURLError(Foundation.NSDictionary arg_dictionary, Foundation.NSString arg_language, nuint arg_revision, Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSString, nuint, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WriteEmbeddingForDictionaryLanguageRevisionToURLError.Value, Native.Library, "writeEmbeddingForDictionary:language:revision:toURL:error:"u8), arg_dictionary, arg_language, arg_revision, arg_url, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WriteEmbeddingForDictionaryLanguageRevisionToURLError.Value, Native.Library, "writeEmbeddingForDictionary:language:revision:toURL:error:"u8), arg_dictionary.Handle, arg_language.Handle, arg_revision, arg_url.Handle, arg_error);
         private static class Cache_Dimension { internal static nint Value; }
         public nuint Dimension() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dimension.Value, Native.Library, "dimension"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Dimension.Value, Native.Library, "dimension"u8));
         private static class Cache_VocabularySize { internal static nint Value; }
         public nuint VocabularySize() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VocabularySize.Value, Native.Library, "vocabularySize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_VocabularySize.Value, Native.Library, "vocabularySize"u8));
         private static class Cache_Language { internal static nint Value; }
         public Foundation.NSString Language() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_Revision { internal static nint Value; }
         public nuint Revision() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
     }
     public readonly partial struct NLTokenizer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -101,31 +101,31 @@ public static unsafe partial class NaturalLanguage
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithUnit { internal static nint Value; }
         public NLTokenizer InitWithUnit(NaturalLanguage.NLTokenUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, NaturalLanguage.NLTokenUnit, NLTokenizer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUnit.Value, Native.Library, "initWithUnit:"u8), arg_unit);
+            new NLTokenizer(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUnit.Value, Native.Library, "initWithUnit:"u8), (long)arg_unit));
         private static class Cache_SetLanguage { internal static nint Value; }
         public void SetLanguage(Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLanguage.Value, Native.Library, "setLanguage:"u8), arg_language);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLanguage.Value, Native.Library, "setLanguage:"u8), arg_language.Handle);
         private static class Cache_TokenRangeAtIndex { internal static nint Value; }
         public Foundation.NSRange TokenRangeAtIndex(nuint arg_characterIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenRangeAtIndex.Value, Native.Library, "tokenRangeAtIndex:"u8), arg_characterIndex);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_TokenRangeAtIndex.Value, Native.Library, "tokenRangeAtIndex:"u8), arg_characterIndex);
         private static class Cache_TokenRangeForRange { internal static nint Value; }
         public Foundation.NSRange TokenRangeForRange(Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenRangeForRange.Value, Native.Library, "tokenRangeForRange:"u8), arg_range);
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_TokenRangeForRange.Value, Native.Library, "tokenRangeForRange:"u8), arg_range);
         private static class Cache_TokensForRange { internal static nint Value; }
         public Foundation.NSArray TokensForRange(Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokensForRange.Value, Native.Library, "tokensForRange:"u8), arg_range);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_nint(Handle, ObjCRuntime.Selector(ref Cache_TokensForRange.Value, Native.Library, "tokensForRange:"u8), arg_range));
         private static class Cache_EnumerateTokensInRangeUsingBlock { internal static nint Value; }
         public void EnumerateTokensInRangeUsingBlock(Foundation.NSRange arg_range, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateTokensInRangeUsingBlock.Value, Native.Library, "enumerateTokensInRange:usingBlock:"u8), arg_range, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateTokensInRangeUsingBlock.Value, Native.Library, "enumerateTokensInRange:usingBlock:"u8), arg_range, arg_block);
         private static class Cache_Unit { internal static nint Value; }
         public NaturalLanguage.NLTokenUnit Unit() =>
-            ((delegate* unmanaged<nint, nint, NaturalLanguage.NLTokenUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Unit.Value, Native.Library, "unit"u8));
+            (NaturalLanguage.NLTokenUnit)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Unit.Value, Native.Library, "unit"u8));
         private static class Cache_String { internal static nint Value; }
         public Foundation.NSString String() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8)));
         private static class Cache_SetString { internal static nint Value; }
         public void SetString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetString.Value, Native.Library, "setString:"u8), arg_string);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetString.Value, Native.Library, "setString:"u8), arg_string.Handle);
     }
     public readonly partial struct NLContextualEmbedding(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -136,49 +136,49 @@ public static unsafe partial class NaturalLanguage
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContextualEmbeddingWithModelIdentifier { internal static nint Value; }
         public static NLContextualEmbedding ContextualEmbeddingWithModelIdentifier(Foundation.NSString arg_modelIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NLContextualEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingWithModelIdentifier.Value, Native.Library, "contextualEmbeddingWithModelIdentifier:"u8), arg_modelIdentifier);
+            new NLContextualEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingWithModelIdentifier.Value, Native.Library, "contextualEmbeddingWithModelIdentifier:"u8), arg_modelIdentifier.Handle));
         private static class Cache_ContextualEmbeddingsForValues { internal static nint Value; }
         public static Foundation.NSArray ContextualEmbeddingsForValues(Foundation.NSDictionary arg_valuesDictionary) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingsForValues.Value, Native.Library, "contextualEmbeddingsForValues:"u8), arg_valuesDictionary);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingsForValues.Value, Native.Library, "contextualEmbeddingsForValues:"u8), arg_valuesDictionary.Handle));
         private static class Cache_ContextualEmbeddingWithLanguage { internal static nint Value; }
         public static NaturalLanguage.NLContextualEmbedding ContextualEmbeddingWithLanguage(Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NaturalLanguage.NLContextualEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingWithLanguage.Value, Native.Library, "contextualEmbeddingWithLanguage:"u8), arg_language);
+            new NaturalLanguage.NLContextualEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingWithLanguage.Value, Native.Library, "contextualEmbeddingWithLanguage:"u8), arg_language.Handle));
         private static class Cache_ContextualEmbeddingWithScript { internal static nint Value; }
         public static NaturalLanguage.NLContextualEmbedding ContextualEmbeddingWithScript(Foundation.NSString arg_script) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NaturalLanguage.NLContextualEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingWithScript.Value, Native.Library, "contextualEmbeddingWithScript:"u8), arg_script);
+            new NaturalLanguage.NLContextualEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingWithScript.Value, Native.Library, "contextualEmbeddingWithScript:"u8), arg_script.Handle));
         private static class Cache_LoadWithError { internal static nint Value; }
         public bool LoadWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadWithError.Value, Native.Library, "loadWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadWithError.Value, Native.Library, "loadWithError:"u8), arg_error);
         private static class Cache_Unload { internal static nint Value; }
         public void Unload() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Unload.Value, Native.Library, "unload"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Unload.Value, Native.Library, "unload"u8));
         private static class Cache_EmbeddingResultForStringLanguageError { internal static nint Value; }
         public NaturalLanguage.NLContextualEmbeddingResult EmbeddingResultForStringLanguageError(Foundation.NSString arg_string, Foundation.NSString arg_language, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSError*, NaturalLanguage.NLContextualEmbeddingResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmbeddingResultForStringLanguageError.Value, Native.Library, "embeddingResultForString:language:error:"u8), arg_string, arg_language, arg_error);
+            new NaturalLanguage.NLContextualEmbeddingResult(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_EmbeddingResultForStringLanguageError.Value, Native.Library, "embeddingResultForString:language:error:"u8), arg_string.Handle, arg_language.Handle, arg_error));
         private static class Cache_RequestEmbeddingAssetsWithCompletionHandler { internal static nint Value; }
         public void RequestEmbeddingAssetsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestEmbeddingAssetsWithCompletionHandler.Value, Native.Library, "requestEmbeddingAssetsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestEmbeddingAssetsWithCompletionHandler.Value, Native.Library, "requestEmbeddingAssetsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_ModelIdentifier { internal static nint Value; }
         public Foundation.NSString ModelIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModelIdentifier.Value, Native.Library, "modelIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModelIdentifier.Value, Native.Library, "modelIdentifier"u8)));
         private static class Cache_Languages { internal static nint Value; }
         public Foundation.NSArray Languages() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Languages.Value, Native.Library, "languages"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Languages.Value, Native.Library, "languages"u8)));
         private static class Cache_Scripts { internal static nint Value; }
         public Foundation.NSArray Scripts() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scripts.Value, Native.Library, "scripts"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Scripts.Value, Native.Library, "scripts"u8)));
         private static class Cache_Revision { internal static nint Value; }
         public nuint Revision() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
         private static class Cache_Dimension { internal static nint Value; }
         public nuint Dimension() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dimension.Value, Native.Library, "dimension"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Dimension.Value, Native.Library, "dimension"u8));
         private static class Cache_MaximumSequenceLength { internal static nint Value; }
         public nuint MaximumSequenceLength() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumSequenceLength.Value, Native.Library, "maximumSequenceLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaximumSequenceLength.Value, Native.Library, "maximumSequenceLength"u8));
         private static class Cache_HasAvailableAssets { internal static nint Value; }
         public bool HasAvailableAssets() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasAvailableAssets.Value, Native.Library, "hasAvailableAssets"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasAvailableAssets.Value, Native.Library, "hasAvailableAssets"u8));
     }
     public readonly partial struct NLContextualEmbeddingResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -189,19 +189,19 @@ public static unsafe partial class NaturalLanguage
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EnumerateTokenVectorsInRangeUsingBlock { internal static nint Value; }
         public void EnumerateTokenVectorsInRangeUsingBlock(Foundation.NSRange arg_range, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateTokenVectorsInRangeUsingBlock.Value, Native.Library, "enumerateTokenVectorsInRange:usingBlock:"u8), arg_range, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateTokenVectorsInRangeUsingBlock.Value, Native.Library, "enumerateTokenVectorsInRange:usingBlock:"u8), arg_range, arg_block);
         private static class Cache_TokenVectorAtIndexTokenRange { internal static nint Value; }
         public Foundation.NSArray TokenVectorAtIndexTokenRange(nuint arg_characterIndex, Foundation.NSRange* arg_tokenRange) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSRange*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenVectorAtIndexTokenRange.Value, Native.Library, "tokenVectorAtIndex:tokenRange:"u8), arg_characterIndex, arg_tokenRange);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_TokenVectorAtIndexTokenRange.Value, Native.Library, "tokenVectorAtIndex:tokenRange:"u8), arg_characterIndex, arg_tokenRange));
         private static class Cache_String { internal static nint Value; }
         public Foundation.NSString String() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8)));
         private static class Cache_Language { internal static nint Value; }
         public Foundation.NSString Language() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_SequenceLength { internal static nint Value; }
         public nuint SequenceLength() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SequenceLength.Value, Native.Library, "sequenceLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_SequenceLength.Value, Native.Library, "sequenceLength"u8));
     }
     public readonly partial struct NLGazetteer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -212,28 +212,28 @@ public static unsafe partial class NaturalLanguage
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GazetteerWithContentsOfURLError { internal static nint Value; }
         public static NLGazetteer GazetteerWithContentsOfURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, NLGazetteer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GazetteerWithContentsOfURLError.Value, Native.Library, "gazetteerWithContentsOfURL:error:"u8), arg_url, arg_error);
+            new NLGazetteer(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GazetteerWithContentsOfURLError.Value, Native.Library, "gazetteerWithContentsOfURL:error:"u8), arg_url.Handle, arg_error));
         private static class Cache_InitWithContentsOfURLError { internal static nint Value; }
         public NLGazetteer InitWithContentsOfURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, NLGazetteer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_url, arg_error);
+            new NLGazetteer(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_url.Handle, arg_error));
         private static class Cache_InitWithDataError { internal static nint Value; }
         public NLGazetteer InitWithDataError(Foundation.NSData arg_data, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, NLGazetteer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataError.Value, Native.Library, "initWithData:error:"u8), arg_data, arg_error);
+            new NLGazetteer(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataError.Value, Native.Library, "initWithData:error:"u8), arg_data.Handle, arg_error));
         private static class Cache_InitWithDictionaryLanguageError { internal static nint Value; }
         public NLGazetteer InitWithDictionaryLanguageError(Foundation.NSDictionary arg_dictionary, Foundation.NSString arg_language, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSString, Foundation.NSError*, NLGazetteer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDictionaryLanguageError.Value, Native.Library, "initWithDictionary:language:error:"u8), arg_dictionary, arg_language, arg_error);
+            new NLGazetteer(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDictionaryLanguageError.Value, Native.Library, "initWithDictionary:language:error:"u8), arg_dictionary.Handle, arg_language.Handle, arg_error));
         private static class Cache_LabelForString { internal static nint Value; }
         public Foundation.NSString LabelForString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LabelForString.Value, Native.Library, "labelForString:"u8), arg_string);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LabelForString.Value, Native.Library, "labelForString:"u8), arg_string.Handle));
         private static class Cache_WriteGazetteerForDictionaryLanguageToURLError { internal static nint Value; }
         public static bool WriteGazetteerForDictionaryLanguageToURLError(Foundation.NSDictionary arg_dictionary, Foundation.NSString arg_language, Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSString, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WriteGazetteerForDictionaryLanguageToURLError.Value, Native.Library, "writeGazetteerForDictionary:language:toURL:error:"u8), arg_dictionary, arg_language, arg_url, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WriteGazetteerForDictionaryLanguageToURLError.Value, Native.Library, "writeGazetteerForDictionary:language:toURL:error:"u8), arg_dictionary.Handle, arg_language.Handle, arg_url.Handle, arg_error);
         private static class Cache_Language { internal static nint Value; }
         public Foundation.NSString Language() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
     }
     public readonly partial struct NLLanguageRecognizer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -244,34 +244,34 @@ public static unsafe partial class NaturalLanguage
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DominantLanguageForString { internal static nint Value; }
         public static Foundation.NSString DominantLanguageForString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DominantLanguageForString.Value, Native.Library, "dominantLanguageForString:"u8), arg_string);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DominantLanguageForString.Value, Native.Library, "dominantLanguageForString:"u8), arg_string.Handle));
         private static class Cache_Init { internal static nint Value; }
         public NLLanguageRecognizer Init() =>
-            ((delegate* unmanaged<nint, nint, NLLanguageRecognizer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new NLLanguageRecognizer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_ProcessString { internal static nint Value; }
         public void ProcessString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessString.Value, Native.Library, "processString:"u8), arg_string);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProcessString.Value, Native.Library, "processString:"u8), arg_string.Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
         private static class Cache_LanguageHypothesesWithMaximum { internal static nint Value; }
         public Foundation.NSDictionary LanguageHypothesesWithMaximum(nuint arg_maxHypotheses) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LanguageHypothesesWithMaximum.Value, Native.Library, "languageHypothesesWithMaximum:"u8), arg_maxHypotheses);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_LanguageHypothesesWithMaximum.Value, Native.Library, "languageHypothesesWithMaximum:"u8), arg_maxHypotheses));
         private static class Cache_DominantLanguage { internal static nint Value; }
         public Foundation.NSString DominantLanguage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DominantLanguage.Value, Native.Library, "dominantLanguage"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DominantLanguage.Value, Native.Library, "dominantLanguage"u8)));
         private static class Cache_LanguageHints { internal static nint Value; }
         public Foundation.NSDictionary LanguageHints() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LanguageHints.Value, Native.Library, "languageHints"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LanguageHints.Value, Native.Library, "languageHints"u8)));
         private static class Cache_SetLanguageHints { internal static nint Value; }
         public void SetLanguageHints(Foundation.NSDictionary arg_languageHints) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLanguageHints.Value, Native.Library, "setLanguageHints:"u8), arg_languageHints);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLanguageHints.Value, Native.Library, "setLanguageHints:"u8), arg_languageHints.Handle);
         private static class Cache_LanguageConstraints { internal static nint Value; }
         public Foundation.NSArray LanguageConstraints() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LanguageConstraints.Value, Native.Library, "languageConstraints"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LanguageConstraints.Value, Native.Library, "languageConstraints"u8)));
         private static class Cache_SetLanguageConstraints { internal static nint Value; }
         public void SetLanguageConstraints(Foundation.NSArray arg_languageConstraints) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLanguageConstraints.Value, Native.Library, "setLanguageConstraints:"u8), arg_languageConstraints);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLanguageConstraints.Value, Native.Library, "setLanguageConstraints:"u8), arg_languageConstraints.Handle);
     }
     public readonly partial struct NLModel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -282,25 +282,25 @@ public static unsafe partial class NaturalLanguage
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ModelWithContentsOfURLError { internal static nint Value; }
         public static NLModel ModelWithContentsOfURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, NLModel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ModelWithContentsOfURLError.Value, Native.Library, "modelWithContentsOfURL:error:"u8), arg_url, arg_error);
+            new NLModel(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ModelWithContentsOfURLError.Value, Native.Library, "modelWithContentsOfURL:error:"u8), arg_url.Handle, arg_error));
         private static class Cache_ModelWithMLModelError { internal static nint Value; }
         public static NLModel ModelWithMLModelError(CoreML.MLModel arg_mlModel, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreML.MLModel, Foundation.NSError*, NLModel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ModelWithMLModelError.Value, Native.Library, "modelWithMLModel:error:"u8), arg_mlModel, arg_error);
+            new NLModel(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ModelWithMLModelError.Value, Native.Library, "modelWithMLModel:error:"u8), arg_mlModel.Handle, arg_error));
         private static class Cache_PredictedLabelForString { internal static nint Value; }
         public Foundation.NSString PredictedLabelForString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PredictedLabelForString.Value, Native.Library, "predictedLabelForString:"u8), arg_string);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PredictedLabelForString.Value, Native.Library, "predictedLabelForString:"u8), arg_string.Handle));
         private static class Cache_PredictedLabelsForTokens { internal static nint Value; }
         public Foundation.NSArray PredictedLabelsForTokens(Foundation.NSArray arg_tokens) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PredictedLabelsForTokens.Value, Native.Library, "predictedLabelsForTokens:"u8), arg_tokens);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PredictedLabelsForTokens.Value, Native.Library, "predictedLabelsForTokens:"u8), arg_tokens.Handle));
         private static class Cache_PredictedLabelHypothesesForStringMaximumCount { internal static nint Value; }
         public Foundation.NSDictionary PredictedLabelHypothesesForStringMaximumCount(Foundation.NSString arg_string, nuint arg_maximumCount) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PredictedLabelHypothesesForStringMaximumCount.Value, Native.Library, "predictedLabelHypothesesForString:maximumCount:"u8), arg_string, arg_maximumCount);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_PredictedLabelHypothesesForStringMaximumCount.Value, Native.Library, "predictedLabelHypothesesForString:maximumCount:"u8), arg_string.Handle, arg_maximumCount));
         private static class Cache_PredictedLabelHypothesesForTokensMaximumCount { internal static nint Value; }
         public Foundation.NSArray PredictedLabelHypothesesForTokensMaximumCount(Foundation.NSArray arg_tokens, nuint arg_maximumCount) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nuint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PredictedLabelHypothesesForTokensMaximumCount.Value, Native.Library, "predictedLabelHypothesesForTokens:maximumCount:"u8), arg_tokens, arg_maximumCount);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_PredictedLabelHypothesesForTokensMaximumCount.Value, Native.Library, "predictedLabelHypothesesForTokens:maximumCount:"u8), arg_tokens.Handle, arg_maximumCount));
         private static class Cache_Configuration { internal static nint Value; }
         public NaturalLanguage.NLModelConfiguration Configuration() =>
-            ((delegate* unmanaged<nint, nint, NaturalLanguage.NLModelConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
+            new NaturalLanguage.NLModelConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
     }
     public readonly partial struct NLModelConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -313,19 +313,19 @@ public static unsafe partial class NaturalLanguage
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SupportedRevisionsForType { internal static nint Value; }
         public static Foundation.NSIndexSet SupportedRevisionsForType(NaturalLanguage.NLModelType arg_type) =>
-            ((delegate* unmanaged<nint, nint, NaturalLanguage.NLModelType, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisionsForType.Value, Native.Library, "supportedRevisionsForType:"u8), arg_type);
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisionsForType.Value, Native.Library, "supportedRevisionsForType:"u8), (long)arg_type));
         private static class Cache_CurrentRevisionForType { internal static nint Value; }
         public static nuint CurrentRevisionForType(NaturalLanguage.NLModelType arg_type) =>
-            ((delegate* unmanaged<nint, nint, NaturalLanguage.NLModelType, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRevisionForType.Value, Native.Library, "currentRevisionForType:"u8), arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_long_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRevisionForType.Value, Native.Library, "currentRevisionForType:"u8), (long)arg_type);
         private static class Cache_Type { internal static nint Value; }
         public NaturalLanguage.NLModelType Type() =>
-            ((delegate* unmanaged<nint, nint, NaturalLanguage.NLModelType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (NaturalLanguage.NLModelType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_Language { internal static nint Value; }
         public Foundation.NSString Language() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_Revision { internal static nint Value; }
         public nuint Revision() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
     }
     public readonly partial struct NLTagger(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -336,61 +336,61 @@ public static unsafe partial class NaturalLanguage
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTagSchemes { internal static nint Value; }
         public NLTagger InitWithTagSchemes(Foundation.NSArray arg_tagSchemes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, NLTagger>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTagSchemes.Value, Native.Library, "initWithTagSchemes:"u8), arg_tagSchemes);
+            new NLTagger(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTagSchemes.Value, Native.Library, "initWithTagSchemes:"u8), arg_tagSchemes.Handle));
         private static class Cache_AvailableTagSchemesForUnitLanguage { internal static nint Value; }
         public static Foundation.NSArray AvailableTagSchemesForUnitLanguage(NaturalLanguage.NLTokenUnit arg_unit, Foundation.NSString arg_language) =>
-            ((delegate* unmanaged<nint, nint, NaturalLanguage.NLTokenUnit, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AvailableTagSchemesForUnitLanguage.Value, Native.Library, "availableTagSchemesForUnit:language:"u8), arg_unit, arg_language);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AvailableTagSchemesForUnitLanguage.Value, Native.Library, "availableTagSchemesForUnit:language:"u8), (long)arg_unit, arg_language.Handle));
         private static class Cache_TokenRangeAtIndexUnit { internal static nint Value; }
         public Foundation.NSRange TokenRangeAtIndexUnit(nuint arg_characterIndex, NaturalLanguage.NLTokenUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, nuint, NaturalLanguage.NLTokenUnit, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenRangeAtIndexUnit.Value, Native.Library, "tokenRangeAtIndex:unit:"u8), arg_characterIndex, arg_unit);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_long_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_TokenRangeAtIndexUnit.Value, Native.Library, "tokenRangeAtIndex:unit:"u8), arg_characterIndex, (long)arg_unit);
         private static class Cache_TokenRangeForRangeUnit { internal static nint Value; }
         public Foundation.NSRange TokenRangeForRangeUnit(Foundation.NSRange arg_range, NaturalLanguage.NLTokenUnit arg_unit) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, NaturalLanguage.NLTokenUnit, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenRangeForRangeUnit.Value, Native.Library, "tokenRangeForRange:unit:"u8), arg_range, arg_unit);
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_long_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_TokenRangeForRangeUnit.Value, Native.Library, "tokenRangeForRange:unit:"u8), arg_range, (long)arg_unit);
         private static class Cache_EnumerateTagsInRangeUnitSchemeOptionsUsingBlock { internal static nint Value; }
         public void EnumerateTagsInRangeUnitSchemeOptionsUsingBlock(Foundation.NSRange arg_range, NaturalLanguage.NLTokenUnit arg_unit, Foundation.NSString arg_scheme, NaturalLanguage.NLTaggerOptions arg_options, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, NaturalLanguage.NLTokenUnit, Foundation.NSString, NaturalLanguage.NLTaggerOptions, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateTagsInRangeUnitSchemeOptionsUsingBlock.Value, Native.Library, "enumerateTagsInRange:unit:scheme:options:usingBlock:"u8), arg_range, arg_unit, arg_scheme, arg_options, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_long_nint_ulong_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateTagsInRangeUnitSchemeOptionsUsingBlock.Value, Native.Library, "enumerateTagsInRange:unit:scheme:options:usingBlock:"u8), arg_range, (long)arg_unit, arg_scheme.Handle, (ulong)arg_options, arg_block);
         private static class Cache_TagAtIndexUnitSchemeTokenRange { internal static nint Value; }
         public Foundation.NSString TagAtIndexUnitSchemeTokenRange(nuint arg_characterIndex, NaturalLanguage.NLTokenUnit arg_unit, Foundation.NSString arg_scheme, Foundation.NSRange* arg_tokenRange) =>
-            ((delegate* unmanaged<nint, nint, nuint, NaturalLanguage.NLTokenUnit, Foundation.NSString, Foundation.NSRange*, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TagAtIndexUnitSchemeTokenRange.Value, Native.Library, "tagAtIndex:unit:scheme:tokenRange:"u8), arg_characterIndex, arg_unit, arg_scheme, arg_tokenRange);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nuint_long_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_TagAtIndexUnitSchemeTokenRange.Value, Native.Library, "tagAtIndex:unit:scheme:tokenRange:"u8), arg_characterIndex, (long)arg_unit, arg_scheme.Handle, arg_tokenRange));
         private static class Cache_TagsInRangeUnitSchemeOptionsTokenRanges { internal static nint Value; }
         public Foundation.NSArray TagsInRangeUnitSchemeOptionsTokenRanges(Foundation.NSRange arg_range, NaturalLanguage.NLTokenUnit arg_unit, Foundation.NSString arg_scheme, NaturalLanguage.NLTaggerOptions arg_options, Foundation.NSArray* arg_tokenRanges) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, NaturalLanguage.NLTokenUnit, Foundation.NSString, NaturalLanguage.NLTaggerOptions, Foundation.NSArray*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TagsInRangeUnitSchemeOptionsTokenRanges.Value, Native.Library, "tagsInRange:unit:scheme:options:tokenRanges:"u8), arg_range, arg_unit, arg_scheme, arg_options, arg_tokenRanges);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_long_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_TagsInRangeUnitSchemeOptionsTokenRanges.Value, Native.Library, "tagsInRange:unit:scheme:options:tokenRanges:"u8), arg_range, (long)arg_unit, arg_scheme.Handle, (ulong)arg_options, arg_tokenRanges));
         private static class Cache_TagHypothesesAtIndexUnitSchemeMaximumCountTokenRange { internal static nint Value; }
         public Foundation.NSDictionary TagHypothesesAtIndexUnitSchemeMaximumCountTokenRange(nuint arg_characterIndex, NaturalLanguage.NLTokenUnit arg_unit, Foundation.NSString arg_scheme, nuint arg_maximumCount, Foundation.NSRange* arg_tokenRange) =>
-            ((delegate* unmanaged<nint, nint, nuint, NaturalLanguage.NLTokenUnit, Foundation.NSString, nuint, Foundation.NSRange*, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TagHypothesesAtIndexUnitSchemeMaximumCountTokenRange.Value, Native.Library, "tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:"u8), arg_characterIndex, arg_unit, arg_scheme, arg_maximumCount, arg_tokenRange);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nuint_long_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_TagHypothesesAtIndexUnitSchemeMaximumCountTokenRange.Value, Native.Library, "tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:"u8), arg_characterIndex, (long)arg_unit, arg_scheme.Handle, arg_maximumCount, arg_tokenRange));
         private static class Cache_SetLanguageRange { internal static nint Value; }
         public void SetLanguageRange(Foundation.NSString arg_language, Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLanguageRange.Value, Native.Library, "setLanguage:range:"u8), arg_language, arg_range);
+            PommeFrameworksDispatch.msg_nint_nint_nint_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetLanguageRange.Value, Native.Library, "setLanguage:range:"u8), arg_language.Handle, arg_range);
         private static class Cache_SetOrthographyRange { internal static nint Value; }
         public void SetOrthographyRange(Foundation.NSOrthography arg_orthography, Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOrthography, Foundation.NSRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOrthographyRange.Value, Native.Library, "setOrthography:range:"u8), arg_orthography, arg_range);
+            PommeFrameworksDispatch.msg_nint_nint_nint_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetOrthographyRange.Value, Native.Library, "setOrthography:range:"u8), arg_orthography.Handle, arg_range);
         private static class Cache_SetModelsForTagScheme { internal static nint Value; }
         public void SetModelsForTagScheme(Foundation.NSArray arg_models, Foundation.NSString arg_tagScheme) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModelsForTagScheme.Value, Native.Library, "setModels:forTagScheme:"u8), arg_models, arg_tagScheme);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetModelsForTagScheme.Value, Native.Library, "setModels:forTagScheme:"u8), arg_models.Handle, arg_tagScheme.Handle);
         private static class Cache_ModelsForTagScheme { internal static nint Value; }
         public Foundation.NSArray ModelsForTagScheme(Foundation.NSString arg_tagScheme) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModelsForTagScheme.Value, Native.Library, "modelsForTagScheme:"u8), arg_tagScheme);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModelsForTagScheme.Value, Native.Library, "modelsForTagScheme:"u8), arg_tagScheme.Handle));
         private static class Cache_SetGazetteersForTagScheme { internal static nint Value; }
         public void SetGazetteersForTagScheme(Foundation.NSArray arg_gazetteers, Foundation.NSString arg_tagScheme) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGazetteersForTagScheme.Value, Native.Library, "setGazetteers:forTagScheme:"u8), arg_gazetteers, arg_tagScheme);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGazetteersForTagScheme.Value, Native.Library, "setGazetteers:forTagScheme:"u8), arg_gazetteers.Handle, arg_tagScheme.Handle);
         private static class Cache_GazetteersForTagScheme { internal static nint Value; }
         public Foundation.NSArray GazetteersForTagScheme(Foundation.NSString arg_tagScheme) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GazetteersForTagScheme.Value, Native.Library, "gazetteersForTagScheme:"u8), arg_tagScheme);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GazetteersForTagScheme.Value, Native.Library, "gazetteersForTagScheme:"u8), arg_tagScheme.Handle));
         private static class Cache_RequestAssetsForLanguageTagSchemeCompletionHandler { internal static nint Value; }
         public static void RequestAssetsForLanguageTagSchemeCompletionHandler(Foundation.NSString arg_language, Foundation.NSString arg_tagScheme, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestAssetsForLanguageTagSchemeCompletionHandler.Value, Native.Library, "requestAssetsForLanguage:tagScheme:completionHandler:"u8), arg_language, arg_tagScheme, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestAssetsForLanguageTagSchemeCompletionHandler.Value, Native.Library, "requestAssetsForLanguage:tagScheme:completionHandler:"u8), arg_language.Handle, arg_tagScheme.Handle, arg_completionHandler);
         private static class Cache_TagSchemes { internal static nint Value; }
         public Foundation.NSArray TagSchemes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TagSchemes.Value, Native.Library, "tagSchemes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TagSchemes.Value, Native.Library, "tagSchemes"u8)));
         private static class Cache_String { internal static nint Value; }
         public Foundation.NSString String() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8)));
         private static class Cache_SetString { internal static nint Value; }
         public void SetString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetString.Value, Native.Library, "setString:"u8), arg_string);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetString.Value, Native.Library, "setString:"u8), arg_string.Handle);
         private static class Cache_DominantLanguage { internal static nint Value; }
         public Foundation.NSString DominantLanguage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DominantLanguage.Value, Native.Library, "dominantLanguage"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DominantLanguage.Value, Native.Library, "dominantLanguage"u8)));
     }
     public enum NLDistanceType : long
     {

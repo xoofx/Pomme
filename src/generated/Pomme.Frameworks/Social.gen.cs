@@ -15,34 +15,34 @@ public static unsafe partial class Social
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RequestForServiceTypeRequestMethodURLParameters { internal static nint Value; }
         public static Social.SLRequest RequestForServiceTypeRequestMethodURLParameters(Foundation.NSString arg_serviceType, Social.SLRequestMethod arg_requestMethod, Foundation.NSURL arg_url, Foundation.NSDictionary arg_parameters) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Social.SLRequestMethod, Foundation.NSURL, Foundation.NSDictionary, Social.SLRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestForServiceTypeRequestMethodURLParameters.Value, Native.Library, "requestForServiceType:requestMethod:URL:parameters:"u8), arg_serviceType, arg_requestMethod, arg_url, arg_parameters);
+            new Social.SLRequest(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestForServiceTypeRequestMethodURLParameters.Value, Native.Library, "requestForServiceType:requestMethod:URL:parameters:"u8), arg_serviceType.Handle, (long)arg_requestMethod, arg_url.Handle, arg_parameters.Handle));
         private static class Cache_AddMultipartDataWithNameTypeFilename { internal static nint Value; }
         public void AddMultipartDataWithNameTypeFilename(Foundation.NSData arg_data, Foundation.NSString arg_name, Foundation.NSString arg_type, Foundation.NSString arg_filename) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, Foundation.NSString, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddMultipartDataWithNameTypeFilename.Value, Native.Library, "addMultipartData:withName:type:filename:"u8), arg_data, arg_name, arg_type, arg_filename);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddMultipartDataWithNameTypeFilename.Value, Native.Library, "addMultipartData:withName:type:filename:"u8), arg_data.Handle, arg_name.Handle, arg_type.Handle, arg_filename.Handle);
         private static class Cache_AddMultipartDataWithNameType { internal static nint Value; }
         public void AddMultipartDataWithNameType(Foundation.NSData arg_data, Foundation.NSString arg_name, Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddMultipartDataWithNameType.Value, Native.Library, "addMultipartData:withName:type:"u8), arg_data, arg_name, arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddMultipartDataWithNameType.Value, Native.Library, "addMultipartData:withName:type:"u8), arg_data.Handle, arg_name.Handle, arg_type.Handle);
         private static class Cache_PreparedURLRequest { internal static nint Value; }
         public Foundation.NSURLRequest PreparedURLRequest() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreparedURLRequest.Value, Native.Library, "preparedURLRequest"u8));
+            new Foundation.NSURLRequest(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreparedURLRequest.Value, Native.Library, "preparedURLRequest"u8)));
         private static class Cache_PerformRequestWithHandler { internal static nint Value; }
         public void PerformRequestWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestWithHandler.Value, Native.Library, "performRequestWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestWithHandler.Value, Native.Library, "performRequestWithHandler:"u8), arg_handler);
         private static class Cache_Account { internal static nint Value; }
         public Accounts.ACAccount Account() =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Account.Value, Native.Library, "account"u8));
+            new Accounts.ACAccount(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Account.Value, Native.Library, "account"u8)));
         private static class Cache_SetAccount { internal static nint Value; }
         public void SetAccount(Accounts.ACAccount arg_account) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccount, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccount.Value, Native.Library, "setAccount:"u8), arg_account);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccount.Value, Native.Library, "setAccount:"u8), arg_account.Handle);
         private static class Cache_RequestMethod { internal static nint Value; }
         public Social.SLRequestMethod RequestMethod() =>
-            ((delegate* unmanaged<nint, nint, Social.SLRequestMethod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestMethod.Value, Native.Library, "requestMethod"u8));
+            (Social.SLRequestMethod)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RequestMethod.Value, Native.Library, "requestMethod"u8));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_Parameters { internal static nint Value; }
         public Foundation.NSDictionary Parameters() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Parameters.Value, Native.Library, "parameters"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Parameters.Value, Native.Library, "parameters"u8)));
     }
     public readonly partial struct SLComposeServiceViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -54,40 +54,40 @@ public static unsafe partial class Social
         public AppKit.NSTextViewDelegateProtocol AsNSTextViewDelegateProtocol => new(Handle);
         private static class Cache_PresentationAnimationDidFinish { internal static nint Value; }
         public void PresentationAnimationDidFinish() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentationAnimationDidFinish.Value, Native.Library, "presentationAnimationDidFinish"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PresentationAnimationDidFinish.Value, Native.Library, "presentationAnimationDidFinish"u8));
         private static class Cache_DidSelectPost { internal static nint Value; }
         public void DidSelectPost() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidSelectPost.Value, Native.Library, "didSelectPost"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidSelectPost.Value, Native.Library, "didSelectPost"u8));
         private static class Cache_DidSelectCancel { internal static nint Value; }
         public void DidSelectCancel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidSelectCancel.Value, Native.Library, "didSelectCancel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidSelectCancel.Value, Native.Library, "didSelectCancel"u8));
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
         private static class Cache_IsContentValid { internal static nint Value; }
         public bool IsContentValid() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsContentValid.Value, Native.Library, "isContentValid"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsContentValid.Value, Native.Library, "isContentValid"u8));
         private static class Cache_ValidateContent { internal static nint Value; }
         public void ValidateContent() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidateContent.Value, Native.Library, "validateContent"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ValidateContent.Value, Native.Library, "validateContent"u8));
         private static class Cache_TextView { internal static nint Value; }
         public AppKit.NSTextView TextView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSTextView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextView.Value, Native.Library, "textView"u8));
+            new AppKit.NSTextView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextView.Value, Native.Library, "textView"u8)));
         private static class Cache_ContentText { internal static nint Value; }
         public Foundation.NSString ContentText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentText.Value, Native.Library, "contentText"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentText.Value, Native.Library, "contentText"u8)));
         private static class Cache_Placeholder { internal static nint Value; }
         public Foundation.NSString Placeholder() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Placeholder.Value, Native.Library, "placeholder"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Placeholder.Value, Native.Library, "placeholder"u8)));
         private static class Cache_SetPlaceholder { internal static nint Value; }
         public void SetPlaceholder(Foundation.NSString arg_placeholder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlaceholder.Value, Native.Library, "setPlaceholder:"u8), arg_placeholder);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlaceholder.Value, Native.Library, "setPlaceholder:"u8), arg_placeholder.Handle);
         private static class Cache_CharactersRemaining { internal static nint Value; }
         public Foundation.NSNumber CharactersRemaining() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CharactersRemaining.Value, Native.Library, "charactersRemaining"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CharactersRemaining.Value, Native.Library, "charactersRemaining"u8)));
         private static class Cache_SetCharactersRemaining { internal static nint Value; }
         public void SetCharactersRemaining(Foundation.NSNumber arg_charactersRemaining) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCharactersRemaining.Value, Native.Library, "setCharactersRemaining:"u8), arg_charactersRemaining);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCharactersRemaining.Value, Native.Library, "setCharactersRemaining:"u8), arg_charactersRemaining.Handle);
     }
     public enum SLRequestMethod : long
     {

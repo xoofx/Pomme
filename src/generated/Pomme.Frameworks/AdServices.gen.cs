@@ -15,7 +15,7 @@ public static unsafe partial class AdServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AttributionTokenWithError { internal static nint Value; }
         public static Foundation.NSString AttributionTokenWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttributionTokenWithError.Value, Native.Library, "attributionTokenWithError:"u8), arg_error);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttributionTokenWithError.Value, Native.Library, "attributionTokenWithError:"u8), arg_error));
     }
     public enum AAAttributionErrorCode : long
     {

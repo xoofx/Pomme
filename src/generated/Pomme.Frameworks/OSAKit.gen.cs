@@ -15,52 +15,52 @@ public static unsafe partial class OSAKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AvailableLanguages { internal static nint Value; }
         public static Foundation.NSArray AvailableLanguages() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AvailableLanguages.Value, Native.Library, "availableLanguages"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AvailableLanguages.Value, Native.Library, "availableLanguages"u8)));
         private static class Cache_LanguageForName { internal static nint Value; }
         public static OSAKit.OSALanguage LanguageForName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, OSAKit.OSALanguage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LanguageForName.Value, Native.Library, "languageForName:"u8), arg_name);
+            new OSAKit.OSALanguage(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LanguageForName.Value, Native.Library, "languageForName:"u8), arg_name.Handle));
         private static class Cache_LanguageForScriptDataDescriptor { internal static nint Value; }
         public static OSAKit.OSALanguage LanguageForScriptDataDescriptor(Foundation.NSAppleEventDescriptor arg_descriptor) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAppleEventDescriptor, OSAKit.OSALanguage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LanguageForScriptDataDescriptor.Value, Native.Library, "languageForScriptDataDescriptor:"u8), arg_descriptor);
+            new OSAKit.OSALanguage(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LanguageForScriptDataDescriptor.Value, Native.Library, "languageForScriptDataDescriptor:"u8), arg_descriptor.Handle));
         private static class Cache_DefaultLanguage { internal static nint Value; }
         public static OSAKit.OSALanguage DefaultLanguage() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultLanguage.Value, Native.Library, "defaultLanguage"u8));
+            new OSAKit.OSALanguage(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultLanguage.Value, Native.Library, "defaultLanguage"u8)));
         private static class Cache_SetDefaultLanguage { internal static nint Value; }
         public static void SetDefaultLanguage(OSAKit.OSALanguage arg_defaultLanguage) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLanguage.Value, Native.Library, "setDefaultLanguage:"u8), arg_defaultLanguage);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLanguage.Value, Native.Library, "setDefaultLanguage:"u8), arg_defaultLanguage.Handle);
         private static class Cache_InitWithComponent { internal static nint Value; }
         public OSALanguage InitWithComponent(CoreServices.ComponentRecord* arg_component) =>
-            ((delegate* unmanaged<nint, nint, CoreServices.ComponentRecord*, OSALanguage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithComponent.Value, Native.Library, "initWithComponent:"u8), arg_component);
+            new OSALanguage(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithComponent.Value, Native.Library, "initWithComponent:"u8), arg_component));
         private static class Cache_SharedLanguageInstance { internal static nint Value; }
         public OSAKit.OSALanguageInstance SharedLanguageInstance() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguageInstance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SharedLanguageInstance.Value, Native.Library, "sharedLanguageInstance"u8));
+            new OSAKit.OSALanguageInstance(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SharedLanguageInstance.Value, Native.Library, "sharedLanguageInstance"u8)));
         private static class Cache_ComponentInstance { internal static nint Value; }
         public CoreServices.ComponentInstanceRecord* ComponentInstance() =>
-            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentInstance.Value, Native.Library, "componentInstance"u8));
+            (CoreServices.ComponentInstanceRecord*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ComponentInstance.Value, Native.Library, "componentInstance"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Info { internal static nint Value; }
         public Foundation.NSString Info() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Info.Value, Native.Library, "info"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Info.Value, Native.Library, "info"u8)));
         private static class Cache_Version { internal static nint Value; }
         public Foundation.NSString Version() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8)));
         private static class Cache_Type { internal static nint Value; }
         public uint Type() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_SubType { internal static nint Value; }
         public uint SubType() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubType.Value, Native.Library, "subType"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_SubType.Value, Native.Library, "subType"u8));
         private static class Cache_Manufacturer { internal static nint Value; }
         public uint Manufacturer() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Manufacturer.Value, Native.Library, "manufacturer"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Manufacturer.Value, Native.Library, "manufacturer"u8));
         private static class Cache_Features { internal static nint Value; }
         public OSAKit.OSALanguageFeatures Features() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguageFeatures>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Features.Value, Native.Library, "features"u8));
+            (OSAKit.OSALanguageFeatures)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Features.Value, Native.Library, "features"u8));
         private static class Cache_IsThreadSafe { internal static nint Value; }
         public bool IsThreadSafe() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsThreadSafe.Value, Native.Library, "isThreadSafe"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsThreadSafe.Value, Native.Library, "isThreadSafe"u8));
     }
     public readonly partial struct OSALanguageInstance(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -71,25 +71,25 @@ public static unsafe partial class OSAKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LanguageInstanceWithLanguage { internal static nint Value; }
         public static OSALanguageInstance LanguageInstanceWithLanguage(OSAKit.OSALanguage arg_language) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage, OSALanguageInstance>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LanguageInstanceWithLanguage.Value, Native.Library, "languageInstanceWithLanguage:"u8), arg_language);
+            new OSALanguageInstance(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LanguageInstanceWithLanguage.Value, Native.Library, "languageInstanceWithLanguage:"u8), arg_language.Handle));
         private static class Cache_InitWithLanguage { internal static nint Value; }
         public OSALanguageInstance InitWithLanguage(OSAKit.OSALanguage arg_language) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage, OSALanguageInstance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguage.Value, Native.Library, "initWithLanguage:"u8), arg_language);
+            new OSALanguageInstance(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguage.Value, Native.Library, "initWithLanguage:"u8), arg_language.Handle));
         private static class Cache_RichTextFromDescriptor { internal static nint Value; }
         public Foundation.NSAttributedString RichTextFromDescriptor(Foundation.NSAppleEventDescriptor arg_descriptor) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAppleEventDescriptor, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RichTextFromDescriptor.Value, Native.Library, "richTextFromDescriptor:"u8), arg_descriptor);
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RichTextFromDescriptor.Value, Native.Library, "richTextFromDescriptor:"u8), arg_descriptor.Handle));
         private static class Cache_Language { internal static nint Value; }
         public OSAKit.OSALanguage Language() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new OSAKit.OSALanguage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_ComponentInstance { internal static nint Value; }
         public CoreServices.ComponentInstanceRecord* ComponentInstance() =>
-            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentInstance.Value, Native.Library, "componentInstance"u8));
+            (CoreServices.ComponentInstanceRecord*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ComponentInstance.Value, Native.Library, "componentInstance"u8));
         private static class Cache_DefaultTarget { internal static nint Value; }
         public Foundation.NSAppleEventDescriptor DefaultTarget() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAppleEventDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultTarget.Value, Native.Library, "defaultTarget"u8));
+            new Foundation.NSAppleEventDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DefaultTarget.Value, Native.Library, "defaultTarget"u8)));
         private static class Cache_SetDefaultTarget { internal static nint Value; }
         public void SetDefaultTarget(Foundation.NSAppleEventDescriptor arg_defaultTarget) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAppleEventDescriptor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultTarget.Value, Native.Library, "setDefaultTarget:"u8), arg_defaultTarget);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultTarget.Value, Native.Library, "setDefaultTarget:"u8), arg_defaultTarget.Handle);
     }
     public readonly partial struct OSAScript(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -101,85 +101,85 @@ public static unsafe partial class OSAKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ScriptDataDescriptorWithContentsOfURL { internal static nint Value; }
         public static Foundation.NSAppleEventDescriptor ScriptDataDescriptorWithContentsOfURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSAppleEventDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScriptDataDescriptorWithContentsOfURL.Value, Native.Library, "scriptDataDescriptorWithContentsOfURL:"u8), arg_url);
+            new Foundation.NSAppleEventDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScriptDataDescriptorWithContentsOfURL.Value, Native.Library, "scriptDataDescriptorWithContentsOfURL:"u8), arg_url.Handle));
         private static class Cache_InitWithSource { internal static nint Value; }
         public OSAScript InitWithSource(Foundation.NSString arg_source) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSource.Value, Native.Library, "initWithSource:"u8), arg_source);
+            new OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSource.Value, Native.Library, "initWithSource:"u8), arg_source.Handle));
         private static class Cache_InitWithSourceLanguage { internal static nint Value; }
         public OSAScript InitWithSourceLanguage(Foundation.NSString arg_source, OSAKit.OSALanguage arg_language) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, OSAKit.OSALanguage, OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceLanguage.Value, Native.Library, "initWithSource:language:"u8), arg_source, arg_language);
+            new OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceLanguage.Value, Native.Library, "initWithSource:language:"u8), arg_source.Handle, arg_language.Handle));
         private static class Cache_InitWithSourceFromURLLanguageInstanceUsingStorageOptions { internal static nint Value; }
         public OSAScript InitWithSourceFromURLLanguageInstanceUsingStorageOptions(Foundation.NSString arg_source, Foundation.NSURL arg_url, OSAKit.OSALanguageInstance arg_instance, OSAKit.OSAStorageOptions arg_storageOptions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL, OSAKit.OSALanguageInstance, OSAKit.OSAStorageOptions, OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFromURLLanguageInstanceUsingStorageOptions.Value, Native.Library, "initWithSource:fromURL:languageInstance:usingStorageOptions:"u8), arg_source, arg_url, arg_instance, arg_storageOptions);
+            new OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFromURLLanguageInstanceUsingStorageOptions.Value, Native.Library, "initWithSource:fromURL:languageInstance:usingStorageOptions:"u8), arg_source.Handle, arg_url.Handle, arg_instance.Handle, (ulong)arg_storageOptions));
         private static class Cache_InitWithContentsOfURLError { internal static nint Value; }
         public OSAScript InitWithContentsOfURLError(Foundation.NSURL arg_url, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary*, OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_url, arg_errorInfo);
+            new OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_url.Handle, arg_errorInfo));
         private static class Cache_InitWithContentsOfURLLanguageError { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithContentsOfURLLanguageError(Foundation.NSURL arg_url, OSAKit.OSALanguage arg_language, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, OSAKit.OSALanguage, Foundation.NSDictionary*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLLanguageError.Value, Native.Library, "initWithContentsOfURL:language:error:"u8), arg_url, arg_language, arg_errorInfo);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLLanguageError.Value, Native.Library, "initWithContentsOfURL:language:error:"u8), arg_url.Handle, arg_language.Handle, arg_errorInfo));
         private static class Cache_InitWithContentsOfURLLanguageInstanceUsingStorageOptionsError { internal static nint Value; }
         public OSAScript InitWithContentsOfURLLanguageInstanceUsingStorageOptionsError(Foundation.NSURL arg_url, OSAKit.OSALanguageInstance arg_instance, OSAKit.OSAStorageOptions arg_storageOptions, Foundation.NSError* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, OSAKit.OSALanguageInstance, OSAKit.OSAStorageOptions, Foundation.NSError*, OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLLanguageInstanceUsingStorageOptionsError.Value, Native.Library, "initWithContentsOfURL:languageInstance:usingStorageOptions:error:"u8), arg_url, arg_instance, arg_storageOptions, arg_errorInfo);
+            new OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLLanguageInstanceUsingStorageOptionsError.Value, Native.Library, "initWithContentsOfURL:languageInstance:usingStorageOptions:error:"u8), arg_url.Handle, arg_instance.Handle, (ulong)arg_storageOptions, arg_errorInfo));
         private static class Cache_InitWithCompiledDataError { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithCompiledDataError(Foundation.NSData arg_data, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSDictionary*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCompiledDataError.Value, Native.Library, "initWithCompiledData:error:"u8), arg_data, arg_errorInfo);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCompiledDataError.Value, Native.Library, "initWithCompiledData:error:"u8), arg_data.Handle, arg_errorInfo));
         private static class Cache_InitWithCompiledDataFromURLUsingStorageOptionsError { internal static nint Value; }
         public OSAScript InitWithCompiledDataFromURLUsingStorageOptionsError(Foundation.NSData arg_data, Foundation.NSURL arg_url, OSAKit.OSAStorageOptions arg_storageOptions, Foundation.NSError* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSURL, OSAKit.OSAStorageOptions, Foundation.NSError*, OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCompiledDataFromURLUsingStorageOptionsError.Value, Native.Library, "initWithCompiledData:fromURL:usingStorageOptions:error:"u8), arg_data, arg_url, arg_storageOptions, arg_errorInfo);
+            new OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCompiledDataFromURLUsingStorageOptionsError.Value, Native.Library, "initWithCompiledData:fromURL:usingStorageOptions:error:"u8), arg_data.Handle, arg_url.Handle, (ulong)arg_storageOptions, arg_errorInfo));
         private static class Cache_InitWithScriptDataDescriptorFromURLLanguageInstanceUsingStorageOptionsError { internal static nint Value; }
         public OSAScript InitWithScriptDataDescriptorFromURLLanguageInstanceUsingStorageOptionsError(Foundation.NSAppleEventDescriptor arg_data, Foundation.NSURL arg_url, OSAKit.OSALanguageInstance arg_instance, OSAKit.OSAStorageOptions arg_storageOptions, Foundation.NSError* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAppleEventDescriptor, Foundation.NSURL, OSAKit.OSALanguageInstance, OSAKit.OSAStorageOptions, Foundation.NSError*, OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithScriptDataDescriptorFromURLLanguageInstanceUsingStorageOptionsError.Value, Native.Library, "initWithScriptDataDescriptor:fromURL:languageInstance:usingStorageOptions:error:"u8), arg_data, arg_url, arg_instance, arg_storageOptions, arg_errorInfo);
+            new OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithScriptDataDescriptorFromURLLanguageInstanceUsingStorageOptionsError.Value, Native.Library, "initWithScriptDataDescriptor:fromURL:languageInstance:usingStorageOptions:error:"u8), arg_data.Handle, arg_url.Handle, arg_instance.Handle, (ulong)arg_storageOptions, arg_errorInfo));
         private static class Cache_CompileAndReturnError { internal static nint Value; }
         public bool CompileAndReturnError(Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompileAndReturnError.Value, Native.Library, "compileAndReturnError:"u8), arg_errorInfo);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CompileAndReturnError.Value, Native.Library, "compileAndReturnError:"u8), arg_errorInfo);
         private static class Cache_ExecuteAndReturnError { internal static nint Value; }
         public Foundation.NSAppleEventDescriptor ExecuteAndReturnError(Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary*, Foundation.NSAppleEventDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExecuteAndReturnError.Value, Native.Library, "executeAndReturnError:"u8), arg_errorInfo);
+            new Foundation.NSAppleEventDescriptor(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ExecuteAndReturnError.Value, Native.Library, "executeAndReturnError:"u8), arg_errorInfo));
         private static class Cache_ExecuteAppleEventError { internal static nint Value; }
         public Foundation.NSAppleEventDescriptor ExecuteAppleEventError(Foundation.NSAppleEventDescriptor arg_event, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAppleEventDescriptor, Foundation.NSDictionary*, Foundation.NSAppleEventDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExecuteAppleEventError.Value, Native.Library, "executeAppleEvent:error:"u8), arg_event, arg_errorInfo);
+            new Foundation.NSAppleEventDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ExecuteAppleEventError.Value, Native.Library, "executeAppleEvent:error:"u8), arg_event.Handle, arg_errorInfo));
         private static class Cache_ExecuteAndReturnDisplayValueError { internal static nint Value; }
         public Foundation.NSAppleEventDescriptor ExecuteAndReturnDisplayValueError(Foundation.NSAttributedString* arg_displayValue, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString*, Foundation.NSDictionary*, Foundation.NSAppleEventDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExecuteAndReturnDisplayValueError.Value, Native.Library, "executeAndReturnDisplayValue:error:"u8), arg_displayValue, arg_errorInfo);
+            new Foundation.NSAppleEventDescriptor(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ExecuteAndReturnDisplayValueError.Value, Native.Library, "executeAndReturnDisplayValue:error:"u8), arg_displayValue, arg_errorInfo));
         private static class Cache_ExecuteHandlerWithNameArgumentsError { internal static nint Value; }
         public Foundation.NSAppleEventDescriptor ExecuteHandlerWithNameArgumentsError(Foundation.NSString arg_name, Foundation.NSArray arg_arguments, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSDictionary*, Foundation.NSAppleEventDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExecuteHandlerWithNameArgumentsError.Value, Native.Library, "executeHandlerWithName:arguments:error:"u8), arg_name, arg_arguments, arg_errorInfo);
+            new Foundation.NSAppleEventDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ExecuteHandlerWithNameArgumentsError.Value, Native.Library, "executeHandlerWithName:arguments:error:"u8), arg_name.Handle, arg_arguments.Handle, arg_errorInfo));
         private static class Cache_RichTextFromDescriptor { internal static nint Value; }
         public Foundation.NSAttributedString RichTextFromDescriptor(Foundation.NSAppleEventDescriptor arg_descriptor) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAppleEventDescriptor, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RichTextFromDescriptor.Value, Native.Library, "richTextFromDescriptor:"u8), arg_descriptor);
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RichTextFromDescriptor.Value, Native.Library, "richTextFromDescriptor:"u8), arg_descriptor.Handle));
         private static class Cache_WriteToURLOfTypeError { internal static nint Value; }
         public bool WriteToURLOfTypeError(Foundation.NSURL arg_url, Foundation.NSString arg_type, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, Foundation.NSDictionary*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLOfTypeError.Value, Native.Library, "writeToURL:ofType:error:"u8), arg_url, arg_type, arg_errorInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLOfTypeError.Value, Native.Library, "writeToURL:ofType:error:"u8), arg_url.Handle, arg_type.Handle, arg_errorInfo);
         private static class Cache_WriteToURLOfTypeUsingStorageOptionsError { internal static nint Value; }
         public bool WriteToURLOfTypeUsingStorageOptionsError(Foundation.NSURL arg_url, Foundation.NSString arg_type, OSAKit.OSAStorageOptions arg_storageOptions, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, OSAKit.OSAStorageOptions, Foundation.NSDictionary*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLOfTypeUsingStorageOptionsError.Value, Native.Library, "writeToURL:ofType:usingStorageOptions:error:"u8), arg_url, arg_type, arg_storageOptions, arg_errorInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLOfTypeUsingStorageOptionsError.Value, Native.Library, "writeToURL:ofType:usingStorageOptions:error:"u8), arg_url.Handle, arg_type.Handle, (ulong)arg_storageOptions, arg_errorInfo);
         private static class Cache_CompiledDataForTypeUsingStorageOptionsError { internal static nint Value; }
         public Foundation.NSData CompiledDataForTypeUsingStorageOptionsError(Foundation.NSString arg_type, OSAKit.OSAStorageOptions arg_storageOptions, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, OSAKit.OSAStorageOptions, Foundation.NSDictionary*, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompiledDataForTypeUsingStorageOptionsError.Value, Native.Library, "compiledDataForType:usingStorageOptions:error:"u8), arg_type, arg_storageOptions, arg_errorInfo);
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_CompiledDataForTypeUsingStorageOptionsError.Value, Native.Library, "compiledDataForType:usingStorageOptions:error:"u8), arg_type.Handle, (ulong)arg_storageOptions, arg_errorInfo));
         private static class Cache_Source { internal static nint Value; }
         public Foundation.NSString Source() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8)));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_Language { internal static nint Value; }
         public OSAKit.OSALanguage Language() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new OSAKit.OSALanguage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_SetLanguage { internal static nint Value; }
         public void SetLanguage(OSAKit.OSALanguage arg_language) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLanguage.Value, Native.Library, "setLanguage:"u8), arg_language);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLanguage.Value, Native.Library, "setLanguage:"u8), arg_language.Handle);
         private static class Cache_LanguageInstance { internal static nint Value; }
         public OSAKit.OSALanguageInstance LanguageInstance() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguageInstance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LanguageInstance.Value, Native.Library, "languageInstance"u8));
+            new OSAKit.OSALanguageInstance(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LanguageInstance.Value, Native.Library, "languageInstance"u8)));
         private static class Cache_SetLanguageInstance { internal static nint Value; }
         public void SetLanguageInstance(OSAKit.OSALanguageInstance arg_languageInstance) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguageInstance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLanguageInstance.Value, Native.Library, "setLanguageInstance:"u8), arg_languageInstance);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLanguageInstance.Value, Native.Library, "setLanguageInstance:"u8), arg_languageInstance.Handle);
         private static class Cache_IsCompiled { internal static nint Value; }
         public bool IsCompiled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompiled.Value, Native.Library, "isCompiled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCompiled.Value, Native.Library, "isCompiled"u8));
         private static class Cache_RichTextSource { internal static nint Value; }
         public Foundation.NSAttributedString RichTextSource() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RichTextSource.Value, Native.Library, "richTextSource"u8));
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RichTextSource.Value, Native.Library, "richTextSource"u8)));
     }
     public readonly partial struct OSAScriptView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -190,46 +190,46 @@ public static unsafe partial class OSAKit
         public AppKit.NSTextView AsNSTextView => new(Handle);
         private static class Cache_Source { internal static nint Value; }
         public Foundation.NSString Source() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8)));
         private static class Cache_SetSource { internal static nint Value; }
         public void SetSource(Foundation.NSString arg_source) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSource.Value, Native.Library, "setSource:"u8), arg_source);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSource.Value, Native.Library, "setSource:"u8), arg_source.Handle);
         private static class Cache_UsesScriptAssistant { internal static nint Value; }
         public bool UsesScriptAssistant() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesScriptAssistant.Value, Native.Library, "usesScriptAssistant"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesScriptAssistant.Value, Native.Library, "usesScriptAssistant"u8));
         private static class Cache_SetUsesScriptAssistant { internal static nint Value; }
         public void SetUsesScriptAssistant(bool arg_usesScriptAssistant) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsesScriptAssistant.Value, Native.Library, "setUsesScriptAssistant:"u8), arg_usesScriptAssistant);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsesScriptAssistant.Value, Native.Library, "setUsesScriptAssistant:"u8), arg_usesScriptAssistant);
         private static class Cache_UsesTabs { internal static nint Value; }
         public bool UsesTabs() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesTabs.Value, Native.Library, "usesTabs"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesTabs.Value, Native.Library, "usesTabs"u8));
         private static class Cache_SetUsesTabs { internal static nint Value; }
         public void SetUsesTabs(bool arg_usesTabs) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsesTabs.Value, Native.Library, "setUsesTabs:"u8), arg_usesTabs);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsesTabs.Value, Native.Library, "setUsesTabs:"u8), arg_usesTabs);
         private static class Cache_TabWidth { internal static nint Value; }
         public nuint TabWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TabWidth.Value, Native.Library, "tabWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TabWidth.Value, Native.Library, "tabWidth"u8));
         private static class Cache_SetTabWidth { internal static nint Value; }
         public void SetTabWidth(nuint arg_tabWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTabWidth.Value, Native.Library, "setTabWidth:"u8), arg_tabWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTabWidth.Value, Native.Library, "setTabWidth:"u8), arg_tabWidth);
         private static class Cache_WrapsLines { internal static nint Value; }
         public bool WrapsLines() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WrapsLines.Value, Native.Library, "wrapsLines"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WrapsLines.Value, Native.Library, "wrapsLines"u8));
         private static class Cache_SetWrapsLines { internal static nint Value; }
         public void SetWrapsLines(bool arg_wrapsLines) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWrapsLines.Value, Native.Library, "setWrapsLines:"u8), arg_wrapsLines);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWrapsLines.Value, Native.Library, "setWrapsLines:"u8), arg_wrapsLines);
         private static class Cache_IndentsWrappedLines { internal static nint Value; }
         public bool IndentsWrappedLines() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IndentsWrappedLines.Value, Native.Library, "indentsWrappedLines"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IndentsWrappedLines.Value, Native.Library, "indentsWrappedLines"u8));
         private static class Cache_SetIndentsWrappedLines { internal static nint Value; }
         public void SetIndentsWrappedLines(bool arg_indentsWrappedLines) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIndentsWrappedLines.Value, Native.Library, "setIndentsWrappedLines:"u8), arg_indentsWrappedLines);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIndentsWrappedLines.Value, Native.Library, "setIndentsWrappedLines:"u8), arg_indentsWrappedLines);
         private static class Cache_IndentWidth { internal static nint Value; }
         public nuint IndentWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IndentWidth.Value, Native.Library, "indentWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_IndentWidth.Value, Native.Library, "indentWidth"u8));
         private static class Cache_SetIndentWidth { internal static nint Value; }
         public void SetIndentWidth(nuint arg_indentWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIndentWidth.Value, Native.Library, "setIndentWidth:"u8), arg_indentWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIndentWidth.Value, Native.Library, "setIndentWidth:"u8), arg_indentWidth);
     }
     public readonly partial struct OSAScriptController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -240,46 +240,46 @@ public static unsafe partial class OSAKit
         public AppKit.NSController AsNSController => new(Handle);
         private static class Cache_CompileScript { internal static nint Value; }
         public void CompileScript(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompileScript.Value, Native.Library, "compileScript:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompileScript.Value, Native.Library, "compileScript:"u8), arg_sender.Handle);
         private static class Cache_RecordScript { internal static nint Value; }
         public void RecordScript(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordScript.Value, Native.Library, "recordScript:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RecordScript.Value, Native.Library, "recordScript:"u8), arg_sender.Handle);
         private static class Cache_RunScript { internal static nint Value; }
         public void RunScript(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunScript.Value, Native.Library, "runScript:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunScript.Value, Native.Library, "runScript:"u8), arg_sender.Handle);
         private static class Cache_StopScript { internal static nint Value; }
         public void StopScript(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopScript.Value, Native.Library, "stopScript:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopScript.Value, Native.Library, "stopScript:"u8), arg_sender.Handle);
         private static class Cache_ScriptView { internal static nint Value; }
         public OSAKit.OSAScriptView ScriptView() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSAScriptView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScriptView.Value, Native.Library, "scriptView"u8));
+            new OSAKit.OSAScriptView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScriptView.Value, Native.Library, "scriptView"u8)));
         private static class Cache_SetScriptView { internal static nint Value; }
         public void SetScriptView(OSAKit.OSAScriptView arg_scriptView) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSAScriptView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScriptView.Value, Native.Library, "setScriptView:"u8), arg_scriptView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScriptView.Value, Native.Library, "setScriptView:"u8), arg_scriptView.Handle);
         private static class Cache_ResultView { internal static nint Value; }
         public AppKit.NSTextView ResultView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSTextView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResultView.Value, Native.Library, "resultView"u8));
+            new AppKit.NSTextView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ResultView.Value, Native.Library, "resultView"u8)));
         private static class Cache_SetResultView { internal static nint Value; }
         public void SetResultView(AppKit.NSTextView arg_resultView) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSTextView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetResultView.Value, Native.Library, "setResultView:"u8), arg_resultView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetResultView.Value, Native.Library, "setResultView:"u8), arg_resultView.Handle);
         private static class Cache_Script { internal static nint Value; }
         public OSAKit.OSAScript Script() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Script.Value, Native.Library, "script"u8));
+            new OSAKit.OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Script.Value, Native.Library, "script"u8)));
         private static class Cache_SetScript { internal static nint Value; }
         public void SetScript(OSAKit.OSAScript arg_script) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSAScript, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScript.Value, Native.Library, "setScript:"u8), arg_script);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScript.Value, Native.Library, "setScript:"u8), arg_script.Handle);
         private static class Cache_Language { internal static nint Value; }
         public OSAKit.OSALanguage Language() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new OSAKit.OSALanguage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_SetLanguage { internal static nint Value; }
         public void SetLanguage(OSAKit.OSALanguage arg_language) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLanguage.Value, Native.Library, "setLanguage:"u8), arg_language);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLanguage.Value, Native.Library, "setLanguage:"u8), arg_language.Handle);
         private static class Cache_ScriptState { internal static nint Value; }
         public OSAKit.OSAScriptState ScriptState() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSAScriptState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScriptState.Value, Native.Library, "scriptState"u8));
+            (OSAKit.OSAScriptState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ScriptState.Value, Native.Library, "scriptState"u8));
         private static class Cache_IsCompiling { internal static nint Value; }
         public bool IsCompiling() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompiling.Value, Native.Library, "isCompiling"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCompiling.Value, Native.Library, "isCompiling"u8));
     }
     public enum OSALanguageFeatures : ulong
     {

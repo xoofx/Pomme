@@ -17,55 +17,55 @@ public static unsafe partial class Collaboration
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_IdentityWithNameAuthority { internal static nint Value; }
         public static Collaboration.CBIdentity IdentityWithNameAuthority(Foundation.NSString arg_name, Collaboration.CBIdentityAuthority arg_authority) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Collaboration.CBIdentityAuthority, Collaboration.CBIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithNameAuthority.Value, Native.Library, "identityWithName:authority:"u8), arg_name, arg_authority);
+            new Collaboration.CBIdentity(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithNameAuthority.Value, Native.Library, "identityWithName:authority:"u8), arg_name.Handle, arg_authority.Handle));
         private static class Cache_IdentityWithUniqueIdentifierAuthority { internal static nint Value; }
         public static Collaboration.CBIdentity IdentityWithUniqueIdentifierAuthority(Foundation.NSUUID arg_uuid, Collaboration.CBIdentityAuthority arg_authority) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Collaboration.CBIdentityAuthority, Collaboration.CBIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithUniqueIdentifierAuthority.Value, Native.Library, "identityWithUniqueIdentifier:authority:"u8), arg_uuid, arg_authority);
+            new Collaboration.CBIdentity(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithUniqueIdentifierAuthority.Value, Native.Library, "identityWithUniqueIdentifier:authority:"u8), arg_uuid.Handle, arg_authority.Handle));
         private static class Cache_IdentityWithUUIDStringAuthority { internal static nint Value; }
         public static Collaboration.CBIdentity IdentityWithUUIDStringAuthority(Foundation.NSString arg_uuid, Collaboration.CBIdentityAuthority arg_authority) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Collaboration.CBIdentityAuthority, Collaboration.CBIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithUUIDStringAuthority.Value, Native.Library, "identityWithUUIDString:authority:"u8), arg_uuid, arg_authority);
+            new Collaboration.CBIdentity(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithUUIDStringAuthority.Value, Native.Library, "identityWithUUIDString:authority:"u8), arg_uuid.Handle, arg_authority.Handle));
         private static class Cache_IdentityWithPersistentReference { internal static nint Value; }
         public static Collaboration.CBIdentity IdentityWithPersistentReference(Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Collaboration.CBIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithPersistentReference.Value, Native.Library, "identityWithPersistentReference:"u8), arg_data);
+            new Collaboration.CBIdentity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithPersistentReference.Value, Native.Library, "identityWithPersistentReference:"u8), arg_data.Handle));
         private static class Cache_IdentityWithCSIdentity { internal static nint Value; }
         public static Collaboration.CBIdentity IdentityWithCSIdentity(void* arg_csIdentity) =>
-            ((delegate* unmanaged<nint, nint, void*, Collaboration.CBIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithCSIdentity.Value, Native.Library, "identityWithCSIdentity:"u8), arg_csIdentity);
+            new Collaboration.CBIdentity(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithCSIdentity.Value, Native.Library, "identityWithCSIdentity:"u8), arg_csIdentity));
         private static class Cache_IsMemberOfGroup { internal static nint Value; }
         public bool IsMemberOfGroup(Collaboration.CBGroupIdentity arg_group) =>
-            ((delegate* unmanaged<nint, nint, Collaboration.CBGroupIdentity, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMemberOfGroup.Value, Native.Library, "isMemberOfGroup:"u8), arg_group);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMemberOfGroup.Value, Native.Library, "isMemberOfGroup:"u8), arg_group.Handle);
         private static class Cache_Authority { internal static nint Value; }
         public Collaboration.CBIdentityAuthority Authority() =>
-            ((delegate* unmanaged<nint, nint, Collaboration.CBIdentityAuthority>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Authority.Value, Native.Library, "authority"u8));
+            new Collaboration.CBIdentityAuthority(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Authority.Value, Native.Library, "authority"u8)));
         private static class Cache_UniqueIdentifier { internal static nint Value; }
         public Foundation.NSUUID UniqueIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UniqueIdentifier.Value, Native.Library, "uniqueIdentifier"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UniqueIdentifier.Value, Native.Library, "uniqueIdentifier"u8)));
         private static class Cache_UUIDString { internal static nint Value; }
         public Foundation.NSString UUIDString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUIDString.Value, Native.Library, "UUIDString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUIDString.Value, Native.Library, "UUIDString"u8)));
         private static class Cache_FullName { internal static nint Value; }
         public Foundation.NSString FullName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FullName.Value, Native.Library, "fullName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FullName.Value, Native.Library, "fullName"u8)));
         private static class Cache_PosixName { internal static nint Value; }
         public Foundation.NSString PosixName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PosixName.Value, Native.Library, "posixName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PosixName.Value, Native.Library, "posixName"u8)));
         private static class Cache_Aliases { internal static nint Value; }
         public Foundation.NSArray Aliases() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Aliases.Value, Native.Library, "aliases"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Aliases.Value, Native.Library, "aliases"u8)));
         private static class Cache_EmailAddress { internal static nint Value; }
         public Foundation.NSString EmailAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmailAddress.Value, Native.Library, "emailAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmailAddress.Value, Native.Library, "emailAddress"u8)));
         private static class Cache_Image { internal static nint Value; }
         public AppKit.NSImage Image() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8)));
         private static class Cache_PersistentReference { internal static nint Value; }
         public Foundation.NSData PersistentReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentReference.Value, Native.Library, "persistentReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PersistentReference.Value, Native.Library, "persistentReference"u8)));
         private static class Cache_IsHidden { internal static nint Value; }
         public bool IsHidden() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
         private static class Cache_CSIdentity { internal static nint Value; }
         public void* CSIdentity() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CSIdentity.Value, Native.Library, "CSIdentity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CSIdentity.Value, Native.Library, "CSIdentity"u8));
     }
     public readonly partial struct CBIdentityAuthority(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -76,22 +76,22 @@ public static unsafe partial class Collaboration
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LocalIdentityAuthority { internal static nint Value; }
         public static Collaboration.CBIdentityAuthority LocalIdentityAuthority() =>
-            ((delegate* unmanaged<nint, nint, Collaboration.CBIdentityAuthority>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalIdentityAuthority.Value, Native.Library, "localIdentityAuthority"u8));
+            new Collaboration.CBIdentityAuthority(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalIdentityAuthority.Value, Native.Library, "localIdentityAuthority"u8)));
         private static class Cache_ManagedIdentityAuthority { internal static nint Value; }
         public static Collaboration.CBIdentityAuthority ManagedIdentityAuthority() =>
-            ((delegate* unmanaged<nint, nint, Collaboration.CBIdentityAuthority>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ManagedIdentityAuthority.Value, Native.Library, "managedIdentityAuthority"u8));
+            new Collaboration.CBIdentityAuthority(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ManagedIdentityAuthority.Value, Native.Library, "managedIdentityAuthority"u8)));
         private static class Cache_DefaultIdentityAuthority { internal static nint Value; }
         public static Collaboration.CBIdentityAuthority DefaultIdentityAuthority() =>
-            ((delegate* unmanaged<nint, nint, Collaboration.CBIdentityAuthority>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultIdentityAuthority.Value, Native.Library, "defaultIdentityAuthority"u8));
+            new Collaboration.CBIdentityAuthority(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultIdentityAuthority.Value, Native.Library, "defaultIdentityAuthority"u8)));
         private static class Cache_IdentityAuthorityWithCSIdentityAuthority { internal static nint Value; }
         public static Collaboration.CBIdentityAuthority IdentityAuthorityWithCSIdentityAuthority(void* arg_CSIdentityAuthority) =>
-            ((delegate* unmanaged<nint, nint, void*, Collaboration.CBIdentityAuthority>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityAuthorityWithCSIdentityAuthority.Value, Native.Library, "identityAuthorityWithCSIdentityAuthority:"u8), arg_CSIdentityAuthority);
+            new Collaboration.CBIdentityAuthority(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityAuthorityWithCSIdentityAuthority.Value, Native.Library, "identityAuthorityWithCSIdentityAuthority:"u8), arg_CSIdentityAuthority));
         private static class Cache_CSIdentityAuthority { internal static nint Value; }
         public void* CSIdentityAuthority() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CSIdentityAuthority.Value, Native.Library, "CSIdentityAuthority"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CSIdentityAuthority.Value, Native.Library, "CSIdentityAuthority"u8));
         private static class Cache_LocalizedName { internal static nint Value; }
         public Foundation.NSString LocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));
     }
     public readonly partial struct CBGroupIdentity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -102,16 +102,16 @@ public static unsafe partial class Collaboration
         public Collaboration.CBIdentity AsCBIdentity => new(Handle);
         private static class Cache_GroupIdentityWithPosixGIDAuthority { internal static nint Value; }
         public static Collaboration.CBGroupIdentity GroupIdentityWithPosixGIDAuthority(uint arg_gid, Collaboration.CBIdentityAuthority arg_authority) =>
-            ((delegate* unmanaged<nint, nint, uint, Collaboration.CBIdentityAuthority, Collaboration.CBGroupIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GroupIdentityWithPosixGIDAuthority.Value, Native.Library, "groupIdentityWithPosixGID:authority:"u8), arg_gid, arg_authority);
+            new Collaboration.CBGroupIdentity(PommeFrameworksDispatch.msg_nint_nint_uint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GroupIdentityWithPosixGIDAuthority.Value, Native.Library, "groupIdentityWithPosixGID:authority:"u8), arg_gid, arg_authority.Handle));
         private static class Cache_PosixGID { internal static nint Value; }
         public uint PosixGID() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PosixGID.Value, Native.Library, "posixGID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PosixGID.Value, Native.Library, "posixGID"u8));
         private static class Cache_Members { internal static nint Value; }
         public Foundation.NSArray Members() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Members.Value, Native.Library, "members"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Members.Value, Native.Library, "members"u8)));
         private static class Cache_MemberIdentities { internal static nint Value; }
         public Foundation.NSArray MemberIdentities() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MemberIdentities.Value, Native.Library, "memberIdentities"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MemberIdentities.Value, Native.Library, "memberIdentities"u8)));
     }
     public readonly partial struct CBUserIdentity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -124,19 +124,19 @@ public static unsafe partial class Collaboration
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UserIdentityWithPosixUIDAuthority { internal static nint Value; }
         public static Collaboration.CBUserIdentity UserIdentityWithPosixUIDAuthority(uint arg_uid, Collaboration.CBIdentityAuthority arg_authority) =>
-            ((delegate* unmanaged<nint, nint, uint, Collaboration.CBIdentityAuthority, Collaboration.CBUserIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UserIdentityWithPosixUIDAuthority.Value, Native.Library, "userIdentityWithPosixUID:authority:"u8), arg_uid, arg_authority);
+            new Collaboration.CBUserIdentity(PommeFrameworksDispatch.msg_nint_nint_uint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UserIdentityWithPosixUIDAuthority.Value, Native.Library, "userIdentityWithPosixUID:authority:"u8), arg_uid, arg_authority.Handle));
         private static class Cache_AuthenticateWithPassword { internal static nint Value; }
         public bool AuthenticateWithPassword(Foundation.NSString arg_password) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthenticateWithPassword.Value, Native.Library, "authenticateWithPassword:"u8), arg_password);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthenticateWithPassword.Value, Native.Library, "authenticateWithPassword:"u8), arg_password.Handle);
         private static class Cache_PosixUID { internal static nint Value; }
         public uint PosixUID() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PosixUID.Value, Native.Library, "posixUID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PosixUID.Value, Native.Library, "posixUID"u8));
         private static class Cache_Certificate { internal static nint Value; }
         public void* Certificate() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Certificate.Value, Native.Library, "certificate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Certificate.Value, Native.Library, "certificate"u8));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
     }
     public readonly partial struct CBIdentityPicker(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -147,27 +147,27 @@ public static unsafe partial class Collaboration
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RunModal { internal static nint Value; }
         public nint RunModal() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
         private static class Cache_RunModalForWindowModalDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public void RunModalForWindowModalDelegateDidEndSelectorContextInfo(AppKit.NSWindow arg_window, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "runModalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_window, arg_delegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RunModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "runModalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_window.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_RunModalForWindowCompletionHandler { internal static nint Value; }
         public void RunModalForWindowCompletionHandler(AppKit.NSWindow arg_window, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalForWindowCompletionHandler.Value, Native.Library, "runModalForWindow:completionHandler:"u8), arg_window, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunModalForWindowCompletionHandler.Value, Native.Library, "runModalForWindow:completionHandler:"u8), arg_window.Handle, arg_completionHandler);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_AllowsMultipleSelection { internal static nint Value; }
         public bool AllowsMultipleSelection() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsMultipleSelection.Value, Native.Library, "allowsMultipleSelection"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsMultipleSelection.Value, Native.Library, "allowsMultipleSelection"u8));
         private static class Cache_SetAllowsMultipleSelection { internal static nint Value; }
         public void SetAllowsMultipleSelection(bool arg_allowsMultipleSelection) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsMultipleSelection.Value, Native.Library, "setAllowsMultipleSelection:"u8), arg_allowsMultipleSelection);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsMultipleSelection.Value, Native.Library, "setAllowsMultipleSelection:"u8), arg_allowsMultipleSelection);
         private static class Cache_Identities { internal static nint Value; }
         public Foundation.NSArray Identities() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identities.Value, Native.Library, "identities"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identities.Value, Native.Library, "identities"u8)));
     }
 }

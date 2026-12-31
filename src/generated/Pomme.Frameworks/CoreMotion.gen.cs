@@ -17,7 +17,7 @@ public static unsafe partial class CoreMotion
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Timestamp { internal static nint Value; }
         public double Timestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct CMAcceleration
@@ -35,7 +35,7 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_Acceleration { internal static nint Value; }
         public CoreMotion.CMAcceleration Acceleration() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAcceleration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Acceleration.Value, Native.Library, "acceleration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMAcceleration(Handle, ObjCRuntime.Selector(ref Cache_Acceleration.Value, Native.Library, "acceleration"u8));
     }
     public readonly partial struct CMAltitudeData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -46,10 +46,10 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_RelativeAltitude { internal static nint Value; }
         public Foundation.NSNumber RelativeAltitude() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelativeAltitude.Value, Native.Library, "relativeAltitude"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RelativeAltitude.Value, Native.Library, "relativeAltitude"u8)));
         private static class Cache_Pressure { internal static nint Value; }
         public Foundation.NSNumber Pressure() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8)));
     }
     public readonly partial struct CMAbsoluteAltitudeData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -60,13 +60,13 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_Altitude { internal static nint Value; }
         public double Altitude() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Altitude.Value, Native.Library, "altitude"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Altitude.Value, Native.Library, "altitude"u8));
         private static class Cache_Accuracy { internal static nint Value; }
         public double Accuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Accuracy.Value, Native.Library, "accuracy"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Accuracy.Value, Native.Library, "accuracy"u8));
         private static class Cache_Precision { internal static nint Value; }
         public double Precision() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Precision.Value, Native.Library, "precision"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Precision.Value, Native.Library, "precision"u8));
     }
     public readonly partial struct CMAltimeter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -77,13 +77,13 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsRelativeAltitudeAvailable { internal static nint Value; }
         public static bool IsRelativeAltitudeAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsRelativeAltitudeAvailable.Value, Native.Library, "isRelativeAltitudeAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsRelativeAltitudeAvailable.Value, Native.Library, "isRelativeAltitudeAvailable"u8));
         private static class Cache_StartRelativeAltitudeUpdatesToQueueWithHandler { internal static nint Value; }
         public void StartRelativeAltitudeUpdatesToQueueWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartRelativeAltitudeUpdatesToQueueWithHandler.Value, Native.Library, "startRelativeAltitudeUpdatesToQueue:withHandler:"u8), arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartRelativeAltitudeUpdatesToQueueWithHandler.Value, Native.Library, "startRelativeAltitudeUpdatesToQueue:withHandler:"u8), arg_queue.Handle, arg_handler);
         private static class Cache_StopRelativeAltitudeUpdates { internal static nint Value; }
         public void StopRelativeAltitudeUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopRelativeAltitudeUpdates.Value, Native.Library, "stopRelativeAltitudeUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopRelativeAltitudeUpdates.Value, Native.Library, "stopRelativeAltitudeUpdates"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 72, Pack = 8)]
     public partial struct CMRotationMatrix
@@ -117,22 +117,22 @@ public static unsafe partial class CoreMotion
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_MultiplyByInverseOfAttitude { internal static nint Value; }
         public void MultiplyByInverseOfAttitude(CoreMotion.CMAttitude arg_attitude) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAttitude, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MultiplyByInverseOfAttitude.Value, Native.Library, "multiplyByInverseOfAttitude:"u8), arg_attitude);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MultiplyByInverseOfAttitude.Value, Native.Library, "multiplyByInverseOfAttitude:"u8), arg_attitude.Handle);
         private static class Cache_Roll { internal static nint Value; }
         public double Roll() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Roll.Value, Native.Library, "roll"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Roll.Value, Native.Library, "roll"u8));
         private static class Cache_Pitch { internal static nint Value; }
         public double Pitch() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pitch.Value, Native.Library, "pitch"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Pitch.Value, Native.Library, "pitch"u8));
         private static class Cache_Yaw { internal static nint Value; }
         public double Yaw() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Yaw.Value, Native.Library, "yaw"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Yaw.Value, Native.Library, "yaw"u8));
         private static class Cache_RotationMatrix { internal static nint Value; }
         public CoreMotion.CMRotationMatrix RotationMatrix() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMRotationMatrix>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotationMatrix.Value, Native.Library, "rotationMatrix"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMRotationMatrix(Handle, ObjCRuntime.Selector(ref Cache_RotationMatrix.Value, Native.Library, "rotationMatrix"u8));
         private static class Cache_Quaternion { internal static nint Value; }
         public CoreMotion.CMQuaternion Quaternion() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMQuaternion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Quaternion.Value, Native.Library, "quaternion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMQuaternion(Handle, ObjCRuntime.Selector(ref Cache_Quaternion.Value, Native.Library, "quaternion"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct CMRotationRate
@@ -150,7 +150,7 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_RotationRate { internal static nint Value; }
         public CoreMotion.CMRotationRate RotationRate() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMRotationRate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotationRate.Value, Native.Library, "rotationRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMRotationRate(Handle, ObjCRuntime.Selector(ref Cache_RotationRate.Value, Native.Library, "rotationRate"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct CMMagneticField
@@ -168,7 +168,7 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_MagneticField { internal static nint Value; }
         public CoreMotion.CMMagneticField MagneticField() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMMagneticField>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MagneticField.Value, Native.Library, "magneticField"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMMagneticField(Handle, ObjCRuntime.Selector(ref Cache_MagneticField.Value, Native.Library, "magneticField"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct CMCalibratedMagneticField
@@ -185,25 +185,25 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_Attitude { internal static nint Value; }
         public CoreMotion.CMAttitude Attitude() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAttitude>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attitude.Value, Native.Library, "attitude"u8));
+            new CoreMotion.CMAttitude(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attitude.Value, Native.Library, "attitude"u8)));
         private static class Cache_RotationRate { internal static nint Value; }
         public CoreMotion.CMRotationRate RotationRate() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMRotationRate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotationRate.Value, Native.Library, "rotationRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMRotationRate(Handle, ObjCRuntime.Selector(ref Cache_RotationRate.Value, Native.Library, "rotationRate"u8));
         private static class Cache_Gravity { internal static nint Value; }
         public CoreMotion.CMAcceleration Gravity() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAcceleration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gravity.Value, Native.Library, "gravity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMAcceleration(Handle, ObjCRuntime.Selector(ref Cache_Gravity.Value, Native.Library, "gravity"u8));
         private static class Cache_UserAcceleration { internal static nint Value; }
         public CoreMotion.CMAcceleration UserAcceleration() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAcceleration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserAcceleration.Value, Native.Library, "userAcceleration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMAcceleration(Handle, ObjCRuntime.Selector(ref Cache_UserAcceleration.Value, Native.Library, "userAcceleration"u8));
         private static class Cache_MagneticField { internal static nint Value; }
         public CoreMotion.CMCalibratedMagneticField MagneticField() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMCalibratedMagneticField>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MagneticField.Value, Native.Library, "magneticField"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMCalibratedMagneticField(Handle, ObjCRuntime.Selector(ref Cache_MagneticField.Value, Native.Library, "magneticField"u8));
         private static class Cache_Heading { internal static nint Value; }
         public double Heading() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Heading.Value, Native.Library, "heading"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Heading.Value, Native.Library, "heading"u8));
         private static class Cache_SensorLocation { internal static nint Value; }
         public CoreMotion.CMDeviceMotionSensorLocation SensorLocation() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMDeviceMotionSensorLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorLocation.Value, Native.Library, "sensorLocation"u8));
+            (CoreMotion.CMDeviceMotionSensorLocation)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SensorLocation.Value, Native.Library, "sensorLocation"u8));
     }
     public readonly partial struct CMFallDetectionEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -214,10 +214,10 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_Resolution { internal static nint Value; }
         public CoreMotion.CMFallDetectionEventUserResolution Resolution() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMFallDetectionEventUserResolution>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Resolution.Value, Native.Library, "resolution"u8));
+            (CoreMotion.CMFallDetectionEventUserResolution)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Resolution.Value, Native.Library, "resolution"u8));
     }
     public readonly partial struct CMFallDetectionManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -228,19 +228,19 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RequestAuthorizationWithHandler { internal static nint Value; }
         public void RequestAuthorizationWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationWithHandler.Value, Native.Library, "requestAuthorizationWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationWithHandler.Value, Native.Library, "requestAuthorizationWithHandler:"u8), arg_handler);
         private static class Cache_IsAvailable { internal static nint Value; }
         public static bool IsAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public CoreMotion.CMAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAuthorizationStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (CoreMotion.CMAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public CoreMotion.CMFallDetectionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMFallDetectionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new CoreMotion.CMFallDetectionDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(CoreMotion.CMFallDetectionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMFallDetectionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct CMFallDetectionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -253,12 +253,12 @@ public static unsafe partial class CoreMotion
         public bool CanInvoke_FallDetectionManagerDidDetectEventCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_FallDetectionManagerDidDetectEventCompletionHandler.Value, Native.Library, "fallDetectionManager:didDetectEvent:completionHandler:"u8)));
         public void FallDetectionManagerDidDetectEventCompletionHandler(CoreMotion.CMFallDetectionManager arg_fallDetectionManager, CoreMotion.CMFallDetectionEvent arg_event, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMFallDetectionManager, CoreMotion.CMFallDetectionEvent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FallDetectionManagerDidDetectEventCompletionHandler.Value, Native.Library, "fallDetectionManager:didDetectEvent:completionHandler:"u8), arg_fallDetectionManager, arg_event, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FallDetectionManagerDidDetectEventCompletionHandler.Value, Native.Library, "fallDetectionManager:didDetectEvent:completionHandler:"u8), arg_fallDetectionManager.Handle, arg_event.Handle, arg_handler);
         private static class Cache_FallDetectionManagerDidChangeAuthorization { internal static nint Value; }
         public bool CanInvoke_FallDetectionManagerDidChangeAuthorization() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_FallDetectionManagerDidChangeAuthorization.Value, Native.Library, "fallDetectionManagerDidChangeAuthorization:"u8)));
         public void FallDetectionManagerDidChangeAuthorization(CoreMotion.CMFallDetectionManager arg_fallDetectionManager) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMFallDetectionManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FallDetectionManagerDidChangeAuthorization.Value, Native.Library, "fallDetectionManagerDidChangeAuthorization:"u8), arg_fallDetectionManager);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FallDetectionManagerDidChangeAuthorization.Value, Native.Library, "fallDetectionManagerDidChangeAuthorization:"u8), arg_fallDetectionManager.Handle);
     }
     public readonly partial struct CMMotionActivity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -269,25 +269,25 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_Confidence { internal static nint Value; }
         public CoreMotion.CMMotionActivityConfidence Confidence() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMMotionActivityConfidence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
+            (CoreMotion.CMMotionActivityConfidence)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_Unknown { internal static nint Value; }
         public bool Unknown() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Unknown.Value, Native.Library, "unknown"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Unknown.Value, Native.Library, "unknown"u8));
         private static class Cache_Stationary { internal static nint Value; }
         public bool Stationary() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stationary.Value, Native.Library, "stationary"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Stationary.Value, Native.Library, "stationary"u8));
         private static class Cache_Walking { internal static nint Value; }
         public bool Walking() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Walking.Value, Native.Library, "walking"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Walking.Value, Native.Library, "walking"u8));
         private static class Cache_Running { internal static nint Value; }
         public bool Running() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Running.Value, Native.Library, "running"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Running.Value, Native.Library, "running"u8));
         private static class Cache_Automotive { internal static nint Value; }
         public bool Automotive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Automotive.Value, Native.Library, "automotive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Automotive.Value, Native.Library, "automotive"u8));
     }
     public readonly partial struct CMMotionActivityManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -298,16 +298,16 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsActivityAvailable { internal static nint Value; }
         public static bool IsActivityAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsActivityAvailable.Value, Native.Library, "isActivityAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsActivityAvailable.Value, Native.Library, "isActivityAvailable"u8));
         private static class Cache_QueryActivityStartingFromDateToDateToQueueWithHandler { internal static nint Value; }
         public void QueryActivityStartingFromDateToDateToQueueWithHandler(Foundation.NSDate arg_start, Foundation.NSDate arg_end, Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueryActivityStartingFromDateToDateToQueueWithHandler.Value, Native.Library, "queryActivityStartingFromDate:toDate:toQueue:withHandler:"u8), arg_start, arg_end, arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QueryActivityStartingFromDateToDateToQueueWithHandler.Value, Native.Library, "queryActivityStartingFromDate:toDate:toQueue:withHandler:"u8), arg_start.Handle, arg_end.Handle, arg_queue.Handle, arg_handler);
         private static class Cache_StartActivityUpdatesToQueueWithHandler { internal static nint Value; }
         public void StartActivityUpdatesToQueueWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartActivityUpdatesToQueueWithHandler.Value, Native.Library, "startActivityUpdatesToQueue:withHandler:"u8), arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartActivityUpdatesToQueueWithHandler.Value, Native.Library, "startActivityUpdatesToQueue:withHandler:"u8), arg_queue.Handle, arg_handler);
         private static class Cache_StopActivityUpdates { internal static nint Value; }
         public void StopActivityUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopActivityUpdates.Value, Native.Library, "stopActivityUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopActivityUpdates.Value, Native.Library, "stopActivityUpdates"u8));
     }
     public readonly partial struct CMMotionManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -318,79 +318,79 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartAccelerometerUpdates { internal static nint Value; }
         public void StartAccelerometerUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAccelerometerUpdates.Value, Native.Library, "startAccelerometerUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartAccelerometerUpdates.Value, Native.Library, "startAccelerometerUpdates"u8));
         private static class Cache_StartAccelerometerUpdatesToQueueWithHandler { internal static nint Value; }
         public void StartAccelerometerUpdatesToQueueWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAccelerometerUpdatesToQueueWithHandler.Value, Native.Library, "startAccelerometerUpdatesToQueue:withHandler:"u8), arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartAccelerometerUpdatesToQueueWithHandler.Value, Native.Library, "startAccelerometerUpdatesToQueue:withHandler:"u8), arg_queue.Handle, arg_handler);
         private static class Cache_StopAccelerometerUpdates { internal static nint Value; }
         public void StopAccelerometerUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopAccelerometerUpdates.Value, Native.Library, "stopAccelerometerUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopAccelerometerUpdates.Value, Native.Library, "stopAccelerometerUpdates"u8));
         private static class Cache_StartGyroUpdates { internal static nint Value; }
         public void StartGyroUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartGyroUpdates.Value, Native.Library, "startGyroUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartGyroUpdates.Value, Native.Library, "startGyroUpdates"u8));
         private static class Cache_StartGyroUpdatesToQueueWithHandler { internal static nint Value; }
         public void StartGyroUpdatesToQueueWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartGyroUpdatesToQueueWithHandler.Value, Native.Library, "startGyroUpdatesToQueue:withHandler:"u8), arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartGyroUpdatesToQueueWithHandler.Value, Native.Library, "startGyroUpdatesToQueue:withHandler:"u8), arg_queue.Handle, arg_handler);
         private static class Cache_StopGyroUpdates { internal static nint Value; }
         public void StopGyroUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopGyroUpdates.Value, Native.Library, "stopGyroUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopGyroUpdates.Value, Native.Library, "stopGyroUpdates"u8));
         private static class Cache_StartDeviceMotionUpdates { internal static nint Value; }
         public void StartDeviceMotionUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdates.Value, Native.Library, "startDeviceMotionUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdates.Value, Native.Library, "startDeviceMotionUpdates"u8));
         private static class Cache_StartDeviceMotionUpdatesToQueueWithHandler { internal static nint Value; }
         public void StartDeviceMotionUpdatesToQueueWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdatesToQueueWithHandler.Value, Native.Library, "startDeviceMotionUpdatesToQueue:withHandler:"u8), arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdatesToQueueWithHandler.Value, Native.Library, "startDeviceMotionUpdatesToQueue:withHandler:"u8), arg_queue.Handle, arg_handler);
         private static class Cache_StopDeviceMotionUpdates { internal static nint Value; }
         public void StopDeviceMotionUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopDeviceMotionUpdates.Value, Native.Library, "stopDeviceMotionUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopDeviceMotionUpdates.Value, Native.Library, "stopDeviceMotionUpdates"u8));
         private static class Cache_AccelerometerUpdateInterval { internal static nint Value; }
         public double AccelerometerUpdateInterval() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerUpdateInterval.Value, Native.Library, "accelerometerUpdateInterval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerUpdateInterval.Value, Native.Library, "accelerometerUpdateInterval"u8));
         private static class Cache_SetAccelerometerUpdateInterval { internal static nint Value; }
         public void SetAccelerometerUpdateInterval(double arg_accelerometerUpdateInterval) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccelerometerUpdateInterval.Value, Native.Library, "setAccelerometerUpdateInterval:"u8), arg_accelerometerUpdateInterval);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccelerometerUpdateInterval.Value, Native.Library, "setAccelerometerUpdateInterval:"u8), arg_accelerometerUpdateInterval);
         private static class Cache_IsAccelerometerAvailable { internal static nint Value; }
         public bool IsAccelerometerAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerAvailable.Value, Native.Library, "isAccelerometerAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerAvailable.Value, Native.Library, "isAccelerometerAvailable"u8));
         private static class Cache_IsAccelerometerActive { internal static nint Value; }
         public bool IsAccelerometerActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerActive.Value, Native.Library, "isAccelerometerActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerActive.Value, Native.Library, "isAccelerometerActive"u8));
         private static class Cache_AccelerometerData { internal static nint Value; }
         public CoreMotion.CMAccelerometerData AccelerometerData() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAccelerometerData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerData.Value, Native.Library, "accelerometerData"u8));
+            new CoreMotion.CMAccelerometerData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerData.Value, Native.Library, "accelerometerData"u8)));
         private static class Cache_GyroUpdateInterval { internal static nint Value; }
         public double GyroUpdateInterval() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GyroUpdateInterval.Value, Native.Library, "gyroUpdateInterval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_GyroUpdateInterval.Value, Native.Library, "gyroUpdateInterval"u8));
         private static class Cache_SetGyroUpdateInterval { internal static nint Value; }
         public void SetGyroUpdateInterval(double arg_gyroUpdateInterval) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGyroUpdateInterval.Value, Native.Library, "setGyroUpdateInterval:"u8), arg_gyroUpdateInterval);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetGyroUpdateInterval.Value, Native.Library, "setGyroUpdateInterval:"u8), arg_gyroUpdateInterval);
         private static class Cache_IsGyroAvailable { internal static nint Value; }
         public bool IsGyroAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGyroAvailable.Value, Native.Library, "isGyroAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsGyroAvailable.Value, Native.Library, "isGyroAvailable"u8));
         private static class Cache_IsGyroActive { internal static nint Value; }
         public bool IsGyroActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGyroActive.Value, Native.Library, "isGyroActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsGyroActive.Value, Native.Library, "isGyroActive"u8));
         private static class Cache_GyroData { internal static nint Value; }
         public CoreMotion.CMGyroData GyroData() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMGyroData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GyroData.Value, Native.Library, "gyroData"u8));
+            new CoreMotion.CMGyroData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GyroData.Value, Native.Library, "gyroData"u8)));
         private static class Cache_DeviceMotionUpdateInterval { internal static nint Value; }
         public double DeviceMotionUpdateInterval() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotionUpdateInterval.Value, Native.Library, "deviceMotionUpdateInterval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotionUpdateInterval.Value, Native.Library, "deviceMotionUpdateInterval"u8));
         private static class Cache_SetDeviceMotionUpdateInterval { internal static nint Value; }
         public void SetDeviceMotionUpdateInterval(double arg_deviceMotionUpdateInterval) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDeviceMotionUpdateInterval.Value, Native.Library, "setDeviceMotionUpdateInterval:"u8), arg_deviceMotionUpdateInterval);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDeviceMotionUpdateInterval.Value, Native.Library, "setDeviceMotionUpdateInterval:"u8), arg_deviceMotionUpdateInterval);
         private static class Cache_AttitudeReferenceFrame { internal static nint Value; }
         public CoreMotion.CMAttitudeReferenceFrame AttitudeReferenceFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAttitudeReferenceFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttitudeReferenceFrame.Value, Native.Library, "attitudeReferenceFrame"u8));
+            (CoreMotion.CMAttitudeReferenceFrame)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_AttitudeReferenceFrame.Value, Native.Library, "attitudeReferenceFrame"u8));
         private static class Cache_IsDeviceMotionAvailable { internal static nint Value; }
         public bool IsDeviceMotionAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionAvailable.Value, Native.Library, "isDeviceMotionAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionAvailable.Value, Native.Library, "isDeviceMotionAvailable"u8));
         private static class Cache_IsDeviceMotionActive { internal static nint Value; }
         public bool IsDeviceMotionActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionActive.Value, Native.Library, "isDeviceMotionActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionActive.Value, Native.Library, "isDeviceMotionActive"u8));
         private static class Cache_DeviceMotion { internal static nint Value; }
         public CoreMotion.CMDeviceMotion DeviceMotion() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMDeviceMotion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotion.Value, Native.Library, "deviceMotion"u8));
+            new CoreMotion.CMDeviceMotion(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotion.Value, Native.Library, "deviceMotion"u8)));
     }
     public readonly partial struct CMHeadphoneMotionManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -401,40 +401,40 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static CoreMotion.CMAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (CoreMotion.CMAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_StartDeviceMotionUpdates { internal static nint Value; }
         public void StartDeviceMotionUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdates.Value, Native.Library, "startDeviceMotionUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdates.Value, Native.Library, "startDeviceMotionUpdates"u8));
         private static class Cache_StartDeviceMotionUpdatesToQueueWithHandler { internal static nint Value; }
         public void StartDeviceMotionUpdatesToQueueWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdatesToQueueWithHandler.Value, Native.Library, "startDeviceMotionUpdatesToQueue:withHandler:"u8), arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdatesToQueueWithHandler.Value, Native.Library, "startDeviceMotionUpdatesToQueue:withHandler:"u8), arg_queue.Handle, arg_handler);
         private static class Cache_StopDeviceMotionUpdates { internal static nint Value; }
         public void StopDeviceMotionUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopDeviceMotionUpdates.Value, Native.Library, "stopDeviceMotionUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopDeviceMotionUpdates.Value, Native.Library, "stopDeviceMotionUpdates"u8));
         private static class Cache_StartConnectionStatusUpdates { internal static nint Value; }
         public void StartConnectionStatusUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartConnectionStatusUpdates.Value, Native.Library, "startConnectionStatusUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartConnectionStatusUpdates.Value, Native.Library, "startConnectionStatusUpdates"u8));
         private static class Cache_StopConnectionStatusUpdates { internal static nint Value; }
         public void StopConnectionStatusUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopConnectionStatusUpdates.Value, Native.Library, "stopConnectionStatusUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopConnectionStatusUpdates.Value, Native.Library, "stopConnectionStatusUpdates"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public CoreMotion.CMHeadphoneMotionManagerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMHeadphoneMotionManagerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new CoreMotion.CMHeadphoneMotionManagerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(CoreMotion.CMHeadphoneMotionManagerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMHeadphoneMotionManagerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_IsConnectionStatusActive { internal static nint Value; }
         public bool IsConnectionStatusActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsConnectionStatusActive.Value, Native.Library, "isConnectionStatusActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsConnectionStatusActive.Value, Native.Library, "isConnectionStatusActive"u8));
         private static class Cache_IsDeviceMotionAvailable { internal static nint Value; }
         public bool IsDeviceMotionAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionAvailable.Value, Native.Library, "isDeviceMotionAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionAvailable.Value, Native.Library, "isDeviceMotionAvailable"u8));
         private static class Cache_IsDeviceMotionActive { internal static nint Value; }
         public bool IsDeviceMotionActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionActive.Value, Native.Library, "isDeviceMotionActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionActive.Value, Native.Library, "isDeviceMotionActive"u8));
         private static class Cache_DeviceMotion { internal static nint Value; }
         public CoreMotion.CMDeviceMotion DeviceMotion() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMDeviceMotion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotion.Value, Native.Library, "deviceMotion"u8));
+            new CoreMotion.CMDeviceMotion(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotion.Value, Native.Library, "deviceMotion"u8)));
     }
     public readonly partial struct CMHeadphoneMotionManagerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -447,12 +447,12 @@ public static unsafe partial class CoreMotion
         public bool CanInvoke_HeadphoneMotionManagerDidConnect() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HeadphoneMotionManagerDidConnect.Value, Native.Library, "headphoneMotionManagerDidConnect:"u8)));
         public void HeadphoneMotionManagerDidConnect(CoreMotion.CMHeadphoneMotionManager arg_manager) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMHeadphoneMotionManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeadphoneMotionManagerDidConnect.Value, Native.Library, "headphoneMotionManagerDidConnect:"u8), arg_manager);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HeadphoneMotionManagerDidConnect.Value, Native.Library, "headphoneMotionManagerDidConnect:"u8), arg_manager.Handle);
         private static class Cache_HeadphoneMotionManagerDidDisconnect { internal static nint Value; }
         public bool CanInvoke_HeadphoneMotionManagerDidDisconnect() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HeadphoneMotionManagerDidDisconnect.Value, Native.Library, "headphoneMotionManagerDidDisconnect:"u8)));
         public void HeadphoneMotionManagerDidDisconnect(CoreMotion.CMHeadphoneMotionManager arg_manager) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMHeadphoneMotionManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeadphoneMotionManagerDidDisconnect.Value, Native.Library, "headphoneMotionManagerDidDisconnect:"u8), arg_manager);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HeadphoneMotionManagerDidDisconnect.Value, Native.Library, "headphoneMotionManagerDidDisconnect:"u8), arg_manager.Handle);
     }
     public readonly partial struct CMDyskineticSymptomResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -465,16 +465,16 @@ public static unsafe partial class CoreMotion
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_PercentUnlikely { internal static nint Value; }
         public float PercentUnlikely() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentUnlikely.Value, Native.Library, "percentUnlikely"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PercentUnlikely.Value, Native.Library, "percentUnlikely"u8));
         private static class Cache_PercentLikely { internal static nint Value; }
         public float PercentLikely() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentLikely.Value, Native.Library, "percentLikely"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PercentLikely.Value, Native.Library, "percentLikely"u8));
     }
     public readonly partial struct CMTremorResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -487,28 +487,28 @@ public static unsafe partial class CoreMotion
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_PercentUnknown { internal static nint Value; }
         public float PercentUnknown() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentUnknown.Value, Native.Library, "percentUnknown"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PercentUnknown.Value, Native.Library, "percentUnknown"u8));
         private static class Cache_PercentNone { internal static nint Value; }
         public float PercentNone() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentNone.Value, Native.Library, "percentNone"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PercentNone.Value, Native.Library, "percentNone"u8));
         private static class Cache_PercentSlight { internal static nint Value; }
         public float PercentSlight() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentSlight.Value, Native.Library, "percentSlight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PercentSlight.Value, Native.Library, "percentSlight"u8));
         private static class Cache_PercentMild { internal static nint Value; }
         public float PercentMild() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentMild.Value, Native.Library, "percentMild"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PercentMild.Value, Native.Library, "percentMild"u8));
         private static class Cache_PercentModerate { internal static nint Value; }
         public float PercentModerate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentModerate.Value, Native.Library, "percentModerate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PercentModerate.Value, Native.Library, "percentModerate"u8));
         private static class Cache_PercentStrong { internal static nint Value; }
         public float PercentStrong() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentStrong.Value, Native.Library, "percentStrong"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PercentStrong.Value, Native.Library, "percentStrong"u8));
     }
     public readonly partial struct CMMovementDisorderManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -519,28 +519,28 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsAvailable { internal static nint Value; }
         public static bool IsAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
         private static class Cache_Version { internal static nint Value; }
         public static Foundation.NSString Version() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8)));
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static CoreMotion.CMAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (CoreMotion.CMAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_MonitorKinesiasForDuration { internal static nint Value; }
         public void MonitorKinesiasForDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MonitorKinesiasForDuration.Value, Native.Library, "monitorKinesiasForDuration:"u8), arg_duration);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_MonitorKinesiasForDuration.Value, Native.Library, "monitorKinesiasForDuration:"u8), arg_duration);
         private static class Cache_QueryDyskineticSymptomFromDateToDateWithHandler { internal static nint Value; }
         public void QueryDyskineticSymptomFromDateToDateWithHandler(Foundation.NSDate arg_fromDate, Foundation.NSDate arg_toDate, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueryDyskineticSymptomFromDateToDateWithHandler.Value, Native.Library, "queryDyskineticSymptomFromDate:toDate:withHandler:"u8), arg_fromDate, arg_toDate, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QueryDyskineticSymptomFromDateToDateWithHandler.Value, Native.Library, "queryDyskineticSymptomFromDate:toDate:withHandler:"u8), arg_fromDate.Handle, arg_toDate.Handle, arg_handler);
         private static class Cache_QueryTremorFromDateToDateWithHandler { internal static nint Value; }
         public void QueryTremorFromDateToDateWithHandler(Foundation.NSDate arg_fromDate, Foundation.NSDate arg_toDate, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueryTremorFromDateToDateWithHandler.Value, Native.Library, "queryTremorFromDate:toDate:withHandler:"u8), arg_fromDate, arg_toDate, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QueryTremorFromDateToDateWithHandler.Value, Native.Library, "queryTremorFromDate:toDate:withHandler:"u8), arg_fromDate.Handle, arg_toDate.Handle, arg_handler);
         private static class Cache_LastProcessedDate { internal static nint Value; }
         public Foundation.NSDate LastProcessedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastProcessedDate.Value, Native.Library, "lastProcessedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastProcessedDate.Value, Native.Library, "lastProcessedDate"u8)));
         private static class Cache_MonitorKinesiasExpirationDate { internal static nint Value; }
         public Foundation.NSDate MonitorKinesiasExpirationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MonitorKinesiasExpirationDate.Value, Native.Library, "monitorKinesiasExpirationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MonitorKinesiasExpirationDate.Value, Native.Library, "monitorKinesiasExpirationDate"u8)));
     }
     public readonly partial struct CMPedometerData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -553,31 +553,31 @@ public static unsafe partial class CoreMotion
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_NumberOfSteps { internal static nint Value; }
         public Foundation.NSNumber NumberOfSteps() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfSteps.Value, Native.Library, "numberOfSteps"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfSteps.Value, Native.Library, "numberOfSteps"u8)));
         private static class Cache_Distance { internal static nint Value; }
         public Foundation.NSNumber Distance() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Distance.Value, Native.Library, "distance"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Distance.Value, Native.Library, "distance"u8)));
         private static class Cache_FloorsAscended { internal static nint Value; }
         public Foundation.NSNumber FloorsAscended() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FloorsAscended.Value, Native.Library, "floorsAscended"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FloorsAscended.Value, Native.Library, "floorsAscended"u8)));
         private static class Cache_FloorsDescended { internal static nint Value; }
         public Foundation.NSNumber FloorsDescended() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FloorsDescended.Value, Native.Library, "floorsDescended"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FloorsDescended.Value, Native.Library, "floorsDescended"u8)));
         private static class Cache_CurrentPace { internal static nint Value; }
         public Foundation.NSNumber CurrentPace() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentPace.Value, Native.Library, "currentPace"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentPace.Value, Native.Library, "currentPace"u8)));
         private static class Cache_CurrentCadence { internal static nint Value; }
         public Foundation.NSNumber CurrentCadence() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentCadence.Value, Native.Library, "currentCadence"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentCadence.Value, Native.Library, "currentCadence"u8)));
         private static class Cache_AverageActivePace { internal static nint Value; }
         public Foundation.NSNumber AverageActivePace() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AverageActivePace.Value, Native.Library, "averageActivePace"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AverageActivePace.Value, Native.Library, "averageActivePace"u8)));
     }
     public readonly partial struct CMPedometerEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -590,10 +590,10 @@ public static unsafe partial class CoreMotion
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_Type { internal static nint Value; }
         public CoreMotion.CMPedometerEventType Type() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMPedometerEventType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (CoreMotion.CMPedometerEventType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
     }
     public readonly partial struct CMPedometer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -604,25 +604,25 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsStepCountingAvailable { internal static nint Value; }
         public static bool IsStepCountingAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsStepCountingAvailable.Value, Native.Library, "isStepCountingAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsStepCountingAvailable.Value, Native.Library, "isStepCountingAvailable"u8));
         private static class Cache_IsDistanceAvailable { internal static nint Value; }
         public static bool IsDistanceAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsDistanceAvailable.Value, Native.Library, "isDistanceAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsDistanceAvailable.Value, Native.Library, "isDistanceAvailable"u8));
         private static class Cache_IsFloorCountingAvailable { internal static nint Value; }
         public static bool IsFloorCountingAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsFloorCountingAvailable.Value, Native.Library, "isFloorCountingAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsFloorCountingAvailable.Value, Native.Library, "isFloorCountingAvailable"u8));
         private static class Cache_IsPaceAvailable { internal static nint Value; }
         public static bool IsPaceAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsPaceAvailable.Value, Native.Library, "isPaceAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsPaceAvailable.Value, Native.Library, "isPaceAvailable"u8));
         private static class Cache_QueryPedometerDataFromDateToDateWithHandler { internal static nint Value; }
         public void QueryPedometerDataFromDateToDateWithHandler(Foundation.NSDate arg_start, Foundation.NSDate arg_end, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueryPedometerDataFromDateToDateWithHandler.Value, Native.Library, "queryPedometerDataFromDate:toDate:withHandler:"u8), arg_start, arg_end, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QueryPedometerDataFromDateToDateWithHandler.Value, Native.Library, "queryPedometerDataFromDate:toDate:withHandler:"u8), arg_start.Handle, arg_end.Handle, arg_handler);
         private static class Cache_StartPedometerUpdatesFromDateWithHandler { internal static nint Value; }
         public void StartPedometerUpdatesFromDateWithHandler(Foundation.NSDate arg_start, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartPedometerUpdatesFromDateWithHandler.Value, Native.Library, "startPedometerUpdatesFromDate:withHandler:"u8), arg_start, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartPedometerUpdatesFromDateWithHandler.Value, Native.Library, "startPedometerUpdatesFromDate:withHandler:"u8), arg_start.Handle, arg_handler);
         private static class Cache_StopPedometerUpdates { internal static nint Value; }
         public void StopPedometerUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopPedometerUpdates.Value, Native.Library, "stopPedometerUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopPedometerUpdates.Value, Native.Library, "stopPedometerUpdates"u8));
     }
     public readonly partial struct CMRotationRateData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -633,7 +633,7 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_RotationRate { internal static nint Value; }
         public CoreMotion.CMRotationRate RotationRate() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMRotationRate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotationRate.Value, Native.Library, "rotationRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMotion_CMRotationRate(Handle, ObjCRuntime.Selector(ref Cache_RotationRate.Value, Native.Library, "rotationRate"u8));
     }
     public readonly partial struct CMRecordedRotationRateData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -644,7 +644,7 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMRotationRateData AsCMRotationRateData => new(Handle);
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
     }
     public readonly partial struct CMStepCounter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -655,16 +655,16 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsStepCountingAvailable { internal static nint Value; }
         public static bool IsStepCountingAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsStepCountingAvailable.Value, Native.Library, "isStepCountingAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsStepCountingAvailable.Value, Native.Library, "isStepCountingAvailable"u8));
         private static class Cache_QueryStepCountStartingFromToToQueueWithHandler { internal static nint Value; }
         public void QueryStepCountStartingFromToToQueueWithHandler(Foundation.NSDate arg_start, Foundation.NSDate arg_end, Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueryStepCountStartingFromToToQueueWithHandler.Value, Native.Library, "queryStepCountStartingFrom:to:toQueue:withHandler:"u8), arg_start, arg_end, arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QueryStepCountStartingFromToToQueueWithHandler.Value, Native.Library, "queryStepCountStartingFrom:to:toQueue:withHandler:"u8), arg_start.Handle, arg_end.Handle, arg_queue.Handle, arg_handler);
         private static class Cache_StartStepCountingUpdatesToQueueUpdateOnWithHandler { internal static nint Value; }
         public void StartStepCountingUpdatesToQueueUpdateOnWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_stepCounts, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartStepCountingUpdatesToQueueUpdateOnWithHandler.Value, Native.Library, "startStepCountingUpdatesToQueue:updateOn:withHandler:"u8), arg_queue, arg_stepCounts, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartStepCountingUpdatesToQueueUpdateOnWithHandler.Value, Native.Library, "startStepCountingUpdatesToQueue:updateOn:withHandler:"u8), arg_queue.Handle, arg_stepCounts, arg_handler);
         private static class Cache_StopStepCountingUpdates { internal static nint Value; }
         public void StopStepCountingUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopStepCountingUpdates.Value, Native.Library, "stopStepCountingUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopStepCountingUpdates.Value, Native.Library, "stopStepCountingUpdates"u8));
     }
     public readonly partial struct CMRecordedAccelerometerData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -675,10 +675,10 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMAccelerometerData AsCMAccelerometerData => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public ulong Identifier() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
     }
     public readonly partial struct CMSensorDataList(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -698,16 +698,16 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsAccelerometerRecordingAvailable { internal static nint Value; }
         public static bool IsAccelerometerRecordingAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerRecordingAvailable.Value, Native.Library, "isAccelerometerRecordingAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerRecordingAvailable.Value, Native.Library, "isAccelerometerRecordingAvailable"u8));
         private static class Cache_IsAuthorizedForRecording { internal static nint Value; }
         public static bool IsAuthorizedForRecording() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAuthorizedForRecording.Value, Native.Library, "isAuthorizedForRecording"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAuthorizedForRecording.Value, Native.Library, "isAuthorizedForRecording"u8));
         private static class Cache_AccelerometerDataFromDateToDate { internal static nint Value; }
         public CoreMotion.CMSensorDataList AccelerometerDataFromDateToDate(Foundation.NSDate arg_fromDate, Foundation.NSDate arg_toDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, CoreMotion.CMSensorDataList>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerDataFromDateToDate.Value, Native.Library, "accelerometerDataFromDate:toDate:"u8), arg_fromDate, arg_toDate);
+            new CoreMotion.CMSensorDataList(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerDataFromDateToDate.Value, Native.Library, "accelerometerDataFromDate:toDate:"u8), arg_fromDate.Handle, arg_toDate.Handle));
         private static class Cache_RecordAccelerometerForDuration { internal static nint Value; }
         public void RecordAccelerometerForDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordAccelerometerForDuration.Value, Native.Library, "recordAccelerometerForDuration:"u8), arg_duration);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_RecordAccelerometerForDuration.Value, Native.Library, "recordAccelerometerForDuration:"u8), arg_duration);
     }
     public readonly partial struct CMAmbientPressureData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -718,10 +718,10 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_Pressure { internal static nint Value; }
         public Foundation.NSMeasurement Pressure() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8)));
         private static class Cache_Temperature { internal static nint Value; }
         public Foundation.NSMeasurement Temperature() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Temperature.Value, Native.Library, "temperature"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Temperature.Value, Native.Library, "temperature"u8)));
     }
     public readonly partial struct CMRecordedPressureData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -732,10 +732,10 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMAmbientPressureData AsCMAmbientPressureData => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public ulong Identifier() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
     }
     public readonly partial struct CMHighFrequencyHeartRateData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -746,13 +746,13 @@ public static unsafe partial class CoreMotion
         public CoreMotion.CMLogItem AsCMLogItem => new(Handle);
         private static class Cache_HeartRate { internal static nint Value; }
         public double HeartRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeartRate.Value, Native.Library, "heartRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_HeartRate.Value, Native.Library, "heartRate"u8));
         private static class Cache_Confidence { internal static nint Value; }
         public CoreMotion.CMHighFrequencyHeartRateDataConfidence Confidence() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMHighFrequencyHeartRateDataConfidence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
+            (CoreMotion.CMHighFrequencyHeartRateDataConfidence)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
     }
     public readonly partial struct CMOdometerData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -765,40 +765,40 @@ public static unsafe partial class CoreMotion
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_DeltaDistance { internal static nint Value; }
         public double DeltaDistance() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeltaDistance.Value, Native.Library, "deltaDistance"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DeltaDistance.Value, Native.Library, "deltaDistance"u8));
         private static class Cache_DeltaDistanceAccuracy { internal static nint Value; }
         public double DeltaDistanceAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeltaDistanceAccuracy.Value, Native.Library, "deltaDistanceAccuracy"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DeltaDistanceAccuracy.Value, Native.Library, "deltaDistanceAccuracy"u8));
         private static class Cache_Speed { internal static nint Value; }
         public double Speed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
         private static class Cache_SpeedAccuracy { internal static nint Value; }
         public double SpeedAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeedAccuracy.Value, Native.Library, "speedAccuracy"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SpeedAccuracy.Value, Native.Library, "speedAccuracy"u8));
         private static class Cache_GpsDate { internal static nint Value; }
         public Foundation.NSDate GpsDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GpsDate.Value, Native.Library, "gpsDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GpsDate.Value, Native.Library, "gpsDate"u8)));
         private static class Cache_DeltaAltitude { internal static nint Value; }
         public double DeltaAltitude() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeltaAltitude.Value, Native.Library, "deltaAltitude"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DeltaAltitude.Value, Native.Library, "deltaAltitude"u8));
         private static class Cache_VerticalAccuracy { internal static nint Value; }
         public double VerticalAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerticalAccuracy.Value, Native.Library, "verticalAccuracy"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_VerticalAccuracy.Value, Native.Library, "verticalAccuracy"u8));
         private static class Cache_OriginDevice { internal static nint Value; }
         public CoreMotion.CMOdometerOriginDevice OriginDevice() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMOdometerOriginDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginDevice.Value, Native.Library, "originDevice"u8));
+            (CoreMotion.CMOdometerOriginDevice)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_OriginDevice.Value, Native.Library, "originDevice"u8));
         private static class Cache_Slope { internal static nint Value; }
         public Foundation.NSNumber Slope() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Slope.Value, Native.Library, "slope"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Slope.Value, Native.Library, "slope"u8)));
         private static class Cache_MaxAbsSlope { internal static nint Value; }
         public Foundation.NSNumber MaxAbsSlope() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxAbsSlope.Value, Native.Library, "maxAbsSlope"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaxAbsSlope.Value, Native.Library, "maxAbsSlope"u8)));
     }
     public readonly partial struct CMWaterSubmersionEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -811,10 +811,10 @@ public static unsafe partial class CoreMotion
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_State { internal static nint Value; }
         public CoreMotion.CMWaterSubmersionState State() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMWaterSubmersionState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (CoreMotion.CMWaterSubmersionState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
     }
     public readonly partial struct CMWaterSubmersionMeasurement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -827,19 +827,19 @@ public static unsafe partial class CoreMotion
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_Depth { internal static nint Value; }
         public Foundation.NSMeasurement Depth() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Depth.Value, Native.Library, "depth"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Depth.Value, Native.Library, "depth"u8)));
         private static class Cache_Pressure { internal static nint Value; }
         public Foundation.NSMeasurement Pressure() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8)));
         private static class Cache_SurfacePressure { internal static nint Value; }
         public Foundation.NSMeasurement SurfacePressure() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SurfacePressure.Value, Native.Library, "surfacePressure"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SurfacePressure.Value, Native.Library, "surfacePressure"u8)));
         private static class Cache_SubmersionState { internal static nint Value; }
         public CoreMotion.CMWaterSubmersionDepthState SubmersionState() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMWaterSubmersionDepthState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmersionState.Value, Native.Library, "submersionState"u8));
+            (CoreMotion.CMWaterSubmersionDepthState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SubmersionState.Value, Native.Library, "submersionState"u8));
     }
     public readonly partial struct CMWaterTemperature(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -852,13 +852,13 @@ public static unsafe partial class CoreMotion
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_Temperature { internal static nint Value; }
         public Foundation.NSMeasurement Temperature() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Temperature.Value, Native.Library, "temperature"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Temperature.Value, Native.Library, "temperature"u8)));
         private static class Cache_TemperatureUncertainty { internal static nint Value; }
         public Foundation.NSMeasurement TemperatureUncertainty() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TemperatureUncertainty.Value, Native.Library, "temperatureUncertainty"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TemperatureUncertainty.Value, Native.Library, "temperatureUncertainty"u8)));
     }
     public readonly partial struct CMWaterSubmersionManagerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -869,16 +869,16 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ManagerDidUpdateEvent { internal static nint Value; }
         public void ManagerDidUpdateEvent(CoreMotion.CMWaterSubmersionManager arg_manager, CoreMotion.CMWaterSubmersionEvent arg_event) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMWaterSubmersionManager, CoreMotion.CMWaterSubmersionEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManagerDidUpdateEvent.Value, Native.Library, "manager:didUpdateEvent:"u8), arg_manager, arg_event);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ManagerDidUpdateEvent.Value, Native.Library, "manager:didUpdateEvent:"u8), arg_manager.Handle, arg_event.Handle);
         private static class Cache_ManagerDidUpdateMeasurement { internal static nint Value; }
         public void ManagerDidUpdateMeasurement(CoreMotion.CMWaterSubmersionManager arg_manager, CoreMotion.CMWaterSubmersionMeasurement arg_measurement) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMWaterSubmersionManager, CoreMotion.CMWaterSubmersionMeasurement, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManagerDidUpdateMeasurement.Value, Native.Library, "manager:didUpdateMeasurement:"u8), arg_manager, arg_measurement);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ManagerDidUpdateMeasurement.Value, Native.Library, "manager:didUpdateMeasurement:"u8), arg_manager.Handle, arg_measurement.Handle);
         private static class Cache_ManagerDidUpdateTemperature { internal static nint Value; }
         public void ManagerDidUpdateTemperature(CoreMotion.CMWaterSubmersionManager arg_manager, CoreMotion.CMWaterTemperature arg_measurement) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMWaterSubmersionManager, CoreMotion.CMWaterTemperature, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManagerDidUpdateTemperature.Value, Native.Library, "manager:didUpdateTemperature:"u8), arg_manager, arg_measurement);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ManagerDidUpdateTemperature.Value, Native.Library, "manager:didUpdateTemperature:"u8), arg_manager.Handle, arg_measurement.Handle);
         private static class Cache_ManagerErrorOccurred { internal static nint Value; }
         public void ManagerErrorOccurred(CoreMotion.CMWaterSubmersionManager arg_manager, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMWaterSubmersionManager, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManagerErrorOccurred.Value, Native.Library, "manager:errorOccurred:"u8), arg_manager, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ManagerErrorOccurred.Value, Native.Library, "manager:errorOccurred:"u8), arg_manager.Handle, arg_error.Handle);
     }
     public readonly partial struct CMWaterSubmersionManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -889,19 +889,19 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public CoreMotion.CMWaterSubmersionManagerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMWaterSubmersionManagerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new CoreMotion.CMWaterSubmersionManagerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(CoreMotion.CMWaterSubmersionManagerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMWaterSubmersionManagerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_WaterSubmersionAvailable { internal static nint Value; }
         public static bool WaterSubmersionAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WaterSubmersionAvailable.Value, Native.Library, "waterSubmersionAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WaterSubmersionAvailable.Value, Native.Library, "waterSubmersionAvailable"u8));
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static CoreMotion.CMAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (CoreMotion.CMAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_MaximumDepth { internal static nint Value; }
         public Foundation.NSMeasurement MaximumDepth() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumDepth.Value, Native.Library, "maximumDepth"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumDepth.Value, Native.Library, "maximumDepth"u8)));
     }
     public readonly partial struct CMBatchedSensorManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -912,49 +912,49 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartAccelerometerUpdates { internal static nint Value; }
         public void StartAccelerometerUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAccelerometerUpdates.Value, Native.Library, "startAccelerometerUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartAccelerometerUpdates.Value, Native.Library, "startAccelerometerUpdates"u8));
         private static class Cache_StartAccelerometerUpdatesWithHandler { internal static nint Value; }
         public void StartAccelerometerUpdatesWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAccelerometerUpdatesWithHandler.Value, Native.Library, "startAccelerometerUpdatesWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartAccelerometerUpdatesWithHandler.Value, Native.Library, "startAccelerometerUpdatesWithHandler:"u8), arg_handler);
         private static class Cache_StopAccelerometerUpdates { internal static nint Value; }
         public void StopAccelerometerUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopAccelerometerUpdates.Value, Native.Library, "stopAccelerometerUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopAccelerometerUpdates.Value, Native.Library, "stopAccelerometerUpdates"u8));
         private static class Cache_StartDeviceMotionUpdates { internal static nint Value; }
         public void StartDeviceMotionUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdates.Value, Native.Library, "startDeviceMotionUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdates.Value, Native.Library, "startDeviceMotionUpdates"u8));
         private static class Cache_StartDeviceMotionUpdatesWithHandler { internal static nint Value; }
         public void StartDeviceMotionUpdatesWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdatesWithHandler.Value, Native.Library, "startDeviceMotionUpdatesWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartDeviceMotionUpdatesWithHandler.Value, Native.Library, "startDeviceMotionUpdatesWithHandler:"u8), arg_handler);
         private static class Cache_StopDeviceMotionUpdates { internal static nint Value; }
         public void StopDeviceMotionUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopDeviceMotionUpdates.Value, Native.Library, "stopDeviceMotionUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopDeviceMotionUpdates.Value, Native.Library, "stopDeviceMotionUpdates"u8));
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static CoreMotion.CMAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (CoreMotion.CMAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_IsAccelerometerSupported { internal static nint Value; }
         public static bool IsAccelerometerSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerSupported.Value, Native.Library, "isAccelerometerSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerSupported.Value, Native.Library, "isAccelerometerSupported"u8));
         private static class Cache_IsAccelerometerActive { internal static nint Value; }
         public bool IsAccelerometerActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerActive.Value, Native.Library, "isAccelerometerActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAccelerometerActive.Value, Native.Library, "isAccelerometerActive"u8));
         private static class Cache_AccelerometerDataFrequency { internal static nint Value; }
         public nint AccelerometerDataFrequency() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerDataFrequency.Value, Native.Library, "accelerometerDataFrequency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerDataFrequency.Value, Native.Library, "accelerometerDataFrequency"u8));
         private static class Cache_AccelerometerBatch { internal static nint Value; }
         public Foundation.NSArray AccelerometerBatch() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerBatch.Value, Native.Library, "accelerometerBatch"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccelerometerBatch.Value, Native.Library, "accelerometerBatch"u8)));
         private static class Cache_IsDeviceMotionSupported { internal static nint Value; }
         public static bool IsDeviceMotionSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionSupported.Value, Native.Library, "isDeviceMotionSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionSupported.Value, Native.Library, "isDeviceMotionSupported"u8));
         private static class Cache_DeviceMotionDataFrequency { internal static nint Value; }
         public nint DeviceMotionDataFrequency() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotionDataFrequency.Value, Native.Library, "deviceMotionDataFrequency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotionDataFrequency.Value, Native.Library, "deviceMotionDataFrequency"u8));
         private static class Cache_IsDeviceMotionActive { internal static nint Value; }
         public bool IsDeviceMotionActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionActive.Value, Native.Library, "isDeviceMotionActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDeviceMotionActive.Value, Native.Library, "isDeviceMotionActive"u8));
         private static class Cache_DeviceMotionBatch { internal static nint Value; }
         public Foundation.NSArray DeviceMotionBatch() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotionBatch.Value, Native.Library, "deviceMotionBatch"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceMotionBatch.Value, Native.Library, "deviceMotionBatch"u8)));
     }
     public readonly partial struct CMHeadphoneActivityManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -965,31 +965,31 @@ public static unsafe partial class CoreMotion
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static CoreMotion.CMAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, CoreMotion.CMAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (CoreMotion.CMAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_StartActivityUpdatesToQueueWithHandler { internal static nint Value; }
         public void StartActivityUpdatesToQueueWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartActivityUpdatesToQueueWithHandler.Value, Native.Library, "startActivityUpdatesToQueue:withHandler:"u8), arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartActivityUpdatesToQueueWithHandler.Value, Native.Library, "startActivityUpdatesToQueue:withHandler:"u8), arg_queue.Handle, arg_handler);
         private static class Cache_StopActivityUpdates { internal static nint Value; }
         public void StopActivityUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopActivityUpdates.Value, Native.Library, "stopActivityUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopActivityUpdates.Value, Native.Library, "stopActivityUpdates"u8));
         private static class Cache_StartStatusUpdatesToQueueWithHandler { internal static nint Value; }
         public void StartStatusUpdatesToQueueWithHandler(Foundation.NSOperationQueue arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartStatusUpdatesToQueueWithHandler.Value, Native.Library, "startStatusUpdatesToQueue:withHandler:"u8), arg_queue, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartStatusUpdatesToQueueWithHandler.Value, Native.Library, "startStatusUpdatesToQueue:withHandler:"u8), arg_queue.Handle, arg_handler);
         private static class Cache_StopStatusUpdates { internal static nint Value; }
         public void StopStatusUpdates() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopStatusUpdates.Value, Native.Library, "stopStatusUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopStatusUpdates.Value, Native.Library, "stopStatusUpdates"u8));
         private static class Cache_IsActivityAvailable { internal static nint Value; }
         public bool IsActivityAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActivityAvailable.Value, Native.Library, "isActivityAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsActivityAvailable.Value, Native.Library, "isActivityAvailable"u8));
         private static class Cache_IsActivityActive { internal static nint Value; }
         public bool IsActivityActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActivityActive.Value, Native.Library, "isActivityActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsActivityActive.Value, Native.Library, "isActivityActive"u8));
         private static class Cache_IsStatusAvailable { internal static nint Value; }
         public bool IsStatusAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStatusAvailable.Value, Native.Library, "isStatusAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsStatusAvailable.Value, Native.Library, "isStatusAvailable"u8));
         private static class Cache_IsStatusActive { internal static nint Value; }
         public bool IsStatusActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStatusActive.Value, Native.Library, "isStatusActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsStatusActive.Value, Native.Library, "isStatusActive"u8));
     }
     public enum CMAuthorizationStatus : long
     {

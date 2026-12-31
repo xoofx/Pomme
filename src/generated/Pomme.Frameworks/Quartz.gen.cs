@@ -14,25 +14,25 @@ public static unsafe partial class Quartz
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QCPlugInContext"u8);
         private static class Cache_CompositionURL { internal static nint Value; }
         public Foundation.NSURL CompositionURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionURL.Value, Native.Library, "compositionURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompositionURL.Value, Native.Library, "compositionURL"u8)));
         private static class Cache_UserInfo { internal static nint Value; }
         public Foundation.NSMutableDictionary UserInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8));
+            new Foundation.NSMutableDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8)));
         private static class Cache_ColorSpace { internal static nint Value; }
         public void* ColorSpace() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
         private static class Cache_Bounds { internal static nint Value; }
         public CoreFoundation.CGRect Bounds() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
         private static class Cache_CGLContextObj { internal static nint Value; }
         public void* CGLContextObj() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CGLContextObj.Value, Native.Library, "CGLContextObj"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGLContextObj.Value, Native.Library, "CGLContextObj"u8));
         private static class Cache_OutputImageProviderFromBufferWithPixelFormatPixelsWidePixelsHighBaseAddressBytesPerRowReleaseCallbackReleaseContextColorSpaceShouldColorMatch { internal static nint Value; }
         public ObjCRuntime.ObjCObject OutputImageProviderFromBufferWithPixelFormatPixelsWidePixelsHighBaseAddressBytesPerRowReleaseCallbackReleaseContextColorSpaceShouldColorMatch(Foundation.NSString arg_format, nuint arg_width, nuint arg_height, void* arg_baseAddress, nuint arg_rowBytes, void* arg_callback, void* arg_context, void* arg_colorSpace, bool arg_colorMatch) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, nuint, void*, nuint, void*, void*, void*, bool, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputImageProviderFromBufferWithPixelFormatPixelsWidePixelsHighBaseAddressBytesPerRowReleaseCallbackReleaseContextColorSpaceShouldColorMatch.Value, Native.Library, "outputImageProviderFromBufferWithPixelFormat:pixelsWide:pixelsHigh:baseAddress:bytesPerRow:releaseCallback:releaseContext:colorSpace:shouldColorMatch:"u8), arg_format, arg_width, arg_height, arg_baseAddress, arg_rowBytes, arg_callback, arg_context, arg_colorSpace, arg_colorMatch);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_ptr_nuint_ptr_ptr_ptr_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputImageProviderFromBufferWithPixelFormatPixelsWidePixelsHighBaseAddressBytesPerRowReleaseCallbackReleaseContextColorSpaceShouldColorMatch.Value, Native.Library, "outputImageProviderFromBufferWithPixelFormat:pixelsWide:pixelsHigh:baseAddress:bytesPerRow:releaseCallback:releaseContext:colorSpace:shouldColorMatch:"u8), arg_format.Handle, arg_width, arg_height, arg_baseAddress, arg_rowBytes, arg_callback, arg_context, arg_colorSpace, arg_colorMatch));
         private static class Cache_OutputImageProviderFromTextureWithPixelFormatPixelsWidePixelsHighNameFlippedReleaseCallbackReleaseContextColorSpaceShouldColorMatch { internal static nint Value; }
         public ObjCRuntime.ObjCObject OutputImageProviderFromTextureWithPixelFormatPixelsWidePixelsHighNameFlippedReleaseCallbackReleaseContextColorSpaceShouldColorMatch(Foundation.NSString arg_format, nuint arg_width, nuint arg_height, uint arg_name, bool arg_flipped, void* arg_callback, void* arg_context, void* arg_colorSpace, bool arg_colorMatch) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, nuint, uint, bool, void*, void*, void*, bool, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputImageProviderFromTextureWithPixelFormatPixelsWidePixelsHighNameFlippedReleaseCallbackReleaseContextColorSpaceShouldColorMatch.Value, Native.Library, "outputImageProviderFromTextureWithPixelFormat:pixelsWide:pixelsHigh:name:flipped:releaseCallback:releaseContext:colorSpace:shouldColorMatch:"u8), arg_format, arg_width, arg_height, arg_name, arg_flipped, arg_callback, arg_context, arg_colorSpace, arg_colorMatch);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_uint_bool_ptr_ptr_ptr_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputImageProviderFromTextureWithPixelFormatPixelsWidePixelsHighNameFlippedReleaseCallbackReleaseContextColorSpaceShouldColorMatch.Value, Native.Library, "outputImageProviderFromTextureWithPixelFormat:pixelsWide:pixelsHigh:name:flipped:releaseCallback:releaseContext:colorSpace:shouldColorMatch:"u8), arg_format.Handle, arg_width, arg_height, arg_name, arg_flipped, arg_callback, arg_context, arg_colorSpace, arg_colorMatch));
     }
     public readonly partial struct QCPlugInInputImageSourceProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -42,70 +42,70 @@ public static unsafe partial class Quartz
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QCPlugInInputImageSource"u8);
         private static class Cache_ImageBounds { internal static nint Value; }
         public CoreFoundation.CGRect ImageBounds() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBounds.Value, Native.Library, "imageBounds"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ImageBounds.Value, Native.Library, "imageBounds"u8));
         private static class Cache_ImageColorSpace { internal static nint Value; }
         public void* ImageColorSpace() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
         private static class Cache_ShouldColorMatch { internal static nint Value; }
         public bool ShouldColorMatch() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8));
         private static class Cache_LockBufferRepresentationWithPixelFormatColorSpaceForBounds { internal static nint Value; }
         public bool LockBufferRepresentationWithPixelFormatColorSpaceForBounds(Foundation.NSString arg_format, void* arg_colorSpace, CoreFoundation.CGRect arg_bounds) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void*, CoreFoundation.CGRect, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LockBufferRepresentationWithPixelFormatColorSpaceForBounds.Value, Native.Library, "lockBufferRepresentationWithPixelFormat:colorSpace:forBounds:"u8), arg_format, arg_colorSpace, arg_bounds);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_CoreFoundation_CGRect_bool(Handle, ObjCRuntime.Selector(ref Cache_LockBufferRepresentationWithPixelFormatColorSpaceForBounds.Value, Native.Library, "lockBufferRepresentationWithPixelFormat:colorSpace:forBounds:"u8), arg_format.Handle, arg_colorSpace, arg_bounds);
         private static class Cache_BufferPixelsWide { internal static nint Value; }
         public nuint BufferPixelsWide() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BufferPixelsWide.Value, Native.Library, "bufferPixelsWide"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_BufferPixelsWide.Value, Native.Library, "bufferPixelsWide"u8));
         private static class Cache_BufferPixelsHigh { internal static nint Value; }
         public nuint BufferPixelsHigh() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BufferPixelsHigh.Value, Native.Library, "bufferPixelsHigh"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_BufferPixelsHigh.Value, Native.Library, "bufferPixelsHigh"u8));
         private static class Cache_BufferPixelFormat { internal static nint Value; }
         public Foundation.NSString BufferPixelFormat() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BufferPixelFormat.Value, Native.Library, "bufferPixelFormat"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BufferPixelFormat.Value, Native.Library, "bufferPixelFormat"u8)));
         private static class Cache_BufferColorSpace { internal static nint Value; }
         public void* BufferColorSpace() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BufferColorSpace.Value, Native.Library, "bufferColorSpace"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BufferColorSpace.Value, Native.Library, "bufferColorSpace"u8));
         private static class Cache_BufferBaseAddress { internal static nint Value; }
         public void* BufferBaseAddress() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BufferBaseAddress.Value, Native.Library, "bufferBaseAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BufferBaseAddress.Value, Native.Library, "bufferBaseAddress"u8));
         private static class Cache_BufferBytesPerRow { internal static nint Value; }
         public nuint BufferBytesPerRow() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BufferBytesPerRow.Value, Native.Library, "bufferBytesPerRow"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_BufferBytesPerRow.Value, Native.Library, "bufferBytesPerRow"u8));
         private static class Cache_UnlockBufferRepresentation { internal static nint Value; }
         public void UnlockBufferRepresentation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnlockBufferRepresentation.Value, Native.Library, "unlockBufferRepresentation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnlockBufferRepresentation.Value, Native.Library, "unlockBufferRepresentation"u8));
         private static class Cache_LockTextureRepresentationWithColorSpaceForBounds { internal static nint Value; }
         public bool LockTextureRepresentationWithColorSpaceForBounds(void* arg_colorSpace, CoreFoundation.CGRect arg_bounds) =>
-            ((delegate* unmanaged<nint, nint, void*, CoreFoundation.CGRect, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LockTextureRepresentationWithColorSpaceForBounds.Value, Native.Library, "lockTextureRepresentationWithColorSpace:forBounds:"u8), arg_colorSpace, arg_bounds);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_CoreFoundation_CGRect_bool(Handle, ObjCRuntime.Selector(ref Cache_LockTextureRepresentationWithColorSpaceForBounds.Value, Native.Library, "lockTextureRepresentationWithColorSpace:forBounds:"u8), arg_colorSpace, arg_bounds);
         private static class Cache_TexturePixelsWide { internal static nint Value; }
         public nuint TexturePixelsWide() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TexturePixelsWide.Value, Native.Library, "texturePixelsWide"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TexturePixelsWide.Value, Native.Library, "texturePixelsWide"u8));
         private static class Cache_TexturePixelsHigh { internal static nint Value; }
         public nuint TexturePixelsHigh() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TexturePixelsHigh.Value, Native.Library, "texturePixelsHigh"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TexturePixelsHigh.Value, Native.Library, "texturePixelsHigh"u8));
         private static class Cache_TextureTarget { internal static nint Value; }
         public uint TextureTarget() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureTarget.Value, Native.Library, "textureTarget"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_TextureTarget.Value, Native.Library, "textureTarget"u8));
         private static class Cache_TextureName { internal static nint Value; }
         public uint TextureName() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureName.Value, Native.Library, "textureName"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_TextureName.Value, Native.Library, "textureName"u8));
         private static class Cache_TextureColorSpace { internal static nint Value; }
         public void* TextureColorSpace() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureColorSpace.Value, Native.Library, "textureColorSpace"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_TextureColorSpace.Value, Native.Library, "textureColorSpace"u8));
         private static class Cache_TextureFlipped { internal static nint Value; }
         public bool TextureFlipped() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureFlipped.Value, Native.Library, "textureFlipped"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_TextureFlipped.Value, Native.Library, "textureFlipped"u8));
         private static class Cache_TextureMatrix { internal static nint Value; }
         public float* TextureMatrix() =>
-            ((delegate* unmanaged<nint, nint, float*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureMatrix.Value, Native.Library, "textureMatrix"u8));
+            (float*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_TextureMatrix.Value, Native.Library, "textureMatrix"u8));
         private static class Cache_BindTextureRepresentationToCGLContextTextureUnitNormalizeCoordinates { internal static nint Value; }
         public void BindTextureRepresentationToCGLContextTextureUnitNormalizeCoordinates(void* arg_cgl_ctx, uint arg_unit, bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, void*, uint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BindTextureRepresentationToCGLContextTextureUnitNormalizeCoordinates.Value, Native.Library, "bindTextureRepresentationToCGLContext:textureUnit:normalizeCoordinates:"u8), arg_cgl_ctx, arg_unit, arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_BindTextureRepresentationToCGLContextTextureUnitNormalizeCoordinates.Value, Native.Library, "bindTextureRepresentationToCGLContext:textureUnit:normalizeCoordinates:"u8), arg_cgl_ctx, arg_unit, arg_flag);
         private static class Cache_UnbindTextureRepresentationFromCGLContextTextureUnit { internal static nint Value; }
         public void UnbindTextureRepresentationFromCGLContextTextureUnit(void* arg_cgl_ctx, uint arg_unit) =>
-            ((delegate* unmanaged<nint, nint, void*, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnbindTextureRepresentationFromCGLContextTextureUnit.Value, Native.Library, "unbindTextureRepresentationFromCGLContext:textureUnit:"u8), arg_cgl_ctx, arg_unit);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_void(Handle, ObjCRuntime.Selector(ref Cache_UnbindTextureRepresentationFromCGLContextTextureUnit.Value, Native.Library, "unbindTextureRepresentationFromCGLContext:textureUnit:"u8), arg_cgl_ctx, arg_unit);
         private static class Cache_UnlockTextureRepresentation { internal static nint Value; }
         public void UnlockTextureRepresentation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnlockTextureRepresentation.Value, Native.Library, "unlockTextureRepresentation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnlockTextureRepresentation.Value, Native.Library, "unlockTextureRepresentation"u8));
     }
     public readonly partial struct QCPlugInOutputImageProviderProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -115,50 +115,50 @@ public static unsafe partial class Quartz
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QCPlugInOutputImageProvider"u8);
         private static class Cache_ImageBounds { internal static nint Value; }
         public CoreFoundation.CGRect ImageBounds() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBounds.Value, Native.Library, "imageBounds"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ImageBounds.Value, Native.Library, "imageBounds"u8));
         private static class Cache_ImageColorSpace { internal static nint Value; }
         public void* ImageColorSpace() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
         private static class Cache_ShouldColorMatch { internal static nint Value; }
         public bool CanInvoke_ShouldColorMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8)));
         public bool ShouldColorMatch() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8));
         private static class Cache_SupportedBufferPixelFormats { internal static nint Value; }
         public bool CanInvoke_SupportedBufferPixelFormats() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedBufferPixelFormats.Value, Native.Library, "supportedBufferPixelFormats"u8)));
         public Foundation.NSArray SupportedBufferPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedBufferPixelFormats.Value, Native.Library, "supportedBufferPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SupportedBufferPixelFormats.Value, Native.Library, "supportedBufferPixelFormats"u8)));
         private static class Cache_RenderToBufferWithBytesPerRowPixelFormatForBounds { internal static nint Value; }
         public bool CanInvoke_RenderToBufferWithBytesPerRowPixelFormatForBounds() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RenderToBufferWithBytesPerRowPixelFormatForBounds.Value, Native.Library, "renderToBuffer:withBytesPerRow:pixelFormat:forBounds:"u8)));
         public bool RenderToBufferWithBytesPerRowPixelFormatForBounds(void* arg_baseAddress, nuint arg_rowBytes, Foundation.NSString arg_format, CoreFoundation.CGRect arg_bounds) =>
-            ((delegate* unmanaged<nint, nint, void*, nuint, Foundation.NSString, CoreFoundation.CGRect, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderToBufferWithBytesPerRowPixelFormatForBounds.Value, Native.Library, "renderToBuffer:withBytesPerRow:pixelFormat:forBounds:"u8), arg_baseAddress, arg_rowBytes, arg_format, arg_bounds);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nuint_nint_CoreFoundation_CGRect_bool(Handle, ObjCRuntime.Selector(ref Cache_RenderToBufferWithBytesPerRowPixelFormatForBounds.Value, Native.Library, "renderToBuffer:withBytesPerRow:pixelFormat:forBounds:"u8), arg_baseAddress, arg_rowBytes, arg_format.Handle, arg_bounds);
         private static class Cache_SupportedRenderedTexturePixelFormats { internal static nint Value; }
         public bool CanInvoke_SupportedRenderedTexturePixelFormats() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedRenderedTexturePixelFormats.Value, Native.Library, "supportedRenderedTexturePixelFormats"u8)));
         public Foundation.NSArray SupportedRenderedTexturePixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedRenderedTexturePixelFormats.Value, Native.Library, "supportedRenderedTexturePixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SupportedRenderedTexturePixelFormats.Value, Native.Library, "supportedRenderedTexturePixelFormats"u8)));
         private static class Cache_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped { internal static nint Value; }
         public bool CanInvoke_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped.Value, Native.Library, "copyRenderedTextureForCGLContext:pixelFormat:bounds:isFlipped:"u8)));
         public uint CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped(void* arg_cgl_ctx, Foundation.NSString arg_format, CoreFoundation.CGRect arg_bounds, bool* arg_flipped) =>
-            ((delegate* unmanaged<nint, nint, void*, Foundation.NSString, CoreFoundation.CGRect, bool*, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped.Value, Native.Library, "copyRenderedTextureForCGLContext:pixelFormat:bounds:isFlipped:"u8), arg_cgl_ctx, arg_format, arg_bounds, arg_flipped);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nint_CoreFoundation_CGRect_ptr_uint(Handle, ObjCRuntime.Selector(ref Cache_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped.Value, Native.Library, "copyRenderedTextureForCGLContext:pixelFormat:bounds:isFlipped:"u8), arg_cgl_ctx, arg_format.Handle, arg_bounds, arg_flipped);
         private static class Cache_ReleaseRenderedTextureForCGLContext { internal static nint Value; }
         public bool CanInvoke_ReleaseRenderedTextureForCGLContext() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReleaseRenderedTextureForCGLContext.Value, Native.Library, "releaseRenderedTexture:forCGLContext:"u8)));
         public void ReleaseRenderedTextureForCGLContext(uint arg_name, void* arg_cgl_ctx) =>
-            ((delegate* unmanaged<nint, nint, uint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseRenderedTextureForCGLContext.Value, Native.Library, "releaseRenderedTexture:forCGLContext:"u8), arg_name, arg_cgl_ctx);
+            PommeFrameworksDispatch.msg_nint_nint_uint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_ReleaseRenderedTextureForCGLContext.Value, Native.Library, "releaseRenderedTexture:forCGLContext:"u8), arg_name, arg_cgl_ctx);
         private static class Cache_CanRenderWithCGLContext { internal static nint Value; }
         public bool CanInvoke_CanRenderWithCGLContext() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CanRenderWithCGLContext.Value, Native.Library, "canRenderWithCGLContext:"u8)));
         public bool CanRenderWithCGLContext(void* arg_cgl_ctx) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanRenderWithCGLContext.Value, Native.Library, "canRenderWithCGLContext:"u8), arg_cgl_ctx);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanRenderWithCGLContext.Value, Native.Library, "canRenderWithCGLContext:"u8), arg_cgl_ctx);
         private static class Cache_RenderWithCGLContextForBounds { internal static nint Value; }
         public bool CanInvoke_RenderWithCGLContextForBounds() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RenderWithCGLContextForBounds.Value, Native.Library, "renderWithCGLContext:forBounds:"u8)));
         public bool RenderWithCGLContextForBounds(void* arg_cgl_ctx, CoreFoundation.CGRect arg_bounds) =>
-            ((delegate* unmanaged<nint, nint, void*, CoreFoundation.CGRect, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderWithCGLContextForBounds.Value, Native.Library, "renderWithCGLContext:forBounds:"u8), arg_cgl_ctx, arg_bounds);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_CoreFoundation_CGRect_bool(Handle, ObjCRuntime.Selector(ref Cache_RenderWithCGLContextForBounds.Value, Native.Library, "renderWithCGLContext:forBounds:"u8), arg_cgl_ctx, arg_bounds);
     }
     public readonly partial struct QCPlugIn(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -169,76 +169,76 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Attributes { internal static nint Value; }
         public static Foundation.NSDictionary Attributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8)));
         private static class Cache_AttributesForPropertyPortWithKey { internal static nint Value; }
         public static Foundation.NSDictionary AttributesForPropertyPortWithKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttributesForPropertyPortWithKey.Value, Native.Library, "attributesForPropertyPortWithKey:"u8), arg_key);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttributesForPropertyPortWithKey.Value, Native.Library, "attributesForPropertyPortWithKey:"u8), arg_key.Handle));
         private static class Cache_SortedPropertyPortKeys { internal static nint Value; }
         public static Foundation.NSArray SortedPropertyPortKeys() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SortedPropertyPortKeys.Value, Native.Library, "sortedPropertyPortKeys"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SortedPropertyPortKeys.Value, Native.Library, "sortedPropertyPortKeys"u8)));
         private static class Cache_ExecutionMode { internal static nint Value; }
         public static Quartz.QCPlugInExecutionMode ExecutionMode() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInExecutionMode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExecutionMode.Value, Native.Library, "executionMode"u8));
+            (Quartz.QCPlugInExecutionMode)PommeFrameworksDispatch.msg_nint_nint_uint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExecutionMode.Value, Native.Library, "executionMode"u8));
         private static class Cache_TimeMode { internal static nint Value; }
         public static Quartz.QCPlugInTimeMode TimeMode() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInTimeMode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeMode.Value, Native.Library, "timeMode"u8));
+            (Quartz.QCPlugInTimeMode)PommeFrameworksDispatch.msg_nint_nint_uint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeMode.Value, Native.Library, "timeMode"u8));
         private static class Cache_PlugInKeys { internal static nint Value; }
         public static Foundation.NSArray PlugInKeys() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlugInKeys.Value, Native.Library, "plugInKeys"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlugInKeys.Value, Native.Library, "plugInKeys"u8)));
         private static class Cache_StartExecution { internal static nint Value; }
         public bool StartExecution(Quartz.QCPlugInContextProtocol arg_context) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInContextProtocol, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartExecution.Value, Native.Library, "startExecution:"u8), arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_StartExecution.Value, Native.Library, "startExecution:"u8), arg_context.Handle);
         private static class Cache_EnableExecution { internal static nint Value; }
         public void EnableExecution(Quartz.QCPlugInContextProtocol arg_context) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInContextProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableExecution.Value, Native.Library, "enableExecution:"u8), arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnableExecution.Value, Native.Library, "enableExecution:"u8), arg_context.Handle);
         private static class Cache_ExecutionTimeForContextAtTimeWithArguments { internal static nint Value; }
         public double ExecutionTimeForContextAtTimeWithArguments(Quartz.QCPlugInContextProtocol arg_context, double arg_time, Foundation.NSDictionary arg_arguments) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInContextProtocol, double, Foundation.NSDictionary, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExecutionTimeForContextAtTimeWithArguments.Value, Native.Library, "executionTimeForContext:atTime:withArguments:"u8), arg_context, arg_time, arg_arguments);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ExecutionTimeForContextAtTimeWithArguments.Value, Native.Library, "executionTimeForContext:atTime:withArguments:"u8), arg_context.Handle, arg_time, arg_arguments.Handle);
         private static class Cache_ExecuteAtTimeWithArguments { internal static nint Value; }
         public bool ExecuteAtTimeWithArguments(Quartz.QCPlugInContextProtocol arg_context, double arg_time, Foundation.NSDictionary arg_arguments) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInContextProtocol, double, Foundation.NSDictionary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExecuteAtTimeWithArguments.Value, Native.Library, "execute:atTime:withArguments:"u8), arg_context, arg_time, arg_arguments);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExecuteAtTimeWithArguments.Value, Native.Library, "execute:atTime:withArguments:"u8), arg_context.Handle, arg_time, arg_arguments.Handle);
         private static class Cache_DisableExecution { internal static nint Value; }
         public void DisableExecution(Quartz.QCPlugInContextProtocol arg_context) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInContextProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableExecution.Value, Native.Library, "disableExecution:"u8), arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisableExecution.Value, Native.Library, "disableExecution:"u8), arg_context.Handle);
         private static class Cache_StopExecution { internal static nint Value; }
         public void StopExecution(Quartz.QCPlugInContextProtocol arg_context) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInContextProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopExecution.Value, Native.Library, "stopExecution:"u8), arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopExecution.Value, Native.Library, "stopExecution:"u8), arg_context.Handle);
         private static class Cache_SerializedValueForKey { internal static nint Value; }
         public ObjCRuntime.ObjCObject SerializedValueForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SerializedValueForKey.Value, Native.Library, "serializedValueForKey:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SerializedValueForKey.Value, Native.Library, "serializedValueForKey:"u8), arg_key.Handle));
         private static class Cache_SetSerializedValueForKey { internal static nint Value; }
         public void SetSerializedValueForKey(ObjCRuntime.ObjCObject arg_serializedValue, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSerializedValueForKey.Value, Native.Library, "setSerializedValue:forKey:"u8), arg_serializedValue, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSerializedValueForKey.Value, Native.Library, "setSerializedValue:forKey:"u8), arg_serializedValue.Handle, arg_key.Handle);
         private static class Cache_DidValueForInputKeyChange { internal static nint Value; }
         public bool DidValueForInputKeyChange(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidValueForInputKeyChange.Value, Native.Library, "didValueForInputKeyChange:"u8), arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DidValueForInputKeyChange.Value, Native.Library, "didValueForInputKeyChange:"u8), arg_key.Handle);
         private static class Cache_ValueForInputKey { internal static nint Value; }
         public ObjCRuntime.ObjCObject ValueForInputKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForInputKey.Value, Native.Library, "valueForInputKey:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForInputKey.Value, Native.Library, "valueForInputKey:"u8), arg_key.Handle));
         private static class Cache_SetValueForOutputKey { internal static nint Value; }
         public bool SetValueForOutputKey(ObjCRuntime.ObjCObject arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForOutputKey.Value, Native.Library, "setValue:forOutputKey:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SetValueForOutputKey.Value, Native.Library, "setValue:forOutputKey:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_AddInputPortWithTypeForKeyWithAttributes { internal static nint Value; }
         public void AddInputPortWithTypeForKeyWithAttributes(Foundation.NSString arg_type, Foundation.NSString arg_key, Foundation.NSDictionary arg_attributes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddInputPortWithTypeForKeyWithAttributes.Value, Native.Library, "addInputPortWithType:forKey:withAttributes:"u8), arg_type, arg_key, arg_attributes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddInputPortWithTypeForKeyWithAttributes.Value, Native.Library, "addInputPortWithType:forKey:withAttributes:"u8), arg_type.Handle, arg_key.Handle, arg_attributes.Handle);
         private static class Cache_RemoveInputPortForKey { internal static nint Value; }
         public void RemoveInputPortForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveInputPortForKey.Value, Native.Library, "removeInputPortForKey:"u8), arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveInputPortForKey.Value, Native.Library, "removeInputPortForKey:"u8), arg_key.Handle);
         private static class Cache_AddOutputPortWithTypeForKeyWithAttributes { internal static nint Value; }
         public void AddOutputPortWithTypeForKeyWithAttributes(Foundation.NSString arg_type, Foundation.NSString arg_key, Foundation.NSDictionary arg_attributes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddOutputPortWithTypeForKeyWithAttributes.Value, Native.Library, "addOutputPortWithType:forKey:withAttributes:"u8), arg_type, arg_key, arg_attributes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddOutputPortWithTypeForKeyWithAttributes.Value, Native.Library, "addOutputPortWithType:forKey:withAttributes:"u8), arg_type.Handle, arg_key.Handle, arg_attributes.Handle);
         private static class Cache_RemoveOutputPortForKey { internal static nint Value; }
         public void RemoveOutputPortForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveOutputPortForKey.Value, Native.Library, "removeOutputPortForKey:"u8), arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveOutputPortForKey.Value, Native.Library, "removeOutputPortForKey:"u8), arg_key.Handle);
         private static class Cache_LoadPlugInAtPath { internal static nint Value; }
         public static bool LoadPlugInAtPath(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadPlugInAtPath.Value, Native.Library, "loadPlugInAtPath:"u8), arg_path);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadPlugInAtPath.Value, Native.Library, "loadPlugInAtPath:"u8), arg_path.Handle);
         private static class Cache_RegisterPlugInClass { internal static nint Value; }
         public static void RegisterPlugInClass(ObjCRuntime.ObjCClass arg_aClass) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterPlugInClass.Value, Native.Library, "registerPlugInClass:"u8), arg_aClass);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterPlugInClass.Value, Native.Library, "registerPlugInClass:"u8), arg_aClass.Handle);
         private static class Cache_CreateViewController { internal static nint Value; }
         public Quartz.QCPlugInViewController CreateViewController() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugInViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateViewController.Value, Native.Library, "createViewController"u8));
+            new Quartz.QCPlugInViewController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateViewController.Value, Native.Library, "createViewController"u8)));
     }
     public readonly partial struct QCComposition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -250,25 +250,25 @@ public static unsafe partial class Quartz
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CompositionWithFile { internal static nint Value; }
         public static Quartz.QCComposition CompositionWithFile(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Quartz.QCComposition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompositionWithFile.Value, Native.Library, "compositionWithFile:"u8), arg_path);
+            new Quartz.QCComposition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompositionWithFile.Value, Native.Library, "compositionWithFile:"u8), arg_path.Handle));
         private static class Cache_CompositionWithData { internal static nint Value; }
         public static Quartz.QCComposition CompositionWithData(Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Quartz.QCComposition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompositionWithData.Value, Native.Library, "compositionWithData:"u8), arg_data);
+            new Quartz.QCComposition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompositionWithData.Value, Native.Library, "compositionWithData:"u8), arg_data.Handle));
         private static class Cache_Protocols { internal static nint Value; }
         public Foundation.NSArray Protocols() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Protocols.Value, Native.Library, "protocols"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Protocols.Value, Native.Library, "protocols"u8)));
         private static class Cache_Attributes { internal static nint Value; }
         public Foundation.NSDictionary Attributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8)));
         private static class Cache_InputKeys { internal static nint Value; }
         public Foundation.NSArray InputKeys() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputKeys.Value, Native.Library, "inputKeys"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputKeys.Value, Native.Library, "inputKeys"u8)));
         private static class Cache_OutputKeys { internal static nint Value; }
         public Foundation.NSArray OutputKeys() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputKeys.Value, Native.Library, "outputKeys"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputKeys.Value, Native.Library, "outputKeys"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
     }
     public readonly partial struct QCCompositionRepository(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -279,16 +279,16 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedCompositionRepository { internal static nint Value; }
         public static Quartz.QCCompositionRepository SharedCompositionRepository() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionRepository>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCompositionRepository.Value, Native.Library, "sharedCompositionRepository"u8));
+            new Quartz.QCCompositionRepository(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCompositionRepository.Value, Native.Library, "sharedCompositionRepository"u8)));
         private static class Cache_CompositionWithIdentifier { internal static nint Value; }
         public Quartz.QCComposition CompositionWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Quartz.QCComposition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionWithIdentifier.Value, Native.Library, "compositionWithIdentifier:"u8), arg_identifier);
+            new Quartz.QCComposition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompositionWithIdentifier.Value, Native.Library, "compositionWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_CompositionsWithProtocolsAndAttributes { internal static nint Value; }
         public Foundation.NSArray CompositionsWithProtocolsAndAttributes(Foundation.NSArray arg_protocols, Foundation.NSDictionary arg_attributes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDictionary, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionsWithProtocolsAndAttributes.Value, Native.Library, "compositionsWithProtocols:andAttributes:"u8), arg_protocols, arg_attributes);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompositionsWithProtocolsAndAttributes.Value, Native.Library, "compositionsWithProtocols:andAttributes:"u8), arg_protocols.Handle, arg_attributes.Handle));
         private static class Cache_AllCompositions { internal static nint Value; }
         public Foundation.NSArray AllCompositions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllCompositions.Value, Native.Library, "allCompositions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllCompositions.Value, Native.Library, "allCompositions"u8)));
     }
     public readonly partial struct QCCompositionRendererProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -298,34 +298,34 @@ public static unsafe partial class Quartz
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QCCompositionRenderer"u8);
         private static class Cache_Attributes { internal static nint Value; }
         public Foundation.NSDictionary Attributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8)));
         private static class Cache_InputKeys { internal static nint Value; }
         public Foundation.NSArray InputKeys() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputKeys.Value, Native.Library, "inputKeys"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputKeys.Value, Native.Library, "inputKeys"u8)));
         private static class Cache_OutputKeys { internal static nint Value; }
         public Foundation.NSArray OutputKeys() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputKeys.Value, Native.Library, "outputKeys"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputKeys.Value, Native.Library, "outputKeys"u8)));
         private static class Cache_SetValueForInputKey { internal static nint Value; }
         public bool SetValueForInputKey(ObjCRuntime.ObjCObject arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForInputKey.Value, Native.Library, "setValue:forInputKey:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SetValueForInputKey.Value, Native.Library, "setValue:forInputKey:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_ValueForInputKey { internal static nint Value; }
         public ObjCRuntime.ObjCObject ValueForInputKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForInputKey.Value, Native.Library, "valueForInputKey:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForInputKey.Value, Native.Library, "valueForInputKey:"u8), arg_key.Handle));
         private static class Cache_ValueForOutputKey { internal static nint Value; }
         public ObjCRuntime.ObjCObject ValueForOutputKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForOutputKey.Value, Native.Library, "valueForOutputKey:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForOutputKey.Value, Native.Library, "valueForOutputKey:"u8), arg_key.Handle));
         private static class Cache_ValueForOutputKeyOfType { internal static nint Value; }
         public ObjCRuntime.ObjCObject ValueForOutputKeyOfType(Foundation.NSString arg_key, Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForOutputKeyOfType.Value, Native.Library, "valueForOutputKey:ofType:"u8), arg_key, arg_type);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForOutputKeyOfType.Value, Native.Library, "valueForOutputKey:ofType:"u8), arg_key.Handle, arg_type.Handle));
         private static class Cache_PropertyListFromInputValues { internal static nint Value; }
         public ObjCRuntime.ObjCObject PropertyListFromInputValues() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PropertyListFromInputValues.Value, Native.Library, "propertyListFromInputValues"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PropertyListFromInputValues.Value, Native.Library, "propertyListFromInputValues"u8)));
         private static class Cache_SetInputValuesWithPropertyList { internal static nint Value; }
         public void SetInputValuesWithPropertyList(ObjCRuntime.ObjCObject arg_plist) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputValuesWithPropertyList.Value, Native.Library, "setInputValuesWithPropertyList:"u8), arg_plist);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputValuesWithPropertyList.Value, Native.Library, "setInputValuesWithPropertyList:"u8), arg_plist.Handle);
         private static class Cache_UserInfo { internal static nint Value; }
         public Foundation.NSMutableDictionary UserInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8));
+            new Foundation.NSMutableDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8)));
     }
     public readonly partial struct QCRenderer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -337,31 +337,31 @@ public static unsafe partial class Quartz
         public Quartz.QCCompositionRendererProtocol AsQCCompositionRendererProtocol => new(Handle);
         private static class Cache_InitWithCompositionColorSpace { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithCompositionColorSpace(Quartz.QCComposition arg_composition, void* arg_colorSpace) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCompositionColorSpace.Value, Native.Library, "initWithComposition:colorSpace:"u8), arg_composition, arg_colorSpace);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCompositionColorSpace.Value, Native.Library, "initWithComposition:colorSpace:"u8), arg_composition.Handle, arg_colorSpace));
         private static class Cache_InitWithCGLContextPixelFormatColorSpaceComposition { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithCGLContextPixelFormatColorSpaceComposition(void* arg_context, void* arg_format, void* arg_colorSpace, Quartz.QCComposition arg_composition) =>
-            ((delegate* unmanaged<nint, nint, void*, void*, void*, Quartz.QCComposition, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGLContextPixelFormatColorSpaceComposition.Value, Native.Library, "initWithCGLContext:pixelFormat:colorSpace:composition:"u8), arg_context, arg_format, arg_colorSpace, arg_composition);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGLContextPixelFormatColorSpaceComposition.Value, Native.Library, "initWithCGLContext:pixelFormat:colorSpace:composition:"u8), arg_context, arg_format, arg_colorSpace, arg_composition.Handle));
         private static class Cache_InitOffScreenWithSizeColorSpaceComposition { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitOffScreenWithSizeColorSpaceComposition(CoreFoundation.CGSize arg_size, void* arg_colorSpace, Quartz.QCComposition arg_composition) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void*, Quartz.QCComposition, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitOffScreenWithSizeColorSpaceComposition.Value, Native.Library, "initOffScreenWithSize:colorSpace:composition:"u8), arg_size, arg_colorSpace, arg_composition);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitOffScreenWithSizeColorSpaceComposition.Value, Native.Library, "initOffScreenWithSize:colorSpace:composition:"u8), arg_size, arg_colorSpace, arg_composition.Handle));
         private static class Cache_InitWithOpenGLContextPixelFormatFile { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithOpenGLContextPixelFormatFile(AppKit.NSOpenGLContext arg_context, AppKit.NSOpenGLPixelFormat arg_format, Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSOpenGLContext, AppKit.NSOpenGLPixelFormat, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOpenGLContextPixelFormatFile.Value, Native.Library, "initWithOpenGLContext:pixelFormat:file:"u8), arg_context, arg_format, arg_path);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOpenGLContextPixelFormatFile.Value, Native.Library, "initWithOpenGLContext:pixelFormat:file:"u8), arg_context.Handle, arg_format.Handle, arg_path.Handle));
         private static class Cache_RenderAtTimeArguments { internal static nint Value; }
         public bool RenderAtTimeArguments(double arg_time, Foundation.NSDictionary arg_arguments) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSDictionary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderAtTimeArguments.Value, Native.Library, "renderAtTime:arguments:"u8), arg_time, arg_arguments);
+            PommeFrameworksDispatch.msg_nint_nint_double_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RenderAtTimeArguments.Value, Native.Library, "renderAtTime:arguments:"u8), arg_time, arg_arguments.Handle);
         private static class Cache_RenderingTimeForTimeArguments { internal static nint Value; }
         public double RenderingTimeForTimeArguments(double arg_time, Foundation.NSDictionary arg_arguments) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSDictionary, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderingTimeForTimeArguments.Value, Native.Library, "renderingTimeForTime:arguments:"u8), arg_time, arg_arguments);
+            PommeFrameworksDispatch.msg_nint_nint_double_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RenderingTimeForTimeArguments.Value, Native.Library, "renderingTimeForTime:arguments:"u8), arg_time, arg_arguments.Handle);
         private static class Cache_Composition { internal static nint Value; }
         public Quartz.QCComposition Composition() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Composition.Value, Native.Library, "composition"u8));
+            new Quartz.QCComposition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Composition.Value, Native.Library, "composition"u8)));
         private static class Cache_SnapshotImage { internal static nint Value; }
         public AppKit.NSImage SnapshotImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SnapshotImage.Value, Native.Library, "snapshotImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SnapshotImage.Value, Native.Library, "snapshotImage"u8)));
         private static class Cache_CreateSnapshotImageOfType { internal static nint Value; }
         public ObjCRuntime.ObjCObject CreateSnapshotImageOfType(Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateSnapshotImageOfType.Value, Native.Library, "createSnapshotImageOfType:"u8), arg_type);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateSnapshotImageOfType.Value, Native.Library, "createSnapshotImageOfType:"u8), arg_type.Handle));
     }
     public readonly partial struct QCCompositionLayer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -373,19 +373,19 @@ public static unsafe partial class Quartz
         public Quartz.QCCompositionRendererProtocol AsQCCompositionRendererProtocol => new(Handle);
         private static class Cache_CompositionLayerWithFile { internal static nint Value; }
         public static Quartz.QCCompositionLayer CompositionLayerWithFile(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Quartz.QCCompositionLayer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompositionLayerWithFile.Value, Native.Library, "compositionLayerWithFile:"u8), arg_path);
+            new Quartz.QCCompositionLayer(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompositionLayerWithFile.Value, Native.Library, "compositionLayerWithFile:"u8), arg_path.Handle));
         private static class Cache_CompositionLayerWithComposition { internal static nint Value; }
         public static Quartz.QCCompositionLayer CompositionLayerWithComposition(Quartz.QCComposition arg_composition) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition, Quartz.QCCompositionLayer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompositionLayerWithComposition.Value, Native.Library, "compositionLayerWithComposition:"u8), arg_composition);
+            new Quartz.QCCompositionLayer(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompositionLayerWithComposition.Value, Native.Library, "compositionLayerWithComposition:"u8), arg_composition.Handle));
         private static class Cache_InitWithFile { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithFile(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFile.Value, Native.Library, "initWithFile:"u8), arg_path);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFile.Value, Native.Library, "initWithFile:"u8), arg_path.Handle));
         private static class Cache_InitWithComposition { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithComposition(Quartz.QCComposition arg_composition) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithComposition.Value, Native.Library, "initWithComposition:"u8), arg_composition);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithComposition.Value, Native.Library, "initWithComposition:"u8), arg_composition.Handle));
         private static class Cache_Composition { internal static nint Value; }
         public Quartz.QCComposition Composition() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Composition.Value, Native.Library, "composition"u8));
+            new Quartz.QCComposition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Composition.Value, Native.Library, "composition"u8)));
     }
     public readonly partial struct QCView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -397,85 +397,85 @@ public static unsafe partial class Quartz
         public Quartz.QCCompositionRendererProtocol AsQCCompositionRendererProtocol => new(Handle);
         private static class Cache_LoadCompositionFromFile { internal static nint Value; }
         public bool LoadCompositionFromFile(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadCompositionFromFile.Value, Native.Library, "loadCompositionFromFile:"u8), arg_path);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadCompositionFromFile.Value, Native.Library, "loadCompositionFromFile:"u8), arg_path.Handle);
         private static class Cache_LoadComposition { internal static nint Value; }
         public bool LoadComposition(Quartz.QCComposition arg_composition) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadComposition.Value, Native.Library, "loadComposition:"u8), arg_composition);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadComposition.Value, Native.Library, "loadComposition:"u8), arg_composition.Handle);
         private static class Cache_LoadedComposition { internal static nint Value; }
         public Quartz.QCComposition LoadedComposition() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadedComposition.Value, Native.Library, "loadedComposition"u8));
+            new Quartz.QCComposition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LoadedComposition.Value, Native.Library, "loadedComposition"u8)));
         private static class Cache_UnloadComposition { internal static nint Value; }
         public void UnloadComposition() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnloadComposition.Value, Native.Library, "unloadComposition"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnloadComposition.Value, Native.Library, "unloadComposition"u8));
         private static class Cache_SetAutostartsRendering { internal static nint Value; }
         public void SetAutostartsRendering(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutostartsRendering.Value, Native.Library, "setAutostartsRendering:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutostartsRendering.Value, Native.Library, "setAutostartsRendering:"u8), arg_flag);
         private static class Cache_AutostartsRendering { internal static nint Value; }
         public bool AutostartsRendering() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutostartsRendering.Value, Native.Library, "autostartsRendering"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AutostartsRendering.Value, Native.Library, "autostartsRendering"u8));
         private static class Cache_SetEraseColor { internal static nint Value; }
         public void SetEraseColor(AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEraseColor.Value, Native.Library, "setEraseColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEraseColor.Value, Native.Library, "setEraseColor:"u8), arg_color.Handle);
         private static class Cache_EraseColor { internal static nint Value; }
         public AppKit.NSColor EraseColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraseColor.Value, Native.Library, "eraseColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EraseColor.Value, Native.Library, "eraseColor"u8)));
         private static class Cache_SetEventForwardingMask { internal static nint Value; }
         public void SetEventForwardingMask(nuint arg_mask) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEventForwardingMask.Value, Native.Library, "setEventForwardingMask:"u8), arg_mask);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEventForwardingMask.Value, Native.Library, "setEventForwardingMask:"u8), arg_mask);
         private static class Cache_EventForwardingMask { internal static nint Value; }
         public nuint EventForwardingMask() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EventForwardingMask.Value, Native.Library, "eventForwardingMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_EventForwardingMask.Value, Native.Library, "eventForwardingMask"u8));
         private static class Cache_SetMaxRenderingFrameRate { internal static nint Value; }
         public void SetMaxRenderingFrameRate(float arg_maxFPS) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaxRenderingFrameRate.Value, Native.Library, "setMaxRenderingFrameRate:"u8), arg_maxFPS);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaxRenderingFrameRate.Value, Native.Library, "setMaxRenderingFrameRate:"u8), arg_maxFPS);
         private static class Cache_MaxRenderingFrameRate { internal static nint Value; }
         public float MaxRenderingFrameRate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxRenderingFrameRate.Value, Native.Library, "maxRenderingFrameRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MaxRenderingFrameRate.Value, Native.Library, "maxRenderingFrameRate"u8));
         private static class Cache_Erase { internal static nint Value; }
         public void Erase() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Erase.Value, Native.Library, "erase"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Erase.Value, Native.Library, "erase"u8));
         private static class Cache_StartRendering { internal static nint Value; }
         public bool StartRendering() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartRendering.Value, Native.Library, "startRendering"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_StartRendering.Value, Native.Library, "startRendering"u8));
         private static class Cache_RenderAtTimeArguments { internal static nint Value; }
         public bool RenderAtTimeArguments(double arg_time, Foundation.NSDictionary arg_arguments) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSDictionary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderAtTimeArguments.Value, Native.Library, "renderAtTime:arguments:"u8), arg_time, arg_arguments);
+            PommeFrameworksDispatch.msg_nint_nint_double_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RenderAtTimeArguments.Value, Native.Library, "renderAtTime:arguments:"u8), arg_time, arg_arguments.Handle);
         private static class Cache_PauseRendering { internal static nint Value; }
         public void PauseRendering() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PauseRendering.Value, Native.Library, "pauseRendering"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PauseRendering.Value, Native.Library, "pauseRendering"u8));
         private static class Cache_IsPausedRendering { internal static nint Value; }
         public bool IsPausedRendering() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPausedRendering.Value, Native.Library, "isPausedRendering"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPausedRendering.Value, Native.Library, "isPausedRendering"u8));
         private static class Cache_ResumeRendering { internal static nint Value; }
         public void ResumeRendering() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeRendering.Value, Native.Library, "resumeRendering"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResumeRendering.Value, Native.Library, "resumeRendering"u8));
         private static class Cache_StopRendering { internal static nint Value; }
         public void StopRendering() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopRendering.Value, Native.Library, "stopRendering"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopRendering.Value, Native.Library, "stopRendering"u8));
         private static class Cache_IsRendering { internal static nint Value; }
         public bool IsRendering() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRendering.Value, Native.Library, "isRendering"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRendering.Value, Native.Library, "isRendering"u8));
         private static class Cache_SnapshotImage { internal static nint Value; }
         public AppKit.NSImage SnapshotImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SnapshotImage.Value, Native.Library, "snapshotImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SnapshotImage.Value, Native.Library, "snapshotImage"u8)));
         private static class Cache_CreateSnapshotImageOfType { internal static nint Value; }
         public ObjCRuntime.ObjCObject CreateSnapshotImageOfType(Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateSnapshotImageOfType.Value, Native.Library, "createSnapshotImageOfType:"u8), arg_type);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateSnapshotImageOfType.Value, Native.Library, "createSnapshotImageOfType:"u8), arg_type.Handle));
         private static class Cache_OpenGLContext { internal static nint Value; }
         public AppKit.NSOpenGLContext OpenGLContext() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSOpenGLContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpenGLContext.Value, Native.Library, "openGLContext"u8));
+            new AppKit.NSOpenGLContext(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OpenGLContext.Value, Native.Library, "openGLContext"u8)));
         private static class Cache_OpenGLPixelFormat { internal static nint Value; }
         public AppKit.NSOpenGLPixelFormat OpenGLPixelFormat() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSOpenGLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpenGLPixelFormat.Value, Native.Library, "openGLPixelFormat"u8));
+            new AppKit.NSOpenGLPixelFormat(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OpenGLPixelFormat.Value, Native.Library, "openGLPixelFormat"u8)));
         private static class Cache_Start { internal static nint Value; }
         public void Start(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start:"u8), arg_sender.Handle);
         private static class Cache_Stop { internal static nint Value; }
         public void Stop(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop:"u8), arg_sender.Handle);
         private static class Cache_Play { internal static nint Value; }
         public void Play(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play:"u8), arg_sender.Handle);
     }
     public readonly partial struct QCPatchController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -494,31 +494,31 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SetCompositionRenderer { internal static nint Value; }
         public void SetCompositionRenderer(Quartz.QCCompositionRendererProtocol arg_renderer) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionRendererProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCompositionRenderer.Value, Native.Library, "setCompositionRenderer:"u8), arg_renderer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCompositionRenderer.Value, Native.Library, "setCompositionRenderer:"u8), arg_renderer.Handle);
         private static class Cache_CompositionRenderer { internal static nint Value; }
         public Quartz.QCCompositionRendererProtocol CompositionRenderer() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionRendererProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionRenderer.Value, Native.Library, "compositionRenderer"u8));
+            new Quartz.QCCompositionRendererProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompositionRenderer.Value, Native.Library, "compositionRenderer"u8)));
         private static class Cache_HasParameters { internal static nint Value; }
         public bool HasParameters() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasParameters.Value, Native.Library, "hasParameters"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasParameters.Value, Native.Library, "hasParameters"u8));
         private static class Cache_SetBackgroundColor { internal static nint Value; }
         public void SetBackgroundColor(AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), arg_color.Handle);
         private static class Cache_BackgroundColor { internal static nint Value; }
         public AppKit.NSColor BackgroundColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8)));
         private static class Cache_SetDrawsBackground { internal static nint Value; }
         public void SetDrawsBackground(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDrawsBackground.Value, Native.Library, "setDrawsBackground:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDrawsBackground.Value, Native.Library, "setDrawsBackground:"u8), arg_flag);
         private static class Cache_DrawsBackground { internal static nint Value; }
         public bool DrawsBackground() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DrawsBackground.Value, Native.Library, "drawsBackground"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DrawsBackground.Value, Native.Library, "drawsBackground"u8));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
     }
     public readonly partial struct QCCompositionPickerView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -529,85 +529,85 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SetCompositionsFromRepositoryWithProtocolAndAttributes { internal static nint Value; }
         public void SetCompositionsFromRepositoryWithProtocolAndAttributes(Foundation.NSString arg_protocol, Foundation.NSDictionary arg_attributes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCompositionsFromRepositoryWithProtocolAndAttributes.Value, Native.Library, "setCompositionsFromRepositoryWithProtocol:andAttributes:"u8), arg_protocol, arg_attributes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCompositionsFromRepositoryWithProtocolAndAttributes.Value, Native.Library, "setCompositionsFromRepositoryWithProtocol:andAttributes:"u8), arg_protocol.Handle, arg_attributes.Handle);
         private static class Cache_Compositions { internal static nint Value; }
         public Foundation.NSArray Compositions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Compositions.Value, Native.Library, "compositions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Compositions.Value, Native.Library, "compositions"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetShowsCompositionNames { internal static nint Value; }
         public void SetShowsCompositionNames(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsCompositionNames.Value, Native.Library, "setShowsCompositionNames:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsCompositionNames.Value, Native.Library, "setShowsCompositionNames:"u8), arg_flag);
         private static class Cache_ShowsCompositionNames { internal static nint Value; }
         public bool ShowsCompositionNames() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsCompositionNames.Value, Native.Library, "showsCompositionNames"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsCompositionNames.Value, Native.Library, "showsCompositionNames"u8));
         private static class Cache_SetAllowsEmptySelection { internal static nint Value; }
         public void SetAllowsEmptySelection(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsEmptySelection.Value, Native.Library, "setAllowsEmptySelection:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsEmptySelection.Value, Native.Library, "setAllowsEmptySelection:"u8), arg_flag);
         private static class Cache_AllowsEmptySelection { internal static nint Value; }
         public bool AllowsEmptySelection() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsEmptySelection.Value, Native.Library, "allowsEmptySelection"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsEmptySelection.Value, Native.Library, "allowsEmptySelection"u8));
         private static class Cache_SetCompositionAspectRatio { internal static nint Value; }
         public void SetCompositionAspectRatio(CoreFoundation.CGSize arg_ratio) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCompositionAspectRatio.Value, Native.Library, "setCompositionAspectRatio:"u8), arg_ratio);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetCompositionAspectRatio.Value, Native.Library, "setCompositionAspectRatio:"u8), arg_ratio);
         private static class Cache_CompositionAspectRatio { internal static nint Value; }
         public CoreFoundation.CGSize CompositionAspectRatio() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionAspectRatio.Value, Native.Library, "compositionAspectRatio"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_CompositionAspectRatio.Value, Native.Library, "compositionAspectRatio"u8));
         private static class Cache_SetDefaultValueForInputKey { internal static nint Value; }
         public void SetDefaultValueForInputKey(ObjCRuntime.ObjCObject arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultValueForInputKey.Value, Native.Library, "setDefaultValue:forInputKey:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultValueForInputKey.Value, Native.Library, "setDefaultValue:forInputKey:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_ResetDefaultInputValues { internal static nint Value; }
         public void ResetDefaultInputValues() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetDefaultInputValues.Value, Native.Library, "resetDefaultInputValues"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResetDefaultInputValues.Value, Native.Library, "resetDefaultInputValues"u8));
         private static class Cache_SetSelectedComposition { internal static nint Value; }
         public void SetSelectedComposition(Quartz.QCComposition arg_composition) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedComposition.Value, Native.Library, "setSelectedComposition:"u8), arg_composition);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedComposition.Value, Native.Library, "setSelectedComposition:"u8), arg_composition.Handle);
         private static class Cache_SelectedComposition { internal static nint Value; }
         public Quartz.QCComposition SelectedComposition() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCComposition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedComposition.Value, Native.Library, "selectedComposition"u8));
+            new Quartz.QCComposition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectedComposition.Value, Native.Library, "selectedComposition"u8)));
         private static class Cache_StartAnimation { internal static nint Value; }
         public void StartAnimation(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAnimation.Value, Native.Library, "startAnimation:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartAnimation.Value, Native.Library, "startAnimation:"u8), arg_sender.Handle);
         private static class Cache_StopAnimation { internal static nint Value; }
         public void StopAnimation(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopAnimation.Value, Native.Library, "stopAnimation:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopAnimation.Value, Native.Library, "stopAnimation:"u8), arg_sender.Handle);
         private static class Cache_IsAnimating { internal static nint Value; }
         public bool IsAnimating() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAnimating.Value, Native.Library, "isAnimating"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAnimating.Value, Native.Library, "isAnimating"u8));
         private static class Cache_SetMaxAnimationFrameRate { internal static nint Value; }
         public void SetMaxAnimationFrameRate(float arg_maxFPS) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaxAnimationFrameRate.Value, Native.Library, "setMaxAnimationFrameRate:"u8), arg_maxFPS);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaxAnimationFrameRate.Value, Native.Library, "setMaxAnimationFrameRate:"u8), arg_maxFPS);
         private static class Cache_MaxAnimationFrameRate { internal static nint Value; }
         public float MaxAnimationFrameRate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxAnimationFrameRate.Value, Native.Library, "maxAnimationFrameRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MaxAnimationFrameRate.Value, Native.Library, "maxAnimationFrameRate"u8));
         private static class Cache_SetBackgroundColor { internal static nint Value; }
         public void SetBackgroundColor(AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), arg_color.Handle);
         private static class Cache_BackgroundColor { internal static nint Value; }
         public AppKit.NSColor BackgroundColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8)));
         private static class Cache_SetDrawsBackground { internal static nint Value; }
         public void SetDrawsBackground(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDrawsBackground.Value, Native.Library, "setDrawsBackground:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDrawsBackground.Value, Native.Library, "setDrawsBackground:"u8), arg_flag);
         private static class Cache_DrawsBackground { internal static nint Value; }
         public bool DrawsBackground() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DrawsBackground.Value, Native.Library, "drawsBackground"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DrawsBackground.Value, Native.Library, "drawsBackground"u8));
         private static class Cache_NumberOfColumns { internal static nint Value; }
         public nuint NumberOfColumns() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColumns.Value, Native.Library, "numberOfColumns"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColumns.Value, Native.Library, "numberOfColumns"u8));
         private static class Cache_SetNumberOfColumns { internal static nint Value; }
         public void SetNumberOfColumns(nuint arg_columns) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfColumns.Value, Native.Library, "setNumberOfColumns:"u8), arg_columns);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfColumns.Value, Native.Library, "setNumberOfColumns:"u8), arg_columns);
         private static class Cache_NumberOfRows { internal static nint Value; }
         public nuint NumberOfRows() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfRows.Value, Native.Library, "numberOfRows"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfRows.Value, Native.Library, "numberOfRows"u8));
         private static class Cache_SetNumberOfRows { internal static nint Value; }
         public void SetNumberOfRows(nuint arg_rows) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfRows.Value, Native.Library, "setNumberOfRows:"u8), arg_rows);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfRows.Value, Native.Library, "setNumberOfRows:"u8), arg_rows);
     }
     public readonly partial struct QCCompositionPickerPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -618,10 +618,10 @@ public static unsafe partial class Quartz
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedCompositionPickerPanel { internal static nint Value; }
         public static Quartz.QCCompositionPickerPanel SharedCompositionPickerPanel() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionPickerPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCompositionPickerPanel.Value, Native.Library, "sharedCompositionPickerPanel"u8));
+            new Quartz.QCCompositionPickerPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCompositionPickerPanel.Value, Native.Library, "sharedCompositionPickerPanel"u8)));
         private static class Cache_CompositionPickerView { internal static nint Value; }
         public Quartz.QCCompositionPickerView CompositionPickerView() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionPickerView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionPickerView.Value, Native.Library, "compositionPickerView"u8));
+            new Quartz.QCCompositionPickerView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompositionPickerView.Value, Native.Library, "compositionPickerView"u8)));
     }
     public readonly partial struct QCPlugInViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -632,10 +632,10 @@ public static unsafe partial class Quartz
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_InitWithPlugInViewNibName { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithPlugInViewNibName(Quartz.QCPlugIn arg_plugIn, Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugIn, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlugInViewNibName.Value, Native.Library, "initWithPlugIn:viewNibName:"u8), arg_plugIn, arg_name);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlugInViewNibName.Value, Native.Library, "initWithPlugIn:viewNibName:"u8), arg_plugIn.Handle, arg_name.Handle));
         private static class Cache_PlugIn { internal static nint Value; }
         public Quartz.QCPlugIn PlugIn() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCPlugIn>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlugIn.Value, Native.Library, "plugIn"u8));
+            new Quartz.QCPlugIn(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlugIn.Value, Native.Library, "plugIn"u8)));
     }
     public readonly partial struct QuartzFilter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -646,28 +646,28 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_QuartzFilterWithURL { internal static nint Value; }
         public static Quartz.QuartzFilter QuartzFilterWithURL(Foundation.NSURL arg_aURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Quartz.QuartzFilter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterWithURL.Value, Native.Library, "quartzFilterWithURL:"u8), arg_aURL);
+            new Quartz.QuartzFilter(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterWithURL.Value, Native.Library, "quartzFilterWithURL:"u8), arg_aURL.Handle));
         private static class Cache_QuartzFilterWithProperties { internal static nint Value; }
         public static Quartz.QuartzFilter QuartzFilterWithProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Quartz.QuartzFilter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterWithProperties.Value, Native.Library, "quartzFilterWithProperties:"u8), arg_properties);
+            new Quartz.QuartzFilter(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterWithProperties.Value, Native.Library, "quartzFilterWithProperties:"u8), arg_properties.Handle));
         private static class Cache_QuartzFilterWithOutputIntents { internal static nint Value; }
         public static Quartz.QuartzFilter QuartzFilterWithOutputIntents(Foundation.NSArray arg_outputIntents) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Quartz.QuartzFilter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterWithOutputIntents.Value, Native.Library, "quartzFilterWithOutputIntents:"u8), arg_outputIntents);
+            new Quartz.QuartzFilter(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterWithOutputIntents.Value, Native.Library, "quartzFilterWithOutputIntents:"u8), arg_outputIntents.Handle));
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_LocalizedName { internal static nint Value; }
         public Foundation.NSString LocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));
         private static class Cache_ApplyToContext { internal static nint Value; }
         public bool ApplyToContext(void* arg_aContext) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyToContext.Value, Native.Library, "applyToContext:"u8), arg_aContext);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ApplyToContext.Value, Native.Library, "applyToContext:"u8), arg_aContext);
         private static class Cache_RemoveFromContext { internal static nint Value; }
         public void RemoveFromContext(void* arg_aContext) =>
-            ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromContext.Value, Native.Library, "removeFromContext:"u8), arg_aContext);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromContext.Value, Native.Library, "removeFromContext:"u8), arg_aContext);
     }
     public readonly partial struct QuartzFilterView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -678,7 +678,7 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SizeToFit { internal static nint Value; }
         public void SizeToFit() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SizeToFit.Value, Native.Library, "sizeToFit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SizeToFit.Value, Native.Library, "sizeToFit"u8));
     }
     public readonly partial struct QuartzFilterManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -689,31 +689,31 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FilterManager { internal static nint Value; }
         public static Quartz.QuartzFilterManager FilterManager() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QuartzFilterManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterManager.Value, Native.Library, "filterManager"u8));
+            new Quartz.QuartzFilterManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterManager.Value, Native.Library, "filterManager"u8)));
         private static class Cache_FiltersInDomains { internal static nint Value; }
         public static Foundation.NSArray FiltersInDomains(Foundation.NSArray arg_domains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FiltersInDomains.Value, Native.Library, "filtersInDomains:"u8), arg_domains);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FiltersInDomains.Value, Native.Library, "filtersInDomains:"u8), arg_domains.Handle));
         private static class Cache_FilterPanel { internal static nint Value; }
         public AppKit.NSPanel FilterPanel() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSPanel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterPanel.Value, Native.Library, "filterPanel"u8));
+            new AppKit.NSPanel(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterPanel.Value, Native.Library, "filterPanel"u8)));
         private static class Cache_FilterView { internal static nint Value; }
         public Quartz.QuartzFilterView FilterView() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QuartzFilterView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterView.Value, Native.Library, "filterView"u8));
+            new Quartz.QuartzFilterView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterView.Value, Native.Library, "filterView"u8)));
         private static class Cache_SelectedFilter { internal static nint Value; }
         public Quartz.QuartzFilter SelectedFilter() =>
-            ((delegate* unmanaged<nint, nint, Quartz.QuartzFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedFilter.Value, Native.Library, "selectedFilter"u8));
+            new Quartz.QuartzFilter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectedFilter.Value, Native.Library, "selectedFilter"u8)));
         private static class Cache_SelectFilter { internal static nint Value; }
         public bool SelectFilter(Quartz.QuartzFilter arg_filter) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QuartzFilter, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectFilter.Value, Native.Library, "selectFilter:"u8), arg_filter);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SelectFilter.Value, Native.Library, "selectFilter:"u8), arg_filter.Handle);
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_aDelegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_aDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_aDelegate.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_ImportFilter { internal static nint Value; }
         public Quartz.QuartzFilter ImportFilter(Foundation.NSDictionary arg_filterProperties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Quartz.QuartzFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImportFilter.Value, Native.Library, "importFilter:"u8), arg_filterProperties);
+            new Quartz.QuartzFilter(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImportFilter.Value, Native.Library, "importFilter:"u8), arg_filterProperties.Handle));
     }
     public readonly partial struct IKImageBrowserView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -725,172 +725,172 @@ public static unsafe partial class Quartz
         public AppKit.NSDraggingSourceProtocol AsNSDraggingSourceProtocol => new(Handle);
         private static class Cache_InitWithFrame { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithFrame(CoreFoundation.CGRect arg_frame) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrame.Value, Native.Library, "initWithFrame:"u8), arg_frame);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrame.Value, Native.Library, "initWithFrame:"u8), arg_frame));
         private static class Cache_ReloadData { internal static nint Value; }
         public void ReloadData() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadData.Value, Native.Library, "reloadData"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReloadData.Value, Native.Library, "reloadData"u8));
         private static class Cache_DataSource { internal static nint Value; }
         public ObjCRuntime.ObjCObject DataSource() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataSource.Value, Native.Library, "dataSource"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataSource.Value, Native.Library, "dataSource"u8)));
         private static class Cache_SetDataSource { internal static nint Value; }
         public void SetDataSource(ObjCRuntime.ObjCObject arg_dataSource) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDataSource.Value, Native.Library, "setDataSource:"u8), arg_dataSource);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDataSource.Value, Native.Library, "setDataSource:"u8), arg_dataSource.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_SetCellsStyleMask { internal static nint Value; }
         public void SetCellsStyleMask(nuint arg_mask) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCellsStyleMask.Value, Native.Library, "setCellsStyleMask:"u8), arg_mask);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCellsStyleMask.Value, Native.Library, "setCellsStyleMask:"u8), arg_mask);
         private static class Cache_CellsStyleMask { internal static nint Value; }
         public nuint CellsStyleMask() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CellsStyleMask.Value, Native.Library, "cellsStyleMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CellsStyleMask.Value, Native.Library, "cellsStyleMask"u8));
         private static class Cache_SetConstrainsToOriginalSize { internal static nint Value; }
         public void SetConstrainsToOriginalSize(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConstrainsToOriginalSize.Value, Native.Library, "setConstrainsToOriginalSize:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetConstrainsToOriginalSize.Value, Native.Library, "setConstrainsToOriginalSize:"u8), arg_flag);
         private static class Cache_ConstrainsToOriginalSize { internal static nint Value; }
         public bool ConstrainsToOriginalSize() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConstrainsToOriginalSize.Value, Native.Library, "constrainsToOriginalSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ConstrainsToOriginalSize.Value, Native.Library, "constrainsToOriginalSize"u8));
         private static class Cache_SetBackgroundLayer { internal static nint Value; }
         public void SetBackgroundLayer(QuartzCore.CALayer arg_aLayer) =>
-            ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundLayer.Value, Native.Library, "setBackgroundLayer:"u8), arg_aLayer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundLayer.Value, Native.Library, "setBackgroundLayer:"u8), arg_aLayer.Handle);
         private static class Cache_BackgroundLayer { internal static nint Value; }
         public QuartzCore.CALayer BackgroundLayer() =>
-            ((delegate* unmanaged<nint, nint, QuartzCore.CALayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundLayer.Value, Native.Library, "backgroundLayer"u8));
+            new QuartzCore.CALayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundLayer.Value, Native.Library, "backgroundLayer"u8)));
         private static class Cache_SetForegroundLayer { internal static nint Value; }
         public void SetForegroundLayer(QuartzCore.CALayer arg_aLayer) =>
-            ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetForegroundLayer.Value, Native.Library, "setForegroundLayer:"u8), arg_aLayer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetForegroundLayer.Value, Native.Library, "setForegroundLayer:"u8), arg_aLayer.Handle);
         private static class Cache_ForegroundLayer { internal static nint Value; }
         public QuartzCore.CALayer ForegroundLayer() =>
-            ((delegate* unmanaged<nint, nint, QuartzCore.CALayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ForegroundLayer.Value, Native.Library, "foregroundLayer"u8));
+            new QuartzCore.CALayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ForegroundLayer.Value, Native.Library, "foregroundLayer"u8)));
         private static class Cache_NewCellForRepresentedItem { internal static nint Value; }
         public Quartz.IKImageBrowserCell NewCellForRepresentedItem(ObjCRuntime.ObjCObject arg_anItem) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Quartz.IKImageBrowserCell>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewCellForRepresentedItem.Value, Native.Library, "newCellForRepresentedItem:"u8), arg_anItem);
+            new Quartz.IKImageBrowserCell(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewCellForRepresentedItem.Value, Native.Library, "newCellForRepresentedItem:"u8), arg_anItem.Handle));
         private static class Cache_CellForItemAtIndex { internal static nint Value; }
         public Quartz.IKImageBrowserCell CellForItemAtIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, Quartz.IKImageBrowserCell>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CellForItemAtIndex.Value, Native.Library, "cellForItemAtIndex:"u8), arg_index);
+            new Quartz.IKImageBrowserCell(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_CellForItemAtIndex.Value, Native.Library, "cellForItemAtIndex:"u8), arg_index));
         private static class Cache_SetZoomValue { internal static nint Value; }
         public void SetZoomValue(float arg_aValue) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetZoomValue.Value, Native.Library, "setZoomValue:"u8), arg_aValue);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetZoomValue.Value, Native.Library, "setZoomValue:"u8), arg_aValue);
         private static class Cache_ZoomValue { internal static nint Value; }
         public float ZoomValue() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomValue.Value, Native.Library, "zoomValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ZoomValue.Value, Native.Library, "zoomValue"u8));
         private static class Cache_SetContentResizingMask { internal static nint Value; }
         public void SetContentResizingMask(nuint arg_mask) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContentResizingMask.Value, Native.Library, "setContentResizingMask:"u8), arg_mask);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentResizingMask.Value, Native.Library, "setContentResizingMask:"u8), arg_mask);
         private static class Cache_ContentResizingMask { internal static nint Value; }
         public nuint ContentResizingMask() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentResizingMask.Value, Native.Library, "contentResizingMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ContentResizingMask.Value, Native.Library, "contentResizingMask"u8));
         private static class Cache_ScrollIndexToVisible { internal static nint Value; }
         public void ScrollIndexToVisible(nint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScrollIndexToVisible.Value, Native.Library, "scrollIndexToVisible:"u8), arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollIndexToVisible.Value, Native.Library, "scrollIndexToVisible:"u8), arg_index);
         private static class Cache_SetCellSize { internal static nint Value; }
         public void SetCellSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCellSize.Value, Native.Library, "setCellSize:"u8), arg_size);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetCellSize.Value, Native.Library, "setCellSize:"u8), arg_size);
         private static class Cache_CellSize { internal static nint Value; }
         public CoreFoundation.CGSize CellSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CellSize.Value, Native.Library, "cellSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_CellSize.Value, Native.Library, "cellSize"u8));
         private static class Cache_IntercellSpacing { internal static nint Value; }
         public CoreFoundation.CGSize IntercellSpacing() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntercellSpacing.Value, Native.Library, "intercellSpacing"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_IntercellSpacing.Value, Native.Library, "intercellSpacing"u8));
         private static class Cache_SetIntercellSpacing { internal static nint Value; }
         public void SetIntercellSpacing(CoreFoundation.CGSize arg_aSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIntercellSpacing.Value, Native.Library, "setIntercellSpacing:"u8), arg_aSize);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetIntercellSpacing.Value, Native.Library, "setIntercellSpacing:"u8), arg_aSize);
         private static class Cache_IndexOfItemAtPoint { internal static nint Value; }
         public nint IndexOfItemAtPoint(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IndexOfItemAtPoint.Value, Native.Library, "indexOfItemAtPoint:"u8), arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_IndexOfItemAtPoint.Value, Native.Library, "indexOfItemAtPoint:"u8), arg_point);
         private static class Cache_ItemFrameAtIndex { internal static nint Value; }
         public CoreFoundation.CGRect ItemFrameAtIndex(nint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemFrameAtIndex.Value, Native.Library, "itemFrameAtIndex:"u8), arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ItemFrameAtIndex.Value, Native.Library, "itemFrameAtIndex:"u8), arg_index);
         private static class Cache_VisibleItemIndexes { internal static nint Value; }
         public Foundation.NSIndexSet VisibleItemIndexes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisibleItemIndexes.Value, Native.Library, "visibleItemIndexes"u8));
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VisibleItemIndexes.Value, Native.Library, "visibleItemIndexes"u8)));
         private static class Cache_RowIndexesInRect { internal static nint Value; }
         public Foundation.NSIndexSet RowIndexesInRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RowIndexesInRect.Value, Native.Library, "rowIndexesInRect:"u8), arg_rect);
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint(Handle, ObjCRuntime.Selector(ref Cache_RowIndexesInRect.Value, Native.Library, "rowIndexesInRect:"u8), arg_rect));
         private static class Cache_ColumnIndexesInRect { internal static nint Value; }
         public Foundation.NSIndexSet ColumnIndexesInRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColumnIndexesInRect.Value, Native.Library, "columnIndexesInRect:"u8), arg_rect);
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint(Handle, ObjCRuntime.Selector(ref Cache_ColumnIndexesInRect.Value, Native.Library, "columnIndexesInRect:"u8), arg_rect));
         private static class Cache_RectOfColumn { internal static nint Value; }
         public CoreFoundation.CGRect RectOfColumn(nuint arg_columnIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RectOfColumn.Value, Native.Library, "rectOfColumn:"u8), arg_columnIndex);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_RectOfColumn.Value, Native.Library, "rectOfColumn:"u8), arg_columnIndex);
         private static class Cache_RectOfRow { internal static nint Value; }
         public CoreFoundation.CGRect RectOfRow(nuint arg_rowIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RectOfRow.Value, Native.Library, "rectOfRow:"u8), arg_rowIndex);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_RectOfRow.Value, Native.Library, "rectOfRow:"u8), arg_rowIndex);
         private static class Cache_NumberOfRows { internal static nint Value; }
         public nuint NumberOfRows() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfRows.Value, Native.Library, "numberOfRows"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfRows.Value, Native.Library, "numberOfRows"u8));
         private static class Cache_NumberOfColumns { internal static nint Value; }
         public nuint NumberOfColumns() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColumns.Value, Native.Library, "numberOfColumns"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColumns.Value, Native.Library, "numberOfColumns"u8));
         private static class Cache_SetCanControlQuickLookPanel { internal static nint Value; }
         public void SetCanControlQuickLookPanel(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCanControlQuickLookPanel.Value, Native.Library, "setCanControlQuickLookPanel:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCanControlQuickLookPanel.Value, Native.Library, "setCanControlQuickLookPanel:"u8), arg_flag);
         private static class Cache_CanControlQuickLookPanel { internal static nint Value; }
         public bool CanControlQuickLookPanel() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanControlQuickLookPanel.Value, Native.Library, "canControlQuickLookPanel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanControlQuickLookPanel.Value, Native.Library, "canControlQuickLookPanel"u8));
         private static class Cache_SelectionIndexes { internal static nint Value; }
         public Foundation.NSIndexSet SelectionIndexes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectionIndexes.Value, Native.Library, "selectionIndexes"u8));
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectionIndexes.Value, Native.Library, "selectionIndexes"u8)));
         private static class Cache_SetSelectionIndexesByExtendingSelection { internal static nint Value; }
         public void SetSelectionIndexesByExtendingSelection(Foundation.NSIndexSet arg_indexes, bool arg_extendSelection) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSelectionIndexesByExtendingSelection.Value, Native.Library, "setSelectionIndexes:byExtendingSelection:"u8), arg_indexes, arg_extendSelection);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSelectionIndexesByExtendingSelection.Value, Native.Library, "setSelectionIndexes:byExtendingSelection:"u8), arg_indexes.Handle, arg_extendSelection);
         private static class Cache_SetAllowsMultipleSelection { internal static nint Value; }
         public void SetAllowsMultipleSelection(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsMultipleSelection.Value, Native.Library, "setAllowsMultipleSelection:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsMultipleSelection.Value, Native.Library, "setAllowsMultipleSelection:"u8), arg_flag);
         private static class Cache_AllowsMultipleSelection { internal static nint Value; }
         public bool AllowsMultipleSelection() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsMultipleSelection.Value, Native.Library, "allowsMultipleSelection"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsMultipleSelection.Value, Native.Library, "allowsMultipleSelection"u8));
         private static class Cache_SetAllowsEmptySelection { internal static nint Value; }
         public void SetAllowsEmptySelection(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsEmptySelection.Value, Native.Library, "setAllowsEmptySelection:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsEmptySelection.Value, Native.Library, "setAllowsEmptySelection:"u8), arg_flag);
         private static class Cache_AllowsEmptySelection { internal static nint Value; }
         public bool AllowsEmptySelection() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsEmptySelection.Value, Native.Library, "allowsEmptySelection"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsEmptySelection.Value, Native.Library, "allowsEmptySelection"u8));
         private static class Cache_SetAllowsReordering { internal static nint Value; }
         public void SetAllowsReordering(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsReordering.Value, Native.Library, "setAllowsReordering:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsReordering.Value, Native.Library, "setAllowsReordering:"u8), arg_flag);
         private static class Cache_AllowsReordering { internal static nint Value; }
         public bool AllowsReordering() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsReordering.Value, Native.Library, "allowsReordering"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsReordering.Value, Native.Library, "allowsReordering"u8));
         private static class Cache_SetAnimates { internal static nint Value; }
         public void SetAnimates(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAnimates.Value, Native.Library, "setAnimates:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnimates.Value, Native.Library, "setAnimates:"u8), arg_flag);
         private static class Cache_Animates { internal static nint Value; }
         public bool Animates() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Animates.Value, Native.Library, "animates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Animates.Value, Native.Library, "animates"u8));
         private static class Cache_ExpandGroupAtIndex { internal static nint Value; }
         public void ExpandGroupAtIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExpandGroupAtIndex.Value, Native.Library, "expandGroupAtIndex:"u8), arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_ExpandGroupAtIndex.Value, Native.Library, "expandGroupAtIndex:"u8), arg_index);
         private static class Cache_CollapseGroupAtIndex { internal static nint Value; }
         public void CollapseGroupAtIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollapseGroupAtIndex.Value, Native.Library, "collapseGroupAtIndex:"u8), arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_CollapseGroupAtIndex.Value, Native.Library, "collapseGroupAtIndex:"u8), arg_index);
         private static class Cache_IsGroupExpandedAtIndex { internal static nint Value; }
         public bool IsGroupExpandedAtIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGroupExpandedAtIndex.Value, Native.Library, "isGroupExpandedAtIndex:"u8), arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsGroupExpandedAtIndex.Value, Native.Library, "isGroupExpandedAtIndex:"u8), arg_index);
         private static class Cache_SetDraggingDestinationDelegate { internal static nint Value; }
         public void SetDraggingDestinationDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDraggingDestinationDelegate.Value, Native.Library, "setDraggingDestinationDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDraggingDestinationDelegate.Value, Native.Library, "setDraggingDestinationDelegate:"u8), arg_delegate.Handle);
         private static class Cache_DraggingDestinationDelegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject DraggingDestinationDelegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DraggingDestinationDelegate.Value, Native.Library, "draggingDestinationDelegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DraggingDestinationDelegate.Value, Native.Library, "draggingDestinationDelegate"u8)));
         private static class Cache_IndexAtLocationOfDroppedItem { internal static nint Value; }
         public nuint IndexAtLocationOfDroppedItem() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IndexAtLocationOfDroppedItem.Value, Native.Library, "indexAtLocationOfDroppedItem"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_IndexAtLocationOfDroppedItem.Value, Native.Library, "indexAtLocationOfDroppedItem"u8));
         private static class Cache_DropOperation { internal static nint Value; }
         public Quartz.IKImageBrowserDropOperation DropOperation() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserDropOperation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DropOperation.Value, Native.Library, "dropOperation"u8));
+            (Quartz.IKImageBrowserDropOperation)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_DropOperation.Value, Native.Library, "dropOperation"u8));
         private static class Cache_SetAllowsDroppingOnItems { internal static nint Value; }
         public void SetAllowsDroppingOnItems(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsDroppingOnItems.Value, Native.Library, "setAllowsDroppingOnItems:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsDroppingOnItems.Value, Native.Library, "setAllowsDroppingOnItems:"u8), arg_flag);
         private static class Cache_AllowsDroppingOnItems { internal static nint Value; }
         public bool AllowsDroppingOnItems() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsDroppingOnItems.Value, Native.Library, "allowsDroppingOnItems"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsDroppingOnItems.Value, Native.Library, "allowsDroppingOnItems"u8));
         private static class Cache_SetDropIndexDropOperation { internal static nint Value; }
         public void SetDropIndexDropOperation(nint arg_index, Quartz.IKImageBrowserDropOperation arg_operation) =>
-            ((delegate* unmanaged<nint, nint, nint, Quartz.IKImageBrowserDropOperation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDropIndexDropOperation.Value, Native.Library, "setDropIndex:dropOperation:"u8), arg_index, arg_operation);
+            PommeFrameworksDispatch.msg_nint_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDropIndexDropOperation.Value, Native.Library, "setDropIndex:dropOperation:"u8), arg_index, (uint)arg_operation);
     }
     public readonly partial struct IKImageBrowserCell(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -901,46 +901,46 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ImageBrowserView { internal static nint Value; }
         public Quartz.IKImageBrowserView ImageBrowserView() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserView.Value, Native.Library, "imageBrowserView"u8));
+            new Quartz.IKImageBrowserView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserView.Value, Native.Library, "imageBrowserView"u8)));
         private static class Cache_RepresentedItem { internal static nint Value; }
         public ObjCRuntime.ObjCObject RepresentedItem() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RepresentedItem.Value, Native.Library, "representedItem"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RepresentedItem.Value, Native.Library, "representedItem"u8)));
         private static class Cache_IndexOfRepresentedItem { internal static nint Value; }
         public nuint IndexOfRepresentedItem() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IndexOfRepresentedItem.Value, Native.Library, "indexOfRepresentedItem"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_IndexOfRepresentedItem.Value, Native.Library, "indexOfRepresentedItem"u8));
         private static class Cache_Frame { internal static nint Value; }
         public CoreFoundation.CGRect Frame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frame.Value, Native.Library, "frame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Frame.Value, Native.Library, "frame"u8));
         private static class Cache_ImageContainerFrame { internal static nint Value; }
         public CoreFoundation.CGRect ImageContainerFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageContainerFrame.Value, Native.Library, "imageContainerFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ImageContainerFrame.Value, Native.Library, "imageContainerFrame"u8));
         private static class Cache_ImageFrame { internal static nint Value; }
         public CoreFoundation.CGRect ImageFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageFrame.Value, Native.Library, "imageFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ImageFrame.Value, Native.Library, "imageFrame"u8));
         private static class Cache_SelectionFrame { internal static nint Value; }
         public CoreFoundation.CGRect SelectionFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectionFrame.Value, Native.Library, "selectionFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_SelectionFrame.Value, Native.Library, "selectionFrame"u8));
         private static class Cache_TitleFrame { internal static nint Value; }
         public CoreFoundation.CGRect TitleFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TitleFrame.Value, Native.Library, "titleFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_TitleFrame.Value, Native.Library, "titleFrame"u8));
         private static class Cache_SubtitleFrame { internal static nint Value; }
         public CoreFoundation.CGRect SubtitleFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubtitleFrame.Value, Native.Library, "subtitleFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_SubtitleFrame.Value, Native.Library, "subtitleFrame"u8));
         private static class Cache_ImageAlignment { internal static nint Value; }
         public AppKit.NSImageAlignment ImageAlignment() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImageAlignment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageAlignment.Value, Native.Library, "imageAlignment"u8));
+            (AppKit.NSImageAlignment)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ImageAlignment.Value, Native.Library, "imageAlignment"u8));
         private static class Cache_IsSelected { internal static nint Value; }
         public bool IsSelected() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSelected.Value, Native.Library, "isSelected"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSelected.Value, Native.Library, "isSelected"u8));
         private static class Cache_CellState { internal static nint Value; }
         public Quartz.IKImageBrowserCellState CellState() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserCellState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CellState.Value, Native.Library, "cellState"u8));
+            (Quartz.IKImageBrowserCellState)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_CellState.Value, Native.Library, "cellState"u8));
         private static class Cache_Opacity { internal static nint Value; }
         public double Opacity() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Opacity.Value, Native.Library, "opacity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Opacity.Value, Native.Library, "opacity"u8));
         private static class Cache_LayerForType { internal static nint Value; }
         public QuartzCore.CALayer LayerForType(Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, QuartzCore.CALayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayerForType.Value, Native.Library, "layerForType:"u8), arg_type);
+            new QuartzCore.CALayer(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LayerForType.Value, Native.Library, "layerForType:"u8), arg_type.Handle));
     }
     public readonly partial struct IKPictureTaker(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -951,34 +951,34 @@ public static unsafe partial class Quartz
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_PictureTaker { internal static nint Value; }
         public static Quartz.IKPictureTaker PictureTaker() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKPictureTaker>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PictureTaker.Value, Native.Library, "pictureTaker"u8));
+            new Quartz.IKPictureTaker(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PictureTaker.Value, Native.Library, "pictureTaker"u8)));
         private static class Cache_RunModal { internal static nint Value; }
         public nint RunModal() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
         private static class Cache_BeginPictureTakerWithDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public void BeginPictureTakerWithDelegateDidEndSelectorContextInfo(ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginPictureTakerWithDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginPictureTakerWithDelegate:didEndSelector:contextInfo:"u8), arg_delegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginPictureTakerWithDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginPictureTakerWithDelegate:didEndSelector:contextInfo:"u8), arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_BeginPictureTakerSheetForWindowWithDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public void BeginPictureTakerSheetForWindowWithDelegateDidEndSelectorContextInfo(AppKit.NSWindow arg_aWindow, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginPictureTakerSheetForWindowWithDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginPictureTakerSheetForWindow:withDelegate:didEndSelector:contextInfo:"u8), arg_aWindow, arg_delegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginPictureTakerSheetForWindowWithDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginPictureTakerSheetForWindow:withDelegate:didEndSelector:contextInfo:"u8), arg_aWindow.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_PopUpRecentsMenuForViewWithDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public void PopUpRecentsMenuForViewWithDelegateDidEndSelectorContextInfo(AppKit.NSView arg_aView, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PopUpRecentsMenuForViewWithDelegateDidEndSelectorContextInfo.Value, Native.Library, "popUpRecentsMenuForView:withDelegate:didEndSelector:contextInfo:"u8), arg_aView, arg_delegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_PopUpRecentsMenuForViewWithDelegateDidEndSelectorContextInfo.Value, Native.Library, "popUpRecentsMenuForView:withDelegate:didEndSelector:contextInfo:"u8), arg_aView.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_SetInputImage { internal static nint Value; }
         public void SetInputImage(AppKit.NSImage arg_image) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputImage.Value, Native.Library, "setInputImage:"u8), arg_image);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputImage.Value, Native.Library, "setInputImage:"u8), arg_image.Handle);
         private static class Cache_InputImage { internal static nint Value; }
         public AppKit.NSImage InputImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputImage.Value, Native.Library, "inputImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputImage.Value, Native.Library, "inputImage"u8)));
         private static class Cache_OutputImage { internal static nint Value; }
         public AppKit.NSImage OutputImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputImage.Value, Native.Library, "outputImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputImage.Value, Native.Library, "outputImage"u8)));
         private static class Cache_SetMirroring { internal static nint Value; }
         public void SetMirroring(bool arg_b) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMirroring.Value, Native.Library, "setMirroring:"u8), arg_b);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMirroring.Value, Native.Library, "setMirroring:"u8), arg_b);
         private static class Cache_Mirroring { internal static nint Value; }
         public bool Mirroring() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mirroring.Value, Native.Library, "mirroring"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Mirroring.Value, Native.Library, "mirroring"u8));
     }
     public readonly partial struct IKFilterUIView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -989,16 +989,16 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_ViewWithFrameFilter { internal static nint Value; }
         public static ObjCRuntime.ObjCObject ViewWithFrameFilter(CoreFoundation.CGRect arg_frameRect, CoreImage.CIFilter arg_inFilter) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, CoreImage.CIFilter, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ViewWithFrameFilter.Value, Native.Library, "viewWithFrame:filter:"u8), arg_frameRect, arg_inFilter);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ViewWithFrameFilter.Value, Native.Library, "viewWithFrame:filter:"u8), arg_frameRect, arg_inFilter.Handle));
         private static class Cache_InitWithFrameFilter { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithFrameFilter(CoreFoundation.CGRect arg_frameRect, CoreImage.CIFilter arg_inFilter) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, CoreImage.CIFilter, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameFilter.Value, Native.Library, "initWithFrame:filter:"u8), arg_frameRect, arg_inFilter);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameFilter.Value, Native.Library, "initWithFrame:filter:"u8), arg_frameRect, arg_inFilter.Handle));
         private static class Cache_Filter { internal static nint Value; }
         public CoreImage.CIFilter Filter() =>
-            ((delegate* unmanaged<nint, nint, CoreImage.CIFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Filter.Value, Native.Library, "filter"u8));
+            new CoreImage.CIFilter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Filter.Value, Native.Library, "filter"u8)));
         private static class Cache_ObjectController { internal static nint Value; }
         public AppKit.NSObjectController ObjectController() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSObjectController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectController.Value, Native.Library, "objectController"u8));
+            new AppKit.NSObjectController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectController.Value, Native.Library, "objectController"u8)));
     }
     public readonly partial struct IKFilterCustomUIProviderProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1008,7 +1008,7 @@ public static unsafe partial class Quartz
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKFilterCustomUIProvider"u8);
         private static class Cache_ProvideViewForUIConfigurationExcludedKeys { internal static nint Value; }
         public Quartz.IKFilterUIView ProvideViewForUIConfigurationExcludedKeys(Foundation.NSDictionary arg_inUIConfiguration, Foundation.NSArray arg_inKeys) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSArray, Quartz.IKFilterUIView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProvideViewForUIConfigurationExcludedKeys.Value, Native.Library, "provideViewForUIConfiguration:excludedKeys:"u8), arg_inUIConfiguration, arg_inKeys);
+            new Quartz.IKFilterUIView(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProvideViewForUIConfigurationExcludedKeys.Value, Native.Library, "provideViewForUIConfiguration:excludedKeys:"u8), arg_inUIConfiguration.Handle, arg_inKeys.Handle));
     }
     public readonly partial struct IKFilterBrowserPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1019,25 +1019,25 @@ public static unsafe partial class Quartz
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_FilterBrowserPanelWithStyleMask { internal static nint Value; }
         public static ObjCRuntime.ObjCObject FilterBrowserPanelWithStyleMask(uint arg_styleMask) =>
-            ((delegate* unmanaged<nint, nint, uint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterBrowserPanelWithStyleMask.Value, Native.Library, "filterBrowserPanelWithStyleMask:"u8), arg_styleMask);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterBrowserPanelWithStyleMask.Value, Native.Library, "filterBrowserPanelWithStyleMask:"u8), arg_styleMask));
         private static class Cache_FilterName { internal static nint Value; }
         public Foundation.NSString FilterName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterName.Value, Native.Library, "filterName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterName.Value, Native.Library, "filterName"u8)));
         private static class Cache_BeginWithOptionsModelessDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public void BeginWithOptionsModelessDelegateDidEndSelectorContextInfo(Foundation.NSDictionary arg_inOptions, ObjCRuntime.ObjCObject arg_modelessDelegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginWithOptionsModelessDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginWithOptions:modelessDelegate:didEndSelector:contextInfo:"u8), arg_inOptions, arg_modelessDelegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginWithOptionsModelessDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginWithOptions:modelessDelegate:didEndSelector:contextInfo:"u8), arg_inOptions.Handle, arg_modelessDelegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_BeginSheetWithOptionsModalForWindowModalDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public void BeginSheetWithOptionsModalForWindowModalDelegateDidEndSelectorContextInfo(Foundation.NSDictionary arg_inOptions, AppKit.NSWindow arg_docWindow, ObjCRuntime.ObjCObject arg_modalDelegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetWithOptionsModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetWithOptions:modalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_inOptions, arg_docWindow, arg_modalDelegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetWithOptionsModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetWithOptions:modalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_inOptions.Handle, arg_docWindow.Handle, arg_modalDelegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_RunModalWithOptions { internal static nint Value; }
         public int RunModalWithOptions(Foundation.NSDictionary arg_inOptions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalWithOptions.Value, Native.Library, "runModalWithOptions:"u8), arg_inOptions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_RunModalWithOptions.Value, Native.Library, "runModalWithOptions:"u8), arg_inOptions.Handle);
         private static class Cache_FilterBrowserViewWithOptions { internal static nint Value; }
         public Quartz.IKFilterBrowserView FilterBrowserViewWithOptions(Foundation.NSDictionary arg_inOptions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Quartz.IKFilterBrowserView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterBrowserViewWithOptions.Value, Native.Library, "filterBrowserViewWithOptions:"u8), arg_inOptions);
+            new Quartz.IKFilterBrowserView(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterBrowserViewWithOptions.Value, Native.Library, "filterBrowserViewWithOptions:"u8), arg_inOptions.Handle));
         private static class Cache_Finish { internal static nint Value; }
         public void Finish(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Finish.Value, Native.Library, "finish:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Finish.Value, Native.Library, "finish:"u8), arg_sender.Handle);
     }
     public readonly partial struct IKFilterBrowserView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1048,10 +1048,10 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SetPreviewState { internal static nint Value; }
         public void SetPreviewState(bool arg_inState) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreviewState.Value, Native.Library, "setPreviewState:"u8), arg_inState);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreviewState.Value, Native.Library, "setPreviewState:"u8), arg_inState);
         private static class Cache_FilterName { internal static nint Value; }
         public Foundation.NSString FilterName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterName.Value, Native.Library, "filterName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterName.Value, Native.Library, "filterName"u8)));
     }
     public readonly partial struct IKSlideshowDataSourceProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1061,35 +1061,35 @@ public static unsafe partial class Quartz
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKSlideshowDataSource"u8);
         private static class Cache_NumberOfSlideshowItems { internal static nint Value; }
         public nuint NumberOfSlideshowItems() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfSlideshowItems.Value, Native.Library, "numberOfSlideshowItems"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfSlideshowItems.Value, Native.Library, "numberOfSlideshowItems"u8));
         private static class Cache_SlideshowItemAtIndex { internal static nint Value; }
         public ObjCRuntime.ObjCObject SlideshowItemAtIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlideshowItemAtIndex.Value, Native.Library, "slideshowItemAtIndex:"u8), arg_index);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_SlideshowItemAtIndex.Value, Native.Library, "slideshowItemAtIndex:"u8), arg_index));
         private static class Cache_NameOfSlideshowItemAtIndex { internal static nint Value; }
         public bool CanInvoke_NameOfSlideshowItemAtIndex() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_NameOfSlideshowItemAtIndex.Value, Native.Library, "nameOfSlideshowItemAtIndex:"u8)));
         public Foundation.NSString NameOfSlideshowItemAtIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NameOfSlideshowItemAtIndex.Value, Native.Library, "nameOfSlideshowItemAtIndex:"u8), arg_index);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_NameOfSlideshowItemAtIndex.Value, Native.Library, "nameOfSlideshowItemAtIndex:"u8), arg_index));
         private static class Cache_CanExportSlideshowItemAtIndexToApplication { internal static nint Value; }
         public bool CanInvoke_CanExportSlideshowItemAtIndexToApplication() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CanExportSlideshowItemAtIndexToApplication.Value, Native.Library, "canExportSlideshowItemAtIndex:toApplication:"u8)));
         public bool CanExportSlideshowItemAtIndexToApplication(nuint arg_index, Foundation.NSString arg_applicationBundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanExportSlideshowItemAtIndexToApplication.Value, Native.Library, "canExportSlideshowItemAtIndex:toApplication:"u8), arg_index, arg_applicationBundleIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanExportSlideshowItemAtIndexToApplication.Value, Native.Library, "canExportSlideshowItemAtIndex:toApplication:"u8), arg_index, arg_applicationBundleIdentifier.Handle);
         private static class Cache_SlideshowWillStart { internal static nint Value; }
         public bool CanInvoke_SlideshowWillStart() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SlideshowWillStart.Value, Native.Library, "slideshowWillStart"u8)));
         public void SlideshowWillStart() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlideshowWillStart.Value, Native.Library, "slideshowWillStart"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SlideshowWillStart.Value, Native.Library, "slideshowWillStart"u8));
         private static class Cache_SlideshowDidStop { internal static nint Value; }
         public bool CanInvoke_SlideshowDidStop() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SlideshowDidStop.Value, Native.Library, "slideshowDidStop"u8)));
         public void SlideshowDidStop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlideshowDidStop.Value, Native.Library, "slideshowDidStop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SlideshowDidStop.Value, Native.Library, "slideshowDidStop"u8));
         private static class Cache_SlideshowDidChangeCurrentIndex { internal static nint Value; }
         public bool CanInvoke_SlideshowDidChangeCurrentIndex() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SlideshowDidChangeCurrentIndex.Value, Native.Library, "slideshowDidChangeCurrentIndex:"u8)));
         public void SlideshowDidChangeCurrentIndex(nuint arg_newIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlideshowDidChangeCurrentIndex.Value, Native.Library, "slideshowDidChangeCurrentIndex:"u8), arg_newIndex);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SlideshowDidChangeCurrentIndex.Value, Native.Library, "slideshowDidChangeCurrentIndex:"u8), arg_newIndex);
     }
     public readonly partial struct IKSlideshow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1100,34 +1100,34 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedSlideshow { internal static nint Value; }
         public static Quartz.IKSlideshow SharedSlideshow() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKSlideshow>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedSlideshow.Value, Native.Library, "sharedSlideshow"u8));
+            new Quartz.IKSlideshow(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedSlideshow.Value, Native.Library, "sharedSlideshow"u8)));
         private static class Cache_RunSlideshowWithDataSourceInModeOptions { internal static nint Value; }
         public void RunSlideshowWithDataSourceInModeOptions(Quartz.IKSlideshowDataSourceProtocol arg_dataSource, Foundation.NSString arg_slideshowMode, Foundation.NSDictionary arg_slideshowOptions) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKSlideshowDataSourceProtocol, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunSlideshowWithDataSourceInModeOptions.Value, Native.Library, "runSlideshowWithDataSource:inMode:options:"u8), arg_dataSource, arg_slideshowMode, arg_slideshowOptions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunSlideshowWithDataSourceInModeOptions.Value, Native.Library, "runSlideshowWithDataSource:inMode:options:"u8), arg_dataSource.Handle, arg_slideshowMode.Handle, arg_slideshowOptions.Handle);
         private static class Cache_StopSlideshow { internal static nint Value; }
         public void StopSlideshow(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopSlideshow.Value, Native.Library, "stopSlideshow:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopSlideshow.Value, Native.Library, "stopSlideshow:"u8), arg_sender.Handle);
         private static class Cache_ReloadData { internal static nint Value; }
         public void ReloadData() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadData.Value, Native.Library, "reloadData"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReloadData.Value, Native.Library, "reloadData"u8));
         private static class Cache_ReloadSlideshowItemAtIndex { internal static nint Value; }
         public void ReloadSlideshowItemAtIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadSlideshowItemAtIndex.Value, Native.Library, "reloadSlideshowItemAtIndex:"u8), arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_ReloadSlideshowItemAtIndex.Value, Native.Library, "reloadSlideshowItemAtIndex:"u8), arg_index);
         private static class Cache_IndexOfCurrentSlideshowItem { internal static nint Value; }
         public nuint IndexOfCurrentSlideshowItem() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IndexOfCurrentSlideshowItem.Value, Native.Library, "indexOfCurrentSlideshowItem"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_IndexOfCurrentSlideshowItem.Value, Native.Library, "indexOfCurrentSlideshowItem"u8));
         private static class Cache_CanExportToApplication { internal static nint Value; }
         public static bool CanExportToApplication(Foundation.NSString arg_applicationBundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanExportToApplication.Value, Native.Library, "canExportToApplication:"u8), arg_applicationBundleIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanExportToApplication.Value, Native.Library, "canExportToApplication:"u8), arg_applicationBundleIdentifier.Handle);
         private static class Cache_ExportSlideshowItemToApplication { internal static nint Value; }
         public static void ExportSlideshowItemToApplication(ObjCRuntime.ObjCObject arg_item, Foundation.NSString arg_applicationBundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExportSlideshowItemToApplication.Value, Native.Library, "exportSlideshowItem:toApplication:"u8), arg_item, arg_applicationBundleIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExportSlideshowItemToApplication.Value, Native.Library, "exportSlideshowItem:toApplication:"u8), arg_item.Handle, arg_applicationBundleIdentifier.Handle);
         private static class Cache_AutoPlayDelay { internal static nint Value; }
         public double AutoPlayDelay() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutoPlayDelay.Value, Native.Library, "autoPlayDelay"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AutoPlayDelay.Value, Native.Library, "autoPlayDelay"u8));
         private static class Cache_SetAutoPlayDelay { internal static nint Value; }
         public void SetAutoPlayDelay(double arg_autoPlayDelay) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoPlayDelay.Value, Native.Library, "setAutoPlayDelay:"u8), arg_autoPlayDelay);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoPlayDelay.Value, Native.Library, "setAutoPlayDelay:"u8), arg_autoPlayDelay);
     }
     public readonly partial struct IKSaveOptions(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1138,34 +1138,34 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithImagePropertiesImageUTType { internal static nint Value; }
         public IKSaveOptions InitWithImagePropertiesImageUTType(Foundation.NSDictionary arg_imageProperties, Foundation.NSString arg_imageUTType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSString, IKSaveOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithImagePropertiesImageUTType.Value, Native.Library, "initWithImageProperties:imageUTType:"u8), arg_imageProperties, arg_imageUTType);
+            new IKSaveOptions(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithImagePropertiesImageUTType.Value, Native.Library, "initWithImageProperties:imageUTType:"u8), arg_imageProperties.Handle, arg_imageUTType.Handle));
         private static class Cache_AddSaveOptionsAccessoryViewToSavePanel { internal static nint Value; }
         public void AddSaveOptionsAccessoryViewToSavePanel(AppKit.NSSavePanel arg_savePanel) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSSavePanel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSaveOptionsAccessoryViewToSavePanel.Value, Native.Library, "addSaveOptionsAccessoryViewToSavePanel:"u8), arg_savePanel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSaveOptionsAccessoryViewToSavePanel.Value, Native.Library, "addSaveOptionsAccessoryViewToSavePanel:"u8), arg_savePanel.Handle);
         private static class Cache_AddSaveOptionsToView { internal static nint Value; }
         public void AddSaveOptionsToView(AppKit.NSView arg_view) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSaveOptionsToView.Value, Native.Library, "addSaveOptionsToView:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSaveOptionsToView.Value, Native.Library, "addSaveOptionsToView:"u8), arg_view.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_ImageProperties { internal static nint Value; }
         public Foundation.NSDictionary ImageProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8)));
         private static class Cache_ImageUTType { internal static nint Value; }
         public Foundation.NSString ImageUTType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageUTType.Value, Native.Library, "imageUTType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageUTType.Value, Native.Library, "imageUTType"u8)));
         private static class Cache_UserSelection { internal static nint Value; }
         public Foundation.NSDictionary UserSelection() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserSelection.Value, Native.Library, "userSelection"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserSelection.Value, Native.Library, "userSelection"u8)));
         private static class Cache_RememberLastSetting { internal static nint Value; }
         public bool RememberLastSetting() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RememberLastSetting.Value, Native.Library, "rememberLastSetting"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RememberLastSetting.Value, Native.Library, "rememberLastSetting"u8));
         private static class Cache_SetRememberLastSetting { internal static nint Value; }
         public void SetRememberLastSetting(bool arg_rememberLastSetting) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRememberLastSetting.Value, Native.Library, "setRememberLastSetting:"u8), arg_rememberLastSetting);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRememberLastSetting.Value, Native.Library, "setRememberLastSetting:"u8), arg_rememberLastSetting);
     }
     public readonly partial struct IKImageView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1176,157 +1176,157 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SetImageImageProperties { internal static nint Value; }
         public void SetImageImageProperties(void* arg_image, Foundation.NSDictionary arg_metaData) =>
-            ((delegate* unmanaged<nint, nint, void*, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImageImageProperties.Value, Native.Library, "setImage:imageProperties:"u8), arg_image, arg_metaData);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageImageProperties.Value, Native.Library, "setImage:imageProperties:"u8), arg_image, arg_metaData.Handle);
         private static class Cache_SetImageWithURL { internal static nint Value; }
         public void SetImageWithURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImageWithURL.Value, Native.Library, "setImageWithURL:"u8), arg_url);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageWithURL.Value, Native.Library, "setImageWithURL:"u8), arg_url.Handle);
         private static class Cache_Image { internal static nint Value; }
         public void* Image() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
         private static class Cache_ImageSize { internal static nint Value; }
         public CoreFoundation.CGSize ImageSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageSize.Value, Native.Library, "imageSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_ImageSize.Value, Native.Library, "imageSize"u8));
         private static class Cache_ImageProperties { internal static nint Value; }
         public Foundation.NSDictionary ImageProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8)));
         private static class Cache_SetRotationAngleCenterPoint { internal static nint Value; }
         public void SetRotationAngleCenterPoint(double arg_rotationAngle, CoreFoundation.CGPoint arg_centerPoint) =>
-            ((delegate* unmanaged<nint, nint, double, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRotationAngleCenterPoint.Value, Native.Library, "setRotationAngle:centerPoint:"u8), arg_rotationAngle, arg_centerPoint);
+            PommeFrameworksDispatch.msg_nint_nint_double_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRotationAngleCenterPoint.Value, Native.Library, "setRotationAngle:centerPoint:"u8), arg_rotationAngle, arg_centerPoint);
         private static class Cache_RotateImageLeft { internal static nint Value; }
         public void RotateImageLeft(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotateImageLeft.Value, Native.Library, "rotateImageLeft:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RotateImageLeft.Value, Native.Library, "rotateImageLeft:"u8), arg_sender.Handle);
         private static class Cache_RotateImageRight { internal static nint Value; }
         public void RotateImageRight(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotateImageRight.Value, Native.Library, "rotateImageRight:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RotateImageRight.Value, Native.Library, "rotateImageRight:"u8), arg_sender.Handle);
         private static class Cache_SetImageZoomFactorCenterPoint { internal static nint Value; }
         public void SetImageZoomFactorCenterPoint(double arg_zoomFactor, CoreFoundation.CGPoint arg_centerPoint) =>
-            ((delegate* unmanaged<nint, nint, double, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImageZoomFactorCenterPoint.Value, Native.Library, "setImageZoomFactor:centerPoint:"u8), arg_zoomFactor, arg_centerPoint);
+            PommeFrameworksDispatch.msg_nint_nint_double_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageZoomFactorCenterPoint.Value, Native.Library, "setImageZoomFactor:centerPoint:"u8), arg_zoomFactor, arg_centerPoint);
         private static class Cache_ZoomImageToRect { internal static nint Value; }
         public void ZoomImageToRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomImageToRect.Value, Native.Library, "zoomImageToRect:"u8), arg_rect);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_ZoomImageToRect.Value, Native.Library, "zoomImageToRect:"u8), arg_rect);
         private static class Cache_ZoomImageToFit { internal static nint Value; }
         public void ZoomImageToFit(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomImageToFit.Value, Native.Library, "zoomImageToFit:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ZoomImageToFit.Value, Native.Library, "zoomImageToFit:"u8), arg_sender.Handle);
         private static class Cache_ZoomImageToActualSize { internal static nint Value; }
         public void ZoomImageToActualSize(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomImageToActualSize.Value, Native.Library, "zoomImageToActualSize:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ZoomImageToActualSize.Value, Native.Library, "zoomImageToActualSize:"u8), arg_sender.Handle);
         private static class Cache_ZoomIn { internal static nint Value; }
         public void ZoomIn(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomIn.Value, Native.Library, "zoomIn:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ZoomIn.Value, Native.Library, "zoomIn:"u8), arg_sender.Handle);
         private static class Cache_ZoomOut { internal static nint Value; }
         public void ZoomOut(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomOut.Value, Native.Library, "zoomOut:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ZoomOut.Value, Native.Library, "zoomOut:"u8), arg_sender.Handle);
         private static class Cache_FlipImageHorizontal { internal static nint Value; }
         public void FlipImageHorizontal(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FlipImageHorizontal.Value, Native.Library, "flipImageHorizontal:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FlipImageHorizontal.Value, Native.Library, "flipImageHorizontal:"u8), arg_sender.Handle);
         private static class Cache_FlipImageVertical { internal static nint Value; }
         public void FlipImageVertical(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FlipImageVertical.Value, Native.Library, "flipImageVertical:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FlipImageVertical.Value, Native.Library, "flipImageVertical:"u8), arg_sender.Handle);
         private static class Cache_Crop { internal static nint Value; }
         public void Crop(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Crop.Value, Native.Library, "crop:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Crop.Value, Native.Library, "crop:"u8), arg_sender.Handle);
         private static class Cache_SetOverlayForType { internal static nint Value; }
         public void SetOverlayForType(QuartzCore.CALayer arg_layer, Foundation.NSString arg_layerType) =>
-            ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOverlayForType.Value, Native.Library, "setOverlay:forType:"u8), arg_layer, arg_layerType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOverlayForType.Value, Native.Library, "setOverlay:forType:"u8), arg_layer.Handle, arg_layerType.Handle);
         private static class Cache_OverlayForType { internal static nint Value; }
         public QuartzCore.CALayer OverlayForType(Foundation.NSString arg_layerType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, QuartzCore.CALayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OverlayForType.Value, Native.Library, "overlayForType:"u8), arg_layerType);
+            new QuartzCore.CALayer(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OverlayForType.Value, Native.Library, "overlayForType:"u8), arg_layerType.Handle));
         private static class Cache_ScrollToPoint { internal static nint Value; }
         public void ScrollToPoint(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScrollToPoint.Value, Native.Library, "scrollToPoint:"u8), arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollToPoint.Value, Native.Library, "scrollToPoint:"u8), arg_point);
         private static class Cache_ScrollToRect { internal static nint Value; }
         public void ScrollToRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScrollToRect.Value, Native.Library, "scrollToRect:"u8), arg_rect);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollToRect.Value, Native.Library, "scrollToRect:"u8), arg_rect);
         private static class Cache_ConvertViewPointToImagePoint { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertViewPointToImagePoint(CoreFoundation.CGPoint arg_viewPoint) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertViewPointToImagePoint.Value, Native.Library, "convertViewPointToImagePoint:"u8), arg_viewPoint);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertViewPointToImagePoint.Value, Native.Library, "convertViewPointToImagePoint:"u8), arg_viewPoint);
         private static class Cache_ConvertViewRectToImageRect { internal static nint Value; }
         public CoreFoundation.CGRect ConvertViewRectToImageRect(CoreFoundation.CGRect arg_viewRect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertViewRectToImageRect.Value, Native.Library, "convertViewRectToImageRect:"u8), arg_viewRect);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ConvertViewRectToImageRect.Value, Native.Library, "convertViewRectToImageRect:"u8), arg_viewRect);
         private static class Cache_ConvertImagePointToViewPoint { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertImagePointToViewPoint(CoreFoundation.CGPoint arg_imagePoint) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertImagePointToViewPoint.Value, Native.Library, "convertImagePointToViewPoint:"u8), arg_imagePoint);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertImagePointToViewPoint.Value, Native.Library, "convertImagePointToViewPoint:"u8), arg_imagePoint);
         private static class Cache_ConvertImageRectToViewRect { internal static nint Value; }
         public CoreFoundation.CGRect ConvertImageRectToViewRect(CoreFoundation.CGRect arg_imageRect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertImageRectToViewRect.Value, Native.Library, "convertImageRectToViewRect:"u8), arg_imageRect);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ConvertImageRectToViewRect.Value, Native.Library, "convertImageRectToViewRect:"u8), arg_imageRect);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_ZoomFactor { internal static nint Value; }
         public double ZoomFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomFactor.Value, Native.Library, "zoomFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ZoomFactor.Value, Native.Library, "zoomFactor"u8));
         private static class Cache_SetZoomFactor { internal static nint Value; }
         public void SetZoomFactor(double arg_zoomFactor) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetZoomFactor.Value, Native.Library, "setZoomFactor:"u8), arg_zoomFactor);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetZoomFactor.Value, Native.Library, "setZoomFactor:"u8), arg_zoomFactor);
         private static class Cache_RotationAngle { internal static nint Value; }
         public double RotationAngle() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotationAngle.Value, Native.Library, "rotationAngle"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RotationAngle.Value, Native.Library, "rotationAngle"u8));
         private static class Cache_SetRotationAngle { internal static nint Value; }
         public void SetRotationAngle(double arg_rotationAngle) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRotationAngle.Value, Native.Library, "setRotationAngle:"u8), arg_rotationAngle);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRotationAngle.Value, Native.Library, "setRotationAngle:"u8), arg_rotationAngle);
         private static class Cache_CurrentToolMode { internal static nint Value; }
         public Foundation.NSString CurrentToolMode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentToolMode.Value, Native.Library, "currentToolMode"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentToolMode.Value, Native.Library, "currentToolMode"u8)));
         private static class Cache_SetCurrentToolMode { internal static nint Value; }
         public void SetCurrentToolMode(Foundation.NSString arg_currentToolMode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentToolMode.Value, Native.Library, "setCurrentToolMode:"u8), arg_currentToolMode);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentToolMode.Value, Native.Library, "setCurrentToolMode:"u8), arg_currentToolMode.Handle);
         private static class Cache_Autoresizes { internal static nint Value; }
         public bool Autoresizes() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Autoresizes.Value, Native.Library, "autoresizes"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Autoresizes.Value, Native.Library, "autoresizes"u8));
         private static class Cache_SetAutoresizes { internal static nint Value; }
         public void SetAutoresizes(bool arg_autoresizes) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoresizes.Value, Native.Library, "setAutoresizes:"u8), arg_autoresizes);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoresizes.Value, Native.Library, "setAutoresizes:"u8), arg_autoresizes);
         private static class Cache_HasHorizontalScroller { internal static nint Value; }
         public bool HasHorizontalScroller() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasHorizontalScroller.Value, Native.Library, "hasHorizontalScroller"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasHorizontalScroller.Value, Native.Library, "hasHorizontalScroller"u8));
         private static class Cache_SetHasHorizontalScroller { internal static nint Value; }
         public void SetHasHorizontalScroller(bool arg_hasHorizontalScroller) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHasHorizontalScroller.Value, Native.Library, "setHasHorizontalScroller:"u8), arg_hasHorizontalScroller);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHasHorizontalScroller.Value, Native.Library, "setHasHorizontalScroller:"u8), arg_hasHorizontalScroller);
         private static class Cache_HasVerticalScroller { internal static nint Value; }
         public bool HasVerticalScroller() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasVerticalScroller.Value, Native.Library, "hasVerticalScroller"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasVerticalScroller.Value, Native.Library, "hasVerticalScroller"u8));
         private static class Cache_SetHasVerticalScroller { internal static nint Value; }
         public void SetHasVerticalScroller(bool arg_hasVerticalScroller) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHasVerticalScroller.Value, Native.Library, "setHasVerticalScroller:"u8), arg_hasVerticalScroller);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHasVerticalScroller.Value, Native.Library, "setHasVerticalScroller:"u8), arg_hasVerticalScroller);
         private static class Cache_AutohidesScrollers { internal static nint Value; }
         public bool AutohidesScrollers() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutohidesScrollers.Value, Native.Library, "autohidesScrollers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AutohidesScrollers.Value, Native.Library, "autohidesScrollers"u8));
         private static class Cache_SetAutohidesScrollers { internal static nint Value; }
         public void SetAutohidesScrollers(bool arg_autohidesScrollers) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutohidesScrollers.Value, Native.Library, "setAutohidesScrollers:"u8), arg_autohidesScrollers);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutohidesScrollers.Value, Native.Library, "setAutohidesScrollers:"u8), arg_autohidesScrollers);
         private static class Cache_SupportsDragAndDrop { internal static nint Value; }
         public bool SupportsDragAndDrop() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsDragAndDrop.Value, Native.Library, "supportsDragAndDrop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsDragAndDrop.Value, Native.Library, "supportsDragAndDrop"u8));
         private static class Cache_SetSupportsDragAndDrop { internal static nint Value; }
         public void SetSupportsDragAndDrop(bool arg_supportsDragAndDrop) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsDragAndDrop.Value, Native.Library, "setSupportsDragAndDrop:"u8), arg_supportsDragAndDrop);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsDragAndDrop.Value, Native.Library, "setSupportsDragAndDrop:"u8), arg_supportsDragAndDrop);
         private static class Cache_Editable { internal static nint Value; }
         public bool Editable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Editable.Value, Native.Library, "editable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Editable.Value, Native.Library, "editable"u8));
         private static class Cache_SetEditable { internal static nint Value; }
         public void SetEditable(bool arg_editable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEditable.Value, Native.Library, "setEditable:"u8), arg_editable);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEditable.Value, Native.Library, "setEditable:"u8), arg_editable);
         private static class Cache_DoubleClickOpensImageEditPanel { internal static nint Value; }
         public bool DoubleClickOpensImageEditPanel() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DoubleClickOpensImageEditPanel.Value, Native.Library, "doubleClickOpensImageEditPanel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DoubleClickOpensImageEditPanel.Value, Native.Library, "doubleClickOpensImageEditPanel"u8));
         private static class Cache_SetDoubleClickOpensImageEditPanel { internal static nint Value; }
         public void SetDoubleClickOpensImageEditPanel(bool arg_doubleClickOpensImageEditPanel) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDoubleClickOpensImageEditPanel.Value, Native.Library, "setDoubleClickOpensImageEditPanel:"u8), arg_doubleClickOpensImageEditPanel);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDoubleClickOpensImageEditPanel.Value, Native.Library, "setDoubleClickOpensImageEditPanel:"u8), arg_doubleClickOpensImageEditPanel);
         private static class Cache_ImageCorrection { internal static nint Value; }
         public CoreImage.CIFilter ImageCorrection() =>
-            ((delegate* unmanaged<nint, nint, CoreImage.CIFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageCorrection.Value, Native.Library, "imageCorrection"u8));
+            new CoreImage.CIFilter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageCorrection.Value, Native.Library, "imageCorrection"u8)));
         private static class Cache_SetImageCorrection { internal static nint Value; }
         public void SetImageCorrection(CoreImage.CIFilter arg_imageCorrection) =>
-            ((delegate* unmanaged<nint, nint, CoreImage.CIFilter, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImageCorrection.Value, Native.Library, "setImageCorrection:"u8), arg_imageCorrection);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageCorrection.Value, Native.Library, "setImageCorrection:"u8), arg_imageCorrection.Handle);
         private static class Cache_BackgroundColor { internal static nint Value; }
         public AppKit.NSColor BackgroundColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8)));
         private static class Cache_SetBackgroundColor { internal static nint Value; }
         public void SetBackgroundColor(AppKit.NSColor arg_backgroundColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), arg_backgroundColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), arg_backgroundColor.Handle);
     }
     public readonly partial struct IKImageEditPanelDataSourceProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1336,35 +1336,35 @@ public static unsafe partial class Quartz
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKImageEditPanelDataSource"u8);
         private static class Cache_SetImageImageProperties { internal static nint Value; }
         public void SetImageImageProperties(void* arg_image, Foundation.NSDictionary arg_metaData) =>
-            ((delegate* unmanaged<nint, nint, void*, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImageImageProperties.Value, Native.Library, "setImage:imageProperties:"u8), arg_image, arg_metaData);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageImageProperties.Value, Native.Library, "setImage:imageProperties:"u8), arg_image, arg_metaData.Handle);
         private static class Cache_ThumbnailWithMaximumSize { internal static nint Value; }
         public bool CanInvoke_ThumbnailWithMaximumSize() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ThumbnailWithMaximumSize.Value, Native.Library, "thumbnailWithMaximumSize:"u8)));
         public void* ThumbnailWithMaximumSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailWithMaximumSize.Value, Native.Library, "thumbnailWithMaximumSize:"u8), arg_size);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailWithMaximumSize.Value, Native.Library, "thumbnailWithMaximumSize:"u8), arg_size);
         private static class Cache_Image { internal static nint Value; }
         public void* Image() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
         private static class Cache_ImageProperties { internal static nint Value; }
         public bool CanInvoke_ImageProperties() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8)));
         public Foundation.NSDictionary ImageProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8)));
         private static class Cache_HasAdjustMode { internal static nint Value; }
         public bool CanInvoke_HasAdjustMode() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HasAdjustMode.Value, Native.Library, "hasAdjustMode"u8)));
         public bool HasAdjustMode() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasAdjustMode.Value, Native.Library, "hasAdjustMode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasAdjustMode.Value, Native.Library, "hasAdjustMode"u8));
         private static class Cache_HasEffectsMode { internal static nint Value; }
         public bool CanInvoke_HasEffectsMode() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HasEffectsMode.Value, Native.Library, "hasEffectsMode"u8)));
         public bool HasEffectsMode() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasEffectsMode.Value, Native.Library, "hasEffectsMode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasEffectsMode.Value, Native.Library, "hasEffectsMode"u8));
         private static class Cache_HasDetailsMode { internal static nint Value; }
         public bool CanInvoke_HasDetailsMode() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HasDetailsMode.Value, Native.Library, "hasDetailsMode"u8)));
         public bool HasDetailsMode() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasDetailsMode.Value, Native.Library, "hasDetailsMode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasDetailsMode.Value, Native.Library, "hasDetailsMode"u8));
     }
     public readonly partial struct IKImageEditPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1375,19 +1375,19 @@ public static unsafe partial class Quartz
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedImageEditPanel { internal static nint Value; }
         public static Quartz.IKImageEditPanel SharedImageEditPanel() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageEditPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedImageEditPanel.Value, Native.Library, "sharedImageEditPanel"u8));
+            new Quartz.IKImageEditPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedImageEditPanel.Value, Native.Library, "sharedImageEditPanel"u8)));
         private static class Cache_ReloadData { internal static nint Value; }
         public void ReloadData() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadData.Value, Native.Library, "reloadData"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReloadData.Value, Native.Library, "reloadData"u8));
         private static class Cache_DataSource { internal static nint Value; }
         public Quartz.IKImageEditPanelDataSourceProtocol DataSource() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageEditPanelDataSourceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataSource.Value, Native.Library, "dataSource"u8));
+            new Quartz.IKImageEditPanelDataSourceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataSource.Value, Native.Library, "dataSource"u8)));
         private static class Cache_SetDataSource { internal static nint Value; }
         public void SetDataSource(Quartz.IKImageEditPanelDataSourceProtocol arg_dataSource) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageEditPanelDataSourceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDataSource.Value, Native.Library, "setDataSource:"u8), arg_dataSource);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDataSource.Value, Native.Library, "setDataSource:"u8), arg_dataSource.Handle);
         private static class Cache_FilterArray { internal static nint Value; }
         public Foundation.NSArray FilterArray() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterArray.Value, Native.Library, "filterArray"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterArray.Value, Native.Library, "filterArray"u8)));
     }
     public readonly partial struct IKDeviceBrowserViewDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1397,12 +1397,12 @@ public static unsafe partial class Quartz
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKDeviceBrowserViewDelegate"u8);
         private static class Cache_DeviceBrowserViewSelectionDidChange { internal static nint Value; }
         public void DeviceBrowserViewSelectionDidChange(Quartz.IKDeviceBrowserView arg_deviceBrowserView, ImageCaptureCore.ICDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserView, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserViewSelectionDidChange.Value, Native.Library, "deviceBrowserView:selectionDidChange:"u8), arg_deviceBrowserView, arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserViewSelectionDidChange.Value, Native.Library, "deviceBrowserView:selectionDidChange:"u8), arg_deviceBrowserView.Handle, arg_device.Handle);
         private static class Cache_DeviceBrowserViewDidEncounterError { internal static nint Value; }
         public bool CanInvoke_DeviceBrowserViewDidEncounterError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceBrowserViewDidEncounterError.Value, Native.Library, "deviceBrowserView:didEncounterError:"u8)));
         public void DeviceBrowserViewDidEncounterError(Quartz.IKDeviceBrowserView arg_deviceBrowserView, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserViewDidEncounterError.Value, Native.Library, "deviceBrowserView:didEncounterError:"u8), arg_deviceBrowserView, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserViewDidEncounterError.Value, Native.Library, "deviceBrowserView:didEncounterError:"u8), arg_deviceBrowserView.Handle, arg_error.Handle);
     }
     public readonly partial struct IKDeviceBrowserView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1413,43 +1413,43 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public Quartz.IKDeviceBrowserViewDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserViewDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Quartz.IKDeviceBrowserViewDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Quartz.IKDeviceBrowserViewDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserViewDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_DisplaysLocalCameras { internal static nint Value; }
         public bool DisplaysLocalCameras() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplaysLocalCameras.Value, Native.Library, "displaysLocalCameras"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaysLocalCameras.Value, Native.Library, "displaysLocalCameras"u8));
         private static class Cache_SetDisplaysLocalCameras { internal static nint Value; }
         public void SetDisplaysLocalCameras(bool arg_displaysLocalCameras) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysLocalCameras.Value, Native.Library, "setDisplaysLocalCameras:"u8), arg_displaysLocalCameras);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysLocalCameras.Value, Native.Library, "setDisplaysLocalCameras:"u8), arg_displaysLocalCameras);
         private static class Cache_DisplaysNetworkCameras { internal static nint Value; }
         public bool DisplaysNetworkCameras() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplaysNetworkCameras.Value, Native.Library, "displaysNetworkCameras"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaysNetworkCameras.Value, Native.Library, "displaysNetworkCameras"u8));
         private static class Cache_SetDisplaysNetworkCameras { internal static nint Value; }
         public void SetDisplaysNetworkCameras(bool arg_displaysNetworkCameras) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysNetworkCameras.Value, Native.Library, "setDisplaysNetworkCameras:"u8), arg_displaysNetworkCameras);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysNetworkCameras.Value, Native.Library, "setDisplaysNetworkCameras:"u8), arg_displaysNetworkCameras);
         private static class Cache_DisplaysLocalScanners { internal static nint Value; }
         public bool DisplaysLocalScanners() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplaysLocalScanners.Value, Native.Library, "displaysLocalScanners"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaysLocalScanners.Value, Native.Library, "displaysLocalScanners"u8));
         private static class Cache_SetDisplaysLocalScanners { internal static nint Value; }
         public void SetDisplaysLocalScanners(bool arg_displaysLocalScanners) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysLocalScanners.Value, Native.Library, "setDisplaysLocalScanners:"u8), arg_displaysLocalScanners);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysLocalScanners.Value, Native.Library, "setDisplaysLocalScanners:"u8), arg_displaysLocalScanners);
         private static class Cache_DisplaysNetworkScanners { internal static nint Value; }
         public bool DisplaysNetworkScanners() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplaysNetworkScanners.Value, Native.Library, "displaysNetworkScanners"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaysNetworkScanners.Value, Native.Library, "displaysNetworkScanners"u8));
         private static class Cache_SetDisplaysNetworkScanners { internal static nint Value; }
         public void SetDisplaysNetworkScanners(bool arg_displaysNetworkScanners) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysNetworkScanners.Value, Native.Library, "setDisplaysNetworkScanners:"u8), arg_displaysNetworkScanners);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysNetworkScanners.Value, Native.Library, "setDisplaysNetworkScanners:"u8), arg_displaysNetworkScanners);
         private static class Cache_Mode { internal static nint Value; }
         public Quartz.IKDeviceBrowserViewDisplayMode Mode() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserViewDisplayMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
+            (Quartz.IKDeviceBrowserViewDisplayMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
         private static class Cache_SetMode { internal static nint Value; }
         public void SetMode(Quartz.IKDeviceBrowserViewDisplayMode arg_mode) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserViewDisplayMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), arg_mode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), (long)arg_mode);
         private static class Cache_SelectedDevice { internal static nint Value; }
         public ImageCaptureCore.ICDevice SelectedDevice() =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedDevice.Value, Native.Library, "selectedDevice"u8));
+            new ImageCaptureCore.ICDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectedDevice.Value, Native.Library, "selectedDevice"u8)));
     }
     public readonly partial struct IKCameraDeviceViewDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1461,17 +1461,17 @@ public static unsafe partial class Quartz
         public bool CanInvoke_CameraDeviceViewSelectionDidChange() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceViewSelectionDidChange.Value, Native.Library, "cameraDeviceViewSelectionDidChange:"u8)));
         public void CameraDeviceViewSelectionDidChange(Quartz.IKCameraDeviceView arg_cameraDeviceView) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewSelectionDidChange.Value, Native.Library, "cameraDeviceViewSelectionDidChange:"u8), arg_cameraDeviceView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewSelectionDidChange.Value, Native.Library, "cameraDeviceViewSelectionDidChange:"u8), arg_cameraDeviceView.Handle);
         private static class Cache_CameraDeviceViewDidDownloadFileLocationFileDataError { internal static nint Value; }
         public bool CanInvoke_CameraDeviceViewDidDownloadFileLocationFileDataError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidDownloadFileLocationFileDataError.Value, Native.Library, "cameraDeviceView:didDownloadFile:location:fileData:error:"u8)));
         public void CameraDeviceViewDidDownloadFileLocationFileDataError(Quartz.IKCameraDeviceView arg_cameraDeviceView, ImageCaptureCore.ICCameraFile arg_file, Foundation.NSURL arg_url, Foundation.NSData arg_data, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceView, ImageCaptureCore.ICCameraFile, Foundation.NSURL, Foundation.NSData, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidDownloadFileLocationFileDataError.Value, Native.Library, "cameraDeviceView:didDownloadFile:location:fileData:error:"u8), arg_cameraDeviceView, arg_file, arg_url, arg_data, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidDownloadFileLocationFileDataError.Value, Native.Library, "cameraDeviceView:didDownloadFile:location:fileData:error:"u8), arg_cameraDeviceView.Handle, arg_file.Handle, arg_url.Handle, arg_data.Handle, arg_error.Handle);
         private static class Cache_CameraDeviceViewDidEncounterError { internal static nint Value; }
         public bool CanInvoke_CameraDeviceViewDidEncounterError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidEncounterError.Value, Native.Library, "cameraDeviceView:didEncounterError:"u8)));
         public void CameraDeviceViewDidEncounterError(Quartz.IKCameraDeviceView arg_cameraDeviceView, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidEncounterError.Value, Native.Library, "cameraDeviceView:didEncounterError:"u8), arg_cameraDeviceView, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidEncounterError.Value, Native.Library, "cameraDeviceView:didEncounterError:"u8), arg_cameraDeviceView.Handle, arg_error.Handle);
     }
     public readonly partial struct IKCameraDeviceView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1482,133 +1482,133 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SelectedIndexes { internal static nint Value; }
         public Foundation.NSIndexSet SelectedIndexes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedIndexes.Value, Native.Library, "selectedIndexes"u8));
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectedIndexes.Value, Native.Library, "selectedIndexes"u8)));
         private static class Cache_SelectIndexesByExtendingSelection { internal static nint Value; }
         public void SelectIndexesByExtendingSelection(Foundation.NSIndexSet arg_indexes, bool arg_extend) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectIndexesByExtendingSelection.Value, Native.Library, "selectIndexes:byExtendingSelection:"u8), arg_indexes, arg_extend);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SelectIndexesByExtendingSelection.Value, Native.Library, "selectIndexes:byExtendingSelection:"u8), arg_indexes.Handle, arg_extend);
         private static class Cache_RotateLeft { internal static nint Value; }
         public void RotateLeft(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotateLeft.Value, Native.Library, "rotateLeft:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RotateLeft.Value, Native.Library, "rotateLeft:"u8), arg_sender.Handle);
         private static class Cache_RotateRight { internal static nint Value; }
         public void RotateRight(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotateRight.Value, Native.Library, "rotateRight:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RotateRight.Value, Native.Library, "rotateRight:"u8), arg_sender.Handle);
         private static class Cache_DeleteSelectedItems { internal static nint Value; }
         public void DeleteSelectedItems(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteSelectedItems.Value, Native.Library, "deleteSelectedItems:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteSelectedItems.Value, Native.Library, "deleteSelectedItems:"u8), arg_sender.Handle);
         private static class Cache_DownloadSelectedItems { internal static nint Value; }
         public void DownloadSelectedItems(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadSelectedItems.Value, Native.Library, "downloadSelectedItems:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DownloadSelectedItems.Value, Native.Library, "downloadSelectedItems:"u8), arg_sender.Handle);
         private static class Cache_DownloadAllItems { internal static nint Value; }
         public void DownloadAllItems(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadAllItems.Value, Native.Library, "downloadAllItems:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DownloadAllItems.Value, Native.Library, "downloadAllItems:"u8), arg_sender.Handle);
         private static class Cache_SetCustomIconSizeSlider { internal static nint Value; }
         public void SetCustomIconSizeSlider(AppKit.NSSlider arg_slider) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSSlider, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomIconSizeSlider.Value, Native.Library, "setCustomIconSizeSlider:"u8), arg_slider);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCustomIconSizeSlider.Value, Native.Library, "setCustomIconSizeSlider:"u8), arg_slider.Handle);
         private static class Cache_SetCustomModeControl { internal static nint Value; }
         public void SetCustomModeControl(AppKit.NSSegmentedControl arg_control) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSSegmentedControl, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomModeControl.Value, Native.Library, "setCustomModeControl:"u8), arg_control);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCustomModeControl.Value, Native.Library, "setCustomModeControl:"u8), arg_control.Handle);
         private static class Cache_SetCustomActionControl { internal static nint Value; }
         public void SetCustomActionControl(AppKit.NSSegmentedControl arg_control) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSSegmentedControl, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomActionControl.Value, Native.Library, "setCustomActionControl:"u8), arg_control);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCustomActionControl.Value, Native.Library, "setCustomActionControl:"u8), arg_control.Handle);
         private static class Cache_SetCustomRotateControl { internal static nint Value; }
         public void SetCustomRotateControl(AppKit.NSSegmentedControl arg_control) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSSegmentedControl, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomRotateControl.Value, Native.Library, "setCustomRotateControl:"u8), arg_control);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCustomRotateControl.Value, Native.Library, "setCustomRotateControl:"u8), arg_control.Handle);
         private static class Cache_SetCustomDeleteControl { internal static nint Value; }
         public void SetCustomDeleteControl(AppKit.NSSegmentedControl arg_control) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSSegmentedControl, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomDeleteControl.Value, Native.Library, "setCustomDeleteControl:"u8), arg_control);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCustomDeleteControl.Value, Native.Library, "setCustomDeleteControl:"u8), arg_control.Handle);
         private static class Cache_SetShowStatusInfoAsWindowSubtitle { internal static nint Value; }
         public void SetShowStatusInfoAsWindowSubtitle(bool arg_value) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowStatusInfoAsWindowSubtitle.Value, Native.Library, "setShowStatusInfoAsWindowSubtitle:"u8), arg_value);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowStatusInfoAsWindowSubtitle.Value, Native.Library, "setShowStatusInfoAsWindowSubtitle:"u8), arg_value);
         private static class Cache_Delegate { internal static nint Value; }
         public Quartz.IKCameraDeviceViewDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceViewDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Quartz.IKCameraDeviceViewDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Quartz.IKCameraDeviceViewDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceViewDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_CameraDevice { internal static nint Value; }
         public ImageCaptureCore.ICCameraDevice CameraDevice() =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDevice.Value, Native.Library, "cameraDevice"u8));
+            new ImageCaptureCore.ICCameraDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CameraDevice.Value, Native.Library, "cameraDevice"u8)));
         private static class Cache_SetCameraDevice { internal static nint Value; }
         public void SetCameraDevice(ImageCaptureCore.ICCameraDevice arg_cameraDevice) =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraDevice.Value, Native.Library, "setCameraDevice:"u8), arg_cameraDevice);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCameraDevice.Value, Native.Library, "setCameraDevice:"u8), arg_cameraDevice.Handle);
         private static class Cache_Mode { internal static nint Value; }
         public Quartz.IKCameraDeviceViewDisplayMode Mode() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceViewDisplayMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
+            (Quartz.IKCameraDeviceViewDisplayMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
         private static class Cache_SetMode { internal static nint Value; }
         public void SetMode(Quartz.IKCameraDeviceViewDisplayMode arg_mode) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceViewDisplayMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), arg_mode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), (long)arg_mode);
         private static class Cache_HasDisplayModeTable { internal static nint Value; }
         public bool HasDisplayModeTable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasDisplayModeTable.Value, Native.Library, "hasDisplayModeTable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasDisplayModeTable.Value, Native.Library, "hasDisplayModeTable"u8));
         private static class Cache_SetHasDisplayModeTable { internal static nint Value; }
         public void SetHasDisplayModeTable(bool arg_hasDisplayModeTable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHasDisplayModeTable.Value, Native.Library, "setHasDisplayModeTable:"u8), arg_hasDisplayModeTable);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHasDisplayModeTable.Value, Native.Library, "setHasDisplayModeTable:"u8), arg_hasDisplayModeTable);
         private static class Cache_HasDisplayModeIcon { internal static nint Value; }
         public bool HasDisplayModeIcon() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasDisplayModeIcon.Value, Native.Library, "hasDisplayModeIcon"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasDisplayModeIcon.Value, Native.Library, "hasDisplayModeIcon"u8));
         private static class Cache_SetHasDisplayModeIcon { internal static nint Value; }
         public void SetHasDisplayModeIcon(bool arg_hasDisplayModeIcon) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHasDisplayModeIcon.Value, Native.Library, "setHasDisplayModeIcon:"u8), arg_hasDisplayModeIcon);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHasDisplayModeIcon.Value, Native.Library, "setHasDisplayModeIcon:"u8), arg_hasDisplayModeIcon);
         private static class Cache_DownloadAllControlLabel { internal static nint Value; }
         public Foundation.NSString DownloadAllControlLabel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadAllControlLabel.Value, Native.Library, "downloadAllControlLabel"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DownloadAllControlLabel.Value, Native.Library, "downloadAllControlLabel"u8)));
         private static class Cache_SetDownloadAllControlLabel { internal static nint Value; }
         public void SetDownloadAllControlLabel(Foundation.NSString arg_downloadAllControlLabel) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDownloadAllControlLabel.Value, Native.Library, "setDownloadAllControlLabel:"u8), arg_downloadAllControlLabel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDownloadAllControlLabel.Value, Native.Library, "setDownloadAllControlLabel:"u8), arg_downloadAllControlLabel.Handle);
         private static class Cache_DownloadSelectedControlLabel { internal static nint Value; }
         public Foundation.NSString DownloadSelectedControlLabel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadSelectedControlLabel.Value, Native.Library, "downloadSelectedControlLabel"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DownloadSelectedControlLabel.Value, Native.Library, "downloadSelectedControlLabel"u8)));
         private static class Cache_SetDownloadSelectedControlLabel { internal static nint Value; }
         public void SetDownloadSelectedControlLabel(Foundation.NSString arg_downloadSelectedControlLabel) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDownloadSelectedControlLabel.Value, Native.Library, "setDownloadSelectedControlLabel:"u8), arg_downloadSelectedControlLabel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDownloadSelectedControlLabel.Value, Native.Library, "setDownloadSelectedControlLabel:"u8), arg_downloadSelectedControlLabel.Handle);
         private static class Cache_IconSize { internal static nint Value; }
         public nuint IconSize() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IconSize.Value, Native.Library, "iconSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_IconSize.Value, Native.Library, "iconSize"u8));
         private static class Cache_SetIconSize { internal static nint Value; }
         public void SetIconSize(nuint arg_iconSize) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIconSize.Value, Native.Library, "setIconSize:"u8), arg_iconSize);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIconSize.Value, Native.Library, "setIconSize:"u8), arg_iconSize);
         private static class Cache_TransferMode { internal static nint Value; }
         public Quartz.IKCameraDeviceViewTransferMode TransferMode() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceViewTransferMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransferMode.Value, Native.Library, "transferMode"u8));
+            (Quartz.IKCameraDeviceViewTransferMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TransferMode.Value, Native.Library, "transferMode"u8));
         private static class Cache_SetTransferMode { internal static nint Value; }
         public void SetTransferMode(Quartz.IKCameraDeviceViewTransferMode arg_transferMode) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceViewTransferMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTransferMode.Value, Native.Library, "setTransferMode:"u8), arg_transferMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransferMode.Value, Native.Library, "setTransferMode:"u8), (long)arg_transferMode);
         private static class Cache_DisplaysDownloadsDirectoryControl { internal static nint Value; }
         public bool DisplaysDownloadsDirectoryControl() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplaysDownloadsDirectoryControl.Value, Native.Library, "displaysDownloadsDirectoryControl"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaysDownloadsDirectoryControl.Value, Native.Library, "displaysDownloadsDirectoryControl"u8));
         private static class Cache_SetDisplaysDownloadsDirectoryControl { internal static nint Value; }
         public void SetDisplaysDownloadsDirectoryControl(bool arg_displaysDownloadsDirectoryControl) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysDownloadsDirectoryControl.Value, Native.Library, "setDisplaysDownloadsDirectoryControl:"u8), arg_displaysDownloadsDirectoryControl);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysDownloadsDirectoryControl.Value, Native.Library, "setDisplaysDownloadsDirectoryControl:"u8), arg_displaysDownloadsDirectoryControl);
         private static class Cache_DownloadsDirectory { internal static nint Value; }
         public Foundation.NSURL DownloadsDirectory() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadsDirectory.Value, Native.Library, "downloadsDirectory"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DownloadsDirectory.Value, Native.Library, "downloadsDirectory"u8)));
         private static class Cache_SetDownloadsDirectory { internal static nint Value; }
         public void SetDownloadsDirectory(Foundation.NSURL arg_downloadsDirectory) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDownloadsDirectory.Value, Native.Library, "setDownloadsDirectory:"u8), arg_downloadsDirectory);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDownloadsDirectory.Value, Native.Library, "setDownloadsDirectory:"u8), arg_downloadsDirectory.Handle);
         private static class Cache_DisplaysPostProcessApplicationControl { internal static nint Value; }
         public bool DisplaysPostProcessApplicationControl() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplaysPostProcessApplicationControl.Value, Native.Library, "displaysPostProcessApplicationControl"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaysPostProcessApplicationControl.Value, Native.Library, "displaysPostProcessApplicationControl"u8));
         private static class Cache_SetDisplaysPostProcessApplicationControl { internal static nint Value; }
         public void SetDisplaysPostProcessApplicationControl(bool arg_displaysPostProcessApplicationControl) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysPostProcessApplicationControl.Value, Native.Library, "setDisplaysPostProcessApplicationControl:"u8), arg_displaysPostProcessApplicationControl);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysPostProcessApplicationControl.Value, Native.Library, "setDisplaysPostProcessApplicationControl:"u8), arg_displaysPostProcessApplicationControl);
         private static class Cache_PostProcessApplication { internal static nint Value; }
         public Foundation.NSURL PostProcessApplication() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PostProcessApplication.Value, Native.Library, "postProcessApplication"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PostProcessApplication.Value, Native.Library, "postProcessApplication"u8)));
         private static class Cache_SetPostProcessApplication { internal static nint Value; }
         public void SetPostProcessApplication(Foundation.NSURL arg_postProcessApplication) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPostProcessApplication.Value, Native.Library, "setPostProcessApplication:"u8), arg_postProcessApplication);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPostProcessApplication.Value, Native.Library, "setPostProcessApplication:"u8), arg_postProcessApplication.Handle);
         private static class Cache_CanRotateSelectedItemsLeft { internal static nint Value; }
         public bool CanRotateSelectedItemsLeft() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanRotateSelectedItemsLeft.Value, Native.Library, "canRotateSelectedItemsLeft"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanRotateSelectedItemsLeft.Value, Native.Library, "canRotateSelectedItemsLeft"u8));
         private static class Cache_CanRotateSelectedItemsRight { internal static nint Value; }
         public bool CanRotateSelectedItemsRight() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanRotateSelectedItemsRight.Value, Native.Library, "canRotateSelectedItemsRight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanRotateSelectedItemsRight.Value, Native.Library, "canRotateSelectedItemsRight"u8));
         private static class Cache_CanDeleteSelectedItems { internal static nint Value; }
         public bool CanDeleteSelectedItems() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanDeleteSelectedItems.Value, Native.Library, "canDeleteSelectedItems"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanDeleteSelectedItems.Value, Native.Library, "canDeleteSelectedItems"u8));
         private static class Cache_CanDownloadSelectedItems { internal static nint Value; }
         public bool CanDownloadSelectedItems() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanDownloadSelectedItems.Value, Native.Library, "canDownloadSelectedItems"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanDownloadSelectedItems.Value, Native.Library, "canDownloadSelectedItems"u8));
     }
     public readonly partial struct IKScannerDeviceViewDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1620,22 +1620,22 @@ public static unsafe partial class Quartz
         public bool CanInvoke_ScannerDeviceViewDidScanToURLFileDataError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLFileDataError.Value, Native.Library, "scannerDeviceView:didScanToURL:fileData:error:"u8)));
         public void ScannerDeviceViewDidScanToURLFileDataError(Quartz.IKScannerDeviceView arg_scannerDeviceView, Foundation.NSURL arg_url, Foundation.NSData arg_data, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceView, Foundation.NSURL, Foundation.NSData, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLFileDataError.Value, Native.Library, "scannerDeviceView:didScanToURL:fileData:error:"u8), arg_scannerDeviceView, arg_url, arg_data, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLFileDataError.Value, Native.Library, "scannerDeviceView:didScanToURL:fileData:error:"u8), arg_scannerDeviceView.Handle, arg_url.Handle, arg_data.Handle, arg_error.Handle);
         private static class Cache_ScannerDeviceViewDidScanToURLError { internal static nint Value; }
         public bool CanInvoke_ScannerDeviceViewDidScanToURLError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLError.Value, Native.Library, "scannerDeviceView:didScanToURL:error:"u8)));
         public void ScannerDeviceViewDidScanToURLError(Quartz.IKScannerDeviceView arg_scannerDeviceView, Foundation.NSURL arg_url, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceView, Foundation.NSURL, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLError.Value, Native.Library, "scannerDeviceView:didScanToURL:error:"u8), arg_scannerDeviceView, arg_url, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLError.Value, Native.Library, "scannerDeviceView:didScanToURL:error:"u8), arg_scannerDeviceView.Handle, arg_url.Handle, arg_error.Handle);
         private static class Cache_ScannerDeviceViewDidScanToBandDataScanInfoError { internal static nint Value; }
         public bool CanInvoke_ScannerDeviceViewDidScanToBandDataScanInfoError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToBandDataScanInfoError.Value, Native.Library, "scannerDeviceView:didScanToBandData:scanInfo:error:"u8)));
         public void ScannerDeviceViewDidScanToBandDataScanInfoError(Quartz.IKScannerDeviceView arg_scannerDeviceView, ImageCaptureCore.ICScannerBandData arg_data, Foundation.NSDictionary arg_scanInfo, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceView, ImageCaptureCore.ICScannerBandData, Foundation.NSDictionary, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToBandDataScanInfoError.Value, Native.Library, "scannerDeviceView:didScanToBandData:scanInfo:error:"u8), arg_scannerDeviceView, arg_data, arg_scanInfo, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToBandDataScanInfoError.Value, Native.Library, "scannerDeviceView:didScanToBandData:scanInfo:error:"u8), arg_scannerDeviceView.Handle, arg_data.Handle, arg_scanInfo.Handle, arg_error.Handle);
         private static class Cache_ScannerDeviceViewDidEncounterError { internal static nint Value; }
         public bool CanInvoke_ScannerDeviceViewDidEncounterError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidEncounterError.Value, Native.Library, "scannerDeviceView:didEncounterError:"u8)));
         public void ScannerDeviceViewDidEncounterError(Quartz.IKScannerDeviceView arg_scannerDeviceView, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidEncounterError.Value, Native.Library, "scannerDeviceView:didEncounterError:"u8), arg_scannerDeviceView, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidEncounterError.Value, Native.Library, "scannerDeviceView:didEncounterError:"u8), arg_scannerDeviceView.Handle, arg_error.Handle);
     }
     public readonly partial struct IKScannerDeviceView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1646,82 +1646,82 @@ public static unsafe partial class Quartz
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public Quartz.IKScannerDeviceViewDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceViewDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Quartz.IKScannerDeviceViewDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Quartz.IKScannerDeviceViewDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceViewDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_ScannerDevice { internal static nint Value; }
         public ImageCaptureCore.ICScannerDevice ScannerDevice() =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDevice.Value, Native.Library, "scannerDevice"u8));
+            new ImageCaptureCore.ICScannerDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScannerDevice.Value, Native.Library, "scannerDevice"u8)));
         private static class Cache_SetScannerDevice { internal static nint Value; }
         public void SetScannerDevice(ImageCaptureCore.ICScannerDevice arg_scannerDevice) =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScannerDevice.Value, Native.Library, "setScannerDevice:"u8), arg_scannerDevice);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScannerDevice.Value, Native.Library, "setScannerDevice:"u8), arg_scannerDevice.Handle);
         private static class Cache_Mode { internal static nint Value; }
         public Quartz.IKScannerDeviceViewDisplayMode Mode() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceViewDisplayMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
+            (Quartz.IKScannerDeviceViewDisplayMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
         private static class Cache_SetMode { internal static nint Value; }
         public void SetMode(Quartz.IKScannerDeviceViewDisplayMode arg_mode) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceViewDisplayMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), arg_mode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), (long)arg_mode);
         private static class Cache_HasDisplayModeSimple { internal static nint Value; }
         public bool HasDisplayModeSimple() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasDisplayModeSimple.Value, Native.Library, "hasDisplayModeSimple"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasDisplayModeSimple.Value, Native.Library, "hasDisplayModeSimple"u8));
         private static class Cache_SetHasDisplayModeSimple { internal static nint Value; }
         public void SetHasDisplayModeSimple(bool arg_hasDisplayModeSimple) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHasDisplayModeSimple.Value, Native.Library, "setHasDisplayModeSimple:"u8), arg_hasDisplayModeSimple);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHasDisplayModeSimple.Value, Native.Library, "setHasDisplayModeSimple:"u8), arg_hasDisplayModeSimple);
         private static class Cache_HasDisplayModeAdvanced { internal static nint Value; }
         public bool HasDisplayModeAdvanced() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasDisplayModeAdvanced.Value, Native.Library, "hasDisplayModeAdvanced"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasDisplayModeAdvanced.Value, Native.Library, "hasDisplayModeAdvanced"u8));
         private static class Cache_SetHasDisplayModeAdvanced { internal static nint Value; }
         public void SetHasDisplayModeAdvanced(bool arg_hasDisplayModeAdvanced) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHasDisplayModeAdvanced.Value, Native.Library, "setHasDisplayModeAdvanced:"u8), arg_hasDisplayModeAdvanced);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHasDisplayModeAdvanced.Value, Native.Library, "setHasDisplayModeAdvanced:"u8), arg_hasDisplayModeAdvanced);
         private static class Cache_TransferMode { internal static nint Value; }
         public Quartz.IKScannerDeviceViewTransferMode TransferMode() =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceViewTransferMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransferMode.Value, Native.Library, "transferMode"u8));
+            (Quartz.IKScannerDeviceViewTransferMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TransferMode.Value, Native.Library, "transferMode"u8));
         private static class Cache_SetTransferMode { internal static nint Value; }
         public void SetTransferMode(Quartz.IKScannerDeviceViewTransferMode arg_transferMode) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceViewTransferMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTransferMode.Value, Native.Library, "setTransferMode:"u8), arg_transferMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransferMode.Value, Native.Library, "setTransferMode:"u8), (long)arg_transferMode);
         private static class Cache_ScanControlLabel { internal static nint Value; }
         public Foundation.NSString ScanControlLabel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScanControlLabel.Value, Native.Library, "scanControlLabel"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScanControlLabel.Value, Native.Library, "scanControlLabel"u8)));
         private static class Cache_SetScanControlLabel { internal static nint Value; }
         public void SetScanControlLabel(Foundation.NSString arg_scanControlLabel) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScanControlLabel.Value, Native.Library, "setScanControlLabel:"u8), arg_scanControlLabel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScanControlLabel.Value, Native.Library, "setScanControlLabel:"u8), arg_scanControlLabel.Handle);
         private static class Cache_OverviewControlLabel { internal static nint Value; }
         public Foundation.NSString OverviewControlLabel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OverviewControlLabel.Value, Native.Library, "overviewControlLabel"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OverviewControlLabel.Value, Native.Library, "overviewControlLabel"u8)));
         private static class Cache_SetOverviewControlLabel { internal static nint Value; }
         public void SetOverviewControlLabel(Foundation.NSString arg_overviewControlLabel) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOverviewControlLabel.Value, Native.Library, "setOverviewControlLabel:"u8), arg_overviewControlLabel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOverviewControlLabel.Value, Native.Library, "setOverviewControlLabel:"u8), arg_overviewControlLabel.Handle);
         private static class Cache_DisplaysDownloadsDirectoryControl { internal static nint Value; }
         public bool DisplaysDownloadsDirectoryControl() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplaysDownloadsDirectoryControl.Value, Native.Library, "displaysDownloadsDirectoryControl"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaysDownloadsDirectoryControl.Value, Native.Library, "displaysDownloadsDirectoryControl"u8));
         private static class Cache_SetDisplaysDownloadsDirectoryControl { internal static nint Value; }
         public void SetDisplaysDownloadsDirectoryControl(bool arg_displaysDownloadsDirectoryControl) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysDownloadsDirectoryControl.Value, Native.Library, "setDisplaysDownloadsDirectoryControl:"u8), arg_displaysDownloadsDirectoryControl);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysDownloadsDirectoryControl.Value, Native.Library, "setDisplaysDownloadsDirectoryControl:"u8), arg_displaysDownloadsDirectoryControl);
         private static class Cache_DownloadsDirectory { internal static nint Value; }
         public Foundation.NSURL DownloadsDirectory() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadsDirectory.Value, Native.Library, "downloadsDirectory"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DownloadsDirectory.Value, Native.Library, "downloadsDirectory"u8)));
         private static class Cache_SetDownloadsDirectory { internal static nint Value; }
         public void SetDownloadsDirectory(Foundation.NSURL arg_downloadsDirectory) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDownloadsDirectory.Value, Native.Library, "setDownloadsDirectory:"u8), arg_downloadsDirectory);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDownloadsDirectory.Value, Native.Library, "setDownloadsDirectory:"u8), arg_downloadsDirectory.Handle);
         private static class Cache_DocumentName { internal static nint Value; }
         public Foundation.NSString DocumentName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentName.Value, Native.Library, "documentName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DocumentName.Value, Native.Library, "documentName"u8)));
         private static class Cache_SetDocumentName { internal static nint Value; }
         public void SetDocumentName(Foundation.NSString arg_documentName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDocumentName.Value, Native.Library, "setDocumentName:"u8), arg_documentName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDocumentName.Value, Native.Library, "setDocumentName:"u8), arg_documentName.Handle);
         private static class Cache_DisplaysPostProcessApplicationControl { internal static nint Value; }
         public bool DisplaysPostProcessApplicationControl() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplaysPostProcessApplicationControl.Value, Native.Library, "displaysPostProcessApplicationControl"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaysPostProcessApplicationControl.Value, Native.Library, "displaysPostProcessApplicationControl"u8));
         private static class Cache_SetDisplaysPostProcessApplicationControl { internal static nint Value; }
         public void SetDisplaysPostProcessApplicationControl(bool arg_displaysPostProcessApplicationControl) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysPostProcessApplicationControl.Value, Native.Library, "setDisplaysPostProcessApplicationControl:"u8), arg_displaysPostProcessApplicationControl);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaysPostProcessApplicationControl.Value, Native.Library, "setDisplaysPostProcessApplicationControl:"u8), arg_displaysPostProcessApplicationControl);
         private static class Cache_PostProcessApplication { internal static nint Value; }
         public Foundation.NSURL PostProcessApplication() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PostProcessApplication.Value, Native.Library, "postProcessApplication"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PostProcessApplication.Value, Native.Library, "postProcessApplication"u8)));
         private static class Cache_SetPostProcessApplication { internal static nint Value; }
         public void SetPostProcessApplication(Foundation.NSURL arg_postProcessApplication) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPostProcessApplication.Value, Native.Library, "setPostProcessApplication:"u8), arg_postProcessApplication);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPostProcessApplication.Value, Native.Library, "setPostProcessApplication:"u8), arg_postProcessApplication.Handle);
     }
     public enum QCPlugInExecutionMode : uint
     {
@@ -1783,88 +1783,88 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject Receiver => new(Handle);
         private static class Cache_CompositionParameterViewShouldDisplayParameterWithKeyAttributes { internal static nint Value; }
         public bool CompositionParameterViewShouldDisplayParameterWithKeyAttributes(Quartz.QCCompositionParameterView arg_parameterView, Foundation.NSString arg_portKey, Foundation.NSDictionary arg_portAttributes) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionParameterView, Foundation.NSString, Foundation.NSDictionary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionParameterViewShouldDisplayParameterWithKeyAttributes.Value, Native.Library, "compositionParameterView:shouldDisplayParameterWithKey:attributes:"u8), arg_parameterView, arg_portKey, arg_portAttributes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CompositionParameterViewShouldDisplayParameterWithKeyAttributes.Value, Native.Library, "compositionParameterView:shouldDisplayParameterWithKey:attributes:"u8), arg_parameterView.Handle, arg_portKey.Handle, arg_portAttributes.Handle);
         private static class Cache_CompositionParameterViewDidChangeParameterWithKey { internal static nint Value; }
         public void CompositionParameterViewDidChangeParameterWithKey(Quartz.QCCompositionParameterView arg_parameterView, Foundation.NSString arg_portKey) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionParameterView, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionParameterViewDidChangeParameterWithKey.Value, Native.Library, "compositionParameterView:didChangeParameterWithKey:"u8), arg_parameterView, arg_portKey);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompositionParameterViewDidChangeParameterWithKey.Value, Native.Library, "compositionParameterView:didChangeParameterWithKey:"u8), arg_parameterView.Handle, arg_portKey.Handle);
         private static class Cache_CompositionPickerViewDidSelectComposition { internal static nint Value; }
         public void CompositionPickerViewDidSelectComposition(Quartz.QCCompositionPickerView arg_pickerView, Quartz.QCComposition arg_composition) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionPickerView, Quartz.QCComposition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionPickerViewDidSelectComposition.Value, Native.Library, "compositionPickerView:didSelectComposition:"u8), arg_pickerView, arg_composition);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompositionPickerViewDidSelectComposition.Value, Native.Library, "compositionPickerView:didSelectComposition:"u8), arg_pickerView.Handle, arg_composition.Handle);
         private static class Cache_CompositionPickerViewDidStartAnimating { internal static nint Value; }
         public void CompositionPickerViewDidStartAnimating(Quartz.QCCompositionPickerView arg_pickerView) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionPickerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionPickerViewDidStartAnimating.Value, Native.Library, "compositionPickerViewDidStartAnimating:"u8), arg_pickerView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompositionPickerViewDidStartAnimating.Value, Native.Library, "compositionPickerViewDidStartAnimating:"u8), arg_pickerView.Handle);
         private static class Cache_CompositionPickerViewWillStopAnimating { internal static nint Value; }
         public void CompositionPickerViewWillStopAnimating(Quartz.QCCompositionPickerView arg_pickerView) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QCCompositionPickerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionPickerViewWillStopAnimating.Value, Native.Library, "compositionPickerViewWillStopAnimating:"u8), arg_pickerView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompositionPickerViewWillStopAnimating.Value, Native.Library, "compositionPickerViewWillStopAnimating:"u8), arg_pickerView.Handle);
         private static class Cache_QuartzFilterManagerDidAddFilter { internal static nint Value; }
         public void QuartzFilterManagerDidAddFilter(Quartz.QuartzFilterManager arg_sender, Quartz.QuartzFilter arg_filter) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QuartzFilterManager, Quartz.QuartzFilter, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterManagerDidAddFilter.Value, Native.Library, "quartzFilterManager:didAddFilter:"u8), arg_sender, arg_filter);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterManagerDidAddFilter.Value, Native.Library, "quartzFilterManager:didAddFilter:"u8), arg_sender.Handle, arg_filter.Handle);
         private static class Cache_QuartzFilterManagerDidRemoveFilter { internal static nint Value; }
         public void QuartzFilterManagerDidRemoveFilter(Quartz.QuartzFilterManager arg_sender, Quartz.QuartzFilter arg_filter) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QuartzFilterManager, Quartz.QuartzFilter, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterManagerDidRemoveFilter.Value, Native.Library, "quartzFilterManager:didRemoveFilter:"u8), arg_sender, arg_filter);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterManagerDidRemoveFilter.Value, Native.Library, "quartzFilterManager:didRemoveFilter:"u8), arg_sender.Handle, arg_filter.Handle);
         private static class Cache_QuartzFilterManagerDidModifyFilter { internal static nint Value; }
         public void QuartzFilterManagerDidModifyFilter(Quartz.QuartzFilterManager arg_sender, Quartz.QuartzFilter arg_filter) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QuartzFilterManager, Quartz.QuartzFilter, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterManagerDidModifyFilter.Value, Native.Library, "quartzFilterManager:didModifyFilter:"u8), arg_sender, arg_filter);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterManagerDidModifyFilter.Value, Native.Library, "quartzFilterManager:didModifyFilter:"u8), arg_sender.Handle, arg_filter.Handle);
         private static class Cache_QuartzFilterManagerDidSelectFilter { internal static nint Value; }
         public void QuartzFilterManagerDidSelectFilter(Quartz.QuartzFilterManager arg_sender, Quartz.QuartzFilter arg_filter) =>
-            ((delegate* unmanaged<nint, nint, Quartz.QuartzFilterManager, Quartz.QuartzFilter, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterManagerDidSelectFilter.Value, Native.Library, "quartzFilterManager:didSelectFilter:"u8), arg_sender, arg_filter);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QuartzFilterManagerDidSelectFilter.Value, Native.Library, "quartzFilterManager:didSelectFilter:"u8), arg_sender.Handle, arg_filter.Handle);
         private static class Cache_NumberOfItemsInImageBrowser { internal static nint Value; }
         public nuint NumberOfItemsInImageBrowser(Quartz.IKImageBrowserView arg_aBrowser) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfItemsInImageBrowser.Value, Native.Library, "numberOfItemsInImageBrowser:"u8), arg_aBrowser);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfItemsInImageBrowser.Value, Native.Library, "numberOfItemsInImageBrowser:"u8), arg_aBrowser.Handle);
         private static class Cache_ImageBrowserItemAtIndex { internal static nint Value; }
         public ObjCRuntime.ObjCObject ImageBrowserItemAtIndex(Quartz.IKImageBrowserView arg_aBrowser, nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserItemAtIndex.Value, Native.Library, "imageBrowser:itemAtIndex:"u8), arg_aBrowser, arg_index);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserItemAtIndex.Value, Native.Library, "imageBrowser:itemAtIndex:"u8), arg_aBrowser.Handle, arg_index));
         private static class Cache_ImageBrowserRemoveItemsAtIndexes { internal static nint Value; }
         public void ImageBrowserRemoveItemsAtIndexes(Quartz.IKImageBrowserView arg_aBrowser, Foundation.NSIndexSet arg_indexes) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, Foundation.NSIndexSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserRemoveItemsAtIndexes.Value, Native.Library, "imageBrowser:removeItemsAtIndexes:"u8), arg_aBrowser, arg_indexes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserRemoveItemsAtIndexes.Value, Native.Library, "imageBrowser:removeItemsAtIndexes:"u8), arg_aBrowser.Handle, arg_indexes.Handle);
         private static class Cache_ImageBrowserMoveItemsAtIndexesToIndex { internal static nint Value; }
         public bool ImageBrowserMoveItemsAtIndexesToIndex(Quartz.IKImageBrowserView arg_aBrowser, Foundation.NSIndexSet arg_indexes, nuint arg_destinationIndex) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, Foundation.NSIndexSet, nuint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserMoveItemsAtIndexesToIndex.Value, Native.Library, "imageBrowser:moveItemsAtIndexes:toIndex:"u8), arg_aBrowser, arg_indexes, arg_destinationIndex);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_bool(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserMoveItemsAtIndexesToIndex.Value, Native.Library, "imageBrowser:moveItemsAtIndexes:toIndex:"u8), arg_aBrowser.Handle, arg_indexes.Handle, arg_destinationIndex);
         private static class Cache_ImageBrowserWriteItemsAtIndexesToPasteboard { internal static nint Value; }
         public nuint ImageBrowserWriteItemsAtIndexesToPasteboard(Quartz.IKImageBrowserView arg_aBrowser, Foundation.NSIndexSet arg_itemIndexes, AppKit.NSPasteboard arg_pasteboard) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, Foundation.NSIndexSet, AppKit.NSPasteboard, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserWriteItemsAtIndexesToPasteboard.Value, Native.Library, "imageBrowser:writeItemsAtIndexes:toPasteboard:"u8), arg_aBrowser, arg_itemIndexes, arg_pasteboard);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserWriteItemsAtIndexesToPasteboard.Value, Native.Library, "imageBrowser:writeItemsAtIndexes:toPasteboard:"u8), arg_aBrowser.Handle, arg_itemIndexes.Handle, arg_pasteboard.Handle);
         private static class Cache_NumberOfGroupsInImageBrowser { internal static nint Value; }
         public nuint NumberOfGroupsInImageBrowser(Quartz.IKImageBrowserView arg_aBrowser) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfGroupsInImageBrowser.Value, Native.Library, "numberOfGroupsInImageBrowser:"u8), arg_aBrowser);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfGroupsInImageBrowser.Value, Native.Library, "numberOfGroupsInImageBrowser:"u8), arg_aBrowser.Handle);
         private static class Cache_ImageBrowserGroupAtIndex { internal static nint Value; }
         public Foundation.NSDictionary ImageBrowserGroupAtIndex(Quartz.IKImageBrowserView arg_aBrowser, nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, nuint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserGroupAtIndex.Value, Native.Library, "imageBrowser:groupAtIndex:"u8), arg_aBrowser, arg_index);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserGroupAtIndex.Value, Native.Library, "imageBrowser:groupAtIndex:"u8), arg_aBrowser.Handle, arg_index));
         private static class Cache_ImageUID { internal static nint Value; }
         public Foundation.NSString ImageUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageUID.Value, Native.Library, "imageUID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageUID.Value, Native.Library, "imageUID"u8)));
         private static class Cache_ImageRepresentationType { internal static nint Value; }
         public Foundation.NSString ImageRepresentationType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageRepresentationType.Value, Native.Library, "imageRepresentationType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageRepresentationType.Value, Native.Library, "imageRepresentationType"u8)));
         private static class Cache_ImageRepresentation { internal static nint Value; }
         public ObjCRuntime.ObjCObject ImageRepresentation() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageRepresentation.Value, Native.Library, "imageRepresentation"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageRepresentation.Value, Native.Library, "imageRepresentation"u8)));
         private static class Cache_ImageVersion { internal static nint Value; }
         public nuint ImageVersion() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageVersion.Value, Native.Library, "imageVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ImageVersion.Value, Native.Library, "imageVersion"u8));
         private static class Cache_ImageTitle { internal static nint Value; }
         public Foundation.NSString ImageTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageTitle.Value, Native.Library, "imageTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageTitle.Value, Native.Library, "imageTitle"u8)));
         private static class Cache_ImageSubtitle { internal static nint Value; }
         public Foundation.NSString ImageSubtitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageSubtitle.Value, Native.Library, "imageSubtitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageSubtitle.Value, Native.Library, "imageSubtitle"u8)));
         private static class Cache_IsSelectable { internal static nint Value; }
         public bool IsSelectable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSelectable.Value, Native.Library, "isSelectable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSelectable.Value, Native.Library, "isSelectable"u8));
         private static class Cache_ImageBrowserSelectionDidChange { internal static nint Value; }
         public void ImageBrowserSelectionDidChange(Quartz.IKImageBrowserView arg_aBrowser) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserSelectionDidChange.Value, Native.Library, "imageBrowserSelectionDidChange:"u8), arg_aBrowser);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserSelectionDidChange.Value, Native.Library, "imageBrowserSelectionDidChange:"u8), arg_aBrowser.Handle);
         private static class Cache_ImageBrowserCellWasDoubleClickedAtIndex { internal static nint Value; }
         public void ImageBrowserCellWasDoubleClickedAtIndex(Quartz.IKImageBrowserView arg_aBrowser, nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserCellWasDoubleClickedAtIndex.Value, Native.Library, "imageBrowser:cellWasDoubleClickedAtIndex:"u8), arg_aBrowser, arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserCellWasDoubleClickedAtIndex.Value, Native.Library, "imageBrowser:cellWasDoubleClickedAtIndex:"u8), arg_aBrowser.Handle, arg_index);
         private static class Cache_ImageBrowserCellWasRightClickedAtIndexWithEvent { internal static nint Value; }
         public void ImageBrowserCellWasRightClickedAtIndexWithEvent(Quartz.IKImageBrowserView arg_aBrowser, nuint arg_index, AppKit.NSEvent arg_event) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, nuint, AppKit.NSEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserCellWasRightClickedAtIndexWithEvent.Value, Native.Library, "imageBrowser:cellWasRightClickedAtIndex:withEvent:"u8), arg_aBrowser, arg_index, arg_event);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserCellWasRightClickedAtIndexWithEvent.Value, Native.Library, "imageBrowser:cellWasRightClickedAtIndex:withEvent:"u8), arg_aBrowser.Handle, arg_index, arg_event.Handle);
         private static class Cache_ImageBrowserBackgroundWasRightClickedWithEvent { internal static nint Value; }
         public void ImageBrowserBackgroundWasRightClickedWithEvent(Quartz.IKImageBrowserView arg_aBrowser, AppKit.NSEvent arg_event) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKImageBrowserView, AppKit.NSEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserBackgroundWasRightClickedWithEvent.Value, Native.Library, "imageBrowser:backgroundWasRightClickedWithEvent:"u8), arg_aBrowser, arg_event);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ImageBrowserBackgroundWasRightClickedWithEvent.Value, Native.Library, "imageBrowser:backgroundWasRightClickedWithEvent:"u8), arg_aBrowser.Handle, arg_event.Handle);
         private static class Cache_SaveOptionsShouldShowUTType { internal static nint Value; }
         public bool SaveOptionsShouldShowUTType(Quartz.IKSaveOptions arg_saveOptions, Foundation.NSString arg_utType) =>
-            ((delegate* unmanaged<nint, nint, Quartz.IKSaveOptions, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveOptionsShouldShowUTType.Value, Native.Library, "saveOptions:shouldShowUTType:"u8), arg_saveOptions, arg_utType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SaveOptionsShouldShowUTType.Value, Native.Library, "saveOptions:shouldShowUTType:"u8), arg_saveOptions.Handle, arg_utType.Handle);
     }
     public static CIFilterCategory AsQuartz(this CoreImage.CIFilter value) => new(value.Handle);
     public readonly partial struct CIFilterCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -1875,7 +1875,7 @@ public static unsafe partial class Quartz
         public CoreImage.CIFilter Receiver => new(Handle);
         private static class Cache_ViewForUIConfigurationExcludedKeys { internal static nint Value; }
         public Quartz.IKFilterUIView ViewForUIConfigurationExcludedKeys(Foundation.NSDictionary arg_inUIConfiguration, Foundation.NSArray arg_inKeys) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSArray, Quartz.IKFilterUIView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ViewForUIConfigurationExcludedKeys.Value, Native.Library, "viewForUIConfiguration:excludedKeys:"u8), arg_inUIConfiguration, arg_inKeys);
+            new Quartz.IKFilterUIView(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ViewForUIConfigurationExcludedKeys.Value, Native.Library, "viewForUIConfiguration:excludedKeys:"u8), arg_inUIConfiguration.Handle, arg_inKeys.Handle));
     }
     public const uint IKCellsStyleNone = unchecked((uint)0);
     public const uint IKCellsStyleShadowed = unchecked((uint)1);

@@ -25,22 +25,22 @@ public static unsafe partial class GLKit
         public ModelIO.MDLMeshBufferProtocol AsMDLMeshBufferProtocol => new(Handle);
         private static class Cache_Length { internal static nint Value; }
         public nuint Length() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Length.Value, Native.Library, "length"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Length.Value, Native.Library, "length"u8));
         private static class Cache_Allocator { internal static nint Value; }
         public GLKit.GLKMeshBufferAllocator Allocator() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKMeshBufferAllocator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Allocator.Value, Native.Library, "allocator"u8));
+            new GLKit.GLKMeshBufferAllocator(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Allocator.Value, Native.Library, "allocator"u8)));
         private static class Cache_GlBufferName { internal static nint Value; }
         public uint GlBufferName() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GlBufferName.Value, Native.Library, "glBufferName"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_GlBufferName.Value, Native.Library, "glBufferName"u8));
         private static class Cache_Offset { internal static nint Value; }
         public nuint Offset() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Offset.Value, Native.Library, "offset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Offset.Value, Native.Library, "offset"u8));
         private static class Cache_Zone { internal static nint Value; }
         public ModelIO.MDLMeshBufferZoneProtocol Zone() =>
-            ((delegate* unmanaged<nint, nint, ModelIO.MDLMeshBufferZoneProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Zone.Value, Native.Library, "zone"u8));
+            new ModelIO.MDLMeshBufferZoneProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Zone.Value, Native.Library, "zone"u8)));
         private static class Cache_Type { internal static nint Value; }
         public ModelIO.MDLMeshBufferType Type() =>
-            ((delegate* unmanaged<nint, nint, ModelIO.MDLMeshBufferType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (ModelIO.MDLMeshBufferType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
     }
     public readonly partial struct GLKSubmesh(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -51,22 +51,22 @@ public static unsafe partial class GLKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public uint Type() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_Mode { internal static nint Value; }
         public uint Mode() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
         private static class Cache_ElementCount { internal static nint Value; }
         public int ElementCount() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementCount.Value, Native.Library, "elementCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_ElementCount.Value, Native.Library, "elementCount"u8));
         private static class Cache_ElementBuffer { internal static nint Value; }
         public GLKit.GLKMeshBuffer ElementBuffer() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKMeshBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementBuffer.Value, Native.Library, "elementBuffer"u8));
+            new GLKit.GLKMeshBuffer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementBuffer.Value, Native.Library, "elementBuffer"u8)));
         private static class Cache_Mesh { internal static nint Value; }
         public GLKit.GLKMesh Mesh() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKMesh>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mesh.Value, Native.Library, "mesh"u8));
+            new GLKit.GLKMesh(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Mesh.Value, Native.Library, "mesh"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
     }
     public readonly partial struct GLKMesh(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -77,25 +77,25 @@ public static unsafe partial class GLKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithMeshError { internal static nint Value; }
         public GLKMesh InitWithMeshError(ModelIO.MDLMesh arg_mesh, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ModelIO.MDLMesh, Foundation.NSError*, GLKMesh>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMeshError.Value, Native.Library, "initWithMesh:error:"u8), arg_mesh, arg_error);
+            new GLKMesh(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMeshError.Value, Native.Library, "initWithMesh:error:"u8), arg_mesh.Handle, arg_error));
         private static class Cache_NewMeshesFromAssetSourceMeshesError { internal static nint Value; }
         public static Foundation.NSArray NewMeshesFromAssetSourceMeshesError(ModelIO.MDLAsset arg_asset, Foundation.NSArray* arg_sourceMeshes, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ModelIO.MDLAsset, Foundation.NSArray*, Foundation.NSError*, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NewMeshesFromAssetSourceMeshesError.Value, Native.Library, "newMeshesFromAsset:sourceMeshes:error:"u8), arg_asset, arg_sourceMeshes, arg_error);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NewMeshesFromAssetSourceMeshesError.Value, Native.Library, "newMeshesFromAsset:sourceMeshes:error:"u8), arg_asset.Handle, arg_sourceMeshes, arg_error));
         private static class Cache_VertexCount { internal static nint Value; }
         public nuint VertexCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VertexCount.Value, Native.Library, "vertexCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_VertexCount.Value, Native.Library, "vertexCount"u8));
         private static class Cache_VertexBuffers { internal static nint Value; }
         public Foundation.NSArray VertexBuffers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VertexBuffers.Value, Native.Library, "vertexBuffers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VertexBuffers.Value, Native.Library, "vertexBuffers"u8)));
         private static class Cache_VertexDescriptor { internal static nint Value; }
         public ModelIO.MDLVertexDescriptor VertexDescriptor() =>
-            ((delegate* unmanaged<nint, nint, ModelIO.MDLVertexDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VertexDescriptor.Value, Native.Library, "vertexDescriptor"u8));
+            new ModelIO.MDLVertexDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VertexDescriptor.Value, Native.Library, "vertexDescriptor"u8)));
         private static class Cache_Submeshes { internal static nint Value; }
         public Foundation.NSArray Submeshes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Submeshes.Value, Native.Library, "submeshes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Submeshes.Value, Native.Library, "submeshes"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
     public partial struct _GLKVertexAttributeParameters
@@ -112,7 +112,7 @@ public static unsafe partial class GLKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GLKNamedEffect"u8);
         private static class Cache_PrepareToDraw { internal static nint Value; }
         public void PrepareToDraw() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));
     }
     public readonly partial struct GLKEffectProperty(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -139,46 +139,46 @@ public static unsafe partial class GLKit
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
         private static class Cache_Enabled { internal static nint Value; }
         public byte Enabled() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Enabled.Value, Native.Library, "enabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_Enabled.Value, Native.Library, "enabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(byte arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_SpotExponent { internal static nint Value; }
         public float SpotExponent() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpotExponent.Value, Native.Library, "spotExponent"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_SpotExponent.Value, Native.Library, "spotExponent"u8));
         private static class Cache_SetSpotExponent { internal static nint Value; }
         public void SetSpotExponent(float arg_spotExponent) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpotExponent.Value, Native.Library, "setSpotExponent:"u8), arg_spotExponent);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpotExponent.Value, Native.Library, "setSpotExponent:"u8), arg_spotExponent);
         private static class Cache_SpotCutoff { internal static nint Value; }
         public float SpotCutoff() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpotCutoff.Value, Native.Library, "spotCutoff"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_SpotCutoff.Value, Native.Library, "spotCutoff"u8));
         private static class Cache_SetSpotCutoff { internal static nint Value; }
         public void SetSpotCutoff(float arg_spotCutoff) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpotCutoff.Value, Native.Library, "setSpotCutoff:"u8), arg_spotCutoff);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpotCutoff.Value, Native.Library, "setSpotCutoff:"u8), arg_spotCutoff);
         private static class Cache_ConstantAttenuation { internal static nint Value; }
         public float ConstantAttenuation() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConstantAttenuation.Value, Native.Library, "constantAttenuation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ConstantAttenuation.Value, Native.Library, "constantAttenuation"u8));
         private static class Cache_SetConstantAttenuation { internal static nint Value; }
         public void SetConstantAttenuation(float arg_constantAttenuation) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConstantAttenuation.Value, Native.Library, "setConstantAttenuation:"u8), arg_constantAttenuation);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetConstantAttenuation.Value, Native.Library, "setConstantAttenuation:"u8), arg_constantAttenuation);
         private static class Cache_LinearAttenuation { internal static nint Value; }
         public float LinearAttenuation() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LinearAttenuation.Value, Native.Library, "linearAttenuation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_LinearAttenuation.Value, Native.Library, "linearAttenuation"u8));
         private static class Cache_SetLinearAttenuation { internal static nint Value; }
         public void SetLinearAttenuation(float arg_linearAttenuation) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLinearAttenuation.Value, Native.Library, "setLinearAttenuation:"u8), arg_linearAttenuation);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLinearAttenuation.Value, Native.Library, "setLinearAttenuation:"u8), arg_linearAttenuation);
         private static class Cache_QuadraticAttenuation { internal static nint Value; }
         public float QuadraticAttenuation() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QuadraticAttenuation.Value, Native.Library, "quadraticAttenuation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_QuadraticAttenuation.Value, Native.Library, "quadraticAttenuation"u8));
         private static class Cache_SetQuadraticAttenuation { internal static nint Value; }
         public void SetQuadraticAttenuation(float arg_quadraticAttenuation) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetQuadraticAttenuation.Value, Native.Library, "setQuadraticAttenuation:"u8), arg_quadraticAttenuation);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetQuadraticAttenuation.Value, Native.Library, "setQuadraticAttenuation:"u8), arg_quadraticAttenuation);
         private static class Cache_Transform { internal static nint Value; }
         public GLKit.GLKEffectPropertyTransform Transform() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyTransform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8));
+            new GLKit.GLKEffectPropertyTransform(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8)));
         private static class Cache_SetTransform { internal static nint Value; }
         public void SetTransform(GLKit.GLKEffectPropertyTransform arg_transform) =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyTransform, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTransform.Value, Native.Library, "setTransform:"u8), arg_transform);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransform.Value, Native.Library, "setTransform:"u8), arg_transform.Handle);
     }
     public readonly partial struct GLKEffectPropertyMaterial(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -189,10 +189,10 @@ public static unsafe partial class GLKit
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
         private static class Cache_Shininess { internal static nint Value; }
         public float Shininess() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shininess.Value, Native.Library, "shininess"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Shininess.Value, Native.Library, "shininess"u8));
         private static class Cache_SetShininess { internal static nint Value; }
         public void SetShininess(float arg_shininess) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShininess.Value, Native.Library, "setShininess:"u8), arg_shininess);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetShininess.Value, Native.Library, "setShininess:"u8), arg_shininess);
     }
     public readonly partial struct GLKEffectPropertyTexture(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -203,28 +203,28 @@ public static unsafe partial class GLKit
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
         private static class Cache_Enabled { internal static nint Value; }
         public byte Enabled() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Enabled.Value, Native.Library, "enabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_Enabled.Value, Native.Library, "enabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(byte arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_Name { internal static nint Value; }
         public uint Name() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(uint arg_name) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
         private static class Cache_Target { internal static nint Value; }
         public GLKit.GLKTextureTarget Target() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKTextureTarget>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Target.Value, Native.Library, "target"u8));
+            (GLKit.GLKTextureTarget)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Target.Value, Native.Library, "target"u8));
         private static class Cache_SetTarget { internal static nint Value; }
         public void SetTarget(GLKit.GLKTextureTarget arg_target) =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKTextureTarget, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTarget.Value, Native.Library, "setTarget:"u8), arg_target);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTarget.Value, Native.Library, "setTarget:"u8), (uint)arg_target);
         private static class Cache_EnvMode { internal static nint Value; }
         public GLKit.GLKTextureEnvMode EnvMode() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKTextureEnvMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnvMode.Value, Native.Library, "envMode"u8));
+            (GLKit.GLKTextureEnvMode)PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_EnvMode.Value, Native.Library, "envMode"u8));
         private static class Cache_SetEnvMode { internal static nint Value; }
         public void SetEnvMode(GLKit.GLKTextureEnvMode arg_envMode) =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKTextureEnvMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnvMode.Value, Native.Library, "setEnvMode:"u8), arg_envMode);
+            PommeFrameworksDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnvMode.Value, Native.Library, "setEnvMode:"u8), (int)arg_envMode);
     }
     public readonly partial struct GLKEffectPropertyFog(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -235,34 +235,34 @@ public static unsafe partial class GLKit
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
         private static class Cache_Enabled { internal static nint Value; }
         public byte Enabled() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Enabled.Value, Native.Library, "enabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_Enabled.Value, Native.Library, "enabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(byte arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_Mode { internal static nint Value; }
         public int Mode() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
         private static class Cache_SetMode { internal static nint Value; }
         public void SetMode(int arg_mode) =>
-            ((delegate* unmanaged<nint, nint, int, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), arg_mode);
+            PommeFrameworksDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), arg_mode);
         private static class Cache_Density { internal static nint Value; }
         public float Density() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Density.Value, Native.Library, "density"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Density.Value, Native.Library, "density"u8));
         private static class Cache_SetDensity { internal static nint Value; }
         public void SetDensity(float arg_density) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDensity.Value, Native.Library, "setDensity:"u8), arg_density);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetDensity.Value, Native.Library, "setDensity:"u8), arg_density);
         private static class Cache_Start { internal static nint Value; }
         public float Start() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
         private static class Cache_SetStart { internal static nint Value; }
         public void SetStart(float arg_start) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStart.Value, Native.Library, "setStart:"u8), arg_start);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetStart.Value, Native.Library, "setStart:"u8), arg_start);
         private static class Cache_End { internal static nint Value; }
         public float End() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
         private static class Cache_SetEnd { internal static nint Value; }
         public void SetEnd(float arg_end) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnd.Value, Native.Library, "setEnd:"u8), arg_end);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnd.Value, Native.Library, "setEnd:"u8), arg_end);
     }
     public readonly partial struct GLKBaseEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -274,67 +274,67 @@ public static unsafe partial class GLKit
         public GLKit.GLKNamedEffectProtocol AsGLKNamedEffectProtocol => new(Handle);
         private static class Cache_PrepareToDraw { internal static nint Value; }
         public void PrepareToDraw() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));
         private static class Cache_ColorMaterialEnabled { internal static nint Value; }
         public byte ColorMaterialEnabled() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorMaterialEnabled.Value, Native.Library, "colorMaterialEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_ColorMaterialEnabled.Value, Native.Library, "colorMaterialEnabled"u8));
         private static class Cache_SetColorMaterialEnabled { internal static nint Value; }
         public void SetColorMaterialEnabled(byte arg_colorMaterialEnabled) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorMaterialEnabled.Value, Native.Library, "setColorMaterialEnabled:"u8), arg_colorMaterialEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorMaterialEnabled.Value, Native.Library, "setColorMaterialEnabled:"u8), arg_colorMaterialEnabled);
         private static class Cache_LightModelTwoSided { internal static nint Value; }
         public byte LightModelTwoSided() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LightModelTwoSided.Value, Native.Library, "lightModelTwoSided"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_LightModelTwoSided.Value, Native.Library, "lightModelTwoSided"u8));
         private static class Cache_SetLightModelTwoSided { internal static nint Value; }
         public void SetLightModelTwoSided(byte arg_lightModelTwoSided) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLightModelTwoSided.Value, Native.Library, "setLightModelTwoSided:"u8), arg_lightModelTwoSided);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetLightModelTwoSided.Value, Native.Library, "setLightModelTwoSided:"u8), arg_lightModelTwoSided);
         private static class Cache_UseConstantColor { internal static nint Value; }
         public byte UseConstantColor() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UseConstantColor.Value, Native.Library, "useConstantColor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_UseConstantColor.Value, Native.Library, "useConstantColor"u8));
         private static class Cache_SetUseConstantColor { internal static nint Value; }
         public void SetUseConstantColor(byte arg_useConstantColor) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUseConstantColor.Value, Native.Library, "setUseConstantColor:"u8), arg_useConstantColor);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetUseConstantColor.Value, Native.Library, "setUseConstantColor:"u8), arg_useConstantColor);
         private static class Cache_Transform { internal static nint Value; }
         public GLKit.GLKEffectPropertyTransform Transform() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyTransform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8));
+            new GLKit.GLKEffectPropertyTransform(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8)));
         private static class Cache_Light0 { internal static nint Value; }
         public GLKit.GLKEffectPropertyLight Light0() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyLight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Light0.Value, Native.Library, "light0"u8));
+            new GLKit.GLKEffectPropertyLight(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Light0.Value, Native.Library, "light0"u8)));
         private static class Cache_Light1 { internal static nint Value; }
         public GLKit.GLKEffectPropertyLight Light1() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyLight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Light1.Value, Native.Library, "light1"u8));
+            new GLKit.GLKEffectPropertyLight(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Light1.Value, Native.Library, "light1"u8)));
         private static class Cache_Light2 { internal static nint Value; }
         public GLKit.GLKEffectPropertyLight Light2() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyLight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Light2.Value, Native.Library, "light2"u8));
+            new GLKit.GLKEffectPropertyLight(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Light2.Value, Native.Library, "light2"u8)));
         private static class Cache_LightingType { internal static nint Value; }
         public GLKit.GLKLightingType LightingType() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKLightingType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LightingType.Value, Native.Library, "lightingType"u8));
+            (GLKit.GLKLightingType)PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_LightingType.Value, Native.Library, "lightingType"u8));
         private static class Cache_SetLightingType { internal static nint Value; }
         public void SetLightingType(GLKit.GLKLightingType arg_lightingType) =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKLightingType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLightingType.Value, Native.Library, "setLightingType:"u8), arg_lightingType);
+            PommeFrameworksDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetLightingType.Value, Native.Library, "setLightingType:"u8), (int)arg_lightingType);
         private static class Cache_Material { internal static nint Value; }
         public GLKit.GLKEffectPropertyMaterial Material() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyMaterial>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Material.Value, Native.Library, "material"u8));
+            new GLKit.GLKEffectPropertyMaterial(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Material.Value, Native.Library, "material"u8)));
         private static class Cache_Texture2d0 { internal static nint Value; }
         public GLKit.GLKEffectPropertyTexture Texture2d0() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Texture2d0.Value, Native.Library, "texture2d0"u8));
+            new GLKit.GLKEffectPropertyTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Texture2d0.Value, Native.Library, "texture2d0"u8)));
         private static class Cache_Texture2d1 { internal static nint Value; }
         public GLKit.GLKEffectPropertyTexture Texture2d1() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Texture2d1.Value, Native.Library, "texture2d1"u8));
+            new GLKit.GLKEffectPropertyTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Texture2d1.Value, Native.Library, "texture2d1"u8)));
         private static class Cache_TextureOrder { internal static nint Value; }
         public Foundation.NSArray TextureOrder() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureOrder.Value, Native.Library, "textureOrder"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureOrder.Value, Native.Library, "textureOrder"u8)));
         private static class Cache_SetTextureOrder { internal static nint Value; }
         public void SetTextureOrder(Foundation.NSArray arg_textureOrder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTextureOrder.Value, Native.Library, "setTextureOrder:"u8), arg_textureOrder);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTextureOrder.Value, Native.Library, "setTextureOrder:"u8), arg_textureOrder.Handle);
         private static class Cache_Fog { internal static nint Value; }
         public GLKit.GLKEffectPropertyFog Fog() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyFog>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fog.Value, Native.Library, "fog"u8));
+            new GLKit.GLKEffectPropertyFog(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Fog.Value, Native.Library, "fog"u8)));
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8)));
         private static class Cache_SetLabel { internal static nint Value; }
         public void SetLabel(Foundation.NSString arg_label) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLabel.Value, Native.Library, "setLabel:"u8), arg_label);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLabel.Value, Native.Library, "setLabel:"u8), arg_label.Handle);
     }
     public readonly partial struct GLKReflectionMapEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -346,10 +346,10 @@ public static unsafe partial class GLKit
         public GLKit.GLKNamedEffectProtocol AsGLKNamedEffectProtocol => new(Handle);
         private static class Cache_PrepareToDraw { internal static nint Value; }
         public void PrepareToDraw() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));
         private static class Cache_TextureCubeMap { internal static nint Value; }
         public GLKit.GLKEffectPropertyTexture TextureCubeMap() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureCubeMap.Value, Native.Library, "textureCubeMap"u8));
+            new GLKit.GLKEffectPropertyTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureCubeMap.Value, Native.Library, "textureCubeMap"u8)));
     }
     public readonly partial struct GLKSkyboxEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -361,40 +361,40 @@ public static unsafe partial class GLKit
         public GLKit.GLKNamedEffectProtocol AsGLKNamedEffectProtocol => new(Handle);
         private static class Cache_PrepareToDraw { internal static nint Value; }
         public void PrepareToDraw() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));
         private static class Cache_Draw { internal static nint Value; }
         public void Draw() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Draw.Value, Native.Library, "draw"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Draw.Value, Native.Library, "draw"u8));
         private static class Cache_XSize { internal static nint Value; }
         public float XSize() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XSize.Value, Native.Library, "xSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_XSize.Value, Native.Library, "xSize"u8));
         private static class Cache_SetXSize { internal static nint Value; }
         public void SetXSize(float arg_xSize) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetXSize.Value, Native.Library, "setXSize:"u8), arg_xSize);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetXSize.Value, Native.Library, "setXSize:"u8), arg_xSize);
         private static class Cache_YSize { internal static nint Value; }
         public float YSize() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_YSize.Value, Native.Library, "ySize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_YSize.Value, Native.Library, "ySize"u8));
         private static class Cache_SetYSize { internal static nint Value; }
         public void SetYSize(float arg_ySize) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetYSize.Value, Native.Library, "setYSize:"u8), arg_ySize);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetYSize.Value, Native.Library, "setYSize:"u8), arg_ySize);
         private static class Cache_ZSize { internal static nint Value; }
         public float ZSize() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZSize.Value, Native.Library, "zSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ZSize.Value, Native.Library, "zSize"u8));
         private static class Cache_SetZSize { internal static nint Value; }
         public void SetZSize(float arg_zSize) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetZSize.Value, Native.Library, "setZSize:"u8), arg_zSize);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetZSize.Value, Native.Library, "setZSize:"u8), arg_zSize);
         private static class Cache_TextureCubeMap { internal static nint Value; }
         public GLKit.GLKEffectPropertyTexture TextureCubeMap() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureCubeMap.Value, Native.Library, "textureCubeMap"u8));
+            new GLKit.GLKEffectPropertyTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureCubeMap.Value, Native.Library, "textureCubeMap"u8)));
         private static class Cache_Transform { internal static nint Value; }
         public GLKit.GLKEffectPropertyTransform Transform() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKEffectPropertyTransform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8));
+            new GLKit.GLKEffectPropertyTransform(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8)));
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8)));
         private static class Cache_SetLabel { internal static nint Value; }
         public void SetLabel(Foundation.NSString arg_label) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLabel.Value, Native.Library, "setLabel:"u8), arg_label);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLabel.Value, Native.Library, "setLabel:"u8), arg_label.Handle);
     }
     public readonly partial struct GLKTextureInfo(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -406,34 +406,34 @@ public static unsafe partial class GLKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public uint Name() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
         private static class Cache_Target { internal static nint Value; }
         public uint Target() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Target.Value, Native.Library, "target"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Target.Value, Native.Library, "target"u8));
         private static class Cache_Width { internal static nint Value; }
         public uint Width() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
         private static class Cache_Height { internal static nint Value; }
         public uint Height() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Height.Value, Native.Library, "height"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Height.Value, Native.Library, "height"u8));
         private static class Cache_Depth { internal static nint Value; }
         public uint Depth() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Depth.Value, Native.Library, "depth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Depth.Value, Native.Library, "depth"u8));
         private static class Cache_AlphaState { internal static nint Value; }
         public GLKit.GLKTextureInfoAlphaState AlphaState() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKTextureInfoAlphaState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlphaState.Value, Native.Library, "alphaState"u8));
+            (GLKit.GLKTextureInfoAlphaState)PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_AlphaState.Value, Native.Library, "alphaState"u8));
         private static class Cache_TextureOrigin { internal static nint Value; }
         public GLKit.GLKTextureInfoOrigin TextureOrigin() =>
-            ((delegate* unmanaged<nint, nint, GLKit.GLKTextureInfoOrigin>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureOrigin.Value, Native.Library, "textureOrigin"u8));
+            (GLKit.GLKTextureInfoOrigin)PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_TextureOrigin.Value, Native.Library, "textureOrigin"u8));
         private static class Cache_ContainsMipmaps { internal static nint Value; }
         public bool ContainsMipmaps() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsMipmaps.Value, Native.Library, "containsMipmaps"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsMipmaps.Value, Native.Library, "containsMipmaps"u8));
         private static class Cache_MimapLevelCount { internal static nint Value; }
         public uint MimapLevelCount() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MimapLevelCount.Value, Native.Library, "mimapLevelCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_MimapLevelCount.Value, Native.Library, "mimapLevelCount"u8));
         private static class Cache_ArrayLength { internal static nint Value; }
         public uint ArrayLength() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArrayLength.Value, Native.Library, "arrayLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ArrayLength.Value, Native.Library, "arrayLength"u8));
     }
     public readonly partial struct GLKTextureLoader(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -444,55 +444,55 @@ public static unsafe partial class GLKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TextureWithContentsOfFileOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo TextureWithContentsOfFileOptionsError(Foundation.NSString arg_path, Foundation.NSDictionary arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, Foundation.NSError*, GLKit.GLKTextureInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfFileOptionsError.Value, Native.Library, "textureWithContentsOfFile:options:error:"u8), arg_path, arg_options, arg_outError);
+            new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfFileOptionsError.Value, Native.Library, "textureWithContentsOfFile:options:error:"u8), arg_path.Handle, arg_options.Handle, arg_outError));
         private static class Cache_TextureWithContentsOfURLOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo TextureWithContentsOfURLOptionsError(Foundation.NSURL arg_url, Foundation.NSDictionary arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, Foundation.NSError*, GLKit.GLKTextureInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfURLOptionsError.Value, Native.Library, "textureWithContentsOfURL:options:error:"u8), arg_url, arg_options, arg_outError);
+            new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfURLOptionsError.Value, Native.Library, "textureWithContentsOfURL:options:error:"u8), arg_url.Handle, arg_options.Handle, arg_outError));
         private static class Cache_TextureWithNameScaleFactorBundleOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo TextureWithNameScaleFactorBundleOptionsError(Foundation.NSString arg_name, double arg_scaleFactor, Foundation.NSBundle arg_bundle, Foundation.NSDictionary arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double, Foundation.NSBundle, Foundation.NSDictionary, Foundation.NSError*, GLKit.GLKTextureInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithNameScaleFactorBundleOptionsError.Value, Native.Library, "textureWithName:scaleFactor:bundle:options:error:"u8), arg_name, arg_scaleFactor, arg_bundle, arg_options, arg_outError);
+            new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithNameScaleFactorBundleOptionsError.Value, Native.Library, "textureWithName:scaleFactor:bundle:options:error:"u8), arg_name.Handle, arg_scaleFactor, arg_bundle.Handle, arg_options.Handle, arg_outError));
         private static class Cache_TextureWithContentsOfDataOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo TextureWithContentsOfDataOptionsError(Foundation.NSData arg_data, Foundation.NSDictionary arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSDictionary, Foundation.NSError*, GLKit.GLKTextureInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfDataOptionsError.Value, Native.Library, "textureWithContentsOfData:options:error:"u8), arg_data, arg_options, arg_outError);
+            new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfDataOptionsError.Value, Native.Library, "textureWithContentsOfData:options:error:"u8), arg_data.Handle, arg_options.Handle, arg_outError));
         private static class Cache_TextureWithCGImageOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo TextureWithCGImageOptionsError(void* arg_cgImage, Foundation.NSDictionary arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, void*, Foundation.NSDictionary, Foundation.NSError*, GLKit.GLKTextureInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImageOptionsError.Value, Native.Library, "textureWithCGImage:options:error:"u8), arg_cgImage, arg_options, arg_outError);
+            new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImageOptionsError.Value, Native.Library, "textureWithCGImage:options:error:"u8), arg_cgImage, arg_options.Handle, arg_outError));
         private static class Cache_CubeMapWithContentsOfFilesOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo CubeMapWithContentsOfFilesOptionsError(Foundation.NSArray arg_paths, Foundation.NSDictionary arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDictionary, Foundation.NSError*, GLKit.GLKTextureInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfFilesOptionsError.Value, Native.Library, "cubeMapWithContentsOfFiles:options:error:"u8), arg_paths, arg_options, arg_outError);
+            new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfFilesOptionsError.Value, Native.Library, "cubeMapWithContentsOfFiles:options:error:"u8), arg_paths.Handle, arg_options.Handle, arg_outError));
         private static class Cache_CubeMapWithContentsOfFileOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo CubeMapWithContentsOfFileOptionsError(Foundation.NSString arg_path, Foundation.NSDictionary arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, Foundation.NSError*, GLKit.GLKTextureInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfFileOptionsError.Value, Native.Library, "cubeMapWithContentsOfFile:options:error:"u8), arg_path, arg_options, arg_outError);
+            new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfFileOptionsError.Value, Native.Library, "cubeMapWithContentsOfFile:options:error:"u8), arg_path.Handle, arg_options.Handle, arg_outError));
         private static class Cache_CubeMapWithContentsOfURLOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo CubeMapWithContentsOfURLOptionsError(Foundation.NSURL arg_url, Foundation.NSDictionary arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, Foundation.NSError*, GLKit.GLKTextureInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfURLOptionsError.Value, Native.Library, "cubeMapWithContentsOfURL:options:error:"u8), arg_url, arg_options, arg_outError);
+            new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfURLOptionsError.Value, Native.Library, "cubeMapWithContentsOfURL:options:error:"u8), arg_url.Handle, arg_options.Handle, arg_outError));
         private static class Cache_InitWithShareContext { internal static nint Value; }
         public GLKTextureLoader InitWithShareContext(AppKit.NSOpenGLContext arg_context) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSOpenGLContext, GLKTextureLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithShareContext.Value, Native.Library, "initWithShareContext:"u8), arg_context);
+            new GLKTextureLoader(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithShareContext.Value, Native.Library, "initWithShareContext:"u8), arg_context.Handle));
         private static class Cache_TextureWithContentsOfFileOptionsQueueCompletionHandler { internal static nint Value; }
         public void TextureWithContentsOfFileOptionsQueueCompletionHandler(Foundation.NSString arg_path, Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfFileOptionsQueueCompletionHandler.Value, Native.Library, "textureWithContentsOfFile:options:queue:completionHandler:"u8), arg_path, arg_options, arg_queue, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfFileOptionsQueueCompletionHandler.Value, Native.Library, "textureWithContentsOfFile:options:queue:completionHandler:"u8), arg_path.Handle, arg_options.Handle, arg_queue.Handle, arg_block);
         private static class Cache_TextureWithContentsOfURLOptionsQueueCompletionHandler { internal static nint Value; }
         public void TextureWithContentsOfURLOptionsQueueCompletionHandler(Foundation.NSURL arg_url, Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfURLOptionsQueueCompletionHandler.Value, Native.Library, "textureWithContentsOfURL:options:queue:completionHandler:"u8), arg_url, arg_options, arg_queue, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfURLOptionsQueueCompletionHandler.Value, Native.Library, "textureWithContentsOfURL:options:queue:completionHandler:"u8), arg_url.Handle, arg_options.Handle, arg_queue.Handle, arg_block);
         private static class Cache_TextureWithNameScaleFactorBundleOptionsQueueCompletionHandler { internal static nint Value; }
         public void TextureWithNameScaleFactorBundleOptionsQueueCompletionHandler(Foundation.NSString arg_name, double arg_scaleFactor, Foundation.NSBundle arg_bundle, Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double, Foundation.NSBundle, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureWithNameScaleFactorBundleOptionsQueueCompletionHandler.Value, Native.Library, "textureWithName:scaleFactor:bundle:options:queue:completionHandler:"u8), arg_name, arg_scaleFactor, arg_bundle, arg_options, arg_queue, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextureWithNameScaleFactorBundleOptionsQueueCompletionHandler.Value, Native.Library, "textureWithName:scaleFactor:bundle:options:queue:completionHandler:"u8), arg_name.Handle, arg_scaleFactor, arg_bundle.Handle, arg_options.Handle, arg_queue.Handle, arg_block);
         private static class Cache_TextureWithContentsOfDataOptionsQueueCompletionHandler { internal static nint Value; }
         public void TextureWithContentsOfDataOptionsQueueCompletionHandler(Foundation.NSData arg_data, Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfDataOptionsQueueCompletionHandler.Value, Native.Library, "textureWithContentsOfData:options:queue:completionHandler:"u8), arg_data, arg_options, arg_queue, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfDataOptionsQueueCompletionHandler.Value, Native.Library, "textureWithContentsOfData:options:queue:completionHandler:"u8), arg_data.Handle, arg_options.Handle, arg_queue.Handle, arg_block);
         private static class Cache_TextureWithCGImageOptionsQueueCompletionHandler { internal static nint Value; }
         public void TextureWithCGImageOptionsQueueCompletionHandler(void* arg_cgImage, Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, void*, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImageOptionsQueueCompletionHandler.Value, Native.Library, "textureWithCGImage:options:queue:completionHandler:"u8), arg_cgImage, arg_options, arg_queue, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImageOptionsQueueCompletionHandler.Value, Native.Library, "textureWithCGImage:options:queue:completionHandler:"u8), arg_cgImage, arg_options.Handle, arg_queue.Handle, arg_block);
         private static class Cache_CubeMapWithContentsOfFilesOptionsQueueCompletionHandler { internal static nint Value; }
         public void CubeMapWithContentsOfFilesOptionsQueueCompletionHandler(Foundation.NSArray arg_paths, Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfFilesOptionsQueueCompletionHandler.Value, Native.Library, "cubeMapWithContentsOfFiles:options:queue:completionHandler:"u8), arg_paths, arg_options, arg_queue, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfFilesOptionsQueueCompletionHandler.Value, Native.Library, "cubeMapWithContentsOfFiles:options:queue:completionHandler:"u8), arg_paths.Handle, arg_options.Handle, arg_queue.Handle, arg_block);
         private static class Cache_CubeMapWithContentsOfFileOptionsQueueCompletionHandler { internal static nint Value; }
         public void CubeMapWithContentsOfFileOptionsQueueCompletionHandler(Foundation.NSString arg_path, Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfFileOptionsQueueCompletionHandler.Value, Native.Library, "cubeMapWithContentsOfFile:options:queue:completionHandler:"u8), arg_path, arg_options, arg_queue, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfFileOptionsQueueCompletionHandler.Value, Native.Library, "cubeMapWithContentsOfFile:options:queue:completionHandler:"u8), arg_path.Handle, arg_options.Handle, arg_queue.Handle, arg_block);
         private static class Cache_CubeMapWithContentsOfURLOptionsQueueCompletionHandler { internal static nint Value; }
         public void CubeMapWithContentsOfURLOptionsQueueCompletionHandler(Foundation.NSURL arg_url, Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfURLOptionsQueueCompletionHandler.Value, Native.Library, "cubeMapWithContentsOfURL:options:queue:completionHandler:"u8), arg_url, arg_options, arg_queue, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CubeMapWithContentsOfURLOptionsQueueCompletionHandler.Value, Native.Library, "cubeMapWithContentsOfURL:options:queue:completionHandler:"u8), arg_url.Handle, arg_options.Handle, arg_queue.Handle, arg_block);
     }
     public enum GLKLightingType : int
     {
@@ -562,43 +562,43 @@ public static unsafe partial class GLKit
     }
     private static class Cache_GLKVertexAttributeParametersFromModelIO { internal static nint Value; }
     public static GLKit._GLKVertexAttributeParameters GLKVertexAttributeParametersFromModelIO(ModelIO.MDLVertexFormat arg_vertexFormat) =>
-        ((delegate* unmanaged<ModelIO.MDLVertexFormat, GLKit._GLKVertexAttributeParameters>) ObjCRuntime.Export(ref Cache_GLKVertexAttributeParametersFromModelIO.Value, Native.Library, "GLKVertexAttributeParametersFromModelIO"))(arg_vertexFormat);
+        PommeFrameworksDispatch.call_ulong_GLKit__GLKVertexAttributeParameters(ObjCRuntime.Export(ref Cache_GLKVertexAttributeParametersFromModelIO.Value, Native.Library, "GLKVertexAttributeParametersFromModelIO"), (ulong)arg_vertexFormat, "GLKVertexAttributeParametersFromModelIO");
     private static class Cache_GLKMatrixStackCreate { internal static nint Value; }
     public static void* GLKMatrixStackCreate(void* arg_alloc) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_GLKMatrixStackCreate.Value, Native.Library, "GLKMatrixStackCreate"))(arg_alloc);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GLKMatrixStackCreate.Value, Native.Library, "GLKMatrixStackCreate"), arg_alloc, "GLKMatrixStackCreate");
     private static class Cache_GLKMatrixStackGetTypeID { internal static nint Value; }
     public static ulong GLKMatrixStackGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_GLKMatrixStackGetTypeID.Value, Native.Library, "GLKMatrixStackGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_GLKMatrixStackGetTypeID.Value, Native.Library, "GLKMatrixStackGetTypeID"), "GLKMatrixStackGetTypeID");
     private static class Cache_GLKMatrixStackPush { internal static nint Value; }
     public static void GLKMatrixStackPush(void* arg_stack) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackPush.Value, Native.Library, "GLKMatrixStackPush"))(arg_stack);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackPush.Value, Native.Library, "GLKMatrixStackPush"), arg_stack, "GLKMatrixStackPush");
     private static class Cache_GLKMatrixStackPop { internal static nint Value; }
     public static void GLKMatrixStackPop(void* arg_stack) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackPop.Value, Native.Library, "GLKMatrixStackPop"))(arg_stack);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackPop.Value, Native.Library, "GLKMatrixStackPop"), arg_stack, "GLKMatrixStackPop");
     private static class Cache_GLKMatrixStackSize { internal static nint Value; }
     public static int GLKMatrixStackSize(void* arg_stack) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_GLKMatrixStackSize.Value, Native.Library, "GLKMatrixStackSize"))(arg_stack);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_GLKMatrixStackSize.Value, Native.Library, "GLKMatrixStackSize"), arg_stack, "GLKMatrixStackSize");
     private static class Cache_GLKMatrixStackMultiplyMatrixStack { internal static nint Value; }
     public static void GLKMatrixStackMultiplyMatrixStack(void* arg_stackLeft, void* arg_stackRight) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackMultiplyMatrixStack.Value, Native.Library, "GLKMatrixStackMultiplyMatrixStack"))(arg_stackLeft, arg_stackRight);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackMultiplyMatrixStack.Value, Native.Library, "GLKMatrixStackMultiplyMatrixStack"), arg_stackLeft, arg_stackRight, "GLKMatrixStackMultiplyMatrixStack");
     private static class Cache_GLKMatrixStackTranslate { internal static nint Value; }
     public static void GLKMatrixStackTranslate(void* arg_stack, float arg_tx, float arg_ty, float arg_tz) =>
-        ((delegate* unmanaged<void*, float, float, float, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackTranslate.Value, Native.Library, "GLKMatrixStackTranslate"))(arg_stack, arg_tx, arg_ty, arg_tz);
+        PommeFrameworksDispatch.call_ptr_float_float_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackTranslate.Value, Native.Library, "GLKMatrixStackTranslate"), arg_stack, arg_tx, arg_ty, arg_tz, "GLKMatrixStackTranslate");
     private static class Cache_GLKMatrixStackScale { internal static nint Value; }
     public static void GLKMatrixStackScale(void* arg_stack, float arg_sx, float arg_sy, float arg_sz) =>
-        ((delegate* unmanaged<void*, float, float, float, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackScale.Value, Native.Library, "GLKMatrixStackScale"))(arg_stack, arg_sx, arg_sy, arg_sz);
+        PommeFrameworksDispatch.call_ptr_float_float_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackScale.Value, Native.Library, "GLKMatrixStackScale"), arg_stack, arg_sx, arg_sy, arg_sz, "GLKMatrixStackScale");
     private static class Cache_GLKMatrixStackRotate { internal static nint Value; }
     public static void GLKMatrixStackRotate(void* arg_stack, float arg_radians, float arg_x, float arg_y, float arg_z) =>
-        ((delegate* unmanaged<void*, float, float, float, float, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackRotate.Value, Native.Library, "GLKMatrixStackRotate"))(arg_stack, arg_radians, arg_x, arg_y, arg_z);
+        PommeFrameworksDispatch.call_ptr_float_float_float_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackRotate.Value, Native.Library, "GLKMatrixStackRotate"), arg_stack, arg_radians, arg_x, arg_y, arg_z, "GLKMatrixStackRotate");
     private static class Cache_GLKMatrixStackRotateX { internal static nint Value; }
     public static void GLKMatrixStackRotateX(void* arg_stack, float arg_radians) =>
-        ((delegate* unmanaged<void*, float, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateX.Value, Native.Library, "GLKMatrixStackRotateX"))(arg_stack, arg_radians);
+        PommeFrameworksDispatch.call_ptr_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateX.Value, Native.Library, "GLKMatrixStackRotateX"), arg_stack, arg_radians, "GLKMatrixStackRotateX");
     private static class Cache_GLKMatrixStackRotateY { internal static nint Value; }
     public static void GLKMatrixStackRotateY(void* arg_stack, float arg_radians) =>
-        ((delegate* unmanaged<void*, float, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateY.Value, Native.Library, "GLKMatrixStackRotateY"))(arg_stack, arg_radians);
+        PommeFrameworksDispatch.call_ptr_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateY.Value, Native.Library, "GLKMatrixStackRotateY"), arg_stack, arg_radians, "GLKMatrixStackRotateY");
     private static class Cache_GLKMatrixStackRotateZ { internal static nint Value; }
     public static void GLKMatrixStackRotateZ(void* arg_stack, float arg_radians) =>
-        ((delegate* unmanaged<void*, float, void>) ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateZ.Value, Native.Library, "GLKMatrixStackRotateZ"))(arg_stack, arg_radians);
+        PommeFrameworksDispatch.call_ptr_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateZ.Value, Native.Library, "GLKMatrixStackRotateZ"), arg_stack, arg_radians, "GLKMatrixStackRotateZ");
     private static class Cache_kGLKModelErrorDomain { internal static nint Value; }
     public static Foundation.NSString kGLKModelErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kGLKModelErrorDomain.Value, Native.Library, "kGLKModelErrorDomain");
     private static class Cache_kGLKModelErrorKey { internal static nint Value; }

@@ -16,22 +16,22 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithBundleIdentifier { internal static nint Value; }
         public AEAssessmentApplication InitWithBundleIdentifier(Foundation.NSString arg_bundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AEAssessmentApplication>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifier.Value, Native.Library, "initWithBundleIdentifier:"u8), arg_bundleIdentifier);
+            new AEAssessmentApplication(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifier.Value, Native.Library, "initWithBundleIdentifier:"u8), arg_bundleIdentifier.Handle));
         private static class Cache_InitWithBundleIdentifierTeamIdentifier { internal static nint Value; }
         public AEAssessmentApplication InitWithBundleIdentifierTeamIdentifier(Foundation.NSString arg_bundleIdentifier, Foundation.NSString arg_teamIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, AEAssessmentApplication>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifierTeamIdentifier.Value, Native.Library, "initWithBundleIdentifier:teamIdentifier:"u8), arg_bundleIdentifier, arg_teamIdentifier);
+            new AEAssessmentApplication(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifierTeamIdentifier.Value, Native.Library, "initWithBundleIdentifier:teamIdentifier:"u8), arg_bundleIdentifier.Handle, arg_teamIdentifier.Handle));
         private static class Cache_BundleIdentifier { internal static nint Value; }
         public Foundation.NSString BundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8)));
         private static class Cache_TeamIdentifier { internal static nint Value; }
         public Foundation.NSString TeamIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TeamIdentifier.Value, Native.Library, "teamIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TeamIdentifier.Value, Native.Library, "teamIdentifier"u8)));
         private static class Cache_RequiresSignatureValidation { internal static nint Value; }
         public bool RequiresSignatureValidation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiresSignatureValidation.Value, Native.Library, "requiresSignatureValidation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequiresSignatureValidation.Value, Native.Library, "requiresSignatureValidation"u8));
         private static class Cache_SetRequiresSignatureValidation { internal static nint Value; }
         public void SetRequiresSignatureValidation(bool arg_requiresSignatureValidation) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresSignatureValidation.Value, Native.Library, "setRequiresSignatureValidation:"u8), arg_requiresSignatureValidation);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresSignatureValidation.Value, Native.Library, "setRequiresSignatureValidation:"u8), arg_requiresSignatureValidation);
     }
     public readonly partial struct AEAssessmentConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -43,64 +43,64 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SetConfigurationForApplication { internal static nint Value; }
         public void SetConfigurationForApplication(AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration arg_configuration, AutomaticAssessmentConfiguration.AEAssessmentApplication arg_application) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration, AutomaticAssessmentConfiguration.AEAssessmentApplication, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConfigurationForApplication.Value, Native.Library, "setConfiguration:forApplication:"u8), arg_configuration, arg_application);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConfigurationForApplication.Value, Native.Library, "setConfiguration:forApplication:"u8), arg_configuration.Handle, arg_application.Handle);
         private static class Cache_RemoveApplication { internal static nint Value; }
         public void RemoveApplication(AutomaticAssessmentConfiguration.AEAssessmentApplication arg_application) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentApplication, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveApplication.Value, Native.Library, "removeApplication:"u8), arg_application);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveApplication.Value, Native.Library, "removeApplication:"u8), arg_application.Handle);
         private static class Cache_AutocorrectMode { internal static nint Value; }
         public AutomaticAssessmentConfiguration.AEAutocorrectMode AutocorrectMode() =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAutocorrectMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutocorrectMode.Value, Native.Library, "autocorrectMode"u8));
+            (AutomaticAssessmentConfiguration.AEAutocorrectMode)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_AutocorrectMode.Value, Native.Library, "autocorrectMode"u8));
         private static class Cache_SetAutocorrectMode { internal static nint Value; }
         public void SetAutocorrectMode(AutomaticAssessmentConfiguration.AEAutocorrectMode arg_autocorrectMode) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAutocorrectMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutocorrectMode.Value, Native.Library, "setAutocorrectMode:"u8), arg_autocorrectMode);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutocorrectMode.Value, Native.Library, "setAutocorrectMode:"u8), (ulong)arg_autocorrectMode);
         private static class Cache_AllowsSpellCheck { internal static nint Value; }
         public bool AllowsSpellCheck() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsSpellCheck.Value, Native.Library, "allowsSpellCheck"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsSpellCheck.Value, Native.Library, "allowsSpellCheck"u8));
         private static class Cache_SetAllowsSpellCheck { internal static nint Value; }
         public void SetAllowsSpellCheck(bool arg_allowsSpellCheck) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsSpellCheck.Value, Native.Library, "setAllowsSpellCheck:"u8), arg_allowsSpellCheck);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsSpellCheck.Value, Native.Library, "setAllowsSpellCheck:"u8), arg_allowsSpellCheck);
         private static class Cache_AllowsPredictiveKeyboard { internal static nint Value; }
         public bool AllowsPredictiveKeyboard() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsPredictiveKeyboard.Value, Native.Library, "allowsPredictiveKeyboard"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsPredictiveKeyboard.Value, Native.Library, "allowsPredictiveKeyboard"u8));
         private static class Cache_SetAllowsPredictiveKeyboard { internal static nint Value; }
         public void SetAllowsPredictiveKeyboard(bool arg_allowsPredictiveKeyboard) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsPredictiveKeyboard.Value, Native.Library, "setAllowsPredictiveKeyboard:"u8), arg_allowsPredictiveKeyboard);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsPredictiveKeyboard.Value, Native.Library, "setAllowsPredictiveKeyboard:"u8), arg_allowsPredictiveKeyboard);
         private static class Cache_AllowsKeyboardShortcuts { internal static nint Value; }
         public bool AllowsKeyboardShortcuts() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsKeyboardShortcuts.Value, Native.Library, "allowsKeyboardShortcuts"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsKeyboardShortcuts.Value, Native.Library, "allowsKeyboardShortcuts"u8));
         private static class Cache_SetAllowsKeyboardShortcuts { internal static nint Value; }
         public void SetAllowsKeyboardShortcuts(bool arg_allowsKeyboardShortcuts) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsKeyboardShortcuts.Value, Native.Library, "setAllowsKeyboardShortcuts:"u8), arg_allowsKeyboardShortcuts);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsKeyboardShortcuts.Value, Native.Library, "setAllowsKeyboardShortcuts:"u8), arg_allowsKeyboardShortcuts);
         private static class Cache_AllowsAccessibilityKeyboard { internal static nint Value; }
         public bool AllowsAccessibilityKeyboard() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilityKeyboard.Value, Native.Library, "allowsAccessibilityKeyboard"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilityKeyboard.Value, Native.Library, "allowsAccessibilityKeyboard"u8));
         private static class Cache_SetAllowsAccessibilityKeyboard { internal static nint Value; }
         public void SetAllowsAccessibilityKeyboard(bool arg_allowsAccessibilityKeyboard) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilityKeyboard.Value, Native.Library, "setAllowsAccessibilityKeyboard:"u8), arg_allowsAccessibilityKeyboard);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilityKeyboard.Value, Native.Library, "setAllowsAccessibilityKeyboard:"u8), arg_allowsAccessibilityKeyboard);
         private static class Cache_AllowsAccessibilityLiveCaptions { internal static nint Value; }
         public bool AllowsAccessibilityLiveCaptions() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilityLiveCaptions.Value, Native.Library, "allowsAccessibilityLiveCaptions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilityLiveCaptions.Value, Native.Library, "allowsAccessibilityLiveCaptions"u8));
         private static class Cache_SetAllowsAccessibilityLiveCaptions { internal static nint Value; }
         public void SetAllowsAccessibilityLiveCaptions(bool arg_allowsAccessibilityLiveCaptions) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilityLiveCaptions.Value, Native.Library, "setAllowsAccessibilityLiveCaptions:"u8), arg_allowsAccessibilityLiveCaptions);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilityLiveCaptions.Value, Native.Library, "setAllowsAccessibilityLiveCaptions:"u8), arg_allowsAccessibilityLiveCaptions);
         private static class Cache_AllowsAccessibilityReader { internal static nint Value; }
         public bool AllowsAccessibilityReader() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilityReader.Value, Native.Library, "allowsAccessibilityReader"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilityReader.Value, Native.Library, "allowsAccessibilityReader"u8));
         private static class Cache_SetAllowsAccessibilityReader { internal static nint Value; }
         public void SetAllowsAccessibilityReader(bool arg_allowsAccessibilityReader) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilityReader.Value, Native.Library, "setAllowsAccessibilityReader:"u8), arg_allowsAccessibilityReader);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilityReader.Value, Native.Library, "setAllowsAccessibilityReader:"u8), arg_allowsAccessibilityReader);
         private static class Cache_AllowsScreenshots { internal static nint Value; }
         public bool AllowsScreenshots() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsScreenshots.Value, Native.Library, "allowsScreenshots"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsScreenshots.Value, Native.Library, "allowsScreenshots"u8));
         private static class Cache_SetAllowsScreenshots { internal static nint Value; }
         public void SetAllowsScreenshots(bool arg_allowsScreenshots) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsScreenshots.Value, Native.Library, "setAllowsScreenshots:"u8), arg_allowsScreenshots);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsScreenshots.Value, Native.Library, "setAllowsScreenshots:"u8), arg_allowsScreenshots);
         private static class Cache_MainParticipantConfiguration { internal static nint Value; }
         public AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration MainParticipantConfiguration() =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MainParticipantConfiguration.Value, Native.Library, "mainParticipantConfiguration"u8));
+            new AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MainParticipantConfiguration.Value, Native.Library, "mainParticipantConfiguration"u8)));
         private static class Cache_ConfigurationsByApplication { internal static nint Value; }
         public Foundation.NSDictionary ConfigurationsByApplication() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationsByApplication.Value, Native.Library, "configurationsByApplication"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationsByApplication.Value, Native.Library, "configurationsByApplication"u8)));
     }
     public readonly partial struct AEAssessmentParticipantConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -112,28 +112,28 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public AEAssessmentParticipantConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, AEAssessmentParticipantConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new AEAssessmentParticipantConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_New { internal static nint Value; }
         public static AEAssessmentParticipantConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, AEAssessmentParticipantConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
+            new AEAssessmentParticipantConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         private static class Cache_AllowsNetworkAccess { internal static nint Value; }
         public bool AllowsNetworkAccess() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsNetworkAccess.Value, Native.Library, "allowsNetworkAccess"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsNetworkAccess.Value, Native.Library, "allowsNetworkAccess"u8));
         private static class Cache_SetAllowsNetworkAccess { internal static nint Value; }
         public void SetAllowsNetworkAccess(bool arg_allowsNetworkAccess) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsNetworkAccess.Value, Native.Library, "setAllowsNetworkAccess:"u8), arg_allowsNetworkAccess);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsNetworkAccess.Value, Native.Library, "setAllowsNetworkAccess:"u8), arg_allowsNetworkAccess);
         private static class Cache_IsRequired { internal static nint Value; }
         public bool IsRequired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRequired.Value, Native.Library, "isRequired"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRequired.Value, Native.Library, "isRequired"u8));
         private static class Cache_SetRequired { internal static nint Value; }
         public void SetRequired(bool arg_required) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequired.Value, Native.Library, "setRequired:"u8), arg_required);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequired.Value, Native.Library, "setRequired:"u8), arg_required);
         private static class Cache_ConfigurationInfo { internal static nint Value; }
         public Foundation.NSDictionary ConfigurationInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationInfo.Value, Native.Library, "configurationInfo"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationInfo.Value, Native.Library, "configurationInfo"u8)));
         private static class Cache_SetConfigurationInfo { internal static nint Value; }
         public void SetConfigurationInfo(Foundation.NSDictionary arg_configurationInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConfigurationInfo.Value, Native.Library, "setConfigurationInfo:"u8), arg_configurationInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConfigurationInfo.Value, Native.Library, "setConfigurationInfo:"u8), arg_configurationInfo.Handle);
     }
     public readonly partial struct AEAssessmentSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -144,34 +144,34 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public AEAssessmentSession InitWithConfiguration(AutomaticAssessmentConfiguration.AEAssessmentConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentConfiguration, AEAssessmentSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
+            new AEAssessmentSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration.Handle));
         private static class Cache_Begin { internal static nint Value; }
         public void Begin() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Begin.Value, Native.Library, "begin"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Begin.Value, Native.Library, "begin"u8));
         private static class Cache_End { internal static nint Value; }
         public void End() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
         private static class Cache_UpdateToConfiguration { internal static nint Value; }
         public void UpdateToConfiguration(AutomaticAssessmentConfiguration.AEAssessmentConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateToConfiguration.Value, Native.Library, "updateToConfiguration:"u8), arg_configuration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateToConfiguration.Value, Native.Library, "updateToConfiguration:"u8), arg_configuration.Handle);
         private static class Cache_SupportsMultipleParticipants { internal static nint Value; }
         public static bool SupportsMultipleParticipants() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMultipleParticipants.Value, Native.Library, "supportsMultipleParticipants"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMultipleParticipants.Value, Native.Library, "supportsMultipleParticipants"u8));
         private static class Cache_SupportsConfigurationUpdates { internal static nint Value; }
         public static bool SupportsConfigurationUpdates() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsConfigurationUpdates.Value, Native.Library, "supportsConfigurationUpdates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsConfigurationUpdates.Value, Native.Library, "supportsConfigurationUpdates"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public AutomaticAssessmentConfiguration.AEAssessmentSessionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSessionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new AutomaticAssessmentConfiguration.AEAssessmentSessionDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(AutomaticAssessmentConfiguration.AEAssessmentSessionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSessionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Configuration { internal static nint Value; }
         public AutomaticAssessmentConfiguration.AEAssessmentConfiguration Configuration() =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
+            new AutomaticAssessmentConfiguration.AEAssessmentConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
         private static class Cache_IsActive { internal static nint Value; }
         public bool IsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
     }
     public readonly partial struct AEAssessmentSessionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -184,32 +184,32 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         public bool CanInvoke_AssessmentSessionDidBegin() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionDidBegin.Value, Native.Library, "assessmentSessionDidBegin:"u8)));
         public void AssessmentSessionDidBegin(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidBegin.Value, Native.Library, "assessmentSessionDidBegin:"u8), arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidBegin.Value, Native.Library, "assessmentSessionDidBegin:"u8), arg_session.Handle);
         private static class Cache_AssessmentSessionFailedToBeginWithError { internal static nint Value; }
         public bool CanInvoke_AssessmentSessionFailedToBeginWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToBeginWithError.Value, Native.Library, "assessmentSession:failedToBeginWithError:"u8)));
         public void AssessmentSessionFailedToBeginWithError(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToBeginWithError.Value, Native.Library, "assessmentSession:failedToBeginWithError:"u8), arg_session, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToBeginWithError.Value, Native.Library, "assessmentSession:failedToBeginWithError:"u8), arg_session.Handle, arg_error.Handle);
         private static class Cache_AssessmentSessionWasInterruptedWithError { internal static nint Value; }
         public bool CanInvoke_AssessmentSessionWasInterruptedWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionWasInterruptedWithError.Value, Native.Library, "assessmentSession:wasInterruptedWithError:"u8)));
         public void AssessmentSessionWasInterruptedWithError(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionWasInterruptedWithError.Value, Native.Library, "assessmentSession:wasInterruptedWithError:"u8), arg_session, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionWasInterruptedWithError.Value, Native.Library, "assessmentSession:wasInterruptedWithError:"u8), arg_session.Handle, arg_error.Handle);
         private static class Cache_AssessmentSessionDidEnd { internal static nint Value; }
         public bool CanInvoke_AssessmentSessionDidEnd() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionDidEnd.Value, Native.Library, "assessmentSessionDidEnd:"u8)));
         public void AssessmentSessionDidEnd(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidEnd.Value, Native.Library, "assessmentSessionDidEnd:"u8), arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidEnd.Value, Native.Library, "assessmentSessionDidEnd:"u8), arg_session.Handle);
         private static class Cache_AssessmentSessionDidUpdate { internal static nint Value; }
         public bool CanInvoke_AssessmentSessionDidUpdate() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionDidUpdate.Value, Native.Library, "assessmentSessionDidUpdate:"u8)));
         public void AssessmentSessionDidUpdate(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidUpdate.Value, Native.Library, "assessmentSessionDidUpdate:"u8), arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidUpdate.Value, Native.Library, "assessmentSessionDidUpdate:"u8), arg_session.Handle);
         private static class Cache_AssessmentSessionFailedToUpdateToConfigurationError { internal static nint Value; }
         public bool CanInvoke_AssessmentSessionFailedToUpdateToConfigurationError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToUpdateToConfigurationError.Value, Native.Library, "assessmentSession:failedToUpdateToConfiguration:error:"u8)));
         public void AssessmentSessionFailedToUpdateToConfigurationError(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session, AutomaticAssessmentConfiguration.AEAssessmentConfiguration arg_configuration, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, AutomaticAssessmentConfiguration.AEAssessmentConfiguration, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToUpdateToConfigurationError.Value, Native.Library, "assessmentSession:failedToUpdateToConfiguration:error:"u8), arg_session, arg_configuration, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToUpdateToConfigurationError.Value, Native.Library, "assessmentSession:failedToUpdateToConfiguration:error:"u8), arg_session.Handle, arg_configuration.Handle, arg_error.Handle);
     }
     public enum AEAutocorrectMode : ulong
     {

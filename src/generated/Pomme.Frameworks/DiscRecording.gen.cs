@@ -49,46 +49,46 @@ public static unsafe partial class DiscRecording
         public Foundation.NSNumber AsNSNumber => new(Handle);
         private static class Cache_Msf { internal static nint Value; }
         public static DiscRecording.DRMSF Msf() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Msf.Value, Native.Library, "msf"u8));
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Msf.Value, Native.Library, "msf"u8)));
         private static class Cache_MsfWithFrames { internal static nint Value; }
         public static DiscRecording.DRMSF MsfWithFrames(uint arg_frames) =>
-            ((delegate* unmanaged<nint, nint, uint, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MsfWithFrames.Value, Native.Library, "msfWithFrames:"u8), arg_frames);
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MsfWithFrames.Value, Native.Library, "msfWithFrames:"u8), arg_frames));
         private static class Cache_MsfWithString { internal static nint Value; }
         public static DiscRecording.DRMSF MsfWithString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MsfWithString.Value, Native.Library, "msfWithString:"u8), arg_string);
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MsfWithString.Value, Native.Library, "msfWithString:"u8), arg_string.Handle));
         private static class Cache_InitWithFrames { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithFrames(uint arg_frames) =>
-            ((delegate* unmanaged<nint, nint, uint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrames.Value, Native.Library, "initWithFrames:"u8), arg_frames);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrames.Value, Native.Library, "initWithFrames:"u8), arg_frames));
         private static class Cache_InitWithString { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithString.Value, Native.Library, "initWithString:"u8), arg_string);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithString.Value, Native.Library, "initWithString:"u8), arg_string.Handle));
         private static class Cache_Minutes { internal static nint Value; }
         public uint Minutes() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Minutes.Value, Native.Library, "minutes"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Minutes.Value, Native.Library, "minutes"u8));
         private static class Cache_Seconds { internal static nint Value; }
         public uint Seconds() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Seconds.Value, Native.Library, "seconds"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Seconds.Value, Native.Library, "seconds"u8));
         private static class Cache_Frames { internal static nint Value; }
         public uint Frames() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frames.Value, Native.Library, "frames"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Frames.Value, Native.Library, "frames"u8));
         private static class Cache_Sectors { internal static nint Value; }
         public uint Sectors() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sectors.Value, Native.Library, "sectors"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Sectors.Value, Native.Library, "sectors"u8));
         private static class Cache_MsfByAdding { internal static nint Value; }
         public DiscRecording.DRMSF MsfByAdding(DiscRecording.DRMSF arg_msf) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MsfByAdding.Value, Native.Library, "msfByAdding:"u8), arg_msf);
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MsfByAdding.Value, Native.Library, "msfByAdding:"u8), arg_msf.Handle));
         private static class Cache_MsfBySubtracting { internal static nint Value; }
         public DiscRecording.DRMSF MsfBySubtracting(DiscRecording.DRMSF arg_msf) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MsfBySubtracting.Value, Native.Library, "msfBySubtracting:"u8), arg_msf);
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MsfBySubtracting.Value, Native.Library, "msfBySubtracting:"u8), arg_msf.Handle));
         private static class Cache_Description { internal static nint Value; }
         public Foundation.NSString Description() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
         private static class Cache_DescriptionWithFormat { internal static nint Value; }
         public Foundation.NSString DescriptionWithFormat(Foundation.NSString arg_format) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DescriptionWithFormat.Value, Native.Library, "descriptionWithFormat:"u8), arg_format);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DescriptionWithFormat.Value, Native.Library, "descriptionWithFormat:"u8), arg_format.Handle));
         private static class Cache_IsEqualToMSF { internal static nint Value; }
         public bool IsEqualToMSF(DiscRecording.DRMSF arg_otherDRMSF) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToMSF.Value, Native.Library, "isEqualToMSF:"u8), arg_otherDRMSF);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToMSF.Value, Native.Library, "isEqualToMSF:"u8), arg_otherDRMSF.Handle);
     }
     public readonly partial struct DRDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -99,100 +99,100 @@ public static unsafe partial class DiscRecording
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Devices { internal static nint Value; }
         public static Foundation.NSArray Devices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Devices.Value, Native.Library, "devices"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Devices.Value, Native.Library, "devices"u8)));
         private static class Cache_DeviceForBSDName { internal static nint Value; }
         public static DiscRecording.DRDevice DeviceForBSDName(Foundation.NSString arg_bsdName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DiscRecording.DRDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceForBSDName.Value, Native.Library, "deviceForBSDName:"u8), arg_bsdName);
+            new DiscRecording.DRDevice(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceForBSDName.Value, Native.Library, "deviceForBSDName:"u8), arg_bsdName.Handle));
         private static class Cache_DeviceForIORegistryEntryPath { internal static nint Value; }
         public static DiscRecording.DRDevice DeviceForIORegistryEntryPath(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DiscRecording.DRDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceForIORegistryEntryPath.Value, Native.Library, "deviceForIORegistryEntryPath:"u8), arg_path);
+            new DiscRecording.DRDevice(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceForIORegistryEntryPath.Value, Native.Library, "deviceForIORegistryEntryPath:"u8), arg_path.Handle));
         private static class Cache_IsValid { internal static nint Value; }
         public bool IsValid() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsValid.Value, Native.Library, "isValid"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsValid.Value, Native.Library, "isValid"u8));
         private static class Cache_Info { internal static nint Value; }
         public Foundation.NSDictionary Info() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Info.Value, Native.Library, "info"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Info.Value, Native.Library, "info"u8)));
         private static class Cache_Status { internal static nint Value; }
         public Foundation.NSDictionary Status() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8)));
         private static class Cache_OpenTray { internal static nint Value; }
         public bool OpenTray() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpenTray.Value, Native.Library, "openTray"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_OpenTray.Value, Native.Library, "openTray"u8));
         private static class Cache_CloseTray { internal static nint Value; }
         public bool CloseTray() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CloseTray.Value, Native.Library, "closeTray"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CloseTray.Value, Native.Library, "closeTray"u8));
         private static class Cache_EjectMedia { internal static nint Value; }
         public bool EjectMedia() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EjectMedia.Value, Native.Library, "ejectMedia"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EjectMedia.Value, Native.Library, "ejectMedia"u8));
         private static class Cache_AcquireExclusiveAccess { internal static nint Value; }
         public bool AcquireExclusiveAccess() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcquireExclusiveAccess.Value, Native.Library, "acquireExclusiveAccess"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AcquireExclusiveAccess.Value, Native.Library, "acquireExclusiveAccess"u8));
         private static class Cache_ReleaseExclusiveAccess { internal static nint Value; }
         public void ReleaseExclusiveAccess() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseExclusiveAccess.Value, Native.Library, "releaseExclusiveAccess"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReleaseExclusiveAccess.Value, Native.Library, "releaseExclusiveAccess"u8));
         private static class Cache_AcquireMediaReservation { internal static nint Value; }
         public void AcquireMediaReservation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcquireMediaReservation.Value, Native.Library, "acquireMediaReservation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AcquireMediaReservation.Value, Native.Library, "acquireMediaReservation"u8));
         private static class Cache_ReleaseMediaReservation { internal static nint Value; }
         public void ReleaseMediaReservation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseMediaReservation.Value, Native.Library, "releaseMediaReservation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReleaseMediaReservation.Value, Native.Library, "releaseMediaReservation"u8));
         private static class Cache_IsEqualToDevice { internal static nint Value; }
         public bool IsEqualToDevice(DiscRecording.DRDevice arg_otherDevice) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRDevice, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToDevice.Value, Native.Library, "isEqualToDevice:"u8), arg_otherDevice);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToDevice.Value, Native.Library, "isEqualToDevice:"u8), arg_otherDevice.Handle);
         private static class Cache_WritesCD { internal static nint Value; }
         public bool WritesCD() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WritesCD.Value, Native.Library, "writesCD"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WritesCD.Value, Native.Library, "writesCD"u8));
         private static class Cache_WritesDVD { internal static nint Value; }
         public bool WritesDVD() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WritesDVD.Value, Native.Library, "writesDVD"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WritesDVD.Value, Native.Library, "writesDVD"u8));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
         private static class Cache_IoRegistryEntryPath { internal static nint Value; }
         public Foundation.NSString IoRegistryEntryPath() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IoRegistryEntryPath.Value, Native.Library, "ioRegistryEntryPath"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IoRegistryEntryPath.Value, Native.Library, "ioRegistryEntryPath"u8)));
         private static class Cache_MediaIsPresent { internal static nint Value; }
         public bool MediaIsPresent() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaIsPresent.Value, Native.Library, "mediaIsPresent"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaIsPresent.Value, Native.Library, "mediaIsPresent"u8));
         private static class Cache_MediaIsTransitioning { internal static nint Value; }
         public bool MediaIsTransitioning() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaIsTransitioning.Value, Native.Library, "mediaIsTransitioning"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaIsTransitioning.Value, Native.Library, "mediaIsTransitioning"u8));
         private static class Cache_MediaIsBusy { internal static nint Value; }
         public bool MediaIsBusy() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaIsBusy.Value, Native.Library, "mediaIsBusy"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaIsBusy.Value, Native.Library, "mediaIsBusy"u8));
         private static class Cache_MediaType { internal static nint Value; }
         public Foundation.NSString MediaType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaType.Value, Native.Library, "mediaType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaType.Value, Native.Library, "mediaType"u8)));
         private static class Cache_MediaIsBlank { internal static nint Value; }
         public bool MediaIsBlank() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaIsBlank.Value, Native.Library, "mediaIsBlank"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaIsBlank.Value, Native.Library, "mediaIsBlank"u8));
         private static class Cache_MediaIsAppendable { internal static nint Value; }
         public bool MediaIsAppendable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaIsAppendable.Value, Native.Library, "mediaIsAppendable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaIsAppendable.Value, Native.Library, "mediaIsAppendable"u8));
         private static class Cache_MediaIsOverwritable { internal static nint Value; }
         public bool MediaIsOverwritable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaIsOverwritable.Value, Native.Library, "mediaIsOverwritable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaIsOverwritable.Value, Native.Library, "mediaIsOverwritable"u8));
         private static class Cache_MediaIsErasable { internal static nint Value; }
         public bool MediaIsErasable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaIsErasable.Value, Native.Library, "mediaIsErasable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaIsErasable.Value, Native.Library, "mediaIsErasable"u8));
         private static class Cache_MediaIsReserved { internal static nint Value; }
         public bool MediaIsReserved() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaIsReserved.Value, Native.Library, "mediaIsReserved"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaIsReserved.Value, Native.Library, "mediaIsReserved"u8));
         private static class Cache_MediaSpaceOverwritable { internal static nint Value; }
         public DiscRecording.DRMSF MediaSpaceOverwritable() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaSpaceOverwritable.Value, Native.Library, "mediaSpaceOverwritable"u8));
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaSpaceOverwritable.Value, Native.Library, "mediaSpaceOverwritable"u8)));
         private static class Cache_MediaSpaceUsed { internal static nint Value; }
         public DiscRecording.DRMSF MediaSpaceUsed() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaSpaceUsed.Value, Native.Library, "mediaSpaceUsed"u8));
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaSpaceUsed.Value, Native.Library, "mediaSpaceUsed"u8)));
         private static class Cache_MediaSpaceFree { internal static nint Value; }
         public DiscRecording.DRMSF MediaSpaceFree() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaSpaceFree.Value, Native.Library, "mediaSpaceFree"u8));
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaSpaceFree.Value, Native.Library, "mediaSpaceFree"u8)));
         private static class Cache_TrayIsOpen { internal static nint Value; }
         public bool TrayIsOpen() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrayIsOpen.Value, Native.Library, "trayIsOpen"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_TrayIsOpen.Value, Native.Library, "trayIsOpen"u8));
         private static class Cache_BsdName { internal static nint Value; }
         public Foundation.NSString BsdName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BsdName.Value, Native.Library, "bsdName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BsdName.Value, Native.Library, "bsdName"u8)));
     }
     public readonly partial struct DRTrack(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -203,40 +203,40 @@ public static unsafe partial class DiscRecording
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithProducer { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithProducer(ObjCRuntime.ObjCObject arg_producer) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProducer.Value, Native.Library, "initWithProducer:"u8), arg_producer);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithProducer.Value, Native.Library, "initWithProducer:"u8), arg_producer.Handle));
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_SetProperties { internal static nint Value; }
         public void SetProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties.Handle);
         private static class Cache_TestProductionSpeedForInterval { internal static nint Value; }
         public float TestProductionSpeedForInterval(double arg_interval) =>
-            ((delegate* unmanaged<nint, nint, double, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TestProductionSpeedForInterval.Value, Native.Library, "testProductionSpeedForInterval:"u8), arg_interval);
+            PommeFrameworksDispatch.msg_nint_nint_double_float(Handle, ObjCRuntime.Selector(ref Cache_TestProductionSpeedForInterval.Value, Native.Library, "testProductionSpeedForInterval:"u8), arg_interval);
         private static class Cache_TestProductionSpeedForLength { internal static nint Value; }
         public float TestProductionSpeedForLength(uint arg_length) =>
-            ((delegate* unmanaged<nint, nint, uint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TestProductionSpeedForLength.Value, Native.Library, "testProductionSpeedForLength:"u8), arg_length);
+            PommeFrameworksDispatch.msg_nint_nint_uint_float(Handle, ObjCRuntime.Selector(ref Cache_TestProductionSpeedForLength.Value, Native.Library, "testProductionSpeedForLength:"u8), arg_length);
         private static class Cache_EstimateLength { internal static nint Value; }
         public ulong EstimateLength() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EstimateLength.Value, Native.Library, "estimateLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_EstimateLength.Value, Native.Library, "estimateLength"u8));
         private static class Cache_Length { internal static nint Value; }
         public DiscRecording.DRMSF Length() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Length.Value, Native.Library, "length"u8));
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Length.Value, Native.Library, "length"u8)));
         private static class Cache_PreGap { internal static nint Value; }
         public DiscRecording.DRMSF PreGap() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreGap.Value, Native.Library, "preGap"u8));
+            new DiscRecording.DRMSF(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreGap.Value, Native.Library, "preGap"u8)));
         private static class Cache_SetPreGap { internal static nint Value; }
         public void SetPreGap(DiscRecording.DRMSF arg_preGap) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreGap.Value, Native.Library, "setPreGap:"u8), arg_preGap);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreGap.Value, Native.Library, "setPreGap:"u8), arg_preGap.Handle);
         private static class Cache_TrackForAudioOfLengthProducer { internal static nint Value; }
         public static DiscRecording.DRTrack TrackForAudioOfLengthProducer(DiscRecording.DRMSF arg_length, ObjCRuntime.ObjCObject arg_producer) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRMSF, ObjCRuntime.ObjCObject, DiscRecording.DRTrack>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackForAudioOfLengthProducer.Value, Native.Library, "trackForAudioOfLength:producer:"u8), arg_length, arg_producer);
+            new DiscRecording.DRTrack(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackForAudioOfLengthProducer.Value, Native.Library, "trackForAudioOfLength:producer:"u8), arg_length.Handle, arg_producer.Handle));
         private static class Cache_TrackForAudioFile { internal static nint Value; }
         public static DiscRecording.DRTrack TrackForAudioFile(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DiscRecording.DRTrack>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackForAudioFile.Value, Native.Library, "trackForAudioFile:"u8), arg_path);
+            new DiscRecording.DRTrack(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackForAudioFile.Value, Native.Library, "trackForAudioFile:"u8), arg_path.Handle));
         private static class Cache_TrackForRootFolder { internal static nint Value; }
         public static DiscRecording.DRTrack TrackForRootFolder(DiscRecording.DRFolder arg_rootFolder) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFolder, DiscRecording.DRTrack>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackForRootFolder.Value, Native.Library, "trackForRootFolder:"u8), arg_rootFolder);
+            new DiscRecording.DRTrack(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackForRootFolder.Value, Native.Library, "trackForRootFolder:"u8), arg_rootFolder.Handle));
     }
     public readonly partial struct DRTrackDataProductionProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -246,31 +246,31 @@ public static unsafe partial class DiscRecording
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "DRTrackDataProduction"u8);
         private static class Cache_EstimateLengthOfTrack { internal static nint Value; }
         public ulong EstimateLengthOfTrack(DiscRecording.DRTrack arg_track) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EstimateLengthOfTrack.Value, Native.Library, "estimateLengthOfTrack:"u8), arg_track);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_EstimateLengthOfTrack.Value, Native.Library, "estimateLengthOfTrack:"u8), arg_track.Handle);
         private static class Cache_PrepareTrackForBurnToMedia { internal static nint Value; }
         public bool PrepareTrackForBurnToMedia(DiscRecording.DRTrack arg_track, DiscRecording.DRBurn arg_burn, Foundation.NSDictionary arg_mediaInfo) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, DiscRecording.DRBurn, Foundation.NSDictionary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareTrackForBurnToMedia.Value, Native.Library, "prepareTrack:forBurn:toMedia:"u8), arg_track, arg_burn, arg_mediaInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PrepareTrackForBurnToMedia.Value, Native.Library, "prepareTrack:forBurn:toMedia:"u8), arg_track.Handle, arg_burn.Handle, arg_mediaInfo.Handle);
         private static class Cache_CleanupTrackAfterBurn { internal static nint Value; }
         public void CleanupTrackAfterBurn(DiscRecording.DRTrack arg_track) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CleanupTrackAfterBurn.Value, Native.Library, "cleanupTrackAfterBurn:"u8), arg_track);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CleanupTrackAfterBurn.Value, Native.Library, "cleanupTrackAfterBurn:"u8), arg_track.Handle);
         private static class Cache_ProducePreGapForTrackIntoBufferLengthAtAddressBlockSizeIoFlags { internal static nint Value; }
         public uint ProducePreGapForTrackIntoBufferLengthAtAddressBlockSizeIoFlags(DiscRecording.DRTrack arg_track, sbyte* arg_buffer, uint arg_bufferLength, ulong arg_address, uint arg_blockSize, uint* arg_flags) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, sbyte*, uint, ulong, uint, uint*, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProducePreGapForTrackIntoBufferLengthAtAddressBlockSizeIoFlags.Value, Native.Library, "producePreGapForTrack:intoBuffer:length:atAddress:blockSize:ioFlags:"u8), arg_track, arg_buffer, arg_bufferLength, arg_address, arg_blockSize, arg_flags);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_uint_ulong_uint_ptr_uint(Handle, ObjCRuntime.Selector(ref Cache_ProducePreGapForTrackIntoBufferLengthAtAddressBlockSizeIoFlags.Value, Native.Library, "producePreGapForTrack:intoBuffer:length:atAddress:blockSize:ioFlags:"u8), arg_track.Handle, arg_buffer, arg_bufferLength, arg_address, arg_blockSize, arg_flags);
         private static class Cache_ProduceDataForTrackIntoBufferLengthAtAddressBlockSizeIoFlags { internal static nint Value; }
         public uint ProduceDataForTrackIntoBufferLengthAtAddressBlockSizeIoFlags(DiscRecording.DRTrack arg_track, sbyte* arg_buffer, uint arg_bufferLength, ulong arg_address, uint arg_blockSize, uint* arg_flags) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, sbyte*, uint, ulong, uint, uint*, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProduceDataForTrackIntoBufferLengthAtAddressBlockSizeIoFlags.Value, Native.Library, "produceDataForTrack:intoBuffer:length:atAddress:blockSize:ioFlags:"u8), arg_track, arg_buffer, arg_bufferLength, arg_address, arg_blockSize, arg_flags);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_uint_ulong_uint_ptr_uint(Handle, ObjCRuntime.Selector(ref Cache_ProduceDataForTrackIntoBufferLengthAtAddressBlockSizeIoFlags.Value, Native.Library, "produceDataForTrack:intoBuffer:length:atAddress:blockSize:ioFlags:"u8), arg_track.Handle, arg_buffer, arg_bufferLength, arg_address, arg_blockSize, arg_flags);
         private static class Cache_PrepareTrackForVerification { internal static nint Value; }
         public bool PrepareTrackForVerification(DiscRecording.DRTrack arg_track) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareTrackForVerification.Value, Native.Library, "prepareTrackForVerification:"u8), arg_track);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PrepareTrackForVerification.Value, Native.Library, "prepareTrackForVerification:"u8), arg_track.Handle);
         private static class Cache_VerifyPreGapForTrackInBufferLengthAtAddressBlockSizeIoFlags { internal static nint Value; }
         public bool VerifyPreGapForTrackInBufferLengthAtAddressBlockSizeIoFlags(DiscRecording.DRTrack arg_track, sbyte* arg_buffer, uint arg_bufferLength, ulong arg_address, uint arg_blockSize, uint* arg_flags) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, sbyte*, uint, ulong, uint, uint*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerifyPreGapForTrackInBufferLengthAtAddressBlockSizeIoFlags.Value, Native.Library, "verifyPreGapForTrack:inBuffer:length:atAddress:blockSize:ioFlags:"u8), arg_track, arg_buffer, arg_bufferLength, arg_address, arg_blockSize, arg_flags);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_uint_ulong_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_VerifyPreGapForTrackInBufferLengthAtAddressBlockSizeIoFlags.Value, Native.Library, "verifyPreGapForTrack:inBuffer:length:atAddress:blockSize:ioFlags:"u8), arg_track.Handle, arg_buffer, arg_bufferLength, arg_address, arg_blockSize, arg_flags);
         private static class Cache_VerifyDataForTrackInBufferLengthAtAddressBlockSizeIoFlags { internal static nint Value; }
         public bool VerifyDataForTrackInBufferLengthAtAddressBlockSizeIoFlags(DiscRecording.DRTrack arg_track, sbyte* arg_buffer, uint arg_bufferLength, ulong arg_address, uint arg_blockSize, uint* arg_flags) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, sbyte*, uint, ulong, uint, uint*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerifyDataForTrackInBufferLengthAtAddressBlockSizeIoFlags.Value, Native.Library, "verifyDataForTrack:inBuffer:length:atAddress:blockSize:ioFlags:"u8), arg_track, arg_buffer, arg_bufferLength, arg_address, arg_blockSize, arg_flags);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_uint_ulong_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_VerifyDataForTrackInBufferLengthAtAddressBlockSizeIoFlags.Value, Native.Library, "verifyDataForTrack:inBuffer:length:atAddress:blockSize:ioFlags:"u8), arg_track.Handle, arg_buffer, arg_bufferLength, arg_address, arg_blockSize, arg_flags);
         private static class Cache_CleanupTrackAfterVerification { internal static nint Value; }
         public bool CleanupTrackAfterVerification(DiscRecording.DRTrack arg_track) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CleanupTrackAfterVerification.Value, Native.Library, "cleanupTrackAfterVerification:"u8), arg_track);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CleanupTrackAfterVerification.Value, Native.Library, "cleanupTrackAfterVerification:"u8), arg_track.Handle);
     }
     public readonly partial struct DRBurn(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -281,55 +281,55 @@ public static unsafe partial class DiscRecording
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BurnForDevice { internal static nint Value; }
         public static DiscRecording.DRBurn BurnForDevice(DiscRecording.DRDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRDevice, DiscRecording.DRBurn>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BurnForDevice.Value, Native.Library, "burnForDevice:"u8), arg_device);
+            new DiscRecording.DRBurn(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BurnForDevice.Value, Native.Library, "burnForDevice:"u8), arg_device.Handle));
         private static class Cache_InitWithDevice { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithDevice(DiscRecording.DRDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRDevice, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), arg_device);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), arg_device.Handle));
         private static class Cache_WriteLayout { internal static nint Value; }
         public void WriteLayout(ObjCRuntime.ObjCObject arg_layout) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteLayout.Value, Native.Library, "writeLayout:"u8), arg_layout);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteLayout.Value, Native.Library, "writeLayout:"u8), arg_layout.Handle);
         private static class Cache_Status { internal static nint Value; }
         public Foundation.NSDictionary Status() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8)));
         private static class Cache_Abort { internal static nint Value; }
         public void Abort() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Abort.Value, Native.Library, "abort"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Abort.Value, Native.Library, "abort"u8));
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_SetProperties { internal static nint Value; }
         public void SetProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties.Handle);
         private static class Cache_Device { internal static nint Value; }
         public DiscRecording.DRDevice Device() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new DiscRecording.DRDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_RequestedBurnSpeed { internal static nint Value; }
         public float RequestedBurnSpeed() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestedBurnSpeed.Value, Native.Library, "requestedBurnSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RequestedBurnSpeed.Value, Native.Library, "requestedBurnSpeed"u8));
         private static class Cache_SetRequestedBurnSpeed { internal static nint Value; }
         public void SetRequestedBurnSpeed(float arg_speed) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequestedBurnSpeed.Value, Native.Library, "setRequestedBurnSpeed:"u8), arg_speed);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequestedBurnSpeed.Value, Native.Library, "setRequestedBurnSpeed:"u8), arg_speed);
         private static class Cache_Appendable { internal static nint Value; }
         public bool Appendable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Appendable.Value, Native.Library, "appendable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Appendable.Value, Native.Library, "appendable"u8));
         private static class Cache_SetAppendable { internal static nint Value; }
         public void SetAppendable(bool arg_appendable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppendable.Value, Native.Library, "setAppendable:"u8), arg_appendable);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppendable.Value, Native.Library, "setAppendable:"u8), arg_appendable);
         private static class Cache_VerifyDisc { internal static nint Value; }
         public bool VerifyDisc() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerifyDisc.Value, Native.Library, "verifyDisc"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_VerifyDisc.Value, Native.Library, "verifyDisc"u8));
         private static class Cache_SetVerifyDisc { internal static nint Value; }
         public void SetVerifyDisc(bool arg_verify) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVerifyDisc.Value, Native.Library, "setVerifyDisc:"u8), arg_verify);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetVerifyDisc.Value, Native.Library, "setVerifyDisc:"u8), arg_verify);
         private static class Cache_CompletionAction { internal static nint Value; }
         public Foundation.NSString CompletionAction() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompletionAction.Value, Native.Library, "completionAction"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompletionAction.Value, Native.Library, "completionAction"u8)));
         private static class Cache_SetCompletionAction { internal static nint Value; }
         public void SetCompletionAction(Foundation.NSString arg_action) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCompletionAction.Value, Native.Library, "setCompletionAction:"u8), arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCompletionAction.Value, Native.Library, "setCompletionAction:"u8), arg_action.Handle);
         private static class Cache_LayoutForImageFile { internal static nint Value; }
         public static ObjCRuntime.ObjCObject LayoutForImageFile(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutForImageFile.Value, Native.Library, "layoutForImageFile:"u8), arg_path);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutForImageFile.Value, Native.Library, "layoutForImageFile:"u8), arg_path.Handle));
     }
     public readonly partial struct DRCDTextBlock(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -340,40 +340,40 @@ public static unsafe partial class DiscRecording
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ArrayOfCDTextBlocksFromPacks { internal static nint Value; }
         public static Foundation.NSArray ArrayOfCDTextBlocksFromPacks(Foundation.NSData arg_packs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ArrayOfCDTextBlocksFromPacks.Value, Native.Library, "arrayOfCDTextBlocksFromPacks:"u8), arg_packs);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ArrayOfCDTextBlocksFromPacks.Value, Native.Library, "arrayOfCDTextBlocksFromPacks:"u8), arg_packs.Handle));
         private static class Cache_CdTextBlockWithLanguageEncoding { internal static nint Value; }
         public static DiscRecording.DRCDTextBlock CdTextBlockWithLanguageEncoding(Foundation.NSString arg_lang, nuint arg_enc) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, DiscRecording.DRCDTextBlock>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CdTextBlockWithLanguageEncoding.Value, Native.Library, "cdTextBlockWithLanguage:encoding:"u8), arg_lang, arg_enc);
+            new DiscRecording.DRCDTextBlock(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CdTextBlockWithLanguageEncoding.Value, Native.Library, "cdTextBlockWithLanguage:encoding:"u8), arg_lang.Handle, arg_enc));
         private static class Cache_InitWithLanguageEncoding { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithLanguageEncoding(Foundation.NSString arg_lang, nuint arg_enc) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageEncoding.Value, Native.Library, "initWithLanguage:encoding:"u8), arg_lang, arg_enc);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageEncoding.Value, Native.Library, "initWithLanguage:encoding:"u8), arg_lang.Handle, arg_enc));
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_SetProperties { internal static nint Value; }
         public void SetProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties.Handle);
         private static class Cache_TrackDictionaries { internal static nint Value; }
         public Foundation.NSArray TrackDictionaries() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrackDictionaries.Value, Native.Library, "trackDictionaries"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TrackDictionaries.Value, Native.Library, "trackDictionaries"u8)));
         private static class Cache_SetTrackDictionaries { internal static nint Value; }
         public void SetTrackDictionaries(Foundation.NSArray arg_tracks) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTrackDictionaries.Value, Native.Library, "setTrackDictionaries:"u8), arg_tracks);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTrackDictionaries.Value, Native.Library, "setTrackDictionaries:"u8), arg_tracks.Handle);
         private static class Cache_ObjectForKeyOfTrack { internal static nint Value; }
         public ObjCRuntime.ObjCObject ObjectForKeyOfTrack(Foundation.NSString arg_key, nuint arg_trackIndex) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyOfTrack.Value, Native.Library, "objectForKey:ofTrack:"u8), arg_key, arg_trackIndex);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyOfTrack.Value, Native.Library, "objectForKey:ofTrack:"u8), arg_key.Handle, arg_trackIndex));
         private static class Cache_SetObjectForKeyOfTrack { internal static nint Value; }
         public void SetObjectForKeyOfTrack(ObjCRuntime.ObjCObject arg_value, Foundation.NSString arg_key, nuint arg_trackIndex) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetObjectForKeyOfTrack.Value, Native.Library, "setObject:forKey:ofTrack:"u8), arg_value, arg_key, arg_trackIndex);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetObjectForKeyOfTrack.Value, Native.Library, "setObject:forKey:ofTrack:"u8), arg_value.Handle, arg_key.Handle, arg_trackIndex);
         private static class Cache_Flatten { internal static nint Value; }
         public nuint Flatten() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Flatten.Value, Native.Library, "flatten"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Flatten.Value, Native.Library, "flatten"u8));
         private static class Cache_Language { internal static nint Value; }
         public Foundation.NSString Language() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_Encoding { internal static nint Value; }
         public nuint Encoding() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Encoding.Value, Native.Library, "encoding"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Encoding.Value, Native.Library, "encoding"u8));
     }
     public readonly partial struct DRErase(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -384,31 +384,31 @@ public static unsafe partial class DiscRecording
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EraseForDevice { internal static nint Value; }
         public static DiscRecording.DRErase EraseForDevice(DiscRecording.DRDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRDevice, DiscRecording.DRErase>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EraseForDevice.Value, Native.Library, "eraseForDevice:"u8), arg_device);
+            new DiscRecording.DRErase(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EraseForDevice.Value, Native.Library, "eraseForDevice:"u8), arg_device.Handle));
         private static class Cache_InitWithDevice { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithDevice(DiscRecording.DRDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRDevice, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), arg_device);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), arg_device.Handle));
         private static class Cache_Start { internal static nint Value; }
         public void Start() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
         private static class Cache_Status { internal static nint Value; }
         public Foundation.NSDictionary Status() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8)));
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_SetProperties { internal static nint Value; }
         public void SetProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties.Handle);
         private static class Cache_Device { internal static nint Value; }
         public DiscRecording.DRDevice Device() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new DiscRecording.DRDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_EraseType { internal static nint Value; }
         public Foundation.NSString EraseType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraseType.Value, Native.Library, "eraseType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EraseType.Value, Native.Library, "eraseType"u8)));
         private static class Cache_SetEraseType { internal static nint Value; }
         public void SetEraseType(Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEraseType.Value, Native.Library, "setEraseType:"u8), arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEraseType.Value, Native.Library, "setEraseType:"u8), arg_type.Handle);
     }
     public readonly partial struct DRFSObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -419,58 +419,58 @@ public static unsafe partial class DiscRecording
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsVirtual { internal static nint Value; }
         public bool IsVirtual() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVirtual.Value, Native.Library, "isVirtual"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVirtual.Value, Native.Library, "isVirtual"u8));
         private static class Cache_SourcePath { internal static nint Value; }
         public Foundation.NSString SourcePath() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePath.Value, Native.Library, "sourcePath"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePath.Value, Native.Library, "sourcePath"u8)));
         private static class Cache_Parent { internal static nint Value; }
         public DiscRecording.DRFolder Parent() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFolder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8));
+            new DiscRecording.DRFolder(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8)));
         private static class Cache_BaseName { internal static nint Value; }
         public Foundation.NSString BaseName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseName.Value, Native.Library, "baseName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BaseName.Value, Native.Library, "baseName"u8)));
         private static class Cache_SetBaseName { internal static nint Value; }
         public void SetBaseName(Foundation.NSString arg_baseName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBaseName.Value, Native.Library, "setBaseName:"u8), arg_baseName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBaseName.Value, Native.Library, "setBaseName:"u8), arg_baseName.Handle);
         private static class Cache_SpecificNameForFilesystem { internal static nint Value; }
         public Foundation.NSString SpecificNameForFilesystem(Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecificNameForFilesystem.Value, Native.Library, "specificNameForFilesystem:"u8), arg_filesystem);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpecificNameForFilesystem.Value, Native.Library, "specificNameForFilesystem:"u8), arg_filesystem.Handle));
         private static class Cache_SpecificNames { internal static nint Value; }
         public Foundation.NSDictionary SpecificNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecificNames.Value, Native.Library, "specificNames"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpecificNames.Value, Native.Library, "specificNames"u8)));
         private static class Cache_SetSpecificNameForFilesystem { internal static nint Value; }
         public void SetSpecificNameForFilesystem(Foundation.NSString arg_name, Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpecificNameForFilesystem.Value, Native.Library, "setSpecificName:forFilesystem:"u8), arg_name, arg_filesystem);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpecificNameForFilesystem.Value, Native.Library, "setSpecificName:forFilesystem:"u8), arg_name.Handle, arg_filesystem.Handle);
         private static class Cache_SetSpecificNames { internal static nint Value; }
         public void SetSpecificNames(Foundation.NSDictionary arg_specificNames) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpecificNames.Value, Native.Library, "setSpecificNames:"u8), arg_specificNames);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpecificNames.Value, Native.Library, "setSpecificNames:"u8), arg_specificNames.Handle);
         private static class Cache_MangledNameForFilesystem { internal static nint Value; }
         public Foundation.NSString MangledNameForFilesystem(Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MangledNameForFilesystem.Value, Native.Library, "mangledNameForFilesystem:"u8), arg_filesystem);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MangledNameForFilesystem.Value, Native.Library, "mangledNameForFilesystem:"u8), arg_filesystem.Handle));
         private static class Cache_MangledNames { internal static nint Value; }
         public Foundation.NSDictionary MangledNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MangledNames.Value, Native.Library, "mangledNames"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MangledNames.Value, Native.Library, "mangledNames"u8)));
         private static class Cache_PropertyForKeyInFilesystemMergeWithOtherFilesystems { internal static nint Value; }
         public ObjCRuntime.ObjCObject PropertyForKeyInFilesystemMergeWithOtherFilesystems(Foundation.NSString arg_key, Foundation.NSString arg_filesystem, bool arg_merge) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, bool, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PropertyForKeyInFilesystemMergeWithOtherFilesystems.Value, Native.Library, "propertyForKey:inFilesystem:mergeWithOtherFilesystems:"u8), arg_key, arg_filesystem, arg_merge);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_PropertyForKeyInFilesystemMergeWithOtherFilesystems.Value, Native.Library, "propertyForKey:inFilesystem:mergeWithOtherFilesystems:"u8), arg_key.Handle, arg_filesystem.Handle, arg_merge));
         private static class Cache_PropertiesForFilesystemMergeWithOtherFilesystems { internal static nint Value; }
         public Foundation.NSDictionary PropertiesForFilesystemMergeWithOtherFilesystems(Foundation.NSString arg_filesystem, bool arg_merge) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PropertiesForFilesystemMergeWithOtherFilesystems.Value, Native.Library, "propertiesForFilesystem:mergeWithOtherFilesystems:"u8), arg_filesystem, arg_merge);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_PropertiesForFilesystemMergeWithOtherFilesystems.Value, Native.Library, "propertiesForFilesystem:mergeWithOtherFilesystems:"u8), arg_filesystem.Handle, arg_merge));
         private static class Cache_SetPropertyForKeyInFilesystem { internal static nint Value; }
         public void SetPropertyForKeyInFilesystem(ObjCRuntime.ObjCObject arg_property, Foundation.NSString arg_key, Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPropertyForKeyInFilesystem.Value, Native.Library, "setProperty:forKey:inFilesystem:"u8), arg_property, arg_key, arg_filesystem);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPropertyForKeyInFilesystem.Value, Native.Library, "setProperty:forKey:inFilesystem:"u8), arg_property.Handle, arg_key.Handle, arg_filesystem.Handle);
         private static class Cache_SetPropertiesInFilesystem { internal static nint Value; }
         public void SetPropertiesInFilesystem(Foundation.NSDictionary arg_properties, Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPropertiesInFilesystem.Value, Native.Library, "setProperties:inFilesystem:"u8), arg_properties, arg_filesystem);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPropertiesInFilesystem.Value, Native.Library, "setProperties:inFilesystem:"u8), arg_properties.Handle, arg_filesystem.Handle);
         private static class Cache_ExplicitFilesystemMask { internal static nint Value; }
         public uint ExplicitFilesystemMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExplicitFilesystemMask.Value, Native.Library, "explicitFilesystemMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ExplicitFilesystemMask.Value, Native.Library, "explicitFilesystemMask"u8));
         private static class Cache_SetExplicitFilesystemMask { internal static nint Value; }
         public void SetExplicitFilesystemMask(uint arg_mask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExplicitFilesystemMask.Value, Native.Library, "setExplicitFilesystemMask:"u8), arg_mask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExplicitFilesystemMask.Value, Native.Library, "setExplicitFilesystemMask:"u8), arg_mask);
         private static class Cache_EffectiveFilesystemMask { internal static nint Value; }
         public uint EffectiveFilesystemMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EffectiveFilesystemMask.Value, Native.Library, "effectiveFilesystemMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_EffectiveFilesystemMask.Value, Native.Library, "effectiveFilesystemMask"u8));
     }
     public readonly partial struct DRFolder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -481,31 +481,31 @@ public static unsafe partial class DiscRecording
         public DiscRecording.DRFSObject AsDRFSObject => new(Handle);
         private static class Cache_FolderWithPath { internal static nint Value; }
         public static DiscRecording.DRFolder FolderWithPath(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DiscRecording.DRFolder>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FolderWithPath.Value, Native.Library, "folderWithPath:"u8), arg_path);
+            new DiscRecording.DRFolder(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FolderWithPath.Value, Native.Library, "folderWithPath:"u8), arg_path.Handle));
         private static class Cache_InitWithPath { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithPath(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPath.Value, Native.Library, "initWithPath:"u8), arg_path);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPath.Value, Native.Library, "initWithPath:"u8), arg_path.Handle));
         private static class Cache_VirtualFolderWithName { internal static nint Value; }
         public static DiscRecording.DRFolder VirtualFolderWithName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DiscRecording.DRFolder>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VirtualFolderWithName.Value, Native.Library, "virtualFolderWithName:"u8), arg_name);
+            new DiscRecording.DRFolder(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VirtualFolderWithName.Value, Native.Library, "virtualFolderWithName:"u8), arg_name.Handle));
         private static class Cache_InitWithName { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithName.Value, Native.Library, "initWithName:"u8), arg_name);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithName.Value, Native.Library, "initWithName:"u8), arg_name.Handle));
         private static class Cache_MakeVirtual { internal static nint Value; }
         public void MakeVirtual() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeVirtual.Value, Native.Library, "makeVirtual"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MakeVirtual.Value, Native.Library, "makeVirtual"u8));
         private static class Cache_AddChild { internal static nint Value; }
         public void AddChild(DiscRecording.DRFSObject arg_child) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddChild.Value, Native.Library, "addChild:"u8), arg_child);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddChild.Value, Native.Library, "addChild:"u8), arg_child.Handle);
         private static class Cache_RemoveChild { internal static nint Value; }
         public void RemoveChild(DiscRecording.DRFSObject arg_child) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveChild.Value, Native.Library, "removeChild:"u8), arg_child);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveChild.Value, Native.Library, "removeChild:"u8), arg_child.Handle);
         private static class Cache_Count { internal static nint Value; }
         public nuint Count() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
         private static class Cache_Children { internal static nint Value; }
         public Foundation.NSArray Children() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Children.Value, Native.Library, "children"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Children.Value, Native.Library, "children"u8)));
     }
     public readonly partial struct DRFile(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -516,34 +516,34 @@ public static unsafe partial class DiscRecording
         public DiscRecording.DRFSObject AsDRFSObject => new(Handle);
         private static class Cache_FileWithPath { internal static nint Value; }
         public static DiscRecording.DRFile FileWithPath(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DiscRecording.DRFile>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FileWithPath.Value, Native.Library, "fileWithPath:"u8), arg_path);
+            new DiscRecording.DRFile(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FileWithPath.Value, Native.Library, "fileWithPath:"u8), arg_path.Handle));
         private static class Cache_InitWithPath { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithPath(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPath.Value, Native.Library, "initWithPath:"u8), arg_path);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPath.Value, Native.Library, "initWithPath:"u8), arg_path.Handle));
         private static class Cache_VirtualFileWithNameData { internal static nint Value; }
         public static DiscRecording.DRFile VirtualFileWithNameData(Foundation.NSString arg_name, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSData, DiscRecording.DRFile>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VirtualFileWithNameData.Value, Native.Library, "virtualFileWithName:data:"u8), arg_name, arg_data);
+            new DiscRecording.DRFile(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VirtualFileWithNameData.Value, Native.Library, "virtualFileWithName:data:"u8), arg_name.Handle, arg_data.Handle));
         private static class Cache_VirtualFileWithNameDataProducer { internal static nint Value; }
         public static DiscRecording.DRFile VirtualFileWithNameDataProducer(Foundation.NSString arg_name, ObjCRuntime.ObjCObject arg_producer) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject, DiscRecording.DRFile>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VirtualFileWithNameDataProducer.Value, Native.Library, "virtualFileWithName:dataProducer:"u8), arg_name, arg_producer);
+            new DiscRecording.DRFile(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VirtualFileWithNameDataProducer.Value, Native.Library, "virtualFileWithName:dataProducer:"u8), arg_name.Handle, arg_producer.Handle));
         private static class Cache_InitWithNameData { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithNameData(Foundation.NSString arg_name, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSData, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameData.Value, Native.Library, "initWithName:data:"u8), arg_name, arg_data);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameData.Value, Native.Library, "initWithName:data:"u8), arg_name.Handle, arg_data.Handle));
         private static class Cache_InitWithNameDataProducer { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithNameDataProducer(Foundation.NSString arg_name, ObjCRuntime.ObjCObject arg_producer) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameDataProducer.Value, Native.Library, "initWithName:dataProducer:"u8), arg_name, arg_producer);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameDataProducer.Value, Native.Library, "initWithName:dataProducer:"u8), arg_name.Handle, arg_producer.Handle));
         private static class Cache_HardLinkPointingToInFilesystem { internal static nint Value; }
         public static DiscRecording.DRFile HardLinkPointingToInFilesystem(DiscRecording.DRFile arg_original, Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFile, Foundation.NSString, DiscRecording.DRFile>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HardLinkPointingToInFilesystem.Value, Native.Library, "hardLinkPointingTo:inFilesystem:"u8), arg_original, arg_filesystem);
+            new DiscRecording.DRFile(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HardLinkPointingToInFilesystem.Value, Native.Library, "hardLinkPointingTo:inFilesystem:"u8), arg_original.Handle, arg_filesystem.Handle));
         private static class Cache_SymLinkPointingToInFilesystem { internal static nint Value; }
         public static DiscRecording.DRFile SymLinkPointingToInFilesystem(DiscRecording.DRFSObject arg_original, Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFSObject, Foundation.NSString, DiscRecording.DRFile>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SymLinkPointingToInFilesystem.Value, Native.Library, "symLinkPointingTo:inFilesystem:"u8), arg_original, arg_filesystem);
+            new DiscRecording.DRFile(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SymLinkPointingToInFilesystem.Value, Native.Library, "symLinkPointingTo:inFilesystem:"u8), arg_original.Handle, arg_filesystem.Handle));
         private static class Cache_FinderAliasPointingToInFilesystem { internal static nint Value; }
         public static DiscRecording.DRFile FinderAliasPointingToInFilesystem(DiscRecording.DRFSObject arg_original, Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFSObject, Foundation.NSString, DiscRecording.DRFile>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FinderAliasPointingToInFilesystem.Value, Native.Library, "finderAliasPointingTo:inFilesystem:"u8), arg_original, arg_filesystem);
+            new DiscRecording.DRFile(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FinderAliasPointingToInFilesystem.Value, Native.Library, "finderAliasPointingTo:inFilesystem:"u8), arg_original.Handle, arg_filesystem.Handle));
         private static class Cache_InitWithLinkTypePointingToInFilesystem { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithLinkTypePointingToInFilesystem(Foundation.NSString arg_linkType, DiscRecording.DRFSObject arg_original, Foundation.NSString arg_filesystem) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DiscRecording.DRFSObject, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLinkTypePointingToInFilesystem.Value, Native.Library, "initWithLinkType:pointingTo:inFilesystem:"u8), arg_linkType, arg_original, arg_filesystem);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLinkTypePointingToInFilesystem.Value, Native.Library, "initWithLinkType:pointingTo:inFilesystem:"u8), arg_linkType.Handle, arg_original.Handle, arg_filesystem.Handle));
     }
     public readonly partial struct DRFileDataProductionProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -553,19 +553,19 @@ public static unsafe partial class DiscRecording
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "DRFileDataProduction"u8);
         private static class Cache_CalculateSizeOfFileForkEstimating { internal static nint Value; }
         public ulong CalculateSizeOfFileForkEstimating(DiscRecording.DRFile arg_file, uint arg_fork, bool arg_estimate) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFile, uint, bool, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CalculateSizeOfFileForkEstimating.Value, Native.Library, "calculateSizeOfFile:fork:estimating:"u8), arg_file, arg_fork, arg_estimate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_uint_bool_ulong(Handle, ObjCRuntime.Selector(ref Cache_CalculateSizeOfFileForkEstimating.Value, Native.Library, "calculateSizeOfFile:fork:estimating:"u8), arg_file.Handle, arg_fork, arg_estimate);
         private static class Cache_PrepareFileForBurn { internal static nint Value; }
         public bool PrepareFileForBurn(DiscRecording.DRFile arg_file) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFile, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareFileForBurn.Value, Native.Library, "prepareFileForBurn:"u8), arg_file);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PrepareFileForBurn.Value, Native.Library, "prepareFileForBurn:"u8), arg_file.Handle);
         private static class Cache_ProduceFileForkIntoBufferLengthAtAddressBlockSize { internal static nint Value; }
         public uint ProduceFileForkIntoBufferLengthAtAddressBlockSize(DiscRecording.DRFile arg_file, uint arg_fork, sbyte* arg_buffer, uint arg_bufferLength, ulong arg_address, uint arg_blockSize) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFile, uint, sbyte*, uint, ulong, uint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProduceFileForkIntoBufferLengthAtAddressBlockSize.Value, Native.Library, "produceFile:fork:intoBuffer:length:atAddress:blockSize:"u8), arg_file, arg_fork, arg_buffer, arg_bufferLength, arg_address, arg_blockSize);
+            PommeFrameworksDispatch.msg_nint_nint_nint_uint_ptr_uint_ulong_uint_uint(Handle, ObjCRuntime.Selector(ref Cache_ProduceFileForkIntoBufferLengthAtAddressBlockSize.Value, Native.Library, "produceFile:fork:intoBuffer:length:atAddress:blockSize:"u8), arg_file.Handle, arg_fork, arg_buffer, arg_bufferLength, arg_address, arg_blockSize);
         private static class Cache_PrepareFileForVerification { internal static nint Value; }
         public bool PrepareFileForVerification(DiscRecording.DRFile arg_file) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFile, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareFileForVerification.Value, Native.Library, "prepareFileForVerification:"u8), arg_file);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PrepareFileForVerification.Value, Native.Library, "prepareFileForVerification:"u8), arg_file.Handle);
         private static class Cache_CleanupFileAfterBurn { internal static nint Value; }
         public void CleanupFileAfterBurn(DiscRecording.DRFile arg_file) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRFile, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CleanupFileAfterBurn.Value, Native.Library, "cleanupFileAfterBurn:"u8), arg_file);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CleanupFileAfterBurn.Value, Native.Library, "cleanupFileAfterBurn:"u8), arg_file.Handle);
     }
     public readonly partial struct DRMSFFormatter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -576,13 +576,13 @@ public static unsafe partial class DiscRecording
         public Foundation.NSFormatter AsNSFormatter => new(Handle);
         private static class Cache_InitWithFormat { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithFormat(Foundation.NSString arg_format) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormat.Value, Native.Library, "initWithFormat:"u8), arg_format);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormat.Value, Native.Library, "initWithFormat:"u8), arg_format.Handle));
         private static class Cache_Format { internal static nint Value; }
         public Foundation.NSString Format() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8)));
         private static class Cache_SetFormat { internal static nint Value; }
         public void SetFormat(Foundation.NSString arg_format) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFormat.Value, Native.Library, "setFormat:"u8), arg_format);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFormat.Value, Native.Library, "setFormat:"u8), arg_format.Handle);
     }
     public readonly partial struct DRNotificationCenter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -593,13 +593,13 @@ public static unsafe partial class DiscRecording
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CurrentRunLoopCenter { internal static nint Value; }
         public static DiscRecording.DRNotificationCenter CurrentRunLoopCenter() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRNotificationCenter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRunLoopCenter.Value, Native.Library, "currentRunLoopCenter"u8));
+            new DiscRecording.DRNotificationCenter(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRunLoopCenter.Value, Native.Library, "currentRunLoopCenter"u8)));
         private static class Cache_AddObserverSelectorNameObject { internal static nint Value; }
         public void AddObserverSelectorNameObject(ObjCRuntime.ObjCObject arg_observer, ObjCRuntime.ObjCSelector arg_aSelector, Foundation.NSString arg_notificationName, ObjCRuntime.ObjCObject arg_anObject) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, Foundation.NSString, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddObserverSelectorNameObject.Value, Native.Library, "addObserver:selector:name:object:"u8), arg_observer, arg_aSelector, arg_notificationName, arg_anObject);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddObserverSelectorNameObject.Value, Native.Library, "addObserver:selector:name:object:"u8), arg_observer.Handle, arg_aSelector.Handle, arg_notificationName.Handle, arg_anObject.Handle);
         private static class Cache_RemoveObserverNameObject { internal static nint Value; }
         public void RemoveObserverNameObject(ObjCRuntime.ObjCObject arg_observer, Foundation.NSString arg_aName, ObjCRuntime.ObjCObject arg_anObject) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserverNameObject.Value, Native.Library, "removeObserver:name:object:"u8), arg_observer, arg_aName, arg_anObject);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserverNameObject.Value, Native.Library, "removeObserver:name:object:"u8), arg_observer.Handle, arg_aName.Handle, arg_anObject.Handle);
     }
     public const uint kDRBlockSizeAudio = unchecked((uint)2352);
     public const uint kDRBlockSizeMode1Data = unchecked((uint)2048);
@@ -769,289 +769,289 @@ public static unsafe partial class DiscRecording
     public const uint DRFileForkResource = unchecked((uint)1);
     private static class Cache_DRSetRefCon { internal static nint Value; }
     public static void DRSetRefCon(void* arg_ref, void* arg_refCon, DiscRecording.DRRefConCallbacks* arg_callbacks) =>
-        ((delegate* unmanaged<void*, void*, DiscRecording.DRRefConCallbacks*, void>) ObjCRuntime.Export(ref Cache_DRSetRefCon.Value, Native.Library, "DRSetRefCon"))(arg_ref, arg_refCon, arg_callbacks);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRSetRefCon.Value, Native.Library, "DRSetRefCon"), arg_ref, arg_refCon, arg_callbacks, "DRSetRefCon");
     private static class Cache_DRGetRefCon { internal static nint Value; }
     public static void* DRGetRefCon(void* arg_ref) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRGetRefCon.Value, Native.Library, "DRGetRefCon"))(arg_ref);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRGetRefCon.Value, Native.Library, "DRGetRefCon"), arg_ref, "DRGetRefCon");
     private static class Cache_DRCopyLocalizedStringForValue { internal static nint Value; }
     public static void* DRCopyLocalizedStringForValue(void* arg_value) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForValue.Value, Native.Library, "DRCopyLocalizedStringForValue"))(arg_value);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForValue.Value, Native.Library, "DRCopyLocalizedStringForValue"), arg_value, "DRCopyLocalizedStringForValue");
     private static class Cache_DRDeviceGetTypeID { internal static nint Value; }
     public static ulong DRDeviceGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRDeviceGetTypeID.Value, Native.Library, "DRDeviceGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRDeviceGetTypeID.Value, Native.Library, "DRDeviceGetTypeID"), "DRDeviceGetTypeID");
     private static class Cache_DRCopyDeviceArray { internal static nint Value; }
     public static void* DRCopyDeviceArray() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_DRCopyDeviceArray.Value, Native.Library, "DRCopyDeviceArray"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRCopyDeviceArray.Value, Native.Library, "DRCopyDeviceArray"), "DRCopyDeviceArray");
     private static class Cache_DRDeviceCopyDeviceForBSDName { internal static nint Value; }
     public static void* DRDeviceCopyDeviceForBSDName(void* arg_name) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRDeviceCopyDeviceForBSDName.Value, Native.Library, "DRDeviceCopyDeviceForBSDName"))(arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyDeviceForBSDName.Value, Native.Library, "DRDeviceCopyDeviceForBSDName"), arg_name, "DRDeviceCopyDeviceForBSDName");
     private static class Cache_DRDeviceCopyDeviceForIORegistryEntryPath { internal static nint Value; }
     public static void* DRDeviceCopyDeviceForIORegistryEntryPath(void* arg_path) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRDeviceCopyDeviceForIORegistryEntryPath.Value, Native.Library, "DRDeviceCopyDeviceForIORegistryEntryPath"))(arg_path);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyDeviceForIORegistryEntryPath.Value, Native.Library, "DRDeviceCopyDeviceForIORegistryEntryPath"), arg_path, "DRDeviceCopyDeviceForIORegistryEntryPath");
     private static class Cache_DRDeviceIsValid { internal static nint Value; }
     public static byte DRDeviceIsValid(void* arg_device) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_DRDeviceIsValid.Value, Native.Library, "DRDeviceIsValid"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_DRDeviceIsValid.Value, Native.Library, "DRDeviceIsValid"), arg_device, "DRDeviceIsValid");
     private static class Cache_DRDeviceOpenTray { internal static nint Value; }
     public static int DRDeviceOpenTray(void* arg_device) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DRDeviceOpenTray.Value, Native.Library, "DRDeviceOpenTray"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DRDeviceOpenTray.Value, Native.Library, "DRDeviceOpenTray"), arg_device, "DRDeviceOpenTray");
     private static class Cache_DRDeviceCloseTray { internal static nint Value; }
     public static int DRDeviceCloseTray(void* arg_device) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DRDeviceCloseTray.Value, Native.Library, "DRDeviceCloseTray"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DRDeviceCloseTray.Value, Native.Library, "DRDeviceCloseTray"), arg_device, "DRDeviceCloseTray");
     private static class Cache_DRDeviceEjectMedia { internal static nint Value; }
     public static int DRDeviceEjectMedia(void* arg_device) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DRDeviceEjectMedia.Value, Native.Library, "DRDeviceEjectMedia"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DRDeviceEjectMedia.Value, Native.Library, "DRDeviceEjectMedia"), arg_device, "DRDeviceEjectMedia");
     private static class Cache_DRDeviceAcquireMediaReservation { internal static nint Value; }
     public static void DRDeviceAcquireMediaReservation(void* arg_device) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DRDeviceAcquireMediaReservation.Value, Native.Library, "DRDeviceAcquireMediaReservation"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRDeviceAcquireMediaReservation.Value, Native.Library, "DRDeviceAcquireMediaReservation"), arg_device, "DRDeviceAcquireMediaReservation");
     private static class Cache_DRDeviceReleaseMediaReservation { internal static nint Value; }
     public static void DRDeviceReleaseMediaReservation(void* arg_device) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DRDeviceReleaseMediaReservation.Value, Native.Library, "DRDeviceReleaseMediaReservation"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRDeviceReleaseMediaReservation.Value, Native.Library, "DRDeviceReleaseMediaReservation"), arg_device, "DRDeviceReleaseMediaReservation");
     private static class Cache_DRDeviceAcquireExclusiveAccess { internal static nint Value; }
     public static int DRDeviceAcquireExclusiveAccess(void* arg_device) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DRDeviceAcquireExclusiveAccess.Value, Native.Library, "DRDeviceAcquireExclusiveAccess"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DRDeviceAcquireExclusiveAccess.Value, Native.Library, "DRDeviceAcquireExclusiveAccess"), arg_device, "DRDeviceAcquireExclusiveAccess");
     private static class Cache_DRDeviceReleaseExclusiveAccess { internal static nint Value; }
     public static void DRDeviceReleaseExclusiveAccess(void* arg_device) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DRDeviceReleaseExclusiveAccess.Value, Native.Library, "DRDeviceReleaseExclusiveAccess"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRDeviceReleaseExclusiveAccess.Value, Native.Library, "DRDeviceReleaseExclusiveAccess"), arg_device, "DRDeviceReleaseExclusiveAccess");
     private static class Cache_DRDeviceCopyInfo { internal static nint Value; }
     public static void* DRDeviceCopyInfo(void* arg_device) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRDeviceCopyInfo.Value, Native.Library, "DRDeviceCopyInfo"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyInfo.Value, Native.Library, "DRDeviceCopyInfo"), arg_device, "DRDeviceCopyInfo");
     private static class Cache_DRDeviceCopyStatus { internal static nint Value; }
     public static void* DRDeviceCopyStatus(void* arg_device) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRDeviceCopyStatus.Value, Native.Library, "DRDeviceCopyStatus"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyStatus.Value, Native.Library, "DRDeviceCopyStatus"), arg_device, "DRDeviceCopyStatus");
     private static class Cache_DRDeviceKPSForXFactor { internal static nint Value; }
     public static float DRDeviceKPSForXFactor(void* arg_deviceOrMediaType, float arg_xfactor) =>
-        ((delegate* unmanaged<void*, float, float>) ObjCRuntime.Export(ref Cache_DRDeviceKPSForXFactor.Value, Native.Library, "DRDeviceKPSForXFactor"))(arg_deviceOrMediaType, arg_xfactor);
+        PommeFrameworksDispatch.call_ptr_float_float(ObjCRuntime.Export(ref Cache_DRDeviceKPSForXFactor.Value, Native.Library, "DRDeviceKPSForXFactor"), arg_deviceOrMediaType, arg_xfactor, "DRDeviceKPSForXFactor");
     private static class Cache_DRDeviceXFactorForKPS { internal static nint Value; }
     public static float DRDeviceXFactorForKPS(void* arg_deviceOrMediaType, float arg_kps) =>
-        ((delegate* unmanaged<void*, float, float>) ObjCRuntime.Export(ref Cache_DRDeviceXFactorForKPS.Value, Native.Library, "DRDeviceXFactorForKPS"))(arg_deviceOrMediaType, arg_kps);
+        PommeFrameworksDispatch.call_ptr_float_float(ObjCRuntime.Export(ref Cache_DRDeviceXFactorForKPS.Value, Native.Library, "DRDeviceXFactorForKPS"), arg_deviceOrMediaType, arg_kps, "DRDeviceXFactorForKPS");
     private static class Cache_DRTrackGetTypeID { internal static nint Value; }
     public static ulong DRTrackGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRTrackGetTypeID.Value, Native.Library, "DRTrackGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRTrackGetTypeID.Value, Native.Library, "DRTrackGetTypeID"), "DRTrackGetTypeID");
     private static class Cache_DRTrackCreate { internal static nint Value; }
     public static void* DRTrackCreate(void* arg_properties, void* arg_callback) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_DRTrackCreate.Value, Native.Library, "DRTrackCreate"))(arg_properties, arg_callback);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRTrackCreate.Value, Native.Library, "DRTrackCreate"), arg_properties, arg_callback, "DRTrackCreate");
     private static class Cache_DRTrackSetProperties { internal static nint Value; }
     public static void DRTrackSetProperties(void* arg_track, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRTrackSetProperties.Value, Native.Library, "DRTrackSetProperties"))(arg_track, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRTrackSetProperties.Value, Native.Library, "DRTrackSetProperties"), arg_track, arg_properties, "DRTrackSetProperties");
     private static class Cache_DRTrackGetProperties { internal static nint Value; }
     public static void* DRTrackGetProperties(void* arg_track) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRTrackGetProperties.Value, Native.Library, "DRTrackGetProperties"))(arg_track);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRTrackGetProperties.Value, Native.Library, "DRTrackGetProperties"), arg_track, "DRTrackGetProperties");
     private static class Cache_DRTrackSpeedTest { internal static nint Value; }
     public static float DRTrackSpeedTest(void* arg_track, uint arg_howManyMilliseconds, uint arg_howManyBytes) =>
-        ((delegate* unmanaged<void*, uint, uint, float>) ObjCRuntime.Export(ref Cache_DRTrackSpeedTest.Value, Native.Library, "DRTrackSpeedTest"))(arg_track, arg_howManyMilliseconds, arg_howManyBytes);
+        PommeFrameworksDispatch.call_ptr_uint_uint_float(ObjCRuntime.Export(ref Cache_DRTrackSpeedTest.Value, Native.Library, "DRTrackSpeedTest"), arg_track, arg_howManyMilliseconds, arg_howManyBytes, "DRTrackSpeedTest");
     private static class Cache_DRTrackEstimateLength { internal static nint Value; }
     public static ulong DRTrackEstimateLength(void* arg_track) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_DRTrackEstimateLength.Value, Native.Library, "DRTrackEstimateLength"))(arg_track);
+        PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_DRTrackEstimateLength.Value, Native.Library, "DRTrackEstimateLength"), arg_track, "DRTrackEstimateLength");
     private static class Cache_DRBurnGetTypeID { internal static nint Value; }
     public static ulong DRBurnGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRBurnGetTypeID.Value, Native.Library, "DRBurnGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRBurnGetTypeID.Value, Native.Library, "DRBurnGetTypeID"), "DRBurnGetTypeID");
     private static class Cache_DRBurnCreate { internal static nint Value; }
     public static void* DRBurnCreate(void* arg_device) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRBurnCreate.Value, Native.Library, "DRBurnCreate"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnCreate.Value, Native.Library, "DRBurnCreate"), arg_device, "DRBurnCreate");
     private static class Cache_DRBurnWriteLayout { internal static nint Value; }
     public static int DRBurnWriteLayout(void* arg_burn, void* arg_layout) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_DRBurnWriteLayout.Value, Native.Library, "DRBurnWriteLayout"))(arg_burn, arg_layout);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DRBurnWriteLayout.Value, Native.Library, "DRBurnWriteLayout"), arg_burn, arg_layout, "DRBurnWriteLayout");
     private static class Cache_DRBurnAbort { internal static nint Value; }
     public static void DRBurnAbort(void* arg_burn) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DRBurnAbort.Value, Native.Library, "DRBurnAbort"))(arg_burn);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRBurnAbort.Value, Native.Library, "DRBurnAbort"), arg_burn, "DRBurnAbort");
     private static class Cache_DRBurnCopyStatus { internal static nint Value; }
     public static void* DRBurnCopyStatus(void* arg_burn) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRBurnCopyStatus.Value, Native.Library, "DRBurnCopyStatus"))(arg_burn);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnCopyStatus.Value, Native.Library, "DRBurnCopyStatus"), arg_burn, "DRBurnCopyStatus");
     private static class Cache_DRBurnGetDevice { internal static nint Value; }
     public static void* DRBurnGetDevice(void* arg_burn) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRBurnGetDevice.Value, Native.Library, "DRBurnGetDevice"))(arg_burn);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnGetDevice.Value, Native.Library, "DRBurnGetDevice"), arg_burn, "DRBurnGetDevice");
     private static class Cache_DRBurnSetProperties { internal static nint Value; }
     public static void DRBurnSetProperties(void* arg_burn, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRBurnSetProperties.Value, Native.Library, "DRBurnSetProperties"))(arg_burn, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRBurnSetProperties.Value, Native.Library, "DRBurnSetProperties"), arg_burn, arg_properties, "DRBurnSetProperties");
     private static class Cache_DRBurnGetProperties { internal static nint Value; }
     public static void* DRBurnGetProperties(void* arg_burn) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRBurnGetProperties.Value, Native.Library, "DRBurnGetProperties"))(arg_burn);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnGetProperties.Value, Native.Library, "DRBurnGetProperties"), arg_burn, "DRBurnGetProperties");
     private static class Cache_DRCDTextBlockCreateArrayFromPackList { internal static nint Value; }
     public static void* DRCDTextBlockCreateArrayFromPackList(void* arg_packs) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRCDTextBlockCreateArrayFromPackList.Value, Native.Library, "DRCDTextBlockCreateArrayFromPackList"))(arg_packs);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockCreateArrayFromPackList.Value, Native.Library, "DRCDTextBlockCreateArrayFromPackList"), arg_packs, "DRCDTextBlockCreateArrayFromPackList");
     private static class Cache_DRCDTextBlockGetTypeID { internal static nint Value; }
     public static ulong DRCDTextBlockGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRCDTextBlockGetTypeID.Value, Native.Library, "DRCDTextBlockGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetTypeID.Value, Native.Library, "DRCDTextBlockGetTypeID"), "DRCDTextBlockGetTypeID");
     private static class Cache_DRCDTextBlockCreate { internal static nint Value; }
     public static void* DRCDTextBlockCreate(void* arg_language, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, uint, void*>) ObjCRuntime.Export(ref Cache_DRCDTextBlockCreate.Value, Native.Library, "DRCDTextBlockCreate"))(arg_language, arg_encoding);
+        PommeFrameworksDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockCreate.Value, Native.Library, "DRCDTextBlockCreate"), arg_language, arg_encoding, "DRCDTextBlockCreate");
     private static class Cache_DRCDTextBlockGetProperties { internal static nint Value; }
     public static void* DRCDTextBlockGetProperties(void* arg_block) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRCDTextBlockGetProperties.Value, Native.Library, "DRCDTextBlockGetProperties"))(arg_block);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetProperties.Value, Native.Library, "DRCDTextBlockGetProperties"), arg_block, "DRCDTextBlockGetProperties");
     private static class Cache_DRCDTextBlockSetProperties { internal static nint Value; }
     public static void DRCDTextBlockSetProperties(void* arg_block, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRCDTextBlockSetProperties.Value, Native.Library, "DRCDTextBlockSetProperties"))(arg_block, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRCDTextBlockSetProperties.Value, Native.Library, "DRCDTextBlockSetProperties"), arg_block, arg_properties, "DRCDTextBlockSetProperties");
     private static class Cache_DRCDTextBlockGetTrackDictionaries { internal static nint Value; }
     public static void* DRCDTextBlockGetTrackDictionaries(void* arg_block) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRCDTextBlockGetTrackDictionaries.Value, Native.Library, "DRCDTextBlockGetTrackDictionaries"))(arg_block);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetTrackDictionaries.Value, Native.Library, "DRCDTextBlockGetTrackDictionaries"), arg_block, "DRCDTextBlockGetTrackDictionaries");
     private static class Cache_DRCDTextBlockSetTrackDictionaries { internal static nint Value; }
     public static void DRCDTextBlockSetTrackDictionaries(void* arg_block, void* arg_array) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRCDTextBlockSetTrackDictionaries.Value, Native.Library, "DRCDTextBlockSetTrackDictionaries"))(arg_block, arg_array);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRCDTextBlockSetTrackDictionaries.Value, Native.Library, "DRCDTextBlockSetTrackDictionaries"), arg_block, arg_array, "DRCDTextBlockSetTrackDictionaries");
     private static class Cache_DRCDTextBlockGetValue { internal static nint Value; }
     public static void* DRCDTextBlockGetValue(void* arg_block, long arg_trackIndex, void* arg_key) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_DRCDTextBlockGetValue.Value, Native.Library, "DRCDTextBlockGetValue"))(arg_block, arg_trackIndex, arg_key);
+        PommeFrameworksDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetValue.Value, Native.Library, "DRCDTextBlockGetValue"), arg_block, arg_trackIndex, arg_key, "DRCDTextBlockGetValue");
     private static class Cache_DRCDTextBlockSetValue { internal static nint Value; }
     public static void DRCDTextBlockSetValue(void* arg_block, long arg_trackIndex, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, long, void*, void*, void>) ObjCRuntime.Export(ref Cache_DRCDTextBlockSetValue.Value, Native.Library, "DRCDTextBlockSetValue"))(arg_block, arg_trackIndex, arg_key, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRCDTextBlockSetValue.Value, Native.Library, "DRCDTextBlockSetValue"), arg_block, arg_trackIndex, arg_key, arg_value, "DRCDTextBlockSetValue");
     private static class Cache_DRCDTextBlockFlatten { internal static nint Value; }
     public static uint DRCDTextBlockFlatten(void* arg_block) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_DRCDTextBlockFlatten.Value, Native.Library, "DRCDTextBlockFlatten"))(arg_block);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_DRCDTextBlockFlatten.Value, Native.Library, "DRCDTextBlockFlatten"), arg_block, "DRCDTextBlockFlatten");
     private static class Cache_DREraseGetTypeID { internal static nint Value; }
     public static ulong DREraseGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DREraseGetTypeID.Value, Native.Library, "DREraseGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DREraseGetTypeID.Value, Native.Library, "DREraseGetTypeID"), "DREraseGetTypeID");
     private static class Cache_DREraseCreate { internal static nint Value; }
     public static void* DREraseCreate(void* arg_device) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DREraseCreate.Value, Native.Library, "DREraseCreate"))(arg_device);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseCreate.Value, Native.Library, "DREraseCreate"), arg_device, "DREraseCreate");
     private static class Cache_DREraseStart { internal static nint Value; }
     public static int DREraseStart(void* arg_erase) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DREraseStart.Value, Native.Library, "DREraseStart"))(arg_erase);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DREraseStart.Value, Native.Library, "DREraseStart"), arg_erase, "DREraseStart");
     private static class Cache_DREraseCopyStatus { internal static nint Value; }
     public static void* DREraseCopyStatus(void* arg_erase) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DREraseCopyStatus.Value, Native.Library, "DREraseCopyStatus"))(arg_erase);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseCopyStatus.Value, Native.Library, "DREraseCopyStatus"), arg_erase, "DREraseCopyStatus");
     private static class Cache_DREraseGetDevice { internal static nint Value; }
     public static void* DREraseGetDevice(void* arg_erase) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DREraseGetDevice.Value, Native.Library, "DREraseGetDevice"))(arg_erase);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseGetDevice.Value, Native.Library, "DREraseGetDevice"), arg_erase, "DREraseGetDevice");
     private static class Cache_DREraseSetProperties { internal static nint Value; }
     public static void DREraseSetProperties(void* arg_erase, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DREraseSetProperties.Value, Native.Library, "DREraseSetProperties"))(arg_erase, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DREraseSetProperties.Value, Native.Library, "DREraseSetProperties"), arg_erase, arg_properties, "DREraseSetProperties");
     private static class Cache_DREraseGetProperties { internal static nint Value; }
     public static void* DREraseGetProperties(void* arg_erase) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DREraseGetProperties.Value, Native.Library, "DREraseGetProperties"))(arg_erase);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseGetProperties.Value, Native.Library, "DREraseGetProperties"), arg_erase, "DREraseGetProperties");
     private static class Cache_DRCopyLocalizedStringForDiscRecordingError { internal static nint Value; }
     public static void* DRCopyLocalizedStringForDiscRecordingError(int arg_osError) =>
-        ((delegate* unmanaged<int, void*>) ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForDiscRecordingError.Value, Native.Library, "DRCopyLocalizedStringForDiscRecordingError"))(arg_osError);
+        PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForDiscRecordingError.Value, Native.Library, "DRCopyLocalizedStringForDiscRecordingError"), arg_osError, "DRCopyLocalizedStringForDiscRecordingError");
     private static class Cache_DRCopyLocalizedStringForSenseCode { internal static nint Value; }
     public static void* DRCopyLocalizedStringForSenseCode(byte arg_senseCode) =>
-        ((delegate* unmanaged<byte, void*>) ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForSenseCode.Value, Native.Library, "DRCopyLocalizedStringForSenseCode"))(arg_senseCode);
+        PommeFrameworksDispatch.call_byte_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForSenseCode.Value, Native.Library, "DRCopyLocalizedStringForSenseCode"), arg_senseCode, "DRCopyLocalizedStringForSenseCode");
     private static class Cache_DRCopyLocalizedStringForAdditionalSense { internal static nint Value; }
     public static void* DRCopyLocalizedStringForAdditionalSense(byte arg_ASC, byte arg_ASCQ) =>
-        ((delegate* unmanaged<byte, byte, void*>) ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForAdditionalSense.Value, Native.Library, "DRCopyLocalizedStringForAdditionalSense"))(arg_ASC, arg_ASCQ);
+        PommeFrameworksDispatch.call_byte_byte_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForAdditionalSense.Value, Native.Library, "DRCopyLocalizedStringForAdditionalSense"), arg_ASC, arg_ASCQ, "DRCopyLocalizedStringForAdditionalSense");
     private static class Cache_DRNotificationCenterGetTypeID { internal static nint Value; }
     public static ulong DRNotificationCenterGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRNotificationCenterGetTypeID.Value, Native.Library, "DRNotificationCenterGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRNotificationCenterGetTypeID.Value, Native.Library, "DRNotificationCenterGetTypeID"), "DRNotificationCenterGetTypeID");
     private static class Cache_DRNotificationCenterCreate { internal static nint Value; }
     public static void* DRNotificationCenterCreate() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_DRNotificationCenterCreate.Value, Native.Library, "DRNotificationCenterCreate"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRNotificationCenterCreate.Value, Native.Library, "DRNotificationCenterCreate"), "DRNotificationCenterCreate");
     private static class Cache_DRNotificationCenterCreateRunLoopSource { internal static nint Value; }
     public static void* DRNotificationCenterCreateRunLoopSource(void* arg_center) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRNotificationCenterCreateRunLoopSource.Value, Native.Library, "DRNotificationCenterCreateRunLoopSource"))(arg_center);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRNotificationCenterCreateRunLoopSource.Value, Native.Library, "DRNotificationCenterCreateRunLoopSource"), arg_center, "DRNotificationCenterCreateRunLoopSource");
     private static class Cache_DRNotificationCenterAddObserver { internal static nint Value; }
     public static void DRNotificationCenterAddObserver(void* arg_center, void* arg_observer, void* arg_callback, void* arg_name, void* arg_object) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DRNotificationCenterAddObserver.Value, Native.Library, "DRNotificationCenterAddObserver"))(arg_center, arg_observer, arg_callback, arg_name, arg_object);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRNotificationCenterAddObserver.Value, Native.Library, "DRNotificationCenterAddObserver"), arg_center, arg_observer, arg_callback, arg_name, arg_object, "DRNotificationCenterAddObserver");
     private static class Cache_DRNotificationCenterRemoveObserver { internal static nint Value; }
     public static void DRNotificationCenterRemoveObserver(void* arg_center, void* arg_observer, void* arg_name, void* arg_object) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DRNotificationCenterRemoveObserver.Value, Native.Library, "DRNotificationCenterRemoveObserver"))(arg_center, arg_observer, arg_name, arg_object);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRNotificationCenterRemoveObserver.Value, Native.Library, "DRNotificationCenterRemoveObserver"), arg_center, arg_observer, arg_name, arg_object, "DRNotificationCenterRemoveObserver");
     private static class Cache_DRFSObjectIsVirtual { internal static nint Value; }
     public static byte DRFSObjectIsVirtual(void* arg_object) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_DRFSObjectIsVirtual.Value, Native.Library, "DRFSObjectIsVirtual"))(arg_object);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_DRFSObjectIsVirtual.Value, Native.Library, "DRFSObjectIsVirtual"), arg_object, "DRFSObjectIsVirtual");
     private static class Cache_DRFSObjectGetRealFSRef { internal static nint Value; }
     public static void DRFSObjectGetRealFSRef(void* arg_object, CoreServices.FSRef* arg_fsRef) =>
-        ((delegate* unmanaged<void*, CoreServices.FSRef*, void>) ObjCRuntime.Export(ref Cache_DRFSObjectGetRealFSRef.Value, Native.Library, "DRFSObjectGetRealFSRef"))(arg_object, arg_fsRef);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectGetRealFSRef.Value, Native.Library, "DRFSObjectGetRealFSRef"), arg_object, arg_fsRef, "DRFSObjectGetRealFSRef");
     private static class Cache_DRFSObjectCopyRealURL { internal static nint Value; }
     public static void* DRFSObjectCopyRealURL(void* arg_object) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopyRealURL.Value, Native.Library, "DRFSObjectCopyRealURL"))(arg_object);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyRealURL.Value, Native.Library, "DRFSObjectCopyRealURL"), arg_object, "DRFSObjectCopyRealURL");
     private static class Cache_DRFSObjectGetParent { internal static nint Value; }
     public static void* DRFSObjectGetParent(void* arg_object) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectGetParent.Value, Native.Library, "DRFSObjectGetParent"))(arg_object);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectGetParent.Value, Native.Library, "DRFSObjectGetParent"), arg_object, "DRFSObjectGetParent");
     private static class Cache_DRFSObjectCopyBaseName { internal static nint Value; }
     public static void* DRFSObjectCopyBaseName(void* arg_object) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopyBaseName.Value, Native.Library, "DRFSObjectCopyBaseName"))(arg_object);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyBaseName.Value, Native.Library, "DRFSObjectCopyBaseName"), arg_object, "DRFSObjectCopyBaseName");
     private static class Cache_DRFSObjectCopySpecificName { internal static nint Value; }
     public static void* DRFSObjectCopySpecificName(void* arg_object, void* arg_fsKey) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopySpecificName.Value, Native.Library, "DRFSObjectCopySpecificName"))(arg_object, arg_fsKey);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopySpecificName.Value, Native.Library, "DRFSObjectCopySpecificName"), arg_object, arg_fsKey, "DRFSObjectCopySpecificName");
     private static class Cache_DRFSObjectCopySpecificNames { internal static nint Value; }
     public static void* DRFSObjectCopySpecificNames(void* arg_object) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopySpecificNames.Value, Native.Library, "DRFSObjectCopySpecificNames"))(arg_object);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopySpecificNames.Value, Native.Library, "DRFSObjectCopySpecificNames"), arg_object, "DRFSObjectCopySpecificNames");
     private static class Cache_DRFSObjectCopyMangledName { internal static nint Value; }
     public static void* DRFSObjectCopyMangledName(void* arg_object, void* arg_fsKey) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopyMangledName.Value, Native.Library, "DRFSObjectCopyMangledName"))(arg_object, arg_fsKey);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyMangledName.Value, Native.Library, "DRFSObjectCopyMangledName"), arg_object, arg_fsKey, "DRFSObjectCopyMangledName");
     private static class Cache_DRFSObjectCopyMangledNames { internal static nint Value; }
     public static void* DRFSObjectCopyMangledNames(void* arg_object) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopyMangledNames.Value, Native.Library, "DRFSObjectCopyMangledNames"))(arg_object);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyMangledNames.Value, Native.Library, "DRFSObjectCopyMangledNames"), arg_object, "DRFSObjectCopyMangledNames");
     private static class Cache_DRFSObjectCopyFilesystemProperty { internal static nint Value; }
     public static void* DRFSObjectCopyFilesystemProperty(void* arg_object, void* arg_fsKey, void* arg_propertyKey, byte arg_coalesce) =>
-        ((delegate* unmanaged<void*, void*, void*, byte, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopyFilesystemProperty.Value, Native.Library, "DRFSObjectCopyFilesystemProperty"))(arg_object, arg_fsKey, arg_propertyKey, arg_coalesce);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyFilesystemProperty.Value, Native.Library, "DRFSObjectCopyFilesystemProperty"), arg_object, arg_fsKey, arg_propertyKey, arg_coalesce, "DRFSObjectCopyFilesystemProperty");
     private static class Cache_DRFSObjectCopyFilesystemProperties { internal static nint Value; }
     public static void* DRFSObjectCopyFilesystemProperties(void* arg_object, void* arg_fsKey, byte arg_coalesce) =>
-        ((delegate* unmanaged<void*, void*, byte, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopyFilesystemProperties.Value, Native.Library, "DRFSObjectCopyFilesystemProperties"))(arg_object, arg_fsKey, arg_coalesce);
+        PommeFrameworksDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyFilesystemProperties.Value, Native.Library, "DRFSObjectCopyFilesystemProperties"), arg_object, arg_fsKey, arg_coalesce, "DRFSObjectCopyFilesystemProperties");
     private static class Cache_DRFSObjectGetFilesystemMask { internal static nint Value; }
     public static uint DRFSObjectGetFilesystemMask(void* arg_object, uint* arg_explicitMask, uint* arg_effectiveMask) =>
-        ((delegate* unmanaged<void*, uint*, uint*, uint>) ObjCRuntime.Export(ref Cache_DRFSObjectGetFilesystemMask.Value, Native.Library, "DRFSObjectGetFilesystemMask"))(arg_object, arg_explicitMask, arg_effectiveMask);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_DRFSObjectGetFilesystemMask.Value, Native.Library, "DRFSObjectGetFilesystemMask"), arg_object, arg_explicitMask, arg_effectiveMask, "DRFSObjectGetFilesystemMask");
     private static class Cache_DRFSObjectSetBaseName { internal static nint Value; }
     public static void DRFSObjectSetBaseName(void* arg_object, void* arg_baseName) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRFSObjectSetBaseName.Value, Native.Library, "DRFSObjectSetBaseName"))(arg_object, arg_baseName);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetBaseName.Value, Native.Library, "DRFSObjectSetBaseName"), arg_object, arg_baseName, "DRFSObjectSetBaseName");
     private static class Cache_DRFSObjectSetSpecificName { internal static nint Value; }
     public static void DRFSObjectSetSpecificName(void* arg_object, void* arg_fsKey, void* arg_specificName) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DRFSObjectSetSpecificName.Value, Native.Library, "DRFSObjectSetSpecificName"))(arg_object, arg_fsKey, arg_specificName);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetSpecificName.Value, Native.Library, "DRFSObjectSetSpecificName"), arg_object, arg_fsKey, arg_specificName, "DRFSObjectSetSpecificName");
     private static class Cache_DRFSObjectSetSpecificNames { internal static nint Value; }
     public static void DRFSObjectSetSpecificNames(void* arg_object, void* arg_specificNames) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRFSObjectSetSpecificNames.Value, Native.Library, "DRFSObjectSetSpecificNames"))(arg_object, arg_specificNames);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetSpecificNames.Value, Native.Library, "DRFSObjectSetSpecificNames"), arg_object, arg_specificNames, "DRFSObjectSetSpecificNames");
     private static class Cache_DRFSObjectSetFilesystemProperty { internal static nint Value; }
     public static void DRFSObjectSetFilesystemProperty(void* arg_object, void* arg_fsKey, void* arg_propertyKey, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DRFSObjectSetFilesystemProperty.Value, Native.Library, "DRFSObjectSetFilesystemProperty"))(arg_object, arg_fsKey, arg_propertyKey, arg_value);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetFilesystemProperty.Value, Native.Library, "DRFSObjectSetFilesystemProperty"), arg_object, arg_fsKey, arg_propertyKey, arg_value, "DRFSObjectSetFilesystemProperty");
     private static class Cache_DRFSObjectSetFilesystemProperties { internal static nint Value; }
     public static void DRFSObjectSetFilesystemProperties(void* arg_object, void* arg_fsKey, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DRFSObjectSetFilesystemProperties.Value, Native.Library, "DRFSObjectSetFilesystemProperties"))(arg_object, arg_fsKey, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetFilesystemProperties.Value, Native.Library, "DRFSObjectSetFilesystemProperties"), arg_object, arg_fsKey, arg_properties, "DRFSObjectSetFilesystemProperties");
     private static class Cache_DRFSObjectSetFilesystemMask { internal static nint Value; }
     public static void DRFSObjectSetFilesystemMask(void* arg_object, uint arg_newMask) =>
-        ((delegate* unmanaged<void*, uint, void>) ObjCRuntime.Export(ref Cache_DRFSObjectSetFilesystemMask.Value, Native.Library, "DRFSObjectSetFilesystemMask"))(arg_object, arg_newMask);
+        PommeFrameworksDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetFilesystemMask.Value, Native.Library, "DRFSObjectSetFilesystemMask"), arg_object, arg_newMask, "DRFSObjectSetFilesystemMask");
     private static class Cache_DRFolderGetTypeID { internal static nint Value; }
     public static ulong DRFolderGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRFolderGetTypeID.Value, Native.Library, "DRFolderGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRFolderGetTypeID.Value, Native.Library, "DRFolderGetTypeID"), "DRFolderGetTypeID");
     private static class Cache_DRFolderCreateReal { internal static nint Value; }
     public static void* DRFolderCreateReal(CoreServices.FSRef* arg_fsRef) =>
-        ((delegate* unmanaged<CoreServices.FSRef*, void*>) ObjCRuntime.Export(ref Cache_DRFolderCreateReal.Value, Native.Library, "DRFolderCreateReal"))(arg_fsRef);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateReal.Value, Native.Library, "DRFolderCreateReal"), arg_fsRef, "DRFolderCreateReal");
     private static class Cache_DRFolderCreateRealWithURL { internal static nint Value; }
     public static void* DRFolderCreateRealWithURL(void* arg_urlRef) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFolderCreateRealWithURL.Value, Native.Library, "DRFolderCreateRealWithURL"))(arg_urlRef);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateRealWithURL.Value, Native.Library, "DRFolderCreateRealWithURL"), arg_urlRef, "DRFolderCreateRealWithURL");
     private static class Cache_DRFolderCreateVirtual { internal static nint Value; }
     public static void* DRFolderCreateVirtual(void* arg_baseName) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFolderCreateVirtual.Value, Native.Library, "DRFolderCreateVirtual"))(arg_baseName);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateVirtual.Value, Native.Library, "DRFolderCreateVirtual"), arg_baseName, "DRFolderCreateVirtual");
     private static class Cache_DRFolderConvertRealToVirtual { internal static nint Value; }
     public static void DRFolderConvertRealToVirtual(void* arg_realFolder) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DRFolderConvertRealToVirtual.Value, Native.Library, "DRFolderConvertRealToVirtual"))(arg_realFolder);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRFolderConvertRealToVirtual.Value, Native.Library, "DRFolderConvertRealToVirtual"), arg_realFolder, "DRFolderConvertRealToVirtual");
     private static class Cache_DRFolderAddChild { internal static nint Value; }
     public static void DRFolderAddChild(void* arg_parent, void* arg_newChild) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRFolderAddChild.Value, Native.Library, "DRFolderAddChild"))(arg_parent, arg_newChild);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFolderAddChild.Value, Native.Library, "DRFolderAddChild"), arg_parent, arg_newChild, "DRFolderAddChild");
     private static class Cache_DRFolderRemoveChild { internal static nint Value; }
     public static void DRFolderRemoveChild(void* arg_parent, void* arg_child) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRFolderRemoveChild.Value, Native.Library, "DRFolderRemoveChild"))(arg_parent, arg_child);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFolderRemoveChild.Value, Native.Library, "DRFolderRemoveChild"), arg_parent, arg_child, "DRFolderRemoveChild");
     private static class Cache_DRFolderCountChildren { internal static nint Value; }
     public static uint DRFolderCountChildren(void* arg_folder) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_DRFolderCountChildren.Value, Native.Library, "DRFolderCountChildren"))(arg_folder);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_DRFolderCountChildren.Value, Native.Library, "DRFolderCountChildren"), arg_folder, "DRFolderCountChildren");
     private static class Cache_DRFolderCopyChildren { internal static nint Value; }
     public static void* DRFolderCopyChildren(void* arg_folder) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFolderCopyChildren.Value, Native.Library, "DRFolderCopyChildren"))(arg_folder);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCopyChildren.Value, Native.Library, "DRFolderCopyChildren"), arg_folder, "DRFolderCopyChildren");
     private static class Cache_DRFileGetTypeID { internal static nint Value; }
     public static ulong DRFileGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRFileGetTypeID.Value, Native.Library, "DRFileGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRFileGetTypeID.Value, Native.Library, "DRFileGetTypeID"), "DRFileGetTypeID");
     private static class Cache_DRFileCreateReal { internal static nint Value; }
     public static void* DRFileCreateReal(CoreServices.FSRef* arg_fsRef) =>
-        ((delegate* unmanaged<CoreServices.FSRef*, void*>) ObjCRuntime.Export(ref Cache_DRFileCreateReal.Value, Native.Library, "DRFileCreateReal"))(arg_fsRef);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateReal.Value, Native.Library, "DRFileCreateReal"), arg_fsRef, "DRFileCreateReal");
     private static class Cache_DRFileCreateRealWithURL { internal static nint Value; }
     public static void* DRFileCreateRealWithURL(void* arg_urlRef) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFileCreateRealWithURL.Value, Native.Library, "DRFileCreateRealWithURL"))(arg_urlRef);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateRealWithURL.Value, Native.Library, "DRFileCreateRealWithURL"), arg_urlRef, "DRFileCreateRealWithURL");
     private static class Cache_DRFileCreateVirtualWithData { internal static nint Value; }
     public static void* DRFileCreateVirtualWithData(void* arg_baseName, void* arg_fileData, uint arg_fileDataLength) =>
-        ((delegate* unmanaged<void*, void*, uint, void*>) ObjCRuntime.Export(ref Cache_DRFileCreateVirtualWithData.Value, Native.Library, "DRFileCreateVirtualWithData"))(arg_baseName, arg_fileData, arg_fileDataLength);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualWithData.Value, Native.Library, "DRFileCreateVirtualWithData"), arg_baseName, arg_fileData, arg_fileDataLength, "DRFileCreateVirtualWithData");
     private static class Cache_DRFileCreateVirtualWithCallback { internal static nint Value; }
     public static void* DRFileCreateVirtualWithCallback(void* arg_baseName, void* arg_fileProc, void* arg_fileProcRefCon) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_DRFileCreateVirtualWithCallback.Value, Native.Library, "DRFileCreateVirtualWithCallback"))(arg_baseName, arg_fileProc, arg_fileProcRefCon);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualWithCallback.Value, Native.Library, "DRFileCreateVirtualWithCallback"), arg_baseName, arg_fileProc, arg_fileProcRefCon, "DRFileCreateVirtualWithCallback");
     private static class Cache_DRFileCreateVirtualLink { internal static nint Value; }
     public static void* DRFileCreateVirtualLink(void* arg_original, uint arg_linkType, void* arg_fsKey) =>
-        ((delegate* unmanaged<void*, uint, void*, void*>) ObjCRuntime.Export(ref Cache_DRFileCreateVirtualLink.Value, Native.Library, "DRFileCreateVirtualLink"))(arg_original, arg_linkType, arg_fsKey);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualLink.Value, Native.Library, "DRFileCreateVirtualLink"), arg_original, arg_linkType, arg_fsKey, "DRFileCreateVirtualLink");
     private static class Cache_DRFilesystemTrackCreate { internal static nint Value; }
     public static void* DRFilesystemTrackCreate(void* arg_rootFolder) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFilesystemTrackCreate.Value, Native.Library, "DRFilesystemTrackCreate"))(arg_rootFolder);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFilesystemTrackCreate.Value, Native.Library, "DRFilesystemTrackCreate"), arg_rootFolder, "DRFilesystemTrackCreate");
     private static class Cache_DRFilesystemTrackEstimateOverhead { internal static nint Value; }
     public static ulong DRFilesystemTrackEstimateOverhead(ulong arg_numBlocks, uint arg_blockSize, uint arg_fsMask) =>
-        ((delegate* unmanaged<ulong, uint, uint, ulong>) ObjCRuntime.Export(ref Cache_DRFilesystemTrackEstimateOverhead.Value, Native.Library, "DRFilesystemTrackEstimateOverhead"))(arg_numBlocks, arg_blockSize, arg_fsMask);
+        PommeFrameworksDispatch.call_ulong_uint_uint_ulong(ObjCRuntime.Export(ref Cache_DRFilesystemTrackEstimateOverhead.Value, Native.Library, "DRFilesystemTrackEstimateOverhead"), arg_numBlocks, arg_blockSize, arg_fsMask, "DRFilesystemTrackEstimateOverhead");
     private static class Cache_DRAudioTrackCreate { internal static nint Value; }
     public static void* DRAudioTrackCreate(CoreServices.FSRef* arg_audioFile) =>
-        ((delegate* unmanaged<CoreServices.FSRef*, void*>) ObjCRuntime.Export(ref Cache_DRAudioTrackCreate.Value, Native.Library, "DRAudioTrackCreate"))(arg_audioFile);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRAudioTrackCreate.Value, Native.Library, "DRAudioTrackCreate"), arg_audioFile, "DRAudioTrackCreate");
     private static class Cache_DRAudioTrackCreateWithURL { internal static nint Value; }
     public static void* DRAudioTrackCreateWithURL(void* arg_audioFileURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRAudioTrackCreateWithURL.Value, Native.Library, "DRAudioTrackCreateWithURL"))(arg_audioFileURL);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRAudioTrackCreateWithURL.Value, Native.Library, "DRAudioTrackCreateWithURL"), arg_audioFileURL, "DRAudioTrackCreateWithURL");
     private static class Cache_kDRRefConCFTypeCallbacks { internal static nint Value; }
     public static DiscRecording.DRRefConCallbacks kDRRefConCFTypeCallbacks => *(DiscRecording.DRRefConCallbacks*)ObjCRuntime.Export(ref Cache_kDRRefConCFTypeCallbacks.Value, Native.Library, "kDRRefConCFTypeCallbacks");
     private static class Cache_kDRDeviceAppearedNotification { internal static nint Value; }

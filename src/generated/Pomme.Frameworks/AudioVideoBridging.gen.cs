@@ -15,28 +15,28 @@ public static unsafe partial class AudioVideoBridging
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartControllerMatching { internal static nint Value; }
         public void StartControllerMatching() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartControllerMatching.Value, Native.Library, "startControllerMatching"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartControllerMatching.Value, Native.Library, "startControllerMatching"u8));
         private static class Cache_DidAddInterface { internal static nint Value; }
         public void DidAddInterface(AudioVideoBridging.AVBInterface arg_interface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBInterface, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidAddInterface.Value, Native.Library, "didAddInterface:"u8), arg_interface);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidAddInterface.Value, Native.Library, "didAddInterface:"u8), arg_interface.Handle);
         private static class Cache_DidRemoveInterface { internal static nint Value; }
         public void DidRemoveInterface(AudioVideoBridging.AVBInterface arg_interface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBInterface, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidRemoveInterface.Value, Native.Library, "didRemoveInterface:"u8), arg_interface);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidRemoveInterface.Value, Native.Library, "didRemoveInterface:"u8), arg_interface.Handle);
         private static class Cache_StreamingEnabledInterfacesOnly { internal static nint Value; }
         public bool StreamingEnabledInterfacesOnly() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamingEnabledInterfacesOnly.Value, Native.Library, "streamingEnabledInterfacesOnly"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_StreamingEnabledInterfacesOnly.Value, Native.Library, "streamingEnabledInterfacesOnly"u8));
         private static class Cache_NextAvailableDynamicEntityID { internal static nint Value; }
         public static ulong NextAvailableDynamicEntityID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NextAvailableDynamicEntityID.Value, Native.Library, "nextAvailableDynamicEntityID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NextAvailableDynamicEntityID.Value, Native.Library, "nextAvailableDynamicEntityID"u8));
         private static class Cache_ReleaseDynamicEntityID { internal static nint Value; }
         public static void ReleaseDynamicEntityID(ulong arg_entityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReleaseDynamicEntityID.Value, Native.Library, "releaseDynamicEntityID:"u8), arg_entityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReleaseDynamicEntityID.Value, Native.Library, "releaseDynamicEntityID:"u8), arg_entityID);
         private static class Cache_NextAvailableDynamicEntityModelID { internal static nint Value; }
         public static ulong NextAvailableDynamicEntityModelID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NextAvailableDynamicEntityModelID.Value, Native.Library, "nextAvailableDynamicEntityModelID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NextAvailableDynamicEntityModelID.Value, Native.Library, "nextAvailableDynamicEntityModelID"u8));
         private static class Cache_ReleaseDynamicEntityModelID { internal static nint Value; }
         public static void ReleaseDynamicEntityModelID(ulong arg_entityModelID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReleaseDynamicEntityModelID.Value, Native.Library, "releaseDynamicEntityModelID:"u8), arg_entityModelID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReleaseDynamicEntityModelID.Value, Native.Library, "releaseDynamicEntityModelID:"u8), arg_entityModelID);
     }
     public readonly partial struct AVBInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -47,34 +47,34 @@ public static unsafe partial class AudioVideoBridging
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MacAddressForInterfaceNamed { internal static nint Value; }
         public static AudioVideoBridging.AVBMACAddress MacAddressForInterfaceNamed(Foundation.NSString arg_anInterfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AudioVideoBridging.AVBMACAddress>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MacAddressForInterfaceNamed.Value, Native.Library, "macAddressForInterfaceNamed:"u8), arg_anInterfaceName);
+            new AudioVideoBridging.AVBMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MacAddressForInterfaceNamed.Value, Native.Library, "macAddressForInterfaceNamed:"u8), arg_anInterfaceName.Handle));
         private static class Cache_SupportedInterfaces { internal static nint Value; }
         public static Foundation.NSArray SupportedInterfaces() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInterfaces.Value, Native.Library, "supportedInterfaces"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInterfaces.Value, Native.Library, "supportedInterfaces"u8)));
         private static class Cache_IsAVBEnabledOnInterfaceNamed { internal static nint Value; }
         public static bool IsAVBEnabledOnInterfaceNamed(Foundation.NSString arg_anInterfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAVBEnabledOnInterfaceNamed.Value, Native.Library, "isAVBEnabledOnInterfaceNamed:"u8), arg_anInterfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAVBEnabledOnInterfaceNamed.Value, Native.Library, "isAVBEnabledOnInterfaceNamed:"u8), arg_anInterfaceName.Handle);
         private static class Cache_IsAVBCapableInterfaceNamed { internal static nint Value; }
         public static bool IsAVBCapableInterfaceNamed(Foundation.NSString arg_anInterfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAVBCapableInterfaceNamed.Value, Native.Library, "isAVBCapableInterfaceNamed:"u8), arg_anInterfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAVBCapableInterfaceNamed.Value, Native.Library, "isAVBCapableInterfaceNamed:"u8), arg_anInterfaceName.Handle);
         private static class Cache_InitWithInterfaceName { internal static nint Value; }
         public AVBInterface InitWithInterfaceName(Foundation.NSString arg_anInterfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVBInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_anInterfaceName);
+            new AVBInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_anInterfaceName.Handle));
         private static class Cache_MyEntityID { internal static nint Value; }
         public static ulong MyEntityID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MyEntityID.Value, Native.Library, "myEntityID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MyEntityID.Value, Native.Library, "myEntityID"u8));
         private static class Cache_InterfaceName { internal static nint Value; }
         public Foundation.NSString InterfaceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceName.Value, Native.Library, "interfaceName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InterfaceName.Value, Native.Library, "interfaceName"u8)));
         private static class Cache_EntityDiscovery { internal static nint Value; }
         public AudioVideoBridging.AVB17221EntityDiscovery EntityDiscovery() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221EntityDiscovery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityDiscovery.Value, Native.Library, "entityDiscovery"u8));
+            new AudioVideoBridging.AVB17221EntityDiscovery(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EntityDiscovery.Value, Native.Library, "entityDiscovery"u8)));
         private static class Cache_Aecp { internal static nint Value; }
         public AudioVideoBridging.AVB17221AECPInterface Aecp() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Aecp.Value, Native.Library, "aecp"u8));
+            new AudioVideoBridging.AVB17221AECPInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Aecp.Value, Native.Library, "aecp"u8)));
         private static class Cache_Acmp { internal static nint Value; }
         public AudioVideoBridging.AVB17221ACMPInterface Acmp() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Acmp.Value, Native.Library, "acmp"u8));
+            new AudioVideoBridging.AVB17221ACMPInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Acmp.Value, Native.Library, "acmp"u8)));
     }
     public readonly partial struct AVB17221EntityDiscovery(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -85,40 +85,40 @@ public static unsafe partial class AudioVideoBridging
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceName { internal static nint Value; }
         public AVB17221EntityDiscovery InitWithInterfaceName(Foundation.NSString arg_anInterfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVB17221EntityDiscovery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_anInterfaceName);
+            new AVB17221EntityDiscovery(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_anInterfaceName.Handle));
         private static class Cache_PrimeIterators { internal static nint Value; }
         public void PrimeIterators() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimeIterators.Value, Native.Library, "primeIterators"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrimeIterators.Value, Native.Library, "primeIterators"u8));
         private static class Cache_DiscoverEntities { internal static nint Value; }
         public bool DiscoverEntities() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoverEntities.Value, Native.Library, "discoverEntities"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DiscoverEntities.Value, Native.Library, "discoverEntities"u8));
         private static class Cache_DiscoverEntity { internal static nint Value; }
         public bool DiscoverEntity(ulong arg_entityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoverEntity.Value, Native.Library, "discoverEntity:"u8), arg_entityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_bool(Handle, ObjCRuntime.Selector(ref Cache_DiscoverEntity.Value, Native.Library, "discoverEntity:"u8), arg_entityID);
         private static class Cache_AddLocalEntityError { internal static nint Value; }
         public bool AddLocalEntityError(AudioVideoBridging.AVB17221Entity arg_anEntity, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddLocalEntityError.Value, Native.Library, "addLocalEntity:error:"u8), arg_anEntity, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AddLocalEntityError.Value, Native.Library, "addLocalEntity:error:"u8), arg_anEntity.Handle, arg_error);
         private static class Cache_RemoveLocalEntityError { internal static nint Value; }
         public bool RemoveLocalEntityError(ulong arg_guid, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ulong, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveLocalEntityError.Value, Native.Library, "removeLocalEntity:error:"u8), arg_guid, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveLocalEntityError.Value, Native.Library, "removeLocalEntity:error:"u8), arg_guid, arg_error);
         private static class Cache_ChangeEntityWithEntityIDToNewGPTPGrandmasterIDError { internal static nint Value; }
         public bool ChangeEntityWithEntityIDToNewGPTPGrandmasterIDError(ulong arg_entityID, ulong arg_gPTPGrandmasterID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ulong, ulong, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangeEntityWithEntityIDToNewGPTPGrandmasterIDError.Value, Native.Library, "changeEntityWithEntityID:toNewGPTPGrandmasterID:error:"u8), arg_entityID, arg_gPTPGrandmasterID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ChangeEntityWithEntityIDToNewGPTPGrandmasterIDError.Value, Native.Library, "changeEntityWithEntityID:toNewGPTPGrandmasterID:error:"u8), arg_entityID, arg_gPTPGrandmasterID, arg_error);
         private static class Cache_InterfaceName { internal static nint Value; }
         public Foundation.NSString InterfaceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceName.Value, Native.Library, "interfaceName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InterfaceName.Value, Native.Library, "interfaceName"u8)));
         private static class Cache_SetInterfaceName { internal static nint Value; }
         public void SetInterfaceName(Foundation.NSString arg_interfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInterfaceName.Value, Native.Library, "setInterfaceName:"u8), arg_interfaceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInterfaceName.Value, Native.Library, "setInterfaceName:"u8), arg_interfaceName.Handle);
         private static class Cache_Interface { internal static nint Value; }
         public AudioVideoBridging.AVBInterface Interface() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8));
+            new AudioVideoBridging.AVBInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8)));
         private static class Cache_DiscoveryDelegate { internal static nint Value; }
         public AudioVideoBridging.AVB17221EntityDiscoveryDelegateProtocol DiscoveryDelegate() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221EntityDiscoveryDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryDelegate.Value, Native.Library, "discoveryDelegate"u8));
+            new AudioVideoBridging.AVB17221EntityDiscoveryDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryDelegate.Value, Native.Library, "discoveryDelegate"u8)));
         private static class Cache_SetDiscoveryDelegate { internal static nint Value; }
         public void SetDiscoveryDelegate(AudioVideoBridging.AVB17221EntityDiscoveryDelegateProtocol arg_discoveryDelegate) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221EntityDiscoveryDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDiscoveryDelegate.Value, Native.Library, "setDiscoveryDelegate:"u8), arg_discoveryDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDiscoveryDelegate.Value, Native.Library, "setDiscoveryDelegate:"u8), arg_discoveryDelegate.Handle);
     }
     public readonly partial struct AVB17221EntityDiscoveryDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -128,28 +128,28 @@ public static unsafe partial class AudioVideoBridging
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVB17221EntityDiscoveryDelegate"u8);
         private static class Cache_DidAddRemoteEntityOn17221EntityDiscovery { internal static nint Value; }
         public void DidAddRemoteEntityOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_newEntity, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidAddRemoteEntityOn17221EntityDiscovery.Value, Native.Library, "didAddRemoteEntity:on17221EntityDiscovery:"u8), arg_newEntity, arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidAddRemoteEntityOn17221EntityDiscovery.Value, Native.Library, "didAddRemoteEntity:on17221EntityDiscovery:"u8), arg_newEntity.Handle, arg_entityDiscovery.Handle);
         private static class Cache_DidRemoveRemoteEntityOn17221EntityDiscovery { internal static nint Value; }
         public void DidRemoveRemoteEntityOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_oldEntity, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidRemoveRemoteEntityOn17221EntityDiscovery.Value, Native.Library, "didRemoveRemoteEntity:on17221EntityDiscovery:"u8), arg_oldEntity, arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidRemoveRemoteEntityOn17221EntityDiscovery.Value, Native.Library, "didRemoveRemoteEntity:on17221EntityDiscovery:"u8), arg_oldEntity.Handle, arg_entityDiscovery.Handle);
         private static class Cache_DidRediscoverRemoteEntityOn17221EntityDiscovery { internal static nint Value; }
         public void DidRediscoverRemoteEntityOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_entity, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidRediscoverRemoteEntityOn17221EntityDiscovery.Value, Native.Library, "didRediscoverRemoteEntity:on17221EntityDiscovery:"u8), arg_entity, arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidRediscoverRemoteEntityOn17221EntityDiscovery.Value, Native.Library, "didRediscoverRemoteEntity:on17221EntityDiscovery:"u8), arg_entity.Handle, arg_entityDiscovery.Handle);
         private static class Cache_DidUpdateRemoteEntityChangedPropertiesOn17221EntityDiscovery { internal static nint Value; }
         public void DidUpdateRemoteEntityChangedPropertiesOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_entity, AudioVideoBridging.AVB17221EntityPropertyChanged arg_changedProperties, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityPropertyChanged, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidUpdateRemoteEntityChangedPropertiesOn17221EntityDiscovery.Value, Native.Library, "didUpdateRemoteEntity:changedProperties:on17221EntityDiscovery:"u8), arg_entity, arg_changedProperties, arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ulong_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidUpdateRemoteEntityChangedPropertiesOn17221EntityDiscovery.Value, Native.Library, "didUpdateRemoteEntity:changedProperties:on17221EntityDiscovery:"u8), arg_entity.Handle, (ulong)arg_changedProperties, arg_entityDiscovery.Handle);
         private static class Cache_DidAddLocalEntityOn17221EntityDiscovery { internal static nint Value; }
         public void DidAddLocalEntityOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_newEntity, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidAddLocalEntityOn17221EntityDiscovery.Value, Native.Library, "didAddLocalEntity:on17221EntityDiscovery:"u8), arg_newEntity, arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidAddLocalEntityOn17221EntityDiscovery.Value, Native.Library, "didAddLocalEntity:on17221EntityDiscovery:"u8), arg_newEntity.Handle, arg_entityDiscovery.Handle);
         private static class Cache_DidRemoveLocalEntityOn17221EntityDiscovery { internal static nint Value; }
         public void DidRemoveLocalEntityOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_oldEntity, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidRemoveLocalEntityOn17221EntityDiscovery.Value, Native.Library, "didRemoveLocalEntity:on17221EntityDiscovery:"u8), arg_oldEntity, arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidRemoveLocalEntityOn17221EntityDiscovery.Value, Native.Library, "didRemoveLocalEntity:on17221EntityDiscovery:"u8), arg_oldEntity.Handle, arg_entityDiscovery.Handle);
         private static class Cache_DidRediscoverLocalEntityOn17221EntityDiscovery { internal static nint Value; }
         public void DidRediscoverLocalEntityOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_entity, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidRediscoverLocalEntityOn17221EntityDiscovery.Value, Native.Library, "didRediscoverLocalEntity:on17221EntityDiscovery:"u8), arg_entity, arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidRediscoverLocalEntityOn17221EntityDiscovery.Value, Native.Library, "didRediscoverLocalEntity:on17221EntityDiscovery:"u8), arg_entity.Handle, arg_entityDiscovery.Handle);
         private static class Cache_DidUpdateLocalEntityChangedPropertiesOn17221EntityDiscovery { internal static nint Value; }
         public void DidUpdateLocalEntityChangedPropertiesOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_entity, AudioVideoBridging.AVB17221EntityPropertyChanged arg_changedProperties, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityPropertyChanged, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidUpdateLocalEntityChangedPropertiesOn17221EntityDiscovery.Value, Native.Library, "didUpdateLocalEntity:changedProperties:on17221EntityDiscovery:"u8), arg_entity, arg_changedProperties, arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ulong_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidUpdateLocalEntityChangedPropertiesOn17221EntityDiscovery.Value, Native.Library, "didUpdateLocalEntity:changedProperties:on17221EntityDiscovery:"u8), arg_entity.Handle, (ulong)arg_changedProperties, arg_entityDiscovery.Handle);
     }
     public readonly partial struct AVB17221Entity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -160,118 +160,118 @@ public static unsafe partial class AudioVideoBridging
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsLocalEntity { internal static nint Value; }
         public bool IsLocalEntity() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLocalEntity.Value, Native.Library, "isLocalEntity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLocalEntity.Value, Native.Library, "isLocalEntity"u8));
         private static class Cache_SetLocalEntity { internal static nint Value; }
         public void SetLocalEntity(bool arg_localEntity) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalEntity.Value, Native.Library, "setLocalEntity:"u8), arg_localEntity);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalEntity.Value, Native.Library, "setLocalEntity:"u8), arg_localEntity);
         private static class Cache_TimeToLive { internal static nint Value; }
         public byte TimeToLive() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeToLive.Value, Native.Library, "timeToLive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_TimeToLive.Value, Native.Library, "timeToLive"u8));
         private static class Cache_SetTimeToLive { internal static nint Value; }
         public void SetTimeToLive(byte arg_timeToLive) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimeToLive.Value, Native.Library, "setTimeToLive:"u8), arg_timeToLive);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimeToLive.Value, Native.Library, "setTimeToLive:"u8), arg_timeToLive);
         private static class Cache_EntityID { internal static nint Value; }
         public ulong EntityID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityID.Value, Native.Library, "entityID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_EntityID.Value, Native.Library, "entityID"u8));
         private static class Cache_SetEntityID { internal static nint Value; }
         public void SetEntityID(ulong arg_entityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEntityID.Value, Native.Library, "setEntityID:"u8), arg_entityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetEntityID.Value, Native.Library, "setEntityID:"u8), arg_entityID);
         private static class Cache_EntityModelID { internal static nint Value; }
         public ulong EntityModelID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityModelID.Value, Native.Library, "entityModelID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_EntityModelID.Value, Native.Library, "entityModelID"u8));
         private static class Cache_SetEntityModelID { internal static nint Value; }
         public void SetEntityModelID(ulong arg_entityModelID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEntityModelID.Value, Native.Library, "setEntityModelID:"u8), arg_entityModelID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetEntityModelID.Value, Native.Library, "setEntityModelID:"u8), arg_entityModelID);
         private static class Cache_EntityCapabilities { internal static nint Value; }
         public AudioVideoBridging.AVB17221ADPEntityCapabilities EntityCapabilities() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ADPEntityCapabilities>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityCapabilities.Value, Native.Library, "entityCapabilities"u8));
+            (AudioVideoBridging.AVB17221ADPEntityCapabilities)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_EntityCapabilities.Value, Native.Library, "entityCapabilities"u8));
         private static class Cache_SetEntityCapabilities { internal static nint Value; }
         public void SetEntityCapabilities(AudioVideoBridging.AVB17221ADPEntityCapabilities arg_entityCapabilities) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ADPEntityCapabilities, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEntityCapabilities.Value, Native.Library, "setEntityCapabilities:"u8), arg_entityCapabilities);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEntityCapabilities.Value, Native.Library, "setEntityCapabilities:"u8), (uint)arg_entityCapabilities);
         private static class Cache_TalkerStreamSources { internal static nint Value; }
         public ushort TalkerStreamSources() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TalkerStreamSources.Value, Native.Library, "talkerStreamSources"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_TalkerStreamSources.Value, Native.Library, "talkerStreamSources"u8));
         private static class Cache_SetTalkerStreamSources { internal static nint Value; }
         public void SetTalkerStreamSources(ushort arg_talkerStreamSources) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTalkerStreamSources.Value, Native.Library, "setTalkerStreamSources:"u8), arg_talkerStreamSources);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetTalkerStreamSources.Value, Native.Library, "setTalkerStreamSources:"u8), arg_talkerStreamSources);
         private static class Cache_TalkerCapabilities { internal static nint Value; }
         public AudioVideoBridging.AVB17221ADPTalkerCapabilities TalkerCapabilities() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ADPTalkerCapabilities>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TalkerCapabilities.Value, Native.Library, "talkerCapabilities"u8));
+            (AudioVideoBridging.AVB17221ADPTalkerCapabilities)PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_TalkerCapabilities.Value, Native.Library, "talkerCapabilities"u8));
         private static class Cache_SetTalkerCapabilities { internal static nint Value; }
         public void SetTalkerCapabilities(AudioVideoBridging.AVB17221ADPTalkerCapabilities arg_talkerCapabilities) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ADPTalkerCapabilities, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTalkerCapabilities.Value, Native.Library, "setTalkerCapabilities:"u8), arg_talkerCapabilities);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetTalkerCapabilities.Value, Native.Library, "setTalkerCapabilities:"u8), (ushort)arg_talkerCapabilities);
         private static class Cache_ListenerStreamSinks { internal static nint Value; }
         public ushort ListenerStreamSinks() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerStreamSinks.Value, Native.Library, "listenerStreamSinks"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_ListenerStreamSinks.Value, Native.Library, "listenerStreamSinks"u8));
         private static class Cache_SetListenerStreamSinks { internal static nint Value; }
         public void SetListenerStreamSinks(ushort arg_listenerStreamSinks) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerStreamSinks.Value, Native.Library, "setListenerStreamSinks:"u8), arg_listenerStreamSinks);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerStreamSinks.Value, Native.Library, "setListenerStreamSinks:"u8), arg_listenerStreamSinks);
         private static class Cache_ListenerCapabilities { internal static nint Value; }
         public AudioVideoBridging.AVB17221ADPListenerCapabilities ListenerCapabilities() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ADPListenerCapabilities>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerCapabilities.Value, Native.Library, "listenerCapabilities"u8));
+            (AudioVideoBridging.AVB17221ADPListenerCapabilities)PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_ListenerCapabilities.Value, Native.Library, "listenerCapabilities"u8));
         private static class Cache_SetListenerCapabilities { internal static nint Value; }
         public void SetListenerCapabilities(AudioVideoBridging.AVB17221ADPListenerCapabilities arg_listenerCapabilities) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ADPListenerCapabilities, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerCapabilities.Value, Native.Library, "setListenerCapabilities:"u8), arg_listenerCapabilities);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerCapabilities.Value, Native.Library, "setListenerCapabilities:"u8), (ushort)arg_listenerCapabilities);
         private static class Cache_ControllerCapabilities { internal static nint Value; }
         public AudioVideoBridging.AVB17221ADPControllerCapabilities ControllerCapabilities() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ADPControllerCapabilities>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerCapabilities.Value, Native.Library, "controllerCapabilities"u8));
+            (AudioVideoBridging.AVB17221ADPControllerCapabilities)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ControllerCapabilities.Value, Native.Library, "controllerCapabilities"u8));
         private static class Cache_SetControllerCapabilities { internal static nint Value; }
         public void SetControllerCapabilities(AudioVideoBridging.AVB17221ADPControllerCapabilities arg_controllerCapabilities) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ADPControllerCapabilities, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetControllerCapabilities.Value, Native.Library, "setControllerCapabilities:"u8), arg_controllerCapabilities);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetControllerCapabilities.Value, Native.Library, "setControllerCapabilities:"u8), (uint)arg_controllerCapabilities);
         private static class Cache_AvailableIndex { internal static nint Value; }
         public uint AvailableIndex() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableIndex.Value, Native.Library, "availableIndex"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_AvailableIndex.Value, Native.Library, "availableIndex"u8));
         private static class Cache_SetAvailableIndex { internal static nint Value; }
         public void SetAvailableIndex(uint arg_availableIndex) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAvailableIndex.Value, Native.Library, "setAvailableIndex:"u8), arg_availableIndex);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAvailableIndex.Value, Native.Library, "setAvailableIndex:"u8), arg_availableIndex);
         private static class Cache_GPTPGrandmasterID { internal static nint Value; }
         public ulong GPTPGrandmasterID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GPTPGrandmasterID.Value, Native.Library, "gPTPGrandmasterID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_GPTPGrandmasterID.Value, Native.Library, "gPTPGrandmasterID"u8));
         private static class Cache_SetGPTPGrandmasterID { internal static nint Value; }
         public void SetGPTPGrandmasterID(ulong arg_gPTPGrandmasterID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGPTPGrandmasterID.Value, Native.Library, "setGPTPGrandmasterID:"u8), arg_gPTPGrandmasterID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetGPTPGrandmasterID.Value, Native.Library, "setGPTPGrandmasterID:"u8), arg_gPTPGrandmasterID);
         private static class Cache_GPTPDomainNumber { internal static nint Value; }
         public byte GPTPDomainNumber() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GPTPDomainNumber.Value, Native.Library, "gPTPDomainNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_GPTPDomainNumber.Value, Native.Library, "gPTPDomainNumber"u8));
         private static class Cache_SetGPTPDomainNumber { internal static nint Value; }
         public void SetGPTPDomainNumber(byte arg_gPTPDomainNumber) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGPTPDomainNumber.Value, Native.Library, "setGPTPDomainNumber:"u8), arg_gPTPDomainNumber);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetGPTPDomainNumber.Value, Native.Library, "setGPTPDomainNumber:"u8), arg_gPTPDomainNumber);
         private static class Cache_IdentifyControlIndex { internal static nint Value; }
         public ushort IdentifyControlIndex() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentifyControlIndex.Value, Native.Library, "identifyControlIndex"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_IdentifyControlIndex.Value, Native.Library, "identifyControlIndex"u8));
         private static class Cache_SetIdentifyControlIndex { internal static nint Value; }
         public void SetIdentifyControlIndex(ushort arg_identifyControlIndex) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifyControlIndex.Value, Native.Library, "setIdentifyControlIndex:"u8), arg_identifyControlIndex);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifyControlIndex.Value, Native.Library, "setIdentifyControlIndex:"u8), arg_identifyControlIndex);
         private static class Cache_InterfaceIndex { internal static nint Value; }
         public ushort InterfaceIndex() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceIndex.Value, Native.Library, "interfaceIndex"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_InterfaceIndex.Value, Native.Library, "interfaceIndex"u8));
         private static class Cache_SetInterfaceIndex { internal static nint Value; }
         public void SetInterfaceIndex(ushort arg_interfaceIndex) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInterfaceIndex.Value, Native.Library, "setInterfaceIndex:"u8), arg_interfaceIndex);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetInterfaceIndex.Value, Native.Library, "setInterfaceIndex:"u8), arg_interfaceIndex);
         private static class Cache_AssociationID { internal static nint Value; }
         public ulong AssociationID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssociationID.Value, Native.Library, "associationID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_AssociationID.Value, Native.Library, "associationID"u8));
         private static class Cache_SetAssociationID { internal static nint Value; }
         public void SetAssociationID(ulong arg_associationID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAssociationID.Value, Native.Library, "setAssociationID:"u8), arg_associationID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetAssociationID.Value, Native.Library, "setAssociationID:"u8), arg_associationID);
         private static class Cache_CurrentConfigurationIndex { internal static nint Value; }
         public ushort CurrentConfigurationIndex() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentConfigurationIndex.Value, Native.Library, "currentConfigurationIndex"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_CurrentConfigurationIndex.Value, Native.Library, "currentConfigurationIndex"u8));
         private static class Cache_SetCurrentConfigurationIndex { internal static nint Value; }
         public void SetCurrentConfigurationIndex(ushort arg_currentConfigurationIndex) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentConfigurationIndex.Value, Native.Library, "setCurrentConfigurationIndex:"u8), arg_currentConfigurationIndex);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentConfigurationIndex.Value, Native.Library, "setCurrentConfigurationIndex:"u8), arg_currentConfigurationIndex);
         private static class Cache_MacAddresses { internal static nint Value; }
         public Foundation.NSArray MacAddresses() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MacAddresses.Value, Native.Library, "macAddresses"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MacAddresses.Value, Native.Library, "macAddresses"u8)));
         private static class Cache_SetMacAddresses { internal static nint Value; }
         public void SetMacAddresses(Foundation.NSArray arg_macAddresses) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMacAddresses.Value, Native.Library, "setMacAddresses:"u8), arg_macAddresses);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMacAddresses.Value, Native.Library, "setMacAddresses:"u8), arg_macAddresses.Handle);
         private static class Cache_EntityDiscovery { internal static nint Value; }
         public AudioVideoBridging.AVB17221EntityDiscovery EntityDiscovery() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221EntityDiscovery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityDiscovery.Value, Native.Library, "entityDiscovery"u8));
+            new AudioVideoBridging.AVB17221EntityDiscovery(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EntityDiscovery.Value, Native.Library, "entityDiscovery"u8)));
         private static class Cache_SetEntityDiscovery { internal static nint Value; }
         public void SetEntityDiscovery(AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEntityDiscovery.Value, Native.Library, "setEntityDiscovery:"u8), arg_entityDiscovery);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEntityDiscovery.Value, Native.Library, "setEntityDiscovery:"u8), arg_entityDiscovery.Handle);
     }
     public readonly partial struct AVBMACAddress(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -283,28 +283,28 @@ public static unsafe partial class AudioVideoBridging
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithBytes { internal static nint Value; }
         public AVBMACAddress InitWithBytes(byte* arg_bytes) =>
-            ((delegate* unmanaged<nint, nint, byte*, AVBMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBytes.Value, Native.Library, "initWithBytes:"u8), arg_bytes);
+            new AVBMACAddress(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBytes.Value, Native.Library, "initWithBytes:"u8), arg_bytes));
         private static class Cache_Bytes { internal static nint Value; }
         public byte* Bytes() =>
-            ((delegate* unmanaged<nint, nint, byte*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bytes.Value, Native.Library, "bytes"u8));
+            (byte*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Bytes.Value, Native.Library, "bytes"u8));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
         private static class Cache_SetDataRepresentation { internal static nint Value; }
         public void SetDataRepresentation(Foundation.NSData arg_dataRepresentation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDataRepresentation.Value, Native.Library, "setDataRepresentation:"u8), arg_dataRepresentation);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDataRepresentation.Value, Native.Library, "setDataRepresentation:"u8), arg_dataRepresentation.Handle);
         private static class Cache_StringRepresentation { internal static nint Value; }
         public Foundation.NSString StringRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringRepresentation.Value, Native.Library, "stringRepresentation"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StringRepresentation.Value, Native.Library, "stringRepresentation"u8)));
         private static class Cache_SetStringRepresentation { internal static nint Value; }
         public void SetStringRepresentation(Foundation.NSString arg_stringRepresentation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStringRepresentation.Value, Native.Library, "setStringRepresentation:"u8), arg_stringRepresentation);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStringRepresentation.Value, Native.Library, "setStringRepresentation:"u8), arg_stringRepresentation.Handle);
         private static class Cache_IsMulticast { internal static nint Value; }
         public bool IsMulticast() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMulticast.Value, Native.Library, "isMulticast"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMulticast.Value, Native.Library, "isMulticast"u8));
         private static class Cache_SetMulticast { internal static nint Value; }
         public void SetMulticast(bool arg_multicast) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMulticast.Value, Native.Library, "setMulticast:"u8), arg_multicast);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMulticast.Value, Native.Library, "setMulticast:"u8), arg_multicast);
     }
     public readonly partial struct AVB17221AECPInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -315,31 +315,31 @@ public static unsafe partial class AudioVideoBridging
         public AudioVideoBridging.AVB1722ControlInterface AsAVB1722ControlInterface => new(Handle);
         private static class Cache_AECPInterfaceWithInterface { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPInterface AECPInterfaceWithInterface(AudioVideoBridging.AVBInterface arg_anInterface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBInterface, AudioVideoBridging.AVB17221AECPInterface>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AECPInterfaceWithInterface.Value, Native.Library, "AECPInterfaceWithInterface:"u8), arg_anInterface);
+            new AudioVideoBridging.AVB17221AECPInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AECPInterfaceWithInterface.Value, Native.Library, "AECPInterfaceWithInterface:"u8), arg_anInterface.Handle));
         private static class Cache_AECPInterfaceWithInterfaceNamed { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPInterface AECPInterfaceWithInterfaceNamed(Foundation.NSString arg_anInterfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AudioVideoBridging.AVB17221AECPInterface>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AECPInterfaceWithInterfaceNamed.Value, Native.Library, "AECPInterfaceWithInterfaceNamed:"u8), arg_anInterfaceName);
+            new AudioVideoBridging.AVB17221AECPInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AECPInterfaceWithInterfaceNamed.Value, Native.Library, "AECPInterfaceWithInterfaceNamed:"u8), arg_anInterfaceName.Handle));
         private static class Cache_SetCommandHandlerForEntityID { internal static nint Value; }
         public bool SetCommandHandlerForEntityID(AudioVideoBridging.AVB17221AECPClientProtocol arg_handler, ulong arg_targetEntityID) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPClientProtocol, ulong, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCommandHandlerForEntityID.Value, Native.Library, "setCommandHandler:forEntityID:"u8), arg_handler, arg_targetEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ulong_bool(Handle, ObjCRuntime.Selector(ref Cache_SetCommandHandlerForEntityID.Value, Native.Library, "setCommandHandler:forEntityID:"u8), arg_handler.Handle, arg_targetEntityID);
         private static class Cache_RemoveCommandHandlerForEntityID { internal static nint Value; }
         public void RemoveCommandHandlerForEntityID(ulong arg_targetEntityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveCommandHandlerForEntityID.Value, Native.Library, "removeCommandHandlerForEntityID:"u8), arg_targetEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveCommandHandlerForEntityID.Value, Native.Library, "removeCommandHandlerForEntityID:"u8), arg_targetEntityID);
         private static class Cache_SetResponseHandlerForControllerEntityID { internal static nint Value; }
         public bool SetResponseHandlerForControllerEntityID(AudioVideoBridging.AVB17221AECPClientProtocol arg_handler, ulong arg_controllerEntityID) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPClientProtocol, ulong, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetResponseHandlerForControllerEntityID.Value, Native.Library, "setResponseHandler:forControllerEntityID:"u8), arg_handler, arg_controllerEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ulong_bool(Handle, ObjCRuntime.Selector(ref Cache_SetResponseHandlerForControllerEntityID.Value, Native.Library, "setResponseHandler:forControllerEntityID:"u8), arg_handler.Handle, arg_controllerEntityID);
         private static class Cache_RemoveResponseHandlerForControllerEntityID { internal static nint Value; }
         public void RemoveResponseHandlerForControllerEntityID(ulong arg_controllerEntityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveResponseHandlerForControllerEntityID.Value, Native.Library, "removeResponseHandlerForControllerEntityID:"u8), arg_controllerEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveResponseHandlerForControllerEntityID.Value, Native.Library, "removeResponseHandlerForControllerEntityID:"u8), arg_controllerEntityID);
         private static class Cache_SendCommandToMACAddressCompletionHandler { internal static nint Value; }
         public bool SendCommandToMACAddressCompletionHandler(AudioVideoBridging.AVB17221AECPMessage arg_message, AudioVideoBridging.AVBMACAddress arg_destMAC, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPMessage, AudioVideoBridging.AVBMACAddress, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendCommandToMACAddressCompletionHandler.Value, Native.Library, "sendCommand:toMACAddress:completionHandler:"u8), arg_message, arg_destMAC, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SendCommandToMACAddressCompletionHandler.Value, Native.Library, "sendCommand:toMACAddress:completionHandler:"u8), arg_message.Handle, arg_destMAC.Handle, arg_completionHandler);
         private static class Cache_SendResponseToMACAddressError { internal static nint Value; }
         public bool SendResponseToMACAddressError(AudioVideoBridging.AVB17221AECPMessage arg_message, AudioVideoBridging.AVBMACAddress arg_destMAC, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPMessage, AudioVideoBridging.AVBMACAddress, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendResponseToMACAddressError.Value, Native.Library, "sendResponse:toMACAddress:error:"u8), arg_message, arg_destMAC, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendResponseToMACAddressError.Value, Native.Library, "sendResponse:toMACAddress:error:"u8), arg_message.Handle, arg_destMAC.Handle, arg_error);
         private static class Cache_SendVendorUniqueCommandToMACAddressExpectResponseWithinTimeoutCompletionHandler { internal static nint Value; }
         public bool SendVendorUniqueCommandToMACAddressExpectResponseWithinTimeoutCompletionHandler(AudioVideoBridging.AVB17221AECPVendorMessage arg_message, AudioVideoBridging.AVBMACAddress arg_destMAC, long arg_timeout, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPVendorMessage, AudioVideoBridging.AVBMACAddress, long, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendVendorUniqueCommandToMACAddressExpectResponseWithinTimeoutCompletionHandler.Value, Native.Library, "sendVendorUniqueCommand:toMACAddress:expectResponseWithinTimeout:completionHandler:"u8), arg_message, arg_destMAC, arg_timeout, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SendVendorUniqueCommandToMACAddressExpectResponseWithinTimeoutCompletionHandler.Value, Native.Library, "sendVendorUniqueCommand:toMACAddress:expectResponseWithinTimeout:completionHandler:"u8), arg_message.Handle, arg_destMAC.Handle, arg_timeout, arg_completionHandler);
     }
     public readonly partial struct AVB1722ControlInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -350,16 +350,16 @@ public static unsafe partial class AudioVideoBridging
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceName { internal static nint Value; }
         public AVB1722ControlInterface InitWithInterfaceName(Foundation.NSString arg_anInterfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVB1722ControlInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_anInterfaceName);
+            new AVB1722ControlInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_anInterfaceName.Handle));
         private static class Cache_InitWithInterface { internal static nint Value; }
         public AVB1722ControlInterface InitWithInterface(AudioVideoBridging.AVBInterface arg_anInterface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBInterface, AVB1722ControlInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterface.Value, Native.Library, "initWithInterface:"u8), arg_anInterface);
+            new AVB1722ControlInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterface.Value, Native.Library, "initWithInterface:"u8), arg_anInterface.Handle));
         private static class Cache_InterfaceName { internal static nint Value; }
         public Foundation.NSString InterfaceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceName.Value, Native.Library, "interfaceName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InterfaceName.Value, Native.Library, "interfaceName"u8)));
         private static class Cache_Interface { internal static nint Value; }
         public AudioVideoBridging.AVBInterface Interface() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8));
+            new AudioVideoBridging.AVBInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8)));
     }
     public readonly partial struct AVB17221AECPClientProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -369,10 +369,10 @@ public static unsafe partial class AudioVideoBridging
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVB17221AECPClient"u8);
         private static class Cache_AECPDidReceiveCommandOnInterface { internal static nint Value; }
         public bool AECPDidReceiveCommandOnInterface(AudioVideoBridging.AVB17221AECPMessage arg_message, AudioVideoBridging.AVB17221AECPInterface arg_anInterface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPMessage, AudioVideoBridging.AVB17221AECPInterface, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AECPDidReceiveCommandOnInterface.Value, Native.Library, "AECPDidReceiveCommand:onInterface:"u8), arg_message, arg_anInterface);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AECPDidReceiveCommandOnInterface.Value, Native.Library, "AECPDidReceiveCommand:onInterface:"u8), arg_message.Handle, arg_anInterface.Handle);
         private static class Cache_AECPDidReceiveResponseOnInterface { internal static nint Value; }
         public bool AECPDidReceiveResponseOnInterface(AudioVideoBridging.AVB17221AECPMessage arg_message, AudioVideoBridging.AVB17221AECPInterface arg_anInterface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPMessage, AudioVideoBridging.AVB17221AECPInterface, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AECPDidReceiveResponseOnInterface.Value, Native.Library, "AECPDidReceiveResponse:onInterface:"u8), arg_message, arg_anInterface);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AECPDidReceiveResponseOnInterface.Value, Native.Library, "AECPDidReceiveResponse:onInterface:"u8), arg_message.Handle, arg_anInterface.Handle);
     }
     public readonly partial struct AVB17221AECPMessage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -384,46 +384,46 @@ public static unsafe partial class AudioVideoBridging
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ErrorForStatusCode { internal static nint Value; }
         public static Foundation.NSError ErrorForStatusCode(AudioVideoBridging.AVB17221AECPStatusCode arg_statusCode) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPStatusCode, Foundation.NSError>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ErrorForStatusCode.Value, Native.Library, "errorForStatusCode:"u8), arg_statusCode);
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_byte_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ErrorForStatusCode.Value, Native.Library, "errorForStatusCode:"u8), (byte)arg_statusCode));
         private static class Cache_InstanceErrorForStatusCode { internal static nint Value; }
         public Foundation.NSError InstanceErrorForStatusCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceErrorForStatusCode.Value, Native.Library, "errorForStatusCode"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceErrorForStatusCode.Value, Native.Library, "errorForStatusCode"u8)));
         private static class Cache_MessageType { internal static nint Value; }
         public AudioVideoBridging.AVB17221AECPMessageType MessageType() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPMessageType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));
+            (AudioVideoBridging.AVB17221AECPMessageType)PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));
         private static class Cache_SetMessageType { internal static nint Value; }
         public void SetMessageType(AudioVideoBridging.AVB17221AECPMessageType arg_messageType) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPMessageType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMessageType.Value, Native.Library, "setMessageType:"u8), arg_messageType);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetMessageType.Value, Native.Library, "setMessageType:"u8), (byte)arg_messageType);
         private static class Cache_Status { internal static nint Value; }
         public AudioVideoBridging.AVB17221AECPStatusCode Status() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPStatusCode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (AudioVideoBridging.AVB17221AECPStatusCode)PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_SetStatus { internal static nint Value; }
         public void SetStatus(AudioVideoBridging.AVB17221AECPStatusCode arg_status) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPStatusCode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStatus.Value, Native.Library, "setStatus:"u8), arg_status);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetStatus.Value, Native.Library, "setStatus:"u8), (byte)arg_status);
         private static class Cache_TargetEntityID { internal static nint Value; }
         public ulong TargetEntityID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TargetEntityID.Value, Native.Library, "targetEntityID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_TargetEntityID.Value, Native.Library, "targetEntityID"u8));
         private static class Cache_SetTargetEntityID { internal static nint Value; }
         public void SetTargetEntityID(ulong arg_targetEntityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTargetEntityID.Value, Native.Library, "setTargetEntityID:"u8), arg_targetEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetTargetEntityID.Value, Native.Library, "setTargetEntityID:"u8), arg_targetEntityID);
         private static class Cache_ControllerEntityID { internal static nint Value; }
         public ulong ControllerEntityID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerEntityID.Value, Native.Library, "controllerEntityID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ControllerEntityID.Value, Native.Library, "controllerEntityID"u8));
         private static class Cache_SetControllerEntityID { internal static nint Value; }
         public void SetControllerEntityID(ulong arg_controllerEntityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetControllerEntityID.Value, Native.Library, "setControllerEntityID:"u8), arg_controllerEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetControllerEntityID.Value, Native.Library, "setControllerEntityID:"u8), arg_controllerEntityID);
         private static class Cache_SequenceID { internal static nint Value; }
         public ushort SequenceID() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SequenceID.Value, Native.Library, "sequenceID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_SequenceID.Value, Native.Library, "sequenceID"u8));
         private static class Cache_SetSequenceID { internal static nint Value; }
         public void SetSequenceID(ushort arg_sequenceID) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSequenceID.Value, Native.Library, "setSequenceID:"u8), arg_sequenceID);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetSequenceID.Value, Native.Library, "setSequenceID:"u8), arg_sequenceID);
         private static class Cache_SourceMAC { internal static nint Value; }
         public AudioVideoBridging.AVBMACAddress SourceMAC() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceMAC.Value, Native.Library, "sourceMAC"u8));
+            new AudioVideoBridging.AVBMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceMAC.Value, Native.Library, "sourceMAC"u8)));
         private static class Cache_SetSourceMAC { internal static nint Value; }
         public void SetSourceMAC(AudioVideoBridging.AVBMACAddress arg_sourceMAC) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBMACAddress, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSourceMAC.Value, Native.Library, "setSourceMAC:"u8), arg_sourceMAC);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSourceMAC.Value, Native.Library, "setSourceMAC:"u8), arg_sourceMAC.Handle);
     }
     public readonly partial struct AVB17221AECPVendorMessage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -434,16 +434,16 @@ public static unsafe partial class AudioVideoBridging
         public AudioVideoBridging.AVB17221AECPMessage AsAVB17221AECPMessage => new(Handle);
         private static class Cache_ProtocolID { internal static nint Value; }
         public ulong ProtocolID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProtocolID.Value, Native.Library, "protocolID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ProtocolID.Value, Native.Library, "protocolID"u8));
         private static class Cache_SetProtocolID { internal static nint Value; }
         public void SetProtocolID(ulong arg_protocolID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProtocolID.Value, Native.Library, "setProtocolID:"u8), arg_protocolID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetProtocolID.Value, Native.Library, "setProtocolID:"u8), arg_protocolID);
         private static class Cache_ProtocolSpecificData { internal static nint Value; }
         public Foundation.NSData ProtocolSpecificData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProtocolSpecificData.Value, Native.Library, "protocolSpecificData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProtocolSpecificData.Value, Native.Library, "protocolSpecificData"u8)));
         private static class Cache_SetProtocolSpecificData { internal static nint Value; }
         public void SetProtocolSpecificData(Foundation.NSData arg_protocolSpecificData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProtocolSpecificData.Value, Native.Library, "setProtocolSpecificData:"u8), arg_protocolSpecificData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProtocolSpecificData.Value, Native.Library, "setProtocolSpecificData:"u8), arg_protocolSpecificData.Handle);
     }
     public readonly partial struct AVB17221ACMPInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -454,25 +454,25 @@ public static unsafe partial class AudioVideoBridging
         public AudioVideoBridging.AVB1722ControlInterface AsAVB1722ControlInterface => new(Handle);
         private static class Cache_ACMPInterfaceWithInterface { internal static nint Value; }
         public static AudioVideoBridging.AVB17221ACMPInterface ACMPInterfaceWithInterface(AudioVideoBridging.AVBInterface arg_anInterface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBInterface, AudioVideoBridging.AVB17221ACMPInterface>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ACMPInterfaceWithInterface.Value, Native.Library, "ACMPInterfaceWithInterface:"u8), arg_anInterface);
+            new AudioVideoBridging.AVB17221ACMPInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ACMPInterfaceWithInterface.Value, Native.Library, "ACMPInterfaceWithInterface:"u8), arg_anInterface.Handle));
         private static class Cache_ACMPInterfaceWithInterfaceNamed { internal static nint Value; }
         public static AudioVideoBridging.AVB17221ACMPInterface ACMPInterfaceWithInterfaceNamed(Foundation.NSString arg_anInterfaceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AudioVideoBridging.AVB17221ACMPInterface>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ACMPInterfaceWithInterfaceNamed.Value, Native.Library, "ACMPInterfaceWithInterfaceNamed:"u8), arg_anInterfaceName);
+            new AudioVideoBridging.AVB17221ACMPInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ACMPInterfaceWithInterfaceNamed.Value, Native.Library, "ACMPInterfaceWithInterfaceNamed:"u8), arg_anInterfaceName.Handle));
         private static class Cache_SetHandlerForEntityID { internal static nint Value; }
         public bool SetHandlerForEntityID(AudioVideoBridging.AVB17221ACMPClientProtocol arg_handler, ulong arg_targetEntityID) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPClientProtocol, ulong, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHandlerForEntityID.Value, Native.Library, "setHandler:forEntityID:"u8), arg_handler, arg_targetEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ulong_bool(Handle, ObjCRuntime.Selector(ref Cache_SetHandlerForEntityID.Value, Native.Library, "setHandler:forEntityID:"u8), arg_handler.Handle, arg_targetEntityID);
         private static class Cache_RemoveHandlerForEntityID { internal static nint Value; }
         public void RemoveHandlerForEntityID(ulong arg_targetEntityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveHandlerForEntityID.Value, Native.Library, "removeHandlerForEntityID:"u8), arg_targetEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveHandlerForEntityID.Value, Native.Library, "removeHandlerForEntityID:"u8), arg_targetEntityID);
         private static class Cache_SendACMPResponseMessageError { internal static nint Value; }
         public bool SendACMPResponseMessageError(AudioVideoBridging.AVB17221ACMPMessage arg_message, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPMessage, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendACMPResponseMessageError.Value, Native.Library, "sendACMPResponseMessage:error:"u8), arg_message, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendACMPResponseMessageError.Value, Native.Library, "sendACMPResponseMessage:error:"u8), arg_message.Handle, arg_error);
         private static class Cache_SendACMPCommandMessageCompletionHandler { internal static nint Value; }
         public bool SendACMPCommandMessageCompletionHandler(AudioVideoBridging.AVB17221ACMPMessage arg_message, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPMessage, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendACMPCommandMessageCompletionHandler.Value, Native.Library, "sendACMPCommandMessage:completionHandler:"u8), arg_message, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SendACMPCommandMessageCompletionHandler.Value, Native.Library, "sendACMPCommandMessage:completionHandler:"u8), arg_message.Handle, arg_completionHandler);
         private static class Cache_MulticastDestinationAddress { internal static nint Value; }
         public AudioVideoBridging.AVBMACAddress MulticastDestinationAddress() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MulticastDestinationAddress.Value, Native.Library, "multicastDestinationAddress"u8));
+            new AudioVideoBridging.AVBMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MulticastDestinationAddress.Value, Native.Library, "multicastDestinationAddress"u8)));
     }
     public readonly partial struct AVB17221ACMPClientProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -482,10 +482,10 @@ public static unsafe partial class AudioVideoBridging
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVB17221ACMPClient"u8);
         private static class Cache_ACMPDidReceiveCommandOnInterface { internal static nint Value; }
         public bool ACMPDidReceiveCommandOnInterface(AudioVideoBridging.AVB17221ACMPMessage arg_message, AudioVideoBridging.AVB17221ACMPInterface arg_anInterface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPMessage, AudioVideoBridging.AVB17221ACMPInterface, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ACMPDidReceiveCommandOnInterface.Value, Native.Library, "ACMPDidReceiveCommand:onInterface:"u8), arg_message, arg_anInterface);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ACMPDidReceiveCommandOnInterface.Value, Native.Library, "ACMPDidReceiveCommand:onInterface:"u8), arg_message.Handle, arg_anInterface.Handle);
         private static class Cache_ACMPDidReceiveResponseOnInterface { internal static nint Value; }
         public bool ACMPDidReceiveResponseOnInterface(AudioVideoBridging.AVB17221ACMPMessage arg_message, AudioVideoBridging.AVB17221ACMPInterface arg_anInterface) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPMessage, AudioVideoBridging.AVB17221ACMPInterface, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ACMPDidReceiveResponseOnInterface.Value, Native.Library, "ACMPDidReceiveResponse:onInterface:"u8), arg_message, arg_anInterface);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ACMPDidReceiveResponseOnInterface.Value, Native.Library, "ACMPDidReceiveResponse:onInterface:"u8), arg_message.Handle, arg_anInterface.Handle);
     }
     public readonly partial struct AVB17221ACMPMessage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -497,136 +497,136 @@ public static unsafe partial class AudioVideoBridging
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ErrorForStatusCode { internal static nint Value; }
         public static Foundation.NSError ErrorForStatusCode(AudioVideoBridging.AVB17221ACMPStatusCode arg_statusCode) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPStatusCode, Foundation.NSError>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ErrorForStatusCode.Value, Native.Library, "errorForStatusCode:"u8), arg_statusCode);
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_byte_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ErrorForStatusCode.Value, Native.Library, "errorForStatusCode:"u8), (byte)arg_statusCode));
         private static class Cache_InstanceErrorForStatusCode { internal static nint Value; }
         public Foundation.NSError InstanceErrorForStatusCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceErrorForStatusCode.Value, Native.Library, "errorForStatusCode"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceErrorForStatusCode.Value, Native.Library, "errorForStatusCode"u8)));
         private static class Cache_MessageType { internal static nint Value; }
         public AudioVideoBridging.AVB17221ACMPMessageType MessageType() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPMessageType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));
+            (AudioVideoBridging.AVB17221ACMPMessageType)PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));
         private static class Cache_SetMessageType { internal static nint Value; }
         public void SetMessageType(AudioVideoBridging.AVB17221ACMPMessageType arg_messageType) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPMessageType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMessageType.Value, Native.Library, "setMessageType:"u8), arg_messageType);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetMessageType.Value, Native.Library, "setMessageType:"u8), (byte)arg_messageType);
         private static class Cache_Status { internal static nint Value; }
         public AudioVideoBridging.AVB17221ACMPStatusCode Status() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPStatusCode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (AudioVideoBridging.AVB17221ACMPStatusCode)PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_SetStatus { internal static nint Value; }
         public void SetStatus(AudioVideoBridging.AVB17221ACMPStatusCode arg_status) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPStatusCode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStatus.Value, Native.Library, "setStatus:"u8), arg_status);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetStatus.Value, Native.Library, "setStatus:"u8), (byte)arg_status);
         private static class Cache_StreamID { internal static nint Value; }
         public ulong StreamID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamID.Value, Native.Library, "streamID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_StreamID.Value, Native.Library, "streamID"u8));
         private static class Cache_SetStreamID { internal static nint Value; }
         public void SetStreamID(ulong arg_streamID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStreamID.Value, Native.Library, "setStreamID:"u8), arg_streamID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetStreamID.Value, Native.Library, "setStreamID:"u8), arg_streamID);
         private static class Cache_ControllerEntityID { internal static nint Value; }
         public ulong ControllerEntityID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerEntityID.Value, Native.Library, "controllerEntityID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ControllerEntityID.Value, Native.Library, "controllerEntityID"u8));
         private static class Cache_SetControllerEntityID { internal static nint Value; }
         public void SetControllerEntityID(ulong arg_controllerEntityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetControllerEntityID.Value, Native.Library, "setControllerEntityID:"u8), arg_controllerEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetControllerEntityID.Value, Native.Library, "setControllerEntityID:"u8), arg_controllerEntityID);
         private static class Cache_TalkerEntityID { internal static nint Value; }
         public ulong TalkerEntityID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TalkerEntityID.Value, Native.Library, "talkerEntityID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_TalkerEntityID.Value, Native.Library, "talkerEntityID"u8));
         private static class Cache_SetTalkerEntityID { internal static nint Value; }
         public void SetTalkerEntityID(ulong arg_talkerEntityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTalkerEntityID.Value, Native.Library, "setTalkerEntityID:"u8), arg_talkerEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetTalkerEntityID.Value, Native.Library, "setTalkerEntityID:"u8), arg_talkerEntityID);
         private static class Cache_ListenerEntityID { internal static nint Value; }
         public ulong ListenerEntityID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerEntityID.Value, Native.Library, "listenerEntityID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ListenerEntityID.Value, Native.Library, "listenerEntityID"u8));
         private static class Cache_SetListenerEntityID { internal static nint Value; }
         public void SetListenerEntityID(ulong arg_listenerEntityID) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerEntityID.Value, Native.Library, "setListenerEntityID:"u8), arg_listenerEntityID);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerEntityID.Value, Native.Library, "setListenerEntityID:"u8), arg_listenerEntityID);
         private static class Cache_TalkerUniqueID { internal static nint Value; }
         public ushort TalkerUniqueID() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TalkerUniqueID.Value, Native.Library, "talkerUniqueID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_TalkerUniqueID.Value, Native.Library, "talkerUniqueID"u8));
         private static class Cache_SetTalkerUniqueID { internal static nint Value; }
         public void SetTalkerUniqueID(ushort arg_talkerUniqueID) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTalkerUniqueID.Value, Native.Library, "setTalkerUniqueID:"u8), arg_talkerUniqueID);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetTalkerUniqueID.Value, Native.Library, "setTalkerUniqueID:"u8), arg_talkerUniqueID);
         private static class Cache_ListenerUniqueID { internal static nint Value; }
         public ushort ListenerUniqueID() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerUniqueID.Value, Native.Library, "listenerUniqueID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_ListenerUniqueID.Value, Native.Library, "listenerUniqueID"u8));
         private static class Cache_SetListenerUniqueID { internal static nint Value; }
         public void SetListenerUniqueID(ushort arg_listenerUniqueID) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerUniqueID.Value, Native.Library, "setListenerUniqueID:"u8), arg_listenerUniqueID);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerUniqueID.Value, Native.Library, "setListenerUniqueID:"u8), arg_listenerUniqueID);
         private static class Cache_DestinationMAC { internal static nint Value; }
         public AudioVideoBridging.AVBMACAddress DestinationMAC() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationMAC.Value, Native.Library, "destinationMAC"u8));
+            new AudioVideoBridging.AVBMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationMAC.Value, Native.Library, "destinationMAC"u8)));
         private static class Cache_SetDestinationMAC { internal static nint Value; }
         public void SetDestinationMAC(AudioVideoBridging.AVBMACAddress arg_destinationMAC) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBMACAddress, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationMAC.Value, Native.Library, "setDestinationMAC:"u8), arg_destinationMAC);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationMAC.Value, Native.Library, "setDestinationMAC:"u8), arg_destinationMAC.Handle);
         private static class Cache_ConnectionCount { internal static nint Value; }
         public ushort ConnectionCount() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectionCount.Value, Native.Library, "connectionCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_ConnectionCount.Value, Native.Library, "connectionCount"u8));
         private static class Cache_SetConnectionCount { internal static nint Value; }
         public void SetConnectionCount(ushort arg_connectionCount) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionCount.Value, Native.Library, "setConnectionCount:"u8), arg_connectionCount);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionCount.Value, Native.Library, "setConnectionCount:"u8), arg_connectionCount);
         private static class Cache_SequenceID { internal static nint Value; }
         public ushort SequenceID() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SequenceID.Value, Native.Library, "sequenceID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_SequenceID.Value, Native.Library, "sequenceID"u8));
         private static class Cache_SetSequenceID { internal static nint Value; }
         public void SetSequenceID(ushort arg_sequenceID) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSequenceID.Value, Native.Library, "setSequenceID:"u8), arg_sequenceID);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetSequenceID.Value, Native.Library, "setSequenceID:"u8), arg_sequenceID);
         private static class Cache_Flags { internal static nint Value; }
         public AudioVideoBridging.AVB17221ACMPFlags Flags() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPFlags>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Flags.Value, Native.Library, "flags"u8));
+            (AudioVideoBridging.AVB17221ACMPFlags)PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_Flags.Value, Native.Library, "flags"u8));
         private static class Cache_SetFlags { internal static nint Value; }
         public void SetFlags(AudioVideoBridging.AVB17221ACMPFlags arg_flags) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPFlags, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFlags.Value, Native.Library, "setFlags:"u8), arg_flags);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetFlags.Value, Native.Library, "setFlags:"u8), (ushort)arg_flags);
         private static class Cache_VlanID { internal static nint Value; }
         public ushort VlanID() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VlanID.Value, Native.Library, "vlanID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_VlanID.Value, Native.Library, "vlanID"u8));
         private static class Cache_SetVlanID { internal static nint Value; }
         public void SetVlanID(ushort arg_vlanID) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVlanID.Value, Native.Library, "setVlanID:"u8), arg_vlanID);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetVlanID.Value, Native.Library, "setVlanID:"u8), arg_vlanID);
         private static class Cache_ConnectedListenersEntries { internal static nint Value; }
         public ushort ConnectedListenersEntries() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectedListenersEntries.Value, Native.Library, "connectedListenersEntries"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_ConnectedListenersEntries.Value, Native.Library, "connectedListenersEntries"u8));
         private static class Cache_SetConnectedListenersEntries { internal static nint Value; }
         public void SetConnectedListenersEntries(ushort arg_connectedListenersEntries) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConnectedListenersEntries.Value, Native.Library, "setConnectedListenersEntries:"u8), arg_connectedListenersEntries);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetConnectedListenersEntries.Value, Native.Library, "setConnectedListenersEntries:"u8), arg_connectedListenersEntries);
         private static class Cache_ConnectedListenersEntriesValid { internal static nint Value; }
         public bool ConnectedListenersEntriesValid() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectedListenersEntriesValid.Value, Native.Library, "connectedListenersEntriesValid"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ConnectedListenersEntriesValid.Value, Native.Library, "connectedListenersEntriesValid"u8));
         private static class Cache_SetConnectedListenersEntriesValid { internal static nint Value; }
         public void SetConnectedListenersEntriesValid(bool arg_connectedListenersEntriesValid) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConnectedListenersEntriesValid.Value, Native.Library, "setConnectedListenersEntriesValid:"u8), arg_connectedListenersEntriesValid);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetConnectedListenersEntriesValid.Value, Native.Library, "setConnectedListenersEntriesValid:"u8), arg_connectedListenersEntriesValid);
         private static class Cache_IpFlags { internal static nint Value; }
         public AudioVideoBridging.AVB17221ACMPIPFlag IpFlags() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPIPFlag>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IpFlags.Value, Native.Library, "ipFlags"u8));
+            (AudioVideoBridging.AVB17221ACMPIPFlag)PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_IpFlags.Value, Native.Library, "ipFlags"u8));
         private static class Cache_SetIpFlags { internal static nint Value; }
         public void SetIpFlags(AudioVideoBridging.AVB17221ACMPIPFlag arg_ipFlags) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPIPFlag, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIpFlags.Value, Native.Library, "setIpFlags:"u8), arg_ipFlags);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetIpFlags.Value, Native.Library, "setIpFlags:"u8), (ushort)arg_ipFlags);
         private static class Cache_SourcePort { internal static nint Value; }
         public ushort SourcePort() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePort.Value, Native.Library, "sourcePort"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_SourcePort.Value, Native.Library, "sourcePort"u8));
         private static class Cache_SetSourcePort { internal static nint Value; }
         public void SetSourcePort(ushort arg_sourcePort) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSourcePort.Value, Native.Library, "setSourcePort:"u8), arg_sourcePort);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetSourcePort.Value, Native.Library, "setSourcePort:"u8), arg_sourcePort);
         private static class Cache_DestinationPort { internal static nint Value; }
         public ushort DestinationPort() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPort.Value, Native.Library, "destinationPort"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_DestinationPort.Value, Native.Library, "destinationPort"u8));
         private static class Cache_SetDestinationPort { internal static nint Value; }
         public void SetDestinationPort(ushort arg_destinationPort) =>
-            ((delegate* unmanaged<nint, nint, ushort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationPort.Value, Native.Library, "setDestinationPort:"u8), arg_destinationPort);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationPort.Value, Native.Library, "setDestinationPort:"u8), arg_destinationPort);
         private static class Cache_SourceIPAddress { internal static nint Value; }
         public AudioVideoBridging.AVBIPAddress SourceIPAddress() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBIPAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceIPAddress.Value, Native.Library, "sourceIPAddress"u8));
+            new AudioVideoBridging.AVBIPAddress(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceIPAddress.Value, Native.Library, "sourceIPAddress"u8)));
         private static class Cache_SetSourceIPAddress { internal static nint Value; }
         public void SetSourceIPAddress(AudioVideoBridging.AVBIPAddress arg_sourceIPAddress) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBIPAddress, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSourceIPAddress.Value, Native.Library, "setSourceIPAddress:"u8), arg_sourceIPAddress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSourceIPAddress.Value, Native.Library, "setSourceIPAddress:"u8), arg_sourceIPAddress.Handle);
         private static class Cache_DestinationIPAddress { internal static nint Value; }
         public AudioVideoBridging.AVBIPAddress DestinationIPAddress() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBIPAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationIPAddress.Value, Native.Library, "destinationIPAddress"u8));
+            new AudioVideoBridging.AVBIPAddress(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationIPAddress.Value, Native.Library, "destinationIPAddress"u8)));
         private static class Cache_SetDestinationIPAddress { internal static nint Value; }
         public void SetDestinationIPAddress(AudioVideoBridging.AVBIPAddress arg_destinationIPAddress) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBIPAddress, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationIPAddress.Value, Native.Library, "setDestinationIPAddress:"u8), arg_destinationIPAddress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationIPAddress.Value, Native.Library, "setDestinationIPAddress:"u8), arg_destinationIPAddress.Handle);
         private static class Cache_SourceMAC { internal static nint Value; }
         public AudioVideoBridging.AVBMACAddress SourceMAC() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceMAC.Value, Native.Library, "sourceMAC"u8));
+            new AudioVideoBridging.AVBMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceMAC.Value, Native.Library, "sourceMAC"u8)));
         private static class Cache_SetSourceMAC { internal static nint Value; }
         public void SetSourceMAC(AudioVideoBridging.AVBMACAddress arg_sourceMAC) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVBMACAddress, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSourceMAC.Value, Native.Library, "setSourceMAC:"u8), arg_sourceMAC);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSourceMAC.Value, Native.Library, "setSourceMAC:"u8), arg_sourceMAC.Handle);
     }
     public readonly partial struct AVBIPAddress(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -638,37 +638,37 @@ public static unsafe partial class AudioVideoBridging
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithIPv6Address { internal static nint Value; }
         public AVBIPAddress InitWithIPv6Address(byte* arg_ipv6Address) =>
-            ((delegate* unmanaged<nint, nint, byte*, AVBIPAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIPv6Address.Value, Native.Library, "initWithIPv6Address:"u8), arg_ipv6Address);
+            new AVBIPAddress(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIPv6Address.Value, Native.Library, "initWithIPv6Address:"u8), arg_ipv6Address));
         private static class Cache_InitWithIPv6AddressData { internal static nint Value; }
         public AVBIPAddress InitWithIPv6AddressData(Foundation.NSData arg_ipv6Address) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, AVBIPAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIPv6AddressData.Value, Native.Library, "initWithIPv6AddressData:"u8), arg_ipv6Address);
+            new AVBIPAddress(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIPv6AddressData.Value, Native.Library, "initWithIPv6AddressData:"u8), arg_ipv6Address.Handle));
         private static class Cache_InitWithIPv4Address { internal static nint Value; }
         public AVBIPAddress InitWithIPv4Address(uint arg_ipv4Address) =>
-            ((delegate* unmanaged<nint, nint, uint, AVBIPAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIPv4Address.Value, Native.Library, "initWithIPv4Address:"u8), arg_ipv4Address);
+            new AVBIPAddress(PommeFrameworksDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIPv4Address.Value, Native.Library, "initWithIPv4Address:"u8), arg_ipv4Address));
         private static class Cache_InitWithSockAddr { internal static nint Value; }
         public AVBIPAddress InitWithSockAddr(void* arg_sockAddr) =>
-            ((delegate* unmanaged<nint, nint, void*, AVBIPAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSockAddr.Value, Native.Library, "initWithSockAddr:"u8), arg_sockAddr);
+            new AVBIPAddress(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSockAddr.Value, Native.Library, "initWithSockAddr:"u8), arg_sockAddr));
         private static class Cache_RepresentsIPv4Address { internal static nint Value; }
         public bool RepresentsIPv4Address() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RepresentsIPv4Address.Value, Native.Library, "representsIPv4Address"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RepresentsIPv4Address.Value, Native.Library, "representsIPv4Address"u8));
         private static class Cache_Ipv6Address { internal static nint Value; }
         public Foundation.NSData Ipv6Address() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ipv6Address.Value, Native.Library, "ipv6Address"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ipv6Address.Value, Native.Library, "ipv6Address"u8)));
         private static class Cache_SetIpv6Address { internal static nint Value; }
         public void SetIpv6Address(Foundation.NSData arg_ipv6Address) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIpv6Address.Value, Native.Library, "setIpv6Address:"u8), arg_ipv6Address);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIpv6Address.Value, Native.Library, "setIpv6Address:"u8), arg_ipv6Address.Handle);
         private static class Cache_Ipv4Address { internal static nint Value; }
         public uint Ipv4Address() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ipv4Address.Value, Native.Library, "ipv4Address"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Ipv4Address.Value, Native.Library, "ipv4Address"u8));
         private static class Cache_SetIpv4Address { internal static nint Value; }
         public void SetIpv4Address(uint arg_ipv4Address) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIpv4Address.Value, Native.Library, "setIpv4Address:"u8), arg_ipv4Address);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIpv4Address.Value, Native.Library, "setIpv4Address:"u8), arg_ipv4Address);
         private static class Cache_StringRepresentation { internal static nint Value; }
         public Foundation.NSString StringRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringRepresentation.Value, Native.Library, "stringRepresentation"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StringRepresentation.Value, Native.Library, "stringRepresentation"u8)));
         private static class Cache_SetStringRepresentation { internal static nint Value; }
         public void SetStringRepresentation(Foundation.NSString arg_stringRepresentation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStringRepresentation.Value, Native.Library, "setStringRepresentation:"u8), arg_stringRepresentation);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStringRepresentation.Value, Native.Library, "setStringRepresentation:"u8), arg_stringRepresentation.Handle);
     }
     public readonly partial struct AVBEthernetInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -687,37 +687,37 @@ public static unsafe partial class AudioVideoBridging
         public AudioVideoBridging.AVB17221AECPMessage AsAVB17221AECPMessage => new(Handle);
         private static class Cache_CommandMessage { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPAEMMessage CommandMessage() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPAEMMessage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CommandMessage.Value, Native.Library, "commandMessage"u8));
+            new AudioVideoBridging.AVB17221AECPAEMMessage(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CommandMessage.Value, Native.Library, "commandMessage"u8)));
         private static class Cache_ResponseMessage { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPAEMMessage ResponseMessage() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPAEMMessage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResponseMessage.Value, Native.Library, "responseMessage"u8));
+            new AudioVideoBridging.AVB17221AECPAEMMessage(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResponseMessage.Value, Native.Library, "responseMessage"u8)));
         private static class Cache_ResponseMessageFromCommandMessage { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPAEMMessage ResponseMessageFromCommandMessage(AudioVideoBridging.AVB17221AECPAEMMessage arg_commandMessage) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPAEMMessage, AudioVideoBridging.AVB17221AECPAEMMessage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResponseMessageFromCommandMessage.Value, Native.Library, "responseMessageFromCommandMessage:"u8), arg_commandMessage);
+            new AudioVideoBridging.AVB17221AECPAEMMessage(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResponseMessageFromCommandMessage.Value, Native.Library, "responseMessageFromCommandMessage:"u8), arg_commandMessage.Handle));
         private static class Cache_CommandType { internal static nint Value; }
         public AudioVideoBridging.AVB17221AEMCommandType CommandType() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AEMCommandType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommandType.Value, Native.Library, "commandType"u8));
+            (AudioVideoBridging.AVB17221AEMCommandType)PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_CommandType.Value, Native.Library, "commandType"u8));
         private static class Cache_SetCommandType { internal static nint Value; }
         public void SetCommandType(AudioVideoBridging.AVB17221AEMCommandType arg_commandType) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AEMCommandType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCommandType.Value, Native.Library, "setCommandType:"u8), arg_commandType);
+            PommeFrameworksDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetCommandType.Value, Native.Library, "setCommandType:"u8), (ushort)arg_commandType);
         private static class Cache_IsUnsolicited { internal static nint Value; }
         public bool IsUnsolicited() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUnsolicited.Value, Native.Library, "isUnsolicited"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUnsolicited.Value, Native.Library, "isUnsolicited"u8));
         private static class Cache_SetUnsolicited { internal static nint Value; }
         public void SetUnsolicited(bool arg_unsolicited) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUnsolicited.Value, Native.Library, "setUnsolicited:"u8), arg_unsolicited);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUnsolicited.Value, Native.Library, "setUnsolicited:"u8), arg_unsolicited);
         private static class Cache_IsControllerRequest { internal static nint Value; }
         public bool IsControllerRequest() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsControllerRequest.Value, Native.Library, "isControllerRequest"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsControllerRequest.Value, Native.Library, "isControllerRequest"u8));
         private static class Cache_SetControllerRequest { internal static nint Value; }
         public void SetControllerRequest(bool arg_controllerRequest) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetControllerRequest.Value, Native.Library, "setControllerRequest:"u8), arg_controllerRequest);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetControllerRequest.Value, Native.Library, "setControllerRequest:"u8), arg_controllerRequest);
         private static class Cache_CommandSpecificData { internal static nint Value; }
         public Foundation.NSData CommandSpecificData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommandSpecificData.Value, Native.Library, "commandSpecificData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CommandSpecificData.Value, Native.Library, "commandSpecificData"u8)));
         private static class Cache_SetCommandSpecificData { internal static nint Value; }
         public void SetCommandSpecificData(Foundation.NSData arg_commandSpecificData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCommandSpecificData.Value, Native.Library, "setCommandSpecificData:"u8), arg_commandSpecificData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCommandSpecificData.Value, Native.Library, "setCommandSpecificData:"u8), arg_commandSpecificData.Handle);
     }
     public readonly partial struct AVB17221AECPAddressAccessMessage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -728,16 +728,16 @@ public static unsafe partial class AudioVideoBridging
         public AudioVideoBridging.AVB17221AECPMessage AsAVB17221AECPMessage => new(Handle);
         private static class Cache_CommandMessage { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPAddressAccessMessage CommandMessage() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPAddressAccessMessage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CommandMessage.Value, Native.Library, "commandMessage"u8));
+            new AudioVideoBridging.AVB17221AECPAddressAccessMessage(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CommandMessage.Value, Native.Library, "commandMessage"u8)));
         private static class Cache_ResponseMessage { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPAddressAccessMessage ResponseMessage() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPAddressAccessMessage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResponseMessage.Value, Native.Library, "responseMessage"u8));
+            new AudioVideoBridging.AVB17221AECPAddressAccessMessage(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResponseMessage.Value, Native.Library, "responseMessage"u8)));
         private static class Cache_Tlvs { internal static nint Value; }
         public Foundation.NSArray Tlvs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tlvs.Value, Native.Library, "tlvs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Tlvs.Value, Native.Library, "tlvs"u8)));
         private static class Cache_SetTlvs { internal static nint Value; }
         public void SetTlvs(Foundation.NSArray arg_tlvs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTlvs.Value, Native.Library, "setTlvs:"u8), arg_tlvs);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTlvs.Value, Native.Library, "setTlvs:"u8), arg_tlvs.Handle);
     }
     public readonly partial struct AVB17221AECPAddressAccessTLV(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -748,22 +748,22 @@ public static unsafe partial class AudioVideoBridging
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Mode { internal static nint Value; }
         public AudioVideoBridging.AVB17221AECPAddressAccessTLVMode Mode() =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPAddressAccessTLVMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
+            (AudioVideoBridging.AVB17221AECPAddressAccessTLVMode)PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
         private static class Cache_SetMode { internal static nint Value; }
         public void SetMode(AudioVideoBridging.AVB17221AECPAddressAccessTLVMode arg_mode) =>
-            ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPAddressAccessTLVMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), arg_mode);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetMode.Value, Native.Library, "setMode:"u8), (byte)arg_mode);
         private static class Cache_Address { internal static nint Value; }
         public ulong Address() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8));
         private static class Cache_SetAddress { internal static nint Value; }
         public void SetAddress(ulong arg_address) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAddress.Value, Native.Library, "setAddress:"u8), arg_address);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetAddress.Value, Native.Library, "setAddress:"u8), arg_address);
         private static class Cache_MemoryData { internal static nint Value; }
         public Foundation.NSData MemoryData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MemoryData.Value, Native.Library, "memoryData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MemoryData.Value, Native.Library, "memoryData"u8)));
         private static class Cache_SetMemoryData { internal static nint Value; }
         public void SetMemoryData(Foundation.NSData arg_memoryData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMemoryData.Value, Native.Library, "setMemoryData:"u8), arg_memoryData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMemoryData.Value, Native.Library, "setMemoryData:"u8), arg_memoryData.Handle);
     }
     public readonly partial struct AVB17221AECPAVCMessage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -774,10 +774,10 @@ public static unsafe partial class AudioVideoBridging
         public AudioVideoBridging.AVB17221AECPMessage AsAVB17221AECPMessage => new(Handle);
         private static class Cache_CommandResponse { internal static nint Value; }
         public Foundation.NSData CommandResponse() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommandResponse.Value, Native.Library, "commandResponse"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CommandResponse.Value, Native.Library, "commandResponse"u8)));
         private static class Cache_SetCommandResponse { internal static nint Value; }
         public void SetCommandResponse(Foundation.NSData arg_commandResponse) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCommandResponse.Value, Native.Library, "setCommandResponse:"u8), arg_commandResponse);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCommandResponse.Value, Native.Library, "setCommandResponse:"u8), arg_commandResponse.Handle);
     }
     public enum AVB17221ADPEntityCapabilities : uint
     {

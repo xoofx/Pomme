@@ -9,4 +9,17 @@
     <InternalsVisibleTo Include="Pomme.Frameworks" />
     <InternalsVisibleTo Include="Pomme.Matter" />
   </ItemGroup>
+  <PropertyGroup>
+    <PommeNativeDir>$(BaseIntermediateOutputPath)$(Configuration)/native/osx-arm64</PommeNativeDir>
+  </PropertyGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+    <None Include="$(PommeNativeDir)/libPommeNative.dylib" Link="libPommeNative.dylib"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="BuildPommeNative" BeforeTargets="PrepareForBuild"
+          Condition="$([MSBuild]::IsOSPlatform('OSX'))"
+          Inputs="../native/PommeException.m;../native/PommeException.h;../native/build.sh;../generated/Dispatch.gen.m"
+          Outputs="$(PommeNativeDir)/libPommeNative.dylib;$(PommeNativeDir)/libPommeNative.a">
+    <Exec Command="sh ../native/build.sh &quot;$(PommeNativeDir)&quot;" />
+  </Target>
 </Project>

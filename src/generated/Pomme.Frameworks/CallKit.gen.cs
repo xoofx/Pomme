@@ -17,25 +17,25 @@ public static unsafe partial class CallKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CXAction Init() =>
-            ((delegate* unmanaged<nint, nint, CXAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new CXAction(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CXAction InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, CXAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new CXAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_Fulfill { internal static nint Value; }
         public void Fulfill() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fulfill.Value, Native.Library, "fulfill"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Fulfill.Value, Native.Library, "fulfill"u8));
         private static class Cache_Fail { internal static nint Value; }
         public void Fail() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fail.Value, Native.Library, "fail"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Fail.Value, Native.Library, "fail"u8));
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_IsComplete { internal static nint Value; }
         public bool IsComplete() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsComplete.Value, Native.Library, "isComplete"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsComplete.Value, Native.Library, "isComplete"u8));
         private static class Cache_TimeoutDate { internal static nint Value; }
         public Foundation.NSDate TimeoutDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeoutDate.Value, Native.Library, "timeoutDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeoutDate.Value, Native.Library, "timeoutDate"u8)));
     }
     public readonly partial struct CXTransaction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -48,22 +48,22 @@ public static unsafe partial class CallKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithActions { internal static nint Value; }
         public CXTransaction InitWithActions(Foundation.NSArray arg_actions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, CXTransaction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithActions.Value, Native.Library, "initWithActions:"u8), arg_actions);
+            new CXTransaction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithActions.Value, Native.Library, "initWithActions:"u8), arg_actions.Handle));
         private static class Cache_InitWithAction { internal static nint Value; }
         public CXTransaction InitWithAction(CallKit.CXAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXAction, CXTransaction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAction.Value, Native.Library, "initWithAction:"u8), arg_action);
+            new CXTransaction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAction.Value, Native.Library, "initWithAction:"u8), arg_action.Handle));
         private static class Cache_AddAction { internal static nint Value; }
         public void AddAction(CallKit.CXAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAction.Value, Native.Library, "addAction:"u8), arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAction.Value, Native.Library, "addAction:"u8), arg_action.Handle);
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_IsComplete { internal static nint Value; }
         public bool IsComplete() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsComplete.Value, Native.Library, "isComplete"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsComplete.Value, Native.Library, "isComplete"u8));
         private static class Cache_Actions { internal static nint Value; }
         public Foundation.NSArray Actions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Actions.Value, Native.Library, "actions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Actions.Value, Native.Library, "actions"u8)));
     }
     public readonly partial struct CXCallUpdate(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -75,46 +75,46 @@ public static unsafe partial class CallKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RemoteHandle { internal static nint Value; }
         public CallKit.CXHandle RemoteHandle() =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteHandle.Value, Native.Library, "remoteHandle"u8));
+            new CallKit.CXHandle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteHandle.Value, Native.Library, "remoteHandle"u8)));
         private static class Cache_SetRemoteHandle { internal static nint Value; }
         public void SetRemoteHandle(CallKit.CXHandle arg_remoteHandle) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXHandle, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRemoteHandle.Value, Native.Library, "setRemoteHandle:"u8), arg_remoteHandle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRemoteHandle.Value, Native.Library, "setRemoteHandle:"u8), arg_remoteHandle.Handle);
         private static class Cache_LocalizedCallerName { internal static nint Value; }
         public Foundation.NSString LocalizedCallerName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedCallerName.Value, Native.Library, "localizedCallerName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedCallerName.Value, Native.Library, "localizedCallerName"u8)));
         private static class Cache_SetLocalizedCallerName { internal static nint Value; }
         public void SetLocalizedCallerName(Foundation.NSString arg_localizedCallerName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedCallerName.Value, Native.Library, "setLocalizedCallerName:"u8), arg_localizedCallerName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedCallerName.Value, Native.Library, "setLocalizedCallerName:"u8), arg_localizedCallerName.Handle);
         private static class Cache_SupportsHolding { internal static nint Value; }
         public bool SupportsHolding() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsHolding.Value, Native.Library, "supportsHolding"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsHolding.Value, Native.Library, "supportsHolding"u8));
         private static class Cache_SetSupportsHolding { internal static nint Value; }
         public void SetSupportsHolding(bool arg_supportsHolding) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsHolding.Value, Native.Library, "setSupportsHolding:"u8), arg_supportsHolding);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsHolding.Value, Native.Library, "setSupportsHolding:"u8), arg_supportsHolding);
         private static class Cache_SupportsGrouping { internal static nint Value; }
         public bool SupportsGrouping() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsGrouping.Value, Native.Library, "supportsGrouping"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsGrouping.Value, Native.Library, "supportsGrouping"u8));
         private static class Cache_SetSupportsGrouping { internal static nint Value; }
         public void SetSupportsGrouping(bool arg_supportsGrouping) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsGrouping.Value, Native.Library, "setSupportsGrouping:"u8), arg_supportsGrouping);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsGrouping.Value, Native.Library, "setSupportsGrouping:"u8), arg_supportsGrouping);
         private static class Cache_SupportsUngrouping { internal static nint Value; }
         public bool SupportsUngrouping() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsUngrouping.Value, Native.Library, "supportsUngrouping"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsUngrouping.Value, Native.Library, "supportsUngrouping"u8));
         private static class Cache_SetSupportsUngrouping { internal static nint Value; }
         public void SetSupportsUngrouping(bool arg_supportsUngrouping) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsUngrouping.Value, Native.Library, "setSupportsUngrouping:"u8), arg_supportsUngrouping);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsUngrouping.Value, Native.Library, "setSupportsUngrouping:"u8), arg_supportsUngrouping);
         private static class Cache_SupportsDTMF { internal static nint Value; }
         public bool SupportsDTMF() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsDTMF.Value, Native.Library, "supportsDTMF"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsDTMF.Value, Native.Library, "supportsDTMF"u8));
         private static class Cache_SetSupportsDTMF { internal static nint Value; }
         public void SetSupportsDTMF(bool arg_supportsDTMF) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsDTMF.Value, Native.Library, "setSupportsDTMF:"u8), arg_supportsDTMF);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsDTMF.Value, Native.Library, "setSupportsDTMF:"u8), arg_supportsDTMF);
         private static class Cache_HasVideo { internal static nint Value; }
         public bool HasVideo() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasVideo.Value, Native.Library, "hasVideo"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasVideo.Value, Native.Library, "hasVideo"u8));
         private static class Cache_SetHasVideo { internal static nint Value; }
         public void SetHasVideo(bool arg_hasVideo) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHasVideo.Value, Native.Library, "setHasVideo:"u8), arg_hasVideo);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHasVideo.Value, Native.Library, "setHasVideo:"u8), arg_hasVideo);
     }
     public readonly partial struct CXHandle(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -127,16 +127,16 @@ public static unsafe partial class CallKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithTypeValue { internal static nint Value; }
         public CXHandle InitWithTypeValue(CallKit.CXHandleType arg_type, Foundation.NSString arg_value) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXHandleType, Foundation.NSString, CXHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeValue.Value, Native.Library, "initWithType:value:"u8), arg_type, arg_value);
+            new CXHandle(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeValue.Value, Native.Library, "initWithType:value:"u8), (long)arg_type, arg_value.Handle));
         private static class Cache_IsEqualToHandle { internal static nint Value; }
         public bool IsEqualToHandle(CallKit.CXHandle arg_handle) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXHandle, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToHandle.Value, Native.Library, "isEqualToHandle:"u8), arg_handle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToHandle.Value, Native.Library, "isEqualToHandle:"u8), arg_handle.Handle);
         private static class Cache_Type { internal static nint Value; }
         public CallKit.CXHandleType Type() =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXHandleType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (CallKit.CXHandleType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_Value { internal static nint Value; }
         public Foundation.NSString Value() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8)));
     }
     public readonly partial struct CXCallAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -147,13 +147,13 @@ public static unsafe partial class CallKit
         public CallKit.CXAction AsCXAction => new(Handle);
         private static class Cache_InitWithCallUUID { internal static nint Value; }
         public CXCallAction InitWithCallUUID(Foundation.NSUUID arg_callUUID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, CXCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUID.Value, Native.Library, "initWithCallUUID:"u8), arg_callUUID);
+            new CXCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUID.Value, Native.Library, "initWithCallUUID:"u8), arg_callUUID.Handle));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CXCallAction InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, CXCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new CXCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_CallUUID { internal static nint Value; }
         public Foundation.NSUUID CallUUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallUUID.Value, Native.Library, "callUUID"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallUUID.Value, Native.Library, "callUUID"u8)));
     }
     public readonly partial struct CXStartCallAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -164,31 +164,31 @@ public static unsafe partial class CallKit
         public CallKit.CXCallAction AsCXCallAction => new(Handle);
         private static class Cache_InitWithCallUUIDHandle { internal static nint Value; }
         public CXStartCallAction InitWithCallUUIDHandle(Foundation.NSUUID arg_callUUID, CallKit.CXHandle arg_handle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, CallKit.CXHandle, CXStartCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDHandle.Value, Native.Library, "initWithCallUUID:handle:"u8), arg_callUUID, arg_handle);
+            new CXStartCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDHandle.Value, Native.Library, "initWithCallUUID:handle:"u8), arg_callUUID.Handle, arg_handle.Handle));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CXStartCallAction InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, CXStartCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new CXStartCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_FulfillWithDateStarted { internal static nint Value; }
         public void FulfillWithDateStarted(Foundation.NSDate arg_dateStarted) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FulfillWithDateStarted.Value, Native.Library, "fulfillWithDateStarted:"u8), arg_dateStarted);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FulfillWithDateStarted.Value, Native.Library, "fulfillWithDateStarted:"u8), arg_dateStarted.Handle);
         private static class Cache_InstanceHandle { internal static nint Value; }
         public CallKit.CXHandle InstanceHandle() =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceHandle.Value, Native.Library, "handle"u8));
+            new CallKit.CXHandle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceHandle.Value, Native.Library, "handle"u8)));
         private static class Cache_SetHandle { internal static nint Value; }
         public void SetHandle(CallKit.CXHandle arg_handle) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXHandle, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHandle.Value, Native.Library, "setHandle:"u8), arg_handle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHandle.Value, Native.Library, "setHandle:"u8), arg_handle.Handle);
         private static class Cache_ContactIdentifier { internal static nint Value; }
         public Foundation.NSString ContactIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactIdentifier.Value, Native.Library, "contactIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContactIdentifier.Value, Native.Library, "contactIdentifier"u8)));
         private static class Cache_SetContactIdentifier { internal static nint Value; }
         public void SetContactIdentifier(Foundation.NSString arg_contactIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContactIdentifier.Value, Native.Library, "setContactIdentifier:"u8), arg_contactIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContactIdentifier.Value, Native.Library, "setContactIdentifier:"u8), arg_contactIdentifier.Handle);
         private static class Cache_IsVideo { internal static nint Value; }
         public bool IsVideo() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideo.Value, Native.Library, "isVideo"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVideo.Value, Native.Library, "isVideo"u8));
         private static class Cache_SetVideo { internal static nint Value; }
         public void SetVideo(bool arg_video) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVideo.Value, Native.Library, "setVideo:"u8), arg_video);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetVideo.Value, Native.Library, "setVideo:"u8), arg_video);
     }
     public readonly partial struct CXAnswerCallAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -199,7 +199,7 @@ public static unsafe partial class CallKit
         public CallKit.CXCallAction AsCXCallAction => new(Handle);
         private static class Cache_FulfillWithDateConnected { internal static nint Value; }
         public void FulfillWithDateConnected(Foundation.NSDate arg_dateConnected) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FulfillWithDateConnected.Value, Native.Library, "fulfillWithDateConnected:"u8), arg_dateConnected);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FulfillWithDateConnected.Value, Native.Library, "fulfillWithDateConnected:"u8), arg_dateConnected.Handle);
     }
     public readonly partial struct CXEndCallAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -210,7 +210,7 @@ public static unsafe partial class CallKit
         public CallKit.CXCallAction AsCXCallAction => new(Handle);
         private static class Cache_FulfillWithDateEnded { internal static nint Value; }
         public void FulfillWithDateEnded(Foundation.NSDate arg_dateEnded) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FulfillWithDateEnded.Value, Native.Library, "fulfillWithDateEnded:"u8), arg_dateEnded);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FulfillWithDateEnded.Value, Native.Library, "fulfillWithDateEnded:"u8), arg_dateEnded.Handle);
     }
     public readonly partial struct CXSetHeldCallAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -221,16 +221,16 @@ public static unsafe partial class CallKit
         public CallKit.CXCallAction AsCXCallAction => new(Handle);
         private static class Cache_InitWithCallUUIDOnHold { internal static nint Value; }
         public CXSetHeldCallAction InitWithCallUUIDOnHold(Foundation.NSUUID arg_callUUID, bool arg_onHold) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, bool, CXSetHeldCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDOnHold.Value, Native.Library, "initWithCallUUID:onHold:"u8), arg_callUUID, arg_onHold);
+            new CXSetHeldCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDOnHold.Value, Native.Library, "initWithCallUUID:onHold:"u8), arg_callUUID.Handle, arg_onHold));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CXSetHeldCallAction InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, CXSetHeldCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new CXSetHeldCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_IsOnHold { internal static nint Value; }
         public bool IsOnHold() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOnHold.Value, Native.Library, "isOnHold"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsOnHold.Value, Native.Library, "isOnHold"u8));
         private static class Cache_SetOnHold { internal static nint Value; }
         public void SetOnHold(bool arg_onHold) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOnHold.Value, Native.Library, "setOnHold:"u8), arg_onHold);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetOnHold.Value, Native.Library, "setOnHold:"u8), arg_onHold);
     }
     public readonly partial struct CXSetMutedCallAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -241,16 +241,16 @@ public static unsafe partial class CallKit
         public CallKit.CXCallAction AsCXCallAction => new(Handle);
         private static class Cache_InitWithCallUUIDMuted { internal static nint Value; }
         public CXSetMutedCallAction InitWithCallUUIDMuted(Foundation.NSUUID arg_callUUID, bool arg_muted) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, bool, CXSetMutedCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDMuted.Value, Native.Library, "initWithCallUUID:muted:"u8), arg_callUUID, arg_muted);
+            new CXSetMutedCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDMuted.Value, Native.Library, "initWithCallUUID:muted:"u8), arg_callUUID.Handle, arg_muted));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CXSetMutedCallAction InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, CXSetMutedCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new CXSetMutedCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_IsMuted { internal static nint Value; }
         public bool IsMuted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMuted.Value, Native.Library, "isMuted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMuted.Value, Native.Library, "isMuted"u8));
         private static class Cache_SetMuted { internal static nint Value; }
         public void SetMuted(bool arg_muted) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMuted.Value, Native.Library, "setMuted:"u8), arg_muted);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMuted.Value, Native.Library, "setMuted:"u8), arg_muted);
     }
     public readonly partial struct CXSetGroupCallAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -261,16 +261,16 @@ public static unsafe partial class CallKit
         public CallKit.CXCallAction AsCXCallAction => new(Handle);
         private static class Cache_InitWithCallUUIDCallUUIDToGroupWith { internal static nint Value; }
         public CXSetGroupCallAction InitWithCallUUIDCallUUIDToGroupWith(Foundation.NSUUID arg_callUUID, Foundation.NSUUID arg_callUUIDToGroupWith) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSUUID, CXSetGroupCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDCallUUIDToGroupWith.Value, Native.Library, "initWithCallUUID:callUUIDToGroupWith:"u8), arg_callUUID, arg_callUUIDToGroupWith);
+            new CXSetGroupCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDCallUUIDToGroupWith.Value, Native.Library, "initWithCallUUID:callUUIDToGroupWith:"u8), arg_callUUID.Handle, arg_callUUIDToGroupWith.Handle));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CXSetGroupCallAction InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, CXSetGroupCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new CXSetGroupCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_CallUUIDToGroupWith { internal static nint Value; }
         public Foundation.NSUUID CallUUIDToGroupWith() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallUUIDToGroupWith.Value, Native.Library, "callUUIDToGroupWith"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallUUIDToGroupWith.Value, Native.Library, "callUUIDToGroupWith"u8)));
         private static class Cache_SetCallUUIDToGroupWith { internal static nint Value; }
         public void SetCallUUIDToGroupWith(Foundation.NSUUID arg_callUUIDToGroupWith) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCallUUIDToGroupWith.Value, Native.Library, "setCallUUIDToGroupWith:"u8), arg_callUUIDToGroupWith);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCallUUIDToGroupWith.Value, Native.Library, "setCallUUIDToGroupWith:"u8), arg_callUUIDToGroupWith.Handle);
     }
     public readonly partial struct CXPlayDTMFCallAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -281,22 +281,22 @@ public static unsafe partial class CallKit
         public CallKit.CXCallAction AsCXCallAction => new(Handle);
         private static class Cache_InitWithCallUUIDDigitsType { internal static nint Value; }
         public CXPlayDTMFCallAction InitWithCallUUIDDigitsType(Foundation.NSUUID arg_callUUID, Foundation.NSString arg_digits, CallKit.CXPlayDTMFCallActionType arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSString, CallKit.CXPlayDTMFCallActionType, CXPlayDTMFCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDDigitsType.Value, Native.Library, "initWithCallUUID:digits:type:"u8), arg_callUUID, arg_digits, arg_type);
+            new CXPlayDTMFCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallUUIDDigitsType.Value, Native.Library, "initWithCallUUID:digits:type:"u8), arg_callUUID.Handle, arg_digits.Handle, (long)arg_type));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CXPlayDTMFCallAction InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, CXPlayDTMFCallAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new CXPlayDTMFCallAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_Digits { internal static nint Value; }
         public Foundation.NSString Digits() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Digits.Value, Native.Library, "digits"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Digits.Value, Native.Library, "digits"u8)));
         private static class Cache_SetDigits { internal static nint Value; }
         public void SetDigits(Foundation.NSString arg_digits) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDigits.Value, Native.Library, "setDigits:"u8), arg_digits);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDigits.Value, Native.Library, "setDigits:"u8), arg_digits.Handle);
         private static class Cache_Type { internal static nint Value; }
         public CallKit.CXPlayDTMFCallActionType Type() =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXPlayDTMFCallActionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (CallKit.CXPlayDTMFCallActionType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_SetType { internal static nint Value; }
         public void SetType(CallKit.CXPlayDTMFCallActionType arg_type) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXPlayDTMFCallActionType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), (long)arg_type);
     }
     public readonly partial struct CXProviderDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -307,67 +307,67 @@ public static unsafe partial class CallKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProviderDidReset { internal static nint Value; }
         public void ProviderDidReset(CallKit.CXProvider arg_provider) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderDidReset.Value, Native.Library, "providerDidReset:"u8), arg_provider);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderDidReset.Value, Native.Library, "providerDidReset:"u8), arg_provider.Handle);
         private static class Cache_ProviderDidBegin { internal static nint Value; }
         public bool CanInvoke_ProviderDidBegin() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderDidBegin.Value, Native.Library, "providerDidBegin:"u8)));
         public void ProviderDidBegin(CallKit.CXProvider arg_provider) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderDidBegin.Value, Native.Library, "providerDidBegin:"u8), arg_provider);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderDidBegin.Value, Native.Library, "providerDidBegin:"u8), arg_provider.Handle);
         private static class Cache_ProviderExecuteTransaction { internal static nint Value; }
         public bool CanInvoke_ProviderExecuteTransaction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderExecuteTransaction.Value, Native.Library, "provider:executeTransaction:"u8)));
         public bool ProviderExecuteTransaction(CallKit.CXProvider arg_provider, CallKit.CXTransaction arg_transaction) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXTransaction, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderExecuteTransaction.Value, Native.Library, "provider:executeTransaction:"u8), arg_provider, arg_transaction);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ProviderExecuteTransaction.Value, Native.Library, "provider:executeTransaction:"u8), arg_provider.Handle, arg_transaction.Handle);
         private static class Cache_ProviderPerformStartCallAction { internal static nint Value; }
         public bool CanInvoke_ProviderPerformStartCallAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderPerformStartCallAction.Value, Native.Library, "provider:performStartCallAction:"u8)));
         public void ProviderPerformStartCallAction(CallKit.CXProvider arg_provider, CallKit.CXStartCallAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXStartCallAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformStartCallAction.Value, Native.Library, "provider:performStartCallAction:"u8), arg_provider, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformStartCallAction.Value, Native.Library, "provider:performStartCallAction:"u8), arg_provider.Handle, arg_action.Handle);
         private static class Cache_ProviderPerformAnswerCallAction { internal static nint Value; }
         public bool CanInvoke_ProviderPerformAnswerCallAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderPerformAnswerCallAction.Value, Native.Library, "provider:performAnswerCallAction:"u8)));
         public void ProviderPerformAnswerCallAction(CallKit.CXProvider arg_provider, CallKit.CXAnswerCallAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXAnswerCallAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformAnswerCallAction.Value, Native.Library, "provider:performAnswerCallAction:"u8), arg_provider, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformAnswerCallAction.Value, Native.Library, "provider:performAnswerCallAction:"u8), arg_provider.Handle, arg_action.Handle);
         private static class Cache_ProviderPerformEndCallAction { internal static nint Value; }
         public bool CanInvoke_ProviderPerformEndCallAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderPerformEndCallAction.Value, Native.Library, "provider:performEndCallAction:"u8)));
         public void ProviderPerformEndCallAction(CallKit.CXProvider arg_provider, CallKit.CXEndCallAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXEndCallAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformEndCallAction.Value, Native.Library, "provider:performEndCallAction:"u8), arg_provider, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformEndCallAction.Value, Native.Library, "provider:performEndCallAction:"u8), arg_provider.Handle, arg_action.Handle);
         private static class Cache_ProviderPerformSetHeldCallAction { internal static nint Value; }
         public bool CanInvoke_ProviderPerformSetHeldCallAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderPerformSetHeldCallAction.Value, Native.Library, "provider:performSetHeldCallAction:"u8)));
         public void ProviderPerformSetHeldCallAction(CallKit.CXProvider arg_provider, CallKit.CXSetHeldCallAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXSetHeldCallAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformSetHeldCallAction.Value, Native.Library, "provider:performSetHeldCallAction:"u8), arg_provider, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformSetHeldCallAction.Value, Native.Library, "provider:performSetHeldCallAction:"u8), arg_provider.Handle, arg_action.Handle);
         private static class Cache_ProviderPerformSetMutedCallAction { internal static nint Value; }
         public bool CanInvoke_ProviderPerformSetMutedCallAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderPerformSetMutedCallAction.Value, Native.Library, "provider:performSetMutedCallAction:"u8)));
         public void ProviderPerformSetMutedCallAction(CallKit.CXProvider arg_provider, CallKit.CXSetMutedCallAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXSetMutedCallAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformSetMutedCallAction.Value, Native.Library, "provider:performSetMutedCallAction:"u8), arg_provider, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformSetMutedCallAction.Value, Native.Library, "provider:performSetMutedCallAction:"u8), arg_provider.Handle, arg_action.Handle);
         private static class Cache_ProviderPerformSetGroupCallAction { internal static nint Value; }
         public bool CanInvoke_ProviderPerformSetGroupCallAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderPerformSetGroupCallAction.Value, Native.Library, "provider:performSetGroupCallAction:"u8)));
         public void ProviderPerformSetGroupCallAction(CallKit.CXProvider arg_provider, CallKit.CXSetGroupCallAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXSetGroupCallAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformSetGroupCallAction.Value, Native.Library, "provider:performSetGroupCallAction:"u8), arg_provider, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformSetGroupCallAction.Value, Native.Library, "provider:performSetGroupCallAction:"u8), arg_provider.Handle, arg_action.Handle);
         private static class Cache_ProviderPerformPlayDTMFCallAction { internal static nint Value; }
         public bool CanInvoke_ProviderPerformPlayDTMFCallAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderPerformPlayDTMFCallAction.Value, Native.Library, "provider:performPlayDTMFCallAction:"u8)));
         public void ProviderPerformPlayDTMFCallAction(CallKit.CXProvider arg_provider, CallKit.CXPlayDTMFCallAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXPlayDTMFCallAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformPlayDTMFCallAction.Value, Native.Library, "provider:performPlayDTMFCallAction:"u8), arg_provider, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderPerformPlayDTMFCallAction.Value, Native.Library, "provider:performPlayDTMFCallAction:"u8), arg_provider.Handle, arg_action.Handle);
         private static class Cache_ProviderTimedOutPerformingAction { internal static nint Value; }
         public bool CanInvoke_ProviderTimedOutPerformingAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderTimedOutPerformingAction.Value, Native.Library, "provider:timedOutPerformingAction:"u8)));
         public void ProviderTimedOutPerformingAction(CallKit.CXProvider arg_provider, CallKit.CXAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, CallKit.CXAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderTimedOutPerformingAction.Value, Native.Library, "provider:timedOutPerformingAction:"u8), arg_provider, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderTimedOutPerformingAction.Value, Native.Library, "provider:timedOutPerformingAction:"u8), arg_provider.Handle, arg_action.Handle);
         private static class Cache_ProviderDidActivateAudioSession { internal static nint Value; }
         public bool CanInvoke_ProviderDidActivateAudioSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderDidActivateAudioSession.Value, Native.Library, "provider:didActivateAudioSession:"u8)));
         public void ProviderDidActivateAudioSession(CallKit.CXProvider arg_provider, AVFAudio.AVAudioSession arg_audioSession) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, AVFAudio.AVAudioSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderDidActivateAudioSession.Value, Native.Library, "provider:didActivateAudioSession:"u8), arg_provider, arg_audioSession);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderDidActivateAudioSession.Value, Native.Library, "provider:didActivateAudioSession:"u8), arg_provider.Handle, arg_audioSession.Handle);
         private static class Cache_ProviderDidDeactivateAudioSession { internal static nint Value; }
         public bool CanInvoke_ProviderDidDeactivateAudioSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProviderDidDeactivateAudioSession.Value, Native.Library, "provider:didDeactivateAudioSession:"u8)));
         public void ProviderDidDeactivateAudioSession(CallKit.CXProvider arg_provider, AVFAudio.AVAudioSession arg_audioSession) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProvider, AVFAudio.AVAudioSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderDidDeactivateAudioSession.Value, Native.Library, "provider:didDeactivateAudioSession:"u8), arg_provider, arg_audioSession);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProviderDidDeactivateAudioSession.Value, Native.Library, "provider:didDeactivateAudioSession:"u8), arg_provider.Handle, arg_audioSession.Handle);
     }
     public readonly partial struct CXProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -378,40 +378,40 @@ public static unsafe partial class CallKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public CXProvider InitWithConfiguration(CallKit.CXProviderConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProviderConfiguration, CXProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
+            new CXProvider(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration.Handle));
         private static class Cache_SetDelegateQueue { internal static nint Value; }
         public void SetDelegateQueue(CallKit.CXProviderDelegateProtocol arg_delegate, ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProviderDelegateProtocol, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegate:queue:"u8), arg_delegate, arg_queue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegate:queue:"u8), arg_delegate.Handle, arg_queue.Handle);
         private static class Cache_ReportNewIncomingCallWithUUIDUpdateCompletion { internal static nint Value; }
         public void ReportNewIncomingCallWithUUIDUpdateCompletion(Foundation.NSUUID arg_UUID, CallKit.CXCallUpdate arg_update, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, CallKit.CXCallUpdate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportNewIncomingCallWithUUIDUpdateCompletion.Value, Native.Library, "reportNewIncomingCallWithUUID:update:completion:"u8), arg_UUID, arg_update, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReportNewIncomingCallWithUUIDUpdateCompletion.Value, Native.Library, "reportNewIncomingCallWithUUID:update:completion:"u8), arg_UUID.Handle, arg_update.Handle, arg_completion);
         private static class Cache_ReportCallWithUUIDUpdated { internal static nint Value; }
         public void ReportCallWithUUIDUpdated(Foundation.NSUUID arg_UUID, CallKit.CXCallUpdate arg_update) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, CallKit.CXCallUpdate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportCallWithUUIDUpdated.Value, Native.Library, "reportCallWithUUID:updated:"u8), arg_UUID, arg_update);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReportCallWithUUIDUpdated.Value, Native.Library, "reportCallWithUUID:updated:"u8), arg_UUID.Handle, arg_update.Handle);
         private static class Cache_ReportCallWithUUIDEndedAtDateReason { internal static nint Value; }
         public void ReportCallWithUUIDEndedAtDateReason(Foundation.NSUUID arg_UUID, Foundation.NSDate arg_dateEnded, CallKit.CXCallEndedReason arg_endedReason) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSDate, CallKit.CXCallEndedReason, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportCallWithUUIDEndedAtDateReason.Value, Native.Library, "reportCallWithUUID:endedAtDate:reason:"u8), arg_UUID, arg_dateEnded, arg_endedReason);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_ReportCallWithUUIDEndedAtDateReason.Value, Native.Library, "reportCallWithUUID:endedAtDate:reason:"u8), arg_UUID.Handle, arg_dateEnded.Handle, (long)arg_endedReason);
         private static class Cache_ReportOutgoingCallWithUUIDStartedConnectingAtDate { internal static nint Value; }
         public void ReportOutgoingCallWithUUIDStartedConnectingAtDate(Foundation.NSUUID arg_UUID, Foundation.NSDate arg_dateStartedConnecting) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportOutgoingCallWithUUIDStartedConnectingAtDate.Value, Native.Library, "reportOutgoingCallWithUUID:startedConnectingAtDate:"u8), arg_UUID, arg_dateStartedConnecting);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReportOutgoingCallWithUUIDStartedConnectingAtDate.Value, Native.Library, "reportOutgoingCallWithUUID:startedConnectingAtDate:"u8), arg_UUID.Handle, arg_dateStartedConnecting.Handle);
         private static class Cache_ReportOutgoingCallWithUUIDConnectedAtDate { internal static nint Value; }
         public void ReportOutgoingCallWithUUIDConnectedAtDate(Foundation.NSUUID arg_UUID, Foundation.NSDate arg_dateConnected) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportOutgoingCallWithUUIDConnectedAtDate.Value, Native.Library, "reportOutgoingCallWithUUID:connectedAtDate:"u8), arg_UUID, arg_dateConnected);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReportOutgoingCallWithUUIDConnectedAtDate.Value, Native.Library, "reportOutgoingCallWithUUID:connectedAtDate:"u8), arg_UUID.Handle, arg_dateConnected.Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_PendingCallActionsOfClassWithCallUUID { internal static nint Value; }
         public Foundation.NSArray PendingCallActionsOfClassWithCallUUID(ObjCRuntime.ObjCClass arg_callActionClass, Foundation.NSUUID arg_callUUID) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass, Foundation.NSUUID, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PendingCallActionsOfClassWithCallUUID.Value, Native.Library, "pendingCallActionsOfClass:withCallUUID:"u8), arg_callActionClass, arg_callUUID);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PendingCallActionsOfClassWithCallUUID.Value, Native.Library, "pendingCallActionsOfClass:withCallUUID:"u8), arg_callActionClass.Handle, arg_callUUID.Handle));
         private static class Cache_Configuration { internal static nint Value; }
         public CallKit.CXProviderConfiguration Configuration() =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProviderConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
+            new CallKit.CXProviderConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
         private static class Cache_SetConfiguration { internal static nint Value; }
         public void SetConfiguration(CallKit.CXProviderConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXProviderConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConfiguration.Value, Native.Library, "setConfiguration:"u8), arg_configuration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConfiguration.Value, Native.Library, "setConfiguration:"u8), arg_configuration.Handle);
         private static class Cache_PendingTransactions { internal static nint Value; }
         public Foundation.NSArray PendingTransactions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PendingTransactions.Value, Native.Library, "pendingTransactions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PendingTransactions.Value, Native.Library, "pendingTransactions"u8)));
     }
     public readonly partial struct CXProviderConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -423,61 +423,61 @@ public static unsafe partial class CallKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CXProviderConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, CXProviderConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new CXProviderConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithLocalizedName { internal static nint Value; }
         public CXProviderConfiguration InitWithLocalizedName(Foundation.NSString arg_localizedName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CXProviderConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocalizedName.Value, Native.Library, "initWithLocalizedName:"u8), arg_localizedName);
+            new CXProviderConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocalizedName.Value, Native.Library, "initWithLocalizedName:"u8), arg_localizedName.Handle));
         private static class Cache_LocalizedName { internal static nint Value; }
         public Foundation.NSString LocalizedName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));
         private static class Cache_RingtoneSound { internal static nint Value; }
         public Foundation.NSString RingtoneSound() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RingtoneSound.Value, Native.Library, "ringtoneSound"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RingtoneSound.Value, Native.Library, "ringtoneSound"u8)));
         private static class Cache_SetRingtoneSound { internal static nint Value; }
         public void SetRingtoneSound(Foundation.NSString arg_ringtoneSound) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRingtoneSound.Value, Native.Library, "setRingtoneSound:"u8), arg_ringtoneSound);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRingtoneSound.Value, Native.Library, "setRingtoneSound:"u8), arg_ringtoneSound.Handle);
         private static class Cache_IconTemplateImageData { internal static nint Value; }
         public Foundation.NSData IconTemplateImageData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IconTemplateImageData.Value, Native.Library, "iconTemplateImageData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IconTemplateImageData.Value, Native.Library, "iconTemplateImageData"u8)));
         private static class Cache_SetIconTemplateImageData { internal static nint Value; }
         public void SetIconTemplateImageData(Foundation.NSData arg_iconTemplateImageData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIconTemplateImageData.Value, Native.Library, "setIconTemplateImageData:"u8), arg_iconTemplateImageData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIconTemplateImageData.Value, Native.Library, "setIconTemplateImageData:"u8), arg_iconTemplateImageData.Handle);
         private static class Cache_MaximumCallGroups { internal static nint Value; }
         public nuint MaximumCallGroups() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumCallGroups.Value, Native.Library, "maximumCallGroups"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaximumCallGroups.Value, Native.Library, "maximumCallGroups"u8));
         private static class Cache_SetMaximumCallGroups { internal static nint Value; }
         public void SetMaximumCallGroups(nuint arg_maximumCallGroups) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumCallGroups.Value, Native.Library, "setMaximumCallGroups:"u8), arg_maximumCallGroups);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumCallGroups.Value, Native.Library, "setMaximumCallGroups:"u8), arg_maximumCallGroups);
         private static class Cache_MaximumCallsPerCallGroup { internal static nint Value; }
         public nuint MaximumCallsPerCallGroup() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumCallsPerCallGroup.Value, Native.Library, "maximumCallsPerCallGroup"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaximumCallsPerCallGroup.Value, Native.Library, "maximumCallsPerCallGroup"u8));
         private static class Cache_SetMaximumCallsPerCallGroup { internal static nint Value; }
         public void SetMaximumCallsPerCallGroup(nuint arg_maximumCallsPerCallGroup) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumCallsPerCallGroup.Value, Native.Library, "setMaximumCallsPerCallGroup:"u8), arg_maximumCallsPerCallGroup);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumCallsPerCallGroup.Value, Native.Library, "setMaximumCallsPerCallGroup:"u8), arg_maximumCallsPerCallGroup);
         private static class Cache_IncludesCallsInRecents { internal static nint Value; }
         public bool IncludesCallsInRecents() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncludesCallsInRecents.Value, Native.Library, "includesCallsInRecents"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IncludesCallsInRecents.Value, Native.Library, "includesCallsInRecents"u8));
         private static class Cache_SetIncludesCallsInRecents { internal static nint Value; }
         public void SetIncludesCallsInRecents(bool arg_includesCallsInRecents) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIncludesCallsInRecents.Value, Native.Library, "setIncludesCallsInRecents:"u8), arg_includesCallsInRecents);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIncludesCallsInRecents.Value, Native.Library, "setIncludesCallsInRecents:"u8), arg_includesCallsInRecents);
         private static class Cache_SupportsVideo { internal static nint Value; }
         public bool SupportsVideo() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsVideo.Value, Native.Library, "supportsVideo"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsVideo.Value, Native.Library, "supportsVideo"u8));
         private static class Cache_SetSupportsVideo { internal static nint Value; }
         public void SetSupportsVideo(bool arg_supportsVideo) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsVideo.Value, Native.Library, "setSupportsVideo:"u8), arg_supportsVideo);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsVideo.Value, Native.Library, "setSupportsVideo:"u8), arg_supportsVideo);
         private static class Cache_SupportsAudioTranslation { internal static nint Value; }
         public bool SupportsAudioTranslation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsAudioTranslation.Value, Native.Library, "supportsAudioTranslation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsAudioTranslation.Value, Native.Library, "supportsAudioTranslation"u8));
         private static class Cache_SetSupportsAudioTranslation { internal static nint Value; }
         public void SetSupportsAudioTranslation(bool arg_supportsAudioTranslation) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsAudioTranslation.Value, Native.Library, "setSupportsAudioTranslation:"u8), arg_supportsAudioTranslation);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsAudioTranslation.Value, Native.Library, "setSupportsAudioTranslation:"u8), arg_supportsAudioTranslation);
         private static class Cache_SupportedHandleTypes { internal static nint Value; }
         public Foundation.NSSet SupportedHandleTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedHandleTypes.Value, Native.Library, "supportedHandleTypes"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SupportedHandleTypes.Value, Native.Library, "supportedHandleTypes"u8)));
         private static class Cache_SetSupportedHandleTypes { internal static nint Value; }
         public void SetSupportedHandleTypes(Foundation.NSSet arg_supportedHandleTypes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportedHandleTypes.Value, Native.Library, "setSupportedHandleTypes:"u8), arg_supportedHandleTypes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportedHandleTypes.Value, Native.Library, "setSupportedHandleTypes:"u8), arg_supportedHandleTypes.Handle);
     }
     public readonly partial struct CXCall(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -488,22 +488,22 @@ public static unsafe partial class CallKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsEqualToCall { internal static nint Value; }
         public bool IsEqualToCall(CallKit.CXCall arg_call) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCall, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToCall.Value, Native.Library, "isEqualToCall:"u8), arg_call);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToCall.Value, Native.Library, "isEqualToCall:"u8), arg_call.Handle);
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
         private static class Cache_IsOutgoing { internal static nint Value; }
         public bool IsOutgoing() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOutgoing.Value, Native.Library, "isOutgoing"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsOutgoing.Value, Native.Library, "isOutgoing"u8));
         private static class Cache_IsOnHold { internal static nint Value; }
         public bool IsOnHold() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOnHold.Value, Native.Library, "isOnHold"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsOnHold.Value, Native.Library, "isOnHold"u8));
         private static class Cache_HasConnected { internal static nint Value; }
         public bool HasConnected() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasConnected.Value, Native.Library, "hasConnected"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasConnected.Value, Native.Library, "hasConnected"u8));
         private static class Cache_HasEnded { internal static nint Value; }
         public bool HasEnded() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasEnded.Value, Native.Library, "hasEnded"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasEnded.Value, Native.Library, "hasEnded"u8));
     }
     public readonly partial struct CXCallObserverDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -514,7 +514,7 @@ public static unsafe partial class CallKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CallObserverCallChanged { internal static nint Value; }
         public void CallObserverCallChanged(CallKit.CXCallObserver arg_callObserver, CallKit.CXCall arg_call) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCallObserver, CallKit.CXCall, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallObserverCallChanged.Value, Native.Library, "callObserver:callChanged:"u8), arg_callObserver, arg_call);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CallObserverCallChanged.Value, Native.Library, "callObserver:callChanged:"u8), arg_callObserver.Handle, arg_call.Handle);
     }
     public readonly partial struct CXCallObserver(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -525,10 +525,10 @@ public static unsafe partial class CallKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetDelegateQueue { internal static nint Value; }
         public void SetDelegateQueue(CallKit.CXCallObserverDelegateProtocol arg_delegate, ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCallObserverDelegateProtocol, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegate:queue:"u8), arg_delegate, arg_queue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegate:queue:"u8), arg_delegate.Handle, arg_queue.Handle);
         private static class Cache_Calls { internal static nint Value; }
         public Foundation.NSArray Calls() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Calls.Value, Native.Library, "calls"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Calls.Value, Native.Library, "calls"u8)));
     }
     public readonly partial struct CXCallController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -539,22 +539,22 @@ public static unsafe partial class CallKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CXCallController Init() =>
-            ((delegate* unmanaged<nint, nint, CXCallController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new CXCallController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithQueue { internal static nint Value; }
         public CXCallController InitWithQueue(ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, CXCallController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueue.Value, Native.Library, "initWithQueue:"u8), arg_queue);
+            new CXCallController(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueue.Value, Native.Library, "initWithQueue:"u8), arg_queue.Handle));
         private static class Cache_RequestTransactionCompletion { internal static nint Value; }
         public void RequestTransactionCompletion(CallKit.CXTransaction arg_transaction, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXTransaction, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestTransactionCompletion.Value, Native.Library, "requestTransaction:completion:"u8), arg_transaction, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestTransactionCompletion.Value, Native.Library, "requestTransaction:completion:"u8), arg_transaction.Handle, arg_completion);
         private static class Cache_RequestTransactionWithActionsCompletion { internal static nint Value; }
         public void RequestTransactionWithActionsCompletion(Foundation.NSArray arg_actions, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestTransactionWithActionsCompletion.Value, Native.Library, "requestTransactionWithActions:completion:"u8), arg_actions, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestTransactionWithActionsCompletion.Value, Native.Library, "requestTransactionWithActions:completion:"u8), arg_actions.Handle, arg_completion);
         private static class Cache_RequestTransactionWithActionCompletion { internal static nint Value; }
         public void RequestTransactionWithActionCompletion(CallKit.CXAction arg_action, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXAction, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestTransactionWithActionCompletion.Value, Native.Library, "requestTransactionWithAction:completion:"u8), arg_action, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestTransactionWithActionCompletion.Value, Native.Library, "requestTransactionWithAction:completion:"u8), arg_action.Handle, arg_completion);
         private static class Cache_CallObserver { internal static nint Value; }
         public CallKit.CXCallObserver CallObserver() =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCallObserver>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallObserver.Value, Native.Library, "callObserver"u8));
+            new CallKit.CXCallObserver(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallObserver.Value, Native.Library, "callObserver"u8)));
     }
     public readonly partial struct CXCallDirectoryManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -565,13 +565,13 @@ public static unsafe partial class CallKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReloadExtensionWithIdentifierCompletionHandler { internal static nint Value; }
         public void ReloadExtensionWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadExtensionWithIdentifierCompletionHandler.Value, Native.Library, "reloadExtensionWithIdentifier:completionHandler:"u8), arg_identifier, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReloadExtensionWithIdentifierCompletionHandler.Value, Native.Library, "reloadExtensionWithIdentifier:completionHandler:"u8), arg_identifier.Handle, arg_completion);
         private static class Cache_GetEnabledStatusForExtensionWithIdentifierCompletionHandler { internal static nint Value; }
         public void GetEnabledStatusForExtensionWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetEnabledStatusForExtensionWithIdentifierCompletionHandler.Value, Native.Library, "getEnabledStatusForExtensionWithIdentifier:completionHandler:"u8), arg_identifier, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetEnabledStatusForExtensionWithIdentifierCompletionHandler.Value, Native.Library, "getEnabledStatusForExtensionWithIdentifier:completionHandler:"u8), arg_identifier.Handle, arg_completion);
         private static class Cache_SharedInstance { internal static nint Value; }
         public static CallKit.CXCallDirectoryManager SharedInstance() =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCallDirectoryManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8));
+            new CallKit.CXCallDirectoryManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8)));
     }
     public readonly partial struct CXCallDirectoryProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -583,7 +583,7 @@ public static unsafe partial class CallKit
         public Foundation.NSExtensionRequestHandlingProtocol AsNSExtensionRequestHandlingProtocol => new(Handle);
         private static class Cache_BeginRequestWithExtensionContext { internal static nint Value; }
         public void BeginRequestWithExtensionContext(CallKit.CXCallDirectoryExtensionContext arg_context) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCallDirectoryExtensionContext, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginRequestWithExtensionContext.Value, Native.Library, "beginRequestWithExtensionContext:"u8), arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginRequestWithExtensionContext.Value, Native.Library, "beginRequestWithExtensionContext:"u8), arg_context.Handle);
     }
     public readonly partial struct CXCallDirectoryExtensionContext(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -594,19 +594,19 @@ public static unsafe partial class CallKit
         public Foundation.NSExtensionContext AsNSExtensionContext => new(Handle);
         private static class Cache_AddBlockingEntryWithNextSequentialPhoneNumber { internal static nint Value; }
         public void AddBlockingEntryWithNextSequentialPhoneNumber(long arg_phoneNumber) =>
-            ((delegate* unmanaged<nint, nint, long, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddBlockingEntryWithNextSequentialPhoneNumber.Value, Native.Library, "addBlockingEntryWithNextSequentialPhoneNumber:"u8), arg_phoneNumber);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_AddBlockingEntryWithNextSequentialPhoneNumber.Value, Native.Library, "addBlockingEntryWithNextSequentialPhoneNumber:"u8), arg_phoneNumber);
         private static class Cache_AddIdentificationEntryWithNextSequentialPhoneNumberLabel { internal static nint Value; }
         public void AddIdentificationEntryWithNextSequentialPhoneNumberLabel(long arg_phoneNumber, Foundation.NSString arg_label) =>
-            ((delegate* unmanaged<nint, nint, long, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddIdentificationEntryWithNextSequentialPhoneNumberLabel.Value, Native.Library, "addIdentificationEntryWithNextSequentialPhoneNumber:label:"u8), arg_phoneNumber, arg_label);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddIdentificationEntryWithNextSequentialPhoneNumberLabel.Value, Native.Library, "addIdentificationEntryWithNextSequentialPhoneNumber:label:"u8), arg_phoneNumber, arg_label.Handle);
         private static class Cache_CompleteRequestWithCompletionHandler { internal static nint Value; }
         public void CompleteRequestWithCompletionHandler(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequestWithCompletionHandler.Value, Native.Library, "completeRequestWithCompletionHandler:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequestWithCompletionHandler.Value, Native.Library, "completeRequestWithCompletionHandler:"u8), arg_completion);
         private static class Cache_Delegate { internal static nint Value; }
         public CallKit.CXCallDirectoryExtensionContextDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCallDirectoryExtensionContextDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new CallKit.CXCallDirectoryExtensionContextDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(CallKit.CXCallDirectoryExtensionContextDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCallDirectoryExtensionContextDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct CXCallDirectoryExtensionContextDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -617,7 +617,7 @@ public static unsafe partial class CallKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RequestFailedForExtensionContextWithError { internal static nint Value; }
         public void RequestFailedForExtensionContextWithError(CallKit.CXCallDirectoryExtensionContext arg_extensionContext, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, CallKit.CXCallDirectoryExtensionContext, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestFailedForExtensionContextWithError.Value, Native.Library, "requestFailedForExtensionContext:withError:"u8), arg_extensionContext, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestFailedForExtensionContextWithError.Value, Native.Library, "requestFailedForExtensionContext:withError:"u8), arg_extensionContext.Handle, arg_error.Handle);
     }
     public enum CXErrorCode : long
     {

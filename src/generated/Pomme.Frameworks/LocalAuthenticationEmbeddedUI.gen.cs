@@ -15,16 +15,16 @@ public static unsafe partial class LocalAuthenticationEmbeddedUI
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_InitWithContext { internal static nint Value; }
         public LAAuthenticationView InitWithContext(LocalAuthentication.LAContext arg_context) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAContext, LAAuthenticationView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContext.Value, Native.Library, "initWithContext:"u8), arg_context);
+            new LAAuthenticationView(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContext.Value, Native.Library, "initWithContext:"u8), arg_context.Handle));
         private static class Cache_InitWithContextControlSize { internal static nint Value; }
         public LAAuthenticationView InitWithContextControlSize(LocalAuthentication.LAContext arg_context, AppKit.NSControlSize arg_controlSize) =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAContext, AppKit.NSControlSize, LAAuthenticationView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContextControlSize.Value, Native.Library, "initWithContext:controlSize:"u8), arg_context, arg_controlSize);
+            new LAAuthenticationView(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContextControlSize.Value, Native.Library, "initWithContext:controlSize:"u8), arg_context.Handle, (ulong)arg_controlSize));
         private static class Cache_Context { internal static nint Value; }
         public LocalAuthentication.LAContext Context() =>
-            ((delegate* unmanaged<nint, nint, LocalAuthentication.LAContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8));
+            new LocalAuthentication.LAContext(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8)));
         private static class Cache_ControlSize { internal static nint Value; }
         public AppKit.NSControlSize ControlSize() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSControlSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControlSize.Value, Native.Library, "controlSize"u8));
+            (AppKit.NSControlSize)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ControlSize.Value, Native.Library, "controlSize"u8));
     }
     public static LARightCategory AsLocalAuthenticationEmbeddedUI(this LocalAuthentication.LARight value) => new(value.Handle);
     public readonly partial struct LARightCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -35,6 +35,6 @@ public static unsafe partial class LocalAuthenticationEmbeddedUI
         public LocalAuthentication.LARight Receiver => new(Handle);
         private static class Cache_AuthorizeWithLocalizedReasonInPresentationContextCompletion { internal static nint Value; }
         public void AuthorizeWithLocalizedReasonInPresentationContextCompletion(Foundation.NSString arg_localizedReason, AppKit.NSWindow arg_presentationContext, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSWindow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizeWithLocalizedReasonInPresentationContextCompletion.Value, Native.Library, "authorizeWithLocalizedReason:inPresentationContext:completion:"u8), arg_localizedReason, arg_presentationContext, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AuthorizeWithLocalizedReasonInPresentationContextCompletion.Value, Native.Library, "authorizeWithLocalizedReason:inPresentationContext:completion:"u8), arg_localizedReason.Handle, arg_presentationContext.Handle, arg_handler);
     }
 }

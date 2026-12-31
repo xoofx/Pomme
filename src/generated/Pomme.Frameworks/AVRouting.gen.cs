@@ -15,13 +15,13 @@ public static unsafe partial class AVRouting
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InvalidateAuthorizationForRoute { internal static nint Value; }
         public void InvalidateAuthorizationForRoute(AVRouting.AVCustomDeviceRoute arg_route) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomDeviceRoute, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InvalidateAuthorizationForRoute.Value, Native.Library, "invalidateAuthorizationForRoute:"u8), arg_route);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InvalidateAuthorizationForRoute.Value, Native.Library, "invalidateAuthorizationForRoute:"u8), arg_route.Handle);
         private static class Cache_SetActiveForRoute { internal static nint Value; }
         public void SetActiveForRoute(bool arg_active, AVRouting.AVCustomDeviceRoute arg_route) =>
-            ((delegate* unmanaged<nint, nint, bool, AVRouting.AVCustomDeviceRoute, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveForRoute.Value, Native.Library, "setActive:forRoute:"u8), arg_active, arg_route);
+            PommeFrameworksDispatch.msg_nint_nint_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetActiveForRoute.Value, Native.Library, "setActive:forRoute:"u8), arg_active, arg_route.Handle);
         private static class Cache_IsRouteActive { internal static nint Value; }
         public bool IsRouteActive(AVRouting.AVCustomDeviceRoute arg_route) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomDeviceRoute, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRouteActive.Value, Native.Library, "isRouteActive:"u8), arg_route);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRouteActive.Value, Native.Library, "isRouteActive:"u8), arg_route.Handle);
     }
     public readonly partial struct AVCustomRoutingControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -32,17 +32,17 @@ public static unsafe partial class AVRouting
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CustomRoutingControllerHandleEventCompletionHandler { internal static nint Value; }
         public void CustomRoutingControllerHandleEventCompletionHandler(AVRouting.AVCustomRoutingController arg_controller, AVRouting.AVCustomRoutingEvent arg_event, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingController, AVRouting.AVCustomRoutingEvent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerHandleEventCompletionHandler.Value, Native.Library, "customRoutingController:handleEvent:completionHandler:"u8), arg_controller, arg_event, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerHandleEventCompletionHandler.Value, Native.Library, "customRoutingController:handleEvent:completionHandler:"u8), arg_controller.Handle, arg_event.Handle, arg_completionHandler);
         private static class Cache_CustomRoutingControllerEventDidTimeOut { internal static nint Value; }
         public bool CanInvoke_CustomRoutingControllerEventDidTimeOut() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CustomRoutingControllerEventDidTimeOut.Value, Native.Library, "customRoutingController:eventDidTimeOut:"u8)));
         public void CustomRoutingControllerEventDidTimeOut(AVRouting.AVCustomRoutingController arg_controller, AVRouting.AVCustomRoutingEvent arg_event) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingController, AVRouting.AVCustomRoutingEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerEventDidTimeOut.Value, Native.Library, "customRoutingController:eventDidTimeOut:"u8), arg_controller, arg_event);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerEventDidTimeOut.Value, Native.Library, "customRoutingController:eventDidTimeOut:"u8), arg_controller.Handle, arg_event.Handle);
         private static class Cache_CustomRoutingControllerDidSelectItem { internal static nint Value; }
         public bool CanInvoke_CustomRoutingControllerDidSelectItem() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CustomRoutingControllerDidSelectItem.Value, Native.Library, "customRoutingController:didSelectItem:"u8)));
         public void CustomRoutingControllerDidSelectItem(AVRouting.AVCustomRoutingController arg_controller, AVRouting.AVCustomRoutingActionItem arg_customActionItem) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingController, AVRouting.AVCustomRoutingActionItem, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerDidSelectItem.Value, Native.Library, "customRoutingController:didSelectItem:"u8), arg_controller, arg_customActionItem);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerDidSelectItem.Value, Native.Library, "customRoutingController:didSelectItem:"u8), arg_controller.Handle, arg_customActionItem.Handle);
     }
     public readonly partial struct AVCustomDeviceRoute(nint handle) : ObjCRuntime.IObjCObject
     {

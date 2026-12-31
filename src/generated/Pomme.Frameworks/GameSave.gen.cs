@@ -15,19 +15,19 @@ public static unsafe partial class GameSave
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsLocal { internal static nint Value; }
         public bool IsLocal() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLocal.Value, Native.Library, "isLocal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLocal.Value, Native.Library, "isLocal"u8));
         private static class Cache_LocalizedNameOfSavingComputer { internal static nint Value; }
         public Foundation.NSString LocalizedNameOfSavingComputer() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedNameOfSavingComputer.Value, Native.Library, "localizedNameOfSavingComputer"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedNameOfSavingComputer.Value, Native.Library, "localizedNameOfSavingComputer"u8)));
         private static class Cache_ModifiedDate { internal static nint Value; }
         public Foundation.NSDate ModifiedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModifiedDate.Value, Native.Library, "modifiedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModifiedDate.Value, Native.Library, "modifiedDate"u8)));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_Description { internal static nint Value; }
         public Foundation.NSString Description() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
     }
     public readonly partial struct GSSyncedDirectoryState(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -38,16 +38,16 @@ public static unsafe partial class GameSave
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_State { internal static nint Value; }
         public GameSave.GSSyncState State() =>
-            ((delegate* unmanaged<nint, nint, GameSave.GSSyncState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (GameSave.GSSyncState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_ConflictedVersions { internal static nint Value; }
         public Foundation.NSArray ConflictedVersions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConflictedVersions.Value, Native.Library, "conflictedVersions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConflictedVersions.Value, Native.Library, "conflictedVersions"u8)));
         private static class Cache_Error { internal static nint Value; }
         public Foundation.NSError Error() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8)));
     }
     public readonly partial struct GSSyncedDirectory(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -58,25 +58,25 @@ public static unsafe partial class GameSave
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_OpenDirectoryForContainerIdentifier { internal static nint Value; }
         public static GameSave.GSSyncedDirectory OpenDirectoryForContainerIdentifier(Foundation.NSString arg_containerIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameSave.GSSyncedDirectory>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenDirectoryForContainerIdentifier.Value, Native.Library, "openDirectoryForContainerIdentifier:"u8), arg_containerIdentifier);
+            new GameSave.GSSyncedDirectory(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenDirectoryForContainerIdentifier.Value, Native.Library, "openDirectoryForContainerIdentifier:"u8), arg_containerIdentifier.Handle));
         private static class Cache_Close { internal static nint Value; }
         public void Close() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
         private static class Cache_TriggerPendingUploadWithCompletionHandler { internal static nint Value; }
         public void TriggerPendingUploadWithCompletionHandler(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerPendingUploadWithCompletionHandler.Value, Native.Library, "triggerPendingUploadWithCompletionHandler:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerPendingUploadWithCompletionHandler.Value, Native.Library, "triggerPendingUploadWithCompletionHandler:"u8), arg_completion);
         private static class Cache_ResolveConflictsWithVersion { internal static nint Value; }
         public void ResolveConflictsWithVersion(GameSave.GSSyncedDirectoryVersion arg_version) =>
-            ((delegate* unmanaged<nint, nint, GameSave.GSSyncedDirectoryVersion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveConflictsWithVersion.Value, Native.Library, "resolveConflictsWithVersion:"u8), arg_version);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResolveConflictsWithVersion.Value, Native.Library, "resolveConflictsWithVersion:"u8), arg_version.Handle);
         private static class Cache_FinishSyncingWithCompletionHandler { internal static nint Value; }
         public void FinishSyncingWithCompletionHandler(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncingWithCompletionHandler.Value, Native.Library, "finishSyncingWithCompletionHandler:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncingWithCompletionHandler.Value, Native.Library, "finishSyncingWithCompletionHandler:"u8), arg_completion);
         private static class Cache_FinishSyncingCompletionHandler { internal static nint Value; }
         public void FinishSyncingCompletionHandler(AppKit.NSWindow arg_statusDisplay, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncingCompletionHandler.Value, Native.Library, "finishSyncing:completionHandler:"u8), arg_statusDisplay, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncingCompletionHandler.Value, Native.Library, "finishSyncing:completionHandler:"u8), arg_statusDisplay.Handle, arg_completion);
         private static class Cache_DirectoryState { internal static nint Value; }
         public GameSave.GSSyncedDirectoryState DirectoryState() =>
-            ((delegate* unmanaged<nint, nint, GameSave.GSSyncedDirectoryState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DirectoryState.Value, Native.Library, "directoryState"u8));
+            new GameSave.GSSyncedDirectoryState(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DirectoryState.Value, Native.Library, "directoryState"u8)));
     }
     public enum GSSyncState : long
     {

@@ -52,6 +52,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
             }
         }
 
+        foreach (var (type, name) in _types) _declarations.Add(name, type);
         foreach (var group in declarations.GroupBy(Framework).OrderBy(g => g.Key, StringComparer.Ordinal))
         {
             var framework = group.Key!;
@@ -157,6 +158,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
             if (!File.Exists(destination) || File.ReadAllText(destination) != content)
                 File.WriteAllText(destination, content);
         }
+        WriteDispatch(output);
         File.WriteAllLines(Path.Combine(output, "unsupported.tsv"), _skipped.Order(StringComparer.Ordinal));
         Console.WriteLine($"Emitted {_messages} messages, {_functions} functions, {_globals} globals. {_skipped.Count} entries in unsupported.tsv.");
     }
@@ -288,7 +290,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
         var signature = new List<string>();
         var parameters = new List<string>();
         var field = $"Cache_{managed}.Value";
-        var target = "ObjCRuntime.MessageSend";
+        string? target = null;
         if (owner != null)
         {
             var receiver = "Handle";
@@ -334,6 +336,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
             _writer.WriteLine($"    new ObjCRuntime.NSObjectProtocol({args[0]}).RespondsToSelector(new({args[1]}));");
         }
         _writer.WriteLine($"public {modifier}{result} {CSharpHelper.EscapeName(managed)}({string.Join(", ", parameters)}) =>");
-        _writer.WriteLine($"    ((delegate* unmanaged<{string.Join(", ", signature)}>) {target})({string.Join(", ", args)});");
+        var call = Dispatch(Partition(Framework(f)!), f.Name, target, signature, args);
+        _writer.WriteLine($"    {call};");
     }
 }

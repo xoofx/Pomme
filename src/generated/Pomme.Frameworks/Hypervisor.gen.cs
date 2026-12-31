@@ -2005,266 +2005,266 @@ public static unsafe partial class Hypervisor
     public const uint HV_ALLOCATE_DEFAULT = unchecked((uint)0);
     private static class Cache_hv_vm_allocate { internal static nint Value; }
     public static int hv_vm_allocate(void** arg_uvap, nuint arg_size, ulong arg_flags) =>
-        ((delegate* unmanaged<void**, nuint, ulong, int>) ObjCRuntime.Export(ref Cache_hv_vm_allocate.Value, Native.Library, "hv_vm_allocate"))(arg_uvap, arg_size, arg_flags);
+        PommeFrameworksDispatch.call_ptr_nuint_ulong_int(ObjCRuntime.Export(ref Cache_hv_vm_allocate.Value, Native.Library, "hv_vm_allocate"), arg_uvap, arg_size, arg_flags, "hv_vm_allocate");
     private static class Cache_hv_vm_deallocate { internal static nint Value; }
     public static int hv_vm_deallocate(void* arg_uva, nuint arg_size) =>
-        ((delegate* unmanaged<void*, nuint, int>) ObjCRuntime.Export(ref Cache_hv_vm_deallocate.Value, Native.Library, "hv_vm_deallocate"))(arg_uva, arg_size);
+        PommeFrameworksDispatch.call_ptr_nuint_int(ObjCRuntime.Export(ref Cache_hv_vm_deallocate.Value, Native.Library, "hv_vm_deallocate"), arg_uva, arg_size, "hv_vm_deallocate");
     private static class Cache_hv_vcpu_create { internal static nint Value; }
     public static int hv_vcpu_create(ulong* arg_vcpu, Hypervisor.hv_vcpu_exit_t** arg_exit, ObjCRuntime.NSObject arg_config) =>
-        ((delegate* unmanaged<ulong*, Hypervisor.hv_vcpu_exit_t**, ObjCRuntime.NSObject, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_create.Value, Native.Library, "hv_vcpu_create"))(arg_vcpu, arg_exit, arg_config);
+        PommeFrameworksDispatch.call_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_hv_vcpu_create.Value, Native.Library, "hv_vcpu_create"), arg_vcpu, arg_exit, arg_config.Handle, "hv_vcpu_create");
     private static class Cache_hv_vcpu_destroy { internal static nint Value; }
     public static int hv_vcpu_destroy(ulong arg_vcpu) =>
-        ((delegate* unmanaged<ulong, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_destroy.Value, Native.Library, "hv_vcpu_destroy"))(arg_vcpu);
+        PommeFrameworksDispatch.call_ulong_int(ObjCRuntime.Export(ref Cache_hv_vcpu_destroy.Value, Native.Library, "hv_vcpu_destroy"), arg_vcpu, "hv_vcpu_destroy");
     private static class Cache_hv_vcpu_get_reg { internal static nint Value; }
     public static int hv_vcpu_get_reg(ulong arg_vcpu, Hypervisor.hv_reg_t arg_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_reg.Value, Native.Library, "hv_vcpu_get_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_uint_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_reg.Value, Native.Library, "hv_vcpu_get_reg"), arg_vcpu, (uint)arg_reg, arg_value, "hv_vcpu_get_reg");
     private static class Cache_hv_vcpu_set_reg { internal static nint Value; }
     public static int hv_vcpu_set_reg(ulong arg_vcpu, Hypervisor.hv_reg_t arg_reg, ulong arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_reg_t, ulong, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_reg.Value, Native.Library, "hv_vcpu_set_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_uint_ulong_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_reg.Value, Native.Library, "hv_vcpu_set_reg"), arg_vcpu, (uint)arg_reg, arg_value, "hv_vcpu_set_reg");
     private static class Cache_hv_vcpu_get_simd_fp_reg { internal static nint Value; }
     public static int hv_vcpu_get_simd_fp_reg(ulong arg_vcpu, Hypervisor.hv_simd_fp_reg_t arg_reg, void* arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_simd_fp_reg_t, void*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_simd_fp_reg.Value, Native.Library, "hv_vcpu_get_simd_fp_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_uint_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_simd_fp_reg.Value, Native.Library, "hv_vcpu_get_simd_fp_reg"), arg_vcpu, (uint)arg_reg, arg_value, "hv_vcpu_get_simd_fp_reg");
     private static class Cache_hv_vcpu_get_sme_state { internal static nint Value; }
     public static int hv_vcpu_get_sme_state(ulong arg_vcpu, Hypervisor.hv_vcpu_sme_state_t* arg_sme_state) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_vcpu_sme_state_t*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_state.Value, Native.Library, "hv_vcpu_get_sme_state"))(arg_vcpu, arg_sme_state);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_state.Value, Native.Library, "hv_vcpu_get_sme_state"), arg_vcpu, arg_sme_state, "hv_vcpu_get_sme_state");
     private static class Cache_hv_vcpu_set_sme_state { internal static nint Value; }
     public static int hv_vcpu_set_sme_state(ulong arg_vcpu, Hypervisor.hv_vcpu_sme_state_t* arg_sme_state) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_vcpu_sme_state_t*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_state.Value, Native.Library, "hv_vcpu_set_sme_state"))(arg_vcpu, arg_sme_state);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_state.Value, Native.Library, "hv_vcpu_set_sme_state"), arg_vcpu, arg_sme_state, "hv_vcpu_set_sme_state");
     private static class Cache_hv_vcpu_get_sme_z_reg { internal static nint Value; }
     public static int hv_vcpu_get_sme_z_reg(ulong arg_vcpu, Hypervisor.hv_sme_z_reg_t arg_reg, byte* arg_value, nuint arg_length) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_sme_z_reg_t, byte*, nuint, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_z_reg.Value, Native.Library, "hv_vcpu_get_sme_z_reg"))(arg_vcpu, arg_reg, arg_value, arg_length);
+        PommeFrameworksDispatch.call_ulong_uint_ptr_nuint_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_z_reg.Value, Native.Library, "hv_vcpu_get_sme_z_reg"), arg_vcpu, (uint)arg_reg, arg_value, arg_length, "hv_vcpu_get_sme_z_reg");
     private static class Cache_hv_vcpu_set_sme_z_reg { internal static nint Value; }
     public static int hv_vcpu_set_sme_z_reg(ulong arg_vcpu, Hypervisor.hv_sme_z_reg_t arg_reg, byte* arg_value, nuint arg_length) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_sme_z_reg_t, byte*, nuint, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_z_reg.Value, Native.Library, "hv_vcpu_set_sme_z_reg"))(arg_vcpu, arg_reg, arg_value, arg_length);
+        PommeFrameworksDispatch.call_ulong_uint_ptr_nuint_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_z_reg.Value, Native.Library, "hv_vcpu_set_sme_z_reg"), arg_vcpu, (uint)arg_reg, arg_value, arg_length, "hv_vcpu_set_sme_z_reg");
     private static class Cache_hv_vcpu_get_sme_p_reg { internal static nint Value; }
     public static int hv_vcpu_get_sme_p_reg(ulong arg_vcpu, Hypervisor.hv_sme_p_reg_t arg_reg, byte* arg_value, nuint arg_length) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_sme_p_reg_t, byte*, nuint, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_p_reg.Value, Native.Library, "hv_vcpu_get_sme_p_reg"))(arg_vcpu, arg_reg, arg_value, arg_length);
+        PommeFrameworksDispatch.call_ulong_uint_ptr_nuint_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_p_reg.Value, Native.Library, "hv_vcpu_get_sme_p_reg"), arg_vcpu, (uint)arg_reg, arg_value, arg_length, "hv_vcpu_get_sme_p_reg");
     private static class Cache_hv_vcpu_set_sme_p_reg { internal static nint Value; }
     public static int hv_vcpu_set_sme_p_reg(ulong arg_vcpu, Hypervisor.hv_sme_p_reg_t arg_reg, byte* arg_value, nuint arg_length) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_sme_p_reg_t, byte*, nuint, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_p_reg.Value, Native.Library, "hv_vcpu_set_sme_p_reg"))(arg_vcpu, arg_reg, arg_value, arg_length);
+        PommeFrameworksDispatch.call_ulong_uint_ptr_nuint_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_p_reg.Value, Native.Library, "hv_vcpu_set_sme_p_reg"), arg_vcpu, (uint)arg_reg, arg_value, arg_length, "hv_vcpu_set_sme_p_reg");
     private static class Cache_hv_vcpu_get_sme_za_reg { internal static nint Value; }
     public static int hv_vcpu_get_sme_za_reg(ulong arg_vcpu, byte* arg_value, nuint arg_length) =>
-        ((delegate* unmanaged<ulong, byte*, nuint, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_za_reg.Value, Native.Library, "hv_vcpu_get_sme_za_reg"))(arg_vcpu, arg_value, arg_length);
+        PommeFrameworksDispatch.call_ulong_ptr_nuint_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_za_reg.Value, Native.Library, "hv_vcpu_get_sme_za_reg"), arg_vcpu, arg_value, arg_length, "hv_vcpu_get_sme_za_reg");
     private static class Cache_hv_vcpu_set_sme_za_reg { internal static nint Value; }
     public static int hv_vcpu_set_sme_za_reg(ulong arg_vcpu, byte* arg_value, nuint arg_length) =>
-        ((delegate* unmanaged<ulong, byte*, nuint, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_za_reg.Value, Native.Library, "hv_vcpu_set_sme_za_reg"))(arg_vcpu, arg_value, arg_length);
+        PommeFrameworksDispatch.call_ulong_ptr_nuint_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_za_reg.Value, Native.Library, "hv_vcpu_set_sme_za_reg"), arg_vcpu, arg_value, arg_length, "hv_vcpu_set_sme_za_reg");
     private static class Cache_hv_vcpu_get_sme_zt0_reg { internal static nint Value; }
     public static int hv_vcpu_get_sme_zt0_reg(ulong arg_vcpu, void* arg_value) =>
-        ((delegate* unmanaged<ulong, void*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_zt0_reg.Value, Native.Library, "hv_vcpu_get_sme_zt0_reg"))(arg_vcpu, arg_value);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_sme_zt0_reg.Value, Native.Library, "hv_vcpu_get_sme_zt0_reg"), arg_vcpu, arg_value, "hv_vcpu_get_sme_zt0_reg");
     private static class Cache_hv_vcpu_set_sme_zt0_reg { internal static nint Value; }
     public static int hv_vcpu_set_sme_zt0_reg(ulong arg_vcpu, void* arg_value) =>
-        ((delegate* unmanaged<ulong, void*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_zt0_reg.Value, Native.Library, "hv_vcpu_set_sme_zt0_reg"))(arg_vcpu, arg_value);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_sme_zt0_reg.Value, Native.Library, "hv_vcpu_set_sme_zt0_reg"), arg_vcpu, arg_value, "hv_vcpu_set_sme_zt0_reg");
     private static class Cache_hv_vcpu_get_sys_reg { internal static nint Value; }
     public static int hv_vcpu_get_sys_reg(ulong arg_vcpu, Hypervisor.hv_sys_reg_t arg_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_sys_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_sys_reg.Value, Native.Library, "hv_vcpu_get_sys_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_ushort_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_sys_reg.Value, Native.Library, "hv_vcpu_get_sys_reg"), arg_vcpu, (ushort)arg_reg, arg_value, "hv_vcpu_get_sys_reg");
     private static class Cache_hv_vcpu_set_sys_reg { internal static nint Value; }
     public static int hv_vcpu_set_sys_reg(ulong arg_vcpu, Hypervisor.hv_sys_reg_t arg_reg, ulong arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_sys_reg_t, ulong, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_sys_reg.Value, Native.Library, "hv_vcpu_set_sys_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_ushort_ulong_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_sys_reg.Value, Native.Library, "hv_vcpu_set_sys_reg"), arg_vcpu, (ushort)arg_reg, arg_value, "hv_vcpu_set_sys_reg");
     private static class Cache_hv_vcpu_get_pending_interrupt { internal static nint Value; }
     public static int hv_vcpu_get_pending_interrupt(ulong arg_vcpu, Hypervisor.hv_interrupt_type_t arg_type, bool* arg_pending) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_interrupt_type_t, bool*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_pending_interrupt.Value, Native.Library, "hv_vcpu_get_pending_interrupt"))(arg_vcpu, arg_type, arg_pending);
+        PommeFrameworksDispatch.call_ulong_uint_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_pending_interrupt.Value, Native.Library, "hv_vcpu_get_pending_interrupt"), arg_vcpu, (uint)arg_type, arg_pending, "hv_vcpu_get_pending_interrupt");
     private static class Cache_hv_vcpu_set_pending_interrupt { internal static nint Value; }
     public static int hv_vcpu_set_pending_interrupt(ulong arg_vcpu, Hypervisor.hv_interrupt_type_t arg_type, bool arg_pending) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_interrupt_type_t, bool, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_pending_interrupt.Value, Native.Library, "hv_vcpu_set_pending_interrupt"))(arg_vcpu, arg_type, arg_pending);
+        PommeFrameworksDispatch.call_ulong_uint_bool_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_pending_interrupt.Value, Native.Library, "hv_vcpu_set_pending_interrupt"), arg_vcpu, (uint)arg_type, arg_pending, "hv_vcpu_set_pending_interrupt");
     private static class Cache_hv_vcpu_get_trap_debug_exceptions { internal static nint Value; }
     public static int hv_vcpu_get_trap_debug_exceptions(ulong arg_vcpu, bool* arg_value) =>
-        ((delegate* unmanaged<ulong, bool*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_trap_debug_exceptions.Value, Native.Library, "hv_vcpu_get_trap_debug_exceptions"))(arg_vcpu, arg_value);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_trap_debug_exceptions.Value, Native.Library, "hv_vcpu_get_trap_debug_exceptions"), arg_vcpu, arg_value, "hv_vcpu_get_trap_debug_exceptions");
     private static class Cache_hv_vcpu_set_trap_debug_exceptions { internal static nint Value; }
     public static int hv_vcpu_set_trap_debug_exceptions(ulong arg_vcpu, bool arg_value) =>
-        ((delegate* unmanaged<ulong, bool, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_trap_debug_exceptions.Value, Native.Library, "hv_vcpu_set_trap_debug_exceptions"))(arg_vcpu, arg_value);
+        PommeFrameworksDispatch.call_ulong_bool_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_trap_debug_exceptions.Value, Native.Library, "hv_vcpu_set_trap_debug_exceptions"), arg_vcpu, arg_value, "hv_vcpu_set_trap_debug_exceptions");
     private static class Cache_hv_vcpu_get_trap_debug_reg_accesses { internal static nint Value; }
     public static int hv_vcpu_get_trap_debug_reg_accesses(ulong arg_vcpu, bool* arg_value) =>
-        ((delegate* unmanaged<ulong, bool*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_trap_debug_reg_accesses.Value, Native.Library, "hv_vcpu_get_trap_debug_reg_accesses"))(arg_vcpu, arg_value);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_trap_debug_reg_accesses.Value, Native.Library, "hv_vcpu_get_trap_debug_reg_accesses"), arg_vcpu, arg_value, "hv_vcpu_get_trap_debug_reg_accesses");
     private static class Cache_hv_vcpu_set_trap_debug_reg_accesses { internal static nint Value; }
     public static int hv_vcpu_set_trap_debug_reg_accesses(ulong arg_vcpu, bool arg_value) =>
-        ((delegate* unmanaged<ulong, bool, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_trap_debug_reg_accesses.Value, Native.Library, "hv_vcpu_set_trap_debug_reg_accesses"))(arg_vcpu, arg_value);
+        PommeFrameworksDispatch.call_ulong_bool_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_trap_debug_reg_accesses.Value, Native.Library, "hv_vcpu_set_trap_debug_reg_accesses"), arg_vcpu, arg_value, "hv_vcpu_set_trap_debug_reg_accesses");
     private static class Cache_hv_vcpu_run { internal static nint Value; }
     public static int hv_vcpu_run(ulong arg_vcpu) =>
-        ((delegate* unmanaged<ulong, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_run.Value, Native.Library, "hv_vcpu_run"))(arg_vcpu);
+        PommeFrameworksDispatch.call_ulong_int(ObjCRuntime.Export(ref Cache_hv_vcpu_run.Value, Native.Library, "hv_vcpu_run"), arg_vcpu, "hv_vcpu_run");
     private static class Cache_hv_vcpus_exit { internal static nint Value; }
     public static int hv_vcpus_exit(ulong* arg_vcpus, uint arg_vcpu_count) =>
-        ((delegate* unmanaged<ulong*, uint, int>) ObjCRuntime.Export(ref Cache_hv_vcpus_exit.Value, Native.Library, "hv_vcpus_exit"))(arg_vcpus, arg_vcpu_count);
+        PommeFrameworksDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_hv_vcpus_exit.Value, Native.Library, "hv_vcpus_exit"), arg_vcpus, arg_vcpu_count, "hv_vcpus_exit");
     private static class Cache_hv_vcpu_get_exec_time { internal static nint Value; }
     public static int hv_vcpu_get_exec_time(ulong arg_vcpu, ulong* arg_time) =>
-        ((delegate* unmanaged<ulong, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_exec_time.Value, Native.Library, "hv_vcpu_get_exec_time"))(arg_vcpu, arg_time);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_exec_time.Value, Native.Library, "hv_vcpu_get_exec_time"), arg_vcpu, arg_time, "hv_vcpu_get_exec_time");
     private static class Cache_hv_vcpu_get_vtimer_mask { internal static nint Value; }
     public static int hv_vcpu_get_vtimer_mask(ulong arg_vcpu, bool* arg_vtimer_is_masked) =>
-        ((delegate* unmanaged<ulong, bool*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_vtimer_mask.Value, Native.Library, "hv_vcpu_get_vtimer_mask"))(arg_vcpu, arg_vtimer_is_masked);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_vtimer_mask.Value, Native.Library, "hv_vcpu_get_vtimer_mask"), arg_vcpu, arg_vtimer_is_masked, "hv_vcpu_get_vtimer_mask");
     private static class Cache_hv_vcpu_set_vtimer_mask { internal static nint Value; }
     public static int hv_vcpu_set_vtimer_mask(ulong arg_vcpu, bool arg_vtimer_is_masked) =>
-        ((delegate* unmanaged<ulong, bool, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_vtimer_mask.Value, Native.Library, "hv_vcpu_set_vtimer_mask"))(arg_vcpu, arg_vtimer_is_masked);
+        PommeFrameworksDispatch.call_ulong_bool_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_vtimer_mask.Value, Native.Library, "hv_vcpu_set_vtimer_mask"), arg_vcpu, arg_vtimer_is_masked, "hv_vcpu_set_vtimer_mask");
     private static class Cache_hv_vcpu_get_vtimer_offset { internal static nint Value; }
     public static int hv_vcpu_get_vtimer_offset(ulong arg_vcpu, ulong* arg_vtimer_offset) =>
-        ((delegate* unmanaged<ulong, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_get_vtimer_offset.Value, Native.Library, "hv_vcpu_get_vtimer_offset"))(arg_vcpu, arg_vtimer_offset);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_get_vtimer_offset.Value, Native.Library, "hv_vcpu_get_vtimer_offset"), arg_vcpu, arg_vtimer_offset, "hv_vcpu_get_vtimer_offset");
     private static class Cache_hv_vcpu_set_vtimer_offset { internal static nint Value; }
     public static int hv_vcpu_set_vtimer_offset(ulong arg_vcpu, ulong arg_vtimer_offset) =>
-        ((delegate* unmanaged<ulong, ulong, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_set_vtimer_offset.Value, Native.Library, "hv_vcpu_set_vtimer_offset"))(arg_vcpu, arg_vtimer_offset);
+        PommeFrameworksDispatch.call_ulong_ulong_int(ObjCRuntime.Export(ref Cache_hv_vcpu_set_vtimer_offset.Value, Native.Library, "hv_vcpu_set_vtimer_offset"), arg_vcpu, arg_vtimer_offset, "hv_vcpu_set_vtimer_offset");
     private static class Cache_hv_gic_create { internal static nint Value; }
     public static int hv_gic_create(ObjCRuntime.NSObject arg_gic_config) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, int>) ObjCRuntime.Export(ref Cache_hv_gic_create.Value, Native.Library, "hv_gic_create"))(arg_gic_config);
+        PommeFrameworksDispatch.call_nint_int(ObjCRuntime.Export(ref Cache_hv_gic_create.Value, Native.Library, "hv_gic_create"), arg_gic_config.Handle, "hv_gic_create");
     private static class Cache_hv_gic_set_spi { internal static nint Value; }
     public static int hv_gic_set_spi(uint arg_intid, bool arg_level) =>
-        ((delegate* unmanaged<uint, bool, int>) ObjCRuntime.Export(ref Cache_hv_gic_set_spi.Value, Native.Library, "hv_gic_set_spi"))(arg_intid, arg_level);
+        PommeFrameworksDispatch.call_uint_bool_int(ObjCRuntime.Export(ref Cache_hv_gic_set_spi.Value, Native.Library, "hv_gic_set_spi"), arg_intid, arg_level, "hv_gic_set_spi");
     private static class Cache_hv_gic_send_msi { internal static nint Value; }
     public static int hv_gic_send_msi(ulong arg_address, uint arg_intid) =>
-        ((delegate* unmanaged<ulong, uint, int>) ObjCRuntime.Export(ref Cache_hv_gic_send_msi.Value, Native.Library, "hv_gic_send_msi"))(arg_address, arg_intid);
+        PommeFrameworksDispatch.call_ulong_uint_int(ObjCRuntime.Export(ref Cache_hv_gic_send_msi.Value, Native.Library, "hv_gic_send_msi"), arg_address, arg_intid, "hv_gic_send_msi");
     private static class Cache_hv_gic_get_distributor_reg { internal static nint Value; }
     public static int hv_gic_get_distributor_reg(Hypervisor.hv_gic_distributor_reg_t arg_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<Hypervisor.hv_gic_distributor_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_distributor_reg.Value, Native.Library, "hv_gic_get_distributor_reg"))(arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ushort_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_distributor_reg.Value, Native.Library, "hv_gic_get_distributor_reg"), (ushort)arg_reg, arg_value, "hv_gic_get_distributor_reg");
     private static class Cache_hv_gic_set_distributor_reg { internal static nint Value; }
     public static int hv_gic_set_distributor_reg(Hypervisor.hv_gic_distributor_reg_t arg_reg, ulong arg_value) =>
-        ((delegate* unmanaged<Hypervisor.hv_gic_distributor_reg_t, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_set_distributor_reg.Value, Native.Library, "hv_gic_set_distributor_reg"))(arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ushort_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_set_distributor_reg.Value, Native.Library, "hv_gic_set_distributor_reg"), (ushort)arg_reg, arg_value, "hv_gic_set_distributor_reg");
     private static class Cache_hv_gic_get_redistributor_base { internal static nint Value; }
     public static int hv_gic_get_redistributor_base(ulong arg_vcpu, ulong* arg_redistributor_base_address) =>
-        ((delegate* unmanaged<ulong, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_base.Value, Native.Library, "hv_gic_get_redistributor_base"))(arg_vcpu, arg_redistributor_base_address);
+        PommeFrameworksDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_base.Value, Native.Library, "hv_gic_get_redistributor_base"), arg_vcpu, arg_redistributor_base_address, "hv_gic_get_redistributor_base");
     private static class Cache_hv_gic_get_redistributor_reg { internal static nint Value; }
     public static int hv_gic_get_redistributor_reg(ulong arg_vcpu, Hypervisor.hv_gic_redistributor_reg_t arg_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_gic_redistributor_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_reg.Value, Native.Library, "hv_gic_get_redistributor_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_uint_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_reg.Value, Native.Library, "hv_gic_get_redistributor_reg"), arg_vcpu, (uint)arg_reg, arg_value, "hv_gic_get_redistributor_reg");
     private static class Cache_hv_gic_set_redistributor_reg { internal static nint Value; }
     public static int hv_gic_set_redistributor_reg(ulong arg_vcpu, Hypervisor.hv_gic_redistributor_reg_t arg_reg, ulong arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_gic_redistributor_reg_t, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_set_redistributor_reg.Value, Native.Library, "hv_gic_set_redistributor_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_uint_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_set_redistributor_reg.Value, Native.Library, "hv_gic_set_redistributor_reg"), arg_vcpu, (uint)arg_reg, arg_value, "hv_gic_set_redistributor_reg");
     private static class Cache_hv_gic_get_icc_reg { internal static nint Value; }
     public static int hv_gic_get_icc_reg(ulong arg_vcpu, Hypervisor.hv_gic_icc_reg_t arg_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_gic_icc_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_icc_reg.Value, Native.Library, "hv_gic_get_icc_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_ushort_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_icc_reg.Value, Native.Library, "hv_gic_get_icc_reg"), arg_vcpu, (ushort)arg_reg, arg_value, "hv_gic_get_icc_reg");
     private static class Cache_hv_gic_set_icc_reg { internal static nint Value; }
     public static int hv_gic_set_icc_reg(ulong arg_vcpu, Hypervisor.hv_gic_icc_reg_t arg_reg, ulong arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_gic_icc_reg_t, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_set_icc_reg.Value, Native.Library, "hv_gic_set_icc_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_ushort_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_set_icc_reg.Value, Native.Library, "hv_gic_set_icc_reg"), arg_vcpu, (ushort)arg_reg, arg_value, "hv_gic_set_icc_reg");
     private static class Cache_hv_gic_get_ich_reg { internal static nint Value; }
     public static int hv_gic_get_ich_reg(ulong arg_vcpu, Hypervisor.hv_gic_ich_reg_t arg_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_gic_ich_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_ich_reg.Value, Native.Library, "hv_gic_get_ich_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_ushort_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_ich_reg.Value, Native.Library, "hv_gic_get_ich_reg"), arg_vcpu, (ushort)arg_reg, arg_value, "hv_gic_get_ich_reg");
     private static class Cache_hv_gic_set_ich_reg { internal static nint Value; }
     public static int hv_gic_set_ich_reg(ulong arg_vcpu, Hypervisor.hv_gic_ich_reg_t arg_reg, ulong arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_gic_ich_reg_t, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_set_ich_reg.Value, Native.Library, "hv_gic_set_ich_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_ushort_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_set_ich_reg.Value, Native.Library, "hv_gic_set_ich_reg"), arg_vcpu, (ushort)arg_reg, arg_value, "hv_gic_set_ich_reg");
     private static class Cache_hv_gic_get_icv_reg { internal static nint Value; }
     public static int hv_gic_get_icv_reg(ulong arg_vcpu, Hypervisor.hv_gic_icv_reg_t arg_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_gic_icv_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_icv_reg.Value, Native.Library, "hv_gic_get_icv_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_ushort_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_icv_reg.Value, Native.Library, "hv_gic_get_icv_reg"), arg_vcpu, (ushort)arg_reg, arg_value, "hv_gic_get_icv_reg");
     private static class Cache_hv_gic_set_icv_reg { internal static nint Value; }
     public static int hv_gic_set_icv_reg(ulong arg_vcpu, Hypervisor.hv_gic_icv_reg_t arg_reg, ulong arg_value) =>
-        ((delegate* unmanaged<ulong, Hypervisor.hv_gic_icv_reg_t, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_set_icv_reg.Value, Native.Library, "hv_gic_set_icv_reg"))(arg_vcpu, arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ulong_ushort_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_set_icv_reg.Value, Native.Library, "hv_gic_set_icv_reg"), arg_vcpu, (ushort)arg_reg, arg_value, "hv_gic_set_icv_reg");
     private static class Cache_hv_gic_get_msi_reg { internal static nint Value; }
     public static int hv_gic_get_msi_reg(Hypervisor.hv_gic_msi_reg_t arg_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<Hypervisor.hv_gic_msi_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_msi_reg.Value, Native.Library, "hv_gic_get_msi_reg"))(arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ushort_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_msi_reg.Value, Native.Library, "hv_gic_get_msi_reg"), (ushort)arg_reg, arg_value, "hv_gic_get_msi_reg");
     private static class Cache_hv_gic_set_msi_reg { internal static nint Value; }
     public static int hv_gic_set_msi_reg(Hypervisor.hv_gic_msi_reg_t arg_reg, ulong arg_value) =>
-        ((delegate* unmanaged<Hypervisor.hv_gic_msi_reg_t, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_set_msi_reg.Value, Native.Library, "hv_gic_set_msi_reg"))(arg_reg, arg_value);
+        PommeFrameworksDispatch.call_ushort_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_set_msi_reg.Value, Native.Library, "hv_gic_set_msi_reg"), (ushort)arg_reg, arg_value, "hv_gic_set_msi_reg");
     private static class Cache_hv_gic_set_state { internal static nint Value; }
     public static int hv_gic_set_state(void* arg_gic_state_data, nuint arg_gic_state_size) =>
-        ((delegate* unmanaged<void*, nuint, int>) ObjCRuntime.Export(ref Cache_hv_gic_set_state.Value, Native.Library, "hv_gic_set_state"))(arg_gic_state_data, arg_gic_state_size);
+        PommeFrameworksDispatch.call_ptr_nuint_int(ObjCRuntime.Export(ref Cache_hv_gic_set_state.Value, Native.Library, "hv_gic_set_state"), arg_gic_state_data, arg_gic_state_size, "hv_gic_set_state");
     private static class Cache_hv_gic_reset { internal static nint Value; }
     public static int hv_gic_reset() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_hv_gic_reset.Value, Native.Library, "hv_gic_reset"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_hv_gic_reset.Value, Native.Library, "hv_gic_reset"), "hv_gic_reset");
     private static class Cache_hv_gic_config_create { internal static nint Value; }
     public static ObjCRuntime.NSObject hv_gic_config_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_hv_gic_config_create.Value, Native.Library, "hv_gic_config_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_hv_gic_config_create.Value, Native.Library, "hv_gic_config_create"), "hv_gic_config_create"));
     private static class Cache_hv_gic_config_set_distributor_base { internal static nint Value; }
     public static int hv_gic_config_set_distributor_base(ObjCRuntime.NSObject arg_config, ulong arg_distributor_base_address) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_config_set_distributor_base.Value, Native.Library, "hv_gic_config_set_distributor_base"))(arg_config, arg_distributor_base_address);
+        PommeFrameworksDispatch.call_nint_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_config_set_distributor_base.Value, Native.Library, "hv_gic_config_set_distributor_base"), arg_config.Handle, arg_distributor_base_address, "hv_gic_config_set_distributor_base");
     private static class Cache_hv_gic_config_set_redistributor_base { internal static nint Value; }
     public static int hv_gic_config_set_redistributor_base(ObjCRuntime.NSObject arg_config, ulong arg_redistributor_base_address) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_config_set_redistributor_base.Value, Native.Library, "hv_gic_config_set_redistributor_base"))(arg_config, arg_redistributor_base_address);
+        PommeFrameworksDispatch.call_nint_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_config_set_redistributor_base.Value, Native.Library, "hv_gic_config_set_redistributor_base"), arg_config.Handle, arg_redistributor_base_address, "hv_gic_config_set_redistributor_base");
     private static class Cache_hv_gic_config_set_msi_region_base { internal static nint Value; }
     public static int hv_gic_config_set_msi_region_base(ObjCRuntime.NSObject arg_config, ulong arg_msi_region_base_address) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ulong, int>) ObjCRuntime.Export(ref Cache_hv_gic_config_set_msi_region_base.Value, Native.Library, "hv_gic_config_set_msi_region_base"))(arg_config, arg_msi_region_base_address);
+        PommeFrameworksDispatch.call_nint_ulong_int(ObjCRuntime.Export(ref Cache_hv_gic_config_set_msi_region_base.Value, Native.Library, "hv_gic_config_set_msi_region_base"), arg_config.Handle, arg_msi_region_base_address, "hv_gic_config_set_msi_region_base");
     private static class Cache_hv_gic_config_set_msi_interrupt_range { internal static nint Value; }
     public static int hv_gic_config_set_msi_interrupt_range(ObjCRuntime.NSObject arg_config, uint arg_msi_intid_base, uint arg_msi_intid_count) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, uint, int>) ObjCRuntime.Export(ref Cache_hv_gic_config_set_msi_interrupt_range.Value, Native.Library, "hv_gic_config_set_msi_interrupt_range"))(arg_config, arg_msi_intid_base, arg_msi_intid_count);
+        PommeFrameworksDispatch.call_nint_uint_uint_int(ObjCRuntime.Export(ref Cache_hv_gic_config_set_msi_interrupt_range.Value, Native.Library, "hv_gic_config_set_msi_interrupt_range"), arg_config.Handle, arg_msi_intid_base, arg_msi_intid_count, "hv_gic_config_set_msi_interrupt_range");
     private static class Cache_hv_gic_get_distributor_size { internal static nint Value; }
     public static int hv_gic_get_distributor_size(nuint* arg_distributor_size) =>
-        ((delegate* unmanaged<nuint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_distributor_size.Value, Native.Library, "hv_gic_get_distributor_size"))(arg_distributor_size);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_distributor_size.Value, Native.Library, "hv_gic_get_distributor_size"), arg_distributor_size, "hv_gic_get_distributor_size");
     private static class Cache_hv_gic_get_distributor_base_alignment { internal static nint Value; }
     public static int hv_gic_get_distributor_base_alignment(nuint* arg_distributor_base_alignment) =>
-        ((delegate* unmanaged<nuint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_distributor_base_alignment.Value, Native.Library, "hv_gic_get_distributor_base_alignment"))(arg_distributor_base_alignment);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_distributor_base_alignment.Value, Native.Library, "hv_gic_get_distributor_base_alignment"), arg_distributor_base_alignment, "hv_gic_get_distributor_base_alignment");
     private static class Cache_hv_gic_get_redistributor_region_size { internal static nint Value; }
     public static int hv_gic_get_redistributor_region_size(nuint* arg_redistributor_region_size) =>
-        ((delegate* unmanaged<nuint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_region_size.Value, Native.Library, "hv_gic_get_redistributor_region_size"))(arg_redistributor_region_size);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_region_size.Value, Native.Library, "hv_gic_get_redistributor_region_size"), arg_redistributor_region_size, "hv_gic_get_redistributor_region_size");
     private static class Cache_hv_gic_get_redistributor_size { internal static nint Value; }
     public static int hv_gic_get_redistributor_size(nuint* arg_redistributor_size) =>
-        ((delegate* unmanaged<nuint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_size.Value, Native.Library, "hv_gic_get_redistributor_size"))(arg_redistributor_size);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_size.Value, Native.Library, "hv_gic_get_redistributor_size"), arg_redistributor_size, "hv_gic_get_redistributor_size");
     private static class Cache_hv_gic_get_redistributor_base_alignment { internal static nint Value; }
     public static int hv_gic_get_redistributor_base_alignment(nuint* arg_redistributor_base_alignment) =>
-        ((delegate* unmanaged<nuint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_base_alignment.Value, Native.Library, "hv_gic_get_redistributor_base_alignment"))(arg_redistributor_base_alignment);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_redistributor_base_alignment.Value, Native.Library, "hv_gic_get_redistributor_base_alignment"), arg_redistributor_base_alignment, "hv_gic_get_redistributor_base_alignment");
     private static class Cache_hv_gic_get_msi_region_size { internal static nint Value; }
     public static int hv_gic_get_msi_region_size(nuint* arg_msi_region_size) =>
-        ((delegate* unmanaged<nuint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_msi_region_size.Value, Native.Library, "hv_gic_get_msi_region_size"))(arg_msi_region_size);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_msi_region_size.Value, Native.Library, "hv_gic_get_msi_region_size"), arg_msi_region_size, "hv_gic_get_msi_region_size");
     private static class Cache_hv_gic_get_msi_region_base_alignment { internal static nint Value; }
     public static int hv_gic_get_msi_region_base_alignment(nuint* arg_msi_region_base_alignment) =>
-        ((delegate* unmanaged<nuint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_msi_region_base_alignment.Value, Native.Library, "hv_gic_get_msi_region_base_alignment"))(arg_msi_region_base_alignment);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_msi_region_base_alignment.Value, Native.Library, "hv_gic_get_msi_region_base_alignment"), arg_msi_region_base_alignment, "hv_gic_get_msi_region_base_alignment");
     private static class Cache_hv_gic_get_spi_interrupt_range { internal static nint Value; }
     public static int hv_gic_get_spi_interrupt_range(uint* arg_spi_intid_base, uint* arg_spi_intid_count) =>
-        ((delegate* unmanaged<uint*, uint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_spi_interrupt_range.Value, Native.Library, "hv_gic_get_spi_interrupt_range"))(arg_spi_intid_base, arg_spi_intid_count);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_spi_interrupt_range.Value, Native.Library, "hv_gic_get_spi_interrupt_range"), arg_spi_intid_base, arg_spi_intid_count, "hv_gic_get_spi_interrupt_range");
     private static class Cache_hv_gic_get_intid { internal static nint Value; }
     public static int hv_gic_get_intid(Hypervisor.hv_gic_intid_t arg_interrupt, uint* arg_intid) =>
-        ((delegate* unmanaged<Hypervisor.hv_gic_intid_t, uint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_get_intid.Value, Native.Library, "hv_gic_get_intid"))(arg_interrupt, arg_intid);
+        PommeFrameworksDispatch.call_ushort_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_get_intid.Value, Native.Library, "hv_gic_get_intid"), (ushort)arg_interrupt, arg_intid, "hv_gic_get_intid");
     private static class Cache_hv_gic_state_create { internal static nint Value; }
     public static ObjCRuntime.NSObject hv_gic_state_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_hv_gic_state_create.Value, Native.Library, "hv_gic_state_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_hv_gic_state_create.Value, Native.Library, "hv_gic_state_create"), "hv_gic_state_create"));
     private static class Cache_hv_gic_state_get_size { internal static nint Value; }
     public static int hv_gic_state_get_size(ObjCRuntime.NSObject arg_state, nuint* arg_gic_state_size) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint*, int>) ObjCRuntime.Export(ref Cache_hv_gic_state_get_size.Value, Native.Library, "hv_gic_state_get_size"))(arg_state, arg_gic_state_size);
+        PommeFrameworksDispatch.call_nint_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_state_get_size.Value, Native.Library, "hv_gic_state_get_size"), arg_state.Handle, arg_gic_state_size, "hv_gic_state_get_size");
     private static class Cache_hv_gic_state_get_data { internal static nint Value; }
     public static int hv_gic_state_get_data(ObjCRuntime.NSObject arg_state, void* arg_gic_state_data) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*, int>) ObjCRuntime.Export(ref Cache_hv_gic_state_get_data.Value, Native.Library, "hv_gic_state_get_data"))(arg_state, arg_gic_state_data);
+        PommeFrameworksDispatch.call_nint_ptr_int(ObjCRuntime.Export(ref Cache_hv_gic_state_get_data.Value, Native.Library, "hv_gic_state_get_data"), arg_state.Handle, arg_gic_state_data, "hv_gic_state_get_data");
     private static class Cache_hv_sme_config_get_max_svl_bytes { internal static nint Value; }
     public static int hv_sme_config_get_max_svl_bytes(nuint* arg_value) =>
-        ((delegate* unmanaged<nuint*, int>) ObjCRuntime.Export(ref Cache_hv_sme_config_get_max_svl_bytes.Value, Native.Library, "hv_sme_config_get_max_svl_bytes"))(arg_value);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_sme_config_get_max_svl_bytes.Value, Native.Library, "hv_sme_config_get_max_svl_bytes"), arg_value, "hv_sme_config_get_max_svl_bytes");
     private static class Cache_hv_vcpu_config_create { internal static nint Value; }
     public static ObjCRuntime.NSObject hv_vcpu_config_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_hv_vcpu_config_create.Value, Native.Library, "hv_vcpu_config_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_hv_vcpu_config_create.Value, Native.Library, "hv_vcpu_config_create"), "hv_vcpu_config_create"));
     private static class Cache_hv_vcpu_config_get_feature_reg { internal static nint Value; }
     public static int hv_vcpu_config_get_feature_reg(ObjCRuntime.NSObject arg_config, Hypervisor.hv_feature_reg_t arg_feature_reg, ulong* arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Hypervisor.hv_feature_reg_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_config_get_feature_reg.Value, Native.Library, "hv_vcpu_config_get_feature_reg"))(arg_config, arg_feature_reg, arg_value);
+        PommeFrameworksDispatch.call_nint_uint_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_config_get_feature_reg.Value, Native.Library, "hv_vcpu_config_get_feature_reg"), arg_config.Handle, (uint)arg_feature_reg, arg_value, "hv_vcpu_config_get_feature_reg");
     private static class Cache_hv_vcpu_config_get_ccsidr_el1_sys_reg_values { internal static nint Value; }
     public static int hv_vcpu_config_get_ccsidr_el1_sys_reg_values(ObjCRuntime.NSObject arg_config, Hypervisor.hv_cache_type_t arg_cache_type, ulong* arg_values) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Hypervisor.hv_cache_type_t, ulong*, int>) ObjCRuntime.Export(ref Cache_hv_vcpu_config_get_ccsidr_el1_sys_reg_values.Value, Native.Library, "hv_vcpu_config_get_ccsidr_el1_sys_reg_values"))(arg_config, arg_cache_type, arg_values);
+        PommeFrameworksDispatch.call_nint_uint_ptr_int(ObjCRuntime.Export(ref Cache_hv_vcpu_config_get_ccsidr_el1_sys_reg_values.Value, Native.Library, "hv_vcpu_config_get_ccsidr_el1_sys_reg_values"), arg_config.Handle, (uint)arg_cache_type, arg_values, "hv_vcpu_config_get_ccsidr_el1_sys_reg_values");
     private static class Cache_hv_vm_get_max_vcpu_count { internal static nint Value; }
     public static int hv_vm_get_max_vcpu_count(uint* arg_max_vcpu_count) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_hv_vm_get_max_vcpu_count.Value, Native.Library, "hv_vm_get_max_vcpu_count"))(arg_max_vcpu_count);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_vm_get_max_vcpu_count.Value, Native.Library, "hv_vm_get_max_vcpu_count"), arg_max_vcpu_count, "hv_vm_get_max_vcpu_count");
     private static class Cache_hv_vm_create { internal static nint Value; }
     public static int hv_vm_create(ObjCRuntime.NSObject arg_config) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, int>) ObjCRuntime.Export(ref Cache_hv_vm_create.Value, Native.Library, "hv_vm_create"))(arg_config);
+        PommeFrameworksDispatch.call_nint_int(ObjCRuntime.Export(ref Cache_hv_vm_create.Value, Native.Library, "hv_vm_create"), arg_config.Handle, "hv_vm_create");
     private static class Cache_hv_vm_destroy { internal static nint Value; }
     public static int hv_vm_destroy() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_hv_vm_destroy.Value, Native.Library, "hv_vm_destroy"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_hv_vm_destroy.Value, Native.Library, "hv_vm_destroy"), "hv_vm_destroy");
     private static class Cache_hv_vm_map { internal static nint Value; }
     public static int hv_vm_map(void* arg_addr, ulong arg_ipa, nuint arg_size, ulong arg_flags) =>
-        ((delegate* unmanaged<void*, ulong, nuint, ulong, int>) ObjCRuntime.Export(ref Cache_hv_vm_map.Value, Native.Library, "hv_vm_map"))(arg_addr, arg_ipa, arg_size, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ulong_nuint_ulong_int(ObjCRuntime.Export(ref Cache_hv_vm_map.Value, Native.Library, "hv_vm_map"), arg_addr, arg_ipa, arg_size, arg_flags, "hv_vm_map");
     private static class Cache_hv_vm_unmap { internal static nint Value; }
     public static int hv_vm_unmap(ulong arg_ipa, nuint arg_size) =>
-        ((delegate* unmanaged<ulong, nuint, int>) ObjCRuntime.Export(ref Cache_hv_vm_unmap.Value, Native.Library, "hv_vm_unmap"))(arg_ipa, arg_size);
+        PommeFrameworksDispatch.call_ulong_nuint_int(ObjCRuntime.Export(ref Cache_hv_vm_unmap.Value, Native.Library, "hv_vm_unmap"), arg_ipa, arg_size, "hv_vm_unmap");
     private static class Cache_hv_vm_protect { internal static nint Value; }
     public static int hv_vm_protect(ulong arg_ipa, nuint arg_size, ulong arg_flags) =>
-        ((delegate* unmanaged<ulong, nuint, ulong, int>) ObjCRuntime.Export(ref Cache_hv_vm_protect.Value, Native.Library, "hv_vm_protect"))(arg_ipa, arg_size, arg_flags);
+        PommeFrameworksDispatch.call_ulong_nuint_ulong_int(ObjCRuntime.Export(ref Cache_hv_vm_protect.Value, Native.Library, "hv_vm_protect"), arg_ipa, arg_size, arg_flags, "hv_vm_protect");
     private static class Cache_hv_vm_config_create { internal static nint Value; }
     public static ObjCRuntime.NSObject hv_vm_config_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_hv_vm_config_create.Value, Native.Library, "hv_vm_config_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_hv_vm_config_create.Value, Native.Library, "hv_vm_config_create"), "hv_vm_config_create"));
     private static class Cache_hv_vm_config_get_max_ipa_size { internal static nint Value; }
     public static int hv_vm_config_get_max_ipa_size(uint* arg_ipa_bit_length) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_get_max_ipa_size.Value, Native.Library, "hv_vm_config_get_max_ipa_size"))(arg_ipa_bit_length);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_vm_config_get_max_ipa_size.Value, Native.Library, "hv_vm_config_get_max_ipa_size"), arg_ipa_bit_length, "hv_vm_config_get_max_ipa_size");
     private static class Cache_hv_vm_config_get_default_ipa_size { internal static nint Value; }
     public static int hv_vm_config_get_default_ipa_size(uint* arg_ipa_bit_length) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_get_default_ipa_size.Value, Native.Library, "hv_vm_config_get_default_ipa_size"))(arg_ipa_bit_length);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_vm_config_get_default_ipa_size.Value, Native.Library, "hv_vm_config_get_default_ipa_size"), arg_ipa_bit_length, "hv_vm_config_get_default_ipa_size");
     private static class Cache_hv_vm_config_set_ipa_size { internal static nint Value; }
     public static int hv_vm_config_set_ipa_size(ObjCRuntime.NSObject arg_config, uint arg_ipa_bit_length) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_set_ipa_size.Value, Native.Library, "hv_vm_config_set_ipa_size"))(arg_config, arg_ipa_bit_length);
+        PommeFrameworksDispatch.call_nint_uint_int(ObjCRuntime.Export(ref Cache_hv_vm_config_set_ipa_size.Value, Native.Library, "hv_vm_config_set_ipa_size"), arg_config.Handle, arg_ipa_bit_length, "hv_vm_config_set_ipa_size");
     private static class Cache_hv_vm_config_get_ipa_size { internal static nint Value; }
     public static int hv_vm_config_get_ipa_size(ObjCRuntime.NSObject arg_config, uint* arg_ipa_bit_length) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, uint*, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_get_ipa_size.Value, Native.Library, "hv_vm_config_get_ipa_size"))(arg_config, arg_ipa_bit_length);
+        PommeFrameworksDispatch.call_nint_ptr_int(ObjCRuntime.Export(ref Cache_hv_vm_config_get_ipa_size.Value, Native.Library, "hv_vm_config_get_ipa_size"), arg_config.Handle, arg_ipa_bit_length, "hv_vm_config_get_ipa_size");
     private static class Cache_hv_vm_config_get_el2_supported { internal static nint Value; }
     public static int hv_vm_config_get_el2_supported(bool* arg_el2_supported) =>
-        ((delegate* unmanaged<bool*, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_get_el2_supported.Value, Native.Library, "hv_vm_config_get_el2_supported"))(arg_el2_supported);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_vm_config_get_el2_supported.Value, Native.Library, "hv_vm_config_get_el2_supported"), arg_el2_supported, "hv_vm_config_get_el2_supported");
     private static class Cache_hv_vm_config_get_el2_enabled { internal static nint Value; }
     public static int hv_vm_config_get_el2_enabled(ObjCRuntime.NSObject arg_config, bool* arg_el2_enabled) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool*, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_get_el2_enabled.Value, Native.Library, "hv_vm_config_get_el2_enabled"))(arg_config, arg_el2_enabled);
+        PommeFrameworksDispatch.call_nint_ptr_int(ObjCRuntime.Export(ref Cache_hv_vm_config_get_el2_enabled.Value, Native.Library, "hv_vm_config_get_el2_enabled"), arg_config.Handle, arg_el2_enabled, "hv_vm_config_get_el2_enabled");
     private static class Cache_hv_vm_config_set_el2_enabled { internal static nint Value; }
     public static int hv_vm_config_set_el2_enabled(ObjCRuntime.NSObject arg_config, bool arg_el2_enabled) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_set_el2_enabled.Value, Native.Library, "hv_vm_config_set_el2_enabled"))(arg_config, arg_el2_enabled);
+        PommeFrameworksDispatch.call_nint_bool_int(ObjCRuntime.Export(ref Cache_hv_vm_config_set_el2_enabled.Value, Native.Library, "hv_vm_config_set_el2_enabled"), arg_config.Handle, arg_el2_enabled, "hv_vm_config_set_el2_enabled");
     private static class Cache_hv_vm_config_get_default_ipa_granule { internal static nint Value; }
     public static int hv_vm_config_get_default_ipa_granule(Hypervisor.hv_ipa_granule_t* arg_granule) =>
-        ((delegate* unmanaged<Hypervisor.hv_ipa_granule_t*, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_get_default_ipa_granule.Value, Native.Library, "hv_vm_config_get_default_ipa_granule"))(arg_granule);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_hv_vm_config_get_default_ipa_granule.Value, Native.Library, "hv_vm_config_get_default_ipa_granule"), arg_granule, "hv_vm_config_get_default_ipa_granule");
     private static class Cache_hv_vm_config_get_ipa_granule { internal static nint Value; }
     public static int hv_vm_config_get_ipa_granule(ObjCRuntime.NSObject arg_config, Hypervisor.hv_ipa_granule_t* arg_granule) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Hypervisor.hv_ipa_granule_t*, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_get_ipa_granule.Value, Native.Library, "hv_vm_config_get_ipa_granule"))(arg_config, arg_granule);
+        PommeFrameworksDispatch.call_nint_ptr_int(ObjCRuntime.Export(ref Cache_hv_vm_config_get_ipa_granule.Value, Native.Library, "hv_vm_config_get_ipa_granule"), arg_config.Handle, arg_granule, "hv_vm_config_get_ipa_granule");
     private static class Cache_hv_vm_config_set_ipa_granule { internal static nint Value; }
     public static int hv_vm_config_set_ipa_granule(ObjCRuntime.NSObject arg_config, Hypervisor.hv_ipa_granule_t arg_granule) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, Hypervisor.hv_ipa_granule_t, int>) ObjCRuntime.Export(ref Cache_hv_vm_config_set_ipa_granule.Value, Native.Library, "hv_vm_config_set_ipa_granule"))(arg_config, arg_granule);
+        PommeFrameworksDispatch.call_nint_uint_int(ObjCRuntime.Export(ref Cache_hv_vm_config_set_ipa_granule.Value, Native.Library, "hv_vm_config_set_ipa_granule"), arg_config.Handle, (uint)arg_granule, "hv_vm_config_set_ipa_granule");
 }

@@ -15,10 +15,10 @@ public static unsafe partial class JavaRuntimeSupport
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CurrentAllowableActions { internal static nint Value; }
         public static AppKit.NSDragOperation CurrentAllowableActions() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSDragOperation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentAllowableActions.Value, Native.Library, "currentAllowableActions"u8));
+            (AppKit.NSDragOperation)PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentAllowableActions.Value, Native.Library, "currentAllowableActions"u8));
         private static class Cache_CurrentModifiers { internal static nint Value; }
         public static nuint CurrentModifiers() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentModifiers.Value, Native.Library, "currentModifiers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentModifiers.Value, Native.Library, "currentModifiers"u8));
     }
     public readonly partial struct JRSInputMethodController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -29,19 +29,19 @@ public static unsafe partial class JavaRuntimeSupport
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Controller { internal static nint Value; }
         public static JavaRuntimeSupport.JRSInputMethodController Controller() =>
-            ((delegate* unmanaged<nint, nint, JavaRuntimeSupport.JRSInputMethodController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8));
+            new JavaRuntimeSupport.JRSInputMethodController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8)));
         private static class Cache_AvailableInputMethodLocales { internal static nint Value; }
         public Foundation.NSArray AvailableInputMethodLocales() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableInputMethodLocales.Value, Native.Library, "availableInputMethodLocales"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AvailableInputMethodLocales.Value, Native.Library, "availableInputMethodLocales"u8)));
         private static class Cache_CurrentInputMethodName { internal static nint Value; }
         public Foundation.NSString CurrentInputMethodName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentInputMethodName.Value, Native.Library, "currentInputMethodName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentInputMethodName.Value, Native.Library, "currentInputMethodName"u8)));
         private static class Cache_CurrentInputMethodLocale { internal static nint Value; }
         public Foundation.NSString CurrentInputMethodLocale() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentInputMethodLocale.Value, Native.Library, "currentInputMethodLocale"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentInputMethodLocale.Value, Native.Library, "currentInputMethodLocale"u8)));
         private static class Cache_SetCurrentInputMethodForLocale { internal static nint Value; }
         public void SetCurrentInputMethodForLocale(Foundation.NSString arg_theLocale) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentInputMethodForLocale.Value, Native.Library, "setCurrentInputMethodForLocale:"u8), arg_theLocale);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentInputMethodForLocale.Value, Native.Library, "setCurrentInputMethodForLocale:"u8), arg_theLocale.Handle);
     }
     public readonly partial struct JRSMenuDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -54,12 +54,12 @@ public static unsafe partial class JavaRuntimeSupport
         public bool CanInvoke_HandleJavaMouseEvent() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleJavaMouseEvent.Value, Native.Library, "handleJavaMouseEvent:"u8)));
         public void HandleJavaMouseEvent(AppKit.NSEvent arg_event) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleJavaMouseEvent.Value, Native.Library, "handleJavaMouseEvent:"u8), arg_event);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleJavaMouseEvent.Value, Native.Library, "handleJavaMouseEvent:"u8), arg_event.Handle);
         private static class Cache_HandleJavaMenuItemTargetedAtIndexRect { internal static nint Value; }
         public bool CanInvoke_HandleJavaMenuItemTargetedAtIndexRect() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleJavaMenuItemTargetedAtIndexRect.Value, Native.Library, "handleJavaMenuItemTargetedAtIndex:rect:"u8)));
         public void HandleJavaMenuItemTargetedAtIndexRect(nuint arg_menuIndex, CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, nuint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleJavaMenuItemTargetedAtIndexRect.Value, Native.Library, "handleJavaMenuItemTargetedAtIndex:rect:"u8), arg_menuIndex, arg_rect);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_HandleJavaMenuItemTargetedAtIndexRect.Value, Native.Library, "handleJavaMenuItemTargetedAtIndex:rect:"u8), arg_menuIndex, arg_rect);
     }
     public readonly partial struct JRSAppKitAWT(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -70,13 +70,13 @@ public static unsafe partial class JavaRuntimeSupport
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AwtAppDelegate { internal static nint Value; }
         public static AppKit.NSApplicationDelegateProtocol AwtAppDelegate() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSApplicationDelegateProtocol>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AwtAppDelegate.Value, Native.Library, "awtAppDelegate"u8));
+            new AppKit.NSApplicationDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AwtAppDelegate.Value, Native.Library, "awtAppDelegate"u8)));
         private static class Cache_RegisterAWTAppWithOptions { internal static nint Value; }
         public static void RegisterAWTAppWithOptions(Foundation.NSDictionary arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterAWTAppWithOptions.Value, Native.Library, "registerAWTAppWithOptions:"u8), arg_options);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterAWTAppWithOptions.Value, Native.Library, "registerAWTAppWithOptions:"u8), arg_options.Handle);
         private static class Cache_MarkAppIsDaemon { internal static nint Value; }
         public static bool MarkAppIsDaemon() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MarkAppIsDaemon.Value, Native.Library, "markAppIsDaemon"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MarkAppIsDaemon.Value, Native.Library, "markAppIsDaemon"u8));
     }
     public readonly partial struct JRSSymbolicator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -87,10 +87,10 @@ public static unsafe partial class JavaRuntimeSupport
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SymbolicatorForPid { internal static nint Value; }
         public static JavaRuntimeSupport.JRSSymbolicator SymbolicatorForPid(int arg_pid) =>
-            ((delegate* unmanaged<nint, nint, int, JavaRuntimeSupport.JRSSymbolicator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SymbolicatorForPid.Value, Native.Library, "symbolicatorForPid:"u8), arg_pid);
+            new JavaRuntimeSupport.JRSSymbolicator(PommeFrameworksDispatch.msg_nint_nint_int_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SymbolicatorForPid.Value, Native.Library, "symbolicatorForPid:"u8), arg_pid));
         private static class Cache_AddressForSymbol { internal static nint Value; }
         public ulong AddressForSymbol(Foundation.NSString arg_symbolName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddressForSymbol.Value, Native.Library, "addressForSymbol:"u8), arg_symbolName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_AddressForSymbol.Value, Native.Library, "addressForSymbol:"u8), arg_symbolName.Handle);
     }
     public readonly partial struct JRSRemoteLayerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -100,7 +100,7 @@ public static unsafe partial class JavaRuntimeSupport
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "JRSRemoteLayer"u8);
         private static class Cache_LayerID { internal static nint Value; }
         public uint LayerID() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayerID.Value, Native.Library, "layerID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_LayerID.Value, Native.Library, "layerID"u8));
     }
     public readonly partial struct JRSRenderServer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -111,13 +111,13 @@ public static unsafe partial class JavaRuntimeSupport
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartRenderServer { internal static nint Value; }
         public static uint StartRenderServer() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartRenderServer.Value, Native.Library, "startRenderServer"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartRenderServer.Value, Native.Library, "startRenderServer"u8));
         private static class Cache_SendRenderServer { internal static nint Value; }
         public static Foundation.NSString SendRenderServer(uint arg_serverPort) =>
-            ((delegate* unmanaged<nint, nint, uint, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SendRenderServer.Value, Native.Library, "sendRenderServer:"u8), arg_serverPort);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SendRenderServer.Value, Native.Library, "sendRenderServer:"u8), arg_serverPort));
         private static class Cache_RecieveRenderServer { internal static nint Value; }
         public static uint RecieveRenderServer(Foundation.NSString arg_serverName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, uint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecieveRenderServer.Value, Native.Library, "recieveRenderServer:"u8), arg_serverName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_uint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecieveRenderServer.Value, Native.Library, "recieveRenderServer:"u8), arg_serverName.Handle);
     }
     public static NSCursorCategory AsJavaRuntimeSupport(this AppKit.NSCursor value) => new(value.Handle);
     public readonly partial struct NSCursorCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -128,25 +128,25 @@ public static unsafe partial class JavaRuntimeSupport
         public AppKit.NSCursor Receiver => new(Handle);
         private static class Cache_JavaBusyButClickableCursor { internal static nint Value; }
         public static AppKit.NSCursor JavaBusyButClickableCursor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSCursor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaBusyButClickableCursor.Value, Native.Library, "javaBusyButClickableCursor"u8));
+            new AppKit.NSCursor(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaBusyButClickableCursor.Value, Native.Library, "javaBusyButClickableCursor"u8)));
         private static class Cache_JavaResizeNECursor { internal static nint Value; }
         public static AppKit.NSCursor JavaResizeNECursor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSCursor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaResizeNECursor.Value, Native.Library, "javaResizeNECursor"u8));
+            new AppKit.NSCursor(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaResizeNECursor.Value, Native.Library, "javaResizeNECursor"u8)));
         private static class Cache_JavaResizeNWCursor { internal static nint Value; }
         public static AppKit.NSCursor JavaResizeNWCursor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSCursor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaResizeNWCursor.Value, Native.Library, "javaResizeNWCursor"u8));
+            new AppKit.NSCursor(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaResizeNWCursor.Value, Native.Library, "javaResizeNWCursor"u8)));
         private static class Cache_JavaResizeSECursor { internal static nint Value; }
         public static AppKit.NSCursor JavaResizeSECursor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSCursor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaResizeSECursor.Value, Native.Library, "javaResizeSECursor"u8));
+            new AppKit.NSCursor(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaResizeSECursor.Value, Native.Library, "javaResizeSECursor"u8)));
         private static class Cache_JavaResizeSWCursor { internal static nint Value; }
         public static AppKit.NSCursor JavaResizeSWCursor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSCursor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaResizeSWCursor.Value, Native.Library, "javaResizeSWCursor"u8));
+            new AppKit.NSCursor(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaResizeSWCursor.Value, Native.Library, "javaResizeSWCursor"u8)));
         private static class Cache_JavaMoveCursor { internal static nint Value; }
         public static AppKit.NSCursor JavaMoveCursor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSCursor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaMoveCursor.Value, Native.Library, "javaMoveCursor"u8));
+            new AppKit.NSCursor(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaMoveCursor.Value, Native.Library, "javaMoveCursor"u8)));
         private static class Cache_JavaSetAllowsCursorSetInBackground { internal static nint Value; }
         public static void JavaSetAllowsCursorSetInBackground(bool arg_allows) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaSetAllowsCursorSetInBackground.Value, Native.Library, "javaSetAllowsCursorSetInBackground:"u8), arg_allows);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaSetAllowsCursorSetInBackground.Value, Native.Library, "javaSetAllowsCursorSetInBackground:"u8), arg_allows);
     }
     public static NSEventCategory AsJavaRuntimeSupport(this AppKit.NSEvent value) => new(value.Handle);
     public readonly partial struct NSEventCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -157,10 +157,10 @@ public static unsafe partial class JavaRuntimeSupport
         public AppKit.NSEvent Receiver => new(Handle);
         private static class Cache_DeadKeyCharacter { internal static nint Value; }
         public ushort DeadKeyCharacter() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeadKeyCharacter.Value, Native.Library, "deadKeyCharacter"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_DeadKeyCharacter.Value, Native.Library, "deadKeyCharacter"u8));
         private static class Cache_WillBeHandledByComplexInputMethod { internal static nint Value; }
         public bool WillBeHandledByComplexInputMethod() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WillBeHandledByComplexInputMethod.Value, Native.Library, "willBeHandledByComplexInputMethod"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WillBeHandledByComplexInputMethod.Value, Native.Library, "willBeHandledByComplexInputMethod"u8));
     }
     public static NSWindowCategory AsJavaRuntimeSupport(this AppKit.NSWindow value) => new(value.Handle);
     public readonly partial struct NSWindowCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -171,10 +171,10 @@ public static unsafe partial class JavaRuntimeSupport
         public AppKit.NSWindow Receiver => new(Handle);
         private static class Cache_JavaAddToOrderingGroup { internal static nint Value; }
         public void JavaAddToOrderingGroup(AppKit.NSWindow arg_ownedWindow) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JavaAddToOrderingGroup.Value, Native.Library, "javaAddToOrderingGroup:"u8), arg_ownedWindow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_JavaAddToOrderingGroup.Value, Native.Library, "javaAddToOrderingGroup:"u8), arg_ownedWindow.Handle);
         private static class Cache_JavaRemoveFromOrderingGroup { internal static nint Value; }
         public void JavaRemoveFromOrderingGroup(AppKit.NSWindow arg_ownedWindow) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JavaRemoveFromOrderingGroup.Value, Native.Library, "javaRemoveFromOrderingGroup:"u8), arg_ownedWindow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_JavaRemoveFromOrderingGroup.Value, Native.Library, "javaRemoveFromOrderingGroup:"u8), arg_ownedWindow.Handle);
     }
     public static NSMenuCategory AsJavaRuntimeSupport(this AppKit.NSMenu value) => new(value.Handle);
     public readonly partial struct NSMenuCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -185,13 +185,13 @@ public static unsafe partial class JavaRuntimeSupport
         public AppKit.NSMenu Receiver => new(Handle);
         private static class Cache_JavaMenuWithTitle { internal static nint Value; }
         public static AppKit.NSMenu JavaMenuWithTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSMenu>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaMenuWithTitle.Value, Native.Library, "javaMenuWithTitle:"u8), arg_title);
+            new AppKit.NSMenu(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JavaMenuWithTitle.Value, Native.Library, "javaMenuWithTitle:"u8), arg_title.Handle));
         private static class Cache_SetJavaMenuDelegate { internal static nint Value; }
         public void SetJavaMenuDelegate(JavaRuntimeSupport.JRSMenuDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, JavaRuntimeSupport.JRSMenuDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetJavaMenuDelegate.Value, Native.Library, "setJavaMenuDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetJavaMenuDelegate.Value, Native.Library, "setJavaMenuDelegate:"u8), arg_delegate.Handle);
         private static class Cache_IsJavaMenu { internal static nint Value; }
         public bool IsJavaMenu() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsJavaMenu.Value, Native.Library, "isJavaMenu"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsJavaMenu.Value, Native.Library, "isJavaMenu"u8));
     }
     public static CALayerCategory AsJavaRuntimeSupport(this QuartzCore.CALayer value) => new(value.Handle);
     public readonly partial struct CALayerCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -202,10 +202,10 @@ public static unsafe partial class JavaRuntimeSupport
         public QuartzCore.CALayer Receiver => new(Handle);
         private static class Cache_CreateRemoteLayerBoundTo { internal static nint Value; }
         public ObjCRuntime.NSObject CreateRemoteLayerBoundTo(uint arg_serverPort) =>
-            ((delegate* unmanaged<nint, nint, uint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateRemoteLayerBoundTo.Value, Native.Library, "createRemoteLayerBoundTo:"u8), arg_serverPort);
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateRemoteLayerBoundTo.Value, Native.Library, "createRemoteLayerBoundTo:"u8), arg_serverPort));
         private static class Cache_HostRemoteLayer { internal static nint Value; }
         public void HostRemoteLayer(uint arg_layerID) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostRemoteLayer.Value, Native.Library, "hostRemoteLayer:"u8), arg_layerID);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_HostRemoteLayer.Value, Native.Library, "hostRemoteLayer:"u8), arg_layerID);
     }
     public const uint kJRSUI_Key_widget = unchecked((uint)1);
     public const uint kJRSUI_Key_state = unchecked((uint)2);
@@ -378,115 +378,115 @@ public static unsafe partial class JavaRuntimeSupport
     public const int kJRSUI_PartHit_arrowMinInside = unchecked((int)8);
     private static class Cache_JRSAccessibilityUnregisterUniqueIdForUIElement { internal static nint Value; }
     public static void JRSAccessibilityUnregisterUniqueIdForUIElement(ObjCRuntime.ObjCObject arg_element) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void>) ObjCRuntime.Export(ref Cache_JRSAccessibilityUnregisterUniqueIdForUIElement.Value, Native.Library, "JRSAccessibilityUnregisterUniqueIdForUIElement"))(arg_element);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_JRSAccessibilityUnregisterUniqueIdForUIElement.Value, Native.Library, "JRSAccessibilityUnregisterUniqueIdForUIElement"), arg_element.Handle, "JRSAccessibilityUnregisterUniqueIdForUIElement");
     private static class Cache_JRSFontGetRenderingStyleForHints { internal static nint Value; }
     public static uint JRSFontGetRenderingStyleForHints(int arg_fmHint, int arg_aaHint) =>
-        ((delegate* unmanaged<int, int, uint>) ObjCRuntime.Export(ref Cache_JRSFontGetRenderingStyleForHints.Value, Native.Library, "JRSFontGetRenderingStyleForHints"))(arg_fmHint, arg_aaHint);
+        PommeFrameworksDispatch.call_int_int_uint(ObjCRuntime.Export(ref Cache_JRSFontGetRenderingStyleForHints.Value, Native.Library, "JRSFontGetRenderingStyleForHints"), arg_fmHint, arg_aaHint, "JRSFontGetRenderingStyleForHints");
     private static class Cache_JRSFontAlignStyleForFractionalMeasurement { internal static nint Value; }
     public static uint JRSFontAlignStyleForFractionalMeasurement(uint arg_style) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_JRSFontAlignStyleForFractionalMeasurement.Value, Native.Library, "JRSFontAlignStyleForFractionalMeasurement"))(arg_style);
+        PommeFrameworksDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_JRSFontAlignStyleForFractionalMeasurement.Value, Native.Library, "JRSFontAlignStyleForFractionalMeasurement"), arg_style, "JRSFontAlignStyleForFractionalMeasurement");
     private static class Cache_JRSFontAlignStyleForIntegerMeasurement { internal static nint Value; }
     public static uint JRSFontAlignStyleForIntegerMeasurement(uint arg_style) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_JRSFontAlignStyleForIntegerMeasurement.Value, Native.Library, "JRSFontAlignStyleForIntegerMeasurement"))(arg_style);
+        PommeFrameworksDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_JRSFontAlignStyleForIntegerMeasurement.Value, Native.Library, "JRSFontAlignStyleForIntegerMeasurement"), arg_style, "JRSFontAlignStyleForIntegerMeasurement");
     private static class Cache_JRSFontStyleUsesFractionalMetrics { internal static nint Value; }
     public static bool JRSFontStyleUsesFractionalMetrics(uint arg_style) =>
-        ((delegate* unmanaged<uint, bool>) ObjCRuntime.Export(ref Cache_JRSFontStyleUsesFractionalMetrics.Value, Native.Library, "JRSFontStyleUsesFractionalMetrics"))(arg_style);
+        PommeFrameworksDispatch.call_uint_bool(ObjCRuntime.Export(ref Cache_JRSFontStyleUsesFractionalMetrics.Value, Native.Library, "JRSFontStyleUsesFractionalMetrics"), arg_style, "JRSFontStyleUsesFractionalMetrics");
     private static class Cache_JRSFontStyleIsAntialiased { internal static nint Value; }
     public static bool JRSFontStyleIsAntialiased(uint arg_style) =>
-        ((delegate* unmanaged<uint, bool>) ObjCRuntime.Export(ref Cache_JRSFontStyleIsAntialiased.Value, Native.Library, "JRSFontStyleIsAntialiased"))(arg_style);
+        PommeFrameworksDispatch.call_uint_bool(ObjCRuntime.Export(ref Cache_JRSFontStyleIsAntialiased.Value, Native.Library, "JRSFontStyleIsAntialiased"), arg_style, "JRSFontStyleIsAntialiased");
     private static class Cache_JRSFontGetRenderingStyleForContext { internal static nint Value; }
     public static uint JRSFontGetRenderingStyleForContext(void* arg_context) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_JRSFontGetRenderingStyleForContext.Value, Native.Library, "JRSFontGetRenderingStyleForContext"))(arg_context);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_JRSFontGetRenderingStyleForContext.Value, Native.Library, "JRSFontGetRenderingStyleForContext"), arg_context, "JRSFontGetRenderingStyleForContext");
     private static class Cache_JRSFontSetRenderingStyleOnContext { internal static nint Value; }
     public static void JRSFontSetRenderingStyleOnContext(void* arg_context, uint arg_style) =>
-        ((delegate* unmanaged<void*, uint, void>) ObjCRuntime.Export(ref Cache_JRSFontSetRenderingStyleOnContext.Value, Native.Library, "JRSFontSetRenderingStyleOnContext"))(arg_context, arg_style);
+        PommeFrameworksDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_JRSFontSetRenderingStyleOnContext.Value, Native.Library, "JRSFontSetRenderingStyleOnContext"), arg_context, arg_style, "JRSFontSetRenderingStyleOnContext");
     private static class Cache_JRSFontCreateFallbackFontForCharacters { internal static nint Value; }
     public static void* JRSFontCreateFallbackFontForCharacters(void* arg_font, ushort* arg_unichars, long arg_length) =>
-        ((delegate* unmanaged<void*, ushort*, long, void*>) ObjCRuntime.Export(ref Cache_JRSFontCreateFallbackFontForCharacters.Value, Native.Library, "JRSFontCreateFallbackFontForCharacters"))(arg_font, arg_unichars, arg_length);
+        PommeFrameworksDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_JRSFontCreateFallbackFontForCharacters.Value, Native.Library, "JRSFontCreateFallbackFontForCharacters"), arg_font, arg_unichars, arg_length, "JRSFontCreateFallbackFontForCharacters");
     private static class Cache_JRSFontGetAdvancesForGlyphsAndStyle { internal static nint Value; }
     public static double JRSFontGetAdvancesForGlyphsAndStyle(void* arg_font, CoreFoundation.CGAffineTransform* arg_tx, uint arg_style, ushort* arg_glyphs, nuint arg_count, CoreFoundation.CGSize* arg_advances) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, uint, ushort*, nuint, CoreFoundation.CGSize*, double>) ObjCRuntime.Export(ref Cache_JRSFontGetAdvancesForGlyphsAndStyle.Value, Native.Library, "JRSFontGetAdvancesForGlyphsAndStyle"))(arg_font, arg_tx, arg_style, arg_glyphs, arg_count, arg_advances);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_nuint_ptr_double(ObjCRuntime.Export(ref Cache_JRSFontGetAdvancesForGlyphsAndStyle.Value, Native.Library, "JRSFontGetAdvancesForGlyphsAndStyle"), arg_font, arg_tx, arg_style, arg_glyphs, arg_count, arg_advances, "JRSFontGetAdvancesForGlyphsAndStyle");
     private static class Cache_JRSFontGetBoundingBoxesForGlyphsAndStyle { internal static nint Value; }
     public static CoreFoundation.CGRect JRSFontGetBoundingBoxesForGlyphsAndStyle(void* arg_font, CoreFoundation.CGAffineTransform* arg_tx, uint arg_style, ushort* arg_glyphs, nuint arg_count, CoreFoundation.CGRect* arg_bboxes) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform*, uint, ushort*, nuint, CoreFoundation.CGRect*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_JRSFontGetBoundingBoxesForGlyphsAndStyle.Value, Native.Library, "JRSFontGetBoundingBoxesForGlyphsAndStyle"))(arg_font, arg_tx, arg_style, arg_glyphs, arg_count, arg_bboxes);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_nuint_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_JRSFontGetBoundingBoxesForGlyphsAndStyle.Value, Native.Library, "JRSFontGetBoundingBoxesForGlyphsAndStyle"), arg_font, arg_tx, arg_style, arg_glyphs, arg_count, arg_bboxes, "JRSFontGetBoundingBoxesForGlyphsAndStyle");
     private static class Cache_JRSUIRendererCreate { internal static nint Value; }
     public static void* JRSUIRendererCreate() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_JRSUIRendererCreate.Value, Native.Library, "JRSUIRendererCreate"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_JRSUIRendererCreate.Value, Native.Library, "JRSUIRendererCreate"), "JRSUIRendererCreate");
     private static class Cache_JRSUIRendererRelease { internal static nint Value; }
     public static void JRSUIRendererRelease(void* arg_renderer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_JRSUIRendererRelease.Value, Native.Library, "JRSUIRendererRelease"))(arg_renderer);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JRSUIRendererRelease.Value, Native.Library, "JRSUIRendererRelease"), arg_renderer, "JRSUIRendererRelease");
     private static class Cache_JRSUIControlCreate { internal static nint Value; }
     public static void* JRSUIControlCreate(byte arg_isFlipped) =>
-        ((delegate* unmanaged<byte, void*>) ObjCRuntime.Export(ref Cache_JRSUIControlCreate.Value, Native.Library, "JRSUIControlCreate"))(arg_isFlipped);
+        PommeFrameworksDispatch.call_byte_ptr(ObjCRuntime.Export(ref Cache_JRSUIControlCreate.Value, Native.Library, "JRSUIControlCreate"), arg_isFlipped, "JRSUIControlCreate");
     private static class Cache_JRSUIControlRelease { internal static nint Value; }
     public static void JRSUIControlRelease(void* arg_control) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_JRSUIControlRelease.Value, Native.Library, "JRSUIControlRelease"))(arg_control);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JRSUIControlRelease.Value, Native.Library, "JRSUIControlRelease"), arg_control, "JRSUIControlRelease");
     private static class Cache_JRSUIControlDraw { internal static nint Value; }
     public static void JRSUIControlDraw(void* arg_renderer, void* arg_control, void* arg_context, CoreFoundation.CGRect arg_bounds) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CGRect, void>) ObjCRuntime.Export(ref Cache_JRSUIControlDraw.Value, Native.Library, "JRSUIControlDraw"))(arg_renderer, arg_control, arg_context, arg_bounds);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_JRSUIControlDraw.Value, Native.Library, "JRSUIControlDraw"), arg_renderer, arg_control, arg_context, arg_bounds, "JRSUIControlDraw");
     private static class Cache_JRSUIGetKey { internal static nint Value; }
     public static void* JRSUIGetKey(long arg_value) =>
-        ((delegate* unmanaged<long, void*>) ObjCRuntime.Export(ref Cache_JRSUIGetKey.Value, Native.Library, "JRSUIGetKey"))(arg_value);
+        PommeFrameworksDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_JRSUIGetKey.Value, Native.Library, "JRSUIGetKey"), arg_value, "JRSUIGetKey");
     private static class Cache_JRSUIControlSetValueByKey { internal static nint Value; }
     public static void JRSUIControlSetValueByKey(void* arg_control, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetValueByKey.Value, Native.Library, "JRSUIControlSetValueByKey"))(arg_control, arg_key, arg_value);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetValueByKey.Value, Native.Library, "JRSUIControlSetValueByKey"), arg_control, arg_key, arg_value, "JRSUIControlSetValueByKey");
     private static class Cache_JRSUIControlSetWidget { internal static nint Value; }
     public static void JRSUIControlSetWidget(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetWidget.Value, Native.Library, "JRSUIControlSetWidget"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetWidget.Value, Native.Library, "JRSUIControlSetWidget"), arg_control, arg_value, "JRSUIControlSetWidget");
     private static class Cache_JRSUIControlSetState { internal static nint Value; }
     public static void JRSUIControlSetState(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetState.Value, Native.Library, "JRSUIControlSetState"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetState.Value, Native.Library, "JRSUIControlSetState"), arg_control, arg_value, "JRSUIControlSetState");
     private static class Cache_JRSUIControlSetSize { internal static nint Value; }
     public static void JRSUIControlSetSize(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetSize.Value, Native.Library, "JRSUIControlSetSize"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetSize.Value, Native.Library, "JRSUIControlSetSize"), arg_control, arg_value, "JRSUIControlSetSize");
     private static class Cache_JRSUIControlSetDirection { internal static nint Value; }
     public static void JRSUIControlSetDirection(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetDirection.Value, Native.Library, "JRSUIControlSetDirection"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetDirection.Value, Native.Library, "JRSUIControlSetDirection"), arg_control, arg_value, "JRSUIControlSetDirection");
     private static class Cache_JRSUIControlSetOrientation { internal static nint Value; }
     public static void JRSUIControlSetOrientation(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetOrientation.Value, Native.Library, "JRSUIControlSetOrientation"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetOrientation.Value, Native.Library, "JRSUIControlSetOrientation"), arg_control, arg_value, "JRSUIControlSetOrientation");
     private static class Cache_JRSUIControlSetAlignmentVertical { internal static nint Value; }
     public static void JRSUIControlSetAlignmentVertical(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetAlignmentVertical.Value, Native.Library, "JRSUIControlSetAlignmentVertical"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetAlignmentVertical.Value, Native.Library, "JRSUIControlSetAlignmentVertical"), arg_control, arg_value, "JRSUIControlSetAlignmentVertical");
     private static class Cache_JRSUIControlSetAlignmentHorizontal { internal static nint Value; }
     public static void JRSUIControlSetAlignmentHorizontal(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetAlignmentHorizontal.Value, Native.Library, "JRSUIControlSetAlignmentHorizontal"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetAlignmentHorizontal.Value, Native.Library, "JRSUIControlSetAlignmentHorizontal"), arg_control, arg_value, "JRSUIControlSetAlignmentHorizontal");
     private static class Cache_JRSUIControlSetSegmentPosition { internal static nint Value; }
     public static void JRSUIControlSetSegmentPosition(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetSegmentPosition.Value, Native.Library, "JRSUIControlSetSegmentPosition"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetSegmentPosition.Value, Native.Library, "JRSUIControlSetSegmentPosition"), arg_control, arg_value, "JRSUIControlSetSegmentPosition");
     private static class Cache_JRSUIControlSetScrollBarPart { internal static nint Value; }
     public static void JRSUIControlSetScrollBarPart(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetScrollBarPart.Value, Native.Library, "JRSUIControlSetScrollBarPart"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetScrollBarPart.Value, Native.Library, "JRSUIControlSetScrollBarPart"), arg_control, arg_value, "JRSUIControlSetScrollBarPart");
     private static class Cache_JRSUIControlSetVariant { internal static nint Value; }
     public static void JRSUIControlSetVariant(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetVariant.Value, Native.Library, "JRSUIControlSetVariant"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetVariant.Value, Native.Library, "JRSUIControlSetVariant"), arg_control, arg_value, "JRSUIControlSetVariant");
     private static class Cache_JRSUIControlSetWindowType { internal static nint Value; }
     public static void JRSUIControlSetWindowType(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetWindowType.Value, Native.Library, "JRSUIControlSetWindowType"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetWindowType.Value, Native.Library, "JRSUIControlSetWindowType"), arg_control, arg_value, "JRSUIControlSetWindowType");
     private static class Cache_JRSUIControlSetPresentationState { internal static nint Value; }
     public static void JRSUIControlSetPresentationState(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetPresentationState.Value, Native.Library, "JRSUIControlSetPresentationState"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetPresentationState.Value, Native.Library, "JRSUIControlSetPresentationState"), arg_control, arg_value, "JRSUIControlSetPresentationState");
     private static class Cache_JRSUIControlSetUserInterfaceLayoutDirection { internal static nint Value; }
     public static void JRSUIControlSetUserInterfaceLayoutDirection(void* arg_control, long arg_value) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetUserInterfaceLayoutDirection.Value, Native.Library, "JRSUIControlSetUserInterfaceLayoutDirection"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetUserInterfaceLayoutDirection.Value, Native.Library, "JRSUIControlSetUserInterfaceLayoutDirection"), arg_control, arg_value, "JRSUIControlSetUserInterfaceLayoutDirection");
     private static class Cache_JRSUIControlSetShowArrows { internal static nint Value; }
     public static void JRSUIControlSetShowArrows(void* arg_control, byte arg_value) =>
-        ((delegate* unmanaged<void*, byte, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetShowArrows.Value, Native.Library, "JRSUIControlSetShowArrows"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_byte_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetShowArrows.Value, Native.Library, "JRSUIControlSetShowArrows"), arg_control, arg_value, "JRSUIControlSetShowArrows");
     private static class Cache_JRSUIControlSetAnimating { internal static nint Value; }
     public static void JRSUIControlSetAnimating(void* arg_control, byte arg_value) =>
-        ((delegate* unmanaged<void*, byte, void>) ObjCRuntime.Export(ref Cache_JRSUIControlSetAnimating.Value, Native.Library, "JRSUIControlSetAnimating"))(arg_control, arg_value);
+        PommeFrameworksDispatch.call_ptr_byte_void(ObjCRuntime.Export(ref Cache_JRSUIControlSetAnimating.Value, Native.Library, "JRSUIControlSetAnimating"), arg_control, arg_value, "JRSUIControlSetAnimating");
     private static class Cache_JRSUIControlGetHitPart { internal static nint Value; }
     public static long JRSUIControlGetHitPart(void* arg_renderer, void* arg_control, CoreFoundation.CGRect arg_bounds, CoreFoundation.CGPoint arg_point) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGRect, CoreFoundation.CGPoint, long>) ObjCRuntime.Export(ref Cache_JRSUIControlGetHitPart.Value, Native.Library, "JRSUIControlGetHitPart"))(arg_renderer, arg_control, arg_bounds, arg_point);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreFoundation_CGRect_CoreFoundation_CGPoint_long(ObjCRuntime.Export(ref Cache_JRSUIControlGetHitPart.Value, Native.Library, "JRSUIControlGetHitPart"), arg_renderer, arg_control, arg_bounds, arg_point, "JRSUIControlGetHitPart");
     private static class Cache_JRSUIControlShouldScrollToClick { internal static nint Value; }
     public static byte JRSUIControlShouldScrollToClick() =>
-        ((delegate* unmanaged<byte>) ObjCRuntime.Export(ref Cache_JRSUIControlShouldScrollToClick.Value, Native.Library, "JRSUIControlShouldScrollToClick"))();
+        PommeFrameworksDispatch.call_byte(ObjCRuntime.Export(ref Cache_JRSUIControlShouldScrollToClick.Value, Native.Library, "JRSUIControlShouldScrollToClick"), "JRSUIControlShouldScrollToClick");
     private static class Cache_JRSUIControlGetScrollBarPartBounds { internal static nint Value; }
     public static CoreFoundation.CGRect JRSUIControlGetScrollBarPartBounds(void* arg_control, CoreFoundation.CGRect arg_frame, long arg_part) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, long, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_JRSUIControlGetScrollBarPartBounds.Value, Native.Library, "JRSUIControlGetScrollBarPartBounds"))(arg_control, arg_frame, arg_part);
+        PommeFrameworksDispatch.call_ptr_CoreFoundation_CGRect_long_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_JRSUIControlGetScrollBarPartBounds.Value, Native.Library, "JRSUIControlGetScrollBarPartBounds"), arg_control, arg_frame, arg_part, "JRSUIControlGetScrollBarPartBounds");
     private static class Cache_JRSUIControlGetScrollBarOffsetFor { internal static nint Value; }
     public static double JRSUIControlGetScrollBarOffsetFor(void* arg_control, CoreFoundation.CGRect arg_frame, double arg_offset, double arg_visibleAmount, double arg_extent) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect, double, double, double, double>) ObjCRuntime.Export(ref Cache_JRSUIControlGetScrollBarOffsetFor.Value, Native.Library, "JRSUIControlGetScrollBarOffsetFor"))(arg_control, arg_frame, arg_offset, arg_visibleAmount, arg_extent);
+        PommeFrameworksDispatch.call_ptr_CoreFoundation_CGRect_double_double_double_double(ObjCRuntime.Export(ref Cache_JRSUIControlGetScrollBarOffsetFor.Value, Native.Library, "JRSUIControlGetScrollBarOffsetFor"), arg_control, arg_frame, arg_offset, arg_visibleAmount, arg_extent, "JRSUIControlGetScrollBarOffsetFor");
     private static class Cache_JRSMenuDidReuseItemNotification { internal static nint Value; }
     public static Foundation.NSString JRSMenuDidReuseItemNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_JRSMenuDidReuseItemNotification.Value, Native.Library, "JRSMenuDidReuseItemNotification");
 }

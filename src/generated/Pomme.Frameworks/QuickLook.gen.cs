@@ -26,124 +26,124 @@ public static unsafe partial class QuickLook
     }
     private static class Cache_QLThumbnailRequestGetTypeID { internal static nint Value; }
     public static ulong QLThumbnailRequestGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestGetTypeID.Value, Native.Library, "QLThumbnailRequestGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_QLThumbnailRequestGetTypeID.Value, Native.Library, "QLThumbnailRequestGetTypeID"), "QLThumbnailRequestGetTypeID");
     private static class Cache_QLThumbnailRequestCopyURL { internal static nint Value; }
     public static void* QLThumbnailRequestCopyURL(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestCopyURL.Value, Native.Library, "QLThumbnailRequestCopyURL"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailRequestCopyURL.Value, Native.Library, "QLThumbnailRequestCopyURL"), arg_thumbnail, "QLThumbnailRequestCopyURL");
     private static class Cache_QLThumbnailRequestCopyOptions { internal static nint Value; }
     public static void* QLThumbnailRequestCopyOptions(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestCopyOptions.Value, Native.Library, "QLThumbnailRequestCopyOptions"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailRequestCopyOptions.Value, Native.Library, "QLThumbnailRequestCopyOptions"), arg_thumbnail, "QLThumbnailRequestCopyOptions");
     private static class Cache_QLThumbnailRequestCopyContentUTI { internal static nint Value; }
     public static void* QLThumbnailRequestCopyContentUTI(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestCopyContentUTI.Value, Native.Library, "QLThumbnailRequestCopyContentUTI"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailRequestCopyContentUTI.Value, Native.Library, "QLThumbnailRequestCopyContentUTI"), arg_thumbnail, "QLThumbnailRequestCopyContentUTI");
     private static class Cache_QLThumbnailRequestGetMaximumSize { internal static nint Value; }
     public static CoreFoundation.CGSize QLThumbnailRequestGetMaximumSize(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestGetMaximumSize.Value, Native.Library, "QLThumbnailRequestGetMaximumSize"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_QLThumbnailRequestGetMaximumSize.Value, Native.Library, "QLThumbnailRequestGetMaximumSize"), arg_thumbnail, "QLThumbnailRequestGetMaximumSize");
     private static class Cache_QLThumbnailRequestGetGeneratorBundle { internal static nint Value; }
     public static void* QLThumbnailRequestGetGeneratorBundle(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestGetGeneratorBundle.Value, Native.Library, "QLThumbnailRequestGetGeneratorBundle"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailRequestGetGeneratorBundle.Value, Native.Library, "QLThumbnailRequestGetGeneratorBundle"), arg_thumbnail, "QLThumbnailRequestGetGeneratorBundle");
     private static class Cache_QLThumbnailRequestSetDocumentObject { internal static nint Value; }
     public static void QLThumbnailRequestSetDocumentObject(void* arg_thumbnail, void* arg_object, CoreFoundation.CFArrayCallBacks* arg_callbacks) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFArrayCallBacks*, void>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetDocumentObject.Value, Native.Library, "QLThumbnailRequestSetDocumentObject"))(arg_thumbnail, arg_object, arg_callbacks);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetDocumentObject.Value, Native.Library, "QLThumbnailRequestSetDocumentObject"), arg_thumbnail, arg_object, arg_callbacks, "QLThumbnailRequestSetDocumentObject");
     private static class Cache_QLThumbnailRequestGetDocumentObject { internal static nint Value; }
     public static void* QLThumbnailRequestGetDocumentObject(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestGetDocumentObject.Value, Native.Library, "QLThumbnailRequestGetDocumentObject"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailRequestGetDocumentObject.Value, Native.Library, "QLThumbnailRequestGetDocumentObject"), arg_thumbnail, "QLThumbnailRequestGetDocumentObject");
     private static class Cache_QLThumbnailRequestSetImage { internal static nint Value; }
     public static void QLThumbnailRequestSetImage(void* arg_thumbnail, void* arg_image, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetImage.Value, Native.Library, "QLThumbnailRequestSetImage"))(arg_thumbnail, arg_image, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetImage.Value, Native.Library, "QLThumbnailRequestSetImage"), arg_thumbnail, arg_image, arg_properties, "QLThumbnailRequestSetImage");
     private static class Cache_QLThumbnailRequestSetImageWithData { internal static nint Value; }
     public static void QLThumbnailRequestSetImageWithData(void* arg_thumbnail, void* arg_data, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetImageWithData.Value, Native.Library, "QLThumbnailRequestSetImageWithData"))(arg_thumbnail, arg_data, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetImageWithData.Value, Native.Library, "QLThumbnailRequestSetImageWithData"), arg_thumbnail, arg_data, arg_properties, "QLThumbnailRequestSetImageWithData");
     private static class Cache_QLThumbnailRequestCreateContext { internal static nint Value; }
     public static void* QLThumbnailRequestCreateContext(void* arg_thumbnail, CoreFoundation.CGSize arg_size, byte arg_isBitmap, void* arg_properties) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize, byte, void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestCreateContext.Value, Native.Library, "QLThumbnailRequestCreateContext"))(arg_thumbnail, arg_size, arg_isBitmap, arg_properties);
+        PommeFrameworksDispatch.call_ptr_CoreFoundation_CGSize_byte_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailRequestCreateContext.Value, Native.Library, "QLThumbnailRequestCreateContext"), arg_thumbnail, arg_size, arg_isBitmap, arg_properties, "QLThumbnailRequestCreateContext");
     private static class Cache_QLThumbnailRequestFlushContext { internal static nint Value; }
     public static void QLThumbnailRequestFlushContext(void* arg_thumbnail, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestFlushContext.Value, Native.Library, "QLThumbnailRequestFlushContext"))(arg_thumbnail, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLThumbnailRequestFlushContext.Value, Native.Library, "QLThumbnailRequestFlushContext"), arg_thumbnail, arg_context, "QLThumbnailRequestFlushContext");
     private static class Cache_QLThumbnailRequestSetImageAtURL { internal static nint Value; }
     public static void QLThumbnailRequestSetImageAtURL(void* arg_thumbnail, void* arg_url, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetImageAtURL.Value, Native.Library, "QLThumbnailRequestSetImageAtURL"))(arg_thumbnail, arg_url, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetImageAtURL.Value, Native.Library, "QLThumbnailRequestSetImageAtURL"), arg_thumbnail, arg_url, arg_properties, "QLThumbnailRequestSetImageAtURL");
     private static class Cache_QLThumbnailRequestSetThumbnailWithDataRepresentation { internal static nint Value; }
     public static void QLThumbnailRequestSetThumbnailWithDataRepresentation(void* arg_thumbnail, void* arg_data, void* arg_contentTypeUTI, void* arg_previewProperties, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetThumbnailWithDataRepresentation.Value, Native.Library, "QLThumbnailRequestSetThumbnailWithDataRepresentation"))(arg_thumbnail, arg_data, arg_contentTypeUTI, arg_previewProperties, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetThumbnailWithDataRepresentation.Value, Native.Library, "QLThumbnailRequestSetThumbnailWithDataRepresentation"), arg_thumbnail, arg_data, arg_contentTypeUTI, arg_previewProperties, arg_properties, "QLThumbnailRequestSetThumbnailWithDataRepresentation");
     private static class Cache_QLThumbnailRequestSetThumbnailWithURLRepresentation { internal static nint Value; }
     public static void QLThumbnailRequestSetThumbnailWithURLRepresentation(void* arg_thumbnail, void* arg_url, void* arg_contentTypeUTI, void* arg_previewProperties, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetThumbnailWithURLRepresentation.Value, Native.Library, "QLThumbnailRequestSetThumbnailWithURLRepresentation"))(arg_thumbnail, arg_url, arg_contentTypeUTI, arg_previewProperties, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLThumbnailRequestSetThumbnailWithURLRepresentation.Value, Native.Library, "QLThumbnailRequestSetThumbnailWithURLRepresentation"), arg_thumbnail, arg_url, arg_contentTypeUTI, arg_previewProperties, arg_properties, "QLThumbnailRequestSetThumbnailWithURLRepresentation");
     private static class Cache_QLThumbnailRequestIsCancelled { internal static nint Value; }
     public static byte QLThumbnailRequestIsCancelled(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_QLThumbnailRequestIsCancelled.Value, Native.Library, "QLThumbnailRequestIsCancelled"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_QLThumbnailRequestIsCancelled.Value, Native.Library, "QLThumbnailRequestIsCancelled"), arg_thumbnail, "QLThumbnailRequestIsCancelled");
     private static class Cache_QLPreviewRequestGetTypeID { internal static nint Value; }
     public static ulong QLPreviewRequestGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_QLPreviewRequestGetTypeID.Value, Native.Library, "QLPreviewRequestGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_QLPreviewRequestGetTypeID.Value, Native.Library, "QLPreviewRequestGetTypeID"), "QLPreviewRequestGetTypeID");
     private static class Cache_QLPreviewRequestCopyURL { internal static nint Value; }
     public static void* QLPreviewRequestCopyURL(void* arg_preview) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLPreviewRequestCopyURL.Value, Native.Library, "QLPreviewRequestCopyURL"))(arg_preview);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLPreviewRequestCopyURL.Value, Native.Library, "QLPreviewRequestCopyURL"), arg_preview, "QLPreviewRequestCopyURL");
     private static class Cache_QLPreviewRequestCopyOptions { internal static nint Value; }
     public static void* QLPreviewRequestCopyOptions(void* arg_preview) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLPreviewRequestCopyOptions.Value, Native.Library, "QLPreviewRequestCopyOptions"))(arg_preview);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLPreviewRequestCopyOptions.Value, Native.Library, "QLPreviewRequestCopyOptions"), arg_preview, "QLPreviewRequestCopyOptions");
     private static class Cache_QLPreviewRequestCopyContentUTI { internal static nint Value; }
     public static void* QLPreviewRequestCopyContentUTI(void* arg_preview) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLPreviewRequestCopyContentUTI.Value, Native.Library, "QLPreviewRequestCopyContentUTI"))(arg_preview);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLPreviewRequestCopyContentUTI.Value, Native.Library, "QLPreviewRequestCopyContentUTI"), arg_preview, "QLPreviewRequestCopyContentUTI");
     private static class Cache_QLPreviewRequestGetGeneratorBundle { internal static nint Value; }
     public static void* QLPreviewRequestGetGeneratorBundle(void* arg_preview) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLPreviewRequestGetGeneratorBundle.Value, Native.Library, "QLPreviewRequestGetGeneratorBundle"))(arg_preview);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLPreviewRequestGetGeneratorBundle.Value, Native.Library, "QLPreviewRequestGetGeneratorBundle"), arg_preview, "QLPreviewRequestGetGeneratorBundle");
     private static class Cache_QLPreviewRequestSetDocumentObject { internal static nint Value; }
     public static void QLPreviewRequestSetDocumentObject(void* arg_preview, void* arg_object, CoreFoundation.CFArrayCallBacks* arg_callbacks) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFArrayCallBacks*, void>) ObjCRuntime.Export(ref Cache_QLPreviewRequestSetDocumentObject.Value, Native.Library, "QLPreviewRequestSetDocumentObject"))(arg_preview, arg_object, arg_callbacks);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLPreviewRequestSetDocumentObject.Value, Native.Library, "QLPreviewRequestSetDocumentObject"), arg_preview, arg_object, arg_callbacks, "QLPreviewRequestSetDocumentObject");
     private static class Cache_QLPreviewRequestGetDocumentObject { internal static nint Value; }
     public static void* QLPreviewRequestGetDocumentObject(void* arg_preview) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLPreviewRequestGetDocumentObject.Value, Native.Library, "QLPreviewRequestGetDocumentObject"))(arg_preview);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLPreviewRequestGetDocumentObject.Value, Native.Library, "QLPreviewRequestGetDocumentObject"), arg_preview, "QLPreviewRequestGetDocumentObject");
     private static class Cache_QLPreviewRequestIsCancelled { internal static nint Value; }
     public static byte QLPreviewRequestIsCancelled(void* arg_preview) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_QLPreviewRequestIsCancelled.Value, Native.Library, "QLPreviewRequestIsCancelled"))(arg_preview);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_QLPreviewRequestIsCancelled.Value, Native.Library, "QLPreviewRequestIsCancelled"), arg_preview, "QLPreviewRequestIsCancelled");
     private static class Cache_QLPreviewRequestSetDataRepresentation { internal static nint Value; }
     public static void QLPreviewRequestSetDataRepresentation(void* arg_preview, void* arg_data, void* arg_contentTypeUTI, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_QLPreviewRequestSetDataRepresentation.Value, Native.Library, "QLPreviewRequestSetDataRepresentation"))(arg_preview, arg_data, arg_contentTypeUTI, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLPreviewRequestSetDataRepresentation.Value, Native.Library, "QLPreviewRequestSetDataRepresentation"), arg_preview, arg_data, arg_contentTypeUTI, arg_properties, "QLPreviewRequestSetDataRepresentation");
     private static class Cache_QLPreviewRequestSetURLRepresentation { internal static nint Value; }
     public static void QLPreviewRequestSetURLRepresentation(void* arg_preview, void* arg_url, void* arg_contentTypeUTI, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_QLPreviewRequestSetURLRepresentation.Value, Native.Library, "QLPreviewRequestSetURLRepresentation"))(arg_preview, arg_url, arg_contentTypeUTI, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLPreviewRequestSetURLRepresentation.Value, Native.Library, "QLPreviewRequestSetURLRepresentation"), arg_preview, arg_url, arg_contentTypeUTI, arg_properties, "QLPreviewRequestSetURLRepresentation");
     private static class Cache_QLPreviewRequestCreateContext { internal static nint Value; }
     public static void* QLPreviewRequestCreateContext(void* arg_preview, CoreFoundation.CGSize arg_size, byte arg_isBitmap, void* arg_properties) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize, byte, void*, void*>) ObjCRuntime.Export(ref Cache_QLPreviewRequestCreateContext.Value, Native.Library, "QLPreviewRequestCreateContext"))(arg_preview, arg_size, arg_isBitmap, arg_properties);
+        PommeFrameworksDispatch.call_ptr_CoreFoundation_CGSize_byte_ptr_ptr(ObjCRuntime.Export(ref Cache_QLPreviewRequestCreateContext.Value, Native.Library, "QLPreviewRequestCreateContext"), arg_preview, arg_size, arg_isBitmap, arg_properties, "QLPreviewRequestCreateContext");
     private static class Cache_QLPreviewRequestCreatePDFContext { internal static nint Value; }
     public static void* QLPreviewRequestCreatePDFContext(void* arg_preview, CoreFoundation.CGRect* arg_mediaBox, void* arg_auxiliaryInfo, void* arg_properties) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_QLPreviewRequestCreatePDFContext.Value, Native.Library, "QLPreviewRequestCreatePDFContext"))(arg_preview, arg_mediaBox, arg_auxiliaryInfo, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_QLPreviewRequestCreatePDFContext.Value, Native.Library, "QLPreviewRequestCreatePDFContext"), arg_preview, arg_mediaBox, arg_auxiliaryInfo, arg_properties, "QLPreviewRequestCreatePDFContext");
     private static class Cache_QLPreviewRequestFlushContext { internal static nint Value; }
     public static void QLPreviewRequestFlushContext(void* arg_preview, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_QLPreviewRequestFlushContext.Value, Native.Library, "QLPreviewRequestFlushContext"))(arg_preview, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_QLPreviewRequestFlushContext.Value, Native.Library, "QLPreviewRequestFlushContext"), arg_preview, arg_context, "QLPreviewRequestFlushContext");
     private static class Cache_QLThumbnailImageCreate { internal static nint Value; }
     public static void* QLThumbnailImageCreate(void* arg_allocator, void* arg_url, CoreFoundation.CGSize arg_maxThumbnailSize, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGSize, void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailImageCreate.Value, Native.Library, "QLThumbnailImageCreate"))(arg_allocator, arg_url, arg_maxThumbnailSize, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreFoundation_CGSize_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailImageCreate.Value, Native.Library, "QLThumbnailImageCreate"), arg_allocator, arg_url, arg_maxThumbnailSize, arg_options, "QLThumbnailImageCreate");
     private static class Cache_QLThumbnailGetTypeID { internal static nint Value; }
     public static ulong QLThumbnailGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_QLThumbnailGetTypeID.Value, Native.Library, "QLThumbnailGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_QLThumbnailGetTypeID.Value, Native.Library, "QLThumbnailGetTypeID"), "QLThumbnailGetTypeID");
     private static class Cache_QLThumbnailCreate { internal static nint Value; }
     public static void* QLThumbnailCreate(void* arg_allocator, void* arg_url, CoreFoundation.CGSize arg_maxThumbnailSize, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGSize, void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailCreate.Value, Native.Library, "QLThumbnailCreate"))(arg_allocator, arg_url, arg_maxThumbnailSize, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreFoundation_CGSize_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailCreate.Value, Native.Library, "QLThumbnailCreate"), arg_allocator, arg_url, arg_maxThumbnailSize, arg_options, "QLThumbnailCreate");
     private static class Cache_QLThumbnailCopyDocumentURL { internal static nint Value; }
     public static void* QLThumbnailCopyDocumentURL(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailCopyDocumentURL.Value, Native.Library, "QLThumbnailCopyDocumentURL"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailCopyDocumentURL.Value, Native.Library, "QLThumbnailCopyDocumentURL"), arg_thumbnail, "QLThumbnailCopyDocumentURL");
     private static class Cache_QLThumbnailGetMaximumSize { internal static nint Value; }
     public static CoreFoundation.CGSize QLThumbnailGetMaximumSize(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_QLThumbnailGetMaximumSize.Value, Native.Library, "QLThumbnailGetMaximumSize"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_QLThumbnailGetMaximumSize.Value, Native.Library, "QLThumbnailGetMaximumSize"), arg_thumbnail, "QLThumbnailGetMaximumSize");
     private static class Cache_QLThumbnailCopyOptions { internal static nint Value; }
     public static void* QLThumbnailCopyOptions(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailCopyOptions.Value, Native.Library, "QLThumbnailCopyOptions"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailCopyOptions.Value, Native.Library, "QLThumbnailCopyOptions"), arg_thumbnail, "QLThumbnailCopyOptions");
     private static class Cache_QLThumbnailDispatchAsync { internal static nint Value; }
     public static void QLThumbnailDispatchAsync(void* arg_thumbnail, ObjCRuntime.NSObject arg_queue, nint arg_completion) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_QLThumbnailDispatchAsync.Value, Native.Library, "QLThumbnailDispatchAsync"))(arg_thumbnail, arg_queue, arg_completion);
+        PommeFrameworksDispatch.call_ptr_nint_nint_void(ObjCRuntime.Export(ref Cache_QLThumbnailDispatchAsync.Value, Native.Library, "QLThumbnailDispatchAsync"), arg_thumbnail, arg_queue.Handle, arg_completion, "QLThumbnailDispatchAsync");
     private static class Cache_QLThumbnailCopyImage { internal static nint Value; }
     public static void* QLThumbnailCopyImage(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_QLThumbnailCopyImage.Value, Native.Library, "QLThumbnailCopyImage"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_QLThumbnailCopyImage.Value, Native.Library, "QLThumbnailCopyImage"), arg_thumbnail, "QLThumbnailCopyImage");
     private static class Cache_QLThumbnailGetContentRect { internal static nint Value; }
     public static CoreFoundation.CGRect QLThumbnailGetContentRect(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_QLThumbnailGetContentRect.Value, Native.Library, "QLThumbnailGetContentRect"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_QLThumbnailGetContentRect.Value, Native.Library, "QLThumbnailGetContentRect"), arg_thumbnail, "QLThumbnailGetContentRect");
     private static class Cache_QLThumbnailCancel { internal static nint Value; }
     public static void QLThumbnailCancel(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_QLThumbnailCancel.Value, Native.Library, "QLThumbnailCancel"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_QLThumbnailCancel.Value, Native.Library, "QLThumbnailCancel"), arg_thumbnail, "QLThumbnailCancel");
     private static class Cache_QLThumbnailIsCancelled { internal static nint Value; }
     public static byte QLThumbnailIsCancelled(void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_QLThumbnailIsCancelled.Value, Native.Library, "QLThumbnailIsCancelled"))(arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_QLThumbnailIsCancelled.Value, Native.Library, "QLThumbnailIsCancelled"), arg_thumbnail, "QLThumbnailIsCancelled");
     private static class Cache_kQLThumbnailPropertyExtensionKey { internal static nint Value; }
     public static void* kQLThumbnailPropertyExtensionKey => *(void**)ObjCRuntime.Export(ref Cache_kQLThumbnailPropertyExtensionKey.Value, Native.Library, "kQLThumbnailPropertyExtensionKey");
     private static class Cache_kQLThumbnailPropertyBadgeImageKey { internal static nint Value; }

@@ -15,49 +15,49 @@ public static unsafe partial class Cinematic
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CheckIfCinematicCompletionHandler { internal static nint Value; }
         public static void CheckIfCinematicCompletionHandler(AVFoundation.AVAsset arg_asset, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckIfCinematicCompletionHandler.Value, Native.Library, "checkIfCinematic:completionHandler:"u8), arg_asset, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckIfCinematicCompletionHandler.Value, Native.Library, "checkIfCinematic:completionHandler:"u8), arg_asset.Handle, arg_completionHandler);
         private static class Cache_LoadFromAssetCompletionHandler { internal static nint Value; }
         public static void LoadFromAssetCompletionHandler(AVFoundation.AVAsset arg_asset, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetCompletionHandler.Value, Native.Library, "loadFromAsset:completionHandler:"u8), arg_asset, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetCompletionHandler.Value, Native.Library, "loadFromAsset:completionHandler:"u8), arg_asset.Handle, arg_completionHandler);
         private static class Cache_Asset { internal static nint Value; }
         public AVFoundation.AVAsset Asset() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Asset.Value, Native.Library, "asset"u8));
+            new AVFoundation.AVAsset(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Asset.Value, Native.Library, "asset"u8)));
         private static class Cache_AllCinematicTracks { internal static nint Value; }
         public Foundation.NSArray AllCinematicTracks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllCinematicTracks.Value, Native.Library, "allCinematicTracks"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllCinematicTracks.Value, Native.Library, "allCinematicTracks"u8)));
         private static class Cache_CinematicVideoTrack { internal static nint Value; }
         public AVFoundation.AVAssetTrack CinematicVideoTrack() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CinematicVideoTrack.Value, Native.Library, "cinematicVideoTrack"u8));
+            new AVFoundation.AVAssetTrack(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CinematicVideoTrack.Value, Native.Library, "cinematicVideoTrack"u8)));
         private static class Cache_CinematicDisparityTrack { internal static nint Value; }
         public AVFoundation.AVAssetTrack CinematicDisparityTrack() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CinematicDisparityTrack.Value, Native.Library, "cinematicDisparityTrack"u8));
+            new AVFoundation.AVAssetTrack(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CinematicDisparityTrack.Value, Native.Library, "cinematicDisparityTrack"u8)));
         private static class Cache_CinematicMetadataTrack { internal static nint Value; }
         public AVFoundation.AVAssetTrack CinematicMetadataTrack() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CinematicMetadataTrack.Value, Native.Library, "cinematicMetadataTrack"u8));
+            new AVFoundation.AVAssetTrack(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CinematicMetadataTrack.Value, Native.Library, "cinematicMetadataTrack"u8)));
         private static class Cache_TimeRange { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRange() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRange.Value, Native.Library, "timeRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange(Handle, ObjCRuntime.Selector(ref Cache_TimeRange.Value, Native.Library, "timeRange"u8));
         private static class Cache_NaturalSize { internal static nint Value; }
         public CoreFoundation.CGSize NaturalSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NaturalSize.Value, Native.Library, "naturalSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_NaturalSize.Value, Native.Library, "naturalSize"u8));
         private static class Cache_PreferredSize { internal static nint Value; }
         public CoreFoundation.CGSize PreferredSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredSize.Value, Native.Library, "preferredSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_PreferredSize.Value, Native.Library, "preferredSize"u8));
         private static class Cache_PreferredTransform { internal static nint Value; }
         public CoreFoundation.CGAffineTransform PreferredTransform() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGAffineTransform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredTransform.Value, Native.Library, "preferredTransform"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGAffineTransform(Handle, ObjCRuntime.Selector(ref Cache_PreferredTransform.Value, Native.Library, "preferredTransform"u8));
         private static class Cache_FrameTimingTrack { internal static nint Value; }
         public AVFoundation.AVAssetTrack FrameTimingTrack() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameTimingTrack.Value, Native.Library, "frameTimingTrack"u8));
+            new AVFoundation.AVAssetTrack(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameTimingTrack.Value, Native.Library, "frameTimingTrack"u8)));
         private static class Cache_VideoCompositionTracks { internal static nint Value; }
         public Foundation.NSArray VideoCompositionTracks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionTracks.Value, Native.Library, "videoCompositionTracks"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionTracks.Value, Native.Library, "videoCompositionTracks"u8)));
         private static class Cache_VideoCompositionTrackIDs { internal static nint Value; }
         public Foundation.NSArray VideoCompositionTrackIDs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionTrackIDs.Value, Native.Library, "videoCompositionTrackIDs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionTrackIDs.Value, Native.Library, "videoCompositionTrackIDs"u8)));
         private static class Cache_SampleDataTrackIDs { internal static nint Value; }
         public Foundation.NSArray SampleDataTrackIDs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleDataTrackIDs.Value, Native.Library, "sampleDataTrackIDs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SampleDataTrackIDs.Value, Native.Library, "sampleDataTrackIDs"u8)));
     }
     public readonly partial struct CNCompositionInfo(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -68,7 +68,7 @@ public static unsafe partial class Cinematic
         public Cinematic.CNAssetInfo AsCNAssetInfo => new(Handle);
         private static class Cache_InsertTimeRangeOfCinematicAssetInfoAtTimeError { internal static nint Value; }
         public bool InsertTimeRangeOfCinematicAssetInfoAtTimeError(CoreMedia.CMTimeRange arg_timeRange, Cinematic.CNAssetInfo arg_assetInfo, CoreMedia.CMTime arg_startTime, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, Cinematic.CNAssetInfo, CoreMedia.CMTime, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertTimeRangeOfCinematicAssetInfoAtTimeError.Value, Native.Library, "insertTimeRange:ofCinematicAssetInfo:atTime:error:"u8), arg_timeRange, arg_assetInfo, arg_startTime, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange_nint_CoreMedia_CMTime_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_InsertTimeRangeOfCinematicAssetInfoAtTimeError.Value, Native.Library, "insertTimeRange:ofCinematicAssetInfo:atTime:error:"u8), arg_timeRange, arg_assetInfo.Handle, arg_startTime, arg_outError);
     }
     public readonly partial struct CNAssetSpatialAudioInfo(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -79,34 +79,34 @@ public static unsafe partial class Cinematic
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CheckIfContainsSpatialAudioCompletionHandler { internal static nint Value; }
         public static void CheckIfContainsSpatialAudioCompletionHandler(AVFoundation.AVAsset arg_asset, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckIfContainsSpatialAudioCompletionHandler.Value, Native.Library, "checkIfContainsSpatialAudio:completionHandler:"u8), arg_asset, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckIfContainsSpatialAudioCompletionHandler.Value, Native.Library, "checkIfContainsSpatialAudio:completionHandler:"u8), arg_asset.Handle, arg_completionHandler);
         private static class Cache_LoadFromAssetCompletionHandler { internal static nint Value; }
         public static void LoadFromAssetCompletionHandler(AVFoundation.AVAsset arg_asset, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetCompletionHandler.Value, Native.Library, "loadFromAsset:completionHandler:"u8), arg_asset, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetCompletionHandler.Value, Native.Library, "loadFromAsset:completionHandler:"u8), arg_asset.Handle, arg_completionHandler);
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_DefaultSpatialAudioTrack { internal static nint Value; }
         public AVFoundation.AVAssetTrack DefaultSpatialAudioTrack() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultSpatialAudioTrack.Value, Native.Library, "defaultSpatialAudioTrack"u8));
+            new AVFoundation.AVAssetTrack(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DefaultSpatialAudioTrack.Value, Native.Library, "defaultSpatialAudioTrack"u8)));
         private static class Cache_DefaultEffectIntensity { internal static nint Value; }
         public float DefaultEffectIntensity() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultEffectIntensity.Value, Native.Library, "defaultEffectIntensity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_DefaultEffectIntensity.Value, Native.Library, "defaultEffectIntensity"u8));
         private static class Cache_DefaultRenderingStyle { internal static nint Value; }
         public Cinematic.CNSpatialAudioRenderingStyle DefaultRenderingStyle() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNSpatialAudioRenderingStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultRenderingStyle.Value, Native.Library, "defaultRenderingStyle"u8));
+            (Cinematic.CNSpatialAudioRenderingStyle)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DefaultRenderingStyle.Value, Native.Library, "defaultRenderingStyle"u8));
         private static class Cache_SpatialAudioMixMetadata { internal static nint Value; }
         public Foundation.NSData SpatialAudioMixMetadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpatialAudioMixMetadata.Value, Native.Library, "spatialAudioMixMetadata"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpatialAudioMixMetadata.Value, Native.Library, "spatialAudioMixMetadata"u8)));
         private static class Cache_AudioMixWithEffectIntensityRenderingStyle { internal static nint Value; }
         public AVFoundation.AVAudioMix AudioMixWithEffectIntensityRenderingStyle(float arg_effectIntensity, Cinematic.CNSpatialAudioRenderingStyle arg_renderingStyle) =>
-            ((delegate* unmanaged<nint, nint, float, Cinematic.CNSpatialAudioRenderingStyle, AVFoundation.AVAudioMix>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioMixWithEffectIntensityRenderingStyle.Value, Native.Library, "audioMixWithEffectIntensity:renderingStyle:"u8), arg_effectIntensity, arg_renderingStyle);
+            new AVFoundation.AVAudioMix(PommeFrameworksDispatch.msg_nint_nint_float_long_nint(Handle, ObjCRuntime.Selector(ref Cache_AudioMixWithEffectIntensityRenderingStyle.Value, Native.Library, "audioMixWithEffectIntensity:renderingStyle:"u8), arg_effectIntensity, (long)arg_renderingStyle));
         private static class Cache_AssetReaderOutputSettingsForContentType { internal static nint Value; }
         public Foundation.NSDictionary AssetReaderOutputSettingsForContentType(Cinematic.CNSpatialAudioContentType arg_contentType) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNSpatialAudioContentType, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetReaderOutputSettingsForContentType.Value, Native.Library, "assetReaderOutputSettingsForContentType:"u8), arg_contentType);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_AssetReaderOutputSettingsForContentType.Value, Native.Library, "assetReaderOutputSettingsForContentType:"u8), (long)arg_contentType));
         private static class Cache_AssetWriterInputSettingsForContentType { internal static nint Value; }
         public Foundation.NSDictionary AssetWriterInputSettingsForContentType(Cinematic.CNSpatialAudioContentType arg_contentType) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNSpatialAudioContentType, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputSettingsForContentType.Value, Native.Library, "assetWriterInputSettingsForContentType:"u8), arg_contentType);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputSettingsForContentType.Value, Native.Library, "assetWriterInputSettingsForContentType:"u8), (long)arg_contentType));
     }
     public readonly partial struct CNRenderingSessionAttributes(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -117,10 +117,10 @@ public static unsafe partial class Cinematic
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadFromAssetCompletionHandler { internal static nint Value; }
         public static void LoadFromAssetCompletionHandler(AVFoundation.AVAsset arg_asset, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetCompletionHandler.Value, Native.Library, "loadFromAsset:completionHandler:"u8), arg_asset, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetCompletionHandler.Value, Native.Library, "loadFromAsset:completionHandler:"u8), arg_asset.Handle, arg_completionHandler);
         private static class Cache_RenderingVersion { internal static nint Value; }
         public nint RenderingVersion() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderingVersion.Value, Native.Library, "renderingVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RenderingVersion.Value, Native.Library, "renderingVersion"u8));
     }
     public readonly partial struct CNRenderingSessionFrameAttributes(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -133,22 +133,22 @@ public static unsafe partial class Cinematic
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_InitWithSampleBufferSessionAttributes { internal static nint Value; }
         public CNRenderingSessionFrameAttributes InitWithSampleBufferSessionAttributes(void* arg_sampleBuffer, Cinematic.CNRenderingSessionAttributes arg_sessionAttributes) =>
-            ((delegate* unmanaged<nint, nint, void*, Cinematic.CNRenderingSessionAttributes, CNRenderingSessionFrameAttributes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleBufferSessionAttributes.Value, Native.Library, "initWithSampleBuffer:sessionAttributes:"u8), arg_sampleBuffer, arg_sessionAttributes);
+            new CNRenderingSessionFrameAttributes(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleBufferSessionAttributes.Value, Native.Library, "initWithSampleBuffer:sessionAttributes:"u8), arg_sampleBuffer, arg_sessionAttributes.Handle));
         private static class Cache_InitWithTimedMetadataGroupSessionAttributes { internal static nint Value; }
         public CNRenderingSessionFrameAttributes InitWithTimedMetadataGroupSessionAttributes(AVFoundation.AVTimedMetadataGroup arg_metadataGroup, Cinematic.CNRenderingSessionAttributes arg_sessionAttributes) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVTimedMetadataGroup, Cinematic.CNRenderingSessionAttributes, CNRenderingSessionFrameAttributes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimedMetadataGroupSessionAttributes.Value, Native.Library, "initWithTimedMetadataGroup:sessionAttributes:"u8), arg_metadataGroup, arg_sessionAttributes);
+            new CNRenderingSessionFrameAttributes(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimedMetadataGroupSessionAttributes.Value, Native.Library, "initWithTimedMetadataGroup:sessionAttributes:"u8), arg_metadataGroup.Handle, arg_sessionAttributes.Handle));
         private static class Cache_FocusDisparity { internal static nint Value; }
         public float FocusDisparity() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FocusDisparity.Value, Native.Library, "focusDisparity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FocusDisparity.Value, Native.Library, "focusDisparity"u8));
         private static class Cache_SetFocusDisparity { internal static nint Value; }
         public void SetFocusDisparity(float arg_focusDisparity) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFocusDisparity.Value, Native.Library, "setFocusDisparity:"u8), arg_focusDisparity);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFocusDisparity.Value, Native.Library, "setFocusDisparity:"u8), arg_focusDisparity);
         private static class Cache_FNumber { internal static nint Value; }
         public float FNumber() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FNumber.Value, Native.Library, "fNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FNumber.Value, Native.Library, "fNumber"u8));
         private static class Cache_SetFNumber { internal static nint Value; }
         public void SetFNumber(float arg_fNumber) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFNumber.Value, Native.Library, "setFNumber:"u8), arg_fNumber);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFNumber.Value, Native.Library, "setFNumber:"u8), arg_fNumber);
     }
     public readonly partial struct CNRenderingSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -159,34 +159,34 @@ public static unsafe partial class Cinematic
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCommandQueueSessionAttributesPreferredTransformQuality { internal static nint Value; }
         public CNRenderingSession InitWithCommandQueueSessionAttributesPreferredTransformQuality(Metal.MTLCommandQueueProtocol arg_commandQueue, Cinematic.CNRenderingSessionAttributes arg_sessionAttributes, CoreFoundation.CGAffineTransform arg_preferredTransform, Cinematic.CNRenderingQuality arg_quality) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandQueueProtocol, Cinematic.CNRenderingSessionAttributes, CoreFoundation.CGAffineTransform, Cinematic.CNRenderingQuality, CNRenderingSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommandQueueSessionAttributesPreferredTransformQuality.Value, Native.Library, "initWithCommandQueue:sessionAttributes:preferredTransform:quality:"u8), arg_commandQueue, arg_sessionAttributes, arg_preferredTransform, arg_quality);
+            new CNRenderingSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGAffineTransform_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommandQueueSessionAttributesPreferredTransformQuality.Value, Native.Library, "initWithCommandQueue:sessionAttributes:preferredTransform:quality:"u8), arg_commandQueue.Handle, arg_sessionAttributes.Handle, arg_preferredTransform, (long)arg_quality));
         private static class Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationImage { internal static nint Value; }
         public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationImage(Metal.MTLCommandBufferProtocol arg_commandBuffer, Cinematic.CNRenderingSessionFrameAttributes arg_frameAttributes, void* arg_sourceImage, void* arg_sourceDisparity, void* arg_destinationImage) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Cinematic.CNRenderingSessionFrameAttributes, void*, void*, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationImage.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationImage:"u8), arg_commandBuffer, arg_frameAttributes, arg_sourceImage, arg_sourceDisparity, arg_destinationImage);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationImage.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationImage:"u8), arg_commandBuffer.Handle, arg_frameAttributes.Handle, arg_sourceImage, arg_sourceDisparity, arg_destinationImage);
         private static class Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationRGBA { internal static nint Value; }
         public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationRGBA(Metal.MTLCommandBufferProtocol arg_commandBuffer, Cinematic.CNRenderingSessionFrameAttributes arg_frameAttributes, void* arg_sourceImage, void* arg_sourceDisparity, Metal.MTLTextureProtocol arg_destinationRGBA) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Cinematic.CNRenderingSessionFrameAttributes, void*, void*, Metal.MTLTextureProtocol, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationRGBA.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationRGBA:"u8), arg_commandBuffer, arg_frameAttributes, arg_sourceImage, arg_sourceDisparity, arg_destinationRGBA);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationRGBA.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationRGBA:"u8), arg_commandBuffer.Handle, arg_frameAttributes.Handle, arg_sourceImage, arg_sourceDisparity, arg_destinationRGBA.Handle);
         private static class Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationLumaDestinationChroma { internal static nint Value; }
         public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationLumaDestinationChroma(Metal.MTLCommandBufferProtocol arg_commandBuffer, Cinematic.CNRenderingSessionFrameAttributes arg_frameAttributes, void* arg_sourceImage, void* arg_sourceDisparity, Metal.MTLTextureProtocol arg_destinationLuma, Metal.MTLTextureProtocol arg_destinationChroma) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Cinematic.CNRenderingSessionFrameAttributes, void*, void*, Metal.MTLTextureProtocol, Metal.MTLTextureProtocol, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationLumaDestinationChroma.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationLuma:destinationChroma:"u8), arg_commandBuffer, arg_frameAttributes, arg_sourceImage, arg_sourceDisparity, arg_destinationLuma, arg_destinationChroma);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationLumaDestinationChroma.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationLuma:destinationChroma:"u8), arg_commandBuffer.Handle, arg_frameAttributes.Handle, arg_sourceImage, arg_sourceDisparity, arg_destinationLuma.Handle, arg_destinationChroma.Handle);
         private static class Cache_CommandQueue { internal static nint Value; }
         public Metal.MTLCommandQueueProtocol CommandQueue() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandQueueProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommandQueue.Value, Native.Library, "commandQueue"u8));
+            new Metal.MTLCommandQueueProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CommandQueue.Value, Native.Library, "commandQueue"u8)));
         private static class Cache_SessionAttributes { internal static nint Value; }
         public Cinematic.CNRenderingSessionAttributes SessionAttributes() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNRenderingSessionAttributes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionAttributes.Value, Native.Library, "sessionAttributes"u8));
+            new Cinematic.CNRenderingSessionAttributes(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SessionAttributes.Value, Native.Library, "sessionAttributes"u8)));
         private static class Cache_PreferredTransform { internal static nint Value; }
         public CoreFoundation.CGAffineTransform PreferredTransform() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGAffineTransform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredTransform.Value, Native.Library, "preferredTransform"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGAffineTransform(Handle, ObjCRuntime.Selector(ref Cache_PreferredTransform.Value, Native.Library, "preferredTransform"u8));
         private static class Cache_Quality { internal static nint Value; }
         public Cinematic.CNRenderingQuality Quality() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNRenderingQuality>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Quality.Value, Native.Library, "quality"u8));
+            (Cinematic.CNRenderingQuality)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Quality.Value, Native.Library, "quality"u8));
         private static class Cache_SourcePixelFormatTypes { internal static nint Value; }
         public static Foundation.NSArray SourcePixelFormatTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SourcePixelFormatTypes.Value, Native.Library, "sourcePixelFormatTypes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SourcePixelFormatTypes.Value, Native.Library, "sourcePixelFormatTypes"u8)));
         private static class Cache_DestinationPixelFormatTypes { internal static nint Value; }
         public static Foundation.NSArray DestinationPixelFormatTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelFormatTypes.Value, Native.Library, "destinationPixelFormatTypes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelFormatTypes.Value, Native.Library, "destinationPixelFormatTypes"u8)));
     }
     public readonly partial struct CNDetection(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -198,37 +198,37 @@ public static unsafe partial class Cinematic
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTimeDetectionTypeNormalizedRectFocusDisparity { internal static nint Value; }
         public CNDetection InitWithTimeDetectionTypeNormalizedRectFocusDisparity(CoreMedia.CMTime arg_time, Cinematic.CNDetectionType arg_detectionType, CoreFoundation.CGRect arg_normalizedRect, float arg_focusDisparity) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, Cinematic.CNDetectionType, CoreFoundation.CGRect, float, CNDetection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimeDetectionTypeNormalizedRectFocusDisparity.Value, Native.Library, "initWithTime:detectionType:normalizedRect:focusDisparity:"u8), arg_time, arg_detectionType, arg_normalizedRect, arg_focusDisparity);
+            new CNDetection(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_long_CoreFoundation_CGRect_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimeDetectionTypeNormalizedRectFocusDisparity.Value, Native.Library, "initWithTime:detectionType:normalizedRect:focusDisparity:"u8), arg_time, (long)arg_detectionType, arg_normalizedRect, arg_focusDisparity));
         private static class Cache_IsValidDetectionID { internal static nint Value; }
         public static bool IsValidDetectionID(long arg_detectionID) =>
-            ((delegate* unmanaged<nint, nint, long, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsValidDetectionID.Value, Native.Library, "isValidDetectionID:"u8), arg_detectionID);
+            PommeFrameworksDispatch.msg_nint_nint_long_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsValidDetectionID.Value, Native.Library, "isValidDetectionID:"u8), arg_detectionID);
         private static class Cache_IsValidDetectionGroupID { internal static nint Value; }
         public static bool IsValidDetectionGroupID(long arg_detectionGroupID) =>
-            ((delegate* unmanaged<nint, nint, long, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsValidDetectionGroupID.Value, Native.Library, "isValidDetectionGroupID:"u8), arg_detectionGroupID);
+            PommeFrameworksDispatch.msg_nint_nint_long_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsValidDetectionGroupID.Value, Native.Library, "isValidDetectionGroupID:"u8), arg_detectionGroupID);
         private static class Cache_AccessibilityLabelForDetectionType { internal static nint Value; }
         public static Foundation.NSString AccessibilityLabelForDetectionType(Cinematic.CNDetectionType arg_detectionType) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetectionType, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLabelForDetectionType.Value, Native.Library, "accessibilityLabelForDetectionType:"u8), arg_detectionType);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLabelForDetectionType.Value, Native.Library, "accessibilityLabelForDetectionType:"u8), (long)arg_detectionType));
         private static class Cache_DisparityInNormalizedRectSourceDisparityDetectionTypePriorDisparity { internal static nint Value; }
         public static float DisparityInNormalizedRectSourceDisparityDetectionTypePriorDisparity(CoreFoundation.CGRect arg_normalizedRect, void* arg_sourceDisparity, Cinematic.CNDetectionType arg_detectionType, float arg_priorDisparity) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void*, Cinematic.CNDetectionType, float, float>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisparityInNormalizedRectSourceDisparityDetectionTypePriorDisparity.Value, Native.Library, "disparityInNormalizedRect:sourceDisparity:detectionType:priorDisparity:"u8), arg_normalizedRect, arg_sourceDisparity, arg_detectionType, arg_priorDisparity);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_ptr_long_float_float(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisparityInNormalizedRectSourceDisparityDetectionTypePriorDisparity.Value, Native.Library, "disparityInNormalizedRect:sourceDisparity:detectionType:priorDisparity:"u8), arg_normalizedRect, arg_sourceDisparity, (long)arg_detectionType, arg_priorDisparity);
         private static class Cache_Time { internal static nint Value; }
         public CoreMedia.CMTime Time() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Time.Value, Native.Library, "time"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_Time.Value, Native.Library, "time"u8));
         private static class Cache_DetectionType { internal static nint Value; }
         public Cinematic.CNDetectionType DetectionType() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetectionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionType.Value, Native.Library, "detectionType"u8));
+            (Cinematic.CNDetectionType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DetectionType.Value, Native.Library, "detectionType"u8));
         private static class Cache_NormalizedRect { internal static nint Value; }
         public CoreFoundation.CGRect NormalizedRect() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NormalizedRect.Value, Native.Library, "normalizedRect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_NormalizedRect.Value, Native.Library, "normalizedRect"u8));
         private static class Cache_FocusDisparity { internal static nint Value; }
         public float FocusDisparity() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FocusDisparity.Value, Native.Library, "focusDisparity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FocusDisparity.Value, Native.Library, "focusDisparity"u8));
         private static class Cache_DetectionID { internal static nint Value; }
         public long DetectionID() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionID.Value, Native.Library, "detectionID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DetectionID.Value, Native.Library, "detectionID"u8));
         private static class Cache_DetectionGroupID { internal static nint Value; }
         public long DetectionGroupID() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionGroupID.Value, Native.Library, "detectionGroupID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DetectionGroupID.Value, Native.Library, "detectionGroupID"u8));
     }
     public readonly partial struct CNDecision(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -240,28 +240,28 @@ public static unsafe partial class Cinematic
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTimeDetectionIDStrong { internal static nint Value; }
         public CNDecision InitWithTimeDetectionIDStrong(CoreMedia.CMTime arg_time, long arg_detectionID, bool arg_isStrong) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, long, bool, CNDecision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimeDetectionIDStrong.Value, Native.Library, "initWithTime:detectionID:strong:"u8), arg_time, arg_detectionID, arg_isStrong);
+            new CNDecision(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_long_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimeDetectionIDStrong.Value, Native.Library, "initWithTime:detectionID:strong:"u8), arg_time, arg_detectionID, arg_isStrong));
         private static class Cache_InitWithTimeDetectionGroupIDStrong { internal static nint Value; }
         public CNDecision InitWithTimeDetectionGroupIDStrong(CoreMedia.CMTime arg_time, long arg_detectionGroupID, bool arg_isStrong) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, long, bool, CNDecision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimeDetectionGroupIDStrong.Value, Native.Library, "initWithTime:detectionGroupID:strong:"u8), arg_time, arg_detectionGroupID, arg_isStrong);
+            new CNDecision(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_long_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimeDetectionGroupIDStrong.Value, Native.Library, "initWithTime:detectionGroupID:strong:"u8), arg_time, arg_detectionGroupID, arg_isStrong));
         private static class Cache_Time { internal static nint Value; }
         public CoreMedia.CMTime Time() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Time.Value, Native.Library, "time"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_Time.Value, Native.Library, "time"u8));
         private static class Cache_DetectionID { internal static nint Value; }
         public long DetectionID() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionID.Value, Native.Library, "detectionID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DetectionID.Value, Native.Library, "detectionID"u8));
         private static class Cache_DetectionGroupID { internal static nint Value; }
         public long DetectionGroupID() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionGroupID.Value, Native.Library, "detectionGroupID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DetectionGroupID.Value, Native.Library, "detectionGroupID"u8));
         private static class Cache_IsUserDecision { internal static nint Value; }
         public bool IsUserDecision() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUserDecision.Value, Native.Library, "isUserDecision"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUserDecision.Value, Native.Library, "isUserDecision"u8));
         private static class Cache_IsGroupDecision { internal static nint Value; }
         public bool IsGroupDecision() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGroupDecision.Value, Native.Library, "isGroupDecision"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsGroupDecision.Value, Native.Library, "isGroupDecision"u8));
         private static class Cache_IsStrongDecision { internal static nint Value; }
         public bool IsStrongDecision() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStrongDecision.Value, Native.Library, "isStrongDecision"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsStrongDecision.Value, Native.Library, "isStrongDecision"u8));
     }
     public readonly partial struct CNDetectionTrack(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -273,28 +273,28 @@ public static unsafe partial class Cinematic
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DetectionAtOrBeforeTime { internal static nint Value; }
         public Cinematic.CNDetection DetectionAtOrBeforeTime(CoreMedia.CMTime arg_time) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, Cinematic.CNDetection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionAtOrBeforeTime.Value, Native.Library, "detectionAtOrBeforeTime:"u8), arg_time);
+            new Cinematic.CNDetection(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_DetectionAtOrBeforeTime.Value, Native.Library, "detectionAtOrBeforeTime:"u8), arg_time));
         private static class Cache_DetectionNearestTime { internal static nint Value; }
         public Cinematic.CNDetection DetectionNearestTime(CoreMedia.CMTime arg_time) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, Cinematic.CNDetection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionNearestTime.Value, Native.Library, "detectionNearestTime:"u8), arg_time);
+            new Cinematic.CNDetection(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_DetectionNearestTime.Value, Native.Library, "detectionNearestTime:"u8), arg_time));
         private static class Cache_DetectionsInTimeRange { internal static nint Value; }
         public Foundation.NSArray DetectionsInTimeRange(CoreMedia.CMTimeRange arg_timeRange) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionsInTimeRange.Value, Native.Library, "detectionsInTimeRange:"u8), arg_timeRange);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange_nint(Handle, ObjCRuntime.Selector(ref Cache_DetectionsInTimeRange.Value, Native.Library, "detectionsInTimeRange:"u8), arg_timeRange));
         private static class Cache_DetectionType { internal static nint Value; }
         public Cinematic.CNDetectionType DetectionType() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetectionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionType.Value, Native.Library, "detectionType"u8));
+            (Cinematic.CNDetectionType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DetectionType.Value, Native.Library, "detectionType"u8));
         private static class Cache_DetectionID { internal static nint Value; }
         public long DetectionID() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionID.Value, Native.Library, "detectionID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DetectionID.Value, Native.Library, "detectionID"u8));
         private static class Cache_DetectionGroupID { internal static nint Value; }
         public long DetectionGroupID() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionGroupID.Value, Native.Library, "detectionGroupID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DetectionGroupID.Value, Native.Library, "detectionGroupID"u8));
         private static class Cache_IsUserCreated { internal static nint Value; }
         public bool IsUserCreated() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUserCreated.Value, Native.Library, "isUserCreated"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUserCreated.Value, Native.Library, "isUserCreated"u8));
         private static class Cache_IsDiscrete { internal static nint Value; }
         public bool IsDiscrete() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDiscrete.Value, Native.Library, "isDiscrete"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDiscrete.Value, Native.Library, "isDiscrete"u8));
     }
     public readonly partial struct CNFixedDetectionTrack(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -305,16 +305,16 @@ public static unsafe partial class Cinematic
         public Cinematic.CNDetectionTrack AsCNDetectionTrack => new(Handle);
         private static class Cache_InitWithFocusDisparity { internal static nint Value; }
         public CNFixedDetectionTrack InitWithFocusDisparity(float arg_focusDisparity) =>
-            ((delegate* unmanaged<nint, nint, float, CNFixedDetectionTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFocusDisparity.Value, Native.Library, "initWithFocusDisparity:"u8), arg_focusDisparity);
+            new CNFixedDetectionTrack(PommeFrameworksDispatch.msg_nint_nint_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFocusDisparity.Value, Native.Library, "initWithFocusDisparity:"u8), arg_focusDisparity));
         private static class Cache_InitWithOriginalDetection { internal static nint Value; }
         public CNFixedDetectionTrack InitWithOriginalDetection(Cinematic.CNDetection arg_originalDetection) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetection, CNFixedDetectionTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOriginalDetection.Value, Native.Library, "initWithOriginalDetection:"u8), arg_originalDetection);
+            new CNFixedDetectionTrack(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOriginalDetection.Value, Native.Library, "initWithOriginalDetection:"u8), arg_originalDetection.Handle));
         private static class Cache_FocusDisparity { internal static nint Value; }
         public float FocusDisparity() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FocusDisparity.Value, Native.Library, "focusDisparity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FocusDisparity.Value, Native.Library, "focusDisparity"u8));
         private static class Cache_OriginalDetection { internal static nint Value; }
         public Cinematic.CNDetection OriginalDetection() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginalDetection.Value, Native.Library, "originalDetection"u8));
+            new Cinematic.CNDetection(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OriginalDetection.Value, Native.Library, "originalDetection"u8)));
     }
     public readonly partial struct CNCustomDetectionTrack(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -325,10 +325,10 @@ public static unsafe partial class Cinematic
         public Cinematic.CNDetectionTrack AsCNDetectionTrack => new(Handle);
         private static class Cache_InitWithDetectionsSmooth { internal static nint Value; }
         public CNCustomDetectionTrack InitWithDetectionsSmooth(Foundation.NSArray arg_detections, bool arg_applySmoothing) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, bool, CNCustomDetectionTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDetectionsSmooth.Value, Native.Library, "initWithDetections:smooth:"u8), arg_detections, arg_applySmoothing);
+            new CNCustomDetectionTrack(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDetectionsSmooth.Value, Native.Library, "initWithDetections:smooth:"u8), arg_detections.Handle, arg_applySmoothing));
         private static class Cache_AllDetections { internal static nint Value; }
         public Foundation.NSArray AllDetections() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllDetections.Value, Native.Library, "allDetections"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllDetections.Value, Native.Library, "allDetections"u8)));
     }
     public readonly partial struct CNScript(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -339,85 +339,85 @@ public static unsafe partial class Cinematic
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadFromAssetChangesProgressCompletionHandler { internal static nint Value; }
         public static void LoadFromAssetChangesProgressCompletionHandler(AVFoundation.AVAsset arg_asset, Cinematic.CNScriptChanges arg_changes, Foundation.NSProgress arg_progress, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, Cinematic.CNScriptChanges, Foundation.NSProgress, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetChangesProgressCompletionHandler.Value, Native.Library, "loadFromAsset:changes:progress:completionHandler:"u8), arg_asset, arg_changes, arg_progress, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetChangesProgressCompletionHandler.Value, Native.Library, "loadFromAsset:changes:progress:completionHandler:"u8), arg_asset.Handle, arg_changes.Handle, arg_progress.Handle, arg_completionHandler);
         private static class Cache_ReloadWithChanges { internal static nint Value; }
         public void ReloadWithChanges(Cinematic.CNScriptChanges arg_changes) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNScriptChanges, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadWithChanges.Value, Native.Library, "reloadWithChanges:"u8), arg_changes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReloadWithChanges.Value, Native.Library, "reloadWithChanges:"u8), arg_changes.Handle);
         private static class Cache_Changes { internal static nint Value; }
         public Cinematic.CNScriptChanges Changes() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNScriptChanges>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Changes.Value, Native.Library, "changes"u8));
+            new Cinematic.CNScriptChanges(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Changes.Value, Native.Library, "changes"u8)));
         private static class Cache_ChangesTrimmedByTimeRange { internal static nint Value; }
         public Cinematic.CNScriptChanges ChangesTrimmedByTimeRange(CoreMedia.CMTimeRange arg_timeRange) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, Cinematic.CNScriptChanges>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangesTrimmedByTimeRange.Value, Native.Library, "changesTrimmedByTimeRange:"u8), arg_timeRange);
+            new Cinematic.CNScriptChanges(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange_nint(Handle, ObjCRuntime.Selector(ref Cache_ChangesTrimmedByTimeRange.Value, Native.Library, "changesTrimmedByTimeRange:"u8), arg_timeRange));
         private static class Cache_FrameAtTimeTolerance { internal static nint Value; }
         public Cinematic.CNScriptFrame FrameAtTimeTolerance(CoreMedia.CMTime arg_time, CoreMedia.CMTime arg_tolerance) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, CoreMedia.CMTime, Cinematic.CNScriptFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameAtTimeTolerance.Value, Native.Library, "frameAtTime:tolerance:"u8), arg_time, arg_tolerance);
+            new Cinematic.CNScriptFrame(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameAtTimeTolerance.Value, Native.Library, "frameAtTime:tolerance:"u8), arg_time, arg_tolerance));
         private static class Cache_FramesInTimeRange { internal static nint Value; }
         public Foundation.NSArray FramesInTimeRange(CoreMedia.CMTimeRange arg_timeRange) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FramesInTimeRange.Value, Native.Library, "framesInTimeRange:"u8), arg_timeRange);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange_nint(Handle, ObjCRuntime.Selector(ref Cache_FramesInTimeRange.Value, Native.Library, "framesInTimeRange:"u8), arg_timeRange));
         private static class Cache_DecisionAtTimeTolerance { internal static nint Value; }
         public Cinematic.CNDecision DecisionAtTimeTolerance(CoreMedia.CMTime arg_time, CoreMedia.CMTime arg_tolerance) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, CoreMedia.CMTime, Cinematic.CNDecision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DecisionAtTimeTolerance.Value, Native.Library, "decisionAtTime:tolerance:"u8), arg_time, arg_tolerance);
+            new Cinematic.CNDecision(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_DecisionAtTimeTolerance.Value, Native.Library, "decisionAtTime:tolerance:"u8), arg_time, arg_tolerance));
         private static class Cache_DecisionsInTimeRange { internal static nint Value; }
         public Foundation.NSArray DecisionsInTimeRange(CoreMedia.CMTimeRange arg_timeRange) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DecisionsInTimeRange.Value, Native.Library, "decisionsInTimeRange:"u8), arg_timeRange);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange_nint(Handle, ObjCRuntime.Selector(ref Cache_DecisionsInTimeRange.Value, Native.Library, "decisionsInTimeRange:"u8), arg_timeRange));
         private static class Cache_DecisionAfterTime { internal static nint Value; }
         public Cinematic.CNDecision DecisionAfterTime(CoreMedia.CMTime arg_time) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, Cinematic.CNDecision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DecisionAfterTime.Value, Native.Library, "decisionAfterTime:"u8), arg_time);
+            new Cinematic.CNDecision(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_DecisionAfterTime.Value, Native.Library, "decisionAfterTime:"u8), arg_time));
         private static class Cache_DecisionBeforeTime { internal static nint Value; }
         public Cinematic.CNDecision DecisionBeforeTime(CoreMedia.CMTime arg_time) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, Cinematic.CNDecision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DecisionBeforeTime.Value, Native.Library, "decisionBeforeTime:"u8), arg_time);
+            new Cinematic.CNDecision(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_DecisionBeforeTime.Value, Native.Library, "decisionBeforeTime:"u8), arg_time));
         private static class Cache_PrimaryDecisionAtTime { internal static nint Value; }
         public Cinematic.CNDecision PrimaryDecisionAtTime(CoreMedia.CMTime arg_time) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, Cinematic.CNDecision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryDecisionAtTime.Value, Native.Library, "primaryDecisionAtTime:"u8), arg_time);
+            new Cinematic.CNDecision(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_PrimaryDecisionAtTime.Value, Native.Library, "primaryDecisionAtTime:"u8), arg_time));
         private static class Cache_SecondaryDecisionAtTime { internal static nint Value; }
         public Cinematic.CNDecision SecondaryDecisionAtTime(CoreMedia.CMTime arg_time) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, Cinematic.CNDecision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondaryDecisionAtTime.Value, Native.Library, "secondaryDecisionAtTime:"u8), arg_time);
+            new Cinematic.CNDecision(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_SecondaryDecisionAtTime.Value, Native.Library, "secondaryDecisionAtTime:"u8), arg_time));
         private static class Cache_TimeRangeOfTransitionAfterDecision { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRangeOfTransitionAfterDecision(Cinematic.CNDecision arg_decision) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDecision, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRangeOfTransitionAfterDecision.Value, Native.Library, "timeRangeOfTransitionAfterDecision:"u8), arg_decision);
+            PommeFrameworksDispatch.msg_nint_nint_nint_CoreMedia_CMTimeRange(Handle, ObjCRuntime.Selector(ref Cache_TimeRangeOfTransitionAfterDecision.Value, Native.Library, "timeRangeOfTransitionAfterDecision:"u8), arg_decision.Handle);
         private static class Cache_TimeRangeOfTransitionBeforeDecision { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRangeOfTransitionBeforeDecision(Cinematic.CNDecision arg_decision) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDecision, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRangeOfTransitionBeforeDecision.Value, Native.Library, "timeRangeOfTransitionBeforeDecision:"u8), arg_decision);
+            PommeFrameworksDispatch.msg_nint_nint_nint_CoreMedia_CMTimeRange(Handle, ObjCRuntime.Selector(ref Cache_TimeRangeOfTransitionBeforeDecision.Value, Native.Library, "timeRangeOfTransitionBeforeDecision:"u8), arg_decision.Handle);
         private static class Cache_UserDecisionsInTimeRange { internal static nint Value; }
         public Foundation.NSArray UserDecisionsInTimeRange(CoreMedia.CMTimeRange arg_timeRange) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserDecisionsInTimeRange.Value, Native.Library, "userDecisionsInTimeRange:"u8), arg_timeRange);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange_nint(Handle, ObjCRuntime.Selector(ref Cache_UserDecisionsInTimeRange.Value, Native.Library, "userDecisionsInTimeRange:"u8), arg_timeRange));
         private static class Cache_BaseDecisionsInTimeRange { internal static nint Value; }
         public Foundation.NSArray BaseDecisionsInTimeRange(CoreMedia.CMTimeRange arg_timeRange) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseDecisionsInTimeRange.Value, Native.Library, "baseDecisionsInTimeRange:"u8), arg_timeRange);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange_nint(Handle, ObjCRuntime.Selector(ref Cache_BaseDecisionsInTimeRange.Value, Native.Library, "baseDecisionsInTimeRange:"u8), arg_timeRange));
         private static class Cache_DetectionTrackForID { internal static nint Value; }
         public Cinematic.CNDetectionTrack DetectionTrackForID(long arg_detectionID) =>
-            ((delegate* unmanaged<nint, nint, long, Cinematic.CNDetectionTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionTrackForID.Value, Native.Library, "detectionTrackForID:"u8), arg_detectionID);
+            new Cinematic.CNDetectionTrack(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_DetectionTrackForID.Value, Native.Library, "detectionTrackForID:"u8), arg_detectionID));
         private static class Cache_DetectionTrackForDecision { internal static nint Value; }
         public Cinematic.CNDetectionTrack DetectionTrackForDecision(Cinematic.CNDecision arg_decision) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDecision, Cinematic.CNDetectionTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionTrackForDecision.Value, Native.Library, "detectionTrackForDecision:"u8), arg_decision);
+            new Cinematic.CNDetectionTrack(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DetectionTrackForDecision.Value, Native.Library, "detectionTrackForDecision:"u8), arg_decision.Handle));
         private static class Cache_AddUserDecision { internal static nint Value; }
         public bool AddUserDecision(Cinematic.CNDecision arg_decision) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDecision, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddUserDecision.Value, Native.Library, "addUserDecision:"u8), arg_decision);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AddUserDecision.Value, Native.Library, "addUserDecision:"u8), arg_decision.Handle);
         private static class Cache_RemoveUserDecision { internal static nint Value; }
         public bool RemoveUserDecision(Cinematic.CNDecision arg_decision) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDecision, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveUserDecision.Value, Native.Library, "removeUserDecision:"u8), arg_decision);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveUserDecision.Value, Native.Library, "removeUserDecision:"u8), arg_decision.Handle);
         private static class Cache_RemoveAllUserDecisions { internal static nint Value; }
         public void RemoveAllUserDecisions() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllUserDecisions.Value, Native.Library, "removeAllUserDecisions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllUserDecisions.Value, Native.Library, "removeAllUserDecisions"u8));
         private static class Cache_AddDetectionTrack { internal static nint Value; }
         public long AddDetectionTrack(Cinematic.CNDetectionTrack arg_detectionTrack) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetectionTrack, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddDetectionTrack.Value, Native.Library, "addDetectionTrack:"u8), arg_detectionTrack);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AddDetectionTrack.Value, Native.Library, "addDetectionTrack:"u8), arg_detectionTrack.Handle);
         private static class Cache_RemoveDetectionTrack { internal static nint Value; }
         public bool RemoveDetectionTrack(Cinematic.CNDetectionTrack arg_detectionTrack) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetectionTrack, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveDetectionTrack.Value, Native.Library, "removeDetectionTrack:"u8), arg_detectionTrack);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveDetectionTrack.Value, Native.Library, "removeDetectionTrack:"u8), arg_detectionTrack.Handle);
         private static class Cache_TimeRange { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRange() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRange.Value, Native.Library, "timeRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTimeRange(Handle, ObjCRuntime.Selector(ref Cache_TimeRange.Value, Native.Library, "timeRange"u8));
         private static class Cache_FNumber { internal static nint Value; }
         public float FNumber() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FNumber.Value, Native.Library, "fNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FNumber.Value, Native.Library, "fNumber"u8));
         private static class Cache_SetFNumber { internal static nint Value; }
         public void SetFNumber(float arg_fNumber) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFNumber.Value, Native.Library, "setFNumber:"u8), arg_fNumber);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFNumber.Value, Native.Library, "setFNumber:"u8), arg_fNumber);
         private static class Cache_AddedDetectionTracks { internal static nint Value; }
         public Foundation.NSArray AddedDetectionTracks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddedDetectionTracks.Value, Native.Library, "addedDetectionTracks"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AddedDetectionTracks.Value, Native.Library, "addedDetectionTracks"u8)));
     }
     public readonly partial struct CNScriptChanges(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -428,19 +428,19 @@ public static unsafe partial class Cinematic
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDataRepresentation { internal static nint Value; }
         public CNScriptChanges InitWithDataRepresentation(Foundation.NSData arg_dataRepresentation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, CNScriptChanges>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation);
+            new CNScriptChanges(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation.Handle));
         private static class Cache_DataRepresentation { internal static nint Value; }
         public Foundation.NSData DataRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataRepresentation.Value, Native.Library, "dataRepresentation"u8)));
         private static class Cache_FNumber { internal static nint Value; }
         public float FNumber() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FNumber.Value, Native.Library, "fNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FNumber.Value, Native.Library, "fNumber"u8));
         private static class Cache_UserDecisions { internal static nint Value; }
         public Foundation.NSArray UserDecisions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserDecisions.Value, Native.Library, "userDecisions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserDecisions.Value, Native.Library, "userDecisions"u8)));
         private static class Cache_AddedDetectionTracks { internal static nint Value; }
         public Foundation.NSArray AddedDetectionTracks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddedDetectionTracks.Value, Native.Library, "addedDetectionTracks"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AddedDetectionTracks.Value, Native.Library, "addedDetectionTracks"u8)));
     }
     public readonly partial struct CNScriptFrame(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -452,22 +452,22 @@ public static unsafe partial class Cinematic
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Time { internal static nint Value; }
         public CoreMedia.CMTime Time() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Time.Value, Native.Library, "time"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_Time.Value, Native.Library, "time"u8));
         private static class Cache_FocusDisparity { internal static nint Value; }
         public float FocusDisparity() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FocusDisparity.Value, Native.Library, "focusDisparity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FocusDisparity.Value, Native.Library, "focusDisparity"u8));
         private static class Cache_FocusDetection { internal static nint Value; }
         public Cinematic.CNDetection FocusDetection() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FocusDetection.Value, Native.Library, "focusDetection"u8));
+            new Cinematic.CNDetection(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FocusDetection.Value, Native.Library, "focusDetection"u8)));
         private static class Cache_AllDetections { internal static nint Value; }
         public Foundation.NSArray AllDetections() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllDetections.Value, Native.Library, "allDetections"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllDetections.Value, Native.Library, "allDetections"u8)));
         private static class Cache_DetectionForID { internal static nint Value; }
         public Cinematic.CNDetection DetectionForID(long arg_detectionID) =>
-            ((delegate* unmanaged<nint, nint, long, Cinematic.CNDetection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectionForID.Value, Native.Library, "detectionForID:"u8), arg_detectionID);
+            new Cinematic.CNDetection(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_DetectionForID.Value, Native.Library, "detectionForID:"u8), arg_detectionID));
         private static class Cache_BestDetectionForGroupID { internal static nint Value; }
         public Cinematic.CNDetection BestDetectionForGroupID(long arg_detectionGroupID) =>
-            ((delegate* unmanaged<nint, nint, long, Cinematic.CNDetection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BestDetectionForGroupID.Value, Native.Library, "bestDetectionForGroupID:"u8), arg_detectionGroupID);
+            new Cinematic.CNDetection(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_BestDetectionForGroupID.Value, Native.Library, "bestDetectionForGroupID:"u8), arg_detectionGroupID));
     }
     public readonly partial struct CNBoundsPrediction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -480,16 +480,16 @@ public static unsafe partial class Cinematic
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_NormalizedBounds { internal static nint Value; }
         public CoreFoundation.CGRect NormalizedBounds() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NormalizedBounds.Value, Native.Library, "normalizedBounds"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_NormalizedBounds.Value, Native.Library, "normalizedBounds"u8));
         private static class Cache_SetNormalizedBounds { internal static nint Value; }
         public void SetNormalizedBounds(CoreFoundation.CGRect arg_normalizedBounds) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNormalizedBounds.Value, Native.Library, "setNormalizedBounds:"u8), arg_normalizedBounds);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetNormalizedBounds.Value, Native.Library, "setNormalizedBounds:"u8), arg_normalizedBounds);
         private static class Cache_Confidence { internal static nint Value; }
         public float Confidence() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
         private static class Cache_SetConfidence { internal static nint Value; }
         public void SetConfidence(float arg_confidence) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConfidence.Value, Native.Library, "setConfidence:"u8), arg_confidence);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetConfidence.Value, Native.Library, "setConfidence:"u8), arg_confidence);
     }
     public readonly partial struct CNObjectTracker(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -500,25 +500,25 @@ public static unsafe partial class Cinematic
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCommandQueue { internal static nint Value; }
         public CNObjectTracker InitWithCommandQueue(Metal.MTLCommandQueueProtocol arg_commandQueue) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandQueueProtocol, CNObjectTracker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommandQueue.Value, Native.Library, "initWithCommandQueue:"u8), arg_commandQueue);
+            new CNObjectTracker(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommandQueue.Value, Native.Library, "initWithCommandQueue:"u8), arg_commandQueue.Handle));
         private static class Cache_FindObjectAtPointSourceImage { internal static nint Value; }
         public Cinematic.CNBoundsPrediction FindObjectAtPointSourceImage(CoreFoundation.CGPoint arg_point, void* arg_sourceImage) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void*, Cinematic.CNBoundsPrediction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FindObjectAtPointSourceImage.Value, Native.Library, "findObjectAtPoint:sourceImage:"u8), arg_point, arg_sourceImage);
+            new Cinematic.CNBoundsPrediction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_FindObjectAtPointSourceImage.Value, Native.Library, "findObjectAtPoint:sourceImage:"u8), arg_point, arg_sourceImage));
         private static class Cache_StartTrackingAtWithinSourceImageSourceDisparity { internal static nint Value; }
         public bool StartTrackingAtWithinSourceImageSourceDisparity(CoreMedia.CMTime arg_time, CoreFoundation.CGRect arg_normalizedBounds, void* arg_sourceImage, void* arg_sourceDisparity) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, CoreFoundation.CGRect, void*, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartTrackingAtWithinSourceImageSourceDisparity.Value, Native.Library, "startTrackingAt:within:sourceImage:sourceDisparity:"u8), arg_time, arg_normalizedBounds, arg_sourceImage, arg_sourceDisparity);
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_CoreFoundation_CGRect_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartTrackingAtWithinSourceImageSourceDisparity.Value, Native.Library, "startTrackingAt:within:sourceImage:sourceDisparity:"u8), arg_time, arg_normalizedBounds, arg_sourceImage, arg_sourceDisparity);
         private static class Cache_ContinueTrackingAtSourceImageSourceDisparity { internal static nint Value; }
         public Cinematic.CNBoundsPrediction ContinueTrackingAtSourceImageSourceDisparity(CoreMedia.CMTime arg_time, void* arg_sourceImage, void* arg_sourceDisparity) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, void*, void*, Cinematic.CNBoundsPrediction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContinueTrackingAtSourceImageSourceDisparity.Value, Native.Library, "continueTrackingAt:sourceImage:sourceDisparity:"u8), arg_time, arg_sourceImage, arg_sourceDisparity);
+            new Cinematic.CNBoundsPrediction(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ContinueTrackingAtSourceImageSourceDisparity.Value, Native.Library, "continueTrackingAt:sourceImage:sourceDisparity:"u8), arg_time, arg_sourceImage, arg_sourceDisparity));
         private static class Cache_FinishDetectionTrack { internal static nint Value; }
         public Cinematic.CNDetectionTrack FinishDetectionTrack() =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNDetectionTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishDetectionTrack.Value, Native.Library, "finishDetectionTrack"u8));
+            new Cinematic.CNDetectionTrack(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FinishDetectionTrack.Value, Native.Library, "finishDetectionTrack"u8)));
         private static class Cache_ResetDetectionTrack { internal static nint Value; }
         public void ResetDetectionTrack() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetDetectionTrack.Value, Native.Library, "resetDetectionTrack"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResetDetectionTrack.Value, Native.Library, "resetDetectionTrack"u8));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
     }
     public enum CNCinematicErrorCode : long
     {
@@ -579,7 +579,7 @@ public static unsafe partial class Cinematic
         public AVFoundation.AVMutableComposition Receiver => new(Handle);
         private static class Cache_AddTracksForCinematicAssetInfoPreferredStartingTrackID { internal static nint Value; }
         public Cinematic.CNCompositionInfo AddTracksForCinematicAssetInfoPreferredStartingTrackID(Cinematic.CNAssetInfo arg_assetInfo, int arg_preferredStartingTrackID) =>
-            ((delegate* unmanaged<nint, nint, Cinematic.CNAssetInfo, int, Cinematic.CNCompositionInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddTracksForCinematicAssetInfoPreferredStartingTrackID.Value, Native.Library, "addTracksForCinematicAssetInfo:preferredStartingTrackID:"u8), arg_assetInfo, arg_preferredStartingTrackID);
+            new Cinematic.CNCompositionInfo(PommeFrameworksDispatch.msg_nint_nint_nint_int_nint(Handle, ObjCRuntime.Selector(ref Cache_AddTracksForCinematicAssetInfoPreferredStartingTrackID.Value, Native.Library, "addTracksForCinematicAssetInfo:preferredStartingTrackID:"u8), arg_assetInfo.Handle, arg_preferredStartingTrackID));
     }
     private static class Cache_CNCinematicErrorDomain { internal static nint Value; }
     public static Foundation.NSString CNCinematicErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CNCinematicErrorDomain.Value, Native.Library, "CNCinematicErrorDomain");

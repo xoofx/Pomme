@@ -16,10 +16,10 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UrlResponse { internal static nint Value; }
         public Foundation.NSHTTPURLResponse UrlResponse() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSHTTPURLResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UrlResponse.Value, Native.Library, "urlResponse"u8));
+            new Foundation.NSHTTPURLResponse(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UrlResponse.Value, Native.Library, "urlResponse"u8)));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
     }
     public readonly partial struct ILMessageFilterExtension(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -38,7 +38,7 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSExtensionContext AsNSExtensionContext => new(Handle);
         private static class Cache_DeferQueryRequestToNetworkWithCompletion { internal static nint Value; }
         public void DeferQueryRequestToNetworkWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeferQueryRequestToNetworkWithCompletion.Value, Native.Library, "deferQueryRequestToNetworkWithCompletion:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeferQueryRequestToNetworkWithCompletion.Value, Native.Library, "deferQueryRequestToNetworkWithCompletion:"u8), arg_completion);
     }
     public readonly partial struct ILMessageFilterQueryHandlingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -49,7 +49,7 @@ public static unsafe partial class IdentityLookup
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleQueryRequestContextCompletion { internal static nint Value; }
         public void HandleQueryRequestContextCompletion(IdentityLookup.ILMessageFilterQueryRequest arg_queryRequest, IdentityLookup.ILMessageFilterExtensionContext arg_context, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILMessageFilterQueryRequest, IdentityLookup.ILMessageFilterExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleQueryRequestContextCompletion.Value, Native.Library, "handleQueryRequest:context:completion:"u8), arg_queryRequest, arg_context, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleQueryRequestContextCompletion.Value, Native.Library, "handleQueryRequest:context:completion:"u8), arg_queryRequest.Handle, arg_context.Handle, arg_completion);
     }
     public readonly partial struct ILMessageFilterQueryRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -61,10 +61,10 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Sender { internal static nint Value; }
         public Foundation.NSString Sender() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8)));
         private static class Cache_MessageBody { internal static nint Value; }
         public Foundation.NSString MessageBody() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageBody.Value, Native.Library, "messageBody"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MessageBody.Value, Native.Library, "messageBody"u8)));
     }
     public readonly partial struct ILMessageFilterQueryResponse(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -76,10 +76,10 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Action { internal static nint Value; }
         public IdentityLookup.ILMessageFilterAction Action() =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILMessageFilterAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
+            (IdentityLookup.ILMessageFilterAction)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
         private static class Cache_SetAction { internal static nint Value; }
         public void SetAction(IdentityLookup.ILMessageFilterAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILMessageFilterAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAction.Value, Native.Library, "setAction:"u8), arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetAction.Value, Native.Library, "setAction:"u8), (long)arg_action);
     }
     public readonly partial struct ILMessageFilterCapabilitiesQueryHandlingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -90,7 +90,7 @@ public static unsafe partial class IdentityLookup
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleCapabilitiesQueryRequestContextCompletion { internal static nint Value; }
         public void HandleCapabilitiesQueryRequestContextCompletion(IdentityLookup.ILMessageFilterCapabilitiesQueryRequest arg_capabilitiesQueryRequest, IdentityLookup.ILMessageFilterExtensionContext arg_context, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILMessageFilterCapabilitiesQueryRequest, IdentityLookup.ILMessageFilterExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleCapabilitiesQueryRequestContextCompletion.Value, Native.Library, "handleCapabilitiesQueryRequest:context:completion:"u8), arg_capabilitiesQueryRequest, arg_context, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleCapabilitiesQueryRequestContextCompletion.Value, Native.Library, "handleCapabilitiesQueryRequest:context:completion:"u8), arg_capabilitiesQueryRequest.Handle, arg_context.Handle, arg_completion);
     }
     public readonly partial struct ILMessageFilterCapabilitiesQueryRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -111,16 +111,16 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TransactionalSubActions { internal static nint Value; }
         public Foundation.NSArray TransactionalSubActions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransactionalSubActions.Value, Native.Library, "transactionalSubActions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TransactionalSubActions.Value, Native.Library, "transactionalSubActions"u8)));
         private static class Cache_SetTransactionalSubActions { internal static nint Value; }
         public void SetTransactionalSubActions(Foundation.NSArray arg_transactionalSubActions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTransactionalSubActions.Value, Native.Library, "setTransactionalSubActions:"u8), arg_transactionalSubActions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransactionalSubActions.Value, Native.Library, "setTransactionalSubActions:"u8), arg_transactionalSubActions.Handle);
         private static class Cache_PromotionalSubActions { internal static nint Value; }
         public Foundation.NSArray PromotionalSubActions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PromotionalSubActions.Value, Native.Library, "promotionalSubActions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PromotionalSubActions.Value, Native.Library, "promotionalSubActions"u8)));
         private static class Cache_SetPromotionalSubActions { internal static nint Value; }
         public void SetPromotionalSubActions(Foundation.NSArray arg_promotionalSubActions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPromotionalSubActions.Value, Native.Library, "setPromotionalSubActions:"u8), arg_promotionalSubActions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPromotionalSubActions.Value, Native.Library, "setPromotionalSubActions:"u8), arg_promotionalSubActions.Handle);
     }
     public readonly partial struct ILCommunication(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -132,13 +132,13 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_IsEqualToCommunication { internal static nint Value; }
         public bool IsEqualToCommunication(IdentityLookup.ILCommunication arg_communication) =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILCommunication, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToCommunication.Value, Native.Library, "isEqualToCommunication:"u8), arg_communication);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToCommunication.Value, Native.Library, "isEqualToCommunication:"u8), arg_communication.Handle);
         private static class Cache_Sender { internal static nint Value; }
         public Foundation.NSString Sender() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8)));
         private static class Cache_DateReceived { internal static nint Value; }
         public Foundation.NSDate DateReceived() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateReceived.Value, Native.Library, "dateReceived"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DateReceived.Value, Native.Library, "dateReceived"u8)));
     }
     public readonly partial struct ILCallCommunication(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -149,7 +149,7 @@ public static unsafe partial class IdentityLookup
         public IdentityLookup.ILCommunication AsILCommunication => new(Handle);
         private static class Cache_IsEqualToCallCommunication { internal static nint Value; }
         public bool IsEqualToCallCommunication(IdentityLookup.ILCallCommunication arg_communication) =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILCallCommunication, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToCallCommunication.Value, Native.Library, "isEqualToCallCommunication:"u8), arg_communication);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToCallCommunication.Value, Native.Library, "isEqualToCallCommunication:"u8), arg_communication.Handle);
     }
     public readonly partial struct ILMessageCommunication(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -160,10 +160,10 @@ public static unsafe partial class IdentityLookup
         public IdentityLookup.ILCommunication AsILCommunication => new(Handle);
         private static class Cache_IsEqualToMessageCommunication { internal static nint Value; }
         public bool IsEqualToMessageCommunication(IdentityLookup.ILMessageCommunication arg_communication) =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILMessageCommunication, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToMessageCommunication.Value, Native.Library, "isEqualToMessageCommunication:"u8), arg_communication);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToMessageCommunication.Value, Native.Library, "isEqualToMessageCommunication:"u8), arg_communication.Handle);
         private static class Cache_MessageBody { internal static nint Value; }
         public Foundation.NSString MessageBody() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageBody.Value, Native.Library, "messageBody"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MessageBody.Value, Native.Library, "messageBody"u8)));
     }
     public readonly partial struct ILClassificationRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -184,22 +184,22 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithClassificationAction { internal static nint Value; }
         public ILClassificationResponse InitWithClassificationAction(IdentityLookup.ILClassificationAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILClassificationAction, ILClassificationResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithClassificationAction.Value, Native.Library, "initWithClassificationAction:"u8), arg_action);
+            new ILClassificationResponse(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithClassificationAction.Value, Native.Library, "initWithClassificationAction:"u8), (long)arg_action));
         private static class Cache_Action { internal static nint Value; }
         public IdentityLookup.ILClassificationAction Action() =>
-            ((delegate* unmanaged<nint, nint, IdentityLookup.ILClassificationAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
+            (IdentityLookup.ILClassificationAction)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
         private static class Cache_UserString { internal static nint Value; }
         public Foundation.NSString UserString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserString.Value, Native.Library, "userString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserString.Value, Native.Library, "userString"u8)));
         private static class Cache_SetUserString { internal static nint Value; }
         public void SetUserString(Foundation.NSString arg_userString) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserString.Value, Native.Library, "setUserString:"u8), arg_userString);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserString.Value, Native.Library, "setUserString:"u8), arg_userString.Handle);
         private static class Cache_UserInfo { internal static nint Value; }
         public Foundation.NSDictionary UserInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8)));
         private static class Cache_SetUserInfo { internal static nint Value; }
         public void SetUserInfo(Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserInfo.Value, Native.Library, "setUserInfo:"u8), arg_userInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserInfo.Value, Native.Library, "setUserInfo:"u8), arg_userInfo.Handle);
     }
     public readonly partial struct ILMessageClassificationRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -211,7 +211,7 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_MessageCommunications { internal static nint Value; }
         public Foundation.NSArray MessageCommunications() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageCommunications.Value, Native.Library, "messageCommunications"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MessageCommunications.Value, Native.Library, "messageCommunications"u8)));
     }
     public readonly partial struct ILCallClassificationRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -223,7 +223,7 @@ public static unsafe partial class IdentityLookup
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CallCommunications { internal static nint Value; }
         public Foundation.NSArray CallCommunications() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallCommunications.Value, Native.Library, "callCommunications"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallCommunications.Value, Native.Library, "callCommunications"u8)));
     }
     public enum ILMessageFilterAction : long
     {

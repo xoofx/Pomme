@@ -31,121 +31,121 @@ public static unsafe partial class DiskArbitration
     public const uint kDADiskOptionDefault = unchecked((uint)0);
     private static class Cache_DASessionGetTypeID { internal static nint Value; }
     public static ulong DASessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DASessionGetTypeID.Value, Native.Library, "DASessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DASessionGetTypeID.Value, Native.Library, "DASessionGetTypeID"), "DASessionGetTypeID");
     private static class Cache_DASessionCreate { internal static nint Value; }
     public static void* DASessionCreate(void* arg_allocator) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DASessionCreate.Value, Native.Library, "DASessionCreate"))(arg_allocator);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DASessionCreate.Value, Native.Library, "DASessionCreate"), arg_allocator, "DASessionCreate");
     private static class Cache_DASessionScheduleWithRunLoop { internal static nint Value; }
     public static void DASessionScheduleWithRunLoop(void* arg_session, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DASessionScheduleWithRunLoop.Value, Native.Library, "DASessionScheduleWithRunLoop"))(arg_session, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DASessionScheduleWithRunLoop.Value, Native.Library, "DASessionScheduleWithRunLoop"), arg_session, arg_runLoop, arg_runLoopMode, "DASessionScheduleWithRunLoop");
     private static class Cache_DASessionUnscheduleFromRunLoop { internal static nint Value; }
     public static void DASessionUnscheduleFromRunLoop(void* arg_session, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DASessionUnscheduleFromRunLoop.Value, Native.Library, "DASessionUnscheduleFromRunLoop"))(arg_session, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DASessionUnscheduleFromRunLoop.Value, Native.Library, "DASessionUnscheduleFromRunLoop"), arg_session, arg_runLoop, arg_runLoopMode, "DASessionUnscheduleFromRunLoop");
     private static class Cache_DASessionSetDispatchQueue { internal static nint Value; }
     public static void DASessionSetDispatchQueue(void* arg_session, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_DASessionSetDispatchQueue.Value, Native.Library, "DASessionSetDispatchQueue"))(arg_session, arg_queue);
+        PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_DASessionSetDispatchQueue.Value, Native.Library, "DASessionSetDispatchQueue"), arg_session, arg_queue.Handle, "DASessionSetDispatchQueue");
     private static class Cache_DAApprovalSessionGetTypeID { internal static nint Value; }
     public static ulong DAApprovalSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DAApprovalSessionGetTypeID.Value, Native.Library, "DAApprovalSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DAApprovalSessionGetTypeID.Value, Native.Library, "DAApprovalSessionGetTypeID"), "DAApprovalSessionGetTypeID");
     private static class Cache_DAApprovalSessionCreate { internal static nint Value; }
     public static void* DAApprovalSessionCreate(void* arg_allocator) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DAApprovalSessionCreate.Value, Native.Library, "DAApprovalSessionCreate"))(arg_allocator);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DAApprovalSessionCreate.Value, Native.Library, "DAApprovalSessionCreate"), arg_allocator, "DAApprovalSessionCreate");
     private static class Cache_DAApprovalSessionScheduleWithRunLoop { internal static nint Value; }
     public static void DAApprovalSessionScheduleWithRunLoop(void* arg_session, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DAApprovalSessionScheduleWithRunLoop.Value, Native.Library, "DAApprovalSessionScheduleWithRunLoop"))(arg_session, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAApprovalSessionScheduleWithRunLoop.Value, Native.Library, "DAApprovalSessionScheduleWithRunLoop"), arg_session, arg_runLoop, arg_runLoopMode, "DAApprovalSessionScheduleWithRunLoop");
     private static class Cache_DAApprovalSessionUnscheduleFromRunLoop { internal static nint Value; }
     public static void DAApprovalSessionUnscheduleFromRunLoop(void* arg_session, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DAApprovalSessionUnscheduleFromRunLoop.Value, Native.Library, "DAApprovalSessionUnscheduleFromRunLoop"))(arg_session, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAApprovalSessionUnscheduleFromRunLoop.Value, Native.Library, "DAApprovalSessionUnscheduleFromRunLoop"), arg_session, arg_runLoop, arg_runLoopMode, "DAApprovalSessionUnscheduleFromRunLoop");
     private static class Cache_DADiskGetTypeID { internal static nint Value; }
     public static ulong DADiskGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DADiskGetTypeID.Value, Native.Library, "DADiskGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DADiskGetTypeID.Value, Native.Library, "DADiskGetTypeID"), "DADiskGetTypeID");
     private static class Cache_DADiskCreateFromBSDName { internal static nint Value; }
     public static void* DADiskCreateFromBSDName(void* arg_allocator, void* arg_session, sbyte* arg_name) =>
-        ((delegate* unmanaged<void*, void*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_DADiskCreateFromBSDName.Value, Native.Library, "DADiskCreateFromBSDName"))(arg_allocator, arg_session, arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromBSDName.Value, Native.Library, "DADiskCreateFromBSDName"), arg_allocator, arg_session, arg_name, "DADiskCreateFromBSDName");
     private static class Cache_DADiskCreateFromIOMedia { internal static nint Value; }
     public static void* DADiskCreateFromIOMedia(void* arg_allocator, void* arg_session, uint arg_media) =>
-        ((delegate* unmanaged<void*, void*, uint, void*>) ObjCRuntime.Export(ref Cache_DADiskCreateFromIOMedia.Value, Native.Library, "DADiskCreateFromIOMedia"))(arg_allocator, arg_session, arg_media);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromIOMedia.Value, Native.Library, "DADiskCreateFromIOMedia"), arg_allocator, arg_session, arg_media, "DADiskCreateFromIOMedia");
     private static class Cache_DADiskCreateFromVolumePath { internal static nint Value; }
     public static void* DADiskCreateFromVolumePath(void* arg_allocator, void* arg_session, void* arg_path) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_DADiskCreateFromVolumePath.Value, Native.Library, "DADiskCreateFromVolumePath"))(arg_allocator, arg_session, arg_path);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromVolumePath.Value, Native.Library, "DADiskCreateFromVolumePath"), arg_allocator, arg_session, arg_path, "DADiskCreateFromVolumePath");
     private static class Cache_DADiskGetBSDName { internal static nint Value; }
     public static sbyte* DADiskGetBSDName(void* arg_disk) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_DADiskGetBSDName.Value, Native.Library, "DADiskGetBSDName"))(arg_disk);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskGetBSDName.Value, Native.Library, "DADiskGetBSDName"), arg_disk, "DADiskGetBSDName");
     private static class Cache_DADiskCopyIOMedia { internal static nint Value; }
     public static uint DADiskCopyIOMedia(void* arg_disk) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_DADiskCopyIOMedia.Value, Native.Library, "DADiskCopyIOMedia"))(arg_disk);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_DADiskCopyIOMedia.Value, Native.Library, "DADiskCopyIOMedia"), arg_disk, "DADiskCopyIOMedia");
     private static class Cache_DADiskCopyDescription { internal static nint Value; }
     public static void* DADiskCopyDescription(void* arg_disk) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DADiskCopyDescription.Value, Native.Library, "DADiskCopyDescription"))(arg_disk);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCopyDescription.Value, Native.Library, "DADiskCopyDescription"), arg_disk, "DADiskCopyDescription");
     private static class Cache_DADiskCopyWholeDisk { internal static nint Value; }
     public static void* DADiskCopyWholeDisk(void* arg_disk) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DADiskCopyWholeDisk.Value, Native.Library, "DADiskCopyWholeDisk"))(arg_disk);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCopyWholeDisk.Value, Native.Library, "DADiskCopyWholeDisk"), arg_disk, "DADiskCopyWholeDisk");
     private static class Cache_DADissenterCreate { internal static nint Value; }
     public static void* DADissenterCreate(void* arg_allocator, int arg_status, void* arg_string) =>
-        ((delegate* unmanaged<void*, int, void*, void*>) ObjCRuntime.Export(ref Cache_DADissenterCreate.Value, Native.Library, "DADissenterCreate"))(arg_allocator, arg_status, arg_string);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_DADissenterCreate.Value, Native.Library, "DADissenterCreate"), arg_allocator, arg_status, arg_string, "DADissenterCreate");
     private static class Cache_DADissenterGetStatus { internal static nint Value; }
     public static int DADissenterGetStatus(void* arg_dissenter) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DADissenterGetStatus.Value, Native.Library, "DADissenterGetStatus"))(arg_dissenter);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DADissenterGetStatus.Value, Native.Library, "DADissenterGetStatus"), arg_dissenter, "DADissenterGetStatus");
     private static class Cache_DADissenterGetStatusString { internal static nint Value; }
     public static void* DADissenterGetStatusString(void* arg_dissenter) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DADissenterGetStatusString.Value, Native.Library, "DADissenterGetStatusString"))(arg_dissenter);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADissenterGetStatusString.Value, Native.Library, "DADissenterGetStatusString"), arg_dissenter, "DADissenterGetStatusString");
     private static class Cache_DARegisterDiskAppearedCallback { internal static nint Value; }
     public static void DARegisterDiskAppearedCallback(void* arg_session, void* arg_match, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DARegisterDiskAppearedCallback.Value, Native.Library, "DARegisterDiskAppearedCallback"))(arg_session, arg_match, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskAppearedCallback.Value, Native.Library, "DARegisterDiskAppearedCallback"), arg_session, arg_match, arg_callback, arg_context, "DARegisterDiskAppearedCallback");
     private static class Cache_DARegisterDiskDescriptionChangedCallback { internal static nint Value; }
     public static void DARegisterDiskDescriptionChangedCallback(void* arg_session, void* arg_match, void* arg_watch, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DARegisterDiskDescriptionChangedCallback.Value, Native.Library, "DARegisterDiskDescriptionChangedCallback"))(arg_session, arg_match, arg_watch, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskDescriptionChangedCallback.Value, Native.Library, "DARegisterDiskDescriptionChangedCallback"), arg_session, arg_match, arg_watch, arg_callback, arg_context, "DARegisterDiskDescriptionChangedCallback");
     private static class Cache_DARegisterDiskDisappearedCallback { internal static nint Value; }
     public static void DARegisterDiskDisappearedCallback(void* arg_session, void* arg_match, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DARegisterDiskDisappearedCallback.Value, Native.Library, "DARegisterDiskDisappearedCallback"))(arg_session, arg_match, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskDisappearedCallback.Value, Native.Library, "DARegisterDiskDisappearedCallback"), arg_session, arg_match, arg_callback, arg_context, "DARegisterDiskDisappearedCallback");
     private static class Cache_DADiskMount { internal static nint Value; }
     public static void DADiskMount(void* arg_disk, void* arg_path, uint arg_options, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, uint, void*, void*, void>) ObjCRuntime.Export(ref Cache_DADiskMount.Value, Native.Library, "DADiskMount"))(arg_disk, arg_path, arg_options, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskMount.Value, Native.Library, "DADiskMount"), arg_disk, arg_path, arg_options, arg_callback, arg_context, "DADiskMount");
     private static class Cache_DADiskMountWithArguments { internal static nint Value; }
     public static void DADiskMountWithArguments(void* arg_disk, void* arg_path, uint arg_options, void* arg_callback, void* arg_context, void** arg_arguments) =>
-        ((delegate* unmanaged<void*, void*, uint, void*, void*, void**, void>) ObjCRuntime.Export(ref Cache_DADiskMountWithArguments.Value, Native.Library, "DADiskMountWithArguments"))(arg_disk, arg_path, arg_options, arg_callback, arg_context, arg_arguments);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskMountWithArguments.Value, Native.Library, "DADiskMountWithArguments"), arg_disk, arg_path, arg_options, arg_callback, arg_context, arg_arguments, "DADiskMountWithArguments");
     private static class Cache_DARegisterDiskMountApprovalCallback { internal static nint Value; }
     public static void DARegisterDiskMountApprovalCallback(void* arg_session, void* arg_match, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DARegisterDiskMountApprovalCallback.Value, Native.Library, "DARegisterDiskMountApprovalCallback"))(arg_session, arg_match, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskMountApprovalCallback.Value, Native.Library, "DARegisterDiskMountApprovalCallback"), arg_session, arg_match, arg_callback, arg_context, "DARegisterDiskMountApprovalCallback");
     private static class Cache_DADiskRename { internal static nint Value; }
     public static void DADiskRename(void* arg_disk, void* arg_name, uint arg_options, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, uint, void*, void*, void>) ObjCRuntime.Export(ref Cache_DADiskRename.Value, Native.Library, "DADiskRename"))(arg_disk, arg_name, arg_options, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskRename.Value, Native.Library, "DADiskRename"), arg_disk, arg_name, arg_options, arg_callback, arg_context, "DADiskRename");
     private static class Cache_DADiskUnmount { internal static nint Value; }
     public static void DADiskUnmount(void* arg_disk, uint arg_options, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, void>) ObjCRuntime.Export(ref Cache_DADiskUnmount.Value, Native.Library, "DADiskUnmount"))(arg_disk, arg_options, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskUnmount.Value, Native.Library, "DADiskUnmount"), arg_disk, arg_options, arg_callback, arg_context, "DADiskUnmount");
     private static class Cache_DARegisterDiskUnmountApprovalCallback { internal static nint Value; }
     public static void DARegisterDiskUnmountApprovalCallback(void* arg_session, void* arg_match, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DARegisterDiskUnmountApprovalCallback.Value, Native.Library, "DARegisterDiskUnmountApprovalCallback"))(arg_session, arg_match, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskUnmountApprovalCallback.Value, Native.Library, "DARegisterDiskUnmountApprovalCallback"), arg_session, arg_match, arg_callback, arg_context, "DARegisterDiskUnmountApprovalCallback");
     private static class Cache_DADiskEject { internal static nint Value; }
     public static void DADiskEject(void* arg_disk, uint arg_options, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, void>) ObjCRuntime.Export(ref Cache_DADiskEject.Value, Native.Library, "DADiskEject"))(arg_disk, arg_options, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskEject.Value, Native.Library, "DADiskEject"), arg_disk, arg_options, arg_callback, arg_context, "DADiskEject");
     private static class Cache_DARegisterDiskEjectApprovalCallback { internal static nint Value; }
     public static void DARegisterDiskEjectApprovalCallback(void* arg_session, void* arg_match, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DARegisterDiskEjectApprovalCallback.Value, Native.Library, "DARegisterDiskEjectApprovalCallback"))(arg_session, arg_match, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskEjectApprovalCallback.Value, Native.Library, "DARegisterDiskEjectApprovalCallback"), arg_session, arg_match, arg_callback, arg_context, "DARegisterDiskEjectApprovalCallback");
     private static class Cache_DADiskClaim { internal static nint Value; }
     public static void DADiskClaim(void* arg_disk, uint arg_options, void* arg_release, void* arg_releaseContext, void* arg_callback, void* arg_callbackContext) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DADiskClaim.Value, Native.Library, "DADiskClaim"))(arg_disk, arg_options, arg_release, arg_releaseContext, arg_callback, arg_callbackContext);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskClaim.Value, Native.Library, "DADiskClaim"), arg_disk, arg_options, arg_release, arg_releaseContext, arg_callback, arg_callbackContext, "DADiskClaim");
     private static class Cache_DADiskIsClaimed { internal static nint Value; }
     public static byte DADiskIsClaimed(void* arg_disk) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_DADiskIsClaimed.Value, Native.Library, "DADiskIsClaimed"))(arg_disk);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_DADiskIsClaimed.Value, Native.Library, "DADiskIsClaimed"), arg_disk, "DADiskIsClaimed");
     private static class Cache_DADiskUnclaim { internal static nint Value; }
     public static void DADiskUnclaim(void* arg_disk) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DADiskUnclaim.Value, Native.Library, "DADiskUnclaim"))(arg_disk);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DADiskUnclaim.Value, Native.Library, "DADiskUnclaim"), arg_disk, "DADiskUnclaim");
     private static class Cache_DARegisterDiskPeekCallback { internal static nint Value; }
     public static void DARegisterDiskPeekCallback(void* arg_session, void* arg_match, long arg_order, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, long, void*, void*, void>) ObjCRuntime.Export(ref Cache_DARegisterDiskPeekCallback.Value, Native.Library, "DARegisterDiskPeekCallback"))(arg_session, arg_match, arg_order, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskPeekCallback.Value, Native.Library, "DARegisterDiskPeekCallback"), arg_session, arg_match, arg_order, arg_callback, arg_context, "DARegisterDiskPeekCallback");
     private static class Cache_DADiskGetOptions { internal static nint Value; }
     public static uint DADiskGetOptions(void* arg_disk) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_DADiskGetOptions.Value, Native.Library, "DADiskGetOptions"))(arg_disk);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_DADiskGetOptions.Value, Native.Library, "DADiskGetOptions"), arg_disk, "DADiskGetOptions");
     private static class Cache_DADiskSetOptions { internal static nint Value; }
     public static int DADiskSetOptions(void* arg_disk, uint arg_options, byte arg_value) =>
-        ((delegate* unmanaged<void*, uint, byte, int>) ObjCRuntime.Export(ref Cache_DADiskSetOptions.Value, Native.Library, "DADiskSetOptions"))(arg_disk, arg_options, arg_value);
+        PommeFrameworksDispatch.call_ptr_uint_byte_int(ObjCRuntime.Export(ref Cache_DADiskSetOptions.Value, Native.Library, "DADiskSetOptions"), arg_disk, arg_options, arg_value, "DADiskSetOptions");
     private static class Cache_DAUnregisterCallback { internal static nint Value; }
     public static void DAUnregisterCallback(void* arg_session, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DAUnregisterCallback.Value, Native.Library, "DAUnregisterCallback"))(arg_session, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAUnregisterCallback.Value, Native.Library, "DAUnregisterCallback"), arg_session, arg_callback, arg_context, "DAUnregisterCallback");
     private static class Cache_DAUnregisterApprovalCallback { internal static nint Value; }
     public static void DAUnregisterApprovalCallback(void* arg_session, void* arg_callback, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_DAUnregisterApprovalCallback.Value, Native.Library, "DAUnregisterApprovalCallback"))(arg_session, arg_callback, arg_context);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAUnregisterApprovalCallback.Value, Native.Library, "DAUnregisterApprovalCallback"), arg_session, arg_callback, arg_context, "DAUnregisterApprovalCallback");
     private static class Cache_kDADiskDescriptionVolumeKindKey { internal static nint Value; }
     public static void* kDADiskDescriptionVolumeKindKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeKindKey.Value, Native.Library, "kDADiskDescriptionVolumeKindKey");
     private static class Cache_kDADiskDescriptionVolumeMountableKey { internal static nint Value; }

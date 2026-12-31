@@ -15,52 +15,52 @@ public static unsafe partial class SecurityInterface
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCallbacksAndEngineRef { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithCallbacksAndEngineRef(Security.AuthorizationCallbacks* arg_callbacks, void* arg_engineRef) =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationCallbacks*, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallbacksAndEngineRef.Value, Native.Library, "initWithCallbacks:andEngineRef:"u8), arg_callbacks, arg_engineRef);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallbacksAndEngineRef.Value, Native.Library, "initWithCallbacks:andEngineRef:"u8), arg_callbacks, arg_engineRef));
         private static class Cache_EngineRef { internal static nint Value; }
         public void* EngineRef() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EngineRef.Value, Native.Library, "engineRef"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_EngineRef.Value, Native.Library, "engineRef"u8));
         private static class Cache_Callbacks { internal static nint Value; }
         public Security.AuthorizationCallbacks* Callbacks() =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationCallbacks*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Callbacks.Value, Native.Library, "callbacks"u8));
+            (Security.AuthorizationCallbacks*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Callbacks.Value, Native.Library, "callbacks"u8));
         private static class Cache_ButtonPressed { internal static nint Value; }
         public void ButtonPressed(SecurityInterface.SFButtonType arg_inButtonType) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFButtonType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ButtonPressed.Value, Native.Library, "buttonPressed:"u8), arg_inButtonType);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_ButtonPressed.Value, Native.Library, "buttonPressed:"u8), (uint)arg_inButtonType);
         private static class Cache_LastError { internal static nint Value; }
         public Foundation.NSError LastError() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastError.Value, Native.Library, "lastError"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastError.Value, Native.Library, "lastError"u8)));
         private static class Cache_DidActivate { internal static nint Value; }
         public void DidActivate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidActivate.Value, Native.Library, "didActivate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidActivate.Value, Native.Library, "didActivate"u8));
         private static class Cache_WillActivateWithUser { internal static nint Value; }
         public void WillActivateWithUser(Foundation.NSDictionary arg_inUserInformation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WillActivateWithUser.Value, Native.Library, "willActivateWithUser:"u8), arg_inUserInformation);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WillActivateWithUser.Value, Native.Library, "willActivateWithUser:"u8), arg_inUserInformation.Handle);
         private static class Cache_DidDeactivate { internal static nint Value; }
         public void DidDeactivate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidDeactivate.Value, Native.Library, "didDeactivate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidDeactivate.Value, Native.Library, "didDeactivate"u8));
         private static class Cache_FirstKeyView { internal static nint Value; }
         public AppKit.NSView FirstKeyView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FirstKeyView.Value, Native.Library, "firstKeyView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FirstKeyView.Value, Native.Library, "firstKeyView"u8)));
         private static class Cache_FirstResponder { internal static nint Value; }
         public AppKit.NSResponder FirstResponder() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSResponder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FirstResponder.Value, Native.Library, "firstResponder"u8));
+            new AppKit.NSResponder(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FirstResponder.Value, Native.Library, "firstResponder"u8)));
         private static class Cache_LastKeyView { internal static nint Value; }
         public AppKit.NSView LastKeyView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastKeyView.Value, Native.Library, "lastKeyView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastKeyView.Value, Native.Library, "lastKeyView"u8)));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_inEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_inEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_inEnabled);
         private static class Cache_ViewForType { internal static nint Value; }
         public AppKit.NSView ViewForType(SecurityInterface.SFViewType arg_inType) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFViewType, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ViewForType.Value, Native.Library, "viewForType:"u8), arg_inType);
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_ViewForType.Value, Native.Library, "viewForType:"u8), (uint)arg_inType));
         private static class Cache_DisplayView { internal static nint Value; }
         public void DisplayView() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayView.Value, Native.Library, "displayView"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayView.Value, Native.Library, "displayView"u8));
         private static class Cache_SetButtonEnabled { internal static nint Value; }
         public void SetButtonEnabled(SecurityInterface.SFButtonType arg_inButtonType, bool arg_inEnabled) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFButtonType, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetButtonEnabled.Value, Native.Library, "setButton:enabled:"u8), arg_inButtonType, arg_inEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_uint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetButtonEnabled.Value, Native.Library, "setButton:enabled:"u8), (uint)arg_inButtonType, arg_inEnabled);
         private static class Cache_UpdateView { internal static nint Value; }
         public void UpdateView() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateView.Value, Native.Library, "updateView"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateView.Value, Native.Library, "updateView"u8));
     }
     public readonly partial struct SFAuthorizationView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -71,49 +71,49 @@ public static unsafe partial class SecurityInterface
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SetString { internal static nint Value; }
         public void SetString(sbyte* arg_authorizationString) =>
-            ((delegate* unmanaged<nint, nint, sbyte*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetString.Value, Native.Library, "setString:"u8), arg_authorizationString);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetString.Value, Native.Library, "setString:"u8), arg_authorizationString);
         private static class Cache_SetAuthorizationRights { internal static nint Value; }
         public void SetAuthorizationRights(Security.AuthorizationItemSet* arg_authorizationRights) =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationItemSet*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAuthorizationRights.Value, Native.Library, "setAuthorizationRights:"u8), arg_authorizationRights);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetAuthorizationRights.Value, Native.Library, "setAuthorizationRights:"u8), arg_authorizationRights);
         private static class Cache_AuthorizationRights { internal static nint Value; }
         public Security.AuthorizationItemSet* AuthorizationRights() =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationItemSet*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRights.Value, Native.Library, "authorizationRights"u8));
+            (Security.AuthorizationItemSet*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRights.Value, Native.Library, "authorizationRights"u8));
         private static class Cache_Authorization { internal static nint Value; }
         public SecurityFoundation.SFAuthorization Authorization() =>
-            ((delegate* unmanaged<nint, nint, SecurityFoundation.SFAuthorization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Authorization.Value, Native.Library, "authorization"u8));
+            new SecurityFoundation.SFAuthorization(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Authorization.Value, Native.Library, "authorization"u8)));
         private static class Cache_UpdateStatus { internal static nint Value; }
         public bool UpdateStatus(ObjCRuntime.ObjCObject arg_inSender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateStatus.Value, Native.Library, "updateStatus:"u8), arg_inSender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UpdateStatus.Value, Native.Library, "updateStatus:"u8), arg_inSender.Handle);
         private static class Cache_SetAutoupdate { internal static nint Value; }
         public void SetAutoupdate(bool arg_autoupdate) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoupdate.Value, Native.Library, "setAutoupdate:"u8), arg_autoupdate);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoupdate.Value, Native.Library, "setAutoupdate:"u8), arg_autoupdate);
         private static class Cache_SetAutoupdateInterval { internal static nint Value; }
         public void SetAutoupdateInterval(bool arg_autoupdate, double arg_interval) =>
-            ((delegate* unmanaged<nint, nint, bool, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoupdateInterval.Value, Native.Library, "setAutoupdate:interval:"u8), arg_autoupdate, arg_interval);
+            PommeFrameworksDispatch.msg_nint_nint_bool_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoupdateInterval.Value, Native.Library, "setAutoupdate:interval:"u8), arg_autoupdate, arg_interval);
         private static class Cache_AuthorizationState { internal static nint Value; }
         public SecurityInterface.SFAuthorizationViewState AuthorizationState() =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFAuthorizationViewState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationState.Value, Native.Library, "authorizationState"u8));
+            (SecurityInterface.SFAuthorizationViewState)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationState.Value, Native.Library, "authorizationState"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetFlags { internal static nint Value; }
         public void SetFlags(Security.AuthorizationFlags arg_flags) =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationFlags, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFlags.Value, Native.Library, "setFlags:"u8), arg_flags);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFlags.Value, Native.Library, "setFlags:"u8), (uint)arg_flags);
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_Authorize { internal static nint Value; }
         public bool Authorize(ObjCRuntime.ObjCObject arg_inSender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Authorize.Value, Native.Library, "authorize:"u8), arg_inSender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Authorize.Value, Native.Library, "authorize:"u8), arg_inSender.Handle);
         private static class Cache_Deauthorize { internal static nint Value; }
         public bool Deauthorize(ObjCRuntime.ObjCObject arg_inSender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Deauthorize.Value, Native.Library, "deauthorize:"u8), arg_inSender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Deauthorize.Value, Native.Library, "deauthorize:"u8), arg_inSender.Handle);
     }
     public readonly partial struct SFCertificatePanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -124,46 +124,46 @@ public static unsafe partial class SecurityInterface
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedCertificatePanel { internal static nint Value; }
         public static SecurityInterface.SFCertificatePanel SharedCertificatePanel() =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFCertificatePanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCertificatePanel.Value, Native.Library, "sharedCertificatePanel"u8));
+            new SecurityInterface.SFCertificatePanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCertificatePanel.Value, Native.Library, "sharedCertificatePanel"u8)));
         private static class Cache_RunModalForTrustShowGroup { internal static nint Value; }
         public nint RunModalForTrustShowGroup(void* arg_trust, bool arg_showGroup) =>
-            ((delegate* unmanaged<nint, nint, void*, bool, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalForTrustShowGroup.Value, Native.Library, "runModalForTrust:showGroup:"u8), arg_trust, arg_showGroup);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForTrustShowGroup.Value, Native.Library, "runModalForTrust:showGroup:"u8), arg_trust, arg_showGroup);
         private static class Cache_RunModalForCertificatesShowGroup { internal static nint Value; }
         public nint RunModalForCertificatesShowGroup(Foundation.NSArray arg_certificates, bool arg_showGroup) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, bool, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalForCertificatesShowGroup.Value, Native.Library, "runModalForCertificates:showGroup:"u8), arg_certificates, arg_showGroup);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForCertificatesShowGroup.Value, Native.Library, "runModalForCertificates:showGroup:"u8), arg_certificates.Handle, arg_showGroup);
         private static class Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustShowGroup { internal static nint Value; }
         public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustShowGroup(AppKit.NSWindow arg_docWindow, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo, void* arg_trust, bool arg_showGroup) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void*, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustShowGroup.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:showGroup:"u8), arg_docWindow, arg_delegate, arg_didEndSelector, arg_contextInfo, arg_trust, arg_showGroup);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_ptr_bool_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustShowGroup.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:showGroup:"u8), arg_docWindow.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo, arg_trust, arg_showGroup);
         private static class Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoCertificatesShowGroup { internal static nint Value; }
         public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoCertificatesShowGroup(AppKit.NSWindow arg_docWindow, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo, Foundation.NSArray arg_certificates, bool arg_showGroup) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, Foundation.NSArray, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoCertificatesShowGroup.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:certificates:showGroup:"u8), arg_docWindow, arg_delegate, arg_didEndSelector, arg_contextInfo, arg_certificates, arg_showGroup);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoCertificatesShowGroup.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:certificates:showGroup:"u8), arg_docWindow.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo, arg_certificates.Handle, arg_showGroup);
         private static class Cache_SetPolicies { internal static nint Value; }
         public void SetPolicies(ObjCRuntime.ObjCObject arg_policies) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPolicies.Value, Native.Library, "setPolicies:"u8), arg_policies);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPolicies.Value, Native.Library, "setPolicies:"u8), arg_policies.Handle);
         private static class Cache_Policies { internal static nint Value; }
         public Foundation.NSArray Policies() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Policies.Value, Native.Library, "policies"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Policies.Value, Native.Library, "policies"u8)));
         private static class Cache_SetDefaultButtonTitle { internal static nint Value; }
         public void SetDefaultButtonTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultButtonTitle.Value, Native.Library, "setDefaultButtonTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultButtonTitle.Value, Native.Library, "setDefaultButtonTitle:"u8), arg_title.Handle);
         private static class Cache_SetAlternateButtonTitle { internal static nint Value; }
         public void SetAlternateButtonTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAlternateButtonTitle.Value, Native.Library, "setAlternateButtonTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlternateButtonTitle.Value, Native.Library, "setAlternateButtonTitle:"u8), arg_title.Handle);
         private static class Cache_SetShowsHelp { internal static nint Value; }
         public void SetShowsHelp(bool arg_showsHelp) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsHelp.Value, Native.Library, "setShowsHelp:"u8), arg_showsHelp);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsHelp.Value, Native.Library, "setShowsHelp:"u8), arg_showsHelp);
         private static class Cache_ShowsHelp { internal static nint Value; }
         public bool ShowsHelp() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsHelp.Value, Native.Library, "showsHelp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsHelp.Value, Native.Library, "showsHelp"u8));
         private static class Cache_SetHelpAnchor { internal static nint Value; }
         public void SetHelpAnchor(Foundation.NSString arg_anchor) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHelpAnchor.Value, Native.Library, "setHelpAnchor:"u8), arg_anchor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHelpAnchor.Value, Native.Library, "setHelpAnchor:"u8), arg_anchor.Handle);
         private static class Cache_HelpAnchor { internal static nint Value; }
         public Foundation.NSString HelpAnchor() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HelpAnchor.Value, Native.Library, "helpAnchor"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HelpAnchor.Value, Native.Library, "helpAnchor"u8)));
         private static class Cache_CertificateView { internal static nint Value; }
         public SecurityInterface.SFCertificateView CertificateView() =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFCertificateView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CertificateView.Value, Native.Library, "certificateView"u8));
+            new SecurityInterface.SFCertificateView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CertificateView.Value, Native.Library, "certificateView"u8)));
     }
     public readonly partial struct SFCertificateView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -174,49 +174,49 @@ public static unsafe partial class SecurityInterface
         public AppKit.NSVisualEffectView AsNSVisualEffectView => new(Handle);
         private static class Cache_SetCertificate { internal static nint Value; }
         public void SetCertificate(void* arg_certificate) =>
-            ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCertificate.Value, Native.Library, "setCertificate:"u8), arg_certificate);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetCertificate.Value, Native.Library, "setCertificate:"u8), arg_certificate);
         private static class Cache_Certificate { internal static nint Value; }
         public void* Certificate() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Certificate.Value, Native.Library, "certificate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Certificate.Value, Native.Library, "certificate"u8));
         private static class Cache_SetPolicies { internal static nint Value; }
         public void SetPolicies(ObjCRuntime.ObjCObject arg_policies) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPolicies.Value, Native.Library, "setPolicies:"u8), arg_policies);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPolicies.Value, Native.Library, "setPolicies:"u8), arg_policies.Handle);
         private static class Cache_Policies { internal static nint Value; }
         public Foundation.NSArray Policies() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Policies.Value, Native.Library, "policies"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Policies.Value, Native.Library, "policies"u8)));
         private static class Cache_SetEditableTrust { internal static nint Value; }
         public void SetEditableTrust(bool arg_editable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEditableTrust.Value, Native.Library, "setEditableTrust:"u8), arg_editable);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEditableTrust.Value, Native.Library, "setEditableTrust:"u8), arg_editable);
         private static class Cache_IsEditable { internal static nint Value; }
         public bool IsEditable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEditable.Value, Native.Library, "isEditable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEditable.Value, Native.Library, "isEditable"u8));
         private static class Cache_SetDisplayTrust { internal static nint Value; }
         public void SetDisplayTrust(bool arg_display) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayTrust.Value, Native.Library, "setDisplayTrust:"u8), arg_display);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayTrust.Value, Native.Library, "setDisplayTrust:"u8), arg_display);
         private static class Cache_IsTrustDisplayed { internal static nint Value; }
         public bool IsTrustDisplayed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsTrustDisplayed.Value, Native.Library, "isTrustDisplayed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsTrustDisplayed.Value, Native.Library, "isTrustDisplayed"u8));
         private static class Cache_SaveTrustSettings { internal static nint Value; }
         public void SaveTrustSettings() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveTrustSettings.Value, Native.Library, "saveTrustSettings"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveTrustSettings.Value, Native.Library, "saveTrustSettings"u8));
         private static class Cache_SetDisplayDetails { internal static nint Value; }
         public void SetDisplayDetails(bool arg_display) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayDetails.Value, Native.Library, "setDisplayDetails:"u8), arg_display);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayDetails.Value, Native.Library, "setDisplayDetails:"u8), arg_display);
         private static class Cache_DetailsDisplayed { internal static nint Value; }
         public bool DetailsDisplayed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetailsDisplayed.Value, Native.Library, "detailsDisplayed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DetailsDisplayed.Value, Native.Library, "detailsDisplayed"u8));
         private static class Cache_SetDetailsDisclosed { internal static nint Value; }
         public void SetDetailsDisclosed(bool arg_disclosed) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDetailsDisclosed.Value, Native.Library, "setDetailsDisclosed:"u8), arg_disclosed);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDetailsDisclosed.Value, Native.Library, "setDetailsDisclosed:"u8), arg_disclosed);
         private static class Cache_DetailsDisclosed { internal static nint Value; }
         public bool DetailsDisclosed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetailsDisclosed.Value, Native.Library, "detailsDisclosed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DetailsDisclosed.Value, Native.Library, "detailsDisclosed"u8));
         private static class Cache_SetPoliciesDisclosed { internal static nint Value; }
         public void SetPoliciesDisclosed(bool arg_disclosed) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPoliciesDisclosed.Value, Native.Library, "setPoliciesDisclosed:"u8), arg_disclosed);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPoliciesDisclosed.Value, Native.Library, "setPoliciesDisclosed:"u8), arg_disclosed);
         private static class Cache_PoliciesDisclosed { internal static nint Value; }
         public bool PoliciesDisclosed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PoliciesDisclosed.Value, Native.Library, "policiesDisclosed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PoliciesDisclosed.Value, Native.Library, "policiesDisclosed"u8));
     }
     public readonly partial struct SFCertificateTrustPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -227,19 +227,19 @@ public static unsafe partial class SecurityInterface
         public SecurityInterface.SFCertificatePanel AsSFCertificatePanel => new(Handle);
         private static class Cache_SharedCertificateTrustPanel { internal static nint Value; }
         public static SecurityInterface.SFCertificateTrustPanel SharedCertificateTrustPanel() =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFCertificateTrustPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCertificateTrustPanel.Value, Native.Library, "sharedCertificateTrustPanel"u8));
+            new SecurityInterface.SFCertificateTrustPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCertificateTrustPanel.Value, Native.Library, "sharedCertificateTrustPanel"u8)));
         private static class Cache_RunModalForTrustMessage { internal static nint Value; }
         public nint RunModalForTrustMessage(void* arg_trust, Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, void*, Foundation.NSString, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalForTrustMessage.Value, Native.Library, "runModalForTrust:message:"u8), arg_trust, arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForTrustMessage.Value, Native.Library, "runModalForTrust:message:"u8), arg_trust, arg_message.Handle);
         private static class Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustMessage { internal static nint Value; }
         public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustMessage(AppKit.NSWindow arg_docWindow, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo, void* arg_trust, Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void*, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustMessage.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:message:"u8), arg_docWindow, arg_delegate, arg_didEndSelector, arg_contextInfo, arg_trust, arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustMessage.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:message:"u8), arg_docWindow.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo, arg_trust, arg_message.Handle);
         private static class Cache_SetInformativeText { internal static nint Value; }
         public void SetInformativeText(Foundation.NSString arg_informativeText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInformativeText.Value, Native.Library, "setInformativeText:"u8), arg_informativeText);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInformativeText.Value, Native.Library, "setInformativeText:"u8), arg_informativeText.Handle);
         private static class Cache_InformativeText { internal static nint Value; }
         public Foundation.NSString InformativeText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InformativeText.Value, Native.Library, "informativeText"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InformativeText.Value, Native.Library, "informativeText"u8)));
     }
     public readonly partial struct SFChooseIdentityPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -250,52 +250,52 @@ public static unsafe partial class SecurityInterface
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedChooseIdentityPanel { internal static nint Value; }
         public static SecurityInterface.SFChooseIdentityPanel SharedChooseIdentityPanel() =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFChooseIdentityPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedChooseIdentityPanel.Value, Native.Library, "sharedChooseIdentityPanel"u8));
+            new SecurityInterface.SFChooseIdentityPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedChooseIdentityPanel.Value, Native.Library, "sharedChooseIdentityPanel"u8)));
         private static class Cache_RunModalForIdentitiesMessage { internal static nint Value; }
         public nint RunModalForIdentitiesMessage(Foundation.NSArray arg_identities, Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalForIdentitiesMessage.Value, Native.Library, "runModalForIdentities:message:"u8), arg_identities, arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForIdentitiesMessage.Value, Native.Library, "runModalForIdentities:message:"u8), arg_identities.Handle, arg_message.Handle);
         private static class Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoIdentitiesMessage { internal static nint Value; }
         public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoIdentitiesMessage(AppKit.NSWindow arg_docWindow, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo, Foundation.NSArray arg_identities, Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, Foundation.NSArray, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoIdentitiesMessage.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:identities:message:"u8), arg_docWindow, arg_delegate, arg_didEndSelector, arg_contextInfo, arg_identities, arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoIdentitiesMessage.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:identities:message:"u8), arg_docWindow.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo, arg_identities.Handle, arg_message.Handle);
         private static class Cache_Identity { internal static nint Value; }
         public void* Identity() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identity.Value, Native.Library, "identity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Identity.Value, Native.Library, "identity"u8));
         private static class Cache_SetPolicies { internal static nint Value; }
         public void SetPolicies(ObjCRuntime.ObjCObject arg_policies) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPolicies.Value, Native.Library, "setPolicies:"u8), arg_policies);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPolicies.Value, Native.Library, "setPolicies:"u8), arg_policies.Handle);
         private static class Cache_Policies { internal static nint Value; }
         public Foundation.NSArray Policies() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Policies.Value, Native.Library, "policies"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Policies.Value, Native.Library, "policies"u8)));
         private static class Cache_SetDefaultButtonTitle { internal static nint Value; }
         public void SetDefaultButtonTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultButtonTitle.Value, Native.Library, "setDefaultButtonTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultButtonTitle.Value, Native.Library, "setDefaultButtonTitle:"u8), arg_title.Handle);
         private static class Cache_SetAlternateButtonTitle { internal static nint Value; }
         public void SetAlternateButtonTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAlternateButtonTitle.Value, Native.Library, "setAlternateButtonTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlternateButtonTitle.Value, Native.Library, "setAlternateButtonTitle:"u8), arg_title.Handle);
         private static class Cache_SetShowsHelp { internal static nint Value; }
         public void SetShowsHelp(bool arg_showsHelp) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsHelp.Value, Native.Library, "setShowsHelp:"u8), arg_showsHelp);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsHelp.Value, Native.Library, "setShowsHelp:"u8), arg_showsHelp);
         private static class Cache_ShowsHelp { internal static nint Value; }
         public bool ShowsHelp() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsHelp.Value, Native.Library, "showsHelp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsHelp.Value, Native.Library, "showsHelp"u8));
         private static class Cache_SetHelpAnchor { internal static nint Value; }
         public void SetHelpAnchor(Foundation.NSString arg_anchor) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHelpAnchor.Value, Native.Library, "setHelpAnchor:"u8), arg_anchor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHelpAnchor.Value, Native.Library, "setHelpAnchor:"u8), arg_anchor.Handle);
         private static class Cache_HelpAnchor { internal static nint Value; }
         public Foundation.NSString HelpAnchor() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HelpAnchor.Value, Native.Library, "helpAnchor"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HelpAnchor.Value, Native.Library, "helpAnchor"u8)));
         private static class Cache_SetInformativeText { internal static nint Value; }
         public void SetInformativeText(Foundation.NSString arg_informativeText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInformativeText.Value, Native.Library, "setInformativeText:"u8), arg_informativeText);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInformativeText.Value, Native.Library, "setInformativeText:"u8), arg_informativeText.Handle);
         private static class Cache_InformativeText { internal static nint Value; }
         public Foundation.NSString InformativeText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InformativeText.Value, Native.Library, "informativeText"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InformativeText.Value, Native.Library, "informativeText"u8)));
         private static class Cache_SetDomain { internal static nint Value; }
         public void SetDomain(Foundation.NSString arg_domainString) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDomain.Value, Native.Library, "setDomain:"u8), arg_domainString);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDomain.Value, Native.Library, "setDomain:"u8), arg_domainString.Handle);
         private static class Cache_Domain { internal static nint Value; }
         public Foundation.NSString Domain() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8)));
     }
     public readonly partial struct SFChooseIdentityTableCellView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -306,10 +306,10 @@ public static unsafe partial class SecurityInterface
         public AppKit.NSTableCellView AsNSTableCellView => new(Handle);
         private static class Cache_IssuerTextField { internal static nint Value; }
         public AppKit.NSTextField IssuerTextField() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSTextField>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssuerTextField.Value, Native.Library, "issuerTextField"u8));
+            new AppKit.NSTextField(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IssuerTextField.Value, Native.Library, "issuerTextField"u8)));
         private static class Cache_SetIssuerTextField { internal static nint Value; }
         public void SetIssuerTextField(AppKit.NSTextField arg_issuerTextField) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSTextField, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIssuerTextField.Value, Native.Library, "setIssuerTextField:"u8), arg_issuerTextField);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIssuerTextField.Value, Native.Library, "setIssuerTextField:"u8), arg_issuerTextField.Handle);
     }
     public readonly partial struct SFKeychainSavePanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -320,22 +320,22 @@ public static unsafe partial class SecurityInterface
         public AppKit.NSSavePanel AsNSSavePanel => new(Handle);
         private static class Cache_SharedKeychainSavePanel { internal static nint Value; }
         public static SecurityInterface.SFKeychainSavePanel SharedKeychainSavePanel() =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFKeychainSavePanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedKeychainSavePanel.Value, Native.Library, "sharedKeychainSavePanel"u8));
+            new SecurityInterface.SFKeychainSavePanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedKeychainSavePanel.Value, Native.Library, "sharedKeychainSavePanel"u8)));
         private static class Cache_RunModalForDirectoryFile { internal static nint Value; }
         public nint RunModalForDirectoryFile(Foundation.NSString arg_path, Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalForDirectoryFile.Value, Native.Library, "runModalForDirectory:file:"u8), arg_path, arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForDirectoryFile.Value, Native.Library, "runModalForDirectory:file:"u8), arg_path.Handle, arg_name.Handle);
         private static class Cache_SetPassword { internal static nint Value; }
         public void SetPassword(Foundation.NSString arg_password) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPassword.Value, Native.Library, "setPassword:"u8), arg_password);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPassword.Value, Native.Library, "setPassword:"u8), arg_password.Handle);
         private static class Cache_Keychain { internal static nint Value; }
         public void* Keychain() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Keychain.Value, Native.Library, "keychain"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Keychain.Value, Native.Library, "keychain"u8));
         private static class Cache_Error { internal static nint Value; }
         public Foundation.NSError Error() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8)));
         private static class Cache_BeginSheetForDirectoryFileModalForWindowModalDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public void BeginSheetForDirectoryFileModalForWindowModalDelegateDidEndSelectorContextInfo(Foundation.NSString arg_path, Foundation.NSString arg_name, AppKit.NSWindow arg_docWindow, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForDirectoryFileModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetForDirectory:file:modalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_path, arg_name, arg_docWindow, arg_delegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForDirectoryFileModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetForDirectory:file:modalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_path.Handle, arg_name.Handle, arg_docWindow.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
     }
     public readonly partial struct SFKeychainSettingsPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -346,13 +346,13 @@ public static unsafe partial class SecurityInterface
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedKeychainSettingsPanel { internal static nint Value; }
         public static SecurityInterface.SFKeychainSettingsPanel SharedKeychainSettingsPanel() =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFKeychainSettingsPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedKeychainSettingsPanel.Value, Native.Library, "sharedKeychainSettingsPanel"u8));
+            new SecurityInterface.SFKeychainSettingsPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedKeychainSettingsPanel.Value, Native.Library, "sharedKeychainSettingsPanel"u8)));
         private static class Cache_RunModalForSettingsKeychain { internal static nint Value; }
         public nint RunModalForSettingsKeychain(Security.SecKeychainSettings* arg_settings, void* arg_keychain) =>
-            ((delegate* unmanaged<nint, nint, Security.SecKeychainSettings*, void*, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModalForSettingsKeychain.Value, Native.Library, "runModalForSettings:keychain:"u8), arg_settings, arg_keychain);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForSettingsKeychain.Value, Native.Library, "runModalForSettings:keychain:"u8), arg_settings, arg_keychain);
         private static class Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoSettingsKeychain { internal static nint Value; }
         public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoSettingsKeychain(AppKit.NSWindow arg_docWindow, ObjCRuntime.ObjCObject arg_delegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo, Security.SecKeychainSettings* arg_settings, void* arg_keychain) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, Security.SecKeychainSettings*, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoSettingsKeychain.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:settings:keychain:"u8), arg_docWindow, arg_delegate, arg_didEndSelector, arg_contextInfo, arg_settings, arg_keychain);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_ptr_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoSettingsKeychain.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:settings:keychain:"u8), arg_docWindow.Handle, arg_delegate.Handle, arg_didEndSelector.Handle, arg_contextInfo, arg_settings, arg_keychain);
     }
     public enum SFButtonType : uint
     {
@@ -382,28 +382,28 @@ public static unsafe partial class SecurityInterface
         public ObjCRuntime.NSObject Receiver => new(Handle);
         private static class Cache_AuthorizationViewDidAuthorize { internal static nint Value; }
         public void AuthorizationViewDidAuthorize(SecurityInterface.SFAuthorizationView arg_view) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFAuthorizationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewDidAuthorize.Value, Native.Library, "authorizationViewDidAuthorize:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewDidAuthorize.Value, Native.Library, "authorizationViewDidAuthorize:"u8), arg_view.Handle);
         private static class Cache_AuthorizationViewDidDeauthorize { internal static nint Value; }
         public void AuthorizationViewDidDeauthorize(SecurityInterface.SFAuthorizationView arg_view) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFAuthorizationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewDidDeauthorize.Value, Native.Library, "authorizationViewDidDeauthorize:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewDidDeauthorize.Value, Native.Library, "authorizationViewDidDeauthorize:"u8), arg_view.Handle);
         private static class Cache_AuthorizationViewShouldDeauthorize { internal static nint Value; }
         public bool AuthorizationViewShouldDeauthorize(SecurityInterface.SFAuthorizationView arg_view) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFAuthorizationView, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewShouldDeauthorize.Value, Native.Library, "authorizationViewShouldDeauthorize:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewShouldDeauthorize.Value, Native.Library, "authorizationViewShouldDeauthorize:"u8), arg_view.Handle);
         private static class Cache_AuthorizationViewCreatedAuthorization { internal static nint Value; }
         public void AuthorizationViewCreatedAuthorization(SecurityInterface.SFAuthorizationView arg_view) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFAuthorizationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewCreatedAuthorization.Value, Native.Library, "authorizationViewCreatedAuthorization:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewCreatedAuthorization.Value, Native.Library, "authorizationViewCreatedAuthorization:"u8), arg_view.Handle);
         private static class Cache_AuthorizationViewReleasedAuthorization { internal static nint Value; }
         public void AuthorizationViewReleasedAuthorization(SecurityInterface.SFAuthorizationView arg_view) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFAuthorizationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewReleasedAuthorization.Value, Native.Library, "authorizationViewReleasedAuthorization:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewReleasedAuthorization.Value, Native.Library, "authorizationViewReleasedAuthorization:"u8), arg_view.Handle);
         private static class Cache_AuthorizationViewDidHide { internal static nint Value; }
         public void AuthorizationViewDidHide(SecurityInterface.SFAuthorizationView arg_view) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFAuthorizationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewDidHide.Value, Native.Library, "authorizationViewDidHide:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationViewDidHide.Value, Native.Library, "authorizationViewDidHide:"u8), arg_view.Handle);
         private static class Cache_CertificatePanelShowHelp { internal static nint Value; }
         public bool CertificatePanelShowHelp(SecurityInterface.SFCertificatePanel arg_sender) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFCertificatePanel, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CertificatePanelShowHelp.Value, Native.Library, "certificatePanelShowHelp:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CertificatePanelShowHelp.Value, Native.Library, "certificatePanelShowHelp:"u8), arg_sender.Handle);
         private static class Cache_ChooseIdentityPanelShowHelp { internal static nint Value; }
         public bool ChooseIdentityPanelShowHelp(SecurityInterface.SFChooseIdentityPanel arg_sender) =>
-            ((delegate* unmanaged<nint, nint, SecurityInterface.SFChooseIdentityPanel, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChooseIdentityPanelShowHelp.Value, Native.Library, "chooseIdentityPanelShowHelp:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ChooseIdentityPanelShowHelp.Value, Native.Library, "chooseIdentityPanelShowHelp:"u8), arg_sender.Handle);
     }
     private static class Cache_SFAuthorizationPluginViewUserNameKey { internal static nint Value; }
     public static Foundation.NSString SFAuthorizationPluginViewUserNameKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SFAuthorizationPluginViewUserNameKey.Value, Native.Library, "SFAuthorizationPluginViewUserNameKey");

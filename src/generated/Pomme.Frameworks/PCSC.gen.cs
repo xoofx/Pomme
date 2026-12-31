@@ -208,184 +208,184 @@ public static unsafe partial class PCSC
     }
     private static class Cache_pcsc_stringify_error { internal static nint Value; }
     public static sbyte* pcsc_stringify_error(int arg_err) =>
-        ((delegate* unmanaged<int, sbyte*>) ObjCRuntime.Export(ref Cache_pcsc_stringify_error.Value, Native.Library, "pcsc_stringify_error"))(arg_err);
+        (sbyte*)PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_pcsc_stringify_error.Value, Native.Library, "pcsc_stringify_error"), arg_err, "pcsc_stringify_error");
     private static class Cache_SCardEstablishContext { internal static nint Value; }
     public static int SCardEstablishContext(uint arg_dwScope, void* arg_pvReserved1, void* arg_pvReserved2, int* arg_phContext) =>
-        ((delegate* unmanaged<uint, void*, void*, int*, int>) ObjCRuntime.Export(ref Cache_SCardEstablishContext.Value, Native.Library, "SCardEstablishContext"))(arg_dwScope, arg_pvReserved1, arg_pvReserved2, arg_phContext);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardEstablishContext.Value, Native.Library, "SCardEstablishContext"), arg_dwScope, arg_pvReserved1, arg_pvReserved2, arg_phContext, "SCardEstablishContext");
     private static class Cache_SCardReleaseContext { internal static nint Value; }
     public static int SCardReleaseContext(int arg_hContext) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_SCardReleaseContext.Value, Native.Library, "SCardReleaseContext"))(arg_hContext);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_SCardReleaseContext.Value, Native.Library, "SCardReleaseContext"), arg_hContext, "SCardReleaseContext");
     private static class Cache_SCardIsValidContext { internal static nint Value; }
     public static int SCardIsValidContext(int arg_hContext) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_SCardIsValidContext.Value, Native.Library, "SCardIsValidContext"))(arg_hContext);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_SCardIsValidContext.Value, Native.Library, "SCardIsValidContext"), arg_hContext, "SCardIsValidContext");
     private static class Cache_SCardSetTimeout { internal static nint Value; }
     public static int SCardSetTimeout(int arg_hContext, uint arg_dwTimeout) =>
-        ((delegate* unmanaged<int, uint, int>) ObjCRuntime.Export(ref Cache_SCardSetTimeout.Value, Native.Library, "SCardSetTimeout"))(arg_hContext, arg_dwTimeout);
+        PommeFrameworksDispatch.call_int_uint_int(ObjCRuntime.Export(ref Cache_SCardSetTimeout.Value, Native.Library, "SCardSetTimeout"), arg_hContext, arg_dwTimeout, "SCardSetTimeout");
     private static class Cache_SCardConnect { internal static nint Value; }
     public static int SCardConnect(int arg_hContext, sbyte* arg_szReader, uint arg_dwShareMode, uint arg_dwPreferredProtocols, int* arg_phCard, uint* arg_pdwActiveProtocol) =>
-        ((delegate* unmanaged<int, sbyte*, uint, uint, int*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardConnect.Value, Native.Library, "SCardConnect"))(arg_hContext, arg_szReader, arg_dwShareMode, arg_dwPreferredProtocols, arg_phCard, arg_pdwActiveProtocol);
+        PommeFrameworksDispatch.call_int_ptr_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardConnect.Value, Native.Library, "SCardConnect"), arg_hContext, arg_szReader, arg_dwShareMode, arg_dwPreferredProtocols, arg_phCard, arg_pdwActiveProtocol, "SCardConnect");
     private static class Cache_SCardReconnect { internal static nint Value; }
     public static int SCardReconnect(int arg_hCard, uint arg_dwShareMode, uint arg_dwPreferredProtocols, uint arg_dwInitialization, uint* arg_pdwActiveProtocol) =>
-        ((delegate* unmanaged<int, uint, uint, uint, uint*, int>) ObjCRuntime.Export(ref Cache_SCardReconnect.Value, Native.Library, "SCardReconnect"))(arg_hCard, arg_dwShareMode, arg_dwPreferredProtocols, arg_dwInitialization, arg_pdwActiveProtocol);
+        PommeFrameworksDispatch.call_int_uint_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_SCardReconnect.Value, Native.Library, "SCardReconnect"), arg_hCard, arg_dwShareMode, arg_dwPreferredProtocols, arg_dwInitialization, arg_pdwActiveProtocol, "SCardReconnect");
     private static class Cache_SCardDisconnect { internal static nint Value; }
     public static int SCardDisconnect(int arg_hCard, uint arg_dwDisposition) =>
-        ((delegate* unmanaged<int, uint, int>) ObjCRuntime.Export(ref Cache_SCardDisconnect.Value, Native.Library, "SCardDisconnect"))(arg_hCard, arg_dwDisposition);
+        PommeFrameworksDispatch.call_int_uint_int(ObjCRuntime.Export(ref Cache_SCardDisconnect.Value, Native.Library, "SCardDisconnect"), arg_hCard, arg_dwDisposition, "SCardDisconnect");
     private static class Cache_SCardBeginTransaction { internal static nint Value; }
     public static int SCardBeginTransaction(int arg_hCard) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_SCardBeginTransaction.Value, Native.Library, "SCardBeginTransaction"))(arg_hCard);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_SCardBeginTransaction.Value, Native.Library, "SCardBeginTransaction"), arg_hCard, "SCardBeginTransaction");
     private static class Cache_SCardEndTransaction { internal static nint Value; }
     public static int SCardEndTransaction(int arg_hCard, uint arg_dwDisposition) =>
-        ((delegate* unmanaged<int, uint, int>) ObjCRuntime.Export(ref Cache_SCardEndTransaction.Value, Native.Library, "SCardEndTransaction"))(arg_hCard, arg_dwDisposition);
+        PommeFrameworksDispatch.call_int_uint_int(ObjCRuntime.Export(ref Cache_SCardEndTransaction.Value, Native.Library, "SCardEndTransaction"), arg_hCard, arg_dwDisposition, "SCardEndTransaction");
     private static class Cache_SCardCancelTransaction { internal static nint Value; }
     public static int SCardCancelTransaction(int arg_hCard) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_SCardCancelTransaction.Value, Native.Library, "SCardCancelTransaction"))(arg_hCard);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_SCardCancelTransaction.Value, Native.Library, "SCardCancelTransaction"), arg_hCard, "SCardCancelTransaction");
     private static class Cache_SCardStatus { internal static nint Value; }
     public static int SCardStatus(int arg_hCard, sbyte* arg_mszReaderNames, uint* arg_pcchReaderLen, uint* arg_pdwState, uint* arg_pdwProtocol, byte* arg_pbAtr, uint* arg_pcbAtrLen) =>
-        ((delegate* unmanaged<int, sbyte*, uint*, uint*, uint*, byte*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardStatus.Value, Native.Library, "SCardStatus"))(arg_hCard, arg_mszReaderNames, arg_pcchReaderLen, arg_pdwState, arg_pdwProtocol, arg_pbAtr, arg_pcbAtrLen);
+        PommeFrameworksDispatch.call_int_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardStatus.Value, Native.Library, "SCardStatus"), arg_hCard, arg_mszReaderNames, arg_pcchReaderLen, arg_pdwState, arg_pdwProtocol, arg_pbAtr, arg_pcbAtrLen, "SCardStatus");
     private static class Cache_SCardGetStatusChange { internal static nint Value; }
     public static int SCardGetStatusChange(int arg_hContext, uint arg_dwTimeout, PCSC.SCARD_READERSTATE_A* arg_rgReaderStates, uint arg_cReaders) =>
-        ((delegate* unmanaged<int, uint, PCSC.SCARD_READERSTATE_A*, uint, int>) ObjCRuntime.Export(ref Cache_SCardGetStatusChange.Value, Native.Library, "SCardGetStatusChange"))(arg_hContext, arg_dwTimeout, arg_rgReaderStates, arg_cReaders);
+        PommeFrameworksDispatch.call_int_uint_ptr_uint_int(ObjCRuntime.Export(ref Cache_SCardGetStatusChange.Value, Native.Library, "SCardGetStatusChange"), arg_hContext, arg_dwTimeout, arg_rgReaderStates, arg_cReaders, "SCardGetStatusChange");
     private static class Cache_SCardControl { internal static nint Value; }
     public static int SCardControl(int arg_hCard, void* arg_pbSendBuffer, uint arg_cbSendLength, void* arg_pbRecvBuffer, uint* arg_pcbRecvLength) =>
-        ((delegate* unmanaged<int, void*, uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardControl.Value, Native.Library, "SCardControl"))(arg_hCard, arg_pbSendBuffer, arg_cbSendLength, arg_pbRecvBuffer, arg_pcbRecvLength);
+        PommeFrameworksDispatch.call_int_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardControl.Value, Native.Library, "SCardControl"), arg_hCard, arg_pbSendBuffer, arg_cbSendLength, arg_pbRecvBuffer, arg_pcbRecvLength, "SCardControl");
     private static class Cache_SCardControl132 { internal static nint Value; }
     public static int SCardControl132(int arg_hCard, uint arg_dwControlCode, void* arg_pbSendBuffer, uint arg_cbSendLength, void* arg_pbRecvBuffer, uint arg_cbRecvLength, uint* arg_lpBytesReturned) =>
-        ((delegate* unmanaged<int, uint, void*, uint, void*, uint, uint*, int>) ObjCRuntime.Export(ref Cache_SCardControl132.Value, Native.Library, "SCardControl132"))(arg_hCard, arg_dwControlCode, arg_pbSendBuffer, arg_cbSendLength, arg_pbRecvBuffer, arg_cbRecvLength, arg_lpBytesReturned);
+        PommeFrameworksDispatch.call_int_uint_ptr_uint_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SCardControl132.Value, Native.Library, "SCardControl132"), arg_hCard, arg_dwControlCode, arg_pbSendBuffer, arg_cbSendLength, arg_pbRecvBuffer, arg_cbRecvLength, arg_lpBytesReturned, "SCardControl132");
     private static class Cache_SCardTransmit { internal static nint Value; }
     public static int SCardTransmit(int arg_hCard, PCSC._SCARD_IO_REQUEST* arg_pioSendPci, byte* arg_pbSendBuffer, uint arg_cbSendLength, PCSC._SCARD_IO_REQUEST* arg_pioRecvPci, byte* arg_pbRecvBuffer, uint* arg_pcbRecvLength) =>
-        ((delegate* unmanaged<int, PCSC._SCARD_IO_REQUEST*, byte*, uint, PCSC._SCARD_IO_REQUEST*, byte*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardTransmit.Value, Native.Library, "SCardTransmit"))(arg_hCard, arg_pioSendPci, arg_pbSendBuffer, arg_cbSendLength, arg_pioRecvPci, arg_pbRecvBuffer, arg_pcbRecvLength);
+        PommeFrameworksDispatch.call_int_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardTransmit.Value, Native.Library, "SCardTransmit"), arg_hCard, arg_pioSendPci, arg_pbSendBuffer, arg_cbSendLength, arg_pioRecvPci, arg_pbRecvBuffer, arg_pcbRecvLength, "SCardTransmit");
     private static class Cache_SCardListReaderGroups { internal static nint Value; }
     public static int SCardListReaderGroups(int arg_hContext, sbyte* arg_mszGroups, uint* arg_pcchGroups) =>
-        ((delegate* unmanaged<int, sbyte*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardListReaderGroups.Value, Native.Library, "SCardListReaderGroups"))(arg_hContext, arg_mszGroups, arg_pcchGroups);
+        PommeFrameworksDispatch.call_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardListReaderGroups.Value, Native.Library, "SCardListReaderGroups"), arg_hContext, arg_mszGroups, arg_pcchGroups, "SCardListReaderGroups");
     private static class Cache_SCardListReaders { internal static nint Value; }
     public static int SCardListReaders(int arg_hContext, sbyte* arg_mszGroups, sbyte* arg_mszReaders, uint* arg_pcchReaders) =>
-        ((delegate* unmanaged<int, sbyte*, sbyte*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardListReaders.Value, Native.Library, "SCardListReaders"))(arg_hContext, arg_mszGroups, arg_mszReaders, arg_pcchReaders);
+        PommeFrameworksDispatch.call_int_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardListReaders.Value, Native.Library, "SCardListReaders"), arg_hContext, arg_mszGroups, arg_mszReaders, arg_pcchReaders, "SCardListReaders");
     private static class Cache_SCardCancel { internal static nint Value; }
     public static int SCardCancel(int arg_hContext) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_SCardCancel.Value, Native.Library, "SCardCancel"))(arg_hContext);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_SCardCancel.Value, Native.Library, "SCardCancel"), arg_hContext, "SCardCancel");
     private static class Cache_SCardGetAttrib { internal static nint Value; }
     public static int SCardGetAttrib(int arg_hCard, uint arg_dwAttrId, byte* arg_pbAttr, uint* arg_pcbAttrLen) =>
-        ((delegate* unmanaged<int, uint, byte*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardGetAttrib.Value, Native.Library, "SCardGetAttrib"))(arg_hCard, arg_dwAttrId, arg_pbAttr, arg_pcbAttrLen);
+        PommeFrameworksDispatch.call_int_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardGetAttrib.Value, Native.Library, "SCardGetAttrib"), arg_hCard, arg_dwAttrId, arg_pbAttr, arg_pcbAttrLen, "SCardGetAttrib");
     private static class Cache_SCardSetAttrib { internal static nint Value; }
     public static int SCardSetAttrib(int arg_hCard, uint arg_dwAttrId, byte* arg_pbAttr, uint arg_cbAttrLen) =>
-        ((delegate* unmanaged<int, uint, byte*, uint, int>) ObjCRuntime.Export(ref Cache_SCardSetAttrib.Value, Native.Library, "SCardSetAttrib"))(arg_hCard, arg_dwAttrId, arg_pbAttr, arg_cbAttrLen);
+        PommeFrameworksDispatch.call_int_uint_ptr_uint_int(ObjCRuntime.Export(ref Cache_SCardSetAttrib.Value, Native.Library, "SCardSetAttrib"), arg_hCard, arg_dwAttrId, arg_pbAttr, arg_cbAttrLen, "SCardSetAttrib");
     private static class Cache_SCardUnload { internal static nint Value; }
     public static void SCardUnload() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_SCardUnload.Value, Native.Library, "SCardUnload"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_SCardUnload.Value, Native.Library, "SCardUnload"), "SCardUnload");
     private static class Cache_MSCListTokens { internal static nint Value; }
     public static uint MSCListTokens(uint arg_listScope, PCSC.MSCTokenInfo* arg_tokenArray, uint* arg_arrayLength) =>
-        ((delegate* unmanaged<uint, PCSC.MSCTokenInfo*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCListTokens.Value, Native.Library, "MSCListTokens"))(arg_listScope, arg_tokenArray, arg_arrayLength);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCListTokens.Value, Native.Library, "MSCListTokens"), arg_listScope, arg_tokenArray, arg_arrayLength, "MSCListTokens");
     private static class Cache_MSCEstablishConnection { internal static nint Value; }
     public static uint MSCEstablishConnection(PCSC.MSCTokenInfo* arg_tokenStruct, uint arg_sharingMode, byte* arg_applicationName, uint arg_nameSize, PCSC.MSCTokenConnection* arg_pConnection) =>
-        ((delegate* unmanaged<PCSC.MSCTokenInfo*, uint, byte*, uint, PCSC.MSCTokenConnection*, uint>) ObjCRuntime.Export(ref Cache_MSCEstablishConnection.Value, Native.Library, "MSCEstablishConnection"))(arg_tokenStruct, arg_sharingMode, arg_applicationName, arg_nameSize, arg_pConnection);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_MSCEstablishConnection.Value, Native.Library, "MSCEstablishConnection"), arg_tokenStruct, arg_sharingMode, arg_applicationName, arg_nameSize, arg_pConnection, "MSCEstablishConnection");
     private static class Cache_MSCReleaseConnection { internal static nint Value; }
     public static uint MSCReleaseConnection(PCSC.MSCTokenConnection* arg_pConnection, uint arg_endAction) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCReleaseConnection.Value, Native.Library, "MSCReleaseConnection"))(arg_pConnection, arg_endAction);
+        PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_MSCReleaseConnection.Value, Native.Library, "MSCReleaseConnection"), arg_pConnection, arg_endAction, "MSCReleaseConnection");
     private static class Cache_MSCWaitForTokenEvent { internal static nint Value; }
     public static uint MSCWaitForTokenEvent(PCSC.MSCTokenInfo* arg_tokenArray, uint arg_arraySize, uint arg_timeoutValue) =>
-        ((delegate* unmanaged<PCSC.MSCTokenInfo*, uint, uint, uint>) ObjCRuntime.Export(ref Cache_MSCWaitForTokenEvent.Value, Native.Library, "MSCWaitForTokenEvent"))(arg_tokenArray, arg_arraySize, arg_timeoutValue);
+        PommeFrameworksDispatch.call_ptr_uint_uint_uint(ObjCRuntime.Export(ref Cache_MSCWaitForTokenEvent.Value, Native.Library, "MSCWaitForTokenEvent"), arg_tokenArray, arg_arraySize, arg_timeoutValue, "MSCWaitForTokenEvent");
     private static class Cache_MSCCancelEventWait { internal static nint Value; }
     public static uint MSCCancelEventWait() =>
-        ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_MSCCancelEventWait.Value, Native.Library, "MSCCancelEventWait"))();
+        PommeFrameworksDispatch.call_uint(ObjCRuntime.Export(ref Cache_MSCCancelEventWait.Value, Native.Library, "MSCCancelEventWait"), "MSCCancelEventWait");
     private static class Cache_MSCBeginTransaction { internal static nint Value; }
     public static uint MSCBeginTransaction(PCSC.MSCTokenConnection* arg_pConnection) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint>) ObjCRuntime.Export(ref Cache_MSCBeginTransaction.Value, Native.Library, "MSCBeginTransaction"))(arg_pConnection);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_MSCBeginTransaction.Value, Native.Library, "MSCBeginTransaction"), arg_pConnection, "MSCBeginTransaction");
     private static class Cache_MSCEndTransaction { internal static nint Value; }
     public static uint MSCEndTransaction(PCSC.MSCTokenConnection* arg_pConnection, uint arg_endAction) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCEndTransaction.Value, Native.Library, "MSCEndTransaction"))(arg_pConnection, arg_endAction);
+        PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_MSCEndTransaction.Value, Native.Library, "MSCEndTransaction"), arg_pConnection, arg_endAction, "MSCEndTransaction");
     private static class Cache_MSCWriteFramework { internal static nint Value; }
     public static uint MSCWriteFramework(PCSC.MSCTokenConnection* arg_pConnection, PCSC.MSCInitTokenParams* arg_pInitParams) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, PCSC.MSCInitTokenParams*, uint>) ObjCRuntime.Export(ref Cache_MSCWriteFramework.Value, Native.Library, "MSCWriteFramework"))(arg_pConnection, arg_pInitParams);
+        PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCWriteFramework.Value, Native.Library, "MSCWriteFramework"), arg_pConnection, arg_pInitParams, "MSCWriteFramework");
     private static class Cache_MSCGetStatus { internal static nint Value; }
     public static uint MSCGetStatus(PCSC.MSCTokenConnection* arg_pConnection, PCSC.MSCStatusInfo* arg_pStatusInfo) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, PCSC.MSCStatusInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCGetStatus.Value, Native.Library, "MSCGetStatus"))(arg_pConnection, arg_pStatusInfo);
+        PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCGetStatus.Value, Native.Library, "MSCGetStatus"), arg_pConnection, arg_pStatusInfo, "MSCGetStatus");
     private static class Cache_MSCGetCapabilities { internal static nint Value; }
     public static uint MSCGetCapabilities(PCSC.MSCTokenConnection* arg_pConnection, uint arg_Tag, byte* arg_Value, uint* arg_Length) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCGetCapabilities.Value, Native.Library, "MSCGetCapabilities"))(arg_pConnection, arg_Tag, arg_Value, arg_Length);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCGetCapabilities.Value, Native.Library, "MSCGetCapabilities"), arg_pConnection, arg_Tag, arg_Value, arg_Length, "MSCGetCapabilities");
     private static class Cache_MSCExtendedFeature { internal static nint Value; }
     public static uint MSCExtendedFeature(PCSC.MSCTokenConnection* arg_pConnection, uint arg_extFeature, byte* arg_outData, uint arg_outLength, byte* arg_inData, uint* arg_inLength) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint, byte*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCExtendedFeature.Value, Native.Library, "MSCExtendedFeature"))(arg_pConnection, arg_extFeature, arg_outData, arg_outLength, arg_inData, arg_inLength);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCExtendedFeature.Value, Native.Library, "MSCExtendedFeature"), arg_pConnection, arg_extFeature, arg_outData, arg_outLength, arg_inData, arg_inLength, "MSCExtendedFeature");
     private static class Cache_MSCGenerateKeys { internal static nint Value; }
     public static uint MSCGenerateKeys(PCSC.MSCTokenConnection* arg_pConnection, byte arg_prvKeyNum, byte arg_pubKeyNum, PCSC.MSCGenKeyParams* arg_pParams) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte, PCSC.MSCGenKeyParams*, uint>) ObjCRuntime.Export(ref Cache_MSCGenerateKeys.Value, Native.Library, "MSCGenerateKeys"))(arg_pConnection, arg_prvKeyNum, arg_pubKeyNum, arg_pParams);
+        PommeFrameworksDispatch.call_ptr_byte_byte_ptr_uint(ObjCRuntime.Export(ref Cache_MSCGenerateKeys.Value, Native.Library, "MSCGenerateKeys"), arg_pConnection, arg_prvKeyNum, arg_pubKeyNum, arg_pParams, "MSCGenerateKeys");
     private static class Cache_MSCImportKey { internal static nint Value; }
     public static uint MSCImportKey(PCSC.MSCTokenConnection* arg_pConnection, byte arg_keyNum, PCSC.MSCKeyACL* arg_pKeyACL, byte* arg_pKeyBlob, uint arg_keyBlobSize, PCSC.MSCKeyPolicy* arg_keyPolicy, void* arg_pAddParams, byte arg_addParamsSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, PCSC.MSCKeyACL*, byte*, uint, PCSC.MSCKeyPolicy*, void*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCImportKey.Value, Native.Library, "MSCImportKey"))(arg_pConnection, arg_keyNum, arg_pKeyACL, arg_pKeyBlob, arg_keyBlobSize, arg_keyPolicy, arg_pAddParams, arg_addParamsSize);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_ptr_uint_ptr_ptr_byte_uint(ObjCRuntime.Export(ref Cache_MSCImportKey.Value, Native.Library, "MSCImportKey"), arg_pConnection, arg_keyNum, arg_pKeyACL, arg_pKeyBlob, arg_keyBlobSize, arg_keyPolicy, arg_pAddParams, arg_addParamsSize, "MSCImportKey");
     private static class Cache_MSCExportKey { internal static nint Value; }
     public static uint MSCExportKey(PCSC.MSCTokenConnection* arg_pConnection, byte arg_keyNum, byte* arg_pKeyBlob, uint* arg_keyBlobSize, void* arg_pAddParams, byte arg_addParamsSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte*, uint*, void*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCExportKey.Value, Native.Library, "MSCExportKey"))(arg_pConnection, arg_keyNum, arg_pKeyBlob, arg_keyBlobSize, arg_pAddParams, arg_addParamsSize);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_ptr_ptr_byte_uint(ObjCRuntime.Export(ref Cache_MSCExportKey.Value, Native.Library, "MSCExportKey"), arg_pConnection, arg_keyNum, arg_pKeyBlob, arg_keyBlobSize, arg_pAddParams, arg_addParamsSize, "MSCExportKey");
     private static class Cache_MSCComputeCrypt { internal static nint Value; }
     public static uint MSCComputeCrypt(PCSC.MSCTokenConnection* arg_pConnection, PCSC.MSCCryptInit* arg_cryptInit, byte* arg_pInputData, uint arg_inputDataSize, byte* arg_pOutputData, uint* arg_outputDataSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, PCSC.MSCCryptInit*, byte*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCComputeCrypt.Value, Native.Library, "MSCComputeCrypt"))(arg_pConnection, arg_cryptInit, arg_pInputData, arg_inputDataSize, arg_pOutputData, arg_outputDataSize);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCComputeCrypt.Value, Native.Library, "MSCComputeCrypt"), arg_pConnection, arg_cryptInit, arg_pInputData, arg_inputDataSize, arg_pOutputData, arg_outputDataSize, "MSCComputeCrypt");
     private static class Cache_MSCExtAuthenticate { internal static nint Value; }
     public static uint MSCExtAuthenticate(PCSC.MSCTokenConnection* arg_pConnection, byte arg_keyNum, byte arg_cipherMode, byte arg_cipherDirection, byte* arg_pData, uint arg_dataSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCExtAuthenticate.Value, Native.Library, "MSCExtAuthenticate"))(arg_pConnection, arg_keyNum, arg_cipherMode, arg_cipherDirection, arg_pData, arg_dataSize);
+        PommeFrameworksDispatch.call_ptr_byte_byte_byte_ptr_uint_uint(ObjCRuntime.Export(ref Cache_MSCExtAuthenticate.Value, Native.Library, "MSCExtAuthenticate"), arg_pConnection, arg_keyNum, arg_cipherMode, arg_cipherDirection, arg_pData, arg_dataSize, "MSCExtAuthenticate");
     private static class Cache_MSCListKeys { internal static nint Value; }
     public static uint MSCListKeys(PCSC.MSCTokenConnection* arg_pConnection, byte arg_seqOption, PCSC.MSCKeyInfo* arg_pKeyInfo) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, PCSC.MSCKeyInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCListKeys.Value, Native.Library, "MSCListKeys"))(arg_pConnection, arg_seqOption, arg_pKeyInfo);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_uint(ObjCRuntime.Export(ref Cache_MSCListKeys.Value, Native.Library, "MSCListKeys"), arg_pConnection, arg_seqOption, arg_pKeyInfo, "MSCListKeys");
     private static class Cache_MSCCreatePIN { internal static nint Value; }
     public static uint MSCCreatePIN(PCSC.MSCTokenConnection* arg_pConnection, byte arg_pinNum, byte arg_pinAttempts, byte* arg_pPinCode, uint arg_pinCodeSize, byte* arg_pUnblockCode, byte arg_unblockCodeSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte, byte*, uint, byte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCCreatePIN.Value, Native.Library, "MSCCreatePIN"))(arg_pConnection, arg_pinNum, arg_pinAttempts, arg_pPinCode, arg_pinCodeSize, arg_pUnblockCode, arg_unblockCodeSize);
+        PommeFrameworksDispatch.call_ptr_byte_byte_ptr_uint_ptr_byte_uint(ObjCRuntime.Export(ref Cache_MSCCreatePIN.Value, Native.Library, "MSCCreatePIN"), arg_pConnection, arg_pinNum, arg_pinAttempts, arg_pPinCode, arg_pinCodeSize, arg_pUnblockCode, arg_unblockCodeSize, "MSCCreatePIN");
     private static class Cache_MSCVerifyPIN { internal static nint Value; }
     public static uint MSCVerifyPIN(PCSC.MSCTokenConnection* arg_pConnection, byte arg_pinNum, byte* arg_pPinCode, uint arg_pinCodeSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCVerifyPIN.Value, Native.Library, "MSCVerifyPIN"))(arg_pConnection, arg_pinNum, arg_pPinCode, arg_pinCodeSize);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_uint_uint(ObjCRuntime.Export(ref Cache_MSCVerifyPIN.Value, Native.Library, "MSCVerifyPIN"), arg_pConnection, arg_pinNum, arg_pPinCode, arg_pinCodeSize, "MSCVerifyPIN");
     private static class Cache_MSCChangePIN { internal static nint Value; }
     public static uint MSCChangePIN(PCSC.MSCTokenConnection* arg_pConnection, byte arg_pinNum, byte* arg_pOldPinCode, byte arg_oldPinCodeSize, byte* arg_pNewPinCode, byte arg_newPinCodeSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte*, byte, byte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCChangePIN.Value, Native.Library, "MSCChangePIN"))(arg_pConnection, arg_pinNum, arg_pOldPinCode, arg_oldPinCodeSize, arg_pNewPinCode, arg_newPinCodeSize);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_byte_ptr_byte_uint(ObjCRuntime.Export(ref Cache_MSCChangePIN.Value, Native.Library, "MSCChangePIN"), arg_pConnection, arg_pinNum, arg_pOldPinCode, arg_oldPinCodeSize, arg_pNewPinCode, arg_newPinCodeSize, "MSCChangePIN");
     private static class Cache_MSCUnblockPIN { internal static nint Value; }
     public static uint MSCUnblockPIN(PCSC.MSCTokenConnection* arg_pConnection, byte arg_pinNum, byte* arg_pUnblockCode, uint arg_unblockCodeSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCUnblockPIN.Value, Native.Library, "MSCUnblockPIN"))(arg_pConnection, arg_pinNum, arg_pUnblockCode, arg_unblockCodeSize);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_uint_uint(ObjCRuntime.Export(ref Cache_MSCUnblockPIN.Value, Native.Library, "MSCUnblockPIN"), arg_pConnection, arg_pinNum, arg_pUnblockCode, arg_unblockCodeSize, "MSCUnblockPIN");
     private static class Cache_MSCListPINs { internal static nint Value; }
     public static uint MSCListPINs(PCSC.MSCTokenConnection* arg_pConnection, ushort* arg_pPinBitMask) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, ushort*, uint>) ObjCRuntime.Export(ref Cache_MSCListPINs.Value, Native.Library, "MSCListPINs"))(arg_pConnection, arg_pPinBitMask);
+        PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCListPINs.Value, Native.Library, "MSCListPINs"), arg_pConnection, arg_pPinBitMask, "MSCListPINs");
     private static class Cache_MSCCreateObject { internal static nint Value; }
     public static uint MSCCreateObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, uint arg_objectSize, PCSC.MSCObjectACL* arg_pObjectACL) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, uint, PCSC.MSCObjectACL*, uint>) ObjCRuntime.Export(ref Cache_MSCCreateObject.Value, Native.Library, "MSCCreateObject"))(arg_pConnection, arg_objectID, arg_objectSize, arg_pObjectACL);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_MSCCreateObject.Value, Native.Library, "MSCCreateObject"), arg_pConnection, arg_objectID, arg_objectSize, arg_pObjectACL, "MSCCreateObject");
     private static class Cache_MSCDeleteObject { internal static nint Value; }
     public static uint MSCDeleteObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, byte arg_zeroFlag) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCDeleteObject.Value, Native.Library, "MSCDeleteObject"))(arg_pConnection, arg_objectID, arg_zeroFlag);
+        PommeFrameworksDispatch.call_ptr_ptr_byte_uint(ObjCRuntime.Export(ref Cache_MSCDeleteObject.Value, Native.Library, "MSCDeleteObject"), arg_pConnection, arg_objectID, arg_zeroFlag, "MSCDeleteObject");
     private static class Cache_MSCWriteObject { internal static nint Value; }
     public static uint MSCWriteObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, uint arg_offset, byte* arg_pInputData, uint arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, uint, byte*, uint, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCWriteObject.Value, Native.Library, "MSCWriteObject"))(arg_pConnection, arg_objectID, arg_offset, arg_pInputData, arg_dataSize, arg_rwCallback, arg_addParams);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCWriteObject.Value, Native.Library, "MSCWriteObject"), arg_pConnection, arg_objectID, arg_offset, arg_pInputData, arg_dataSize, arg_rwCallback, arg_addParams, "MSCWriteObject");
     private static class Cache_MSCReadObject { internal static nint Value; }
     public static uint MSCReadObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, uint arg_offset, byte* arg_pOutputData, uint arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, uint, byte*, uint, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCReadObject.Value, Native.Library, "MSCReadObject"))(arg_pConnection, arg_objectID, arg_offset, arg_pOutputData, arg_dataSize, arg_rwCallback, arg_addParams);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCReadObject.Value, Native.Library, "MSCReadObject"), arg_pConnection, arg_objectID, arg_offset, arg_pOutputData, arg_dataSize, arg_rwCallback, arg_addParams, "MSCReadObject");
     private static class Cache_MSCReadAllocateObject { internal static nint Value; }
     public static uint MSCReadAllocateObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, byte** arg_pOutputData, uint* arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, byte**, uint*, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCReadAllocateObject.Value, Native.Library, "MSCReadAllocateObject"))(arg_pConnection, arg_objectID, arg_pOutputData, arg_dataSize, arg_rwCallback, arg_addParams);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCReadAllocateObject.Value, Native.Library, "MSCReadAllocateObject"), arg_pConnection, arg_objectID, arg_pOutputData, arg_dataSize, arg_rwCallback, arg_addParams, "MSCReadAllocateObject");
     private static class Cache_MSCListObjects { internal static nint Value; }
     public static uint MSCListObjects(PCSC.MSCTokenConnection* arg_pConnection, byte arg_seqOption, PCSC.MSCObjectInfo* arg_pObjectInfo) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, PCSC.MSCObjectInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCListObjects.Value, Native.Library, "MSCListObjects"))(arg_pConnection, arg_seqOption, arg_pObjectInfo);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_uint(ObjCRuntime.Export(ref Cache_MSCListObjects.Value, Native.Library, "MSCListObjects"), arg_pConnection, arg_seqOption, arg_pObjectInfo, "MSCListObjects");
     private static class Cache_MSCLogoutAll { internal static nint Value; }
     public static uint MSCLogoutAll(PCSC.MSCTokenConnection* arg_pConnection) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint>) ObjCRuntime.Export(ref Cache_MSCLogoutAll.Value, Native.Library, "MSCLogoutAll"))(arg_pConnection);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_MSCLogoutAll.Value, Native.Library, "MSCLogoutAll"), arg_pConnection, "MSCLogoutAll");
     private static class Cache_MSCGetChallenge { internal static nint Value; }
     public static uint MSCGetChallenge(PCSC.MSCTokenConnection* arg_pConnection, byte* arg_pSeed, ushort arg_seedSize, byte* arg_pRandomData, ushort arg_randomDataSize) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte*, ushort, byte*, ushort, uint>) ObjCRuntime.Export(ref Cache_MSCGetChallenge.Value, Native.Library, "MSCGetChallenge"))(arg_pConnection, arg_pSeed, arg_seedSize, arg_pRandomData, arg_randomDataSize);
+        PommeFrameworksDispatch.call_ptr_ptr_ushort_ptr_ushort_uint(ObjCRuntime.Export(ref Cache_MSCGetChallenge.Value, Native.Library, "MSCGetChallenge"), arg_pConnection, arg_pSeed, arg_seedSize, arg_pRandomData, arg_randomDataSize, "MSCGetChallenge");
     private static class Cache_MSCGetKeyAttributes { internal static nint Value; }
     public static uint MSCGetKeyAttributes(PCSC.MSCTokenConnection* arg_pConnection, byte arg_keyNumber, PCSC.MSCKeyInfo* arg_pKeyInfo) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, PCSC.MSCKeyInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCGetKeyAttributes.Value, Native.Library, "MSCGetKeyAttributes"))(arg_pConnection, arg_keyNumber, arg_pKeyInfo);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_uint(ObjCRuntime.Export(ref Cache_MSCGetKeyAttributes.Value, Native.Library, "MSCGetKeyAttributes"), arg_pConnection, arg_keyNumber, arg_pKeyInfo, "MSCGetKeyAttributes");
     private static class Cache_MSCGetObjectAttributes { internal static nint Value; }
     public static uint MSCGetObjectAttributes(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, PCSC.MSCObjectInfo* arg_pObjectInfo) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, PCSC.MSCObjectInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCGetObjectAttributes.Value, Native.Library, "MSCGetObjectAttributes"))(arg_pConnection, arg_objectID, arg_pObjectInfo);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MSCGetObjectAttributes.Value, Native.Library, "MSCGetObjectAttributes"), arg_pConnection, arg_objectID, arg_pObjectInfo, "MSCGetObjectAttributes");
     private static class Cache_msc_error { internal static nint Value; }
     public static sbyte* msc_error(ulong arg_errorCode) =>
-        ((delegate* unmanaged<ulong, sbyte*>) ObjCRuntime.Export(ref Cache_msc_error.Value, Native.Library, "msc_error"))(arg_errorCode);
+        (sbyte*)PommeFrameworksDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_msc_error.Value, Native.Library, "msc_error"), arg_errorCode, "msc_error");
     private static class Cache_MSCIsTokenReset { internal static nint Value; }
     public static byte MSCIsTokenReset(PCSC.MSCTokenConnection* arg_pConnection) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenReset.Value, Native.Library, "MSCIsTokenReset"))(arg_pConnection);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MSCIsTokenReset.Value, Native.Library, "MSCIsTokenReset"), arg_pConnection, "MSCIsTokenReset");
     private static class Cache_MSCClearReset { internal static nint Value; }
     public static byte MSCClearReset(PCSC.MSCTokenConnection* arg_pConnection) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCClearReset.Value, Native.Library, "MSCClearReset"))(arg_pConnection);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MSCClearReset.Value, Native.Library, "MSCClearReset"), arg_pConnection, "MSCClearReset");
     private static class Cache_MSCIsTokenMoved { internal static nint Value; }
     public static byte MSCIsTokenMoved(PCSC.MSCTokenConnection* arg_pConnection) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenMoved.Value, Native.Library, "MSCIsTokenMoved"))(arg_pConnection);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MSCIsTokenMoved.Value, Native.Library, "MSCIsTokenMoved"), arg_pConnection, "MSCIsTokenMoved");
     private static class Cache_MSCIsTokenChanged { internal static nint Value; }
     public static byte MSCIsTokenChanged(PCSC.MSCTokenConnection* arg_pConnection) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenChanged.Value, Native.Library, "MSCIsTokenChanged"))(arg_pConnection);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MSCIsTokenChanged.Value, Native.Library, "MSCIsTokenChanged"), arg_pConnection, "MSCIsTokenChanged");
     private static class Cache_MSCIsTokenKnown { internal static nint Value; }
     public static byte MSCIsTokenKnown(PCSC.MSCTokenConnection* arg_pConnection) =>
-        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenKnown.Value, Native.Library, "MSCIsTokenKnown"))(arg_pConnection);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MSCIsTokenKnown.Value, Native.Library, "MSCIsTokenKnown"), arg_pConnection, "MSCIsTokenKnown");
     private static class Cache_g_rgSCardT0Pci { internal static nint Value; }
     public static PCSC._SCARD_IO_REQUEST g_rgSCardT0Pci => *(PCSC._SCARD_IO_REQUEST*)ObjCRuntime.Export(ref Cache_g_rgSCardT0Pci.Value, Native.Library, "g_rgSCardT0Pci");
     private static class Cache_g_rgSCardT1Pci { internal static nint Value; }

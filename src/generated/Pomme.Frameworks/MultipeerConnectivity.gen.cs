@@ -17,10 +17,10 @@ public static unsafe partial class MultipeerConnectivity
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithDisplayName { internal static nint Value; }
         public MCPeerID InitWithDisplayName(Foundation.NSString arg_myDisplayName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, MCPeerID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDisplayName.Value, Native.Library, "initWithDisplayName:"u8), arg_myDisplayName);
+            new MCPeerID(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDisplayName.Value, Native.Library, "initWithDisplayName:"u8), arg_myDisplayName.Handle));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
     }
     public readonly partial struct MCSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -31,49 +31,49 @@ public static unsafe partial class MultipeerConnectivity
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPeer { internal static nint Value; }
         public MCSession InitWithPeer(MultipeerConnectivity.MCPeerID arg_myPeerID) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID, MCSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeer.Value, Native.Library, "initWithPeer:"u8), arg_myPeerID);
+            new MCSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeer.Value, Native.Library, "initWithPeer:"u8), arg_myPeerID.Handle));
         private static class Cache_InitWithPeerSecurityIdentityEncryptionPreference { internal static nint Value; }
         public MCSession InitWithPeerSecurityIdentityEncryptionPreference(MultipeerConnectivity.MCPeerID arg_myPeerID, Foundation.NSArray arg_identity, MultipeerConnectivity.MCEncryptionPreference arg_encryptionPreference) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID, Foundation.NSArray, MultipeerConnectivity.MCEncryptionPreference, MCSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerSecurityIdentityEncryptionPreference.Value, Native.Library, "initWithPeer:securityIdentity:encryptionPreference:"u8), arg_myPeerID, arg_identity, arg_encryptionPreference);
+            new MCSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerSecurityIdentityEncryptionPreference.Value, Native.Library, "initWithPeer:securityIdentity:encryptionPreference:"u8), arg_myPeerID.Handle, arg_identity.Handle, (long)arg_encryptionPreference));
         private static class Cache_SendDataToPeersWithModeError { internal static nint Value; }
         public bool SendDataToPeersWithModeError(Foundation.NSData arg_data, Foundation.NSArray arg_peerIDs, MultipeerConnectivity.MCSessionSendDataMode arg_mode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray, MultipeerConnectivity.MCSessionSendDataMode, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDataToPeersWithModeError.Value, Native.Library, "sendData:toPeers:withMode:error:"u8), arg_data, arg_peerIDs, arg_mode, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDataToPeersWithModeError.Value, Native.Library, "sendData:toPeers:withMode:error:"u8), arg_data.Handle, arg_peerIDs.Handle, (long)arg_mode, arg_error);
         private static class Cache_Disconnect { internal static nint Value; }
         public void Disconnect() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Disconnect.Value, Native.Library, "disconnect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Disconnect.Value, Native.Library, "disconnect"u8));
         private static class Cache_SendResourceAtURLWithNameToPeerWithCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress SendResourceAtURLWithNameToPeerWithCompletionHandler(Foundation.NSURL arg_resourceURL, Foundation.NSString arg_resourceName, MultipeerConnectivity.MCPeerID arg_peerID, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, MultipeerConnectivity.MCPeerID, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendResourceAtURLWithNameToPeerWithCompletionHandler.Value, Native.Library, "sendResourceAtURL:withName:toPeer:withCompletionHandler:"u8), arg_resourceURL, arg_resourceName, arg_peerID, arg_completionHandler);
+            new Foundation.NSProgress(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SendResourceAtURLWithNameToPeerWithCompletionHandler.Value, Native.Library, "sendResourceAtURL:withName:toPeer:withCompletionHandler:"u8), arg_resourceURL.Handle, arg_resourceName.Handle, arg_peerID.Handle, arg_completionHandler));
         private static class Cache_StartStreamWithNameToPeerError { internal static nint Value; }
         public Foundation.NSOutputStream StartStreamWithNameToPeerError(Foundation.NSString arg_streamName, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, MultipeerConnectivity.MCPeerID, Foundation.NSError*, Foundation.NSOutputStream>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartStreamWithNameToPeerError.Value, Native.Library, "startStreamWithName:toPeer:error:"u8), arg_streamName, arg_peerID, arg_error);
+            new Foundation.NSOutputStream(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_StartStreamWithNameToPeerError.Value, Native.Library, "startStreamWithName:toPeer:error:"u8), arg_streamName.Handle, arg_peerID.Handle, arg_error));
         private static class Cache_Delegate { internal static nint Value; }
         public MultipeerConnectivity.MCSessionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSessionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new MultipeerConnectivity.MCSessionDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(MultipeerConnectivity.MCSessionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSessionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_MyPeerID { internal static nint Value; }
         public MultipeerConnectivity.MCPeerID MyPeerID() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MyPeerID.Value, Native.Library, "myPeerID"u8));
+            new MultipeerConnectivity.MCPeerID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MyPeerID.Value, Native.Library, "myPeerID"u8)));
         private static class Cache_SecurityIdentity { internal static nint Value; }
         public Foundation.NSArray SecurityIdentity() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecurityIdentity.Value, Native.Library, "securityIdentity"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SecurityIdentity.Value, Native.Library, "securityIdentity"u8)));
         private static class Cache_EncryptionPreference { internal static nint Value; }
         public MultipeerConnectivity.MCEncryptionPreference EncryptionPreference() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCEncryptionPreference>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncryptionPreference.Value, Native.Library, "encryptionPreference"u8));
+            (MultipeerConnectivity.MCEncryptionPreference)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_EncryptionPreference.Value, Native.Library, "encryptionPreference"u8));
         private static class Cache_ConnectedPeers { internal static nint Value; }
         public Foundation.NSArray ConnectedPeers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectedPeers.Value, Native.Library, "connectedPeers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConnectedPeers.Value, Native.Library, "connectedPeers"u8)));
         private static class Cache_NearbyConnectionDataForPeerWithCompletionHandler { internal static nint Value; }
         public void NearbyConnectionDataForPeerWithCompletionHandler(MultipeerConnectivity.MCPeerID arg_peerID, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NearbyConnectionDataForPeerWithCompletionHandler.Value, Native.Library, "nearbyConnectionDataForPeer:withCompletionHandler:"u8), arg_peerID, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_NearbyConnectionDataForPeerWithCompletionHandler.Value, Native.Library, "nearbyConnectionDataForPeer:withCompletionHandler:"u8), arg_peerID.Handle, arg_completionHandler);
         private static class Cache_ConnectPeerWithNearbyConnectionData { internal static nint Value; }
         public void ConnectPeerWithNearbyConnectionData(MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectPeerWithNearbyConnectionData.Value, Native.Library, "connectPeer:withNearbyConnectionData:"u8), arg_peerID, arg_data);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectPeerWithNearbyConnectionData.Value, Native.Library, "connectPeer:withNearbyConnectionData:"u8), arg_peerID.Handle, arg_data.Handle);
         private static class Cache_CancelConnectPeer { internal static nint Value; }
         public void CancelConnectPeer(MultipeerConnectivity.MCPeerID arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelConnectPeer.Value, Native.Library, "cancelConnectPeer:"u8), arg_peerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelConnectPeer.Value, Native.Library, "cancelConnectPeer:"u8), arg_peerID.Handle);
     }
     public readonly partial struct MCSessionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -84,24 +84,24 @@ public static unsafe partial class MultipeerConnectivity
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionPeerDidChangeState { internal static nint Value; }
         public void SessionPeerDidChangeState(MultipeerConnectivity.MCSession arg_session, MultipeerConnectivity.MCPeerID arg_peerID, MultipeerConnectivity.MCSessionState arg_state) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession, MultipeerConnectivity.MCPeerID, MultipeerConnectivity.MCSessionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPeerDidChangeState.Value, Native.Library, "session:peer:didChangeState:"u8), arg_session, arg_peerID, arg_state);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SessionPeerDidChangeState.Value, Native.Library, "session:peer:didChangeState:"u8), arg_session.Handle, arg_peerID.Handle, (long)arg_state);
         private static class Cache_SessionDidReceiveDataFromPeer { internal static nint Value; }
         public void SessionDidReceiveDataFromPeer(MultipeerConnectivity.MCSession arg_session, Foundation.NSData arg_data, MultipeerConnectivity.MCPeerID arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession, Foundation.NSData, MultipeerConnectivity.MCPeerID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveDataFromPeer.Value, Native.Library, "session:didReceiveData:fromPeer:"u8), arg_session, arg_data, arg_peerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveDataFromPeer.Value, Native.Library, "session:didReceiveData:fromPeer:"u8), arg_session.Handle, arg_data.Handle, arg_peerID.Handle);
         private static class Cache_SessionDidReceiveStreamWithNameFromPeer { internal static nint Value; }
         public void SessionDidReceiveStreamWithNameFromPeer(MultipeerConnectivity.MCSession arg_session, Foundation.NSInputStream arg_stream, Foundation.NSString arg_streamName, MultipeerConnectivity.MCPeerID arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession, Foundation.NSInputStream, Foundation.NSString, MultipeerConnectivity.MCPeerID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveStreamWithNameFromPeer.Value, Native.Library, "session:didReceiveStream:withName:fromPeer:"u8), arg_session, arg_stream, arg_streamName, arg_peerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveStreamWithNameFromPeer.Value, Native.Library, "session:didReceiveStream:withName:fromPeer:"u8), arg_session.Handle, arg_stream.Handle, arg_streamName.Handle, arg_peerID.Handle);
         private static class Cache_SessionDidStartReceivingResourceWithNameFromPeerWithProgress { internal static nint Value; }
         public void SessionDidStartReceivingResourceWithNameFromPeerWithProgress(MultipeerConnectivity.MCSession arg_session, Foundation.NSString arg_resourceName, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSProgress arg_progress) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession, Foundation.NSString, MultipeerConnectivity.MCPeerID, Foundation.NSProgress, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidStartReceivingResourceWithNameFromPeerWithProgress.Value, Native.Library, "session:didStartReceivingResourceWithName:fromPeer:withProgress:"u8), arg_session, arg_resourceName, arg_peerID, arg_progress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidStartReceivingResourceWithNameFromPeerWithProgress.Value, Native.Library, "session:didStartReceivingResourceWithName:fromPeer:withProgress:"u8), arg_session.Handle, arg_resourceName.Handle, arg_peerID.Handle, arg_progress.Handle);
         private static class Cache_SessionDidFinishReceivingResourceWithNameFromPeerAtURLWithError { internal static nint Value; }
         public void SessionDidFinishReceivingResourceWithNameFromPeerAtURLWithError(MultipeerConnectivity.MCSession arg_session, Foundation.NSString arg_resourceName, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSURL arg_localURL, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession, Foundation.NSString, MultipeerConnectivity.MCPeerID, Foundation.NSURL, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidFinishReceivingResourceWithNameFromPeerAtURLWithError.Value, Native.Library, "session:didFinishReceivingResourceWithName:fromPeer:atURL:withError:"u8), arg_session, arg_resourceName, arg_peerID, arg_localURL, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidFinishReceivingResourceWithNameFromPeerAtURLWithError.Value, Native.Library, "session:didFinishReceivingResourceWithName:fromPeer:atURL:withError:"u8), arg_session.Handle, arg_resourceName.Handle, arg_peerID.Handle, arg_localURL.Handle, arg_error.Handle);
         private static class Cache_SessionDidReceiveCertificateFromPeerCertificateHandler { internal static nint Value; }
         public bool CanInvoke_SessionDidReceiveCertificateFromPeerCertificateHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidReceiveCertificateFromPeerCertificateHandler.Value, Native.Library, "session:didReceiveCertificate:fromPeer:certificateHandler:"u8)));
         public void SessionDidReceiveCertificateFromPeerCertificateHandler(MultipeerConnectivity.MCSession arg_session, Foundation.NSArray arg_certificate, MultipeerConnectivity.MCPeerID arg_peerID, nint arg_certificateHandler) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession, Foundation.NSArray, MultipeerConnectivity.MCPeerID, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveCertificateFromPeerCertificateHandler.Value, Native.Library, "session:didReceiveCertificate:fromPeer:certificateHandler:"u8), arg_session, arg_certificate, arg_peerID, arg_certificateHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveCertificateFromPeerCertificateHandler.Value, Native.Library, "session:didReceiveCertificate:fromPeer:certificateHandler:"u8), arg_session.Handle, arg_certificate.Handle, arg_peerID.Handle, arg_certificateHandler);
     }
     public readonly partial struct MCNearbyServiceAdvertiser(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -112,28 +112,28 @@ public static unsafe partial class MultipeerConnectivity
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPeerDiscoveryInfoServiceType { internal static nint Value; }
         public MCNearbyServiceAdvertiser InitWithPeerDiscoveryInfoServiceType(MultipeerConnectivity.MCPeerID arg_myPeerID, Foundation.NSDictionary arg_info, Foundation.NSString arg_serviceType) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID, Foundation.NSDictionary, Foundation.NSString, MCNearbyServiceAdvertiser>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerDiscoveryInfoServiceType.Value, Native.Library, "initWithPeer:discoveryInfo:serviceType:"u8), arg_myPeerID, arg_info, arg_serviceType);
+            new MCNearbyServiceAdvertiser(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerDiscoveryInfoServiceType.Value, Native.Library, "initWithPeer:discoveryInfo:serviceType:"u8), arg_myPeerID.Handle, arg_info.Handle, arg_serviceType.Handle));
         private static class Cache_StartAdvertisingPeer { internal static nint Value; }
         public void StartAdvertisingPeer() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAdvertisingPeer.Value, Native.Library, "startAdvertisingPeer"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartAdvertisingPeer.Value, Native.Library, "startAdvertisingPeer"u8));
         private static class Cache_StopAdvertisingPeer { internal static nint Value; }
         public void StopAdvertisingPeer() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopAdvertisingPeer.Value, Native.Library, "stopAdvertisingPeer"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopAdvertisingPeer.Value, Native.Library, "stopAdvertisingPeer"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public MultipeerConnectivity.MCNearbyServiceAdvertiserDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceAdvertiserDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new MultipeerConnectivity.MCNearbyServiceAdvertiserDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(MultipeerConnectivity.MCNearbyServiceAdvertiserDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceAdvertiserDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_MyPeerID { internal static nint Value; }
         public MultipeerConnectivity.MCPeerID MyPeerID() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MyPeerID.Value, Native.Library, "myPeerID"u8));
+            new MultipeerConnectivity.MCPeerID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MyPeerID.Value, Native.Library, "myPeerID"u8)));
         private static class Cache_DiscoveryInfo { internal static nint Value; }
         public Foundation.NSDictionary DiscoveryInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryInfo.Value, Native.Library, "discoveryInfo"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryInfo.Value, Native.Library, "discoveryInfo"u8)));
         private static class Cache_ServiceType { internal static nint Value; }
         public Foundation.NSString ServiceType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceType.Value, Native.Library, "serviceType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServiceType.Value, Native.Library, "serviceType"u8)));
     }
     public readonly partial struct MCNearbyServiceAdvertiserDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -144,12 +144,12 @@ public static unsafe partial class MultipeerConnectivity
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AdvertiserDidReceiveInvitationFromPeerWithContextInvitationHandler { internal static nint Value; }
         public void AdvertiserDidReceiveInvitationFromPeerWithContextInvitationHandler(MultipeerConnectivity.MCNearbyServiceAdvertiser arg_advertiser, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSData arg_context, nint arg_invitationHandler) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceAdvertiser, MultipeerConnectivity.MCPeerID, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserDidReceiveInvitationFromPeerWithContextInvitationHandler.Value, Native.Library, "advertiser:didReceiveInvitationFromPeer:withContext:invitationHandler:"u8), arg_advertiser, arg_peerID, arg_context, arg_invitationHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserDidReceiveInvitationFromPeerWithContextInvitationHandler.Value, Native.Library, "advertiser:didReceiveInvitationFromPeer:withContext:invitationHandler:"u8), arg_advertiser.Handle, arg_peerID.Handle, arg_context.Handle, arg_invitationHandler);
         private static class Cache_AdvertiserDidNotStartAdvertisingPeer { internal static nint Value; }
         public bool CanInvoke_AdvertiserDidNotStartAdvertisingPeer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdvertiserDidNotStartAdvertisingPeer.Value, Native.Library, "advertiser:didNotStartAdvertisingPeer:"u8)));
         public void AdvertiserDidNotStartAdvertisingPeer(MultipeerConnectivity.MCNearbyServiceAdvertiser arg_advertiser, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceAdvertiser, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserDidNotStartAdvertisingPeer.Value, Native.Library, "advertiser:didNotStartAdvertisingPeer:"u8), arg_advertiser, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserDidNotStartAdvertisingPeer.Value, Native.Library, "advertiser:didNotStartAdvertisingPeer:"u8), arg_advertiser.Handle, arg_error.Handle);
     }
     public readonly partial struct MCNearbyServiceBrowser(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -160,28 +160,28 @@ public static unsafe partial class MultipeerConnectivity
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPeerServiceType { internal static nint Value; }
         public MCNearbyServiceBrowser InitWithPeerServiceType(MultipeerConnectivity.MCPeerID arg_myPeerID, Foundation.NSString arg_serviceType) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID, Foundation.NSString, MCNearbyServiceBrowser>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerServiceType.Value, Native.Library, "initWithPeer:serviceType:"u8), arg_myPeerID, arg_serviceType);
+            new MCNearbyServiceBrowser(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerServiceType.Value, Native.Library, "initWithPeer:serviceType:"u8), arg_myPeerID.Handle, arg_serviceType.Handle));
         private static class Cache_StartBrowsingForPeers { internal static nint Value; }
         public void StartBrowsingForPeers() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartBrowsingForPeers.Value, Native.Library, "startBrowsingForPeers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartBrowsingForPeers.Value, Native.Library, "startBrowsingForPeers"u8));
         private static class Cache_StopBrowsingForPeers { internal static nint Value; }
         public void StopBrowsingForPeers() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopBrowsingForPeers.Value, Native.Library, "stopBrowsingForPeers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopBrowsingForPeers.Value, Native.Library, "stopBrowsingForPeers"u8));
         private static class Cache_InvitePeerToSessionWithContextTimeout { internal static nint Value; }
         public void InvitePeerToSessionWithContextTimeout(MultipeerConnectivity.MCPeerID arg_peerID, MultipeerConnectivity.MCSession arg_session, Foundation.NSData arg_context, double arg_timeout) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID, MultipeerConnectivity.MCSession, Foundation.NSData, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InvitePeerToSessionWithContextTimeout.Value, Native.Library, "invitePeer:toSession:withContext:timeout:"u8), arg_peerID, arg_session, arg_context, arg_timeout);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_InvitePeerToSessionWithContextTimeout.Value, Native.Library, "invitePeer:toSession:withContext:timeout:"u8), arg_peerID.Handle, arg_session.Handle, arg_context.Handle, arg_timeout);
         private static class Cache_Delegate { internal static nint Value; }
         public MultipeerConnectivity.MCNearbyServiceBrowserDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowserDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new MultipeerConnectivity.MCNearbyServiceBrowserDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(MultipeerConnectivity.MCNearbyServiceBrowserDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowserDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_MyPeerID { internal static nint Value; }
         public MultipeerConnectivity.MCPeerID MyPeerID() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCPeerID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MyPeerID.Value, Native.Library, "myPeerID"u8));
+            new MultipeerConnectivity.MCPeerID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MyPeerID.Value, Native.Library, "myPeerID"u8)));
         private static class Cache_ServiceType { internal static nint Value; }
         public Foundation.NSString ServiceType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceType.Value, Native.Library, "serviceType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServiceType.Value, Native.Library, "serviceType"u8)));
     }
     public readonly partial struct MCNearbyServiceBrowserDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -192,15 +192,15 @@ public static unsafe partial class MultipeerConnectivity
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BrowserFoundPeerWithDiscoveryInfo { internal static nint Value; }
         public void BrowserFoundPeerWithDiscoveryInfo(MultipeerConnectivity.MCNearbyServiceBrowser arg_browser, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSDictionary arg_info) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowser, MultipeerConnectivity.MCPeerID, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserFoundPeerWithDiscoveryInfo.Value, Native.Library, "browser:foundPeer:withDiscoveryInfo:"u8), arg_browser, arg_peerID, arg_info);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BrowserFoundPeerWithDiscoveryInfo.Value, Native.Library, "browser:foundPeer:withDiscoveryInfo:"u8), arg_browser.Handle, arg_peerID.Handle, arg_info.Handle);
         private static class Cache_BrowserLostPeer { internal static nint Value; }
         public void BrowserLostPeer(MultipeerConnectivity.MCNearbyServiceBrowser arg_browser, MultipeerConnectivity.MCPeerID arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowser, MultipeerConnectivity.MCPeerID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserLostPeer.Value, Native.Library, "browser:lostPeer:"u8), arg_browser, arg_peerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BrowserLostPeer.Value, Native.Library, "browser:lostPeer:"u8), arg_browser.Handle, arg_peerID.Handle);
         private static class Cache_BrowserDidNotStartBrowsingForPeers { internal static nint Value; }
         public bool CanInvoke_BrowserDidNotStartBrowsingForPeers() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BrowserDidNotStartBrowsingForPeers.Value, Native.Library, "browser:didNotStartBrowsingForPeers:"u8)));
         public void BrowserDidNotStartBrowsingForPeers(MultipeerConnectivity.MCNearbyServiceBrowser arg_browser, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowser, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserDidNotStartBrowsingForPeers.Value, Native.Library, "browser:didNotStartBrowsingForPeers:"u8), arg_browser, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BrowserDidNotStartBrowsingForPeers.Value, Native.Library, "browser:didNotStartBrowsingForPeers:"u8), arg_browser.Handle, arg_error.Handle);
     }
     public readonly partial struct MCAdvertiserAssistant(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -211,28 +211,28 @@ public static unsafe partial class MultipeerConnectivity
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithServiceTypeDiscoveryInfoSession { internal static nint Value; }
         public MCAdvertiserAssistant InitWithServiceTypeDiscoveryInfoSession(Foundation.NSString arg_serviceType, Foundation.NSDictionary arg_info, MultipeerConnectivity.MCSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, MultipeerConnectivity.MCSession, MCAdvertiserAssistant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceTypeDiscoveryInfoSession.Value, Native.Library, "initWithServiceType:discoveryInfo:session:"u8), arg_serviceType, arg_info, arg_session);
+            new MCAdvertiserAssistant(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceTypeDiscoveryInfoSession.Value, Native.Library, "initWithServiceType:discoveryInfo:session:"u8), arg_serviceType.Handle, arg_info.Handle, arg_session.Handle));
         private static class Cache_Start { internal static nint Value; }
         public void Start() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public MultipeerConnectivity.MCAdvertiserAssistantDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCAdvertiserAssistantDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new MultipeerConnectivity.MCAdvertiserAssistantDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(MultipeerConnectivity.MCAdvertiserAssistantDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCAdvertiserAssistantDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Session { internal static nint Value; }
         public MultipeerConnectivity.MCSession Session() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Session.Value, Native.Library, "session"u8));
+            new MultipeerConnectivity.MCSession(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Session.Value, Native.Library, "session"u8)));
         private static class Cache_DiscoveryInfo { internal static nint Value; }
         public Foundation.NSDictionary DiscoveryInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryInfo.Value, Native.Library, "discoveryInfo"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiscoveryInfo.Value, Native.Library, "discoveryInfo"u8)));
         private static class Cache_ServiceType { internal static nint Value; }
         public Foundation.NSString ServiceType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceType.Value, Native.Library, "serviceType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServiceType.Value, Native.Library, "serviceType"u8)));
     }
     public readonly partial struct MCAdvertiserAssistantDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -245,12 +245,12 @@ public static unsafe partial class MultipeerConnectivity
         public bool CanInvoke_AdvertiserAssistantWillPresentInvitation() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdvertiserAssistantWillPresentInvitation.Value, Native.Library, "advertiserAssistantWillPresentInvitation:"u8)));
         public void AdvertiserAssistantWillPresentInvitation(MultipeerConnectivity.MCAdvertiserAssistant arg_advertiserAssistant) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCAdvertiserAssistant, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserAssistantWillPresentInvitation.Value, Native.Library, "advertiserAssistantWillPresentInvitation:"u8), arg_advertiserAssistant);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserAssistantWillPresentInvitation.Value, Native.Library, "advertiserAssistantWillPresentInvitation:"u8), arg_advertiserAssistant.Handle);
         private static class Cache_AdvertiserAssistantDidDismissInvitation { internal static nint Value; }
         public bool CanInvoke_AdvertiserAssistantDidDismissInvitation() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdvertiserAssistantDidDismissInvitation.Value, Native.Library, "advertiserAssistantDidDismissInvitation:"u8)));
         public void AdvertiserAssistantDidDismissInvitation(MultipeerConnectivity.MCAdvertiserAssistant arg_advertiserAssistant) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCAdvertiserAssistant, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserAssistantDidDismissInvitation.Value, Native.Library, "advertiserAssistantDidDismissInvitation:"u8), arg_advertiserAssistant);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserAssistantDidDismissInvitation.Value, Native.Library, "advertiserAssistantDidDismissInvitation:"u8), arg_advertiserAssistant.Handle);
     }
     public readonly partial struct MCBrowserViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -262,34 +262,34 @@ public static unsafe partial class MultipeerConnectivity
         public MultipeerConnectivity.MCNearbyServiceBrowserDelegateProtocol AsMCNearbyServiceBrowserDelegateProtocol => new(Handle);
         private static class Cache_InitWithServiceTypeSession { internal static nint Value; }
         public MCBrowserViewController InitWithServiceTypeSession(Foundation.NSString arg_serviceType, MultipeerConnectivity.MCSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, MultipeerConnectivity.MCSession, MCBrowserViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceTypeSession.Value, Native.Library, "initWithServiceType:session:"u8), arg_serviceType, arg_session);
+            new MCBrowserViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceTypeSession.Value, Native.Library, "initWithServiceType:session:"u8), arg_serviceType.Handle, arg_session.Handle));
         private static class Cache_InitWithBrowserSession { internal static nint Value; }
         public MCBrowserViewController InitWithBrowserSession(MultipeerConnectivity.MCNearbyServiceBrowser arg_browser, MultipeerConnectivity.MCSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowser, MultipeerConnectivity.MCSession, MCBrowserViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBrowserSession.Value, Native.Library, "initWithBrowser:session:"u8), arg_browser, arg_session);
+            new MCBrowserViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBrowserSession.Value, Native.Library, "initWithBrowser:session:"u8), arg_browser.Handle, arg_session.Handle));
         private static class Cache_Delegate { internal static nint Value; }
         public MultipeerConnectivity.MCBrowserViewControllerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCBrowserViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new MultipeerConnectivity.MCBrowserViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(MultipeerConnectivity.MCBrowserViewControllerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCBrowserViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Browser { internal static nint Value; }
         public MultipeerConnectivity.MCNearbyServiceBrowser Browser() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowser>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Browser.Value, Native.Library, "browser"u8));
+            new MultipeerConnectivity.MCNearbyServiceBrowser(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Browser.Value, Native.Library, "browser"u8)));
         private static class Cache_Session { internal static nint Value; }
         public MultipeerConnectivity.MCSession Session() =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Session.Value, Native.Library, "session"u8));
+            new MultipeerConnectivity.MCSession(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Session.Value, Native.Library, "session"u8)));
         private static class Cache_MinimumNumberOfPeers { internal static nint Value; }
         public nuint MinimumNumberOfPeers() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumNumberOfPeers.Value, Native.Library, "minimumNumberOfPeers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MinimumNumberOfPeers.Value, Native.Library, "minimumNumberOfPeers"u8));
         private static class Cache_SetMinimumNumberOfPeers { internal static nint Value; }
         public void SetMinimumNumberOfPeers(nuint arg_minimumNumberOfPeers) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumNumberOfPeers.Value, Native.Library, "setMinimumNumberOfPeers:"u8), arg_minimumNumberOfPeers);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumNumberOfPeers.Value, Native.Library, "setMinimumNumberOfPeers:"u8), arg_minimumNumberOfPeers);
         private static class Cache_MaximumNumberOfPeers { internal static nint Value; }
         public nuint MaximumNumberOfPeers() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumNumberOfPeers.Value, Native.Library, "maximumNumberOfPeers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaximumNumberOfPeers.Value, Native.Library, "maximumNumberOfPeers"u8));
         private static class Cache_SetMaximumNumberOfPeers { internal static nint Value; }
         public void SetMaximumNumberOfPeers(nuint arg_maximumNumberOfPeers) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumNumberOfPeers.Value, Native.Library, "setMaximumNumberOfPeers:"u8), arg_maximumNumberOfPeers);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumNumberOfPeers.Value, Native.Library, "setMaximumNumberOfPeers:"u8), arg_maximumNumberOfPeers);
     }
     public readonly partial struct MCBrowserViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -300,15 +300,15 @@ public static unsafe partial class MultipeerConnectivity
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BrowserViewControllerDidFinish { internal static nint Value; }
         public void BrowserViewControllerDidFinish(MultipeerConnectivity.MCBrowserViewController arg_browserViewController) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCBrowserViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserViewControllerDidFinish.Value, Native.Library, "browserViewControllerDidFinish:"u8), arg_browserViewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BrowserViewControllerDidFinish.Value, Native.Library, "browserViewControllerDidFinish:"u8), arg_browserViewController.Handle);
         private static class Cache_BrowserViewControllerWasCancelled { internal static nint Value; }
         public void BrowserViewControllerWasCancelled(MultipeerConnectivity.MCBrowserViewController arg_browserViewController) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCBrowserViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserViewControllerWasCancelled.Value, Native.Library, "browserViewControllerWasCancelled:"u8), arg_browserViewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BrowserViewControllerWasCancelled.Value, Native.Library, "browserViewControllerWasCancelled:"u8), arg_browserViewController.Handle);
         private static class Cache_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo { internal static nint Value; }
         public bool CanInvoke_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo.Value, Native.Library, "browserViewController:shouldPresentNearbyPeer:withDiscoveryInfo:"u8)));
         public bool BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo(MultipeerConnectivity.MCBrowserViewController arg_browserViewController, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSDictionary arg_info) =>
-            ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCBrowserViewController, MultipeerConnectivity.MCPeerID, Foundation.NSDictionary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo.Value, Native.Library, "browserViewController:shouldPresentNearbyPeer:withDiscoveryInfo:"u8), arg_browserViewController, arg_peerID, arg_info);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo.Value, Native.Library, "browserViewController:shouldPresentNearbyPeer:withDiscoveryInfo:"u8), arg_browserViewController.Handle, arg_peerID.Handle, arg_info.Handle);
     }
     public enum MCErrorCode : long
     {

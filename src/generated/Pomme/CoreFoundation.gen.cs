@@ -1007,2449 +1007,2449 @@ public static unsafe partial class CoreFoundation
     public const long kCFXMLNodeCurrentVersion = unchecked((long)1);
     private static class Cache_CFNullGetTypeID { internal static nint Value; }
     public static ulong CFNullGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFNullGetTypeID.Value, Native.Library, "CFNullGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFNullGetTypeID.Value, Native.Library, "CFNullGetTypeID"), "CFNullGetTypeID");
     private static class Cache_CFAllocatorGetTypeID { internal static nint Value; }
     public static ulong CFAllocatorGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFAllocatorGetTypeID.Value, Native.Library, "CFAllocatorGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFAllocatorGetTypeID.Value, Native.Library, "CFAllocatorGetTypeID"), "CFAllocatorGetTypeID");
     private static class Cache_CFAllocatorSetDefault { internal static nint Value; }
     public static void CFAllocatorSetDefault(void* arg_allocator) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFAllocatorSetDefault.Value, Native.Library, "CFAllocatorSetDefault"))(arg_allocator);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFAllocatorSetDefault.Value, Native.Library, "CFAllocatorSetDefault"), arg_allocator, "CFAllocatorSetDefault");
     private static class Cache_CFAllocatorGetDefault { internal static nint Value; }
     public static void* CFAllocatorGetDefault() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFAllocatorGetDefault.Value, Native.Library, "CFAllocatorGetDefault"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFAllocatorGetDefault.Value, Native.Library, "CFAllocatorGetDefault"), "CFAllocatorGetDefault");
     private static class Cache_CFAllocatorCreate { internal static nint Value; }
     public static void* CFAllocatorCreate(void* arg_allocator, CoreFoundation.CFAllocatorContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFAllocatorContext*, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorCreate.Value, Native.Library, "CFAllocatorCreate"))(arg_allocator, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAllocatorCreate.Value, Native.Library, "CFAllocatorCreate"), arg_allocator, arg_context, "CFAllocatorCreate");
     private static class Cache_CFAllocatorAllocateTyped { internal static nint Value; }
     public static void* CFAllocatorAllocateTyped(void* arg_allocator, long arg_size, ulong arg_descriptor, ulong arg_hint) =>
-        ((delegate* unmanaged<void*, long, ulong, ulong, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorAllocateTyped.Value, Native.Library, "CFAllocatorAllocateTyped"))(arg_allocator, arg_size, arg_descriptor, arg_hint);
+        PommeDispatch.call_ptr_long_ulong_ulong_ptr(ObjCRuntime.Export(ref Cache_CFAllocatorAllocateTyped.Value, Native.Library, "CFAllocatorAllocateTyped"), arg_allocator, arg_size, arg_descriptor, arg_hint, "CFAllocatorAllocateTyped");
     private static class Cache_CFAllocatorReallocateTyped { internal static nint Value; }
     public static void* CFAllocatorReallocateTyped(void* arg_allocator, void* arg_ptr, long arg_newsize, ulong arg_descriptor, ulong arg_hint) =>
-        ((delegate* unmanaged<void*, void*, long, ulong, ulong, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorReallocateTyped.Value, Native.Library, "CFAllocatorReallocateTyped"))(arg_allocator, arg_ptr, arg_newsize, arg_descriptor, arg_hint);
+        PommeDispatch.call_ptr_ptr_long_ulong_ulong_ptr(ObjCRuntime.Export(ref Cache_CFAllocatorReallocateTyped.Value, Native.Library, "CFAllocatorReallocateTyped"), arg_allocator, arg_ptr, arg_newsize, arg_descriptor, arg_hint, "CFAllocatorReallocateTyped");
     private static class Cache_CFAllocatorAllocateBytes { internal static nint Value; }
     public static void* CFAllocatorAllocateBytes(void* arg_allocator, long arg_size, ulong arg_hint) =>
-        ((delegate* unmanaged<void*, long, ulong, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorAllocateBytes.Value, Native.Library, "CFAllocatorAllocateBytes"))(arg_allocator, arg_size, arg_hint);
+        PommeDispatch.call_ptr_long_ulong_ptr(ObjCRuntime.Export(ref Cache_CFAllocatorAllocateBytes.Value, Native.Library, "CFAllocatorAllocateBytes"), arg_allocator, arg_size, arg_hint, "CFAllocatorAllocateBytes");
     private static class Cache_CFAllocatorReallocateBytes { internal static nint Value; }
     public static void* CFAllocatorReallocateBytes(void* arg_allocator, void* arg_ptr, long arg_newsize, ulong arg_hint) =>
-        ((delegate* unmanaged<void*, void*, long, ulong, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorReallocateBytes.Value, Native.Library, "CFAllocatorReallocateBytes"))(arg_allocator, arg_ptr, arg_newsize, arg_hint);
+        PommeDispatch.call_ptr_ptr_long_ulong_ptr(ObjCRuntime.Export(ref Cache_CFAllocatorReallocateBytes.Value, Native.Library, "CFAllocatorReallocateBytes"), arg_allocator, arg_ptr, arg_newsize, arg_hint, "CFAllocatorReallocateBytes");
     private static class Cache_CFAllocatorAllocate { internal static nint Value; }
     public static void* CFAllocatorAllocate(void* arg_allocator, long arg_size, ulong arg_hint) =>
-        ((delegate* unmanaged<void*, long, ulong, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorAllocate.Value, Native.Library, "CFAllocatorAllocate"))(arg_allocator, arg_size, arg_hint);
+        PommeDispatch.call_ptr_long_ulong_ptr(ObjCRuntime.Export(ref Cache_CFAllocatorAllocate.Value, Native.Library, "CFAllocatorAllocate"), arg_allocator, arg_size, arg_hint, "CFAllocatorAllocate");
     private static class Cache_CFAllocatorReallocate { internal static nint Value; }
     public static void* CFAllocatorReallocate(void* arg_allocator, void* arg_ptr, long arg_newsize, ulong arg_hint) =>
-        ((delegate* unmanaged<void*, void*, long, ulong, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorReallocate.Value, Native.Library, "CFAllocatorReallocate"))(arg_allocator, arg_ptr, arg_newsize, arg_hint);
+        PommeDispatch.call_ptr_ptr_long_ulong_ptr(ObjCRuntime.Export(ref Cache_CFAllocatorReallocate.Value, Native.Library, "CFAllocatorReallocate"), arg_allocator, arg_ptr, arg_newsize, arg_hint, "CFAllocatorReallocate");
     private static class Cache_CFAllocatorDeallocate { internal static nint Value; }
     public static void CFAllocatorDeallocate(void* arg_allocator, void* arg_ptr) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFAllocatorDeallocate.Value, Native.Library, "CFAllocatorDeallocate"))(arg_allocator, arg_ptr);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFAllocatorDeallocate.Value, Native.Library, "CFAllocatorDeallocate"), arg_allocator, arg_ptr, "CFAllocatorDeallocate");
     private static class Cache_CFAllocatorGetPreferredSizeForSize { internal static nint Value; }
     public static long CFAllocatorGetPreferredSizeForSize(void* arg_allocator, long arg_size, ulong arg_hint) =>
-        ((delegate* unmanaged<void*, long, ulong, long>) ObjCRuntime.Export(ref Cache_CFAllocatorGetPreferredSizeForSize.Value, Native.Library, "CFAllocatorGetPreferredSizeForSize"))(arg_allocator, arg_size, arg_hint);
+        PommeDispatch.call_ptr_long_ulong_long(ObjCRuntime.Export(ref Cache_CFAllocatorGetPreferredSizeForSize.Value, Native.Library, "CFAllocatorGetPreferredSizeForSize"), arg_allocator, arg_size, arg_hint, "CFAllocatorGetPreferredSizeForSize");
     private static class Cache_CFAllocatorGetContext { internal static nint Value; }
     public static void CFAllocatorGetContext(void* arg_allocator, CoreFoundation.CFAllocatorContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFAllocatorContext*, void>) ObjCRuntime.Export(ref Cache_CFAllocatorGetContext.Value, Native.Library, "CFAllocatorGetContext"))(arg_allocator, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFAllocatorGetContext.Value, Native.Library, "CFAllocatorGetContext"), arg_allocator, arg_context, "CFAllocatorGetContext");
     private static class Cache_CFGetTypeID { internal static nint Value; }
     public static ulong CFGetTypeID(void* arg_cf) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_CFGetTypeID.Value, Native.Library, "CFGetTypeID"))(arg_cf);
+        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CFGetTypeID.Value, Native.Library, "CFGetTypeID"), arg_cf, "CFGetTypeID");
     private static class Cache_CFCopyTypeIDDescription { internal static nint Value; }
     public static void* CFCopyTypeIDDescription(ulong arg_type_id) =>
-        ((delegate* unmanaged<ulong, void*>) ObjCRuntime.Export(ref Cache_CFCopyTypeIDDescription.Value, Native.Library, "CFCopyTypeIDDescription"))(arg_type_id);
+        PommeDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_CFCopyTypeIDDescription.Value, Native.Library, "CFCopyTypeIDDescription"), arg_type_id, "CFCopyTypeIDDescription");
     private static class Cache_CFRetain { internal static nint Value; }
     public static void* CFRetain(void* arg_cf) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFRetain.Value, Native.Library, "CFRetain"))(arg_cf);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFRetain.Value, Native.Library, "CFRetain"), arg_cf, "CFRetain");
     private static class Cache_CFRelease { internal static nint Value; }
     public static void CFRelease(void* arg_cf) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFRelease.Value, Native.Library, "CFRelease"))(arg_cf);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFRelease.Value, Native.Library, "CFRelease"), arg_cf, "CFRelease");
     private static class Cache_CFAutorelease { internal static nint Value; }
     public static void* CFAutorelease(void* arg_arg) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFAutorelease.Value, Native.Library, "CFAutorelease"))(arg_arg);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAutorelease.Value, Native.Library, "CFAutorelease"), arg_arg, "CFAutorelease");
     private static class Cache_CFGetRetainCount { internal static nint Value; }
     public static long CFGetRetainCount(void* arg_cf) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFGetRetainCount.Value, Native.Library, "CFGetRetainCount"))(arg_cf);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFGetRetainCount.Value, Native.Library, "CFGetRetainCount"), arg_cf, "CFGetRetainCount");
     private static class Cache_CFEqual { internal static nint Value; }
     public static byte CFEqual(void* arg_cf1, void* arg_cf2) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFEqual.Value, Native.Library, "CFEqual"))(arg_cf1, arg_cf2);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFEqual.Value, Native.Library, "CFEqual"), arg_cf1, arg_cf2, "CFEqual");
     private static class Cache_CFHash { internal static nint Value; }
     public static ulong CFHash(void* arg_cf) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_CFHash.Value, Native.Library, "CFHash"))(arg_cf);
+        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CFHash.Value, Native.Library, "CFHash"), arg_cf, "CFHash");
     private static class Cache_CFCopyDescription { internal static nint Value; }
     public static void* CFCopyDescription(void* arg_cf) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFCopyDescription.Value, Native.Library, "CFCopyDescription"))(arg_cf);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCopyDescription.Value, Native.Library, "CFCopyDescription"), arg_cf, "CFCopyDescription");
     private static class Cache_CFGetAllocator { internal static nint Value; }
     public static void* CFGetAllocator(void* arg_cf) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFGetAllocator.Value, Native.Library, "CFGetAllocator"))(arg_cf);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFGetAllocator.Value, Native.Library, "CFGetAllocator"), arg_cf, "CFGetAllocator");
     private static class Cache_CFMakeCollectable { internal static nint Value; }
     public static void* CFMakeCollectable(void* arg_cf) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFMakeCollectable.Value, Native.Library, "CFMakeCollectable"))(arg_cf);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFMakeCollectable.Value, Native.Library, "CFMakeCollectable"), arg_cf, "CFMakeCollectable");
     private static class Cache_CFArrayGetTypeID { internal static nint Value; }
     public static ulong CFArrayGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFArrayGetTypeID.Value, Native.Library, "CFArrayGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFArrayGetTypeID.Value, Native.Library, "CFArrayGetTypeID"), "CFArrayGetTypeID");
     private static class Cache_CFArrayCreate { internal static nint Value; }
     public static void* CFArrayCreate(void* arg_allocator, void** arg_values, long arg_numValues, CoreFoundation.CFArrayCallBacks* arg_callBacks) =>
-        ((delegate* unmanaged<void*, void**, long, CoreFoundation.CFArrayCallBacks*, void*>) ObjCRuntime.Export(ref Cache_CFArrayCreate.Value, Native.Library, "CFArrayCreate"))(arg_allocator, arg_values, arg_numValues, arg_callBacks);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFArrayCreate.Value, Native.Library, "CFArrayCreate"), arg_allocator, arg_values, arg_numValues, arg_callBacks, "CFArrayCreate");
     private static class Cache_CFArrayCreateCopy { internal static nint Value; }
     public static void* CFArrayCreateCopy(void* arg_allocator, void* arg_theArray) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFArrayCreateCopy.Value, Native.Library, "CFArrayCreateCopy"))(arg_allocator, arg_theArray);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFArrayCreateCopy.Value, Native.Library, "CFArrayCreateCopy"), arg_allocator, arg_theArray, "CFArrayCreateCopy");
     private static class Cache_CFArrayCreateMutable { internal static nint Value; }
     public static void* CFArrayCreateMutable(void* arg_allocator, long arg_capacity, CoreFoundation.CFArrayCallBacks* arg_callBacks) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFArrayCallBacks*, void*>) ObjCRuntime.Export(ref Cache_CFArrayCreateMutable.Value, Native.Library, "CFArrayCreateMutable"))(arg_allocator, arg_capacity, arg_callBacks);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFArrayCreateMutable.Value, Native.Library, "CFArrayCreateMutable"), arg_allocator, arg_capacity, arg_callBacks, "CFArrayCreateMutable");
     private static class Cache_CFArrayCreateMutableCopy { internal static nint Value; }
     public static void* CFArrayCreateMutableCopy(void* arg_allocator, long arg_capacity, void* arg_theArray) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFArrayCreateMutableCopy.Value, Native.Library, "CFArrayCreateMutableCopy"))(arg_allocator, arg_capacity, arg_theArray);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFArrayCreateMutableCopy.Value, Native.Library, "CFArrayCreateMutableCopy"), arg_allocator, arg_capacity, arg_theArray, "CFArrayCreateMutableCopy");
     private static class Cache_CFArrayGetCount { internal static nint Value; }
     public static long CFArrayGetCount(void* arg_theArray) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFArrayGetCount.Value, Native.Library, "CFArrayGetCount"))(arg_theArray);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFArrayGetCount.Value, Native.Library, "CFArrayGetCount"), arg_theArray, "CFArrayGetCount");
     private static class Cache_CFArrayGetCountOfValue { internal static nint Value; }
     public static long CFArrayGetCountOfValue(void* arg_theArray, CoreFoundation.CFRange arg_range, void* arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, long>) ObjCRuntime.Export(ref Cache_CFArrayGetCountOfValue.Value, Native.Library, "CFArrayGetCountOfValue"))(arg_theArray, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_long(ObjCRuntime.Export(ref Cache_CFArrayGetCountOfValue.Value, Native.Library, "CFArrayGetCountOfValue"), arg_theArray, arg_range, arg_value, "CFArrayGetCountOfValue");
     private static class Cache_CFArrayContainsValue { internal static nint Value; }
     public static byte CFArrayContainsValue(void* arg_theArray, CoreFoundation.CFRange arg_range, void* arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, byte>) ObjCRuntime.Export(ref Cache_CFArrayContainsValue.Value, Native.Library, "CFArrayContainsValue"))(arg_theArray, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_byte(ObjCRuntime.Export(ref Cache_CFArrayContainsValue.Value, Native.Library, "CFArrayContainsValue"), arg_theArray, arg_range, arg_value, "CFArrayContainsValue");
     private static class Cache_CFArrayGetValueAtIndex { internal static nint Value; }
     public static void* CFArrayGetValueAtIndex(void* arg_theArray, long arg_idx) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_CFArrayGetValueAtIndex.Value, Native.Library, "CFArrayGetValueAtIndex"))(arg_theArray, arg_idx);
+        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFArrayGetValueAtIndex.Value, Native.Library, "CFArrayGetValueAtIndex"), arg_theArray, arg_idx, "CFArrayGetValueAtIndex");
     private static class Cache_CFArrayGetValues { internal static nint Value; }
     public static void CFArrayGetValues(void* arg_theArray, CoreFoundation.CFRange arg_range, void** arg_values) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void**, void>) ObjCRuntime.Export(ref Cache_CFArrayGetValues.Value, Native.Library, "CFArrayGetValues"))(arg_theArray, arg_range, arg_values);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CFArrayGetValues.Value, Native.Library, "CFArrayGetValues"), arg_theArray, arg_range, arg_values, "CFArrayGetValues");
     private static class Cache_CFArrayApplyFunction { internal static nint Value; }
     public static void CFArrayApplyFunction(void* arg_theArray, CoreFoundation.CFRange arg_range, void* arg_applier, void* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFArrayApplyFunction.Value, Native.Library, "CFArrayApplyFunction"))(arg_theArray, arg_range, arg_applier, arg_context);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFArrayApplyFunction.Value, Native.Library, "CFArrayApplyFunction"), arg_theArray, arg_range, arg_applier, arg_context, "CFArrayApplyFunction");
     private static class Cache_CFArrayGetFirstIndexOfValue { internal static nint Value; }
     public static long CFArrayGetFirstIndexOfValue(void* arg_theArray, CoreFoundation.CFRange arg_range, void* arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, long>) ObjCRuntime.Export(ref Cache_CFArrayGetFirstIndexOfValue.Value, Native.Library, "CFArrayGetFirstIndexOfValue"))(arg_theArray, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_long(ObjCRuntime.Export(ref Cache_CFArrayGetFirstIndexOfValue.Value, Native.Library, "CFArrayGetFirstIndexOfValue"), arg_theArray, arg_range, arg_value, "CFArrayGetFirstIndexOfValue");
     private static class Cache_CFArrayGetLastIndexOfValue { internal static nint Value; }
     public static long CFArrayGetLastIndexOfValue(void* arg_theArray, CoreFoundation.CFRange arg_range, void* arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, long>) ObjCRuntime.Export(ref Cache_CFArrayGetLastIndexOfValue.Value, Native.Library, "CFArrayGetLastIndexOfValue"))(arg_theArray, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_long(ObjCRuntime.Export(ref Cache_CFArrayGetLastIndexOfValue.Value, Native.Library, "CFArrayGetLastIndexOfValue"), arg_theArray, arg_range, arg_value, "CFArrayGetLastIndexOfValue");
     private static class Cache_CFArrayBSearchValues { internal static nint Value; }
     public static long CFArrayBSearchValues(void* arg_theArray, CoreFoundation.CFRange arg_range, void* arg_value, void* arg_comparator, void* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void*, void*, long>) ObjCRuntime.Export(ref Cache_CFArrayBSearchValues.Value, Native.Library, "CFArrayBSearchValues"))(arg_theArray, arg_range, arg_value, arg_comparator, arg_context);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFArrayBSearchValues.Value, Native.Library, "CFArrayBSearchValues"), arg_theArray, arg_range, arg_value, arg_comparator, arg_context, "CFArrayBSearchValues");
     private static class Cache_CFArrayAppendValue { internal static nint Value; }
     public static void CFArrayAppendValue(void* arg_theArray, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFArrayAppendValue.Value, Native.Library, "CFArrayAppendValue"))(arg_theArray, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFArrayAppendValue.Value, Native.Library, "CFArrayAppendValue"), arg_theArray, arg_value, "CFArrayAppendValue");
     private static class Cache_CFArrayInsertValueAtIndex { internal static nint Value; }
     public static void CFArrayInsertValueAtIndex(void* arg_theArray, long arg_idx, void* arg_value) =>
-        ((delegate* unmanaged<void*, long, void*, void>) ObjCRuntime.Export(ref Cache_CFArrayInsertValueAtIndex.Value, Native.Library, "CFArrayInsertValueAtIndex"))(arg_theArray, arg_idx, arg_value);
+        PommeDispatch.call_ptr_long_ptr_void(ObjCRuntime.Export(ref Cache_CFArrayInsertValueAtIndex.Value, Native.Library, "CFArrayInsertValueAtIndex"), arg_theArray, arg_idx, arg_value, "CFArrayInsertValueAtIndex");
     private static class Cache_CFArraySetValueAtIndex { internal static nint Value; }
     public static void CFArraySetValueAtIndex(void* arg_theArray, long arg_idx, void* arg_value) =>
-        ((delegate* unmanaged<void*, long, void*, void>) ObjCRuntime.Export(ref Cache_CFArraySetValueAtIndex.Value, Native.Library, "CFArraySetValueAtIndex"))(arg_theArray, arg_idx, arg_value);
+        PommeDispatch.call_ptr_long_ptr_void(ObjCRuntime.Export(ref Cache_CFArraySetValueAtIndex.Value, Native.Library, "CFArraySetValueAtIndex"), arg_theArray, arg_idx, arg_value, "CFArraySetValueAtIndex");
     private static class Cache_CFArrayRemoveValueAtIndex { internal static nint Value; }
     public static void CFArrayRemoveValueAtIndex(void* arg_theArray, long arg_idx) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_CFArrayRemoveValueAtIndex.Value, Native.Library, "CFArrayRemoveValueAtIndex"))(arg_theArray, arg_idx);
+        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CFArrayRemoveValueAtIndex.Value, Native.Library, "CFArrayRemoveValueAtIndex"), arg_theArray, arg_idx, "CFArrayRemoveValueAtIndex");
     private static class Cache_CFArrayRemoveAllValues { internal static nint Value; }
     public static void CFArrayRemoveAllValues(void* arg_theArray) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFArrayRemoveAllValues.Value, Native.Library, "CFArrayRemoveAllValues"))(arg_theArray);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFArrayRemoveAllValues.Value, Native.Library, "CFArrayRemoveAllValues"), arg_theArray, "CFArrayRemoveAllValues");
     private static class Cache_CFArrayReplaceValues { internal static nint Value; }
     public static void CFArrayReplaceValues(void* arg_theArray, CoreFoundation.CFRange arg_range, void** arg_newValues, long arg_newCount) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void**, long, void>) ObjCRuntime.Export(ref Cache_CFArrayReplaceValues.Value, Native.Library, "CFArrayReplaceValues"))(arg_theArray, arg_range, arg_newValues, arg_newCount);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_long_void(ObjCRuntime.Export(ref Cache_CFArrayReplaceValues.Value, Native.Library, "CFArrayReplaceValues"), arg_theArray, arg_range, arg_newValues, arg_newCount, "CFArrayReplaceValues");
     private static class Cache_CFArrayExchangeValuesAtIndices { internal static nint Value; }
     public static void CFArrayExchangeValuesAtIndices(void* arg_theArray, long arg_idx1, long arg_idx2) =>
-        ((delegate* unmanaged<void*, long, long, void>) ObjCRuntime.Export(ref Cache_CFArrayExchangeValuesAtIndices.Value, Native.Library, "CFArrayExchangeValuesAtIndices"))(arg_theArray, arg_idx1, arg_idx2);
+        PommeDispatch.call_ptr_long_long_void(ObjCRuntime.Export(ref Cache_CFArrayExchangeValuesAtIndices.Value, Native.Library, "CFArrayExchangeValuesAtIndices"), arg_theArray, arg_idx1, arg_idx2, "CFArrayExchangeValuesAtIndices");
     private static class Cache_CFArraySortValues { internal static nint Value; }
     public static void CFArraySortValues(void* arg_theArray, CoreFoundation.CFRange arg_range, void* arg_comparator, void* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFArraySortValues.Value, Native.Library, "CFArraySortValues"))(arg_theArray, arg_range, arg_comparator, arg_context);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFArraySortValues.Value, Native.Library, "CFArraySortValues"), arg_theArray, arg_range, arg_comparator, arg_context, "CFArraySortValues");
     private static class Cache_CFArrayAppendArray { internal static nint Value; }
     public static void CFArrayAppendArray(void* arg_theArray, void* arg_otherArray, CoreFoundation.CFRange arg_otherRange) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, void>) ObjCRuntime.Export(ref Cache_CFArrayAppendArray.Value, Native.Library, "CFArrayAppendArray"))(arg_theArray, arg_otherArray, arg_otherRange);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_void(ObjCRuntime.Export(ref Cache_CFArrayAppendArray.Value, Native.Library, "CFArrayAppendArray"), arg_theArray, arg_otherArray, arg_otherRange, "CFArrayAppendArray");
     private static class Cache_CFBagGetTypeID { internal static nint Value; }
     public static ulong CFBagGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFBagGetTypeID.Value, Native.Library, "CFBagGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFBagGetTypeID.Value, Native.Library, "CFBagGetTypeID"), "CFBagGetTypeID");
     private static class Cache_CFBagCreate { internal static nint Value; }
     public static void* CFBagCreate(void* arg_allocator, void** arg_values, long arg_numValues, CoreFoundation.CFBagCallBacks* arg_callBacks) =>
-        ((delegate* unmanaged<void*, void**, long, CoreFoundation.CFBagCallBacks*, void*>) ObjCRuntime.Export(ref Cache_CFBagCreate.Value, Native.Library, "CFBagCreate"))(arg_allocator, arg_values, arg_numValues, arg_callBacks);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBagCreate.Value, Native.Library, "CFBagCreate"), arg_allocator, arg_values, arg_numValues, arg_callBacks, "CFBagCreate");
     private static class Cache_CFBagCreateCopy { internal static nint Value; }
     public static void* CFBagCreateCopy(void* arg_allocator, void* arg_theBag) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBagCreateCopy.Value, Native.Library, "CFBagCreateCopy"))(arg_allocator, arg_theBag);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBagCreateCopy.Value, Native.Library, "CFBagCreateCopy"), arg_allocator, arg_theBag, "CFBagCreateCopy");
     private static class Cache_CFBagCreateMutable { internal static nint Value; }
     public static void* CFBagCreateMutable(void* arg_allocator, long arg_capacity, CoreFoundation.CFBagCallBacks* arg_callBacks) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFBagCallBacks*, void*>) ObjCRuntime.Export(ref Cache_CFBagCreateMutable.Value, Native.Library, "CFBagCreateMutable"))(arg_allocator, arg_capacity, arg_callBacks);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBagCreateMutable.Value, Native.Library, "CFBagCreateMutable"), arg_allocator, arg_capacity, arg_callBacks, "CFBagCreateMutable");
     private static class Cache_CFBagCreateMutableCopy { internal static nint Value; }
     public static void* CFBagCreateMutableCopy(void* arg_allocator, long arg_capacity, void* arg_theBag) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFBagCreateMutableCopy.Value, Native.Library, "CFBagCreateMutableCopy"))(arg_allocator, arg_capacity, arg_theBag);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBagCreateMutableCopy.Value, Native.Library, "CFBagCreateMutableCopy"), arg_allocator, arg_capacity, arg_theBag, "CFBagCreateMutableCopy");
     private static class Cache_CFBagGetCount { internal static nint Value; }
     public static long CFBagGetCount(void* arg_theBag) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFBagGetCount.Value, Native.Library, "CFBagGetCount"))(arg_theBag);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFBagGetCount.Value, Native.Library, "CFBagGetCount"), arg_theBag, "CFBagGetCount");
     private static class Cache_CFBagGetCountOfValue { internal static nint Value; }
     public static long CFBagGetCountOfValue(void* arg_theBag, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, long>) ObjCRuntime.Export(ref Cache_CFBagGetCountOfValue.Value, Native.Library, "CFBagGetCountOfValue"))(arg_theBag, arg_value);
+        PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFBagGetCountOfValue.Value, Native.Library, "CFBagGetCountOfValue"), arg_theBag, arg_value, "CFBagGetCountOfValue");
     private static class Cache_CFBagContainsValue { internal static nint Value; }
     public static byte CFBagContainsValue(void* arg_theBag, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFBagContainsValue.Value, Native.Library, "CFBagContainsValue"))(arg_theBag, arg_value);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFBagContainsValue.Value, Native.Library, "CFBagContainsValue"), arg_theBag, arg_value, "CFBagContainsValue");
     private static class Cache_CFBagGetValue { internal static nint Value; }
     public static void* CFBagGetValue(void* arg_theBag, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBagGetValue.Value, Native.Library, "CFBagGetValue"))(arg_theBag, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBagGetValue.Value, Native.Library, "CFBagGetValue"), arg_theBag, arg_value, "CFBagGetValue");
     private static class Cache_CFBagGetValueIfPresent { internal static nint Value; }
     public static byte CFBagGetValueIfPresent(void* arg_theBag, void* arg_candidate, void** arg_value) =>
-        ((delegate* unmanaged<void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFBagGetValueIfPresent.Value, Native.Library, "CFBagGetValueIfPresent"))(arg_theBag, arg_candidate, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFBagGetValueIfPresent.Value, Native.Library, "CFBagGetValueIfPresent"), arg_theBag, arg_candidate, arg_value, "CFBagGetValueIfPresent");
     private static class Cache_CFBagGetValues { internal static nint Value; }
     public static void CFBagGetValues(void* arg_theBag, void** arg_values) =>
-        ((delegate* unmanaged<void*, void**, void>) ObjCRuntime.Export(ref Cache_CFBagGetValues.Value, Native.Library, "CFBagGetValues"))(arg_theBag, arg_values);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBagGetValues.Value, Native.Library, "CFBagGetValues"), arg_theBag, arg_values, "CFBagGetValues");
     private static class Cache_CFBagApplyFunction { internal static nint Value; }
     public static void CFBagApplyFunction(void* arg_theBag, void* arg_applier, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFBagApplyFunction.Value, Native.Library, "CFBagApplyFunction"))(arg_theBag, arg_applier, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBagApplyFunction.Value, Native.Library, "CFBagApplyFunction"), arg_theBag, arg_applier, arg_context, "CFBagApplyFunction");
     private static class Cache_CFBagAddValue { internal static nint Value; }
     public static void CFBagAddValue(void* arg_theBag, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFBagAddValue.Value, Native.Library, "CFBagAddValue"))(arg_theBag, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBagAddValue.Value, Native.Library, "CFBagAddValue"), arg_theBag, arg_value, "CFBagAddValue");
     private static class Cache_CFBagReplaceValue { internal static nint Value; }
     public static void CFBagReplaceValue(void* arg_theBag, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFBagReplaceValue.Value, Native.Library, "CFBagReplaceValue"))(arg_theBag, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBagReplaceValue.Value, Native.Library, "CFBagReplaceValue"), arg_theBag, arg_value, "CFBagReplaceValue");
     private static class Cache_CFBagSetValue { internal static nint Value; }
     public static void CFBagSetValue(void* arg_theBag, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFBagSetValue.Value, Native.Library, "CFBagSetValue"))(arg_theBag, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBagSetValue.Value, Native.Library, "CFBagSetValue"), arg_theBag, arg_value, "CFBagSetValue");
     private static class Cache_CFBagRemoveValue { internal static nint Value; }
     public static void CFBagRemoveValue(void* arg_theBag, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFBagRemoveValue.Value, Native.Library, "CFBagRemoveValue"))(arg_theBag, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBagRemoveValue.Value, Native.Library, "CFBagRemoveValue"), arg_theBag, arg_value, "CFBagRemoveValue");
     private static class Cache_CFBagRemoveAllValues { internal static nint Value; }
     public static void CFBagRemoveAllValues(void* arg_theBag) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFBagRemoveAllValues.Value, Native.Library, "CFBagRemoveAllValues"))(arg_theBag);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFBagRemoveAllValues.Value, Native.Library, "CFBagRemoveAllValues"), arg_theBag, "CFBagRemoveAllValues");
     private static class Cache_CFBinaryHeapGetTypeID { internal static nint Value; }
     public static ulong CFBinaryHeapGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFBinaryHeapGetTypeID.Value, Native.Library, "CFBinaryHeapGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFBinaryHeapGetTypeID.Value, Native.Library, "CFBinaryHeapGetTypeID"), "CFBinaryHeapGetTypeID");
     private static class Cache_CFBinaryHeapCreate { internal static nint Value; }
     public static void* CFBinaryHeapCreate(void* arg_allocator, long arg_capacity, CoreFoundation.CFBinaryHeapCallBacks* arg_callBacks, CoreFoundation.CFBinaryHeapCompareContext* arg_compareContext) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFBinaryHeapCallBacks*, CoreFoundation.CFBinaryHeapCompareContext*, void*>) ObjCRuntime.Export(ref Cache_CFBinaryHeapCreate.Value, Native.Library, "CFBinaryHeapCreate"))(arg_allocator, arg_capacity, arg_callBacks, arg_compareContext);
+        PommeDispatch.call_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBinaryHeapCreate.Value, Native.Library, "CFBinaryHeapCreate"), arg_allocator, arg_capacity, arg_callBacks, arg_compareContext, "CFBinaryHeapCreate");
     private static class Cache_CFBinaryHeapCreateCopy { internal static nint Value; }
     public static void* CFBinaryHeapCreateCopy(void* arg_allocator, long arg_capacity, void* arg_heap) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFBinaryHeapCreateCopy.Value, Native.Library, "CFBinaryHeapCreateCopy"))(arg_allocator, arg_capacity, arg_heap);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBinaryHeapCreateCopy.Value, Native.Library, "CFBinaryHeapCreateCopy"), arg_allocator, arg_capacity, arg_heap, "CFBinaryHeapCreateCopy");
     private static class Cache_CFBinaryHeapGetCount { internal static nint Value; }
     public static long CFBinaryHeapGetCount(void* arg_heap) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFBinaryHeapGetCount.Value, Native.Library, "CFBinaryHeapGetCount"))(arg_heap);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFBinaryHeapGetCount.Value, Native.Library, "CFBinaryHeapGetCount"), arg_heap, "CFBinaryHeapGetCount");
     private static class Cache_CFBinaryHeapGetCountOfValue { internal static nint Value; }
     public static long CFBinaryHeapGetCountOfValue(void* arg_heap, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, long>) ObjCRuntime.Export(ref Cache_CFBinaryHeapGetCountOfValue.Value, Native.Library, "CFBinaryHeapGetCountOfValue"))(arg_heap, arg_value);
+        PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFBinaryHeapGetCountOfValue.Value, Native.Library, "CFBinaryHeapGetCountOfValue"), arg_heap, arg_value, "CFBinaryHeapGetCountOfValue");
     private static class Cache_CFBinaryHeapContainsValue { internal static nint Value; }
     public static byte CFBinaryHeapContainsValue(void* arg_heap, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFBinaryHeapContainsValue.Value, Native.Library, "CFBinaryHeapContainsValue"))(arg_heap, arg_value);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFBinaryHeapContainsValue.Value, Native.Library, "CFBinaryHeapContainsValue"), arg_heap, arg_value, "CFBinaryHeapContainsValue");
     private static class Cache_CFBinaryHeapGetMinimum { internal static nint Value; }
     public static void* CFBinaryHeapGetMinimum(void* arg_heap) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBinaryHeapGetMinimum.Value, Native.Library, "CFBinaryHeapGetMinimum"))(arg_heap);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBinaryHeapGetMinimum.Value, Native.Library, "CFBinaryHeapGetMinimum"), arg_heap, "CFBinaryHeapGetMinimum");
     private static class Cache_CFBinaryHeapGetMinimumIfPresent { internal static nint Value; }
     public static byte CFBinaryHeapGetMinimumIfPresent(void* arg_heap, void** arg_value) =>
-        ((delegate* unmanaged<void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFBinaryHeapGetMinimumIfPresent.Value, Native.Library, "CFBinaryHeapGetMinimumIfPresent"))(arg_heap, arg_value);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFBinaryHeapGetMinimumIfPresent.Value, Native.Library, "CFBinaryHeapGetMinimumIfPresent"), arg_heap, arg_value, "CFBinaryHeapGetMinimumIfPresent");
     private static class Cache_CFBinaryHeapGetValues { internal static nint Value; }
     public static void CFBinaryHeapGetValues(void* arg_heap, void** arg_values) =>
-        ((delegate* unmanaged<void*, void**, void>) ObjCRuntime.Export(ref Cache_CFBinaryHeapGetValues.Value, Native.Library, "CFBinaryHeapGetValues"))(arg_heap, arg_values);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBinaryHeapGetValues.Value, Native.Library, "CFBinaryHeapGetValues"), arg_heap, arg_values, "CFBinaryHeapGetValues");
     private static class Cache_CFBinaryHeapApplyFunction { internal static nint Value; }
     public static void CFBinaryHeapApplyFunction(void* arg_heap, void* arg_applier, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFBinaryHeapApplyFunction.Value, Native.Library, "CFBinaryHeapApplyFunction"))(arg_heap, arg_applier, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBinaryHeapApplyFunction.Value, Native.Library, "CFBinaryHeapApplyFunction"), arg_heap, arg_applier, arg_context, "CFBinaryHeapApplyFunction");
     private static class Cache_CFBinaryHeapAddValue { internal static nint Value; }
     public static void CFBinaryHeapAddValue(void* arg_heap, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFBinaryHeapAddValue.Value, Native.Library, "CFBinaryHeapAddValue"))(arg_heap, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBinaryHeapAddValue.Value, Native.Library, "CFBinaryHeapAddValue"), arg_heap, arg_value, "CFBinaryHeapAddValue");
     private static class Cache_CFBinaryHeapRemoveMinimumValue { internal static nint Value; }
     public static void CFBinaryHeapRemoveMinimumValue(void* arg_heap) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFBinaryHeapRemoveMinimumValue.Value, Native.Library, "CFBinaryHeapRemoveMinimumValue"))(arg_heap);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFBinaryHeapRemoveMinimumValue.Value, Native.Library, "CFBinaryHeapRemoveMinimumValue"), arg_heap, "CFBinaryHeapRemoveMinimumValue");
     private static class Cache_CFBinaryHeapRemoveAllValues { internal static nint Value; }
     public static void CFBinaryHeapRemoveAllValues(void* arg_heap) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFBinaryHeapRemoveAllValues.Value, Native.Library, "CFBinaryHeapRemoveAllValues"))(arg_heap);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFBinaryHeapRemoveAllValues.Value, Native.Library, "CFBinaryHeapRemoveAllValues"), arg_heap, "CFBinaryHeapRemoveAllValues");
     private static class Cache_CFBitVectorGetTypeID { internal static nint Value; }
     public static ulong CFBitVectorGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFBitVectorGetTypeID.Value, Native.Library, "CFBitVectorGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFBitVectorGetTypeID.Value, Native.Library, "CFBitVectorGetTypeID"), "CFBitVectorGetTypeID");
     private static class Cache_CFBitVectorCreate { internal static nint Value; }
     public static void* CFBitVectorCreate(void* arg_allocator, byte* arg_bytes, long arg_numBits) =>
-        ((delegate* unmanaged<void*, byte*, long, void*>) ObjCRuntime.Export(ref Cache_CFBitVectorCreate.Value, Native.Library, "CFBitVectorCreate"))(arg_allocator, arg_bytes, arg_numBits);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFBitVectorCreate.Value, Native.Library, "CFBitVectorCreate"), arg_allocator, arg_bytes, arg_numBits, "CFBitVectorCreate");
     private static class Cache_CFBitVectorCreateCopy { internal static nint Value; }
     public static void* CFBitVectorCreateCopy(void* arg_allocator, void* arg_bv) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBitVectorCreateCopy.Value, Native.Library, "CFBitVectorCreateCopy"))(arg_allocator, arg_bv);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBitVectorCreateCopy.Value, Native.Library, "CFBitVectorCreateCopy"), arg_allocator, arg_bv, "CFBitVectorCreateCopy");
     private static class Cache_CFBitVectorCreateMutable { internal static nint Value; }
     public static void* CFBitVectorCreateMutable(void* arg_allocator, long arg_capacity) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_CFBitVectorCreateMutable.Value, Native.Library, "CFBitVectorCreateMutable"))(arg_allocator, arg_capacity);
+        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFBitVectorCreateMutable.Value, Native.Library, "CFBitVectorCreateMutable"), arg_allocator, arg_capacity, "CFBitVectorCreateMutable");
     private static class Cache_CFBitVectorCreateMutableCopy { internal static nint Value; }
     public static void* CFBitVectorCreateMutableCopy(void* arg_allocator, long arg_capacity, void* arg_bv) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFBitVectorCreateMutableCopy.Value, Native.Library, "CFBitVectorCreateMutableCopy"))(arg_allocator, arg_capacity, arg_bv);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBitVectorCreateMutableCopy.Value, Native.Library, "CFBitVectorCreateMutableCopy"), arg_allocator, arg_capacity, arg_bv, "CFBitVectorCreateMutableCopy");
     private static class Cache_CFBitVectorGetCount { internal static nint Value; }
     public static long CFBitVectorGetCount(void* arg_bv) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFBitVectorGetCount.Value, Native.Library, "CFBitVectorGetCount"))(arg_bv);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFBitVectorGetCount.Value, Native.Library, "CFBitVectorGetCount"), arg_bv, "CFBitVectorGetCount");
     private static class Cache_CFBitVectorGetCountOfBit { internal static nint Value; }
     public static long CFBitVectorGetCountOfBit(void* arg_bv, CoreFoundation.CFRange arg_range, uint arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, uint, long>) ObjCRuntime.Export(ref Cache_CFBitVectorGetCountOfBit.Value, Native.Library, "CFBitVectorGetCountOfBit"))(arg_bv, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_uint_long(ObjCRuntime.Export(ref Cache_CFBitVectorGetCountOfBit.Value, Native.Library, "CFBitVectorGetCountOfBit"), arg_bv, arg_range, arg_value, "CFBitVectorGetCountOfBit");
     private static class Cache_CFBitVectorContainsBit { internal static nint Value; }
     public static byte CFBitVectorContainsBit(void* arg_bv, CoreFoundation.CFRange arg_range, uint arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, uint, byte>) ObjCRuntime.Export(ref Cache_CFBitVectorContainsBit.Value, Native.Library, "CFBitVectorContainsBit"))(arg_bv, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_uint_byte(ObjCRuntime.Export(ref Cache_CFBitVectorContainsBit.Value, Native.Library, "CFBitVectorContainsBit"), arg_bv, arg_range, arg_value, "CFBitVectorContainsBit");
     private static class Cache_CFBitVectorGetBitAtIndex { internal static nint Value; }
     public static uint CFBitVectorGetBitAtIndex(void* arg_bv, long arg_idx) =>
-        ((delegate* unmanaged<void*, long, uint>) ObjCRuntime.Export(ref Cache_CFBitVectorGetBitAtIndex.Value, Native.Library, "CFBitVectorGetBitAtIndex"))(arg_bv, arg_idx);
+        PommeDispatch.call_ptr_long_uint(ObjCRuntime.Export(ref Cache_CFBitVectorGetBitAtIndex.Value, Native.Library, "CFBitVectorGetBitAtIndex"), arg_bv, arg_idx, "CFBitVectorGetBitAtIndex");
     private static class Cache_CFBitVectorGetBits { internal static nint Value; }
     public static void CFBitVectorGetBits(void* arg_bv, CoreFoundation.CFRange arg_range, byte* arg_bytes) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, byte*, void>) ObjCRuntime.Export(ref Cache_CFBitVectorGetBits.Value, Native.Library, "CFBitVectorGetBits"))(arg_bv, arg_range, arg_bytes);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CFBitVectorGetBits.Value, Native.Library, "CFBitVectorGetBits"), arg_bv, arg_range, arg_bytes, "CFBitVectorGetBits");
     private static class Cache_CFBitVectorGetFirstIndexOfBit { internal static nint Value; }
     public static long CFBitVectorGetFirstIndexOfBit(void* arg_bv, CoreFoundation.CFRange arg_range, uint arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, uint, long>) ObjCRuntime.Export(ref Cache_CFBitVectorGetFirstIndexOfBit.Value, Native.Library, "CFBitVectorGetFirstIndexOfBit"))(arg_bv, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_uint_long(ObjCRuntime.Export(ref Cache_CFBitVectorGetFirstIndexOfBit.Value, Native.Library, "CFBitVectorGetFirstIndexOfBit"), arg_bv, arg_range, arg_value, "CFBitVectorGetFirstIndexOfBit");
     private static class Cache_CFBitVectorGetLastIndexOfBit { internal static nint Value; }
     public static long CFBitVectorGetLastIndexOfBit(void* arg_bv, CoreFoundation.CFRange arg_range, uint arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, uint, long>) ObjCRuntime.Export(ref Cache_CFBitVectorGetLastIndexOfBit.Value, Native.Library, "CFBitVectorGetLastIndexOfBit"))(arg_bv, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_uint_long(ObjCRuntime.Export(ref Cache_CFBitVectorGetLastIndexOfBit.Value, Native.Library, "CFBitVectorGetLastIndexOfBit"), arg_bv, arg_range, arg_value, "CFBitVectorGetLastIndexOfBit");
     private static class Cache_CFBitVectorSetCount { internal static nint Value; }
     public static void CFBitVectorSetCount(void* arg_bv, long arg_count) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_CFBitVectorSetCount.Value, Native.Library, "CFBitVectorSetCount"))(arg_bv, arg_count);
+        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CFBitVectorSetCount.Value, Native.Library, "CFBitVectorSetCount"), arg_bv, arg_count, "CFBitVectorSetCount");
     private static class Cache_CFBitVectorFlipBitAtIndex { internal static nint Value; }
     public static void CFBitVectorFlipBitAtIndex(void* arg_bv, long arg_idx) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_CFBitVectorFlipBitAtIndex.Value, Native.Library, "CFBitVectorFlipBitAtIndex"))(arg_bv, arg_idx);
+        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CFBitVectorFlipBitAtIndex.Value, Native.Library, "CFBitVectorFlipBitAtIndex"), arg_bv, arg_idx, "CFBitVectorFlipBitAtIndex");
     private static class Cache_CFBitVectorFlipBits { internal static nint Value; }
     public static void CFBitVectorFlipBits(void* arg_bv, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void>) ObjCRuntime.Export(ref Cache_CFBitVectorFlipBits.Value, Native.Library, "CFBitVectorFlipBits"))(arg_bv, arg_range);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_void(ObjCRuntime.Export(ref Cache_CFBitVectorFlipBits.Value, Native.Library, "CFBitVectorFlipBits"), arg_bv, arg_range, "CFBitVectorFlipBits");
     private static class Cache_CFBitVectorSetBitAtIndex { internal static nint Value; }
     public static void CFBitVectorSetBitAtIndex(void* arg_bv, long arg_idx, uint arg_value) =>
-        ((delegate* unmanaged<void*, long, uint, void>) ObjCRuntime.Export(ref Cache_CFBitVectorSetBitAtIndex.Value, Native.Library, "CFBitVectorSetBitAtIndex"))(arg_bv, arg_idx, arg_value);
+        PommeDispatch.call_ptr_long_uint_void(ObjCRuntime.Export(ref Cache_CFBitVectorSetBitAtIndex.Value, Native.Library, "CFBitVectorSetBitAtIndex"), arg_bv, arg_idx, arg_value, "CFBitVectorSetBitAtIndex");
     private static class Cache_CFBitVectorSetBits { internal static nint Value; }
     public static void CFBitVectorSetBits(void* arg_bv, CoreFoundation.CFRange arg_range, uint arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, uint, void>) ObjCRuntime.Export(ref Cache_CFBitVectorSetBits.Value, Native.Library, "CFBitVectorSetBits"))(arg_bv, arg_range, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_uint_void(ObjCRuntime.Export(ref Cache_CFBitVectorSetBits.Value, Native.Library, "CFBitVectorSetBits"), arg_bv, arg_range, arg_value, "CFBitVectorSetBits");
     private static class Cache_CFBitVectorSetAllBits { internal static nint Value; }
     public static void CFBitVectorSetAllBits(void* arg_bv, uint arg_value) =>
-        ((delegate* unmanaged<void*, uint, void>) ObjCRuntime.Export(ref Cache_CFBitVectorSetAllBits.Value, Native.Library, "CFBitVectorSetAllBits"))(arg_bv, arg_value);
+        PommeDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_CFBitVectorSetAllBits.Value, Native.Library, "CFBitVectorSetAllBits"), arg_bv, arg_value, "CFBitVectorSetAllBits");
     private static class Cache_CFDictionaryGetTypeID { internal static nint Value; }
     public static ulong CFDictionaryGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFDictionaryGetTypeID.Value, Native.Library, "CFDictionaryGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFDictionaryGetTypeID.Value, Native.Library, "CFDictionaryGetTypeID"), "CFDictionaryGetTypeID");
     private static class Cache_CFDictionaryCreate { internal static nint Value; }
     public static void* CFDictionaryCreate(void* arg_allocator, void** arg_keys, void** arg_values, long arg_numValues, CoreFoundation.CFDictionaryKeyCallBacks* arg_keyCallBacks, CoreFoundation.CFDictionaryValueCallBacks* arg_valueCallBacks) =>
-        ((delegate* unmanaged<void*, void**, void**, long, CoreFoundation.CFDictionaryKeyCallBacks*, CoreFoundation.CFDictionaryValueCallBacks*, void*>) ObjCRuntime.Export(ref Cache_CFDictionaryCreate.Value, Native.Library, "CFDictionaryCreate"))(arg_allocator, arg_keys, arg_values, arg_numValues, arg_keyCallBacks, arg_valueCallBacks);
+        PommeDispatch.call_ptr_ptr_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDictionaryCreate.Value, Native.Library, "CFDictionaryCreate"), arg_allocator, arg_keys, arg_values, arg_numValues, arg_keyCallBacks, arg_valueCallBacks, "CFDictionaryCreate");
     private static class Cache_CFDictionaryCreateCopy { internal static nint Value; }
     public static void* CFDictionaryCreateCopy(void* arg_allocator, void* arg_theDict) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFDictionaryCreateCopy.Value, Native.Library, "CFDictionaryCreateCopy"))(arg_allocator, arg_theDict);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDictionaryCreateCopy.Value, Native.Library, "CFDictionaryCreateCopy"), arg_allocator, arg_theDict, "CFDictionaryCreateCopy");
     private static class Cache_CFDictionaryCreateMutable { internal static nint Value; }
     public static void* CFDictionaryCreateMutable(void* arg_allocator, long arg_capacity, CoreFoundation.CFDictionaryKeyCallBacks* arg_keyCallBacks, CoreFoundation.CFDictionaryValueCallBacks* arg_valueCallBacks) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFDictionaryKeyCallBacks*, CoreFoundation.CFDictionaryValueCallBacks*, void*>) ObjCRuntime.Export(ref Cache_CFDictionaryCreateMutable.Value, Native.Library, "CFDictionaryCreateMutable"))(arg_allocator, arg_capacity, arg_keyCallBacks, arg_valueCallBacks);
+        PommeDispatch.call_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDictionaryCreateMutable.Value, Native.Library, "CFDictionaryCreateMutable"), arg_allocator, arg_capacity, arg_keyCallBacks, arg_valueCallBacks, "CFDictionaryCreateMutable");
     private static class Cache_CFDictionaryCreateMutableCopy { internal static nint Value; }
     public static void* CFDictionaryCreateMutableCopy(void* arg_allocator, long arg_capacity, void* arg_theDict) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFDictionaryCreateMutableCopy.Value, Native.Library, "CFDictionaryCreateMutableCopy"))(arg_allocator, arg_capacity, arg_theDict);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDictionaryCreateMutableCopy.Value, Native.Library, "CFDictionaryCreateMutableCopy"), arg_allocator, arg_capacity, arg_theDict, "CFDictionaryCreateMutableCopy");
     private static class Cache_CFDictionaryGetCount { internal static nint Value; }
     public static long CFDictionaryGetCount(void* arg_theDict) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFDictionaryGetCount.Value, Native.Library, "CFDictionaryGetCount"))(arg_theDict);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFDictionaryGetCount.Value, Native.Library, "CFDictionaryGetCount"), arg_theDict, "CFDictionaryGetCount");
     private static class Cache_CFDictionaryGetCountOfKey { internal static nint Value; }
     public static long CFDictionaryGetCountOfKey(void* arg_theDict, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, long>) ObjCRuntime.Export(ref Cache_CFDictionaryGetCountOfKey.Value, Native.Library, "CFDictionaryGetCountOfKey"))(arg_theDict, arg_key);
+        PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFDictionaryGetCountOfKey.Value, Native.Library, "CFDictionaryGetCountOfKey"), arg_theDict, arg_key, "CFDictionaryGetCountOfKey");
     private static class Cache_CFDictionaryGetCountOfValue { internal static nint Value; }
     public static long CFDictionaryGetCountOfValue(void* arg_theDict, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, long>) ObjCRuntime.Export(ref Cache_CFDictionaryGetCountOfValue.Value, Native.Library, "CFDictionaryGetCountOfValue"))(arg_theDict, arg_value);
+        PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFDictionaryGetCountOfValue.Value, Native.Library, "CFDictionaryGetCountOfValue"), arg_theDict, arg_value, "CFDictionaryGetCountOfValue");
     private static class Cache_CFDictionaryContainsKey { internal static nint Value; }
     public static byte CFDictionaryContainsKey(void* arg_theDict, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFDictionaryContainsKey.Value, Native.Library, "CFDictionaryContainsKey"))(arg_theDict, arg_key);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFDictionaryContainsKey.Value, Native.Library, "CFDictionaryContainsKey"), arg_theDict, arg_key, "CFDictionaryContainsKey");
     private static class Cache_CFDictionaryContainsValue { internal static nint Value; }
     public static byte CFDictionaryContainsValue(void* arg_theDict, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFDictionaryContainsValue.Value, Native.Library, "CFDictionaryContainsValue"))(arg_theDict, arg_value);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFDictionaryContainsValue.Value, Native.Library, "CFDictionaryContainsValue"), arg_theDict, arg_value, "CFDictionaryContainsValue");
     private static class Cache_CFDictionaryGetValue { internal static nint Value; }
     public static void* CFDictionaryGetValue(void* arg_theDict, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFDictionaryGetValue.Value, Native.Library, "CFDictionaryGetValue"))(arg_theDict, arg_key);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDictionaryGetValue.Value, Native.Library, "CFDictionaryGetValue"), arg_theDict, arg_key, "CFDictionaryGetValue");
     private static class Cache_CFDictionaryGetValueIfPresent { internal static nint Value; }
     public static byte CFDictionaryGetValueIfPresent(void* arg_theDict, void* arg_key, void** arg_value) =>
-        ((delegate* unmanaged<void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFDictionaryGetValueIfPresent.Value, Native.Library, "CFDictionaryGetValueIfPresent"))(arg_theDict, arg_key, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFDictionaryGetValueIfPresent.Value, Native.Library, "CFDictionaryGetValueIfPresent"), arg_theDict, arg_key, arg_value, "CFDictionaryGetValueIfPresent");
     private static class Cache_CFDictionaryGetKeysAndValues { internal static nint Value; }
     public static void CFDictionaryGetKeysAndValues(void* arg_theDict, void** arg_keys, void** arg_values) =>
-        ((delegate* unmanaged<void*, void**, void**, void>) ObjCRuntime.Export(ref Cache_CFDictionaryGetKeysAndValues.Value, Native.Library, "CFDictionaryGetKeysAndValues"))(arg_theDict, arg_keys, arg_values);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFDictionaryGetKeysAndValues.Value, Native.Library, "CFDictionaryGetKeysAndValues"), arg_theDict, arg_keys, arg_values, "CFDictionaryGetKeysAndValues");
     private static class Cache_CFDictionaryApplyFunction { internal static nint Value; }
     public static void CFDictionaryApplyFunction(void* arg_theDict, void* arg_applier, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFDictionaryApplyFunction.Value, Native.Library, "CFDictionaryApplyFunction"))(arg_theDict, arg_applier, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFDictionaryApplyFunction.Value, Native.Library, "CFDictionaryApplyFunction"), arg_theDict, arg_applier, arg_context, "CFDictionaryApplyFunction");
     private static class Cache_CFDictionaryAddValue { internal static nint Value; }
     public static void CFDictionaryAddValue(void* arg_theDict, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFDictionaryAddValue.Value, Native.Library, "CFDictionaryAddValue"))(arg_theDict, arg_key, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFDictionaryAddValue.Value, Native.Library, "CFDictionaryAddValue"), arg_theDict, arg_key, arg_value, "CFDictionaryAddValue");
     private static class Cache_CFDictionarySetValue { internal static nint Value; }
     public static void CFDictionarySetValue(void* arg_theDict, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFDictionarySetValue.Value, Native.Library, "CFDictionarySetValue"))(arg_theDict, arg_key, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFDictionarySetValue.Value, Native.Library, "CFDictionarySetValue"), arg_theDict, arg_key, arg_value, "CFDictionarySetValue");
     private static class Cache_CFDictionaryReplaceValue { internal static nint Value; }
     public static void CFDictionaryReplaceValue(void* arg_theDict, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFDictionaryReplaceValue.Value, Native.Library, "CFDictionaryReplaceValue"))(arg_theDict, arg_key, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFDictionaryReplaceValue.Value, Native.Library, "CFDictionaryReplaceValue"), arg_theDict, arg_key, arg_value, "CFDictionaryReplaceValue");
     private static class Cache_CFDictionaryRemoveValue { internal static nint Value; }
     public static void CFDictionaryRemoveValue(void* arg_theDict, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFDictionaryRemoveValue.Value, Native.Library, "CFDictionaryRemoveValue"))(arg_theDict, arg_key);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFDictionaryRemoveValue.Value, Native.Library, "CFDictionaryRemoveValue"), arg_theDict, arg_key, "CFDictionaryRemoveValue");
     private static class Cache_CFDictionaryRemoveAllValues { internal static nint Value; }
     public static void CFDictionaryRemoveAllValues(void* arg_theDict) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFDictionaryRemoveAllValues.Value, Native.Library, "CFDictionaryRemoveAllValues"))(arg_theDict);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFDictionaryRemoveAllValues.Value, Native.Library, "CFDictionaryRemoveAllValues"), arg_theDict, "CFDictionaryRemoveAllValues");
     private static class Cache_CFNotificationCenterGetTypeID { internal static nint Value; }
     public static ulong CFNotificationCenterGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFNotificationCenterGetTypeID.Value, Native.Library, "CFNotificationCenterGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFNotificationCenterGetTypeID.Value, Native.Library, "CFNotificationCenterGetTypeID"), "CFNotificationCenterGetTypeID");
     private static class Cache_CFNotificationCenterGetLocalCenter { internal static nint Value; }
     public static void* CFNotificationCenterGetLocalCenter() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFNotificationCenterGetLocalCenter.Value, Native.Library, "CFNotificationCenterGetLocalCenter"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFNotificationCenterGetLocalCenter.Value, Native.Library, "CFNotificationCenterGetLocalCenter"), "CFNotificationCenterGetLocalCenter");
     private static class Cache_CFNotificationCenterGetDistributedCenter { internal static nint Value; }
     public static void* CFNotificationCenterGetDistributedCenter() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFNotificationCenterGetDistributedCenter.Value, Native.Library, "CFNotificationCenterGetDistributedCenter"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFNotificationCenterGetDistributedCenter.Value, Native.Library, "CFNotificationCenterGetDistributedCenter"), "CFNotificationCenterGetDistributedCenter");
     private static class Cache_CFNotificationCenterGetDarwinNotifyCenter { internal static nint Value; }
     public static void* CFNotificationCenterGetDarwinNotifyCenter() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFNotificationCenterGetDarwinNotifyCenter.Value, Native.Library, "CFNotificationCenterGetDarwinNotifyCenter"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFNotificationCenterGetDarwinNotifyCenter.Value, Native.Library, "CFNotificationCenterGetDarwinNotifyCenter"), "CFNotificationCenterGetDarwinNotifyCenter");
     private static class Cache_CFNotificationCenterAddObserver { internal static nint Value; }
     public static void CFNotificationCenterAddObserver(void* arg_center, void* arg_observer, void* arg_callBack, void* arg_name, void* arg_object, CoreFoundation.CFNotificationSuspensionBehavior arg_suspensionBehavior) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, CoreFoundation.CFNotificationSuspensionBehavior, void>) ObjCRuntime.Export(ref Cache_CFNotificationCenterAddObserver.Value, Native.Library, "CFNotificationCenterAddObserver"))(arg_center, arg_observer, arg_callBack, arg_name, arg_object, arg_suspensionBehavior);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_long_void(ObjCRuntime.Export(ref Cache_CFNotificationCenterAddObserver.Value, Native.Library, "CFNotificationCenterAddObserver"), arg_center, arg_observer, arg_callBack, arg_name, arg_object, (long)arg_suspensionBehavior, "CFNotificationCenterAddObserver");
     private static class Cache_CFNotificationCenterRemoveObserver { internal static nint Value; }
     public static void CFNotificationCenterRemoveObserver(void* arg_center, void* arg_observer, void* arg_name, void* arg_object) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNotificationCenterRemoveObserver.Value, Native.Library, "CFNotificationCenterRemoveObserver"))(arg_center, arg_observer, arg_name, arg_object);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNotificationCenterRemoveObserver.Value, Native.Library, "CFNotificationCenterRemoveObserver"), arg_center, arg_observer, arg_name, arg_object, "CFNotificationCenterRemoveObserver");
     private static class Cache_CFNotificationCenterRemoveEveryObserver { internal static nint Value; }
     public static void CFNotificationCenterRemoveEveryObserver(void* arg_center, void* arg_observer) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNotificationCenterRemoveEveryObserver.Value, Native.Library, "CFNotificationCenterRemoveEveryObserver"))(arg_center, arg_observer);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNotificationCenterRemoveEveryObserver.Value, Native.Library, "CFNotificationCenterRemoveEveryObserver"), arg_center, arg_observer, "CFNotificationCenterRemoveEveryObserver");
     private static class Cache_CFNotificationCenterPostNotification { internal static nint Value; }
     public static void CFNotificationCenterPostNotification(void* arg_center, void* arg_name, void* arg_object, void* arg_userInfo, byte arg_deliverImmediately) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, byte, void>) ObjCRuntime.Export(ref Cache_CFNotificationCenterPostNotification.Value, Native.Library, "CFNotificationCenterPostNotification"))(arg_center, arg_name, arg_object, arg_userInfo, arg_deliverImmediately);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_byte_void(ObjCRuntime.Export(ref Cache_CFNotificationCenterPostNotification.Value, Native.Library, "CFNotificationCenterPostNotification"), arg_center, arg_name, arg_object, arg_userInfo, arg_deliverImmediately, "CFNotificationCenterPostNotification");
     private static class Cache_CFNotificationCenterPostNotificationWithOptions { internal static nint Value; }
     public static void CFNotificationCenterPostNotificationWithOptions(void* arg_center, void* arg_name, void* arg_object, void* arg_userInfo, ulong arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, ulong, void>) ObjCRuntime.Export(ref Cache_CFNotificationCenterPostNotificationWithOptions.Value, Native.Library, "CFNotificationCenterPostNotificationWithOptions"))(arg_center, arg_name, arg_object, arg_userInfo, arg_options);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CFNotificationCenterPostNotificationWithOptions.Value, Native.Library, "CFNotificationCenterPostNotificationWithOptions"), arg_center, arg_name, arg_object, arg_userInfo, arg_options, "CFNotificationCenterPostNotificationWithOptions");
     private static class Cache_CFLocaleGetTypeID { internal static nint Value; }
     public static ulong CFLocaleGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFLocaleGetTypeID.Value, Native.Library, "CFLocaleGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFLocaleGetTypeID.Value, Native.Library, "CFLocaleGetTypeID"), "CFLocaleGetTypeID");
     private static class Cache_CFLocaleGetSystem { internal static nint Value; }
     public static void* CFLocaleGetSystem() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFLocaleGetSystem.Value, Native.Library, "CFLocaleGetSystem"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFLocaleGetSystem.Value, Native.Library, "CFLocaleGetSystem"), "CFLocaleGetSystem");
     private static class Cache_CFLocaleCopyCurrent { internal static nint Value; }
     public static void* CFLocaleCopyCurrent() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFLocaleCopyCurrent.Value, Native.Library, "CFLocaleCopyCurrent"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCopyCurrent.Value, Native.Library, "CFLocaleCopyCurrent"), "CFLocaleCopyCurrent");
     private static class Cache_CFLocaleCopyAvailableLocaleIdentifiers { internal static nint Value; }
     public static void* CFLocaleCopyAvailableLocaleIdentifiers() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFLocaleCopyAvailableLocaleIdentifiers.Value, Native.Library, "CFLocaleCopyAvailableLocaleIdentifiers"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCopyAvailableLocaleIdentifiers.Value, Native.Library, "CFLocaleCopyAvailableLocaleIdentifiers"), "CFLocaleCopyAvailableLocaleIdentifiers");
     private static class Cache_CFLocaleCopyISOLanguageCodes { internal static nint Value; }
     public static void* CFLocaleCopyISOLanguageCodes() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFLocaleCopyISOLanguageCodes.Value, Native.Library, "CFLocaleCopyISOLanguageCodes"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCopyISOLanguageCodes.Value, Native.Library, "CFLocaleCopyISOLanguageCodes"), "CFLocaleCopyISOLanguageCodes");
     private static class Cache_CFLocaleCopyISOCountryCodes { internal static nint Value; }
     public static void* CFLocaleCopyISOCountryCodes() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFLocaleCopyISOCountryCodes.Value, Native.Library, "CFLocaleCopyISOCountryCodes"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCopyISOCountryCodes.Value, Native.Library, "CFLocaleCopyISOCountryCodes"), "CFLocaleCopyISOCountryCodes");
     private static class Cache_CFLocaleCopyISOCurrencyCodes { internal static nint Value; }
     public static void* CFLocaleCopyISOCurrencyCodes() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFLocaleCopyISOCurrencyCodes.Value, Native.Library, "CFLocaleCopyISOCurrencyCodes"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCopyISOCurrencyCodes.Value, Native.Library, "CFLocaleCopyISOCurrencyCodes"), "CFLocaleCopyISOCurrencyCodes");
     private static class Cache_CFLocaleCopyCommonISOCurrencyCodes { internal static nint Value; }
     public static void* CFLocaleCopyCommonISOCurrencyCodes() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFLocaleCopyCommonISOCurrencyCodes.Value, Native.Library, "CFLocaleCopyCommonISOCurrencyCodes"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCopyCommonISOCurrencyCodes.Value, Native.Library, "CFLocaleCopyCommonISOCurrencyCodes"), "CFLocaleCopyCommonISOCurrencyCodes");
     private static class Cache_CFLocaleCopyPreferredLanguages { internal static nint Value; }
     public static void* CFLocaleCopyPreferredLanguages() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFLocaleCopyPreferredLanguages.Value, Native.Library, "CFLocaleCopyPreferredLanguages"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCopyPreferredLanguages.Value, Native.Library, "CFLocaleCopyPreferredLanguages"), "CFLocaleCopyPreferredLanguages");
     private static class Cache_CFLocaleCreateCanonicalLanguageIdentifierFromString { internal static nint Value; }
     public static void* CFLocaleCreateCanonicalLanguageIdentifierFromString(void* arg_allocator, void* arg_localeIdentifier) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCreateCanonicalLanguageIdentifierFromString.Value, Native.Library, "CFLocaleCreateCanonicalLanguageIdentifierFromString"))(arg_allocator, arg_localeIdentifier);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCreateCanonicalLanguageIdentifierFromString.Value, Native.Library, "CFLocaleCreateCanonicalLanguageIdentifierFromString"), arg_allocator, arg_localeIdentifier, "CFLocaleCreateCanonicalLanguageIdentifierFromString");
     private static class Cache_CFLocaleCreateCanonicalLocaleIdentifierFromString { internal static nint Value; }
     public static void* CFLocaleCreateCanonicalLocaleIdentifierFromString(void* arg_allocator, void* arg_localeIdentifier) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCreateCanonicalLocaleIdentifierFromString.Value, Native.Library, "CFLocaleCreateCanonicalLocaleIdentifierFromString"))(arg_allocator, arg_localeIdentifier);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCreateCanonicalLocaleIdentifierFromString.Value, Native.Library, "CFLocaleCreateCanonicalLocaleIdentifierFromString"), arg_allocator, arg_localeIdentifier, "CFLocaleCreateCanonicalLocaleIdentifierFromString");
     private static class Cache_CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes { internal static nint Value; }
     public static void* CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes(void* arg_allocator, short arg_lcode, short arg_rcode) =>
-        ((delegate* unmanaged<void*, short, short, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes.Value, Native.Library, "CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes"))(arg_allocator, arg_lcode, arg_rcode);
+        PommeDispatch.call_ptr_short_short_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes.Value, Native.Library, "CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes"), arg_allocator, arg_lcode, arg_rcode, "CFLocaleCreateCanonicalLocaleIdentifierFromScriptManagerCodes");
     private static class Cache_CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode { internal static nint Value; }
     public static void* CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode(void* arg_allocator, uint arg_lcid) =>
-        ((delegate* unmanaged<void*, uint, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode.Value, Native.Library, "CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode"))(arg_allocator, arg_lcid);
+        PommeDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode.Value, Native.Library, "CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode"), arg_allocator, arg_lcid, "CFLocaleCreateLocaleIdentifierFromWindowsLocaleCode");
     private static class Cache_CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier { internal static nint Value; }
     public static uint CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier(void* arg_localeIdentifier) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier.Value, Native.Library, "CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier"))(arg_localeIdentifier);
+        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier.Value, Native.Library, "CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier"), arg_localeIdentifier, "CFLocaleGetWindowsLocaleCodeFromLocaleIdentifier");
     private static class Cache_CFLocaleGetLanguageCharacterDirection { internal static nint Value; }
     public static CoreFoundation.CFLocaleLanguageDirection CFLocaleGetLanguageCharacterDirection(void* arg_isoLangCode) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFLocaleLanguageDirection>) ObjCRuntime.Export(ref Cache_CFLocaleGetLanguageCharacterDirection.Value, Native.Library, "CFLocaleGetLanguageCharacterDirection"))(arg_isoLangCode);
+        (CoreFoundation.CFLocaleLanguageDirection)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFLocaleGetLanguageCharacterDirection.Value, Native.Library, "CFLocaleGetLanguageCharacterDirection"), arg_isoLangCode, "CFLocaleGetLanguageCharacterDirection");
     private static class Cache_CFLocaleGetLanguageLineDirection { internal static nint Value; }
     public static CoreFoundation.CFLocaleLanguageDirection CFLocaleGetLanguageLineDirection(void* arg_isoLangCode) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFLocaleLanguageDirection>) ObjCRuntime.Export(ref Cache_CFLocaleGetLanguageLineDirection.Value, Native.Library, "CFLocaleGetLanguageLineDirection"))(arg_isoLangCode);
+        (CoreFoundation.CFLocaleLanguageDirection)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFLocaleGetLanguageLineDirection.Value, Native.Library, "CFLocaleGetLanguageLineDirection"), arg_isoLangCode, "CFLocaleGetLanguageLineDirection");
     private static class Cache_CFLocaleCreateComponentsFromLocaleIdentifier { internal static nint Value; }
     public static void* CFLocaleCreateComponentsFromLocaleIdentifier(void* arg_allocator, void* arg_localeID) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCreateComponentsFromLocaleIdentifier.Value, Native.Library, "CFLocaleCreateComponentsFromLocaleIdentifier"))(arg_allocator, arg_localeID);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCreateComponentsFromLocaleIdentifier.Value, Native.Library, "CFLocaleCreateComponentsFromLocaleIdentifier"), arg_allocator, arg_localeID, "CFLocaleCreateComponentsFromLocaleIdentifier");
     private static class Cache_CFLocaleCreateLocaleIdentifierFromComponents { internal static nint Value; }
     public static void* CFLocaleCreateLocaleIdentifierFromComponents(void* arg_allocator, void* arg_dictionary) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCreateLocaleIdentifierFromComponents.Value, Native.Library, "CFLocaleCreateLocaleIdentifierFromComponents"))(arg_allocator, arg_dictionary);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCreateLocaleIdentifierFromComponents.Value, Native.Library, "CFLocaleCreateLocaleIdentifierFromComponents"), arg_allocator, arg_dictionary, "CFLocaleCreateLocaleIdentifierFromComponents");
     private static class Cache_CFLocaleCreate { internal static nint Value; }
     public static void* CFLocaleCreate(void* arg_allocator, void* arg_localeIdentifier) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCreate.Value, Native.Library, "CFLocaleCreate"))(arg_allocator, arg_localeIdentifier);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCreate.Value, Native.Library, "CFLocaleCreate"), arg_allocator, arg_localeIdentifier, "CFLocaleCreate");
     private static class Cache_CFLocaleCreateCopy { internal static nint Value; }
     public static void* CFLocaleCreateCopy(void* arg_allocator, void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCreateCopy.Value, Native.Library, "CFLocaleCreateCopy"))(arg_allocator, arg_locale);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCreateCopy.Value, Native.Library, "CFLocaleCreateCopy"), arg_allocator, arg_locale, "CFLocaleCreateCopy");
     private static class Cache_CFLocaleGetIdentifier { internal static nint Value; }
     public static void* CFLocaleGetIdentifier(void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleGetIdentifier.Value, Native.Library, "CFLocaleGetIdentifier"))(arg_locale);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleGetIdentifier.Value, Native.Library, "CFLocaleGetIdentifier"), arg_locale, "CFLocaleGetIdentifier");
     private static class Cache_CFLocaleGetValue { internal static nint Value; }
     public static void* CFLocaleGetValue(void* arg_locale, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleGetValue.Value, Native.Library, "CFLocaleGetValue"))(arg_locale, arg_key);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleGetValue.Value, Native.Library, "CFLocaleGetValue"), arg_locale, arg_key, "CFLocaleGetValue");
     private static class Cache_CFLocaleCopyDisplayNameForPropertyValue { internal static nint Value; }
     public static void* CFLocaleCopyDisplayNameForPropertyValue(void* arg_displayLocale, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFLocaleCopyDisplayNameForPropertyValue.Value, Native.Library, "CFLocaleCopyDisplayNameForPropertyValue"))(arg_displayLocale, arg_key, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFLocaleCopyDisplayNameForPropertyValue.Value, Native.Library, "CFLocaleCopyDisplayNameForPropertyValue"), arg_displayLocale, arg_key, arg_value, "CFLocaleCopyDisplayNameForPropertyValue");
     private static class Cache_CFAbsoluteTimeGetCurrent { internal static nint Value; }
     public static double CFAbsoluteTimeGetCurrent() =>
-        ((delegate* unmanaged<double>) ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetCurrent.Value, Native.Library, "CFAbsoluteTimeGetCurrent"))();
+        PommeDispatch.call_double(ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetCurrent.Value, Native.Library, "CFAbsoluteTimeGetCurrent"), "CFAbsoluteTimeGetCurrent");
     private static class Cache_CFDateGetTypeID { internal static nint Value; }
     public static ulong CFDateGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFDateGetTypeID.Value, Native.Library, "CFDateGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFDateGetTypeID.Value, Native.Library, "CFDateGetTypeID"), "CFDateGetTypeID");
     private static class Cache_CFDateCreate { internal static nint Value; }
     public static void* CFDateCreate(void* arg_allocator, double arg_at) =>
-        ((delegate* unmanaged<void*, double, void*>) ObjCRuntime.Export(ref Cache_CFDateCreate.Value, Native.Library, "CFDateCreate"))(arg_allocator, arg_at);
+        PommeDispatch.call_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CFDateCreate.Value, Native.Library, "CFDateCreate"), arg_allocator, arg_at, "CFDateCreate");
     private static class Cache_CFDateGetAbsoluteTime { internal static nint Value; }
     public static double CFDateGetAbsoluteTime(void* arg_theDate) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CFDateGetAbsoluteTime.Value, Native.Library, "CFDateGetAbsoluteTime"))(arg_theDate);
+        PommeDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CFDateGetAbsoluteTime.Value, Native.Library, "CFDateGetAbsoluteTime"), arg_theDate, "CFDateGetAbsoluteTime");
     private static class Cache_CFDateGetTimeIntervalSinceDate { internal static nint Value; }
     public static double CFDateGetTimeIntervalSinceDate(void* arg_theDate, void* arg_otherDate) =>
-        ((delegate* unmanaged<void*, void*, double>) ObjCRuntime.Export(ref Cache_CFDateGetTimeIntervalSinceDate.Value, Native.Library, "CFDateGetTimeIntervalSinceDate"))(arg_theDate, arg_otherDate);
+        PommeDispatch.call_ptr_ptr_double(ObjCRuntime.Export(ref Cache_CFDateGetTimeIntervalSinceDate.Value, Native.Library, "CFDateGetTimeIntervalSinceDate"), arg_theDate, arg_otherDate, "CFDateGetTimeIntervalSinceDate");
     private static class Cache_CFDateCompare { internal static nint Value; }
     public static CoreFoundation.CFComparisonResult CFDateCompare(void* arg_theDate, void* arg_otherDate, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFComparisonResult>) ObjCRuntime.Export(ref Cache_CFDateCompare.Value, Native.Library, "CFDateCompare"))(arg_theDate, arg_otherDate, arg_context);
+        (CoreFoundation.CFComparisonResult)PommeDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFDateCompare.Value, Native.Library, "CFDateCompare"), arg_theDate, arg_otherDate, arg_context, "CFDateCompare");
     private static class Cache_CFGregorianDateIsValid { internal static nint Value; }
     public static byte CFGregorianDateIsValid(CoreFoundation.CFGregorianDate arg_gdate, ulong arg_unitFlags) =>
-        ((delegate* unmanaged<CoreFoundation.CFGregorianDate, ulong, byte>) ObjCRuntime.Export(ref Cache_CFGregorianDateIsValid.Value, Native.Library, "CFGregorianDateIsValid"))(arg_gdate, arg_unitFlags);
+        PommeDispatch.call_CoreFoundation_CFGregorianDate_ulong_byte(ObjCRuntime.Export(ref Cache_CFGregorianDateIsValid.Value, Native.Library, "CFGregorianDateIsValid"), arg_gdate, arg_unitFlags, "CFGregorianDateIsValid");
     private static class Cache_CFGregorianDateGetAbsoluteTime { internal static nint Value; }
     public static double CFGregorianDateGetAbsoluteTime(CoreFoundation.CFGregorianDate arg_gdate, void* arg_tz) =>
-        ((delegate* unmanaged<CoreFoundation.CFGregorianDate, void*, double>) ObjCRuntime.Export(ref Cache_CFGregorianDateGetAbsoluteTime.Value, Native.Library, "CFGregorianDateGetAbsoluteTime"))(arg_gdate, arg_tz);
+        PommeDispatch.call_CoreFoundation_CFGregorianDate_ptr_double(ObjCRuntime.Export(ref Cache_CFGregorianDateGetAbsoluteTime.Value, Native.Library, "CFGregorianDateGetAbsoluteTime"), arg_gdate, arg_tz, "CFGregorianDateGetAbsoluteTime");
     private static class Cache_CFAbsoluteTimeGetGregorianDate { internal static nint Value; }
     public static CoreFoundation.CFGregorianDate CFAbsoluteTimeGetGregorianDate(double arg_at, void* arg_tz) =>
-        ((delegate* unmanaged<double, void*, CoreFoundation.CFGregorianDate>) ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetGregorianDate.Value, Native.Library, "CFAbsoluteTimeGetGregorianDate"))(arg_at, arg_tz);
+        PommeDispatch.call_double_ptr_CoreFoundation_CFGregorianDate(ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetGregorianDate.Value, Native.Library, "CFAbsoluteTimeGetGregorianDate"), arg_at, arg_tz, "CFAbsoluteTimeGetGregorianDate");
     private static class Cache_CFAbsoluteTimeAddGregorianUnits { internal static nint Value; }
     public static double CFAbsoluteTimeAddGregorianUnits(double arg_at, void* arg_tz, CoreFoundation.CFGregorianUnits arg_units) =>
-        ((delegate* unmanaged<double, void*, CoreFoundation.CFGregorianUnits, double>) ObjCRuntime.Export(ref Cache_CFAbsoluteTimeAddGregorianUnits.Value, Native.Library, "CFAbsoluteTimeAddGregorianUnits"))(arg_at, arg_tz, arg_units);
+        PommeDispatch.call_double_ptr_CoreFoundation_CFGregorianUnits_double(ObjCRuntime.Export(ref Cache_CFAbsoluteTimeAddGregorianUnits.Value, Native.Library, "CFAbsoluteTimeAddGregorianUnits"), arg_at, arg_tz, arg_units, "CFAbsoluteTimeAddGregorianUnits");
     private static class Cache_CFAbsoluteTimeGetDifferenceAsGregorianUnits { internal static nint Value; }
     public static CoreFoundation.CFGregorianUnits CFAbsoluteTimeGetDifferenceAsGregorianUnits(double arg_at1, double arg_at2, void* arg_tz, ulong arg_unitFlags) =>
-        ((delegate* unmanaged<double, double, void*, ulong, CoreFoundation.CFGregorianUnits>) ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetDifferenceAsGregorianUnits.Value, Native.Library, "CFAbsoluteTimeGetDifferenceAsGregorianUnits"))(arg_at1, arg_at2, arg_tz, arg_unitFlags);
+        PommeDispatch.call_double_double_ptr_ulong_CoreFoundation_CFGregorianUnits(ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetDifferenceAsGregorianUnits.Value, Native.Library, "CFAbsoluteTimeGetDifferenceAsGregorianUnits"), arg_at1, arg_at2, arg_tz, arg_unitFlags, "CFAbsoluteTimeGetDifferenceAsGregorianUnits");
     private static class Cache_CFAbsoluteTimeGetDayOfWeek { internal static nint Value; }
     public static int CFAbsoluteTimeGetDayOfWeek(double arg_at, void* arg_tz) =>
-        ((delegate* unmanaged<double, void*, int>) ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetDayOfWeek.Value, Native.Library, "CFAbsoluteTimeGetDayOfWeek"))(arg_at, arg_tz);
+        PommeDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetDayOfWeek.Value, Native.Library, "CFAbsoluteTimeGetDayOfWeek"), arg_at, arg_tz, "CFAbsoluteTimeGetDayOfWeek");
     private static class Cache_CFAbsoluteTimeGetDayOfYear { internal static nint Value; }
     public static int CFAbsoluteTimeGetDayOfYear(double arg_at, void* arg_tz) =>
-        ((delegate* unmanaged<double, void*, int>) ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetDayOfYear.Value, Native.Library, "CFAbsoluteTimeGetDayOfYear"))(arg_at, arg_tz);
+        PommeDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetDayOfYear.Value, Native.Library, "CFAbsoluteTimeGetDayOfYear"), arg_at, arg_tz, "CFAbsoluteTimeGetDayOfYear");
     private static class Cache_CFAbsoluteTimeGetWeekOfYear { internal static nint Value; }
     public static int CFAbsoluteTimeGetWeekOfYear(double arg_at, void* arg_tz) =>
-        ((delegate* unmanaged<double, void*, int>) ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetWeekOfYear.Value, Native.Library, "CFAbsoluteTimeGetWeekOfYear"))(arg_at, arg_tz);
+        PommeDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_CFAbsoluteTimeGetWeekOfYear.Value, Native.Library, "CFAbsoluteTimeGetWeekOfYear"), arg_at, arg_tz, "CFAbsoluteTimeGetWeekOfYear");
     private static class Cache_CFDataGetTypeID { internal static nint Value; }
     public static ulong CFDataGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFDataGetTypeID.Value, Native.Library, "CFDataGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFDataGetTypeID.Value, Native.Library, "CFDataGetTypeID"), "CFDataGetTypeID");
     private static class Cache_CFDataCreate { internal static nint Value; }
     public static void* CFDataCreate(void* arg_allocator, byte* arg_bytes, long arg_length) =>
-        ((delegate* unmanaged<void*, byte*, long, void*>) ObjCRuntime.Export(ref Cache_CFDataCreate.Value, Native.Library, "CFDataCreate"))(arg_allocator, arg_bytes, arg_length);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFDataCreate.Value, Native.Library, "CFDataCreate"), arg_allocator, arg_bytes, arg_length, "CFDataCreate");
     private static class Cache_CFDataCreateWithBytesNoCopy { internal static nint Value; }
     public static void* CFDataCreateWithBytesNoCopy(void* arg_allocator, byte* arg_bytes, long arg_length, void* arg_bytesDeallocator) =>
-        ((delegate* unmanaged<void*, byte*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFDataCreateWithBytesNoCopy.Value, Native.Library, "CFDataCreateWithBytesNoCopy"))(arg_allocator, arg_bytes, arg_length, arg_bytesDeallocator);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDataCreateWithBytesNoCopy.Value, Native.Library, "CFDataCreateWithBytesNoCopy"), arg_allocator, arg_bytes, arg_length, arg_bytesDeallocator, "CFDataCreateWithBytesNoCopy");
     private static class Cache_CFDataCreateCopy { internal static nint Value; }
     public static void* CFDataCreateCopy(void* arg_allocator, void* arg_theData) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFDataCreateCopy.Value, Native.Library, "CFDataCreateCopy"))(arg_allocator, arg_theData);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDataCreateCopy.Value, Native.Library, "CFDataCreateCopy"), arg_allocator, arg_theData, "CFDataCreateCopy");
     private static class Cache_CFDataCreateMutable { internal static nint Value; }
     public static void* CFDataCreateMutable(void* arg_allocator, long arg_capacity) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_CFDataCreateMutable.Value, Native.Library, "CFDataCreateMutable"))(arg_allocator, arg_capacity);
+        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFDataCreateMutable.Value, Native.Library, "CFDataCreateMutable"), arg_allocator, arg_capacity, "CFDataCreateMutable");
     private static class Cache_CFDataCreateMutableCopy { internal static nint Value; }
     public static void* CFDataCreateMutableCopy(void* arg_allocator, long arg_capacity, void* arg_theData) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFDataCreateMutableCopy.Value, Native.Library, "CFDataCreateMutableCopy"))(arg_allocator, arg_capacity, arg_theData);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDataCreateMutableCopy.Value, Native.Library, "CFDataCreateMutableCopy"), arg_allocator, arg_capacity, arg_theData, "CFDataCreateMutableCopy");
     private static class Cache_CFDataGetLength { internal static nint Value; }
     public static long CFDataGetLength(void* arg_theData) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFDataGetLength.Value, Native.Library, "CFDataGetLength"))(arg_theData);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFDataGetLength.Value, Native.Library, "CFDataGetLength"), arg_theData, "CFDataGetLength");
     private static class Cache_CFDataGetBytePtr { internal static nint Value; }
     public static byte* CFDataGetBytePtr(void* arg_theData) =>
-        ((delegate* unmanaged<void*, byte*>) ObjCRuntime.Export(ref Cache_CFDataGetBytePtr.Value, Native.Library, "CFDataGetBytePtr"))(arg_theData);
+        (byte*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDataGetBytePtr.Value, Native.Library, "CFDataGetBytePtr"), arg_theData, "CFDataGetBytePtr");
     private static class Cache_CFDataGetMutableBytePtr { internal static nint Value; }
     public static byte* CFDataGetMutableBytePtr(void* arg_theData) =>
-        ((delegate* unmanaged<void*, byte*>) ObjCRuntime.Export(ref Cache_CFDataGetMutableBytePtr.Value, Native.Library, "CFDataGetMutableBytePtr"))(arg_theData);
+        (byte*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDataGetMutableBytePtr.Value, Native.Library, "CFDataGetMutableBytePtr"), arg_theData, "CFDataGetMutableBytePtr");
     private static class Cache_CFDataGetBytes { internal static nint Value; }
     public static void CFDataGetBytes(void* arg_theData, CoreFoundation.CFRange arg_range, byte* arg_buffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, byte*, void>) ObjCRuntime.Export(ref Cache_CFDataGetBytes.Value, Native.Library, "CFDataGetBytes"))(arg_theData, arg_range, arg_buffer);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CFDataGetBytes.Value, Native.Library, "CFDataGetBytes"), arg_theData, arg_range, arg_buffer, "CFDataGetBytes");
     private static class Cache_CFDataSetLength { internal static nint Value; }
     public static void CFDataSetLength(void* arg_theData, long arg_length) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_CFDataSetLength.Value, Native.Library, "CFDataSetLength"))(arg_theData, arg_length);
+        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CFDataSetLength.Value, Native.Library, "CFDataSetLength"), arg_theData, arg_length, "CFDataSetLength");
     private static class Cache_CFDataIncreaseLength { internal static nint Value; }
     public static void CFDataIncreaseLength(void* arg_theData, long arg_extraLength) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_CFDataIncreaseLength.Value, Native.Library, "CFDataIncreaseLength"))(arg_theData, arg_extraLength);
+        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CFDataIncreaseLength.Value, Native.Library, "CFDataIncreaseLength"), arg_theData, arg_extraLength, "CFDataIncreaseLength");
     private static class Cache_CFDataAppendBytes { internal static nint Value; }
     public static void CFDataAppendBytes(void* arg_theData, byte* arg_bytes, long arg_length) =>
-        ((delegate* unmanaged<void*, byte*, long, void>) ObjCRuntime.Export(ref Cache_CFDataAppendBytes.Value, Native.Library, "CFDataAppendBytes"))(arg_theData, arg_bytes, arg_length);
+        PommeDispatch.call_ptr_ptr_long_void(ObjCRuntime.Export(ref Cache_CFDataAppendBytes.Value, Native.Library, "CFDataAppendBytes"), arg_theData, arg_bytes, arg_length, "CFDataAppendBytes");
     private static class Cache_CFDataReplaceBytes { internal static nint Value; }
     public static void CFDataReplaceBytes(void* arg_theData, CoreFoundation.CFRange arg_range, byte* arg_newBytes, long arg_newLength) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, byte*, long, void>) ObjCRuntime.Export(ref Cache_CFDataReplaceBytes.Value, Native.Library, "CFDataReplaceBytes"))(arg_theData, arg_range, arg_newBytes, arg_newLength);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_long_void(ObjCRuntime.Export(ref Cache_CFDataReplaceBytes.Value, Native.Library, "CFDataReplaceBytes"), arg_theData, arg_range, arg_newBytes, arg_newLength, "CFDataReplaceBytes");
     private static class Cache_CFDataDeleteBytes { internal static nint Value; }
     public static void CFDataDeleteBytes(void* arg_theData, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void>) ObjCRuntime.Export(ref Cache_CFDataDeleteBytes.Value, Native.Library, "CFDataDeleteBytes"))(arg_theData, arg_range);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_void(ObjCRuntime.Export(ref Cache_CFDataDeleteBytes.Value, Native.Library, "CFDataDeleteBytes"), arg_theData, arg_range, "CFDataDeleteBytes");
     private static class Cache_CFDataFind { internal static nint Value; }
     public static CoreFoundation.CFRange CFDataFind(void* arg_theData, void* arg_dataToFind, CoreFoundation.CFRange arg_searchRange, CoreFoundation.CFDataSearchFlags arg_compareOptions) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, CoreFoundation.CFDataSearchFlags, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CFDataFind.Value, Native.Library, "CFDataFind"))(arg_theData, arg_dataToFind, arg_searchRange, arg_compareOptions);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ulong_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CFDataFind.Value, Native.Library, "CFDataFind"), arg_theData, arg_dataToFind, arg_searchRange, (ulong)arg_compareOptions, "CFDataFind");
     private static class Cache_CFCharacterSetGetTypeID { internal static nint Value; }
     public static ulong CFCharacterSetGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFCharacterSetGetTypeID.Value, Native.Library, "CFCharacterSetGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFCharacterSetGetTypeID.Value, Native.Library, "CFCharacterSetGetTypeID"), "CFCharacterSetGetTypeID");
     private static class Cache_CFCharacterSetGetPredefined { internal static nint Value; }
     public static void* CFCharacterSetGetPredefined(CoreFoundation.CFCharacterSetPredefinedSet arg_theSetIdentifier) =>
-        ((delegate* unmanaged<CoreFoundation.CFCharacterSetPredefinedSet, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetGetPredefined.Value, Native.Library, "CFCharacterSetGetPredefined"))(arg_theSetIdentifier);
+        PommeDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetGetPredefined.Value, Native.Library, "CFCharacterSetGetPredefined"), (long)arg_theSetIdentifier, "CFCharacterSetGetPredefined");
     private static class Cache_CFCharacterSetCreateWithCharactersInRange { internal static nint Value; }
     public static void* CFCharacterSetCreateWithCharactersInRange(void* arg_alloc, CoreFoundation.CFRange arg_theRange) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetCreateWithCharactersInRange.Value, Native.Library, "CFCharacterSetCreateWithCharactersInRange"))(arg_alloc, arg_theRange);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetCreateWithCharactersInRange.Value, Native.Library, "CFCharacterSetCreateWithCharactersInRange"), arg_alloc, arg_theRange, "CFCharacterSetCreateWithCharactersInRange");
     private static class Cache_CFCharacterSetCreateWithCharactersInString { internal static nint Value; }
     public static void* CFCharacterSetCreateWithCharactersInString(void* arg_alloc, void* arg_theString) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetCreateWithCharactersInString.Value, Native.Library, "CFCharacterSetCreateWithCharactersInString"))(arg_alloc, arg_theString);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetCreateWithCharactersInString.Value, Native.Library, "CFCharacterSetCreateWithCharactersInString"), arg_alloc, arg_theString, "CFCharacterSetCreateWithCharactersInString");
     private static class Cache_CFCharacterSetCreateWithBitmapRepresentation { internal static nint Value; }
     public static void* CFCharacterSetCreateWithBitmapRepresentation(void* arg_alloc, void* arg_theData) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetCreateWithBitmapRepresentation.Value, Native.Library, "CFCharacterSetCreateWithBitmapRepresentation"))(arg_alloc, arg_theData);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetCreateWithBitmapRepresentation.Value, Native.Library, "CFCharacterSetCreateWithBitmapRepresentation"), arg_alloc, arg_theData, "CFCharacterSetCreateWithBitmapRepresentation");
     private static class Cache_CFCharacterSetCreateInvertedSet { internal static nint Value; }
     public static void* CFCharacterSetCreateInvertedSet(void* arg_alloc, void* arg_theSet) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetCreateInvertedSet.Value, Native.Library, "CFCharacterSetCreateInvertedSet"))(arg_alloc, arg_theSet);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetCreateInvertedSet.Value, Native.Library, "CFCharacterSetCreateInvertedSet"), arg_alloc, arg_theSet, "CFCharacterSetCreateInvertedSet");
     private static class Cache_CFCharacterSetIsSupersetOfSet { internal static nint Value; }
     public static byte CFCharacterSetIsSupersetOfSet(void* arg_theSet, void* arg_theOtherset) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFCharacterSetIsSupersetOfSet.Value, Native.Library, "CFCharacterSetIsSupersetOfSet"))(arg_theSet, arg_theOtherset);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFCharacterSetIsSupersetOfSet.Value, Native.Library, "CFCharacterSetIsSupersetOfSet"), arg_theSet, arg_theOtherset, "CFCharacterSetIsSupersetOfSet");
     private static class Cache_CFCharacterSetHasMemberInPlane { internal static nint Value; }
     public static byte CFCharacterSetHasMemberInPlane(void* arg_theSet, long arg_thePlane) =>
-        ((delegate* unmanaged<void*, long, byte>) ObjCRuntime.Export(ref Cache_CFCharacterSetHasMemberInPlane.Value, Native.Library, "CFCharacterSetHasMemberInPlane"))(arg_theSet, arg_thePlane);
+        PommeDispatch.call_ptr_long_byte(ObjCRuntime.Export(ref Cache_CFCharacterSetHasMemberInPlane.Value, Native.Library, "CFCharacterSetHasMemberInPlane"), arg_theSet, arg_thePlane, "CFCharacterSetHasMemberInPlane");
     private static class Cache_CFCharacterSetCreateMutable { internal static nint Value; }
     public static void* CFCharacterSetCreateMutable(void* arg_alloc) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetCreateMutable.Value, Native.Library, "CFCharacterSetCreateMutable"))(arg_alloc);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetCreateMutable.Value, Native.Library, "CFCharacterSetCreateMutable"), arg_alloc, "CFCharacterSetCreateMutable");
     private static class Cache_CFCharacterSetCreateCopy { internal static nint Value; }
     public static void* CFCharacterSetCreateCopy(void* arg_alloc, void* arg_theSet) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetCreateCopy.Value, Native.Library, "CFCharacterSetCreateCopy"))(arg_alloc, arg_theSet);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetCreateCopy.Value, Native.Library, "CFCharacterSetCreateCopy"), arg_alloc, arg_theSet, "CFCharacterSetCreateCopy");
     private static class Cache_CFCharacterSetCreateMutableCopy { internal static nint Value; }
     public static void* CFCharacterSetCreateMutableCopy(void* arg_alloc, void* arg_theSet) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetCreateMutableCopy.Value, Native.Library, "CFCharacterSetCreateMutableCopy"))(arg_alloc, arg_theSet);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetCreateMutableCopy.Value, Native.Library, "CFCharacterSetCreateMutableCopy"), arg_alloc, arg_theSet, "CFCharacterSetCreateMutableCopy");
     private static class Cache_CFCharacterSetIsCharacterMember { internal static nint Value; }
     public static byte CFCharacterSetIsCharacterMember(void* arg_theSet, ushort arg_theChar) =>
-        ((delegate* unmanaged<void*, ushort, byte>) ObjCRuntime.Export(ref Cache_CFCharacterSetIsCharacterMember.Value, Native.Library, "CFCharacterSetIsCharacterMember"))(arg_theSet, arg_theChar);
+        PommeDispatch.call_ptr_ushort_byte(ObjCRuntime.Export(ref Cache_CFCharacterSetIsCharacterMember.Value, Native.Library, "CFCharacterSetIsCharacterMember"), arg_theSet, arg_theChar, "CFCharacterSetIsCharacterMember");
     private static class Cache_CFCharacterSetIsLongCharacterMember { internal static nint Value; }
     public static byte CFCharacterSetIsLongCharacterMember(void* arg_theSet, uint arg_theChar) =>
-        ((delegate* unmanaged<void*, uint, byte>) ObjCRuntime.Export(ref Cache_CFCharacterSetIsLongCharacterMember.Value, Native.Library, "CFCharacterSetIsLongCharacterMember"))(arg_theSet, arg_theChar);
+        PommeDispatch.call_ptr_uint_byte(ObjCRuntime.Export(ref Cache_CFCharacterSetIsLongCharacterMember.Value, Native.Library, "CFCharacterSetIsLongCharacterMember"), arg_theSet, arg_theChar, "CFCharacterSetIsLongCharacterMember");
     private static class Cache_CFCharacterSetCreateBitmapRepresentation { internal static nint Value; }
     public static void* CFCharacterSetCreateBitmapRepresentation(void* arg_alloc, void* arg_theSet) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFCharacterSetCreateBitmapRepresentation.Value, Native.Library, "CFCharacterSetCreateBitmapRepresentation"))(arg_alloc, arg_theSet);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCharacterSetCreateBitmapRepresentation.Value, Native.Library, "CFCharacterSetCreateBitmapRepresentation"), arg_alloc, arg_theSet, "CFCharacterSetCreateBitmapRepresentation");
     private static class Cache_CFCharacterSetAddCharactersInRange { internal static nint Value; }
     public static void CFCharacterSetAddCharactersInRange(void* arg_theSet, CoreFoundation.CFRange arg_theRange) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void>) ObjCRuntime.Export(ref Cache_CFCharacterSetAddCharactersInRange.Value, Native.Library, "CFCharacterSetAddCharactersInRange"))(arg_theSet, arg_theRange);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_void(ObjCRuntime.Export(ref Cache_CFCharacterSetAddCharactersInRange.Value, Native.Library, "CFCharacterSetAddCharactersInRange"), arg_theSet, arg_theRange, "CFCharacterSetAddCharactersInRange");
     private static class Cache_CFCharacterSetRemoveCharactersInRange { internal static nint Value; }
     public static void CFCharacterSetRemoveCharactersInRange(void* arg_theSet, CoreFoundation.CFRange arg_theRange) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void>) ObjCRuntime.Export(ref Cache_CFCharacterSetRemoveCharactersInRange.Value, Native.Library, "CFCharacterSetRemoveCharactersInRange"))(arg_theSet, arg_theRange);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_void(ObjCRuntime.Export(ref Cache_CFCharacterSetRemoveCharactersInRange.Value, Native.Library, "CFCharacterSetRemoveCharactersInRange"), arg_theSet, arg_theRange, "CFCharacterSetRemoveCharactersInRange");
     private static class Cache_CFCharacterSetAddCharactersInString { internal static nint Value; }
     public static void CFCharacterSetAddCharactersInString(void* arg_theSet, void* arg_theString) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFCharacterSetAddCharactersInString.Value, Native.Library, "CFCharacterSetAddCharactersInString"))(arg_theSet, arg_theString);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFCharacterSetAddCharactersInString.Value, Native.Library, "CFCharacterSetAddCharactersInString"), arg_theSet, arg_theString, "CFCharacterSetAddCharactersInString");
     private static class Cache_CFCharacterSetRemoveCharactersInString { internal static nint Value; }
     public static void CFCharacterSetRemoveCharactersInString(void* arg_theSet, void* arg_theString) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFCharacterSetRemoveCharactersInString.Value, Native.Library, "CFCharacterSetRemoveCharactersInString"))(arg_theSet, arg_theString);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFCharacterSetRemoveCharactersInString.Value, Native.Library, "CFCharacterSetRemoveCharactersInString"), arg_theSet, arg_theString, "CFCharacterSetRemoveCharactersInString");
     private static class Cache_CFCharacterSetUnion { internal static nint Value; }
     public static void CFCharacterSetUnion(void* arg_theSet, void* arg_theOtherSet) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFCharacterSetUnion.Value, Native.Library, "CFCharacterSetUnion"))(arg_theSet, arg_theOtherSet);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFCharacterSetUnion.Value, Native.Library, "CFCharacterSetUnion"), arg_theSet, arg_theOtherSet, "CFCharacterSetUnion");
     private static class Cache_CFCharacterSetIntersect { internal static nint Value; }
     public static void CFCharacterSetIntersect(void* arg_theSet, void* arg_theOtherSet) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFCharacterSetIntersect.Value, Native.Library, "CFCharacterSetIntersect"))(arg_theSet, arg_theOtherSet);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFCharacterSetIntersect.Value, Native.Library, "CFCharacterSetIntersect"), arg_theSet, arg_theOtherSet, "CFCharacterSetIntersect");
     private static class Cache_CFCharacterSetInvert { internal static nint Value; }
     public static void CFCharacterSetInvert(void* arg_theSet) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFCharacterSetInvert.Value, Native.Library, "CFCharacterSetInvert"))(arg_theSet);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFCharacterSetInvert.Value, Native.Library, "CFCharacterSetInvert"), arg_theSet, "CFCharacterSetInvert");
     private static class Cache_CFErrorGetTypeID { internal static nint Value; }
     public static ulong CFErrorGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFErrorGetTypeID.Value, Native.Library, "CFErrorGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFErrorGetTypeID.Value, Native.Library, "CFErrorGetTypeID"), "CFErrorGetTypeID");
     private static class Cache_CFErrorCreate { internal static nint Value; }
     public static void* CFErrorCreate(void* arg_allocator, void* arg_domain, long arg_code, void* arg_userInfo) =>
-        ((delegate* unmanaged<void*, void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFErrorCreate.Value, Native.Library, "CFErrorCreate"))(arg_allocator, arg_domain, arg_code, arg_userInfo);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFErrorCreate.Value, Native.Library, "CFErrorCreate"), arg_allocator, arg_domain, arg_code, arg_userInfo, "CFErrorCreate");
     private static class Cache_CFErrorCreateWithUserInfoKeysAndValues { internal static nint Value; }
     public static void* CFErrorCreateWithUserInfoKeysAndValues(void* arg_allocator, void* arg_domain, long arg_code, void** arg_userInfoKeys, void** arg_userInfoValues, long arg_numUserInfoValues) =>
-        ((delegate* unmanaged<void*, void*, long, void**, void**, long, void*>) ObjCRuntime.Export(ref Cache_CFErrorCreateWithUserInfoKeysAndValues.Value, Native.Library, "CFErrorCreateWithUserInfoKeysAndValues"))(arg_allocator, arg_domain, arg_code, arg_userInfoKeys, arg_userInfoValues, arg_numUserInfoValues);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFErrorCreateWithUserInfoKeysAndValues.Value, Native.Library, "CFErrorCreateWithUserInfoKeysAndValues"), arg_allocator, arg_domain, arg_code, arg_userInfoKeys, arg_userInfoValues, arg_numUserInfoValues, "CFErrorCreateWithUserInfoKeysAndValues");
     private static class Cache_CFErrorGetDomain { internal static nint Value; }
     public static void* CFErrorGetDomain(void* arg_err) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFErrorGetDomain.Value, Native.Library, "CFErrorGetDomain"))(arg_err);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFErrorGetDomain.Value, Native.Library, "CFErrorGetDomain"), arg_err, "CFErrorGetDomain");
     private static class Cache_CFErrorGetCode { internal static nint Value; }
     public static long CFErrorGetCode(void* arg_err) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFErrorGetCode.Value, Native.Library, "CFErrorGetCode"))(arg_err);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFErrorGetCode.Value, Native.Library, "CFErrorGetCode"), arg_err, "CFErrorGetCode");
     private static class Cache_CFErrorCopyUserInfo { internal static nint Value; }
     public static void* CFErrorCopyUserInfo(void* arg_err) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFErrorCopyUserInfo.Value, Native.Library, "CFErrorCopyUserInfo"))(arg_err);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFErrorCopyUserInfo.Value, Native.Library, "CFErrorCopyUserInfo"), arg_err, "CFErrorCopyUserInfo");
     private static class Cache_CFErrorCopyDescription { internal static nint Value; }
     public static void* CFErrorCopyDescription(void* arg_err) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFErrorCopyDescription.Value, Native.Library, "CFErrorCopyDescription"))(arg_err);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFErrorCopyDescription.Value, Native.Library, "CFErrorCopyDescription"), arg_err, "CFErrorCopyDescription");
     private static class Cache_CFErrorCopyFailureReason { internal static nint Value; }
     public static void* CFErrorCopyFailureReason(void* arg_err) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFErrorCopyFailureReason.Value, Native.Library, "CFErrorCopyFailureReason"))(arg_err);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFErrorCopyFailureReason.Value, Native.Library, "CFErrorCopyFailureReason"), arg_err, "CFErrorCopyFailureReason");
     private static class Cache_CFErrorCopyRecoverySuggestion { internal static nint Value; }
     public static void* CFErrorCopyRecoverySuggestion(void* arg_err) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFErrorCopyRecoverySuggestion.Value, Native.Library, "CFErrorCopyRecoverySuggestion"))(arg_err);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFErrorCopyRecoverySuggestion.Value, Native.Library, "CFErrorCopyRecoverySuggestion"), arg_err, "CFErrorCopyRecoverySuggestion");
     private static class Cache_CFStringGetTypeID { internal static nint Value; }
     public static ulong CFStringGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFStringGetTypeID.Value, Native.Library, "CFStringGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFStringGetTypeID.Value, Native.Library, "CFStringGetTypeID"), "CFStringGetTypeID");
     private static class Cache_CFStringCreateWithPascalString { internal static nint Value; }
     public static void* CFStringCreateWithPascalString(void* arg_alloc, byte* arg_pStr, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, byte*, uint, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithPascalString.Value, Native.Library, "CFStringCreateWithPascalString"))(arg_alloc, arg_pStr, arg_encoding);
+        PommeDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithPascalString.Value, Native.Library, "CFStringCreateWithPascalString"), arg_alloc, arg_pStr, arg_encoding, "CFStringCreateWithPascalString");
     private static class Cache_CFStringCreateWithCString { internal static nint Value; }
     public static void* CFStringCreateWithCString(void* arg_alloc, sbyte* arg_cStr, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, sbyte*, uint, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithCString.Value, Native.Library, "CFStringCreateWithCString"))(arg_alloc, arg_cStr, arg_encoding);
+        PommeDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithCString.Value, Native.Library, "CFStringCreateWithCString"), arg_alloc, arg_cStr, arg_encoding, "CFStringCreateWithCString");
     private static class Cache_CFStringCreateWithBytes { internal static nint Value; }
     public static void* CFStringCreateWithBytes(void* arg_alloc, byte* arg_bytes, long arg_numBytes, uint arg_encoding, byte arg_isExternalRepresentation) =>
-        ((delegate* unmanaged<void*, byte*, long, uint, byte, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithBytes.Value, Native.Library, "CFStringCreateWithBytes"))(arg_alloc, arg_bytes, arg_numBytes, arg_encoding, arg_isExternalRepresentation);
+        PommeDispatch.call_ptr_ptr_long_uint_byte_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithBytes.Value, Native.Library, "CFStringCreateWithBytes"), arg_alloc, arg_bytes, arg_numBytes, arg_encoding, arg_isExternalRepresentation, "CFStringCreateWithBytes");
     private static class Cache_CFStringCreateWithCharacters { internal static nint Value; }
     public static void* CFStringCreateWithCharacters(void* arg_alloc, ushort* arg_chars, long arg_numChars) =>
-        ((delegate* unmanaged<void*, ushort*, long, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithCharacters.Value, Native.Library, "CFStringCreateWithCharacters"))(arg_alloc, arg_chars, arg_numChars);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithCharacters.Value, Native.Library, "CFStringCreateWithCharacters"), arg_alloc, arg_chars, arg_numChars, "CFStringCreateWithCharacters");
     private static class Cache_CFStringCreateWithPascalStringNoCopy { internal static nint Value; }
     public static void* CFStringCreateWithPascalStringNoCopy(void* arg_alloc, byte* arg_pStr, uint arg_encoding, void* arg_contentsDeallocator) =>
-        ((delegate* unmanaged<void*, byte*, uint, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithPascalStringNoCopy.Value, Native.Library, "CFStringCreateWithPascalStringNoCopy"))(arg_alloc, arg_pStr, arg_encoding, arg_contentsDeallocator);
+        PommeDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithPascalStringNoCopy.Value, Native.Library, "CFStringCreateWithPascalStringNoCopy"), arg_alloc, arg_pStr, arg_encoding, arg_contentsDeallocator, "CFStringCreateWithPascalStringNoCopy");
     private static class Cache_CFStringCreateWithCStringNoCopy { internal static nint Value; }
     public static void* CFStringCreateWithCStringNoCopy(void* arg_alloc, sbyte* arg_cStr, uint arg_encoding, void* arg_contentsDeallocator) =>
-        ((delegate* unmanaged<void*, sbyte*, uint, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithCStringNoCopy.Value, Native.Library, "CFStringCreateWithCStringNoCopy"))(arg_alloc, arg_cStr, arg_encoding, arg_contentsDeallocator);
+        PommeDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithCStringNoCopy.Value, Native.Library, "CFStringCreateWithCStringNoCopy"), arg_alloc, arg_cStr, arg_encoding, arg_contentsDeallocator, "CFStringCreateWithCStringNoCopy");
     private static class Cache_CFStringCreateWithBytesNoCopy { internal static nint Value; }
     public static void* CFStringCreateWithBytesNoCopy(void* arg_alloc, byte* arg_bytes, long arg_numBytes, uint arg_encoding, byte arg_isExternalRepresentation, void* arg_contentsDeallocator) =>
-        ((delegate* unmanaged<void*, byte*, long, uint, byte, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithBytesNoCopy.Value, Native.Library, "CFStringCreateWithBytesNoCopy"))(arg_alloc, arg_bytes, arg_numBytes, arg_encoding, arg_isExternalRepresentation, arg_contentsDeallocator);
+        PommeDispatch.call_ptr_ptr_long_uint_byte_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithBytesNoCopy.Value, Native.Library, "CFStringCreateWithBytesNoCopy"), arg_alloc, arg_bytes, arg_numBytes, arg_encoding, arg_isExternalRepresentation, arg_contentsDeallocator, "CFStringCreateWithBytesNoCopy");
     private static class Cache_CFStringCreateWithCharactersNoCopy { internal static nint Value; }
     public static void* CFStringCreateWithCharactersNoCopy(void* arg_alloc, ushort* arg_chars, long arg_numChars, void* arg_contentsDeallocator) =>
-        ((delegate* unmanaged<void*, ushort*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithCharactersNoCopy.Value, Native.Library, "CFStringCreateWithCharactersNoCopy"))(arg_alloc, arg_chars, arg_numChars, arg_contentsDeallocator);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithCharactersNoCopy.Value, Native.Library, "CFStringCreateWithCharactersNoCopy"), arg_alloc, arg_chars, arg_numChars, arg_contentsDeallocator, "CFStringCreateWithCharactersNoCopy");
     private static class Cache_CFStringCreateWithSubstring { internal static nint Value; }
     public static void* CFStringCreateWithSubstring(void* arg_alloc, void* arg_str, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithSubstring.Value, Native.Library, "CFStringCreateWithSubstring"))(arg_alloc, arg_str, arg_range);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithSubstring.Value, Native.Library, "CFStringCreateWithSubstring"), arg_alloc, arg_str, arg_range, "CFStringCreateWithSubstring");
     private static class Cache_CFStringCreateCopy { internal static nint Value; }
     public static void* CFStringCreateCopy(void* arg_alloc, void* arg_theString) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateCopy.Value, Native.Library, "CFStringCreateCopy"))(arg_alloc, arg_theString);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateCopy.Value, Native.Library, "CFStringCreateCopy"), arg_alloc, arg_theString, "CFStringCreateCopy");
     private static class Cache_CFStringCreateWithFormatAndArguments { internal static nint Value; }
     public static void* CFStringCreateWithFormatAndArguments(void* arg_alloc, void* arg_formatOptions, void* arg_format, sbyte* arg_arguments) =>
-        ((delegate* unmanaged<void*, void*, void*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithFormatAndArguments.Value, Native.Library, "CFStringCreateWithFormatAndArguments"))(arg_alloc, arg_formatOptions, arg_format, arg_arguments);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithFormatAndArguments.Value, Native.Library, "CFStringCreateWithFormatAndArguments"), arg_alloc, arg_formatOptions, arg_format, arg_arguments, "CFStringCreateWithFormatAndArguments");
     private static class Cache_CFStringCreateStringWithValidatedFormatAndArguments { internal static nint Value; }
     public static void* CFStringCreateStringWithValidatedFormatAndArguments(void* arg_alloc, void* arg_formatOptions, void* arg_validFormatSpecifiers, void* arg_format, sbyte* arg_arguments, void** arg_errorPtr) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, sbyte*, void**, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateStringWithValidatedFormatAndArguments.Value, Native.Library, "CFStringCreateStringWithValidatedFormatAndArguments"))(arg_alloc, arg_formatOptions, arg_validFormatSpecifiers, arg_format, arg_arguments, arg_errorPtr);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateStringWithValidatedFormatAndArguments.Value, Native.Library, "CFStringCreateStringWithValidatedFormatAndArguments"), arg_alloc, arg_formatOptions, arg_validFormatSpecifiers, arg_format, arg_arguments, arg_errorPtr, "CFStringCreateStringWithValidatedFormatAndArguments");
     private static class Cache_CFStringCreateMutable { internal static nint Value; }
     public static void* CFStringCreateMutable(void* arg_alloc, long arg_maxLength) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateMutable.Value, Native.Library, "CFStringCreateMutable"))(arg_alloc, arg_maxLength);
+        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateMutable.Value, Native.Library, "CFStringCreateMutable"), arg_alloc, arg_maxLength, "CFStringCreateMutable");
     private static class Cache_CFStringCreateMutableCopy { internal static nint Value; }
     public static void* CFStringCreateMutableCopy(void* arg_alloc, long arg_maxLength, void* arg_theString) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateMutableCopy.Value, Native.Library, "CFStringCreateMutableCopy"))(arg_alloc, arg_maxLength, arg_theString);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateMutableCopy.Value, Native.Library, "CFStringCreateMutableCopy"), arg_alloc, arg_maxLength, arg_theString, "CFStringCreateMutableCopy");
     private static class Cache_CFStringCreateMutableWithExternalCharactersNoCopy { internal static nint Value; }
     public static void* CFStringCreateMutableWithExternalCharactersNoCopy(void* arg_alloc, ushort* arg_chars, long arg_numChars, long arg_capacity, void* arg_externalCharactersAllocator) =>
-        ((delegate* unmanaged<void*, ushort*, long, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateMutableWithExternalCharactersNoCopy.Value, Native.Library, "CFStringCreateMutableWithExternalCharactersNoCopy"))(arg_alloc, arg_chars, arg_numChars, arg_capacity, arg_externalCharactersAllocator);
+        PommeDispatch.call_ptr_ptr_long_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateMutableWithExternalCharactersNoCopy.Value, Native.Library, "CFStringCreateMutableWithExternalCharactersNoCopy"), arg_alloc, arg_chars, arg_numChars, arg_capacity, arg_externalCharactersAllocator, "CFStringCreateMutableWithExternalCharactersNoCopy");
     private static class Cache_CFStringGetLength { internal static nint Value; }
     public static long CFStringGetLength(void* arg_theString) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFStringGetLength.Value, Native.Library, "CFStringGetLength"))(arg_theString);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFStringGetLength.Value, Native.Library, "CFStringGetLength"), arg_theString, "CFStringGetLength");
     private static class Cache_CFStringGetCharacterAtIndex { internal static nint Value; }
     public static ushort CFStringGetCharacterAtIndex(void* arg_theString, long arg_idx) =>
-        ((delegate* unmanaged<void*, long, ushort>) ObjCRuntime.Export(ref Cache_CFStringGetCharacterAtIndex.Value, Native.Library, "CFStringGetCharacterAtIndex"))(arg_theString, arg_idx);
+        PommeDispatch.call_ptr_long_ushort(ObjCRuntime.Export(ref Cache_CFStringGetCharacterAtIndex.Value, Native.Library, "CFStringGetCharacterAtIndex"), arg_theString, arg_idx, "CFStringGetCharacterAtIndex");
     private static class Cache_CFStringGetCharacters { internal static nint Value; }
     public static void CFStringGetCharacters(void* arg_theString, CoreFoundation.CFRange arg_range, ushort* arg_buffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, ushort*, void>) ObjCRuntime.Export(ref Cache_CFStringGetCharacters.Value, Native.Library, "CFStringGetCharacters"))(arg_theString, arg_range, arg_buffer);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CFStringGetCharacters.Value, Native.Library, "CFStringGetCharacters"), arg_theString, arg_range, arg_buffer, "CFStringGetCharacters");
     private static class Cache_CFStringGetPascalString { internal static nint Value; }
     public static byte CFStringGetPascalString(void* arg_theString, byte* arg_buffer, long arg_bufferSize, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, byte*, long, uint, byte>) ObjCRuntime.Export(ref Cache_CFStringGetPascalString.Value, Native.Library, "CFStringGetPascalString"))(arg_theString, arg_buffer, arg_bufferSize, arg_encoding);
+        PommeDispatch.call_ptr_ptr_long_uint_byte(ObjCRuntime.Export(ref Cache_CFStringGetPascalString.Value, Native.Library, "CFStringGetPascalString"), arg_theString, arg_buffer, arg_bufferSize, arg_encoding, "CFStringGetPascalString");
     private static class Cache_CFStringGetCString { internal static nint Value; }
     public static byte CFStringGetCString(void* arg_theString, sbyte* arg_buffer, long arg_bufferSize, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, sbyte*, long, uint, byte>) ObjCRuntime.Export(ref Cache_CFStringGetCString.Value, Native.Library, "CFStringGetCString"))(arg_theString, arg_buffer, arg_bufferSize, arg_encoding);
+        PommeDispatch.call_ptr_ptr_long_uint_byte(ObjCRuntime.Export(ref Cache_CFStringGetCString.Value, Native.Library, "CFStringGetCString"), arg_theString, arg_buffer, arg_bufferSize, arg_encoding, "CFStringGetCString");
     private static class Cache_CFStringGetPascalStringPtr { internal static nint Value; }
     public static byte* CFStringGetPascalStringPtr(void* arg_theString, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, uint, byte*>) ObjCRuntime.Export(ref Cache_CFStringGetPascalStringPtr.Value, Native.Library, "CFStringGetPascalStringPtr"))(arg_theString, arg_encoding);
+        (byte*)PommeDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CFStringGetPascalStringPtr.Value, Native.Library, "CFStringGetPascalStringPtr"), arg_theString, arg_encoding, "CFStringGetPascalStringPtr");
     private static class Cache_CFStringGetCStringPtr { internal static nint Value; }
     public static sbyte* CFStringGetCStringPtr(void* arg_theString, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, uint, sbyte*>) ObjCRuntime.Export(ref Cache_CFStringGetCStringPtr.Value, Native.Library, "CFStringGetCStringPtr"))(arg_theString, arg_encoding);
+        (sbyte*)PommeDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CFStringGetCStringPtr.Value, Native.Library, "CFStringGetCStringPtr"), arg_theString, arg_encoding, "CFStringGetCStringPtr");
     private static class Cache_CFStringGetCharactersPtr { internal static nint Value; }
     public static ushort* CFStringGetCharactersPtr(void* arg_theString) =>
-        ((delegate* unmanaged<void*, ushort*>) ObjCRuntime.Export(ref Cache_CFStringGetCharactersPtr.Value, Native.Library, "CFStringGetCharactersPtr"))(arg_theString);
+        (ushort*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringGetCharactersPtr.Value, Native.Library, "CFStringGetCharactersPtr"), arg_theString, "CFStringGetCharactersPtr");
     private static class Cache_CFStringGetBytes { internal static nint Value; }
     public static long CFStringGetBytes(void* arg_theString, CoreFoundation.CFRange arg_range, uint arg_encoding, byte arg_lossByte, byte arg_isExternalRepresentation, byte* arg_buffer, long arg_maxBufLen, long* arg_usedBufLen) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, uint, byte, byte, byte*, long, long*, long>) ObjCRuntime.Export(ref Cache_CFStringGetBytes.Value, Native.Library, "CFStringGetBytes"))(arg_theString, arg_range, arg_encoding, arg_lossByte, arg_isExternalRepresentation, arg_buffer, arg_maxBufLen, arg_usedBufLen);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_uint_byte_byte_ptr_long_ptr_long(ObjCRuntime.Export(ref Cache_CFStringGetBytes.Value, Native.Library, "CFStringGetBytes"), arg_theString, arg_range, arg_encoding, arg_lossByte, arg_isExternalRepresentation, arg_buffer, arg_maxBufLen, arg_usedBufLen, "CFStringGetBytes");
     private static class Cache_CFStringCreateFromExternalRepresentation { internal static nint Value; }
     public static void* CFStringCreateFromExternalRepresentation(void* arg_alloc, void* arg_data, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, void*, uint, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateFromExternalRepresentation.Value, Native.Library, "CFStringCreateFromExternalRepresentation"))(arg_alloc, arg_data, arg_encoding);
+        PommeDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateFromExternalRepresentation.Value, Native.Library, "CFStringCreateFromExternalRepresentation"), arg_alloc, arg_data, arg_encoding, "CFStringCreateFromExternalRepresentation");
     private static class Cache_CFStringCreateExternalRepresentation { internal static nint Value; }
     public static void* CFStringCreateExternalRepresentation(void* arg_alloc, void* arg_theString, uint arg_encoding, byte arg_lossByte) =>
-        ((delegate* unmanaged<void*, void*, uint, byte, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateExternalRepresentation.Value, Native.Library, "CFStringCreateExternalRepresentation"))(arg_alloc, arg_theString, arg_encoding, arg_lossByte);
+        PommeDispatch.call_ptr_ptr_uint_byte_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateExternalRepresentation.Value, Native.Library, "CFStringCreateExternalRepresentation"), arg_alloc, arg_theString, arg_encoding, arg_lossByte, "CFStringCreateExternalRepresentation");
     private static class Cache_CFStringGetSmallestEncoding { internal static nint Value; }
     public static uint CFStringGetSmallestEncoding(void* arg_theString) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CFStringGetSmallestEncoding.Value, Native.Library, "CFStringGetSmallestEncoding"))(arg_theString);
+        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CFStringGetSmallestEncoding.Value, Native.Library, "CFStringGetSmallestEncoding"), arg_theString, "CFStringGetSmallestEncoding");
     private static class Cache_CFStringGetFastestEncoding { internal static nint Value; }
     public static uint CFStringGetFastestEncoding(void* arg_theString) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CFStringGetFastestEncoding.Value, Native.Library, "CFStringGetFastestEncoding"))(arg_theString);
+        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CFStringGetFastestEncoding.Value, Native.Library, "CFStringGetFastestEncoding"), arg_theString, "CFStringGetFastestEncoding");
     private static class Cache_CFStringGetSystemEncoding { internal static nint Value; }
     public static uint CFStringGetSystemEncoding() =>
-        ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_CFStringGetSystemEncoding.Value, Native.Library, "CFStringGetSystemEncoding"))();
+        PommeDispatch.call_uint(ObjCRuntime.Export(ref Cache_CFStringGetSystemEncoding.Value, Native.Library, "CFStringGetSystemEncoding"), "CFStringGetSystemEncoding");
     private static class Cache_CFStringGetMaximumSizeForEncoding { internal static nint Value; }
     public static long CFStringGetMaximumSizeForEncoding(long arg_length, uint arg_encoding) =>
-        ((delegate* unmanaged<long, uint, long>) ObjCRuntime.Export(ref Cache_CFStringGetMaximumSizeForEncoding.Value, Native.Library, "CFStringGetMaximumSizeForEncoding"))(arg_length, arg_encoding);
+        PommeDispatch.call_long_uint_long(ObjCRuntime.Export(ref Cache_CFStringGetMaximumSizeForEncoding.Value, Native.Library, "CFStringGetMaximumSizeForEncoding"), arg_length, arg_encoding, "CFStringGetMaximumSizeForEncoding");
     private static class Cache_CFStringGetFileSystemRepresentation { internal static nint Value; }
     public static byte CFStringGetFileSystemRepresentation(void* arg_string, sbyte* arg_buffer, long arg_maxBufLen) =>
-        ((delegate* unmanaged<void*, sbyte*, long, byte>) ObjCRuntime.Export(ref Cache_CFStringGetFileSystemRepresentation.Value, Native.Library, "CFStringGetFileSystemRepresentation"))(arg_string, arg_buffer, arg_maxBufLen);
+        PommeDispatch.call_ptr_ptr_long_byte(ObjCRuntime.Export(ref Cache_CFStringGetFileSystemRepresentation.Value, Native.Library, "CFStringGetFileSystemRepresentation"), arg_string, arg_buffer, arg_maxBufLen, "CFStringGetFileSystemRepresentation");
     private static class Cache_CFStringGetMaximumSizeOfFileSystemRepresentation { internal static nint Value; }
     public static long CFStringGetMaximumSizeOfFileSystemRepresentation(void* arg_string) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFStringGetMaximumSizeOfFileSystemRepresentation.Value, Native.Library, "CFStringGetMaximumSizeOfFileSystemRepresentation"))(arg_string);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFStringGetMaximumSizeOfFileSystemRepresentation.Value, Native.Library, "CFStringGetMaximumSizeOfFileSystemRepresentation"), arg_string, "CFStringGetMaximumSizeOfFileSystemRepresentation");
     private static class Cache_CFStringCreateWithFileSystemRepresentation { internal static nint Value; }
     public static void* CFStringCreateWithFileSystemRepresentation(void* arg_alloc, sbyte* arg_buffer) =>
-        ((delegate* unmanaged<void*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateWithFileSystemRepresentation.Value, Native.Library, "CFStringCreateWithFileSystemRepresentation"))(arg_alloc, arg_buffer);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateWithFileSystemRepresentation.Value, Native.Library, "CFStringCreateWithFileSystemRepresentation"), arg_alloc, arg_buffer, "CFStringCreateWithFileSystemRepresentation");
     private static class Cache_CFStringCompareWithOptionsAndLocale { internal static nint Value; }
     public static CoreFoundation.CFComparisonResult CFStringCompareWithOptionsAndLocale(void* arg_theString1, void* arg_theString2, CoreFoundation.CFRange arg_rangeToCompare, CoreFoundation.CFStringCompareFlags arg_compareOptions, void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, CoreFoundation.CFStringCompareFlags, void*, CoreFoundation.CFComparisonResult>) ObjCRuntime.Export(ref Cache_CFStringCompareWithOptionsAndLocale.Value, Native.Library, "CFStringCompareWithOptionsAndLocale"))(arg_theString1, arg_theString2, arg_rangeToCompare, arg_compareOptions, arg_locale);
+        (CoreFoundation.CFComparisonResult)PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ulong_ptr_long(ObjCRuntime.Export(ref Cache_CFStringCompareWithOptionsAndLocale.Value, Native.Library, "CFStringCompareWithOptionsAndLocale"), arg_theString1, arg_theString2, arg_rangeToCompare, (ulong)arg_compareOptions, arg_locale, "CFStringCompareWithOptionsAndLocale");
     private static class Cache_CFStringCompareWithOptions { internal static nint Value; }
     public static CoreFoundation.CFComparisonResult CFStringCompareWithOptions(void* arg_theString1, void* arg_theString2, CoreFoundation.CFRange arg_rangeToCompare, CoreFoundation.CFStringCompareFlags arg_compareOptions) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, CoreFoundation.CFStringCompareFlags, CoreFoundation.CFComparisonResult>) ObjCRuntime.Export(ref Cache_CFStringCompareWithOptions.Value, Native.Library, "CFStringCompareWithOptions"))(arg_theString1, arg_theString2, arg_rangeToCompare, arg_compareOptions);
+        (CoreFoundation.CFComparisonResult)PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ulong_long(ObjCRuntime.Export(ref Cache_CFStringCompareWithOptions.Value, Native.Library, "CFStringCompareWithOptions"), arg_theString1, arg_theString2, arg_rangeToCompare, (ulong)arg_compareOptions, "CFStringCompareWithOptions");
     private static class Cache_CFStringCompare { internal static nint Value; }
     public static CoreFoundation.CFComparisonResult CFStringCompare(void* arg_theString1, void* arg_theString2, CoreFoundation.CFStringCompareFlags arg_compareOptions) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFStringCompareFlags, CoreFoundation.CFComparisonResult>) ObjCRuntime.Export(ref Cache_CFStringCompare.Value, Native.Library, "CFStringCompare"))(arg_theString1, arg_theString2, arg_compareOptions);
+        (CoreFoundation.CFComparisonResult)PommeDispatch.call_ptr_ptr_ulong_long(ObjCRuntime.Export(ref Cache_CFStringCompare.Value, Native.Library, "CFStringCompare"), arg_theString1, arg_theString2, (ulong)arg_compareOptions, "CFStringCompare");
     private static class Cache_CFStringFindWithOptionsAndLocale { internal static nint Value; }
     public static byte CFStringFindWithOptionsAndLocale(void* arg_theString, void* arg_stringToFind, CoreFoundation.CFRange arg_rangeToSearch, CoreFoundation.CFStringCompareFlags arg_searchOptions, void* arg_locale, CoreFoundation.CFRange* arg_result) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, CoreFoundation.CFStringCompareFlags, void*, CoreFoundation.CFRange*, byte>) ObjCRuntime.Export(ref Cache_CFStringFindWithOptionsAndLocale.Value, Native.Library, "CFStringFindWithOptionsAndLocale"))(arg_theString, arg_stringToFind, arg_rangeToSearch, arg_searchOptions, arg_locale, arg_result);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ulong_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFStringFindWithOptionsAndLocale.Value, Native.Library, "CFStringFindWithOptionsAndLocale"), arg_theString, arg_stringToFind, arg_rangeToSearch, (ulong)arg_searchOptions, arg_locale, arg_result, "CFStringFindWithOptionsAndLocale");
     private static class Cache_CFStringFindWithOptions { internal static nint Value; }
     public static byte CFStringFindWithOptions(void* arg_theString, void* arg_stringToFind, CoreFoundation.CFRange arg_rangeToSearch, CoreFoundation.CFStringCompareFlags arg_searchOptions, CoreFoundation.CFRange* arg_result) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, CoreFoundation.CFStringCompareFlags, CoreFoundation.CFRange*, byte>) ObjCRuntime.Export(ref Cache_CFStringFindWithOptions.Value, Native.Library, "CFStringFindWithOptions"))(arg_theString, arg_stringToFind, arg_rangeToSearch, arg_searchOptions, arg_result);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ulong_ptr_byte(ObjCRuntime.Export(ref Cache_CFStringFindWithOptions.Value, Native.Library, "CFStringFindWithOptions"), arg_theString, arg_stringToFind, arg_rangeToSearch, (ulong)arg_searchOptions, arg_result, "CFStringFindWithOptions");
     private static class Cache_CFStringCreateArrayWithFindResults { internal static nint Value; }
     public static void* CFStringCreateArrayWithFindResults(void* arg_alloc, void* arg_theString, void* arg_stringToFind, CoreFoundation.CFRange arg_rangeToSearch, CoreFoundation.CFStringCompareFlags arg_compareOptions) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFRange, CoreFoundation.CFStringCompareFlags, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateArrayWithFindResults.Value, Native.Library, "CFStringCreateArrayWithFindResults"))(arg_alloc, arg_theString, arg_stringToFind, arg_rangeToSearch, arg_compareOptions);
+        PommeDispatch.call_ptr_ptr_ptr_CoreFoundation_CFRange_ulong_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateArrayWithFindResults.Value, Native.Library, "CFStringCreateArrayWithFindResults"), arg_alloc, arg_theString, arg_stringToFind, arg_rangeToSearch, (ulong)arg_compareOptions, "CFStringCreateArrayWithFindResults");
     private static class Cache_CFStringFind { internal static nint Value; }
     public static CoreFoundation.CFRange CFStringFind(void* arg_theString, void* arg_stringToFind, CoreFoundation.CFStringCompareFlags arg_compareOptions) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFStringCompareFlags, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CFStringFind.Value, Native.Library, "CFStringFind"))(arg_theString, arg_stringToFind, arg_compareOptions);
+        PommeDispatch.call_ptr_ptr_ulong_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CFStringFind.Value, Native.Library, "CFStringFind"), arg_theString, arg_stringToFind, (ulong)arg_compareOptions, "CFStringFind");
     private static class Cache_CFStringHasPrefix { internal static nint Value; }
     public static byte CFStringHasPrefix(void* arg_theString, void* arg_prefix) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFStringHasPrefix.Value, Native.Library, "CFStringHasPrefix"))(arg_theString, arg_prefix);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFStringHasPrefix.Value, Native.Library, "CFStringHasPrefix"), arg_theString, arg_prefix, "CFStringHasPrefix");
     private static class Cache_CFStringHasSuffix { internal static nint Value; }
     public static byte CFStringHasSuffix(void* arg_theString, void* arg_suffix) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFStringHasSuffix.Value, Native.Library, "CFStringHasSuffix"))(arg_theString, arg_suffix);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFStringHasSuffix.Value, Native.Library, "CFStringHasSuffix"), arg_theString, arg_suffix, "CFStringHasSuffix");
     private static class Cache_CFStringGetRangeOfComposedCharactersAtIndex { internal static nint Value; }
     public static CoreFoundation.CFRange CFStringGetRangeOfComposedCharactersAtIndex(void* arg_theString, long arg_theIndex) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CFStringGetRangeOfComposedCharactersAtIndex.Value, Native.Library, "CFStringGetRangeOfComposedCharactersAtIndex"))(arg_theString, arg_theIndex);
+        PommeDispatch.call_ptr_long_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CFStringGetRangeOfComposedCharactersAtIndex.Value, Native.Library, "CFStringGetRangeOfComposedCharactersAtIndex"), arg_theString, arg_theIndex, "CFStringGetRangeOfComposedCharactersAtIndex");
     private static class Cache_CFStringFindCharacterFromSet { internal static nint Value; }
     public static byte CFStringFindCharacterFromSet(void* arg_theString, void* arg_theSet, CoreFoundation.CFRange arg_rangeToSearch, CoreFoundation.CFStringCompareFlags arg_searchOptions, CoreFoundation.CFRange* arg_result) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, CoreFoundation.CFStringCompareFlags, CoreFoundation.CFRange*, byte>) ObjCRuntime.Export(ref Cache_CFStringFindCharacterFromSet.Value, Native.Library, "CFStringFindCharacterFromSet"))(arg_theString, arg_theSet, arg_rangeToSearch, arg_searchOptions, arg_result);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ulong_ptr_byte(ObjCRuntime.Export(ref Cache_CFStringFindCharacterFromSet.Value, Native.Library, "CFStringFindCharacterFromSet"), arg_theString, arg_theSet, arg_rangeToSearch, (ulong)arg_searchOptions, arg_result, "CFStringFindCharacterFromSet");
     private static class Cache_CFStringGetLineBounds { internal static nint Value; }
     public static void CFStringGetLineBounds(void* arg_theString, CoreFoundation.CFRange arg_range, long* arg_lineBeginIndex, long* arg_lineEndIndex, long* arg_contentsEndIndex) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, long*, long*, long*, void>) ObjCRuntime.Export(ref Cache_CFStringGetLineBounds.Value, Native.Library, "CFStringGetLineBounds"))(arg_theString, arg_range, arg_lineBeginIndex, arg_lineEndIndex, arg_contentsEndIndex);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringGetLineBounds.Value, Native.Library, "CFStringGetLineBounds"), arg_theString, arg_range, arg_lineBeginIndex, arg_lineEndIndex, arg_contentsEndIndex, "CFStringGetLineBounds");
     private static class Cache_CFStringGetParagraphBounds { internal static nint Value; }
     public static void CFStringGetParagraphBounds(void* arg_string, CoreFoundation.CFRange arg_range, long* arg_parBeginIndex, long* arg_parEndIndex, long* arg_contentsEndIndex) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, long*, long*, long*, void>) ObjCRuntime.Export(ref Cache_CFStringGetParagraphBounds.Value, Native.Library, "CFStringGetParagraphBounds"))(arg_string, arg_range, arg_parBeginIndex, arg_parEndIndex, arg_contentsEndIndex);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringGetParagraphBounds.Value, Native.Library, "CFStringGetParagraphBounds"), arg_string, arg_range, arg_parBeginIndex, arg_parEndIndex, arg_contentsEndIndex, "CFStringGetParagraphBounds");
     private static class Cache_CFStringGetHyphenationLocationBeforeIndex { internal static nint Value; }
     public static long CFStringGetHyphenationLocationBeforeIndex(void* arg_string, long arg_location, CoreFoundation.CFRange arg_limitRange, ulong arg_options, void* arg_locale, uint* arg_character) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFRange, ulong, void*, uint*, long>) ObjCRuntime.Export(ref Cache_CFStringGetHyphenationLocationBeforeIndex.Value, Native.Library, "CFStringGetHyphenationLocationBeforeIndex"))(arg_string, arg_location, arg_limitRange, arg_options, arg_locale, arg_character);
+        PommeDispatch.call_ptr_long_CoreFoundation_CFRange_ulong_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFStringGetHyphenationLocationBeforeIndex.Value, Native.Library, "CFStringGetHyphenationLocationBeforeIndex"), arg_string, arg_location, arg_limitRange, arg_options, arg_locale, arg_character, "CFStringGetHyphenationLocationBeforeIndex");
     private static class Cache_CFStringIsHyphenationAvailableForLocale { internal static nint Value; }
     public static byte CFStringIsHyphenationAvailableForLocale(void* arg_locale) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFStringIsHyphenationAvailableForLocale.Value, Native.Library, "CFStringIsHyphenationAvailableForLocale"))(arg_locale);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFStringIsHyphenationAvailableForLocale.Value, Native.Library, "CFStringIsHyphenationAvailableForLocale"), arg_locale, "CFStringIsHyphenationAvailableForLocale");
     private static class Cache_CFStringCreateByCombiningStrings { internal static nint Value; }
     public static void* CFStringCreateByCombiningStrings(void* arg_alloc, void* arg_theArray, void* arg_separatorString) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateByCombiningStrings.Value, Native.Library, "CFStringCreateByCombiningStrings"))(arg_alloc, arg_theArray, arg_separatorString);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateByCombiningStrings.Value, Native.Library, "CFStringCreateByCombiningStrings"), arg_alloc, arg_theArray, arg_separatorString, "CFStringCreateByCombiningStrings");
     private static class Cache_CFStringCreateArrayBySeparatingStrings { internal static nint Value; }
     public static void* CFStringCreateArrayBySeparatingStrings(void* arg_alloc, void* arg_theString, void* arg_separatorString) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringCreateArrayBySeparatingStrings.Value, Native.Library, "CFStringCreateArrayBySeparatingStrings"))(arg_alloc, arg_theString, arg_separatorString);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringCreateArrayBySeparatingStrings.Value, Native.Library, "CFStringCreateArrayBySeparatingStrings"), arg_alloc, arg_theString, arg_separatorString, "CFStringCreateArrayBySeparatingStrings");
     private static class Cache_CFStringGetIntValue { internal static nint Value; }
     public static int CFStringGetIntValue(void* arg_str) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CFStringGetIntValue.Value, Native.Library, "CFStringGetIntValue"))(arg_str);
+        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CFStringGetIntValue.Value, Native.Library, "CFStringGetIntValue"), arg_str, "CFStringGetIntValue");
     private static class Cache_CFStringGetDoubleValue { internal static nint Value; }
     public static double CFStringGetDoubleValue(void* arg_str) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CFStringGetDoubleValue.Value, Native.Library, "CFStringGetDoubleValue"))(arg_str);
+        PommeDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CFStringGetDoubleValue.Value, Native.Library, "CFStringGetDoubleValue"), arg_str, "CFStringGetDoubleValue");
     private static class Cache_CFStringAppend { internal static nint Value; }
     public static void CFStringAppend(void* arg_theString, void* arg_appendedString) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFStringAppend.Value, Native.Library, "CFStringAppend"))(arg_theString, arg_appendedString);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringAppend.Value, Native.Library, "CFStringAppend"), arg_theString, arg_appendedString, "CFStringAppend");
     private static class Cache_CFStringAppendCharacters { internal static nint Value; }
     public static void CFStringAppendCharacters(void* arg_theString, ushort* arg_chars, long arg_numChars) =>
-        ((delegate* unmanaged<void*, ushort*, long, void>) ObjCRuntime.Export(ref Cache_CFStringAppendCharacters.Value, Native.Library, "CFStringAppendCharacters"))(arg_theString, arg_chars, arg_numChars);
+        PommeDispatch.call_ptr_ptr_long_void(ObjCRuntime.Export(ref Cache_CFStringAppendCharacters.Value, Native.Library, "CFStringAppendCharacters"), arg_theString, arg_chars, arg_numChars, "CFStringAppendCharacters");
     private static class Cache_CFStringAppendPascalString { internal static nint Value; }
     public static void CFStringAppendPascalString(void* arg_theString, byte* arg_pStr, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, byte*, uint, void>) ObjCRuntime.Export(ref Cache_CFStringAppendPascalString.Value, Native.Library, "CFStringAppendPascalString"))(arg_theString, arg_pStr, arg_encoding);
+        PommeDispatch.call_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_CFStringAppendPascalString.Value, Native.Library, "CFStringAppendPascalString"), arg_theString, arg_pStr, arg_encoding, "CFStringAppendPascalString");
     private static class Cache_CFStringAppendCString { internal static nint Value; }
     public static void CFStringAppendCString(void* arg_theString, sbyte* arg_cStr, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, sbyte*, uint, void>) ObjCRuntime.Export(ref Cache_CFStringAppendCString.Value, Native.Library, "CFStringAppendCString"))(arg_theString, arg_cStr, arg_encoding);
+        PommeDispatch.call_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_CFStringAppendCString.Value, Native.Library, "CFStringAppendCString"), arg_theString, arg_cStr, arg_encoding, "CFStringAppendCString");
     private static class Cache_CFStringAppendFormatAndArguments { internal static nint Value; }
     public static void CFStringAppendFormatAndArguments(void* arg_theString, void* arg_formatOptions, void* arg_format, sbyte* arg_arguments) =>
-        ((delegate* unmanaged<void*, void*, void*, sbyte*, void>) ObjCRuntime.Export(ref Cache_CFStringAppendFormatAndArguments.Value, Native.Library, "CFStringAppendFormatAndArguments"))(arg_theString, arg_formatOptions, arg_format, arg_arguments);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringAppendFormatAndArguments.Value, Native.Library, "CFStringAppendFormatAndArguments"), arg_theString, arg_formatOptions, arg_format, arg_arguments, "CFStringAppendFormatAndArguments");
     private static class Cache_CFStringInsert { internal static nint Value; }
     public static void CFStringInsert(void* arg_str, long arg_idx, void* arg_insertedStr) =>
-        ((delegate* unmanaged<void*, long, void*, void>) ObjCRuntime.Export(ref Cache_CFStringInsert.Value, Native.Library, "CFStringInsert"))(arg_str, arg_idx, arg_insertedStr);
+        PommeDispatch.call_ptr_long_ptr_void(ObjCRuntime.Export(ref Cache_CFStringInsert.Value, Native.Library, "CFStringInsert"), arg_str, arg_idx, arg_insertedStr, "CFStringInsert");
     private static class Cache_CFStringDelete { internal static nint Value; }
     public static void CFStringDelete(void* arg_theString, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void>) ObjCRuntime.Export(ref Cache_CFStringDelete.Value, Native.Library, "CFStringDelete"))(arg_theString, arg_range);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_void(ObjCRuntime.Export(ref Cache_CFStringDelete.Value, Native.Library, "CFStringDelete"), arg_theString, arg_range, "CFStringDelete");
     private static class Cache_CFStringReplace { internal static nint Value; }
     public static void CFStringReplace(void* arg_theString, CoreFoundation.CFRange arg_range, void* arg_replacement) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void>) ObjCRuntime.Export(ref Cache_CFStringReplace.Value, Native.Library, "CFStringReplace"))(arg_theString, arg_range, arg_replacement);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CFStringReplace.Value, Native.Library, "CFStringReplace"), arg_theString, arg_range, arg_replacement, "CFStringReplace");
     private static class Cache_CFStringReplaceAll { internal static nint Value; }
     public static void CFStringReplaceAll(void* arg_theString, void* arg_replacement) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFStringReplaceAll.Value, Native.Library, "CFStringReplaceAll"))(arg_theString, arg_replacement);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringReplaceAll.Value, Native.Library, "CFStringReplaceAll"), arg_theString, arg_replacement, "CFStringReplaceAll");
     private static class Cache_CFStringFindAndReplace { internal static nint Value; }
     public static long CFStringFindAndReplace(void* arg_theString, void* arg_stringToFind, void* arg_replacementString, CoreFoundation.CFRange arg_rangeToSearch, CoreFoundation.CFStringCompareFlags arg_compareOptions) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFRange, CoreFoundation.CFStringCompareFlags, long>) ObjCRuntime.Export(ref Cache_CFStringFindAndReplace.Value, Native.Library, "CFStringFindAndReplace"))(arg_theString, arg_stringToFind, arg_replacementString, arg_rangeToSearch, arg_compareOptions);
+        PommeDispatch.call_ptr_ptr_ptr_CoreFoundation_CFRange_ulong_long(ObjCRuntime.Export(ref Cache_CFStringFindAndReplace.Value, Native.Library, "CFStringFindAndReplace"), arg_theString, arg_stringToFind, arg_replacementString, arg_rangeToSearch, (ulong)arg_compareOptions, "CFStringFindAndReplace");
     private static class Cache_CFStringSetExternalCharactersNoCopy { internal static nint Value; }
     public static void CFStringSetExternalCharactersNoCopy(void* arg_theString, ushort* arg_chars, long arg_length, long arg_capacity) =>
-        ((delegate* unmanaged<void*, ushort*, long, long, void>) ObjCRuntime.Export(ref Cache_CFStringSetExternalCharactersNoCopy.Value, Native.Library, "CFStringSetExternalCharactersNoCopy"))(arg_theString, arg_chars, arg_length, arg_capacity);
+        PommeDispatch.call_ptr_ptr_long_long_void(ObjCRuntime.Export(ref Cache_CFStringSetExternalCharactersNoCopy.Value, Native.Library, "CFStringSetExternalCharactersNoCopy"), arg_theString, arg_chars, arg_length, arg_capacity, "CFStringSetExternalCharactersNoCopy");
     private static class Cache_CFStringPad { internal static nint Value; }
     public static void CFStringPad(void* arg_theString, void* arg_padString, long arg_length, long arg_indexIntoPad) =>
-        ((delegate* unmanaged<void*, void*, long, long, void>) ObjCRuntime.Export(ref Cache_CFStringPad.Value, Native.Library, "CFStringPad"))(arg_theString, arg_padString, arg_length, arg_indexIntoPad);
+        PommeDispatch.call_ptr_ptr_long_long_void(ObjCRuntime.Export(ref Cache_CFStringPad.Value, Native.Library, "CFStringPad"), arg_theString, arg_padString, arg_length, arg_indexIntoPad, "CFStringPad");
     private static class Cache_CFStringTrim { internal static nint Value; }
     public static void CFStringTrim(void* arg_theString, void* arg_trimString) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFStringTrim.Value, Native.Library, "CFStringTrim"))(arg_theString, arg_trimString);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringTrim.Value, Native.Library, "CFStringTrim"), arg_theString, arg_trimString, "CFStringTrim");
     private static class Cache_CFStringTrimWhitespace { internal static nint Value; }
     public static void CFStringTrimWhitespace(void* arg_theString) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFStringTrimWhitespace.Value, Native.Library, "CFStringTrimWhitespace"))(arg_theString);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFStringTrimWhitespace.Value, Native.Library, "CFStringTrimWhitespace"), arg_theString, "CFStringTrimWhitespace");
     private static class Cache_CFStringLowercase { internal static nint Value; }
     public static void CFStringLowercase(void* arg_theString, void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFStringLowercase.Value, Native.Library, "CFStringLowercase"))(arg_theString, arg_locale);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringLowercase.Value, Native.Library, "CFStringLowercase"), arg_theString, arg_locale, "CFStringLowercase");
     private static class Cache_CFStringUppercase { internal static nint Value; }
     public static void CFStringUppercase(void* arg_theString, void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFStringUppercase.Value, Native.Library, "CFStringUppercase"))(arg_theString, arg_locale);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringUppercase.Value, Native.Library, "CFStringUppercase"), arg_theString, arg_locale, "CFStringUppercase");
     private static class Cache_CFStringCapitalize { internal static nint Value; }
     public static void CFStringCapitalize(void* arg_theString, void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFStringCapitalize.Value, Native.Library, "CFStringCapitalize"))(arg_theString, arg_locale);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStringCapitalize.Value, Native.Library, "CFStringCapitalize"), arg_theString, arg_locale, "CFStringCapitalize");
     private static class Cache_CFStringNormalize { internal static nint Value; }
     public static void CFStringNormalize(void* arg_theString, CoreFoundation.CFStringNormalizationForm arg_theForm) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStringNormalizationForm, void>) ObjCRuntime.Export(ref Cache_CFStringNormalize.Value, Native.Library, "CFStringNormalize"))(arg_theString, arg_theForm);
+        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CFStringNormalize.Value, Native.Library, "CFStringNormalize"), arg_theString, (long)arg_theForm, "CFStringNormalize");
     private static class Cache_CFStringFold { internal static nint Value; }
     public static void CFStringFold(void* arg_theString, CoreFoundation.CFStringCompareFlags arg_theFlags, void* arg_theLocale) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStringCompareFlags, void*, void>) ObjCRuntime.Export(ref Cache_CFStringFold.Value, Native.Library, "CFStringFold"))(arg_theString, arg_theFlags, arg_theLocale);
+        PommeDispatch.call_ptr_ulong_ptr_void(ObjCRuntime.Export(ref Cache_CFStringFold.Value, Native.Library, "CFStringFold"), arg_theString, (ulong)arg_theFlags, arg_theLocale, "CFStringFold");
     private static class Cache_CFStringTransform { internal static nint Value; }
     public static byte CFStringTransform(void* arg_string, CoreFoundation.CFRange* arg_range, void* arg_transform, byte arg_reverse) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange*, void*, byte, byte>) ObjCRuntime.Export(ref Cache_CFStringTransform.Value, Native.Library, "CFStringTransform"))(arg_string, arg_range, arg_transform, arg_reverse);
+        PommeDispatch.call_ptr_ptr_ptr_byte_byte(ObjCRuntime.Export(ref Cache_CFStringTransform.Value, Native.Library, "CFStringTransform"), arg_string, arg_range, arg_transform, arg_reverse, "CFStringTransform");
     private static class Cache_CFStringIsEncodingAvailable { internal static nint Value; }
     public static byte CFStringIsEncodingAvailable(uint arg_encoding) =>
-        ((delegate* unmanaged<uint, byte>) ObjCRuntime.Export(ref Cache_CFStringIsEncodingAvailable.Value, Native.Library, "CFStringIsEncodingAvailable"))(arg_encoding);
+        PommeDispatch.call_uint_byte(ObjCRuntime.Export(ref Cache_CFStringIsEncodingAvailable.Value, Native.Library, "CFStringIsEncodingAvailable"), arg_encoding, "CFStringIsEncodingAvailable");
     private static class Cache_CFStringGetListOfAvailableEncodings { internal static nint Value; }
     public static uint* CFStringGetListOfAvailableEncodings() =>
-        ((delegate* unmanaged<uint*>) ObjCRuntime.Export(ref Cache_CFStringGetListOfAvailableEncodings.Value, Native.Library, "CFStringGetListOfAvailableEncodings"))();
+        (uint*)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFStringGetListOfAvailableEncodings.Value, Native.Library, "CFStringGetListOfAvailableEncodings"), "CFStringGetListOfAvailableEncodings");
     private static class Cache_CFStringGetNameOfEncoding { internal static nint Value; }
     public static void* CFStringGetNameOfEncoding(uint arg_encoding) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CFStringGetNameOfEncoding.Value, Native.Library, "CFStringGetNameOfEncoding"))(arg_encoding);
+        PommeDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CFStringGetNameOfEncoding.Value, Native.Library, "CFStringGetNameOfEncoding"), arg_encoding, "CFStringGetNameOfEncoding");
     private static class Cache_CFStringConvertEncodingToNSStringEncoding { internal static nint Value; }
     public static ulong CFStringConvertEncodingToNSStringEncoding(uint arg_encoding) =>
-        ((delegate* unmanaged<uint, ulong>) ObjCRuntime.Export(ref Cache_CFStringConvertEncodingToNSStringEncoding.Value, Native.Library, "CFStringConvertEncodingToNSStringEncoding"))(arg_encoding);
+        PommeDispatch.call_uint_ulong(ObjCRuntime.Export(ref Cache_CFStringConvertEncodingToNSStringEncoding.Value, Native.Library, "CFStringConvertEncodingToNSStringEncoding"), arg_encoding, "CFStringConvertEncodingToNSStringEncoding");
     private static class Cache_CFStringConvertNSStringEncodingToEncoding { internal static nint Value; }
     public static uint CFStringConvertNSStringEncodingToEncoding(ulong arg_encoding) =>
-        ((delegate* unmanaged<ulong, uint>) ObjCRuntime.Export(ref Cache_CFStringConvertNSStringEncodingToEncoding.Value, Native.Library, "CFStringConvertNSStringEncodingToEncoding"))(arg_encoding);
+        PommeDispatch.call_ulong_uint(ObjCRuntime.Export(ref Cache_CFStringConvertNSStringEncodingToEncoding.Value, Native.Library, "CFStringConvertNSStringEncodingToEncoding"), arg_encoding, "CFStringConvertNSStringEncodingToEncoding");
     private static class Cache_CFStringConvertEncodingToWindowsCodepage { internal static nint Value; }
     public static uint CFStringConvertEncodingToWindowsCodepage(uint arg_encoding) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CFStringConvertEncodingToWindowsCodepage.Value, Native.Library, "CFStringConvertEncodingToWindowsCodepage"))(arg_encoding);
+        PommeDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CFStringConvertEncodingToWindowsCodepage.Value, Native.Library, "CFStringConvertEncodingToWindowsCodepage"), arg_encoding, "CFStringConvertEncodingToWindowsCodepage");
     private static class Cache_CFStringConvertWindowsCodepageToEncoding { internal static nint Value; }
     public static uint CFStringConvertWindowsCodepageToEncoding(uint arg_codepage) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CFStringConvertWindowsCodepageToEncoding.Value, Native.Library, "CFStringConvertWindowsCodepageToEncoding"))(arg_codepage);
+        PommeDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CFStringConvertWindowsCodepageToEncoding.Value, Native.Library, "CFStringConvertWindowsCodepageToEncoding"), arg_codepage, "CFStringConvertWindowsCodepageToEncoding");
     private static class Cache_CFStringConvertIANACharSetNameToEncoding { internal static nint Value; }
     public static uint CFStringConvertIANACharSetNameToEncoding(void* arg_theString) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CFStringConvertIANACharSetNameToEncoding.Value, Native.Library, "CFStringConvertIANACharSetNameToEncoding"))(arg_theString);
+        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CFStringConvertIANACharSetNameToEncoding.Value, Native.Library, "CFStringConvertIANACharSetNameToEncoding"), arg_theString, "CFStringConvertIANACharSetNameToEncoding");
     private static class Cache_CFStringConvertEncodingToIANACharSetName { internal static nint Value; }
     public static void* CFStringConvertEncodingToIANACharSetName(uint arg_encoding) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CFStringConvertEncodingToIANACharSetName.Value, Native.Library, "CFStringConvertEncodingToIANACharSetName"))(arg_encoding);
+        PommeDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CFStringConvertEncodingToIANACharSetName.Value, Native.Library, "CFStringConvertEncodingToIANACharSetName"), arg_encoding, "CFStringConvertEncodingToIANACharSetName");
     private static class Cache_CFStringGetMostCompatibleMacStringEncoding { internal static nint Value; }
     public static uint CFStringGetMostCompatibleMacStringEncoding(uint arg_encoding) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_CFStringGetMostCompatibleMacStringEncoding.Value, Native.Library, "CFStringGetMostCompatibleMacStringEncoding"))(arg_encoding);
+        PommeDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_CFStringGetMostCompatibleMacStringEncoding.Value, Native.Library, "CFStringGetMostCompatibleMacStringEncoding"), arg_encoding, "CFStringGetMostCompatibleMacStringEncoding");
     private static class Cache_CFShow { internal static nint Value; }
     public static void CFShow(void* arg_obj) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFShow.Value, Native.Library, "CFShow"))(arg_obj);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFShow.Value, Native.Library, "CFShow"), arg_obj, "CFShow");
     private static class Cache_CFShowStr { internal static nint Value; }
     public static void CFShowStr(void* arg_str) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFShowStr.Value, Native.Library, "CFShowStr"))(arg_str);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFShowStr.Value, Native.Library, "CFShowStr"), arg_str, "CFShowStr");
     private static class Cache_CFTimeZoneGetTypeID { internal static nint Value; }
     public static ulong CFTimeZoneGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFTimeZoneGetTypeID.Value, Native.Library, "CFTimeZoneGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFTimeZoneGetTypeID.Value, Native.Library, "CFTimeZoneGetTypeID"), "CFTimeZoneGetTypeID");
     private static class Cache_CFTimeZoneCopySystem { internal static nint Value; }
     public static void* CFTimeZoneCopySystem() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCopySystem.Value, Native.Library, "CFTimeZoneCopySystem"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCopySystem.Value, Native.Library, "CFTimeZoneCopySystem"), "CFTimeZoneCopySystem");
     private static class Cache_CFTimeZoneResetSystem { internal static nint Value; }
     public static void CFTimeZoneResetSystem() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_CFTimeZoneResetSystem.Value, Native.Library, "CFTimeZoneResetSystem"))();
+        PommeDispatch.call_void(ObjCRuntime.Export(ref Cache_CFTimeZoneResetSystem.Value, Native.Library, "CFTimeZoneResetSystem"), "CFTimeZoneResetSystem");
     private static class Cache_CFTimeZoneCopyDefault { internal static nint Value; }
     public static void* CFTimeZoneCopyDefault() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCopyDefault.Value, Native.Library, "CFTimeZoneCopyDefault"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCopyDefault.Value, Native.Library, "CFTimeZoneCopyDefault"), "CFTimeZoneCopyDefault");
     private static class Cache_CFTimeZoneSetDefault { internal static nint Value; }
     public static void CFTimeZoneSetDefault(void* arg_tz) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFTimeZoneSetDefault.Value, Native.Library, "CFTimeZoneSetDefault"))(arg_tz);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFTimeZoneSetDefault.Value, Native.Library, "CFTimeZoneSetDefault"), arg_tz, "CFTimeZoneSetDefault");
     private static class Cache_CFTimeZoneCopyKnownNames { internal static nint Value; }
     public static void* CFTimeZoneCopyKnownNames() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCopyKnownNames.Value, Native.Library, "CFTimeZoneCopyKnownNames"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCopyKnownNames.Value, Native.Library, "CFTimeZoneCopyKnownNames"), "CFTimeZoneCopyKnownNames");
     private static class Cache_CFTimeZoneCopyAbbreviationDictionary { internal static nint Value; }
     public static void* CFTimeZoneCopyAbbreviationDictionary() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCopyAbbreviationDictionary.Value, Native.Library, "CFTimeZoneCopyAbbreviationDictionary"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCopyAbbreviationDictionary.Value, Native.Library, "CFTimeZoneCopyAbbreviationDictionary"), "CFTimeZoneCopyAbbreviationDictionary");
     private static class Cache_CFTimeZoneSetAbbreviationDictionary { internal static nint Value; }
     public static void CFTimeZoneSetAbbreviationDictionary(void* arg_dict) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFTimeZoneSetAbbreviationDictionary.Value, Native.Library, "CFTimeZoneSetAbbreviationDictionary"))(arg_dict);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFTimeZoneSetAbbreviationDictionary.Value, Native.Library, "CFTimeZoneSetAbbreviationDictionary"), arg_dict, "CFTimeZoneSetAbbreviationDictionary");
     private static class Cache_CFTimeZoneCreate { internal static nint Value; }
     public static void* CFTimeZoneCreate(void* arg_allocator, void* arg_name, void* arg_data) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCreate.Value, Native.Library, "CFTimeZoneCreate"))(arg_allocator, arg_name, arg_data);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCreate.Value, Native.Library, "CFTimeZoneCreate"), arg_allocator, arg_name, arg_data, "CFTimeZoneCreate");
     private static class Cache_CFTimeZoneCreateWithTimeIntervalFromGMT { internal static nint Value; }
     public static void* CFTimeZoneCreateWithTimeIntervalFromGMT(void* arg_allocator, double arg_ti) =>
-        ((delegate* unmanaged<void*, double, void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCreateWithTimeIntervalFromGMT.Value, Native.Library, "CFTimeZoneCreateWithTimeIntervalFromGMT"))(arg_allocator, arg_ti);
+        PommeDispatch.call_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCreateWithTimeIntervalFromGMT.Value, Native.Library, "CFTimeZoneCreateWithTimeIntervalFromGMT"), arg_allocator, arg_ti, "CFTimeZoneCreateWithTimeIntervalFromGMT");
     private static class Cache_CFTimeZoneCreateWithName { internal static nint Value; }
     public static void* CFTimeZoneCreateWithName(void* arg_allocator, void* arg_name, byte arg_tryAbbrev) =>
-        ((delegate* unmanaged<void*, void*, byte, void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCreateWithName.Value, Native.Library, "CFTimeZoneCreateWithName"))(arg_allocator, arg_name, arg_tryAbbrev);
+        PommeDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCreateWithName.Value, Native.Library, "CFTimeZoneCreateWithName"), arg_allocator, arg_name, arg_tryAbbrev, "CFTimeZoneCreateWithName");
     private static class Cache_CFTimeZoneGetName { internal static nint Value; }
     public static void* CFTimeZoneGetName(void* arg_tz) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneGetName.Value, Native.Library, "CFTimeZoneGetName"))(arg_tz);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneGetName.Value, Native.Library, "CFTimeZoneGetName"), arg_tz, "CFTimeZoneGetName");
     private static class Cache_CFTimeZoneGetData { internal static nint Value; }
     public static void* CFTimeZoneGetData(void* arg_tz) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneGetData.Value, Native.Library, "CFTimeZoneGetData"))(arg_tz);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneGetData.Value, Native.Library, "CFTimeZoneGetData"), arg_tz, "CFTimeZoneGetData");
     private static class Cache_CFTimeZoneGetSecondsFromGMT { internal static nint Value; }
     public static double CFTimeZoneGetSecondsFromGMT(void* arg_tz, double arg_at) =>
-        ((delegate* unmanaged<void*, double, double>) ObjCRuntime.Export(ref Cache_CFTimeZoneGetSecondsFromGMT.Value, Native.Library, "CFTimeZoneGetSecondsFromGMT"))(arg_tz, arg_at);
+        PommeDispatch.call_ptr_double_double(ObjCRuntime.Export(ref Cache_CFTimeZoneGetSecondsFromGMT.Value, Native.Library, "CFTimeZoneGetSecondsFromGMT"), arg_tz, arg_at, "CFTimeZoneGetSecondsFromGMT");
     private static class Cache_CFTimeZoneCopyAbbreviation { internal static nint Value; }
     public static void* CFTimeZoneCopyAbbreviation(void* arg_tz, double arg_at) =>
-        ((delegate* unmanaged<void*, double, void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCopyAbbreviation.Value, Native.Library, "CFTimeZoneCopyAbbreviation"))(arg_tz, arg_at);
+        PommeDispatch.call_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCopyAbbreviation.Value, Native.Library, "CFTimeZoneCopyAbbreviation"), arg_tz, arg_at, "CFTimeZoneCopyAbbreviation");
     private static class Cache_CFTimeZoneIsDaylightSavingTime { internal static nint Value; }
     public static byte CFTimeZoneIsDaylightSavingTime(void* arg_tz, double arg_at) =>
-        ((delegate* unmanaged<void*, double, byte>) ObjCRuntime.Export(ref Cache_CFTimeZoneIsDaylightSavingTime.Value, Native.Library, "CFTimeZoneIsDaylightSavingTime"))(arg_tz, arg_at);
+        PommeDispatch.call_ptr_double_byte(ObjCRuntime.Export(ref Cache_CFTimeZoneIsDaylightSavingTime.Value, Native.Library, "CFTimeZoneIsDaylightSavingTime"), arg_tz, arg_at, "CFTimeZoneIsDaylightSavingTime");
     private static class Cache_CFTimeZoneGetDaylightSavingTimeOffset { internal static nint Value; }
     public static double CFTimeZoneGetDaylightSavingTimeOffset(void* arg_tz, double arg_at) =>
-        ((delegate* unmanaged<void*, double, double>) ObjCRuntime.Export(ref Cache_CFTimeZoneGetDaylightSavingTimeOffset.Value, Native.Library, "CFTimeZoneGetDaylightSavingTimeOffset"))(arg_tz, arg_at);
+        PommeDispatch.call_ptr_double_double(ObjCRuntime.Export(ref Cache_CFTimeZoneGetDaylightSavingTimeOffset.Value, Native.Library, "CFTimeZoneGetDaylightSavingTimeOffset"), arg_tz, arg_at, "CFTimeZoneGetDaylightSavingTimeOffset");
     private static class Cache_CFTimeZoneGetNextDaylightSavingTimeTransition { internal static nint Value; }
     public static double CFTimeZoneGetNextDaylightSavingTimeTransition(void* arg_tz, double arg_at) =>
-        ((delegate* unmanaged<void*, double, double>) ObjCRuntime.Export(ref Cache_CFTimeZoneGetNextDaylightSavingTimeTransition.Value, Native.Library, "CFTimeZoneGetNextDaylightSavingTimeTransition"))(arg_tz, arg_at);
+        PommeDispatch.call_ptr_double_double(ObjCRuntime.Export(ref Cache_CFTimeZoneGetNextDaylightSavingTimeTransition.Value, Native.Library, "CFTimeZoneGetNextDaylightSavingTimeTransition"), arg_tz, arg_at, "CFTimeZoneGetNextDaylightSavingTimeTransition");
     private static class Cache_CFTimeZoneCopyLocalizedName { internal static nint Value; }
     public static void* CFTimeZoneCopyLocalizedName(void* arg_tz, CoreFoundation.CFTimeZoneNameStyle arg_style, void* arg_locale) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFTimeZoneNameStyle, void*, void*>) ObjCRuntime.Export(ref Cache_CFTimeZoneCopyLocalizedName.Value, Native.Library, "CFTimeZoneCopyLocalizedName"))(arg_tz, arg_style, arg_locale);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTimeZoneCopyLocalizedName.Value, Native.Library, "CFTimeZoneCopyLocalizedName"), arg_tz, (long)arg_style, arg_locale, "CFTimeZoneCopyLocalizedName");
     private static class Cache_CFCalendarGetTypeID { internal static nint Value; }
     public static ulong CFCalendarGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFCalendarGetTypeID.Value, Native.Library, "CFCalendarGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFCalendarGetTypeID.Value, Native.Library, "CFCalendarGetTypeID"), "CFCalendarGetTypeID");
     private static class Cache_CFCalendarCopyCurrent { internal static nint Value; }
     public static void* CFCalendarCopyCurrent() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFCalendarCopyCurrent.Value, Native.Library, "CFCalendarCopyCurrent"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFCalendarCopyCurrent.Value, Native.Library, "CFCalendarCopyCurrent"), "CFCalendarCopyCurrent");
     private static class Cache_CFCalendarCreateWithIdentifier { internal static nint Value; }
     public static void* CFCalendarCreateWithIdentifier(void* arg_allocator, void* arg_identifier) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFCalendarCreateWithIdentifier.Value, Native.Library, "CFCalendarCreateWithIdentifier"))(arg_allocator, arg_identifier);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCalendarCreateWithIdentifier.Value, Native.Library, "CFCalendarCreateWithIdentifier"), arg_allocator, arg_identifier, "CFCalendarCreateWithIdentifier");
     private static class Cache_CFCalendarGetIdentifier { internal static nint Value; }
     public static void* CFCalendarGetIdentifier(void* arg_calendar) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFCalendarGetIdentifier.Value, Native.Library, "CFCalendarGetIdentifier"))(arg_calendar);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCalendarGetIdentifier.Value, Native.Library, "CFCalendarGetIdentifier"), arg_calendar, "CFCalendarGetIdentifier");
     private static class Cache_CFCalendarCopyLocale { internal static nint Value; }
     public static void* CFCalendarCopyLocale(void* arg_calendar) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFCalendarCopyLocale.Value, Native.Library, "CFCalendarCopyLocale"))(arg_calendar);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCalendarCopyLocale.Value, Native.Library, "CFCalendarCopyLocale"), arg_calendar, "CFCalendarCopyLocale");
     private static class Cache_CFCalendarSetLocale { internal static nint Value; }
     public static void CFCalendarSetLocale(void* arg_calendar, void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFCalendarSetLocale.Value, Native.Library, "CFCalendarSetLocale"))(arg_calendar, arg_locale);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFCalendarSetLocale.Value, Native.Library, "CFCalendarSetLocale"), arg_calendar, arg_locale, "CFCalendarSetLocale");
     private static class Cache_CFCalendarCopyTimeZone { internal static nint Value; }
     public static void* CFCalendarCopyTimeZone(void* arg_calendar) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFCalendarCopyTimeZone.Value, Native.Library, "CFCalendarCopyTimeZone"))(arg_calendar);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFCalendarCopyTimeZone.Value, Native.Library, "CFCalendarCopyTimeZone"), arg_calendar, "CFCalendarCopyTimeZone");
     private static class Cache_CFCalendarSetTimeZone { internal static nint Value; }
     public static void CFCalendarSetTimeZone(void* arg_calendar, void* arg_tz) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFCalendarSetTimeZone.Value, Native.Library, "CFCalendarSetTimeZone"))(arg_calendar, arg_tz);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFCalendarSetTimeZone.Value, Native.Library, "CFCalendarSetTimeZone"), arg_calendar, arg_tz, "CFCalendarSetTimeZone");
     private static class Cache_CFCalendarGetFirstWeekday { internal static nint Value; }
     public static long CFCalendarGetFirstWeekday(void* arg_calendar) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFCalendarGetFirstWeekday.Value, Native.Library, "CFCalendarGetFirstWeekday"))(arg_calendar);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFCalendarGetFirstWeekday.Value, Native.Library, "CFCalendarGetFirstWeekday"), arg_calendar, "CFCalendarGetFirstWeekday");
     private static class Cache_CFCalendarSetFirstWeekday { internal static nint Value; }
     public static void CFCalendarSetFirstWeekday(void* arg_calendar, long arg_wkdy) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_CFCalendarSetFirstWeekday.Value, Native.Library, "CFCalendarSetFirstWeekday"))(arg_calendar, arg_wkdy);
+        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CFCalendarSetFirstWeekday.Value, Native.Library, "CFCalendarSetFirstWeekday"), arg_calendar, arg_wkdy, "CFCalendarSetFirstWeekday");
     private static class Cache_CFCalendarGetMinimumDaysInFirstWeek { internal static nint Value; }
     public static long CFCalendarGetMinimumDaysInFirstWeek(void* arg_calendar) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFCalendarGetMinimumDaysInFirstWeek.Value, Native.Library, "CFCalendarGetMinimumDaysInFirstWeek"))(arg_calendar);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFCalendarGetMinimumDaysInFirstWeek.Value, Native.Library, "CFCalendarGetMinimumDaysInFirstWeek"), arg_calendar, "CFCalendarGetMinimumDaysInFirstWeek");
     private static class Cache_CFCalendarSetMinimumDaysInFirstWeek { internal static nint Value; }
     public static void CFCalendarSetMinimumDaysInFirstWeek(void* arg_calendar, long arg_mwd) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_CFCalendarSetMinimumDaysInFirstWeek.Value, Native.Library, "CFCalendarSetMinimumDaysInFirstWeek"))(arg_calendar, arg_mwd);
+        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_CFCalendarSetMinimumDaysInFirstWeek.Value, Native.Library, "CFCalendarSetMinimumDaysInFirstWeek"), arg_calendar, arg_mwd, "CFCalendarSetMinimumDaysInFirstWeek");
     private static class Cache_CFCalendarGetMinimumRangeOfUnit { internal static nint Value; }
     public static CoreFoundation.CFRange CFCalendarGetMinimumRangeOfUnit(void* arg_calendar, CoreFoundation.CFCalendarUnit arg_unit) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFCalendarUnit, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CFCalendarGetMinimumRangeOfUnit.Value, Native.Library, "CFCalendarGetMinimumRangeOfUnit"))(arg_calendar, arg_unit);
+        PommeDispatch.call_ptr_ulong_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CFCalendarGetMinimumRangeOfUnit.Value, Native.Library, "CFCalendarGetMinimumRangeOfUnit"), arg_calendar, (ulong)arg_unit, "CFCalendarGetMinimumRangeOfUnit");
     private static class Cache_CFCalendarGetMaximumRangeOfUnit { internal static nint Value; }
     public static CoreFoundation.CFRange CFCalendarGetMaximumRangeOfUnit(void* arg_calendar, CoreFoundation.CFCalendarUnit arg_unit) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFCalendarUnit, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CFCalendarGetMaximumRangeOfUnit.Value, Native.Library, "CFCalendarGetMaximumRangeOfUnit"))(arg_calendar, arg_unit);
+        PommeDispatch.call_ptr_ulong_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CFCalendarGetMaximumRangeOfUnit.Value, Native.Library, "CFCalendarGetMaximumRangeOfUnit"), arg_calendar, (ulong)arg_unit, "CFCalendarGetMaximumRangeOfUnit");
     private static class Cache_CFCalendarGetRangeOfUnit { internal static nint Value; }
     public static CoreFoundation.CFRange CFCalendarGetRangeOfUnit(void* arg_calendar, CoreFoundation.CFCalendarUnit arg_smallerUnit, CoreFoundation.CFCalendarUnit arg_biggerUnit, double arg_at) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFCalendarUnit, CoreFoundation.CFCalendarUnit, double, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CFCalendarGetRangeOfUnit.Value, Native.Library, "CFCalendarGetRangeOfUnit"))(arg_calendar, arg_smallerUnit, arg_biggerUnit, arg_at);
+        PommeDispatch.call_ptr_ulong_ulong_double_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CFCalendarGetRangeOfUnit.Value, Native.Library, "CFCalendarGetRangeOfUnit"), arg_calendar, (ulong)arg_smallerUnit, (ulong)arg_biggerUnit, arg_at, "CFCalendarGetRangeOfUnit");
     private static class Cache_CFCalendarGetOrdinalityOfUnit { internal static nint Value; }
     public static long CFCalendarGetOrdinalityOfUnit(void* arg_calendar, CoreFoundation.CFCalendarUnit arg_smallerUnit, CoreFoundation.CFCalendarUnit arg_biggerUnit, double arg_at) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFCalendarUnit, CoreFoundation.CFCalendarUnit, double, long>) ObjCRuntime.Export(ref Cache_CFCalendarGetOrdinalityOfUnit.Value, Native.Library, "CFCalendarGetOrdinalityOfUnit"))(arg_calendar, arg_smallerUnit, arg_biggerUnit, arg_at);
+        PommeDispatch.call_ptr_ulong_ulong_double_long(ObjCRuntime.Export(ref Cache_CFCalendarGetOrdinalityOfUnit.Value, Native.Library, "CFCalendarGetOrdinalityOfUnit"), arg_calendar, (ulong)arg_smallerUnit, (ulong)arg_biggerUnit, arg_at, "CFCalendarGetOrdinalityOfUnit");
     private static class Cache_CFCalendarGetTimeRangeOfUnit { internal static nint Value; }
     public static byte CFCalendarGetTimeRangeOfUnit(void* arg_calendar, CoreFoundation.CFCalendarUnit arg_unit, double arg_at, double* arg_startp, double* arg_tip) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFCalendarUnit, double, double*, double*, byte>) ObjCRuntime.Export(ref Cache_CFCalendarGetTimeRangeOfUnit.Value, Native.Library, "CFCalendarGetTimeRangeOfUnit"))(arg_calendar, arg_unit, arg_at, arg_startp, arg_tip);
+        PommeDispatch.call_ptr_ulong_double_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFCalendarGetTimeRangeOfUnit.Value, Native.Library, "CFCalendarGetTimeRangeOfUnit"), arg_calendar, (ulong)arg_unit, arg_at, arg_startp, arg_tip, "CFCalendarGetTimeRangeOfUnit");
     private static class Cache_CFDateFormatterCreateDateFormatFromTemplate { internal static nint Value; }
     public static void* CFDateFormatterCreateDateFormatFromTemplate(void* arg_allocator, void* arg_tmplate, ulong arg_options, void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*, ulong, void*, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterCreateDateFormatFromTemplate.Value, Native.Library, "CFDateFormatterCreateDateFormatFromTemplate"))(arg_allocator, arg_tmplate, arg_options, arg_locale);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterCreateDateFormatFromTemplate.Value, Native.Library, "CFDateFormatterCreateDateFormatFromTemplate"), arg_allocator, arg_tmplate, arg_options, arg_locale, "CFDateFormatterCreateDateFormatFromTemplate");
     private static class Cache_CFDateFormatterGetTypeID { internal static nint Value; }
     public static ulong CFDateFormatterGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFDateFormatterGetTypeID.Value, Native.Library, "CFDateFormatterGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFDateFormatterGetTypeID.Value, Native.Library, "CFDateFormatterGetTypeID"), "CFDateFormatterGetTypeID");
     private static class Cache_CFDateFormatterCreateISO8601Formatter { internal static nint Value; }
     public static void* CFDateFormatterCreateISO8601Formatter(void* arg_allocator, CoreFoundation.CFISO8601DateFormatOptions arg_formatOptions) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFISO8601DateFormatOptions, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterCreateISO8601Formatter.Value, Native.Library, "CFDateFormatterCreateISO8601Formatter"))(arg_allocator, arg_formatOptions);
+        PommeDispatch.call_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterCreateISO8601Formatter.Value, Native.Library, "CFDateFormatterCreateISO8601Formatter"), arg_allocator, (ulong)arg_formatOptions, "CFDateFormatterCreateISO8601Formatter");
     private static class Cache_CFDateFormatterCreate { internal static nint Value; }
     public static void* CFDateFormatterCreate(void* arg_allocator, void* arg_locale, CoreFoundation.CFDateFormatterStyle arg_dateStyle, CoreFoundation.CFDateFormatterStyle arg_timeStyle) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFDateFormatterStyle, CoreFoundation.CFDateFormatterStyle, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterCreate.Value, Native.Library, "CFDateFormatterCreate"))(arg_allocator, arg_locale, arg_dateStyle, arg_timeStyle);
+        PommeDispatch.call_ptr_ptr_long_long_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterCreate.Value, Native.Library, "CFDateFormatterCreate"), arg_allocator, arg_locale, (long)arg_dateStyle, (long)arg_timeStyle, "CFDateFormatterCreate");
     private static class Cache_CFDateFormatterGetLocale { internal static nint Value; }
     public static void* CFDateFormatterGetLocale(void* arg_formatter) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterGetLocale.Value, Native.Library, "CFDateFormatterGetLocale"))(arg_formatter);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterGetLocale.Value, Native.Library, "CFDateFormatterGetLocale"), arg_formatter, "CFDateFormatterGetLocale");
     private static class Cache_CFDateFormatterGetDateStyle { internal static nint Value; }
     public static CoreFoundation.CFDateFormatterStyle CFDateFormatterGetDateStyle(void* arg_formatter) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFDateFormatterStyle>) ObjCRuntime.Export(ref Cache_CFDateFormatterGetDateStyle.Value, Native.Library, "CFDateFormatterGetDateStyle"))(arg_formatter);
+        (CoreFoundation.CFDateFormatterStyle)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFDateFormatterGetDateStyle.Value, Native.Library, "CFDateFormatterGetDateStyle"), arg_formatter, "CFDateFormatterGetDateStyle");
     private static class Cache_CFDateFormatterGetTimeStyle { internal static nint Value; }
     public static CoreFoundation.CFDateFormatterStyle CFDateFormatterGetTimeStyle(void* arg_formatter) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFDateFormatterStyle>) ObjCRuntime.Export(ref Cache_CFDateFormatterGetTimeStyle.Value, Native.Library, "CFDateFormatterGetTimeStyle"))(arg_formatter);
+        (CoreFoundation.CFDateFormatterStyle)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFDateFormatterGetTimeStyle.Value, Native.Library, "CFDateFormatterGetTimeStyle"), arg_formatter, "CFDateFormatterGetTimeStyle");
     private static class Cache_CFDateFormatterGetFormat { internal static nint Value; }
     public static void* CFDateFormatterGetFormat(void* arg_formatter) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterGetFormat.Value, Native.Library, "CFDateFormatterGetFormat"))(arg_formatter);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterGetFormat.Value, Native.Library, "CFDateFormatterGetFormat"), arg_formatter, "CFDateFormatterGetFormat");
     private static class Cache_CFDateFormatterSetFormat { internal static nint Value; }
     public static void CFDateFormatterSetFormat(void* arg_formatter, void* arg_formatString) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFDateFormatterSetFormat.Value, Native.Library, "CFDateFormatterSetFormat"))(arg_formatter, arg_formatString);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFDateFormatterSetFormat.Value, Native.Library, "CFDateFormatterSetFormat"), arg_formatter, arg_formatString, "CFDateFormatterSetFormat");
     private static class Cache_CFDateFormatterCreateStringWithDate { internal static nint Value; }
     public static void* CFDateFormatterCreateStringWithDate(void* arg_allocator, void* arg_formatter, void* arg_date) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterCreateStringWithDate.Value, Native.Library, "CFDateFormatterCreateStringWithDate"))(arg_allocator, arg_formatter, arg_date);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterCreateStringWithDate.Value, Native.Library, "CFDateFormatterCreateStringWithDate"), arg_allocator, arg_formatter, arg_date, "CFDateFormatterCreateStringWithDate");
     private static class Cache_CFDateFormatterCreateStringWithAbsoluteTime { internal static nint Value; }
     public static void* CFDateFormatterCreateStringWithAbsoluteTime(void* arg_allocator, void* arg_formatter, double arg_at) =>
-        ((delegate* unmanaged<void*, void*, double, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterCreateStringWithAbsoluteTime.Value, Native.Library, "CFDateFormatterCreateStringWithAbsoluteTime"))(arg_allocator, arg_formatter, arg_at);
+        PommeDispatch.call_ptr_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterCreateStringWithAbsoluteTime.Value, Native.Library, "CFDateFormatterCreateStringWithAbsoluteTime"), arg_allocator, arg_formatter, arg_at, "CFDateFormatterCreateStringWithAbsoluteTime");
     private static class Cache_CFDateFormatterCreateDateFromString { internal static nint Value; }
     public static void* CFDateFormatterCreateDateFromString(void* arg_allocator, void* arg_formatter, void* arg_string, CoreFoundation.CFRange* arg_rangep) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFRange*, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterCreateDateFromString.Value, Native.Library, "CFDateFormatterCreateDateFromString"))(arg_allocator, arg_formatter, arg_string, arg_rangep);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterCreateDateFromString.Value, Native.Library, "CFDateFormatterCreateDateFromString"), arg_allocator, arg_formatter, arg_string, arg_rangep, "CFDateFormatterCreateDateFromString");
     private static class Cache_CFDateFormatterGetAbsoluteTimeFromString { internal static nint Value; }
     public static byte CFDateFormatterGetAbsoluteTimeFromString(void* arg_formatter, void* arg_string, CoreFoundation.CFRange* arg_rangep, double* arg_atp) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange*, double*, byte>) ObjCRuntime.Export(ref Cache_CFDateFormatterGetAbsoluteTimeFromString.Value, Native.Library, "CFDateFormatterGetAbsoluteTimeFromString"))(arg_formatter, arg_string, arg_rangep, arg_atp);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFDateFormatterGetAbsoluteTimeFromString.Value, Native.Library, "CFDateFormatterGetAbsoluteTimeFromString"), arg_formatter, arg_string, arg_rangep, arg_atp, "CFDateFormatterGetAbsoluteTimeFromString");
     private static class Cache_CFDateFormatterSetProperty { internal static nint Value; }
     public static void CFDateFormatterSetProperty(void* arg_formatter, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFDateFormatterSetProperty.Value, Native.Library, "CFDateFormatterSetProperty"))(arg_formatter, arg_key, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFDateFormatterSetProperty.Value, Native.Library, "CFDateFormatterSetProperty"), arg_formatter, arg_key, arg_value, "CFDateFormatterSetProperty");
     private static class Cache_CFDateFormatterCopyProperty { internal static nint Value; }
     public static void* CFDateFormatterCopyProperty(void* arg_formatter, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFDateFormatterCopyProperty.Value, Native.Library, "CFDateFormatterCopyProperty"))(arg_formatter, arg_key);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFDateFormatterCopyProperty.Value, Native.Library, "CFDateFormatterCopyProperty"), arg_formatter, arg_key, "CFDateFormatterCopyProperty");
     private static class Cache_CFBooleanGetTypeID { internal static nint Value; }
     public static ulong CFBooleanGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFBooleanGetTypeID.Value, Native.Library, "CFBooleanGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFBooleanGetTypeID.Value, Native.Library, "CFBooleanGetTypeID"), "CFBooleanGetTypeID");
     private static class Cache_CFBooleanGetValue { internal static nint Value; }
     public static byte CFBooleanGetValue(void* arg_boolean) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFBooleanGetValue.Value, Native.Library, "CFBooleanGetValue"))(arg_boolean);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFBooleanGetValue.Value, Native.Library, "CFBooleanGetValue"), arg_boolean, "CFBooleanGetValue");
     private static class Cache_CFNumberGetTypeID { internal static nint Value; }
     public static ulong CFNumberGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFNumberGetTypeID.Value, Native.Library, "CFNumberGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFNumberGetTypeID.Value, Native.Library, "CFNumberGetTypeID"), "CFNumberGetTypeID");
     private static class Cache_CFNumberCreate { internal static nint Value; }
     public static void* CFNumberCreate(void* arg_allocator, CoreFoundation.CFNumberType arg_theType, void* arg_valuePtr) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFNumberType, void*, void*>) ObjCRuntime.Export(ref Cache_CFNumberCreate.Value, Native.Library, "CFNumberCreate"))(arg_allocator, arg_theType, arg_valuePtr);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNumberCreate.Value, Native.Library, "CFNumberCreate"), arg_allocator, (long)arg_theType, arg_valuePtr, "CFNumberCreate");
     private static class Cache_CFNumberGetType { internal static nint Value; }
     public static CoreFoundation.CFNumberType CFNumberGetType(void* arg_number) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFNumberType>) ObjCRuntime.Export(ref Cache_CFNumberGetType.Value, Native.Library, "CFNumberGetType"))(arg_number);
+        (CoreFoundation.CFNumberType)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFNumberGetType.Value, Native.Library, "CFNumberGetType"), arg_number, "CFNumberGetType");
     private static class Cache_CFNumberGetByteSize { internal static nint Value; }
     public static long CFNumberGetByteSize(void* arg_number) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFNumberGetByteSize.Value, Native.Library, "CFNumberGetByteSize"))(arg_number);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFNumberGetByteSize.Value, Native.Library, "CFNumberGetByteSize"), arg_number, "CFNumberGetByteSize");
     private static class Cache_CFNumberIsFloatType { internal static nint Value; }
     public static byte CFNumberIsFloatType(void* arg_number) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFNumberIsFloatType.Value, Native.Library, "CFNumberIsFloatType"))(arg_number);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFNumberIsFloatType.Value, Native.Library, "CFNumberIsFloatType"), arg_number, "CFNumberIsFloatType");
     private static class Cache_CFNumberGetValue { internal static nint Value; }
     public static byte CFNumberGetValue(void* arg_number, CoreFoundation.CFNumberType arg_theType, void* arg_valuePtr) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFNumberType, void*, byte>) ObjCRuntime.Export(ref Cache_CFNumberGetValue.Value, Native.Library, "CFNumberGetValue"))(arg_number, arg_theType, arg_valuePtr);
+        PommeDispatch.call_ptr_long_ptr_byte(ObjCRuntime.Export(ref Cache_CFNumberGetValue.Value, Native.Library, "CFNumberGetValue"), arg_number, (long)arg_theType, arg_valuePtr, "CFNumberGetValue");
     private static class Cache_CFNumberCompare { internal static nint Value; }
     public static CoreFoundation.CFComparisonResult CFNumberCompare(void* arg_number, void* arg_otherNumber, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFComparisonResult>) ObjCRuntime.Export(ref Cache_CFNumberCompare.Value, Native.Library, "CFNumberCompare"))(arg_number, arg_otherNumber, arg_context);
+        (CoreFoundation.CFComparisonResult)PommeDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFNumberCompare.Value, Native.Library, "CFNumberCompare"), arg_number, arg_otherNumber, arg_context, "CFNumberCompare");
     private static class Cache_CFNumberFormatterGetTypeID { internal static nint Value; }
     public static ulong CFNumberFormatterGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFNumberFormatterGetTypeID.Value, Native.Library, "CFNumberFormatterGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFNumberFormatterGetTypeID.Value, Native.Library, "CFNumberFormatterGetTypeID"), "CFNumberFormatterGetTypeID");
     private static class Cache_CFNumberFormatterCreate { internal static nint Value; }
     public static void* CFNumberFormatterCreate(void* arg_allocator, void* arg_locale, CoreFoundation.CFNumberFormatterStyle arg_style) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFNumberFormatterStyle, void*>) ObjCRuntime.Export(ref Cache_CFNumberFormatterCreate.Value, Native.Library, "CFNumberFormatterCreate"))(arg_allocator, arg_locale, arg_style);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFNumberFormatterCreate.Value, Native.Library, "CFNumberFormatterCreate"), arg_allocator, arg_locale, (long)arg_style, "CFNumberFormatterCreate");
     private static class Cache_CFNumberFormatterGetLocale { internal static nint Value; }
     public static void* CFNumberFormatterGetLocale(void* arg_formatter) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFNumberFormatterGetLocale.Value, Native.Library, "CFNumberFormatterGetLocale"))(arg_formatter);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNumberFormatterGetLocale.Value, Native.Library, "CFNumberFormatterGetLocale"), arg_formatter, "CFNumberFormatterGetLocale");
     private static class Cache_CFNumberFormatterGetStyle { internal static nint Value; }
     public static CoreFoundation.CFNumberFormatterStyle CFNumberFormatterGetStyle(void* arg_formatter) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFNumberFormatterStyle>) ObjCRuntime.Export(ref Cache_CFNumberFormatterGetStyle.Value, Native.Library, "CFNumberFormatterGetStyle"))(arg_formatter);
+        (CoreFoundation.CFNumberFormatterStyle)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFNumberFormatterGetStyle.Value, Native.Library, "CFNumberFormatterGetStyle"), arg_formatter, "CFNumberFormatterGetStyle");
     private static class Cache_CFNumberFormatterGetFormat { internal static nint Value; }
     public static void* CFNumberFormatterGetFormat(void* arg_formatter) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFNumberFormatterGetFormat.Value, Native.Library, "CFNumberFormatterGetFormat"))(arg_formatter);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNumberFormatterGetFormat.Value, Native.Library, "CFNumberFormatterGetFormat"), arg_formatter, "CFNumberFormatterGetFormat");
     private static class Cache_CFNumberFormatterSetFormat { internal static nint Value; }
     public static void CFNumberFormatterSetFormat(void* arg_formatter, void* arg_formatString) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNumberFormatterSetFormat.Value, Native.Library, "CFNumberFormatterSetFormat"))(arg_formatter, arg_formatString);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNumberFormatterSetFormat.Value, Native.Library, "CFNumberFormatterSetFormat"), arg_formatter, arg_formatString, "CFNumberFormatterSetFormat");
     private static class Cache_CFNumberFormatterCreateStringWithNumber { internal static nint Value; }
     public static void* CFNumberFormatterCreateStringWithNumber(void* arg_allocator, void* arg_formatter, void* arg_number) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFNumberFormatterCreateStringWithNumber.Value, Native.Library, "CFNumberFormatterCreateStringWithNumber"))(arg_allocator, arg_formatter, arg_number);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNumberFormatterCreateStringWithNumber.Value, Native.Library, "CFNumberFormatterCreateStringWithNumber"), arg_allocator, arg_formatter, arg_number, "CFNumberFormatterCreateStringWithNumber");
     private static class Cache_CFNumberFormatterCreateStringWithValue { internal static nint Value; }
     public static void* CFNumberFormatterCreateStringWithValue(void* arg_allocator, void* arg_formatter, CoreFoundation.CFNumberType arg_numberType, void* arg_valuePtr) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFNumberType, void*, void*>) ObjCRuntime.Export(ref Cache_CFNumberFormatterCreateStringWithValue.Value, Native.Library, "CFNumberFormatterCreateStringWithValue"))(arg_allocator, arg_formatter, arg_numberType, arg_valuePtr);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNumberFormatterCreateStringWithValue.Value, Native.Library, "CFNumberFormatterCreateStringWithValue"), arg_allocator, arg_formatter, (long)arg_numberType, arg_valuePtr, "CFNumberFormatterCreateStringWithValue");
     private static class Cache_CFNumberFormatterCreateNumberFromString { internal static nint Value; }
     public static void* CFNumberFormatterCreateNumberFromString(void* arg_allocator, void* arg_formatter, void* arg_string, CoreFoundation.CFRange* arg_rangep, ulong arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFRange*, ulong, void*>) ObjCRuntime.Export(ref Cache_CFNumberFormatterCreateNumberFromString.Value, Native.Library, "CFNumberFormatterCreateNumberFromString"))(arg_allocator, arg_formatter, arg_string, arg_rangep, arg_options);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_CFNumberFormatterCreateNumberFromString.Value, Native.Library, "CFNumberFormatterCreateNumberFromString"), arg_allocator, arg_formatter, arg_string, arg_rangep, arg_options, "CFNumberFormatterCreateNumberFromString");
     private static class Cache_CFNumberFormatterGetValueFromString { internal static nint Value; }
     public static byte CFNumberFormatterGetValueFromString(void* arg_formatter, void* arg_string, CoreFoundation.CFRange* arg_rangep, CoreFoundation.CFNumberType arg_numberType, void* arg_valuePtr) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange*, CoreFoundation.CFNumberType, void*, byte>) ObjCRuntime.Export(ref Cache_CFNumberFormatterGetValueFromString.Value, Native.Library, "CFNumberFormatterGetValueFromString"))(arg_formatter, arg_string, arg_rangep, arg_numberType, arg_valuePtr);
+        PommeDispatch.call_ptr_ptr_ptr_long_ptr_byte(ObjCRuntime.Export(ref Cache_CFNumberFormatterGetValueFromString.Value, Native.Library, "CFNumberFormatterGetValueFromString"), arg_formatter, arg_string, arg_rangep, (long)arg_numberType, arg_valuePtr, "CFNumberFormatterGetValueFromString");
     private static class Cache_CFNumberFormatterSetProperty { internal static nint Value; }
     public static void CFNumberFormatterSetProperty(void* arg_formatter, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNumberFormatterSetProperty.Value, Native.Library, "CFNumberFormatterSetProperty"))(arg_formatter, arg_key, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNumberFormatterSetProperty.Value, Native.Library, "CFNumberFormatterSetProperty"), arg_formatter, arg_key, arg_value, "CFNumberFormatterSetProperty");
     private static class Cache_CFNumberFormatterCopyProperty { internal static nint Value; }
     public static void* CFNumberFormatterCopyProperty(void* arg_formatter, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFNumberFormatterCopyProperty.Value, Native.Library, "CFNumberFormatterCopyProperty"))(arg_formatter, arg_key);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNumberFormatterCopyProperty.Value, Native.Library, "CFNumberFormatterCopyProperty"), arg_formatter, arg_key, "CFNumberFormatterCopyProperty");
     private static class Cache_CFNumberFormatterGetDecimalInfoForCurrencyCode { internal static nint Value; }
     public static byte CFNumberFormatterGetDecimalInfoForCurrencyCode(void* arg_currencyCode, int* arg_defaultFractionDigits, double* arg_roundingIncrement) =>
-        ((delegate* unmanaged<void*, int*, double*, byte>) ObjCRuntime.Export(ref Cache_CFNumberFormatterGetDecimalInfoForCurrencyCode.Value, Native.Library, "CFNumberFormatterGetDecimalInfoForCurrencyCode"))(arg_currencyCode, arg_defaultFractionDigits, arg_roundingIncrement);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFNumberFormatterGetDecimalInfoForCurrencyCode.Value, Native.Library, "CFNumberFormatterGetDecimalInfoForCurrencyCode"), arg_currencyCode, arg_defaultFractionDigits, arg_roundingIncrement, "CFNumberFormatterGetDecimalInfoForCurrencyCode");
     private static class Cache_CFPreferencesCopyAppValue { internal static nint Value; }
     public static void* CFPreferencesCopyAppValue(void* arg_key, void* arg_applicationID) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPreferencesCopyAppValue.Value, Native.Library, "CFPreferencesCopyAppValue"))(arg_key, arg_applicationID);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPreferencesCopyAppValue.Value, Native.Library, "CFPreferencesCopyAppValue"), arg_key, arg_applicationID, "CFPreferencesCopyAppValue");
     private static class Cache_CFPreferencesGetAppBooleanValue { internal static nint Value; }
     public static byte CFPreferencesGetAppBooleanValue(void* arg_key, void* arg_applicationID, byte* arg_keyExistsAndHasValidFormat) =>
-        ((delegate* unmanaged<void*, void*, byte*, byte>) ObjCRuntime.Export(ref Cache_CFPreferencesGetAppBooleanValue.Value, Native.Library, "CFPreferencesGetAppBooleanValue"))(arg_key, arg_applicationID, arg_keyExistsAndHasValidFormat);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFPreferencesGetAppBooleanValue.Value, Native.Library, "CFPreferencesGetAppBooleanValue"), arg_key, arg_applicationID, arg_keyExistsAndHasValidFormat, "CFPreferencesGetAppBooleanValue");
     private static class Cache_CFPreferencesGetAppIntegerValue { internal static nint Value; }
     public static long CFPreferencesGetAppIntegerValue(void* arg_key, void* arg_applicationID, byte* arg_keyExistsAndHasValidFormat) =>
-        ((delegate* unmanaged<void*, void*, byte*, long>) ObjCRuntime.Export(ref Cache_CFPreferencesGetAppIntegerValue.Value, Native.Library, "CFPreferencesGetAppIntegerValue"))(arg_key, arg_applicationID, arg_keyExistsAndHasValidFormat);
+        PommeDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFPreferencesGetAppIntegerValue.Value, Native.Library, "CFPreferencesGetAppIntegerValue"), arg_key, arg_applicationID, arg_keyExistsAndHasValidFormat, "CFPreferencesGetAppIntegerValue");
     private static class Cache_CFPreferencesSetAppValue { internal static nint Value; }
     public static void CFPreferencesSetAppValue(void* arg_key, void* arg_value, void* arg_applicationID) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFPreferencesSetAppValue.Value, Native.Library, "CFPreferencesSetAppValue"))(arg_key, arg_value, arg_applicationID);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFPreferencesSetAppValue.Value, Native.Library, "CFPreferencesSetAppValue"), arg_key, arg_value, arg_applicationID, "CFPreferencesSetAppValue");
     private static class Cache_CFPreferencesAddSuitePreferencesToApp { internal static nint Value; }
     public static void CFPreferencesAddSuitePreferencesToApp(void* arg_applicationID, void* arg_suiteID) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFPreferencesAddSuitePreferencesToApp.Value, Native.Library, "CFPreferencesAddSuitePreferencesToApp"))(arg_applicationID, arg_suiteID);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFPreferencesAddSuitePreferencesToApp.Value, Native.Library, "CFPreferencesAddSuitePreferencesToApp"), arg_applicationID, arg_suiteID, "CFPreferencesAddSuitePreferencesToApp");
     private static class Cache_CFPreferencesRemoveSuitePreferencesFromApp { internal static nint Value; }
     public static void CFPreferencesRemoveSuitePreferencesFromApp(void* arg_applicationID, void* arg_suiteID) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFPreferencesRemoveSuitePreferencesFromApp.Value, Native.Library, "CFPreferencesRemoveSuitePreferencesFromApp"))(arg_applicationID, arg_suiteID);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFPreferencesRemoveSuitePreferencesFromApp.Value, Native.Library, "CFPreferencesRemoveSuitePreferencesFromApp"), arg_applicationID, arg_suiteID, "CFPreferencesRemoveSuitePreferencesFromApp");
     private static class Cache_CFPreferencesAppSynchronize { internal static nint Value; }
     public static byte CFPreferencesAppSynchronize(void* arg_applicationID) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFPreferencesAppSynchronize.Value, Native.Library, "CFPreferencesAppSynchronize"))(arg_applicationID);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFPreferencesAppSynchronize.Value, Native.Library, "CFPreferencesAppSynchronize"), arg_applicationID, "CFPreferencesAppSynchronize");
     private static class Cache_CFPreferencesCopyValue { internal static nint Value; }
     public static void* CFPreferencesCopyValue(void* arg_key, void* arg_applicationID, void* arg_userName, void* arg_hostName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPreferencesCopyValue.Value, Native.Library, "CFPreferencesCopyValue"))(arg_key, arg_applicationID, arg_userName, arg_hostName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPreferencesCopyValue.Value, Native.Library, "CFPreferencesCopyValue"), arg_key, arg_applicationID, arg_userName, arg_hostName, "CFPreferencesCopyValue");
     private static class Cache_CFPreferencesCopyMultiple { internal static nint Value; }
     public static void* CFPreferencesCopyMultiple(void* arg_keysToFetch, void* arg_applicationID, void* arg_userName, void* arg_hostName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPreferencesCopyMultiple.Value, Native.Library, "CFPreferencesCopyMultiple"))(arg_keysToFetch, arg_applicationID, arg_userName, arg_hostName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPreferencesCopyMultiple.Value, Native.Library, "CFPreferencesCopyMultiple"), arg_keysToFetch, arg_applicationID, arg_userName, arg_hostName, "CFPreferencesCopyMultiple");
     private static class Cache_CFPreferencesSetValue { internal static nint Value; }
     public static void CFPreferencesSetValue(void* arg_key, void* arg_value, void* arg_applicationID, void* arg_userName, void* arg_hostName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFPreferencesSetValue.Value, Native.Library, "CFPreferencesSetValue"))(arg_key, arg_value, arg_applicationID, arg_userName, arg_hostName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFPreferencesSetValue.Value, Native.Library, "CFPreferencesSetValue"), arg_key, arg_value, arg_applicationID, arg_userName, arg_hostName, "CFPreferencesSetValue");
     private static class Cache_CFPreferencesSetMultiple { internal static nint Value; }
     public static void CFPreferencesSetMultiple(void* arg_keysToSet, void* arg_keysToRemove, void* arg_applicationID, void* arg_userName, void* arg_hostName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFPreferencesSetMultiple.Value, Native.Library, "CFPreferencesSetMultiple"))(arg_keysToSet, arg_keysToRemove, arg_applicationID, arg_userName, arg_hostName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFPreferencesSetMultiple.Value, Native.Library, "CFPreferencesSetMultiple"), arg_keysToSet, arg_keysToRemove, arg_applicationID, arg_userName, arg_hostName, "CFPreferencesSetMultiple");
     private static class Cache_CFPreferencesSynchronize { internal static nint Value; }
     public static byte CFPreferencesSynchronize(void* arg_applicationID, void* arg_userName, void* arg_hostName) =>
-        ((delegate* unmanaged<void*, void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFPreferencesSynchronize.Value, Native.Library, "CFPreferencesSynchronize"))(arg_applicationID, arg_userName, arg_hostName);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFPreferencesSynchronize.Value, Native.Library, "CFPreferencesSynchronize"), arg_applicationID, arg_userName, arg_hostName, "CFPreferencesSynchronize");
     private static class Cache_CFPreferencesCopyApplicationList { internal static nint Value; }
     public static void* CFPreferencesCopyApplicationList(void* arg_userName, void* arg_hostName) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPreferencesCopyApplicationList.Value, Native.Library, "CFPreferencesCopyApplicationList"))(arg_userName, arg_hostName);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPreferencesCopyApplicationList.Value, Native.Library, "CFPreferencesCopyApplicationList"), arg_userName, arg_hostName, "CFPreferencesCopyApplicationList");
     private static class Cache_CFPreferencesCopyKeyList { internal static nint Value; }
     public static void* CFPreferencesCopyKeyList(void* arg_applicationID, void* arg_userName, void* arg_hostName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPreferencesCopyKeyList.Value, Native.Library, "CFPreferencesCopyKeyList"))(arg_applicationID, arg_userName, arg_hostName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPreferencesCopyKeyList.Value, Native.Library, "CFPreferencesCopyKeyList"), arg_applicationID, arg_userName, arg_hostName, "CFPreferencesCopyKeyList");
     private static class Cache_CFPreferencesAppValueIsForced { internal static nint Value; }
     public static byte CFPreferencesAppValueIsForced(void* arg_key, void* arg_applicationID) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFPreferencesAppValueIsForced.Value, Native.Library, "CFPreferencesAppValueIsForced"))(arg_key, arg_applicationID);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFPreferencesAppValueIsForced.Value, Native.Library, "CFPreferencesAppValueIsForced"), arg_key, arg_applicationID, "CFPreferencesAppValueIsForced");
     private static class Cache_CFURLGetTypeID { internal static nint Value; }
     public static ulong CFURLGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFURLGetTypeID.Value, Native.Library, "CFURLGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFURLGetTypeID.Value, Native.Library, "CFURLGetTypeID"), "CFURLGetTypeID");
     private static class Cache_CFURLCreateWithBytes { internal static nint Value; }
     public static void* CFURLCreateWithBytes(void* arg_allocator, byte* arg_URLBytes, long arg_length, uint arg_encoding, void* arg_baseURL) =>
-        ((delegate* unmanaged<void*, byte*, long, uint, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateWithBytes.Value, Native.Library, "CFURLCreateWithBytes"))(arg_allocator, arg_URLBytes, arg_length, arg_encoding, arg_baseURL);
+        PommeDispatch.call_ptr_ptr_long_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateWithBytes.Value, Native.Library, "CFURLCreateWithBytes"), arg_allocator, arg_URLBytes, arg_length, arg_encoding, arg_baseURL, "CFURLCreateWithBytes");
     private static class Cache_CFURLCreateData { internal static nint Value; }
     public static void* CFURLCreateData(void* arg_allocator, void* arg_url, uint arg_encoding, byte arg_escapeWhitespace) =>
-        ((delegate* unmanaged<void*, void*, uint, byte, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateData.Value, Native.Library, "CFURLCreateData"))(arg_allocator, arg_url, arg_encoding, arg_escapeWhitespace);
+        PommeDispatch.call_ptr_ptr_uint_byte_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateData.Value, Native.Library, "CFURLCreateData"), arg_allocator, arg_url, arg_encoding, arg_escapeWhitespace, "CFURLCreateData");
     private static class Cache_CFURLCreateWithString { internal static nint Value; }
     public static void* CFURLCreateWithString(void* arg_allocator, void* arg_URLString, void* arg_baseURL) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateWithString.Value, Native.Library, "CFURLCreateWithString"))(arg_allocator, arg_URLString, arg_baseURL);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateWithString.Value, Native.Library, "CFURLCreateWithString"), arg_allocator, arg_URLString, arg_baseURL, "CFURLCreateWithString");
     private static class Cache_CFURLCreateAbsoluteURLWithBytes { internal static nint Value; }
     public static void* CFURLCreateAbsoluteURLWithBytes(void* arg_alloc, byte* arg_relativeURLBytes, long arg_length, uint arg_encoding, void* arg_baseURL, byte arg_useCompatibilityMode) =>
-        ((delegate* unmanaged<void*, byte*, long, uint, void*, byte, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateAbsoluteURLWithBytes.Value, Native.Library, "CFURLCreateAbsoluteURLWithBytes"))(arg_alloc, arg_relativeURLBytes, arg_length, arg_encoding, arg_baseURL, arg_useCompatibilityMode);
+        PommeDispatch.call_ptr_ptr_long_uint_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateAbsoluteURLWithBytes.Value, Native.Library, "CFURLCreateAbsoluteURLWithBytes"), arg_alloc, arg_relativeURLBytes, arg_length, arg_encoding, arg_baseURL, arg_useCompatibilityMode, "CFURLCreateAbsoluteURLWithBytes");
     private static class Cache_CFURLCreateWithFileSystemPath { internal static nint Value; }
     public static void* CFURLCreateWithFileSystemPath(void* arg_allocator, void* arg_filePath, CoreFoundation.CFURLPathStyle arg_pathStyle, byte arg_isDirectory) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFURLPathStyle, byte, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateWithFileSystemPath.Value, Native.Library, "CFURLCreateWithFileSystemPath"))(arg_allocator, arg_filePath, arg_pathStyle, arg_isDirectory);
+        PommeDispatch.call_ptr_ptr_long_byte_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateWithFileSystemPath.Value, Native.Library, "CFURLCreateWithFileSystemPath"), arg_allocator, arg_filePath, (long)arg_pathStyle, arg_isDirectory, "CFURLCreateWithFileSystemPath");
     private static class Cache_CFURLCreateFromFileSystemRepresentation { internal static nint Value; }
     public static void* CFURLCreateFromFileSystemRepresentation(void* arg_allocator, byte* arg_buffer, long arg_bufLen, byte arg_isDirectory) =>
-        ((delegate* unmanaged<void*, byte*, long, byte, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateFromFileSystemRepresentation.Value, Native.Library, "CFURLCreateFromFileSystemRepresentation"))(arg_allocator, arg_buffer, arg_bufLen, arg_isDirectory);
+        PommeDispatch.call_ptr_ptr_long_byte_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateFromFileSystemRepresentation.Value, Native.Library, "CFURLCreateFromFileSystemRepresentation"), arg_allocator, arg_buffer, arg_bufLen, arg_isDirectory, "CFURLCreateFromFileSystemRepresentation");
     private static class Cache_CFURLCreateWithFileSystemPathRelativeToBase { internal static nint Value; }
     public static void* CFURLCreateWithFileSystemPathRelativeToBase(void* arg_allocator, void* arg_filePath, CoreFoundation.CFURLPathStyle arg_pathStyle, byte arg_isDirectory, void* arg_baseURL) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFURLPathStyle, byte, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateWithFileSystemPathRelativeToBase.Value, Native.Library, "CFURLCreateWithFileSystemPathRelativeToBase"))(arg_allocator, arg_filePath, arg_pathStyle, arg_isDirectory, arg_baseURL);
+        PommeDispatch.call_ptr_ptr_long_byte_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateWithFileSystemPathRelativeToBase.Value, Native.Library, "CFURLCreateWithFileSystemPathRelativeToBase"), arg_allocator, arg_filePath, (long)arg_pathStyle, arg_isDirectory, arg_baseURL, "CFURLCreateWithFileSystemPathRelativeToBase");
     private static class Cache_CFURLCreateFromFileSystemRepresentationRelativeToBase { internal static nint Value; }
     public static void* CFURLCreateFromFileSystemRepresentationRelativeToBase(void* arg_allocator, byte* arg_buffer, long arg_bufLen, byte arg_isDirectory, void* arg_baseURL) =>
-        ((delegate* unmanaged<void*, byte*, long, byte, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateFromFileSystemRepresentationRelativeToBase.Value, Native.Library, "CFURLCreateFromFileSystemRepresentationRelativeToBase"))(arg_allocator, arg_buffer, arg_bufLen, arg_isDirectory, arg_baseURL);
+        PommeDispatch.call_ptr_ptr_long_byte_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateFromFileSystemRepresentationRelativeToBase.Value, Native.Library, "CFURLCreateFromFileSystemRepresentationRelativeToBase"), arg_allocator, arg_buffer, arg_bufLen, arg_isDirectory, arg_baseURL, "CFURLCreateFromFileSystemRepresentationRelativeToBase");
     private static class Cache_CFURLGetFileSystemRepresentation { internal static nint Value; }
     public static byte CFURLGetFileSystemRepresentation(void* arg_url, byte arg_resolveAgainstBase, byte* arg_buffer, long arg_maxBufLen) =>
-        ((delegate* unmanaged<void*, byte, byte*, long, byte>) ObjCRuntime.Export(ref Cache_CFURLGetFileSystemRepresentation.Value, Native.Library, "CFURLGetFileSystemRepresentation"))(arg_url, arg_resolveAgainstBase, arg_buffer, arg_maxBufLen);
+        PommeDispatch.call_ptr_byte_ptr_long_byte(ObjCRuntime.Export(ref Cache_CFURLGetFileSystemRepresentation.Value, Native.Library, "CFURLGetFileSystemRepresentation"), arg_url, arg_resolveAgainstBase, arg_buffer, arg_maxBufLen, "CFURLGetFileSystemRepresentation");
     private static class Cache_CFURLCopyAbsoluteURL { internal static nint Value; }
     public static void* CFURLCopyAbsoluteURL(void* arg_relativeURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyAbsoluteURL.Value, Native.Library, "CFURLCopyAbsoluteURL"))(arg_relativeURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyAbsoluteURL.Value, Native.Library, "CFURLCopyAbsoluteURL"), arg_relativeURL, "CFURLCopyAbsoluteURL");
     private static class Cache_CFURLGetString { internal static nint Value; }
     public static void* CFURLGetString(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLGetString.Value, Native.Library, "CFURLGetString"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLGetString.Value, Native.Library, "CFURLGetString"), arg_anURL, "CFURLGetString");
     private static class Cache_CFURLGetBaseURL { internal static nint Value; }
     public static void* CFURLGetBaseURL(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLGetBaseURL.Value, Native.Library, "CFURLGetBaseURL"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLGetBaseURL.Value, Native.Library, "CFURLGetBaseURL"), arg_anURL, "CFURLGetBaseURL");
     private static class Cache_CFURLCanBeDecomposed { internal static nint Value; }
     public static byte CFURLCanBeDecomposed(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFURLCanBeDecomposed.Value, Native.Library, "CFURLCanBeDecomposed"))(arg_anURL);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLCanBeDecomposed.Value, Native.Library, "CFURLCanBeDecomposed"), arg_anURL, "CFURLCanBeDecomposed");
     private static class Cache_CFURLCopyScheme { internal static nint Value; }
     public static void* CFURLCopyScheme(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyScheme.Value, Native.Library, "CFURLCopyScheme"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyScheme.Value, Native.Library, "CFURLCopyScheme"), arg_anURL, "CFURLCopyScheme");
     private static class Cache_CFURLCopyNetLocation { internal static nint Value; }
     public static void* CFURLCopyNetLocation(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyNetLocation.Value, Native.Library, "CFURLCopyNetLocation"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyNetLocation.Value, Native.Library, "CFURLCopyNetLocation"), arg_anURL, "CFURLCopyNetLocation");
     private static class Cache_CFURLCopyPath { internal static nint Value; }
     public static void* CFURLCopyPath(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyPath.Value, Native.Library, "CFURLCopyPath"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyPath.Value, Native.Library, "CFURLCopyPath"), arg_anURL, "CFURLCopyPath");
     private static class Cache_CFURLCopyStrictPath { internal static nint Value; }
     public static void* CFURLCopyStrictPath(void* arg_anURL, byte* arg_isAbsolute) =>
-        ((delegate* unmanaged<void*, byte*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyStrictPath.Value, Native.Library, "CFURLCopyStrictPath"))(arg_anURL, arg_isAbsolute);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyStrictPath.Value, Native.Library, "CFURLCopyStrictPath"), arg_anURL, arg_isAbsolute, "CFURLCopyStrictPath");
     private static class Cache_CFURLCopyFileSystemPath { internal static nint Value; }
     public static void* CFURLCopyFileSystemPath(void* arg_anURL, CoreFoundation.CFURLPathStyle arg_pathStyle) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFURLPathStyle, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyFileSystemPath.Value, Native.Library, "CFURLCopyFileSystemPath"))(arg_anURL, arg_pathStyle);
+        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyFileSystemPath.Value, Native.Library, "CFURLCopyFileSystemPath"), arg_anURL, (long)arg_pathStyle, "CFURLCopyFileSystemPath");
     private static class Cache_CFURLHasDirectoryPath { internal static nint Value; }
     public static byte CFURLHasDirectoryPath(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFURLHasDirectoryPath.Value, Native.Library, "CFURLHasDirectoryPath"))(arg_anURL);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLHasDirectoryPath.Value, Native.Library, "CFURLHasDirectoryPath"), arg_anURL, "CFURLHasDirectoryPath");
     private static class Cache_CFURLCopyResourceSpecifier { internal static nint Value; }
     public static void* CFURLCopyResourceSpecifier(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyResourceSpecifier.Value, Native.Library, "CFURLCopyResourceSpecifier"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyResourceSpecifier.Value, Native.Library, "CFURLCopyResourceSpecifier"), arg_anURL, "CFURLCopyResourceSpecifier");
     private static class Cache_CFURLCopyHostName { internal static nint Value; }
     public static void* CFURLCopyHostName(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyHostName.Value, Native.Library, "CFURLCopyHostName"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyHostName.Value, Native.Library, "CFURLCopyHostName"), arg_anURL, "CFURLCopyHostName");
     private static class Cache_CFURLGetPortNumber { internal static nint Value; }
     public static int CFURLGetPortNumber(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CFURLGetPortNumber.Value, Native.Library, "CFURLGetPortNumber"))(arg_anURL);
+        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CFURLGetPortNumber.Value, Native.Library, "CFURLGetPortNumber"), arg_anURL, "CFURLGetPortNumber");
     private static class Cache_CFURLCopyUserName { internal static nint Value; }
     public static void* CFURLCopyUserName(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyUserName.Value, Native.Library, "CFURLCopyUserName"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyUserName.Value, Native.Library, "CFURLCopyUserName"), arg_anURL, "CFURLCopyUserName");
     private static class Cache_CFURLCopyPassword { internal static nint Value; }
     public static void* CFURLCopyPassword(void* arg_anURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyPassword.Value, Native.Library, "CFURLCopyPassword"))(arg_anURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyPassword.Value, Native.Library, "CFURLCopyPassword"), arg_anURL, "CFURLCopyPassword");
     private static class Cache_CFURLCopyParameterString { internal static nint Value; }
     public static void* CFURLCopyParameterString(void* arg_anURL, void* arg_charactersToLeaveEscaped) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyParameterString.Value, Native.Library, "CFURLCopyParameterString"))(arg_anURL, arg_charactersToLeaveEscaped);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyParameterString.Value, Native.Library, "CFURLCopyParameterString"), arg_anURL, arg_charactersToLeaveEscaped, "CFURLCopyParameterString");
     private static class Cache_CFURLCopyQueryString { internal static nint Value; }
     public static void* CFURLCopyQueryString(void* arg_anURL, void* arg_charactersToLeaveEscaped) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyQueryString.Value, Native.Library, "CFURLCopyQueryString"))(arg_anURL, arg_charactersToLeaveEscaped);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyQueryString.Value, Native.Library, "CFURLCopyQueryString"), arg_anURL, arg_charactersToLeaveEscaped, "CFURLCopyQueryString");
     private static class Cache_CFURLCopyFragment { internal static nint Value; }
     public static void* CFURLCopyFragment(void* arg_anURL, void* arg_charactersToLeaveEscaped) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyFragment.Value, Native.Library, "CFURLCopyFragment"))(arg_anURL, arg_charactersToLeaveEscaped);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyFragment.Value, Native.Library, "CFURLCopyFragment"), arg_anURL, arg_charactersToLeaveEscaped, "CFURLCopyFragment");
     private static class Cache_CFURLCopyLastPathComponent { internal static nint Value; }
     public static void* CFURLCopyLastPathComponent(void* arg_url) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyLastPathComponent.Value, Native.Library, "CFURLCopyLastPathComponent"))(arg_url);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyLastPathComponent.Value, Native.Library, "CFURLCopyLastPathComponent"), arg_url, "CFURLCopyLastPathComponent");
     private static class Cache_CFURLCopyPathExtension { internal static nint Value; }
     public static void* CFURLCopyPathExtension(void* arg_url) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyPathExtension.Value, Native.Library, "CFURLCopyPathExtension"))(arg_url);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyPathExtension.Value, Native.Library, "CFURLCopyPathExtension"), arg_url, "CFURLCopyPathExtension");
     private static class Cache_CFURLCreateCopyAppendingPathComponent { internal static nint Value; }
     public static void* CFURLCreateCopyAppendingPathComponent(void* arg_allocator, void* arg_url, void* arg_pathComponent, byte arg_isDirectory) =>
-        ((delegate* unmanaged<void*, void*, void*, byte, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateCopyAppendingPathComponent.Value, Native.Library, "CFURLCreateCopyAppendingPathComponent"))(arg_allocator, arg_url, arg_pathComponent, arg_isDirectory);
+        PommeDispatch.call_ptr_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateCopyAppendingPathComponent.Value, Native.Library, "CFURLCreateCopyAppendingPathComponent"), arg_allocator, arg_url, arg_pathComponent, arg_isDirectory, "CFURLCreateCopyAppendingPathComponent");
     private static class Cache_CFURLCreateCopyDeletingLastPathComponent { internal static nint Value; }
     public static void* CFURLCreateCopyDeletingLastPathComponent(void* arg_allocator, void* arg_url) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateCopyDeletingLastPathComponent.Value, Native.Library, "CFURLCreateCopyDeletingLastPathComponent"))(arg_allocator, arg_url);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateCopyDeletingLastPathComponent.Value, Native.Library, "CFURLCreateCopyDeletingLastPathComponent"), arg_allocator, arg_url, "CFURLCreateCopyDeletingLastPathComponent");
     private static class Cache_CFURLCreateCopyAppendingPathExtension { internal static nint Value; }
     public static void* CFURLCreateCopyAppendingPathExtension(void* arg_allocator, void* arg_url, void* arg_extension) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateCopyAppendingPathExtension.Value, Native.Library, "CFURLCreateCopyAppendingPathExtension"))(arg_allocator, arg_url, arg_extension);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateCopyAppendingPathExtension.Value, Native.Library, "CFURLCreateCopyAppendingPathExtension"), arg_allocator, arg_url, arg_extension, "CFURLCreateCopyAppendingPathExtension");
     private static class Cache_CFURLCreateCopyDeletingPathExtension { internal static nint Value; }
     public static void* CFURLCreateCopyDeletingPathExtension(void* arg_allocator, void* arg_url) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateCopyDeletingPathExtension.Value, Native.Library, "CFURLCreateCopyDeletingPathExtension"))(arg_allocator, arg_url);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateCopyDeletingPathExtension.Value, Native.Library, "CFURLCreateCopyDeletingPathExtension"), arg_allocator, arg_url, "CFURLCreateCopyDeletingPathExtension");
     private static class Cache_CFURLGetBytes { internal static nint Value; }
     public static long CFURLGetBytes(void* arg_url, byte* arg_buffer, long arg_bufferLength) =>
-        ((delegate* unmanaged<void*, byte*, long, long>) ObjCRuntime.Export(ref Cache_CFURLGetBytes.Value, Native.Library, "CFURLGetBytes"))(arg_url, arg_buffer, arg_bufferLength);
+        PommeDispatch.call_ptr_ptr_long_long(ObjCRuntime.Export(ref Cache_CFURLGetBytes.Value, Native.Library, "CFURLGetBytes"), arg_url, arg_buffer, arg_bufferLength, "CFURLGetBytes");
     private static class Cache_CFURLGetByteRangeForComponent { internal static nint Value; }
     public static CoreFoundation.CFRange CFURLGetByteRangeForComponent(void* arg_url, CoreFoundation.CFURLComponentType arg_component, CoreFoundation.CFRange* arg_rangeIncludingSeparators) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFURLComponentType, CoreFoundation.CFRange*, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CFURLGetByteRangeForComponent.Value, Native.Library, "CFURLGetByteRangeForComponent"))(arg_url, arg_component, arg_rangeIncludingSeparators);
+        PommeDispatch.call_ptr_long_ptr_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CFURLGetByteRangeForComponent.Value, Native.Library, "CFURLGetByteRangeForComponent"), arg_url, (long)arg_component, arg_rangeIncludingSeparators, "CFURLGetByteRangeForComponent");
     private static class Cache_CFURLCreateStringByReplacingPercentEscapes { internal static nint Value; }
     public static void* CFURLCreateStringByReplacingPercentEscapes(void* arg_allocator, void* arg_originalString, void* arg_charactersToLeaveEscaped) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateStringByReplacingPercentEscapes.Value, Native.Library, "CFURLCreateStringByReplacingPercentEscapes"))(arg_allocator, arg_originalString, arg_charactersToLeaveEscaped);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateStringByReplacingPercentEscapes.Value, Native.Library, "CFURLCreateStringByReplacingPercentEscapes"), arg_allocator, arg_originalString, arg_charactersToLeaveEscaped, "CFURLCreateStringByReplacingPercentEscapes");
     private static class Cache_CFURLCreateStringByReplacingPercentEscapesUsingEncoding { internal static nint Value; }
     public static void* CFURLCreateStringByReplacingPercentEscapesUsingEncoding(void* arg_allocator, void* arg_origString, void* arg_charsToLeaveEscaped, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, void*, void*, uint, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateStringByReplacingPercentEscapesUsingEncoding.Value, Native.Library, "CFURLCreateStringByReplacingPercentEscapesUsingEncoding"))(arg_allocator, arg_origString, arg_charsToLeaveEscaped, arg_encoding);
+        PommeDispatch.call_ptr_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateStringByReplacingPercentEscapesUsingEncoding.Value, Native.Library, "CFURLCreateStringByReplacingPercentEscapesUsingEncoding"), arg_allocator, arg_origString, arg_charsToLeaveEscaped, arg_encoding, "CFURLCreateStringByReplacingPercentEscapesUsingEncoding");
     private static class Cache_CFURLCreateStringByAddingPercentEscapes { internal static nint Value; }
     public static void* CFURLCreateStringByAddingPercentEscapes(void* arg_allocator, void* arg_originalString, void* arg_charactersToLeaveUnescaped, void* arg_legalURLCharactersToBeEscaped, uint arg_encoding) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, uint, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateStringByAddingPercentEscapes.Value, Native.Library, "CFURLCreateStringByAddingPercentEscapes"))(arg_allocator, arg_originalString, arg_charactersToLeaveUnescaped, arg_legalURLCharactersToBeEscaped, arg_encoding);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateStringByAddingPercentEscapes.Value, Native.Library, "CFURLCreateStringByAddingPercentEscapes"), arg_allocator, arg_originalString, arg_charactersToLeaveUnescaped, arg_legalURLCharactersToBeEscaped, arg_encoding, "CFURLCreateStringByAddingPercentEscapes");
     private static class Cache_CFURLIsFileReferenceURL { internal static nint Value; }
     public static byte CFURLIsFileReferenceURL(void* arg_url) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFURLIsFileReferenceURL.Value, Native.Library, "CFURLIsFileReferenceURL"))(arg_url);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLIsFileReferenceURL.Value, Native.Library, "CFURLIsFileReferenceURL"), arg_url, "CFURLIsFileReferenceURL");
     private static class Cache_CFURLCreateFileReferenceURL { internal static nint Value; }
     public static void* CFURLCreateFileReferenceURL(void* arg_allocator, void* arg_url, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateFileReferenceURL.Value, Native.Library, "CFURLCreateFileReferenceURL"))(arg_allocator, arg_url, arg_error);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateFileReferenceURL.Value, Native.Library, "CFURLCreateFileReferenceURL"), arg_allocator, arg_url, arg_error, "CFURLCreateFileReferenceURL");
     private static class Cache_CFURLCreateFilePathURL { internal static nint Value; }
     public static void* CFURLCreateFilePathURL(void* arg_allocator, void* arg_url, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateFilePathURL.Value, Native.Library, "CFURLCreateFilePathURL"))(arg_allocator, arg_url, arg_error);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateFilePathURL.Value, Native.Library, "CFURLCreateFilePathURL"), arg_allocator, arg_url, arg_error, "CFURLCreateFilePathURL");
     private static class Cache_CFURLCreateFromFSRef { internal static nint Value; }
     public static void* CFURLCreateFromFSRef(void* arg_allocator, CoreServices.FSRef* arg_fsRef) =>
-        ((delegate* unmanaged<void*, CoreServices.FSRef*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateFromFSRef.Value, Native.Library, "CFURLCreateFromFSRef"))(arg_allocator, arg_fsRef);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateFromFSRef.Value, Native.Library, "CFURLCreateFromFSRef"), arg_allocator, arg_fsRef, "CFURLCreateFromFSRef");
     private static class Cache_CFURLGetFSRef { internal static nint Value; }
     public static byte CFURLGetFSRef(void* arg_url, CoreServices.FSRef* arg_fsRef) =>
-        ((delegate* unmanaged<void*, CoreServices.FSRef*, byte>) ObjCRuntime.Export(ref Cache_CFURLGetFSRef.Value, Native.Library, "CFURLGetFSRef"))(arg_url, arg_fsRef);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLGetFSRef.Value, Native.Library, "CFURLGetFSRef"), arg_url, arg_fsRef, "CFURLGetFSRef");
     private static class Cache_CFURLCopyResourcePropertyForKey { internal static nint Value; }
     public static byte CFURLCopyResourcePropertyForKey(void* arg_url, void* arg_key, void* arg_propertyValueTypeRefPtr, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFURLCopyResourcePropertyForKey.Value, Native.Library, "CFURLCopyResourcePropertyForKey"))(arg_url, arg_key, arg_propertyValueTypeRefPtr, arg_error);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLCopyResourcePropertyForKey.Value, Native.Library, "CFURLCopyResourcePropertyForKey"), arg_url, arg_key, arg_propertyValueTypeRefPtr, arg_error, "CFURLCopyResourcePropertyForKey");
     private static class Cache_CFURLCopyResourcePropertiesForKeys { internal static nint Value; }
     public static void* CFURLCopyResourcePropertiesForKeys(void* arg_url, void* arg_keys, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CFURLCopyResourcePropertiesForKeys.Value, Native.Library, "CFURLCopyResourcePropertiesForKeys"))(arg_url, arg_keys, arg_error);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCopyResourcePropertiesForKeys.Value, Native.Library, "CFURLCopyResourcePropertiesForKeys"), arg_url, arg_keys, arg_error, "CFURLCopyResourcePropertiesForKeys");
     private static class Cache_CFURLSetResourcePropertyForKey { internal static nint Value; }
     public static byte CFURLSetResourcePropertyForKey(void* arg_url, void* arg_key, void* arg_propertyValue, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFURLSetResourcePropertyForKey.Value, Native.Library, "CFURLSetResourcePropertyForKey"))(arg_url, arg_key, arg_propertyValue, arg_error);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLSetResourcePropertyForKey.Value, Native.Library, "CFURLSetResourcePropertyForKey"), arg_url, arg_key, arg_propertyValue, arg_error, "CFURLSetResourcePropertyForKey");
     private static class Cache_CFURLSetResourcePropertiesForKeys { internal static nint Value; }
     public static byte CFURLSetResourcePropertiesForKeys(void* arg_url, void* arg_keyedPropertyValues, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFURLSetResourcePropertiesForKeys.Value, Native.Library, "CFURLSetResourcePropertiesForKeys"))(arg_url, arg_keyedPropertyValues, arg_error);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLSetResourcePropertiesForKeys.Value, Native.Library, "CFURLSetResourcePropertiesForKeys"), arg_url, arg_keyedPropertyValues, arg_error, "CFURLSetResourcePropertiesForKeys");
     private static class Cache_CFURLClearResourcePropertyCacheForKey { internal static nint Value; }
     public static void CFURLClearResourcePropertyCacheForKey(void* arg_url, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFURLClearResourcePropertyCacheForKey.Value, Native.Library, "CFURLClearResourcePropertyCacheForKey"))(arg_url, arg_key);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFURLClearResourcePropertyCacheForKey.Value, Native.Library, "CFURLClearResourcePropertyCacheForKey"), arg_url, arg_key, "CFURLClearResourcePropertyCacheForKey");
     private static class Cache_CFURLClearResourcePropertyCache { internal static nint Value; }
     public static void CFURLClearResourcePropertyCache(void* arg_url) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFURLClearResourcePropertyCache.Value, Native.Library, "CFURLClearResourcePropertyCache"))(arg_url);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFURLClearResourcePropertyCache.Value, Native.Library, "CFURLClearResourcePropertyCache"), arg_url, "CFURLClearResourcePropertyCache");
     private static class Cache_CFURLSetTemporaryResourcePropertyForKey { internal static nint Value; }
     public static void CFURLSetTemporaryResourcePropertyForKey(void* arg_url, void* arg_key, void* arg_propertyValue) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFURLSetTemporaryResourcePropertyForKey.Value, Native.Library, "CFURLSetTemporaryResourcePropertyForKey"))(arg_url, arg_key, arg_propertyValue);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFURLSetTemporaryResourcePropertyForKey.Value, Native.Library, "CFURLSetTemporaryResourcePropertyForKey"), arg_url, arg_key, arg_propertyValue, "CFURLSetTemporaryResourcePropertyForKey");
     private static class Cache_CFURLResourceIsReachable { internal static nint Value; }
     public static byte CFURLResourceIsReachable(void* arg_url, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFURLResourceIsReachable.Value, Native.Library, "CFURLResourceIsReachable"))(arg_url, arg_error);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLResourceIsReachable.Value, Native.Library, "CFURLResourceIsReachable"), arg_url, arg_error, "CFURLResourceIsReachable");
     private static class Cache_CFURLCreateBookmarkData { internal static nint Value; }
     public static void* CFURLCreateBookmarkData(void* arg_allocator, void* arg_url, CoreFoundation.CFURLBookmarkCreationOptions arg_options, void* arg_resourcePropertiesToInclude, void* arg_relativeToURL, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFURLBookmarkCreationOptions, void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateBookmarkData.Value, Native.Library, "CFURLCreateBookmarkData"))(arg_allocator, arg_url, arg_options, arg_resourcePropertiesToInclude, arg_relativeToURL, arg_error);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateBookmarkData.Value, Native.Library, "CFURLCreateBookmarkData"), arg_allocator, arg_url, (ulong)arg_options, arg_resourcePropertiesToInclude, arg_relativeToURL, arg_error, "CFURLCreateBookmarkData");
     private static class Cache_CFURLCreateByResolvingBookmarkData { internal static nint Value; }
     public static void* CFURLCreateByResolvingBookmarkData(void* arg_allocator, void* arg_bookmark, CoreFoundation.CFURLBookmarkResolutionOptions arg_options, void* arg_relativeToURL, void* arg_resourcePropertiesToInclude, byte* arg_isStale, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFURLBookmarkResolutionOptions, void*, void*, byte*, void**, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateByResolvingBookmarkData.Value, Native.Library, "CFURLCreateByResolvingBookmarkData"))(arg_allocator, arg_bookmark, arg_options, arg_relativeToURL, arg_resourcePropertiesToInclude, arg_isStale, arg_error);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateByResolvingBookmarkData.Value, Native.Library, "CFURLCreateByResolvingBookmarkData"), arg_allocator, arg_bookmark, (ulong)arg_options, arg_relativeToURL, arg_resourcePropertiesToInclude, arg_isStale, arg_error, "CFURLCreateByResolvingBookmarkData");
     private static class Cache_CFURLCreateResourcePropertiesForKeysFromBookmarkData { internal static nint Value; }
     public static void* CFURLCreateResourcePropertiesForKeysFromBookmarkData(void* arg_allocator, void* arg_resourcePropertiesToReturn, void* arg_bookmark) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateResourcePropertiesForKeysFromBookmarkData.Value, Native.Library, "CFURLCreateResourcePropertiesForKeysFromBookmarkData"))(arg_allocator, arg_resourcePropertiesToReturn, arg_bookmark);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateResourcePropertiesForKeysFromBookmarkData.Value, Native.Library, "CFURLCreateResourcePropertiesForKeysFromBookmarkData"), arg_allocator, arg_resourcePropertiesToReturn, arg_bookmark, "CFURLCreateResourcePropertiesForKeysFromBookmarkData");
     private static class Cache_CFURLCreateResourcePropertyForKeyFromBookmarkData { internal static nint Value; }
     public static void* CFURLCreateResourcePropertyForKeyFromBookmarkData(void* arg_allocator, void* arg_resourcePropertyKey, void* arg_bookmark) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateResourcePropertyForKeyFromBookmarkData.Value, Native.Library, "CFURLCreateResourcePropertyForKeyFromBookmarkData"))(arg_allocator, arg_resourcePropertyKey, arg_bookmark);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateResourcePropertyForKeyFromBookmarkData.Value, Native.Library, "CFURLCreateResourcePropertyForKeyFromBookmarkData"), arg_allocator, arg_resourcePropertyKey, arg_bookmark, "CFURLCreateResourcePropertyForKeyFromBookmarkData");
     private static class Cache_CFURLCreateBookmarkDataFromFile { internal static nint Value; }
     public static void* CFURLCreateBookmarkDataFromFile(void* arg_allocator, void* arg_fileURL, void** arg_errorRef) =>
-        ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateBookmarkDataFromFile.Value, Native.Library, "CFURLCreateBookmarkDataFromFile"))(arg_allocator, arg_fileURL, arg_errorRef);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateBookmarkDataFromFile.Value, Native.Library, "CFURLCreateBookmarkDataFromFile"), arg_allocator, arg_fileURL, arg_errorRef, "CFURLCreateBookmarkDataFromFile");
     private static class Cache_CFURLWriteBookmarkDataToFile { internal static nint Value; }
     public static byte CFURLWriteBookmarkDataToFile(void* arg_bookmarkRef, void* arg_fileURL, ulong arg_options, void** arg_errorRef) =>
-        ((delegate* unmanaged<void*, void*, ulong, void**, byte>) ObjCRuntime.Export(ref Cache_CFURLWriteBookmarkDataToFile.Value, Native.Library, "CFURLWriteBookmarkDataToFile"))(arg_bookmarkRef, arg_fileURL, arg_options, arg_errorRef);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLWriteBookmarkDataToFile.Value, Native.Library, "CFURLWriteBookmarkDataToFile"), arg_bookmarkRef, arg_fileURL, arg_options, arg_errorRef, "CFURLWriteBookmarkDataToFile");
     private static class Cache_CFURLCreateBookmarkDataFromAliasRecord { internal static nint Value; }
     public static void* CFURLCreateBookmarkDataFromAliasRecord(void* arg_allocatorRef, void* arg_aliasRecordDataRef) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateBookmarkDataFromAliasRecord.Value, Native.Library, "CFURLCreateBookmarkDataFromAliasRecord"))(arg_allocatorRef, arg_aliasRecordDataRef);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateBookmarkDataFromAliasRecord.Value, Native.Library, "CFURLCreateBookmarkDataFromAliasRecord"), arg_allocatorRef, arg_aliasRecordDataRef, "CFURLCreateBookmarkDataFromAliasRecord");
     private static class Cache_CFURLStartAccessingSecurityScopedResource { internal static nint Value; }
     public static byte CFURLStartAccessingSecurityScopedResource(void* arg_url) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFURLStartAccessingSecurityScopedResource.Value, Native.Library, "CFURLStartAccessingSecurityScopedResource"))(arg_url);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLStartAccessingSecurityScopedResource.Value, Native.Library, "CFURLStartAccessingSecurityScopedResource"), arg_url, "CFURLStartAccessingSecurityScopedResource");
     private static class Cache_CFURLStopAccessingSecurityScopedResource { internal static nint Value; }
     public static void CFURLStopAccessingSecurityScopedResource(void* arg_url) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFURLStopAccessingSecurityScopedResource.Value, Native.Library, "CFURLStopAccessingSecurityScopedResource"))(arg_url);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFURLStopAccessingSecurityScopedResource.Value, Native.Library, "CFURLStopAccessingSecurityScopedResource"), arg_url, "CFURLStopAccessingSecurityScopedResource");
     private static class Cache_CFRunLoopGetTypeID { internal static nint Value; }
     public static ulong CFRunLoopGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFRunLoopGetTypeID.Value, Native.Library, "CFRunLoopGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFRunLoopGetTypeID.Value, Native.Library, "CFRunLoopGetTypeID"), "CFRunLoopGetTypeID");
     private static class Cache_CFRunLoopGetCurrent { internal static nint Value; }
     public static void* CFRunLoopGetCurrent() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFRunLoopGetCurrent.Value, Native.Library, "CFRunLoopGetCurrent"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopGetCurrent.Value, Native.Library, "CFRunLoopGetCurrent"), "CFRunLoopGetCurrent");
     private static class Cache_CFRunLoopGetMain { internal static nint Value; }
     public static void* CFRunLoopGetMain() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFRunLoopGetMain.Value, Native.Library, "CFRunLoopGetMain"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopGetMain.Value, Native.Library, "CFRunLoopGetMain"), "CFRunLoopGetMain");
     private static class Cache_CFRunLoopCopyCurrentMode { internal static nint Value; }
     public static void* CFRunLoopCopyCurrentMode(void* arg_rl) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFRunLoopCopyCurrentMode.Value, Native.Library, "CFRunLoopCopyCurrentMode"))(arg_rl);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopCopyCurrentMode.Value, Native.Library, "CFRunLoopCopyCurrentMode"), arg_rl, "CFRunLoopCopyCurrentMode");
     private static class Cache_CFRunLoopCopyAllModes { internal static nint Value; }
     public static void* CFRunLoopCopyAllModes(void* arg_rl) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFRunLoopCopyAllModes.Value, Native.Library, "CFRunLoopCopyAllModes"))(arg_rl);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopCopyAllModes.Value, Native.Library, "CFRunLoopCopyAllModes"), arg_rl, "CFRunLoopCopyAllModes");
     private static class Cache_CFRunLoopAddCommonMode { internal static nint Value; }
     public static void CFRunLoopAddCommonMode(void* arg_rl, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopAddCommonMode.Value, Native.Library, "CFRunLoopAddCommonMode"))(arg_rl, arg_mode);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopAddCommonMode.Value, Native.Library, "CFRunLoopAddCommonMode"), arg_rl, arg_mode, "CFRunLoopAddCommonMode");
     private static class Cache_CFRunLoopGetNextTimerFireDate { internal static nint Value; }
     public static double CFRunLoopGetNextTimerFireDate(void* arg_rl, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, double>) ObjCRuntime.Export(ref Cache_CFRunLoopGetNextTimerFireDate.Value, Native.Library, "CFRunLoopGetNextTimerFireDate"))(arg_rl, arg_mode);
+        PommeDispatch.call_ptr_ptr_double(ObjCRuntime.Export(ref Cache_CFRunLoopGetNextTimerFireDate.Value, Native.Library, "CFRunLoopGetNextTimerFireDate"), arg_rl, arg_mode, "CFRunLoopGetNextTimerFireDate");
     private static class Cache_CFRunLoopRun { internal static nint Value; }
     public static void CFRunLoopRun() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_CFRunLoopRun.Value, Native.Library, "CFRunLoopRun"))();
+        PommeDispatch.call_void(ObjCRuntime.Export(ref Cache_CFRunLoopRun.Value, Native.Library, "CFRunLoopRun"), "CFRunLoopRun");
     private static class Cache_CFRunLoopRunInMode { internal static nint Value; }
     public static CoreFoundation.CFRunLoopRunResult CFRunLoopRunInMode(void* arg_mode, double arg_seconds, byte arg_returnAfterSourceHandled) =>
-        ((delegate* unmanaged<void*, double, byte, CoreFoundation.CFRunLoopRunResult>) ObjCRuntime.Export(ref Cache_CFRunLoopRunInMode.Value, Native.Library, "CFRunLoopRunInMode"))(arg_mode, arg_seconds, arg_returnAfterSourceHandled);
+        (CoreFoundation.CFRunLoopRunResult)PommeDispatch.call_ptr_double_byte_int(ObjCRuntime.Export(ref Cache_CFRunLoopRunInMode.Value, Native.Library, "CFRunLoopRunInMode"), arg_mode, arg_seconds, arg_returnAfterSourceHandled, "CFRunLoopRunInMode");
     private static class Cache_CFRunLoopIsWaiting { internal static nint Value; }
     public static byte CFRunLoopIsWaiting(void* arg_rl) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopIsWaiting.Value, Native.Library, "CFRunLoopIsWaiting"))(arg_rl);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopIsWaiting.Value, Native.Library, "CFRunLoopIsWaiting"), arg_rl, "CFRunLoopIsWaiting");
     private static class Cache_CFRunLoopWakeUp { internal static nint Value; }
     public static void CFRunLoopWakeUp(void* arg_rl) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopWakeUp.Value, Native.Library, "CFRunLoopWakeUp"))(arg_rl);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopWakeUp.Value, Native.Library, "CFRunLoopWakeUp"), arg_rl, "CFRunLoopWakeUp");
     private static class Cache_CFRunLoopStop { internal static nint Value; }
     public static void CFRunLoopStop(void* arg_rl) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopStop.Value, Native.Library, "CFRunLoopStop"))(arg_rl);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopStop.Value, Native.Library, "CFRunLoopStop"), arg_rl, "CFRunLoopStop");
     private static class Cache_CFRunLoopPerformBlock { internal static nint Value; }
     public static void CFRunLoopPerformBlock(void* arg_rl, void* arg_mode, nint arg_block) =>
-        ((delegate* unmanaged<void*, void*, nint, void>) ObjCRuntime.Export(ref Cache_CFRunLoopPerformBlock.Value, Native.Library, "CFRunLoopPerformBlock"))(arg_rl, arg_mode, arg_block);
+        PommeDispatch.call_ptr_ptr_nint_void(ObjCRuntime.Export(ref Cache_CFRunLoopPerformBlock.Value, Native.Library, "CFRunLoopPerformBlock"), arg_rl, arg_mode, arg_block, "CFRunLoopPerformBlock");
     private static class Cache_CFRunLoopContainsSource { internal static nint Value; }
     public static byte CFRunLoopContainsSource(void* arg_rl, void* arg_source, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopContainsSource.Value, Native.Library, "CFRunLoopContainsSource"))(arg_rl, arg_source, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopContainsSource.Value, Native.Library, "CFRunLoopContainsSource"), arg_rl, arg_source, arg_mode, "CFRunLoopContainsSource");
     private static class Cache_CFRunLoopAddSource { internal static nint Value; }
     public static void CFRunLoopAddSource(void* arg_rl, void* arg_source, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopAddSource.Value, Native.Library, "CFRunLoopAddSource"))(arg_rl, arg_source, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopAddSource.Value, Native.Library, "CFRunLoopAddSource"), arg_rl, arg_source, arg_mode, "CFRunLoopAddSource");
     private static class Cache_CFRunLoopRemoveSource { internal static nint Value; }
     public static void CFRunLoopRemoveSource(void* arg_rl, void* arg_source, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopRemoveSource.Value, Native.Library, "CFRunLoopRemoveSource"))(arg_rl, arg_source, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopRemoveSource.Value, Native.Library, "CFRunLoopRemoveSource"), arg_rl, arg_source, arg_mode, "CFRunLoopRemoveSource");
     private static class Cache_CFRunLoopContainsObserver { internal static nint Value; }
     public static byte CFRunLoopContainsObserver(void* arg_rl, void* arg_observer, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopContainsObserver.Value, Native.Library, "CFRunLoopContainsObserver"))(arg_rl, arg_observer, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopContainsObserver.Value, Native.Library, "CFRunLoopContainsObserver"), arg_rl, arg_observer, arg_mode, "CFRunLoopContainsObserver");
     private static class Cache_CFRunLoopAddObserver { internal static nint Value; }
     public static void CFRunLoopAddObserver(void* arg_rl, void* arg_observer, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopAddObserver.Value, Native.Library, "CFRunLoopAddObserver"))(arg_rl, arg_observer, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopAddObserver.Value, Native.Library, "CFRunLoopAddObserver"), arg_rl, arg_observer, arg_mode, "CFRunLoopAddObserver");
     private static class Cache_CFRunLoopRemoveObserver { internal static nint Value; }
     public static void CFRunLoopRemoveObserver(void* arg_rl, void* arg_observer, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopRemoveObserver.Value, Native.Library, "CFRunLoopRemoveObserver"))(arg_rl, arg_observer, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopRemoveObserver.Value, Native.Library, "CFRunLoopRemoveObserver"), arg_rl, arg_observer, arg_mode, "CFRunLoopRemoveObserver");
     private static class Cache_CFRunLoopContainsTimer { internal static nint Value; }
     public static byte CFRunLoopContainsTimer(void* arg_rl, void* arg_timer, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopContainsTimer.Value, Native.Library, "CFRunLoopContainsTimer"))(arg_rl, arg_timer, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopContainsTimer.Value, Native.Library, "CFRunLoopContainsTimer"), arg_rl, arg_timer, arg_mode, "CFRunLoopContainsTimer");
     private static class Cache_CFRunLoopAddTimer { internal static nint Value; }
     public static void CFRunLoopAddTimer(void* arg_rl, void* arg_timer, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopAddTimer.Value, Native.Library, "CFRunLoopAddTimer"))(arg_rl, arg_timer, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopAddTimer.Value, Native.Library, "CFRunLoopAddTimer"), arg_rl, arg_timer, arg_mode, "CFRunLoopAddTimer");
     private static class Cache_CFRunLoopRemoveTimer { internal static nint Value; }
     public static void CFRunLoopRemoveTimer(void* arg_rl, void* arg_timer, void* arg_mode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopRemoveTimer.Value, Native.Library, "CFRunLoopRemoveTimer"))(arg_rl, arg_timer, arg_mode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopRemoveTimer.Value, Native.Library, "CFRunLoopRemoveTimer"), arg_rl, arg_timer, arg_mode, "CFRunLoopRemoveTimer");
     private static class Cache_CFRunLoopSourceGetTypeID { internal static nint Value; }
     public static ulong CFRunLoopSourceGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFRunLoopSourceGetTypeID.Value, Native.Library, "CFRunLoopSourceGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFRunLoopSourceGetTypeID.Value, Native.Library, "CFRunLoopSourceGetTypeID"), "CFRunLoopSourceGetTypeID");
     private static class Cache_CFRunLoopSourceCreate { internal static nint Value; }
     public static void* CFRunLoopSourceCreate(void* arg_allocator, long arg_order, CoreFoundation.CFRunLoopSourceContext* arg_context) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFRunLoopSourceContext*, void*>) ObjCRuntime.Export(ref Cache_CFRunLoopSourceCreate.Value, Native.Library, "CFRunLoopSourceCreate"))(arg_allocator, arg_order, arg_context);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopSourceCreate.Value, Native.Library, "CFRunLoopSourceCreate"), arg_allocator, arg_order, arg_context, "CFRunLoopSourceCreate");
     private static class Cache_CFRunLoopSourceGetOrder { internal static nint Value; }
     public static long CFRunLoopSourceGetOrder(void* arg_source) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFRunLoopSourceGetOrder.Value, Native.Library, "CFRunLoopSourceGetOrder"))(arg_source);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFRunLoopSourceGetOrder.Value, Native.Library, "CFRunLoopSourceGetOrder"), arg_source, "CFRunLoopSourceGetOrder");
     private static class Cache_CFRunLoopSourceInvalidate { internal static nint Value; }
     public static void CFRunLoopSourceInvalidate(void* arg_source) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopSourceInvalidate.Value, Native.Library, "CFRunLoopSourceInvalidate"))(arg_source);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopSourceInvalidate.Value, Native.Library, "CFRunLoopSourceInvalidate"), arg_source, "CFRunLoopSourceInvalidate");
     private static class Cache_CFRunLoopSourceIsValid { internal static nint Value; }
     public static byte CFRunLoopSourceIsValid(void* arg_source) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopSourceIsValid.Value, Native.Library, "CFRunLoopSourceIsValid"))(arg_source);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopSourceIsValid.Value, Native.Library, "CFRunLoopSourceIsValid"), arg_source, "CFRunLoopSourceIsValid");
     private static class Cache_CFRunLoopSourceGetContext { internal static nint Value; }
     public static void CFRunLoopSourceGetContext(void* arg_source, CoreFoundation.CFRunLoopSourceContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRunLoopSourceContext*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopSourceGetContext.Value, Native.Library, "CFRunLoopSourceGetContext"))(arg_source, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopSourceGetContext.Value, Native.Library, "CFRunLoopSourceGetContext"), arg_source, arg_context, "CFRunLoopSourceGetContext");
     private static class Cache_CFRunLoopSourceSignal { internal static nint Value; }
     public static void CFRunLoopSourceSignal(void* arg_source) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopSourceSignal.Value, Native.Library, "CFRunLoopSourceSignal"))(arg_source);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopSourceSignal.Value, Native.Library, "CFRunLoopSourceSignal"), arg_source, "CFRunLoopSourceSignal");
     private static class Cache_CFRunLoopObserverGetTypeID { internal static nint Value; }
     public static ulong CFRunLoopObserverGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverGetTypeID.Value, Native.Library, "CFRunLoopObserverGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFRunLoopObserverGetTypeID.Value, Native.Library, "CFRunLoopObserverGetTypeID"), "CFRunLoopObserverGetTypeID");
     private static class Cache_CFRunLoopObserverCreate { internal static nint Value; }
     public static void* CFRunLoopObserverCreate(void* arg_allocator, ulong arg_activities, byte arg_repeats, long arg_order, void* arg_callout, CoreFoundation.CFRunLoopObserverContext* arg_context) =>
-        ((delegate* unmanaged<void*, ulong, byte, long, void*, CoreFoundation.CFRunLoopObserverContext*, void*>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverCreate.Value, Native.Library, "CFRunLoopObserverCreate"))(arg_allocator, arg_activities, arg_repeats, arg_order, arg_callout, arg_context);
+        PommeDispatch.call_ptr_ulong_byte_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopObserverCreate.Value, Native.Library, "CFRunLoopObserverCreate"), arg_allocator, arg_activities, arg_repeats, arg_order, arg_callout, arg_context, "CFRunLoopObserverCreate");
     private static class Cache_CFRunLoopObserverCreateWithHandler { internal static nint Value; }
     public static void* CFRunLoopObserverCreateWithHandler(void* arg_allocator, ulong arg_activities, byte arg_repeats, long arg_order, nint arg_block) =>
-        ((delegate* unmanaged<void*, ulong, byte, long, nint, void*>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverCreateWithHandler.Value, Native.Library, "CFRunLoopObserverCreateWithHandler"))(arg_allocator, arg_activities, arg_repeats, arg_order, arg_block);
+        PommeDispatch.call_ptr_ulong_byte_long_nint_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopObserverCreateWithHandler.Value, Native.Library, "CFRunLoopObserverCreateWithHandler"), arg_allocator, arg_activities, arg_repeats, arg_order, arg_block, "CFRunLoopObserverCreateWithHandler");
     private static class Cache_CFRunLoopObserverGetActivities { internal static nint Value; }
     public static ulong CFRunLoopObserverGetActivities(void* arg_observer) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverGetActivities.Value, Native.Library, "CFRunLoopObserverGetActivities"))(arg_observer);
+        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CFRunLoopObserverGetActivities.Value, Native.Library, "CFRunLoopObserverGetActivities"), arg_observer, "CFRunLoopObserverGetActivities");
     private static class Cache_CFRunLoopObserverDoesRepeat { internal static nint Value; }
     public static byte CFRunLoopObserverDoesRepeat(void* arg_observer) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverDoesRepeat.Value, Native.Library, "CFRunLoopObserverDoesRepeat"))(arg_observer);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopObserverDoesRepeat.Value, Native.Library, "CFRunLoopObserverDoesRepeat"), arg_observer, "CFRunLoopObserverDoesRepeat");
     private static class Cache_CFRunLoopObserverGetOrder { internal static nint Value; }
     public static long CFRunLoopObserverGetOrder(void* arg_observer) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverGetOrder.Value, Native.Library, "CFRunLoopObserverGetOrder"))(arg_observer);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFRunLoopObserverGetOrder.Value, Native.Library, "CFRunLoopObserverGetOrder"), arg_observer, "CFRunLoopObserverGetOrder");
     private static class Cache_CFRunLoopObserverInvalidate { internal static nint Value; }
     public static void CFRunLoopObserverInvalidate(void* arg_observer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverInvalidate.Value, Native.Library, "CFRunLoopObserverInvalidate"))(arg_observer);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopObserverInvalidate.Value, Native.Library, "CFRunLoopObserverInvalidate"), arg_observer, "CFRunLoopObserverInvalidate");
     private static class Cache_CFRunLoopObserverIsValid { internal static nint Value; }
     public static byte CFRunLoopObserverIsValid(void* arg_observer) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverIsValid.Value, Native.Library, "CFRunLoopObserverIsValid"))(arg_observer);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopObserverIsValid.Value, Native.Library, "CFRunLoopObserverIsValid"), arg_observer, "CFRunLoopObserverIsValid");
     private static class Cache_CFRunLoopObserverGetContext { internal static nint Value; }
     public static void CFRunLoopObserverGetContext(void* arg_observer, CoreFoundation.CFRunLoopObserverContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRunLoopObserverContext*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopObserverGetContext.Value, Native.Library, "CFRunLoopObserverGetContext"))(arg_observer, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopObserverGetContext.Value, Native.Library, "CFRunLoopObserverGetContext"), arg_observer, arg_context, "CFRunLoopObserverGetContext");
     private static class Cache_CFRunLoopTimerGetTypeID { internal static nint Value; }
     public static ulong CFRunLoopTimerGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetTypeID.Value, Native.Library, "CFRunLoopTimerGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetTypeID.Value, Native.Library, "CFRunLoopTimerGetTypeID"), "CFRunLoopTimerGetTypeID");
     private static class Cache_CFRunLoopTimerCreate { internal static nint Value; }
     public static void* CFRunLoopTimerCreate(void* arg_allocator, double arg_fireDate, double arg_interval, ulong arg_flags, long arg_order, void* arg_callout, CoreFoundation.CFRunLoopTimerContext* arg_context) =>
-        ((delegate* unmanaged<void*, double, double, ulong, long, void*, CoreFoundation.CFRunLoopTimerContext*, void*>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerCreate.Value, Native.Library, "CFRunLoopTimerCreate"))(arg_allocator, arg_fireDate, arg_interval, arg_flags, arg_order, arg_callout, arg_context);
+        PommeDispatch.call_ptr_double_double_ulong_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopTimerCreate.Value, Native.Library, "CFRunLoopTimerCreate"), arg_allocator, arg_fireDate, arg_interval, arg_flags, arg_order, arg_callout, arg_context, "CFRunLoopTimerCreate");
     private static class Cache_CFRunLoopTimerCreateWithHandler { internal static nint Value; }
     public static void* CFRunLoopTimerCreateWithHandler(void* arg_allocator, double arg_fireDate, double arg_interval, ulong arg_flags, long arg_order, nint arg_block) =>
-        ((delegate* unmanaged<void*, double, double, ulong, long, nint, void*>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerCreateWithHandler.Value, Native.Library, "CFRunLoopTimerCreateWithHandler"))(arg_allocator, arg_fireDate, arg_interval, arg_flags, arg_order, arg_block);
+        PommeDispatch.call_ptr_double_double_ulong_long_nint_ptr(ObjCRuntime.Export(ref Cache_CFRunLoopTimerCreateWithHandler.Value, Native.Library, "CFRunLoopTimerCreateWithHandler"), arg_allocator, arg_fireDate, arg_interval, arg_flags, arg_order, arg_block, "CFRunLoopTimerCreateWithHandler");
     private static class Cache_CFRunLoopTimerGetNextFireDate { internal static nint Value; }
     public static double CFRunLoopTimerGetNextFireDate(void* arg_timer) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetNextFireDate.Value, Native.Library, "CFRunLoopTimerGetNextFireDate"))(arg_timer);
+        PommeDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetNextFireDate.Value, Native.Library, "CFRunLoopTimerGetNextFireDate"), arg_timer, "CFRunLoopTimerGetNextFireDate");
     private static class Cache_CFRunLoopTimerSetNextFireDate { internal static nint Value; }
     public static void CFRunLoopTimerSetNextFireDate(void* arg_timer, double arg_fireDate) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerSetNextFireDate.Value, Native.Library, "CFRunLoopTimerSetNextFireDate"))(arg_timer, arg_fireDate);
+        PommeDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CFRunLoopTimerSetNextFireDate.Value, Native.Library, "CFRunLoopTimerSetNextFireDate"), arg_timer, arg_fireDate, "CFRunLoopTimerSetNextFireDate");
     private static class Cache_CFRunLoopTimerGetInterval { internal static nint Value; }
     public static double CFRunLoopTimerGetInterval(void* arg_timer) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetInterval.Value, Native.Library, "CFRunLoopTimerGetInterval"))(arg_timer);
+        PommeDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetInterval.Value, Native.Library, "CFRunLoopTimerGetInterval"), arg_timer, "CFRunLoopTimerGetInterval");
     private static class Cache_CFRunLoopTimerDoesRepeat { internal static nint Value; }
     public static byte CFRunLoopTimerDoesRepeat(void* arg_timer) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerDoesRepeat.Value, Native.Library, "CFRunLoopTimerDoesRepeat"))(arg_timer);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopTimerDoesRepeat.Value, Native.Library, "CFRunLoopTimerDoesRepeat"), arg_timer, "CFRunLoopTimerDoesRepeat");
     private static class Cache_CFRunLoopTimerGetOrder { internal static nint Value; }
     public static long CFRunLoopTimerGetOrder(void* arg_timer) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetOrder.Value, Native.Library, "CFRunLoopTimerGetOrder"))(arg_timer);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetOrder.Value, Native.Library, "CFRunLoopTimerGetOrder"), arg_timer, "CFRunLoopTimerGetOrder");
     private static class Cache_CFRunLoopTimerInvalidate { internal static nint Value; }
     public static void CFRunLoopTimerInvalidate(void* arg_timer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerInvalidate.Value, Native.Library, "CFRunLoopTimerInvalidate"))(arg_timer);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopTimerInvalidate.Value, Native.Library, "CFRunLoopTimerInvalidate"), arg_timer, "CFRunLoopTimerInvalidate");
     private static class Cache_CFRunLoopTimerIsValid { internal static nint Value; }
     public static byte CFRunLoopTimerIsValid(void* arg_timer) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerIsValid.Value, Native.Library, "CFRunLoopTimerIsValid"))(arg_timer);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFRunLoopTimerIsValid.Value, Native.Library, "CFRunLoopTimerIsValid"), arg_timer, "CFRunLoopTimerIsValid");
     private static class Cache_CFRunLoopTimerGetContext { internal static nint Value; }
     public static void CFRunLoopTimerGetContext(void* arg_timer, CoreFoundation.CFRunLoopTimerContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRunLoopTimerContext*, void>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetContext.Value, Native.Library, "CFRunLoopTimerGetContext"))(arg_timer, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetContext.Value, Native.Library, "CFRunLoopTimerGetContext"), arg_timer, arg_context, "CFRunLoopTimerGetContext");
     private static class Cache_CFRunLoopTimerGetTolerance { internal static nint Value; }
     public static double CFRunLoopTimerGetTolerance(void* arg_timer) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetTolerance.Value, Native.Library, "CFRunLoopTimerGetTolerance"))(arg_timer);
+        PommeDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CFRunLoopTimerGetTolerance.Value, Native.Library, "CFRunLoopTimerGetTolerance"), arg_timer, "CFRunLoopTimerGetTolerance");
     private static class Cache_CFRunLoopTimerSetTolerance { internal static nint Value; }
     public static void CFRunLoopTimerSetTolerance(void* arg_timer, double arg_tolerance) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_CFRunLoopTimerSetTolerance.Value, Native.Library, "CFRunLoopTimerSetTolerance"))(arg_timer, arg_tolerance);
+        PommeDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_CFRunLoopTimerSetTolerance.Value, Native.Library, "CFRunLoopTimerSetTolerance"), arg_timer, arg_tolerance, "CFRunLoopTimerSetTolerance");
     private static class Cache_CFSocketGetTypeID { internal static nint Value; }
     public static ulong CFSocketGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFSocketGetTypeID.Value, Native.Library, "CFSocketGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFSocketGetTypeID.Value, Native.Library, "CFSocketGetTypeID"), "CFSocketGetTypeID");
     private static class Cache_CFSocketCreate { internal static nint Value; }
     public static void* CFSocketCreate(void* arg_allocator, int arg_protocolFamily, int arg_socketType, int arg_protocol, ulong arg_callBackTypes, void* arg_callout, CoreFoundation.CFSocketContext* arg_context) =>
-        ((delegate* unmanaged<void*, int, int, int, ulong, void*, CoreFoundation.CFSocketContext*, void*>) ObjCRuntime.Export(ref Cache_CFSocketCreate.Value, Native.Library, "CFSocketCreate"))(arg_allocator, arg_protocolFamily, arg_socketType, arg_protocol, arg_callBackTypes, arg_callout, arg_context);
+        PommeDispatch.call_ptr_int_int_int_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSocketCreate.Value, Native.Library, "CFSocketCreate"), arg_allocator, arg_protocolFamily, arg_socketType, arg_protocol, arg_callBackTypes, arg_callout, arg_context, "CFSocketCreate");
     private static class Cache_CFSocketCreateWithNative { internal static nint Value; }
     public static void* CFSocketCreateWithNative(void* arg_allocator, int arg_sock, ulong arg_callBackTypes, void* arg_callout, CoreFoundation.CFSocketContext* arg_context) =>
-        ((delegate* unmanaged<void*, int, ulong, void*, CoreFoundation.CFSocketContext*, void*>) ObjCRuntime.Export(ref Cache_CFSocketCreateWithNative.Value, Native.Library, "CFSocketCreateWithNative"))(arg_allocator, arg_sock, arg_callBackTypes, arg_callout, arg_context);
+        PommeDispatch.call_ptr_int_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSocketCreateWithNative.Value, Native.Library, "CFSocketCreateWithNative"), arg_allocator, arg_sock, arg_callBackTypes, arg_callout, arg_context, "CFSocketCreateWithNative");
     private static class Cache_CFSocketCreateWithSocketSignature { internal static nint Value; }
     public static void* CFSocketCreateWithSocketSignature(void* arg_allocator, CoreFoundation.CFSocketSignature* arg_signature, ulong arg_callBackTypes, void* arg_callout, CoreFoundation.CFSocketContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFSocketSignature*, ulong, void*, CoreFoundation.CFSocketContext*, void*>) ObjCRuntime.Export(ref Cache_CFSocketCreateWithSocketSignature.Value, Native.Library, "CFSocketCreateWithSocketSignature"))(arg_allocator, arg_signature, arg_callBackTypes, arg_callout, arg_context);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSocketCreateWithSocketSignature.Value, Native.Library, "CFSocketCreateWithSocketSignature"), arg_allocator, arg_signature, arg_callBackTypes, arg_callout, arg_context, "CFSocketCreateWithSocketSignature");
     private static class Cache_CFSocketCreateConnectedToSocketSignature { internal static nint Value; }
     public static void* CFSocketCreateConnectedToSocketSignature(void* arg_allocator, CoreFoundation.CFSocketSignature* arg_signature, ulong arg_callBackTypes, void* arg_callout, CoreFoundation.CFSocketContext* arg_context, double arg_timeout) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFSocketSignature*, ulong, void*, CoreFoundation.CFSocketContext*, double, void*>) ObjCRuntime.Export(ref Cache_CFSocketCreateConnectedToSocketSignature.Value, Native.Library, "CFSocketCreateConnectedToSocketSignature"))(arg_allocator, arg_signature, arg_callBackTypes, arg_callout, arg_context, arg_timeout);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CFSocketCreateConnectedToSocketSignature.Value, Native.Library, "CFSocketCreateConnectedToSocketSignature"), arg_allocator, arg_signature, arg_callBackTypes, arg_callout, arg_context, arg_timeout, "CFSocketCreateConnectedToSocketSignature");
     private static class Cache_CFSocketSetAddress { internal static nint Value; }
     public static CoreFoundation.CFSocketError CFSocketSetAddress(void* arg_s, void* arg_address) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFSocketError>) ObjCRuntime.Export(ref Cache_CFSocketSetAddress.Value, Native.Library, "CFSocketSetAddress"))(arg_s, arg_address);
+        (CoreFoundation.CFSocketError)PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFSocketSetAddress.Value, Native.Library, "CFSocketSetAddress"), arg_s, arg_address, "CFSocketSetAddress");
     private static class Cache_CFSocketConnectToAddress { internal static nint Value; }
     public static CoreFoundation.CFSocketError CFSocketConnectToAddress(void* arg_s, void* arg_address, double arg_timeout) =>
-        ((delegate* unmanaged<void*, void*, double, CoreFoundation.CFSocketError>) ObjCRuntime.Export(ref Cache_CFSocketConnectToAddress.Value, Native.Library, "CFSocketConnectToAddress"))(arg_s, arg_address, arg_timeout);
+        (CoreFoundation.CFSocketError)PommeDispatch.call_ptr_ptr_double_long(ObjCRuntime.Export(ref Cache_CFSocketConnectToAddress.Value, Native.Library, "CFSocketConnectToAddress"), arg_s, arg_address, arg_timeout, "CFSocketConnectToAddress");
     private static class Cache_CFSocketInvalidate { internal static nint Value; }
     public static void CFSocketInvalidate(void* arg_s) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFSocketInvalidate.Value, Native.Library, "CFSocketInvalidate"))(arg_s);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFSocketInvalidate.Value, Native.Library, "CFSocketInvalidate"), arg_s, "CFSocketInvalidate");
     private static class Cache_CFSocketIsValid { internal static nint Value; }
     public static byte CFSocketIsValid(void* arg_s) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFSocketIsValid.Value, Native.Library, "CFSocketIsValid"))(arg_s);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFSocketIsValid.Value, Native.Library, "CFSocketIsValid"), arg_s, "CFSocketIsValid");
     private static class Cache_CFSocketCopyAddress { internal static nint Value; }
     public static void* CFSocketCopyAddress(void* arg_s) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFSocketCopyAddress.Value, Native.Library, "CFSocketCopyAddress"))(arg_s);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSocketCopyAddress.Value, Native.Library, "CFSocketCopyAddress"), arg_s, "CFSocketCopyAddress");
     private static class Cache_CFSocketCopyPeerAddress { internal static nint Value; }
     public static void* CFSocketCopyPeerAddress(void* arg_s) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFSocketCopyPeerAddress.Value, Native.Library, "CFSocketCopyPeerAddress"))(arg_s);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSocketCopyPeerAddress.Value, Native.Library, "CFSocketCopyPeerAddress"), arg_s, "CFSocketCopyPeerAddress");
     private static class Cache_CFSocketGetContext { internal static nint Value; }
     public static void CFSocketGetContext(void* arg_s, CoreFoundation.CFSocketContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFSocketContext*, void>) ObjCRuntime.Export(ref Cache_CFSocketGetContext.Value, Native.Library, "CFSocketGetContext"))(arg_s, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFSocketGetContext.Value, Native.Library, "CFSocketGetContext"), arg_s, arg_context, "CFSocketGetContext");
     private static class Cache_CFSocketGetNative { internal static nint Value; }
     public static int CFSocketGetNative(void* arg_s) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CFSocketGetNative.Value, Native.Library, "CFSocketGetNative"))(arg_s);
+        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CFSocketGetNative.Value, Native.Library, "CFSocketGetNative"), arg_s, "CFSocketGetNative");
     private static class Cache_CFSocketCreateRunLoopSource { internal static nint Value; }
     public static void* CFSocketCreateRunLoopSource(void* arg_allocator, void* arg_s, long arg_order) =>
-        ((delegate* unmanaged<void*, void*, long, void*>) ObjCRuntime.Export(ref Cache_CFSocketCreateRunLoopSource.Value, Native.Library, "CFSocketCreateRunLoopSource"))(arg_allocator, arg_s, arg_order);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFSocketCreateRunLoopSource.Value, Native.Library, "CFSocketCreateRunLoopSource"), arg_allocator, arg_s, arg_order, "CFSocketCreateRunLoopSource");
     private static class Cache_CFSocketGetSocketFlags { internal static nint Value; }
     public static ulong CFSocketGetSocketFlags(void* arg_s) =>
-        ((delegate* unmanaged<void*, ulong>) ObjCRuntime.Export(ref Cache_CFSocketGetSocketFlags.Value, Native.Library, "CFSocketGetSocketFlags"))(arg_s);
+        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CFSocketGetSocketFlags.Value, Native.Library, "CFSocketGetSocketFlags"), arg_s, "CFSocketGetSocketFlags");
     private static class Cache_CFSocketSetSocketFlags { internal static nint Value; }
     public static void CFSocketSetSocketFlags(void* arg_s, ulong arg_flags) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CFSocketSetSocketFlags.Value, Native.Library, "CFSocketSetSocketFlags"))(arg_s, arg_flags);
+        PommeDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CFSocketSetSocketFlags.Value, Native.Library, "CFSocketSetSocketFlags"), arg_s, arg_flags, "CFSocketSetSocketFlags");
     private static class Cache_CFSocketDisableCallBacks { internal static nint Value; }
     public static void CFSocketDisableCallBacks(void* arg_s, ulong arg_callBackTypes) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CFSocketDisableCallBacks.Value, Native.Library, "CFSocketDisableCallBacks"))(arg_s, arg_callBackTypes);
+        PommeDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CFSocketDisableCallBacks.Value, Native.Library, "CFSocketDisableCallBacks"), arg_s, arg_callBackTypes, "CFSocketDisableCallBacks");
     private static class Cache_CFSocketEnableCallBacks { internal static nint Value; }
     public static void CFSocketEnableCallBacks(void* arg_s, ulong arg_callBackTypes) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CFSocketEnableCallBacks.Value, Native.Library, "CFSocketEnableCallBacks"))(arg_s, arg_callBackTypes);
+        PommeDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CFSocketEnableCallBacks.Value, Native.Library, "CFSocketEnableCallBacks"), arg_s, arg_callBackTypes, "CFSocketEnableCallBacks");
     private static class Cache_CFSocketSendData { internal static nint Value; }
     public static CoreFoundation.CFSocketError CFSocketSendData(void* arg_s, void* arg_address, void* arg_data, double arg_timeout) =>
-        ((delegate* unmanaged<void*, void*, void*, double, CoreFoundation.CFSocketError>) ObjCRuntime.Export(ref Cache_CFSocketSendData.Value, Native.Library, "CFSocketSendData"))(arg_s, arg_address, arg_data, arg_timeout);
+        (CoreFoundation.CFSocketError)PommeDispatch.call_ptr_ptr_ptr_double_long(ObjCRuntime.Export(ref Cache_CFSocketSendData.Value, Native.Library, "CFSocketSendData"), arg_s, arg_address, arg_data, arg_timeout, "CFSocketSendData");
     private static class Cache_CFSocketRegisterValue { internal static nint Value; }
     public static CoreFoundation.CFSocketError CFSocketRegisterValue(CoreFoundation.CFSocketSignature* arg_nameServerSignature, double arg_timeout, void* arg_name, void* arg_value) =>
-        ((delegate* unmanaged<CoreFoundation.CFSocketSignature*, double, void*, void*, CoreFoundation.CFSocketError>) ObjCRuntime.Export(ref Cache_CFSocketRegisterValue.Value, Native.Library, "CFSocketRegisterValue"))(arg_nameServerSignature, arg_timeout, arg_name, arg_value);
+        (CoreFoundation.CFSocketError)PommeDispatch.call_ptr_double_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFSocketRegisterValue.Value, Native.Library, "CFSocketRegisterValue"), arg_nameServerSignature, arg_timeout, arg_name, arg_value, "CFSocketRegisterValue");
     private static class Cache_CFSocketCopyRegisteredValue { internal static nint Value; }
     public static CoreFoundation.CFSocketError CFSocketCopyRegisteredValue(CoreFoundation.CFSocketSignature* arg_nameServerSignature, double arg_timeout, void* arg_name, void** arg_value, void** arg_nameServerAddress) =>
-        ((delegate* unmanaged<CoreFoundation.CFSocketSignature*, double, void*, void**, void**, CoreFoundation.CFSocketError>) ObjCRuntime.Export(ref Cache_CFSocketCopyRegisteredValue.Value, Native.Library, "CFSocketCopyRegisteredValue"))(arg_nameServerSignature, arg_timeout, arg_name, arg_value, arg_nameServerAddress);
+        (CoreFoundation.CFSocketError)PommeDispatch.call_ptr_double_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFSocketCopyRegisteredValue.Value, Native.Library, "CFSocketCopyRegisteredValue"), arg_nameServerSignature, arg_timeout, arg_name, arg_value, arg_nameServerAddress, "CFSocketCopyRegisteredValue");
     private static class Cache_CFSocketRegisterSocketSignature { internal static nint Value; }
     public static CoreFoundation.CFSocketError CFSocketRegisterSocketSignature(CoreFoundation.CFSocketSignature* arg_nameServerSignature, double arg_timeout, void* arg_name, CoreFoundation.CFSocketSignature* arg_signature) =>
-        ((delegate* unmanaged<CoreFoundation.CFSocketSignature*, double, void*, CoreFoundation.CFSocketSignature*, CoreFoundation.CFSocketError>) ObjCRuntime.Export(ref Cache_CFSocketRegisterSocketSignature.Value, Native.Library, "CFSocketRegisterSocketSignature"))(arg_nameServerSignature, arg_timeout, arg_name, arg_signature);
+        (CoreFoundation.CFSocketError)PommeDispatch.call_ptr_double_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFSocketRegisterSocketSignature.Value, Native.Library, "CFSocketRegisterSocketSignature"), arg_nameServerSignature, arg_timeout, arg_name, arg_signature, "CFSocketRegisterSocketSignature");
     private static class Cache_CFSocketCopyRegisteredSocketSignature { internal static nint Value; }
     public static CoreFoundation.CFSocketError CFSocketCopyRegisteredSocketSignature(CoreFoundation.CFSocketSignature* arg_nameServerSignature, double arg_timeout, void* arg_name, CoreFoundation.CFSocketSignature* arg_signature, void** arg_nameServerAddress) =>
-        ((delegate* unmanaged<CoreFoundation.CFSocketSignature*, double, void*, CoreFoundation.CFSocketSignature*, void**, CoreFoundation.CFSocketError>) ObjCRuntime.Export(ref Cache_CFSocketCopyRegisteredSocketSignature.Value, Native.Library, "CFSocketCopyRegisteredSocketSignature"))(arg_nameServerSignature, arg_timeout, arg_name, arg_signature, arg_nameServerAddress);
+        (CoreFoundation.CFSocketError)PommeDispatch.call_ptr_double_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFSocketCopyRegisteredSocketSignature.Value, Native.Library, "CFSocketCopyRegisteredSocketSignature"), arg_nameServerSignature, arg_timeout, arg_name, arg_signature, arg_nameServerAddress, "CFSocketCopyRegisteredSocketSignature");
     private static class Cache_CFSocketUnregister { internal static nint Value; }
     public static CoreFoundation.CFSocketError CFSocketUnregister(CoreFoundation.CFSocketSignature* arg_nameServerSignature, double arg_timeout, void* arg_name) =>
-        ((delegate* unmanaged<CoreFoundation.CFSocketSignature*, double, void*, CoreFoundation.CFSocketError>) ObjCRuntime.Export(ref Cache_CFSocketUnregister.Value, Native.Library, "CFSocketUnregister"))(arg_nameServerSignature, arg_timeout, arg_name);
+        (CoreFoundation.CFSocketError)PommeDispatch.call_ptr_double_ptr_long(ObjCRuntime.Export(ref Cache_CFSocketUnregister.Value, Native.Library, "CFSocketUnregister"), arg_nameServerSignature, arg_timeout, arg_name, "CFSocketUnregister");
     private static class Cache_CFSocketSetDefaultNameRegistryPortNumber { internal static nint Value; }
     public static void CFSocketSetDefaultNameRegistryPortNumber(ushort arg_port) =>
-        ((delegate* unmanaged<ushort, void>) ObjCRuntime.Export(ref Cache_CFSocketSetDefaultNameRegistryPortNumber.Value, Native.Library, "CFSocketSetDefaultNameRegistryPortNumber"))(arg_port);
+        PommeDispatch.call_ushort_void(ObjCRuntime.Export(ref Cache_CFSocketSetDefaultNameRegistryPortNumber.Value, Native.Library, "CFSocketSetDefaultNameRegistryPortNumber"), arg_port, "CFSocketSetDefaultNameRegistryPortNumber");
     private static class Cache_CFSocketGetDefaultNameRegistryPortNumber { internal static nint Value; }
     public static ushort CFSocketGetDefaultNameRegistryPortNumber() =>
-        ((delegate* unmanaged<ushort>) ObjCRuntime.Export(ref Cache_CFSocketGetDefaultNameRegistryPortNumber.Value, Native.Library, "CFSocketGetDefaultNameRegistryPortNumber"))();
+        PommeDispatch.call_ushort(ObjCRuntime.Export(ref Cache_CFSocketGetDefaultNameRegistryPortNumber.Value, Native.Library, "CFSocketGetDefaultNameRegistryPortNumber"), "CFSocketGetDefaultNameRegistryPortNumber");
     private static class Cache_CFReadStreamGetTypeID { internal static nint Value; }
     public static ulong CFReadStreamGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFReadStreamGetTypeID.Value, Native.Library, "CFReadStreamGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFReadStreamGetTypeID.Value, Native.Library, "CFReadStreamGetTypeID"), "CFReadStreamGetTypeID");
     private static class Cache_CFWriteStreamGetTypeID { internal static nint Value; }
     public static ulong CFWriteStreamGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFWriteStreamGetTypeID.Value, Native.Library, "CFWriteStreamGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFWriteStreamGetTypeID.Value, Native.Library, "CFWriteStreamGetTypeID"), "CFWriteStreamGetTypeID");
     private static class Cache_CFReadStreamCreateWithBytesNoCopy { internal static nint Value; }
     public static void* CFReadStreamCreateWithBytesNoCopy(void* arg_alloc, byte* arg_bytes, long arg_length, void* arg_bytesDeallocator) =>
-        ((delegate* unmanaged<void*, byte*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFReadStreamCreateWithBytesNoCopy.Value, Native.Library, "CFReadStreamCreateWithBytesNoCopy"))(arg_alloc, arg_bytes, arg_length, arg_bytesDeallocator);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFReadStreamCreateWithBytesNoCopy.Value, Native.Library, "CFReadStreamCreateWithBytesNoCopy"), arg_alloc, arg_bytes, arg_length, arg_bytesDeallocator, "CFReadStreamCreateWithBytesNoCopy");
     private static class Cache_CFWriteStreamCreateWithBuffer { internal static nint Value; }
     public static void* CFWriteStreamCreateWithBuffer(void* arg_alloc, byte* arg_buffer, long arg_bufferCapacity) =>
-        ((delegate* unmanaged<void*, byte*, long, void*>) ObjCRuntime.Export(ref Cache_CFWriteStreamCreateWithBuffer.Value, Native.Library, "CFWriteStreamCreateWithBuffer"))(arg_alloc, arg_buffer, arg_bufferCapacity);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFWriteStreamCreateWithBuffer.Value, Native.Library, "CFWriteStreamCreateWithBuffer"), arg_alloc, arg_buffer, arg_bufferCapacity, "CFWriteStreamCreateWithBuffer");
     private static class Cache_CFWriteStreamCreateWithAllocatedBuffers { internal static nint Value; }
     public static void* CFWriteStreamCreateWithAllocatedBuffers(void* arg_alloc, void* arg_bufferAllocator) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFWriteStreamCreateWithAllocatedBuffers.Value, Native.Library, "CFWriteStreamCreateWithAllocatedBuffers"))(arg_alloc, arg_bufferAllocator);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFWriteStreamCreateWithAllocatedBuffers.Value, Native.Library, "CFWriteStreamCreateWithAllocatedBuffers"), arg_alloc, arg_bufferAllocator, "CFWriteStreamCreateWithAllocatedBuffers");
     private static class Cache_CFReadStreamCreateWithFile { internal static nint Value; }
     public static void* CFReadStreamCreateWithFile(void* arg_alloc, void* arg_fileURL) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFReadStreamCreateWithFile.Value, Native.Library, "CFReadStreamCreateWithFile"))(arg_alloc, arg_fileURL);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFReadStreamCreateWithFile.Value, Native.Library, "CFReadStreamCreateWithFile"), arg_alloc, arg_fileURL, "CFReadStreamCreateWithFile");
     private static class Cache_CFWriteStreamCreateWithFile { internal static nint Value; }
     public static void* CFWriteStreamCreateWithFile(void* arg_alloc, void* arg_fileURL) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFWriteStreamCreateWithFile.Value, Native.Library, "CFWriteStreamCreateWithFile"))(arg_alloc, arg_fileURL);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFWriteStreamCreateWithFile.Value, Native.Library, "CFWriteStreamCreateWithFile"), arg_alloc, arg_fileURL, "CFWriteStreamCreateWithFile");
     private static class Cache_CFStreamCreateBoundPair { internal static nint Value; }
     public static void CFStreamCreateBoundPair(void* arg_alloc, void** arg_readStream, void** arg_writeStream, long arg_transferBufferSize) =>
-        ((delegate* unmanaged<void*, void**, void**, long, void>) ObjCRuntime.Export(ref Cache_CFStreamCreateBoundPair.Value, Native.Library, "CFStreamCreateBoundPair"))(arg_alloc, arg_readStream, arg_writeStream, arg_transferBufferSize);
+        PommeDispatch.call_ptr_ptr_ptr_long_void(ObjCRuntime.Export(ref Cache_CFStreamCreateBoundPair.Value, Native.Library, "CFStreamCreateBoundPair"), arg_alloc, arg_readStream, arg_writeStream, arg_transferBufferSize, "CFStreamCreateBoundPair");
     private static class Cache_CFStreamCreatePairWithSocket { internal static nint Value; }
     public static void CFStreamCreatePairWithSocket(void* arg_alloc, int arg_sock, void** arg_readStream, void** arg_writeStream) =>
-        ((delegate* unmanaged<void*, int, void**, void**, void>) ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithSocket.Value, Native.Library, "CFStreamCreatePairWithSocket"))(arg_alloc, arg_sock, arg_readStream, arg_writeStream);
+        PommeDispatch.call_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithSocket.Value, Native.Library, "CFStreamCreatePairWithSocket"), arg_alloc, arg_sock, arg_readStream, arg_writeStream, "CFStreamCreatePairWithSocket");
     private static class Cache_CFStreamCreatePairWithSocketToHost { internal static nint Value; }
     public static void CFStreamCreatePairWithSocketToHost(void* arg_alloc, void* arg_host, uint arg_port, void** arg_readStream, void** arg_writeStream) =>
-        ((delegate* unmanaged<void*, void*, uint, void**, void**, void>) ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithSocketToHost.Value, Native.Library, "CFStreamCreatePairWithSocketToHost"))(arg_alloc, arg_host, arg_port, arg_readStream, arg_writeStream);
+        PommeDispatch.call_ptr_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithSocketToHost.Value, Native.Library, "CFStreamCreatePairWithSocketToHost"), arg_alloc, arg_host, arg_port, arg_readStream, arg_writeStream, "CFStreamCreatePairWithSocketToHost");
     private static class Cache_CFStreamCreatePairWithPeerSocketSignature { internal static nint Value; }
     public static void CFStreamCreatePairWithPeerSocketSignature(void* arg_alloc, CoreFoundation.CFSocketSignature* arg_signature, void** arg_readStream, void** arg_writeStream) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFSocketSignature*, void**, void**, void>) ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithPeerSocketSignature.Value, Native.Library, "CFStreamCreatePairWithPeerSocketSignature"))(arg_alloc, arg_signature, arg_readStream, arg_writeStream);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithPeerSocketSignature.Value, Native.Library, "CFStreamCreatePairWithPeerSocketSignature"), arg_alloc, arg_signature, arg_readStream, arg_writeStream, "CFStreamCreatePairWithPeerSocketSignature");
     private static class Cache_CFReadStreamGetStatus { internal static nint Value; }
     public static CoreFoundation.CFStreamStatus CFReadStreamGetStatus(void* arg_stream) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamStatus>) ObjCRuntime.Export(ref Cache_CFReadStreamGetStatus.Value, Native.Library, "CFReadStreamGetStatus"))(arg_stream);
+        (CoreFoundation.CFStreamStatus)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFReadStreamGetStatus.Value, Native.Library, "CFReadStreamGetStatus"), arg_stream, "CFReadStreamGetStatus");
     private static class Cache_CFWriteStreamGetStatus { internal static nint Value; }
     public static CoreFoundation.CFStreamStatus CFWriteStreamGetStatus(void* arg_stream) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamStatus>) ObjCRuntime.Export(ref Cache_CFWriteStreamGetStatus.Value, Native.Library, "CFWriteStreamGetStatus"))(arg_stream);
+        (CoreFoundation.CFStreamStatus)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFWriteStreamGetStatus.Value, Native.Library, "CFWriteStreamGetStatus"), arg_stream, "CFWriteStreamGetStatus");
     private static class Cache_CFReadStreamCopyError { internal static nint Value; }
     public static void* CFReadStreamCopyError(void* arg_stream) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFReadStreamCopyError.Value, Native.Library, "CFReadStreamCopyError"))(arg_stream);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFReadStreamCopyError.Value, Native.Library, "CFReadStreamCopyError"), arg_stream, "CFReadStreamCopyError");
     private static class Cache_CFWriteStreamCopyError { internal static nint Value; }
     public static void* CFWriteStreamCopyError(void* arg_stream) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFWriteStreamCopyError.Value, Native.Library, "CFWriteStreamCopyError"))(arg_stream);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFWriteStreamCopyError.Value, Native.Library, "CFWriteStreamCopyError"), arg_stream, "CFWriteStreamCopyError");
     private static class Cache_CFReadStreamOpen { internal static nint Value; }
     public static byte CFReadStreamOpen(void* arg_stream) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFReadStreamOpen.Value, Native.Library, "CFReadStreamOpen"))(arg_stream);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFReadStreamOpen.Value, Native.Library, "CFReadStreamOpen"), arg_stream, "CFReadStreamOpen");
     private static class Cache_CFWriteStreamOpen { internal static nint Value; }
     public static byte CFWriteStreamOpen(void* arg_stream) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFWriteStreamOpen.Value, Native.Library, "CFWriteStreamOpen"))(arg_stream);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFWriteStreamOpen.Value, Native.Library, "CFWriteStreamOpen"), arg_stream, "CFWriteStreamOpen");
     private static class Cache_CFReadStreamClose { internal static nint Value; }
     public static void CFReadStreamClose(void* arg_stream) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFReadStreamClose.Value, Native.Library, "CFReadStreamClose"))(arg_stream);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFReadStreamClose.Value, Native.Library, "CFReadStreamClose"), arg_stream, "CFReadStreamClose");
     private static class Cache_CFWriteStreamClose { internal static nint Value; }
     public static void CFWriteStreamClose(void* arg_stream) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFWriteStreamClose.Value, Native.Library, "CFWriteStreamClose"))(arg_stream);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFWriteStreamClose.Value, Native.Library, "CFWriteStreamClose"), arg_stream, "CFWriteStreamClose");
     private static class Cache_CFReadStreamHasBytesAvailable { internal static nint Value; }
     public static byte CFReadStreamHasBytesAvailable(void* arg_stream) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFReadStreamHasBytesAvailable.Value, Native.Library, "CFReadStreamHasBytesAvailable"))(arg_stream);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFReadStreamHasBytesAvailable.Value, Native.Library, "CFReadStreamHasBytesAvailable"), arg_stream, "CFReadStreamHasBytesAvailable");
     private static class Cache_CFReadStreamRead { internal static nint Value; }
     public static long CFReadStreamRead(void* arg_stream, byte* arg_buffer, long arg_bufferLength) =>
-        ((delegate* unmanaged<void*, byte*, long, long>) ObjCRuntime.Export(ref Cache_CFReadStreamRead.Value, Native.Library, "CFReadStreamRead"))(arg_stream, arg_buffer, arg_bufferLength);
+        PommeDispatch.call_ptr_ptr_long_long(ObjCRuntime.Export(ref Cache_CFReadStreamRead.Value, Native.Library, "CFReadStreamRead"), arg_stream, arg_buffer, arg_bufferLength, "CFReadStreamRead");
     private static class Cache_CFReadStreamGetBuffer { internal static nint Value; }
     public static byte* CFReadStreamGetBuffer(void* arg_stream, long arg_maxBytesToRead, long* arg_numBytesRead) =>
-        ((delegate* unmanaged<void*, long, long*, byte*>) ObjCRuntime.Export(ref Cache_CFReadStreamGetBuffer.Value, Native.Library, "CFReadStreamGetBuffer"))(arg_stream, arg_maxBytesToRead, arg_numBytesRead);
+        (byte*)PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFReadStreamGetBuffer.Value, Native.Library, "CFReadStreamGetBuffer"), arg_stream, arg_maxBytesToRead, arg_numBytesRead, "CFReadStreamGetBuffer");
     private static class Cache_CFWriteStreamCanAcceptBytes { internal static nint Value; }
     public static byte CFWriteStreamCanAcceptBytes(void* arg_stream) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFWriteStreamCanAcceptBytes.Value, Native.Library, "CFWriteStreamCanAcceptBytes"))(arg_stream);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFWriteStreamCanAcceptBytes.Value, Native.Library, "CFWriteStreamCanAcceptBytes"), arg_stream, "CFWriteStreamCanAcceptBytes");
     private static class Cache_CFWriteStreamWrite { internal static nint Value; }
     public static long CFWriteStreamWrite(void* arg_stream, byte* arg_buffer, long arg_bufferLength) =>
-        ((delegate* unmanaged<void*, byte*, long, long>) ObjCRuntime.Export(ref Cache_CFWriteStreamWrite.Value, Native.Library, "CFWriteStreamWrite"))(arg_stream, arg_buffer, arg_bufferLength);
+        PommeDispatch.call_ptr_ptr_long_long(ObjCRuntime.Export(ref Cache_CFWriteStreamWrite.Value, Native.Library, "CFWriteStreamWrite"), arg_stream, arg_buffer, arg_bufferLength, "CFWriteStreamWrite");
     private static class Cache_CFReadStreamCopyProperty { internal static nint Value; }
     public static void* CFReadStreamCopyProperty(void* arg_stream, void* arg_propertyName) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFReadStreamCopyProperty.Value, Native.Library, "CFReadStreamCopyProperty"))(arg_stream, arg_propertyName);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFReadStreamCopyProperty.Value, Native.Library, "CFReadStreamCopyProperty"), arg_stream, arg_propertyName, "CFReadStreamCopyProperty");
     private static class Cache_CFWriteStreamCopyProperty { internal static nint Value; }
     public static void* CFWriteStreamCopyProperty(void* arg_stream, void* arg_propertyName) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFWriteStreamCopyProperty.Value, Native.Library, "CFWriteStreamCopyProperty"))(arg_stream, arg_propertyName);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFWriteStreamCopyProperty.Value, Native.Library, "CFWriteStreamCopyProperty"), arg_stream, arg_propertyName, "CFWriteStreamCopyProperty");
     private static class Cache_CFReadStreamSetProperty { internal static nint Value; }
     public static byte CFReadStreamSetProperty(void* arg_stream, void* arg_propertyName, void* arg_propertyValue) =>
-        ((delegate* unmanaged<void*, void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFReadStreamSetProperty.Value, Native.Library, "CFReadStreamSetProperty"))(arg_stream, arg_propertyName, arg_propertyValue);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFReadStreamSetProperty.Value, Native.Library, "CFReadStreamSetProperty"), arg_stream, arg_propertyName, arg_propertyValue, "CFReadStreamSetProperty");
     private static class Cache_CFWriteStreamSetProperty { internal static nint Value; }
     public static byte CFWriteStreamSetProperty(void* arg_stream, void* arg_propertyName, void* arg_propertyValue) =>
-        ((delegate* unmanaged<void*, void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFWriteStreamSetProperty.Value, Native.Library, "CFWriteStreamSetProperty"))(arg_stream, arg_propertyName, arg_propertyValue);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFWriteStreamSetProperty.Value, Native.Library, "CFWriteStreamSetProperty"), arg_stream, arg_propertyName, arg_propertyValue, "CFWriteStreamSetProperty");
     private static class Cache_CFReadStreamSetClient { internal static nint Value; }
     public static byte CFReadStreamSetClient(void* arg_stream, ulong arg_streamEvents, void* arg_clientCB, CoreFoundation.CFStreamClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, ulong, void*, CoreFoundation.CFStreamClientContext*, byte>) ObjCRuntime.Export(ref Cache_CFReadStreamSetClient.Value, Native.Library, "CFReadStreamSetClient"))(arg_stream, arg_streamEvents, arg_clientCB, arg_clientContext);
+        PommeDispatch.call_ptr_ulong_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFReadStreamSetClient.Value, Native.Library, "CFReadStreamSetClient"), arg_stream, arg_streamEvents, arg_clientCB, arg_clientContext, "CFReadStreamSetClient");
     private static class Cache_CFWriteStreamSetClient { internal static nint Value; }
     public static byte CFWriteStreamSetClient(void* arg_stream, ulong arg_streamEvents, void* arg_clientCB, CoreFoundation.CFStreamClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, ulong, void*, CoreFoundation.CFStreamClientContext*, byte>) ObjCRuntime.Export(ref Cache_CFWriteStreamSetClient.Value, Native.Library, "CFWriteStreamSetClient"))(arg_stream, arg_streamEvents, arg_clientCB, arg_clientContext);
+        PommeDispatch.call_ptr_ulong_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFWriteStreamSetClient.Value, Native.Library, "CFWriteStreamSetClient"), arg_stream, arg_streamEvents, arg_clientCB, arg_clientContext, "CFWriteStreamSetClient");
     private static class Cache_CFReadStreamScheduleWithRunLoop { internal static nint Value; }
     public static void CFReadStreamScheduleWithRunLoop(void* arg_stream, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFReadStreamScheduleWithRunLoop.Value, Native.Library, "CFReadStreamScheduleWithRunLoop"))(arg_stream, arg_runLoop, arg_runLoopMode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFReadStreamScheduleWithRunLoop.Value, Native.Library, "CFReadStreamScheduleWithRunLoop"), arg_stream, arg_runLoop, arg_runLoopMode, "CFReadStreamScheduleWithRunLoop");
     private static class Cache_CFWriteStreamScheduleWithRunLoop { internal static nint Value; }
     public static void CFWriteStreamScheduleWithRunLoop(void* arg_stream, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFWriteStreamScheduleWithRunLoop.Value, Native.Library, "CFWriteStreamScheduleWithRunLoop"))(arg_stream, arg_runLoop, arg_runLoopMode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFWriteStreamScheduleWithRunLoop.Value, Native.Library, "CFWriteStreamScheduleWithRunLoop"), arg_stream, arg_runLoop, arg_runLoopMode, "CFWriteStreamScheduleWithRunLoop");
     private static class Cache_CFReadStreamUnscheduleFromRunLoop { internal static nint Value; }
     public static void CFReadStreamUnscheduleFromRunLoop(void* arg_stream, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFReadStreamUnscheduleFromRunLoop.Value, Native.Library, "CFReadStreamUnscheduleFromRunLoop"))(arg_stream, arg_runLoop, arg_runLoopMode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFReadStreamUnscheduleFromRunLoop.Value, Native.Library, "CFReadStreamUnscheduleFromRunLoop"), arg_stream, arg_runLoop, arg_runLoopMode, "CFReadStreamUnscheduleFromRunLoop");
     private static class Cache_CFWriteStreamUnscheduleFromRunLoop { internal static nint Value; }
     public static void CFWriteStreamUnscheduleFromRunLoop(void* arg_stream, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFWriteStreamUnscheduleFromRunLoop.Value, Native.Library, "CFWriteStreamUnscheduleFromRunLoop"))(arg_stream, arg_runLoop, arg_runLoopMode);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFWriteStreamUnscheduleFromRunLoop.Value, Native.Library, "CFWriteStreamUnscheduleFromRunLoop"), arg_stream, arg_runLoop, arg_runLoopMode, "CFWriteStreamUnscheduleFromRunLoop");
     private static class Cache_CFReadStreamSetDispatchQueue { internal static nint Value; }
     public static void CFReadStreamSetDispatchQueue(void* arg_stream, ObjCRuntime.NSObject arg_q) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_CFReadStreamSetDispatchQueue.Value, Native.Library, "CFReadStreamSetDispatchQueue"))(arg_stream, arg_q);
+        PommeDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_CFReadStreamSetDispatchQueue.Value, Native.Library, "CFReadStreamSetDispatchQueue"), arg_stream, arg_q.Handle, "CFReadStreamSetDispatchQueue");
     private static class Cache_CFWriteStreamSetDispatchQueue { internal static nint Value; }
     public static void CFWriteStreamSetDispatchQueue(void* arg_stream, ObjCRuntime.NSObject arg_q) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_CFWriteStreamSetDispatchQueue.Value, Native.Library, "CFWriteStreamSetDispatchQueue"))(arg_stream, arg_q);
+        PommeDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_CFWriteStreamSetDispatchQueue.Value, Native.Library, "CFWriteStreamSetDispatchQueue"), arg_stream, arg_q.Handle, "CFWriteStreamSetDispatchQueue");
     private static class Cache_CFReadStreamCopyDispatchQueue { internal static nint Value; }
     public static ObjCRuntime.NSObject CFReadStreamCopyDispatchQueue(void* arg_stream) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_CFReadStreamCopyDispatchQueue.Value, Native.Library, "CFReadStreamCopyDispatchQueue"))(arg_stream);
+        new ObjCRuntime.NSObject(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_CFReadStreamCopyDispatchQueue.Value, Native.Library, "CFReadStreamCopyDispatchQueue"), arg_stream, "CFReadStreamCopyDispatchQueue"));
     private static class Cache_CFWriteStreamCopyDispatchQueue { internal static nint Value; }
     public static ObjCRuntime.NSObject CFWriteStreamCopyDispatchQueue(void* arg_stream) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_CFWriteStreamCopyDispatchQueue.Value, Native.Library, "CFWriteStreamCopyDispatchQueue"))(arg_stream);
+        new ObjCRuntime.NSObject(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_CFWriteStreamCopyDispatchQueue.Value, Native.Library, "CFWriteStreamCopyDispatchQueue"), arg_stream, "CFWriteStreamCopyDispatchQueue"));
     private static class Cache_CFReadStreamGetError { internal static nint Value; }
     public static CoreFoundation.CFStreamError CFReadStreamGetError(void* arg_stream) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamError>) ObjCRuntime.Export(ref Cache_CFReadStreamGetError.Value, Native.Library, "CFReadStreamGetError"))(arg_stream);
+        PommeDispatch.call_ptr_CoreFoundation_CFStreamError(ObjCRuntime.Export(ref Cache_CFReadStreamGetError.Value, Native.Library, "CFReadStreamGetError"), arg_stream, "CFReadStreamGetError");
     private static class Cache_CFWriteStreamGetError { internal static nint Value; }
     public static CoreFoundation.CFStreamError CFWriteStreamGetError(void* arg_stream) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamError>) ObjCRuntime.Export(ref Cache_CFWriteStreamGetError.Value, Native.Library, "CFWriteStreamGetError"))(arg_stream);
+        PommeDispatch.call_ptr_CoreFoundation_CFStreamError(ObjCRuntime.Export(ref Cache_CFWriteStreamGetError.Value, Native.Library, "CFWriteStreamGetError"), arg_stream, "CFWriteStreamGetError");
     private static class Cache_CFPropertyListCreateFromXMLData { internal static nint Value; }
     public static void* CFPropertyListCreateFromXMLData(void* arg_allocator, void* arg_xmlData, ulong arg_mutabilityOption, void** arg_errorString) =>
-        ((delegate* unmanaged<void*, void*, ulong, void**, void*>) ObjCRuntime.Export(ref Cache_CFPropertyListCreateFromXMLData.Value, Native.Library, "CFPropertyListCreateFromXMLData"))(arg_allocator, arg_xmlData, arg_mutabilityOption, arg_errorString);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPropertyListCreateFromXMLData.Value, Native.Library, "CFPropertyListCreateFromXMLData"), arg_allocator, arg_xmlData, arg_mutabilityOption, arg_errorString, "CFPropertyListCreateFromXMLData");
     private static class Cache_CFPropertyListCreateXMLData { internal static nint Value; }
     public static void* CFPropertyListCreateXMLData(void* arg_allocator, void* arg_propertyList) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPropertyListCreateXMLData.Value, Native.Library, "CFPropertyListCreateXMLData"))(arg_allocator, arg_propertyList);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPropertyListCreateXMLData.Value, Native.Library, "CFPropertyListCreateXMLData"), arg_allocator, arg_propertyList, "CFPropertyListCreateXMLData");
     private static class Cache_CFPropertyListCreateDeepCopy { internal static nint Value; }
     public static void* CFPropertyListCreateDeepCopy(void* arg_allocator, void* arg_propertyList, ulong arg_mutabilityOption) =>
-        ((delegate* unmanaged<void*, void*, ulong, void*>) ObjCRuntime.Export(ref Cache_CFPropertyListCreateDeepCopy.Value, Native.Library, "CFPropertyListCreateDeepCopy"))(arg_allocator, arg_propertyList, arg_mutabilityOption);
+        PommeDispatch.call_ptr_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_CFPropertyListCreateDeepCopy.Value, Native.Library, "CFPropertyListCreateDeepCopy"), arg_allocator, arg_propertyList, arg_mutabilityOption, "CFPropertyListCreateDeepCopy");
     private static class Cache_CFPropertyListIsValid { internal static nint Value; }
     public static byte CFPropertyListIsValid(void* arg_plist, CoreFoundation.CFPropertyListFormat arg_format) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFPropertyListFormat, byte>) ObjCRuntime.Export(ref Cache_CFPropertyListIsValid.Value, Native.Library, "CFPropertyListIsValid"))(arg_plist, arg_format);
+        PommeDispatch.call_ptr_long_byte(ObjCRuntime.Export(ref Cache_CFPropertyListIsValid.Value, Native.Library, "CFPropertyListIsValid"), arg_plist, (long)arg_format, "CFPropertyListIsValid");
     private static class Cache_CFPropertyListWriteToStream { internal static nint Value; }
     public static long CFPropertyListWriteToStream(void* arg_propertyList, void* arg_stream, CoreFoundation.CFPropertyListFormat arg_format, void** arg_errorString) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFPropertyListFormat, void**, long>) ObjCRuntime.Export(ref Cache_CFPropertyListWriteToStream.Value, Native.Library, "CFPropertyListWriteToStream"))(arg_propertyList, arg_stream, arg_format, arg_errorString);
+        PommeDispatch.call_ptr_ptr_long_ptr_long(ObjCRuntime.Export(ref Cache_CFPropertyListWriteToStream.Value, Native.Library, "CFPropertyListWriteToStream"), arg_propertyList, arg_stream, (long)arg_format, arg_errorString, "CFPropertyListWriteToStream");
     private static class Cache_CFPropertyListCreateFromStream { internal static nint Value; }
     public static void* CFPropertyListCreateFromStream(void* arg_allocator, void* arg_stream, long arg_streamLength, ulong arg_mutabilityOption, CoreFoundation.CFPropertyListFormat* arg_format, void** arg_errorString) =>
-        ((delegate* unmanaged<void*, void*, long, ulong, CoreFoundation.CFPropertyListFormat*, void**, void*>) ObjCRuntime.Export(ref Cache_CFPropertyListCreateFromStream.Value, Native.Library, "CFPropertyListCreateFromStream"))(arg_allocator, arg_stream, arg_streamLength, arg_mutabilityOption, arg_format, arg_errorString);
+        PommeDispatch.call_ptr_ptr_long_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPropertyListCreateFromStream.Value, Native.Library, "CFPropertyListCreateFromStream"), arg_allocator, arg_stream, arg_streamLength, arg_mutabilityOption, arg_format, arg_errorString, "CFPropertyListCreateFromStream");
     private static class Cache_CFPropertyListCreateWithData { internal static nint Value; }
     public static void* CFPropertyListCreateWithData(void* arg_allocator, void* arg_data, ulong arg_options, CoreFoundation.CFPropertyListFormat* arg_format, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, ulong, CoreFoundation.CFPropertyListFormat*, void**, void*>) ObjCRuntime.Export(ref Cache_CFPropertyListCreateWithData.Value, Native.Library, "CFPropertyListCreateWithData"))(arg_allocator, arg_data, arg_options, arg_format, arg_error);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPropertyListCreateWithData.Value, Native.Library, "CFPropertyListCreateWithData"), arg_allocator, arg_data, arg_options, arg_format, arg_error, "CFPropertyListCreateWithData");
     private static class Cache_CFPropertyListCreateWithStream { internal static nint Value; }
     public static void* CFPropertyListCreateWithStream(void* arg_allocator, void* arg_stream, long arg_streamLength, ulong arg_options, CoreFoundation.CFPropertyListFormat* arg_format, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, long, ulong, CoreFoundation.CFPropertyListFormat*, void**, void*>) ObjCRuntime.Export(ref Cache_CFPropertyListCreateWithStream.Value, Native.Library, "CFPropertyListCreateWithStream"))(arg_allocator, arg_stream, arg_streamLength, arg_options, arg_format, arg_error);
+        PommeDispatch.call_ptr_ptr_long_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPropertyListCreateWithStream.Value, Native.Library, "CFPropertyListCreateWithStream"), arg_allocator, arg_stream, arg_streamLength, arg_options, arg_format, arg_error, "CFPropertyListCreateWithStream");
     private static class Cache_CFPropertyListWrite { internal static nint Value; }
     public static long CFPropertyListWrite(void* arg_propertyList, void* arg_stream, CoreFoundation.CFPropertyListFormat arg_format, ulong arg_options, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFPropertyListFormat, ulong, void**, long>) ObjCRuntime.Export(ref Cache_CFPropertyListWrite.Value, Native.Library, "CFPropertyListWrite"))(arg_propertyList, arg_stream, arg_format, arg_options, arg_error);
+        PommeDispatch.call_ptr_ptr_long_ulong_ptr_long(ObjCRuntime.Export(ref Cache_CFPropertyListWrite.Value, Native.Library, "CFPropertyListWrite"), arg_propertyList, arg_stream, (long)arg_format, arg_options, arg_error, "CFPropertyListWrite");
     private static class Cache_CFPropertyListCreateData { internal static nint Value; }
     public static void* CFPropertyListCreateData(void* arg_allocator, void* arg_propertyList, CoreFoundation.CFPropertyListFormat arg_format, ulong arg_options, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFPropertyListFormat, ulong, void**, void*>) ObjCRuntime.Export(ref Cache_CFPropertyListCreateData.Value, Native.Library, "CFPropertyListCreateData"))(arg_allocator, arg_propertyList, arg_format, arg_options, arg_error);
+        PommeDispatch.call_ptr_ptr_long_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPropertyListCreateData.Value, Native.Library, "CFPropertyListCreateData"), arg_allocator, arg_propertyList, (long)arg_format, arg_options, arg_error, "CFPropertyListCreateData");
     private static class Cache_CFSetGetTypeID { internal static nint Value; }
     public static ulong CFSetGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFSetGetTypeID.Value, Native.Library, "CFSetGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFSetGetTypeID.Value, Native.Library, "CFSetGetTypeID"), "CFSetGetTypeID");
     private static class Cache_CFSetCreate { internal static nint Value; }
     public static void* CFSetCreate(void* arg_allocator, void** arg_values, long arg_numValues, CoreFoundation.CFSetCallBacks* arg_callBacks) =>
-        ((delegate* unmanaged<void*, void**, long, CoreFoundation.CFSetCallBacks*, void*>) ObjCRuntime.Export(ref Cache_CFSetCreate.Value, Native.Library, "CFSetCreate"))(arg_allocator, arg_values, arg_numValues, arg_callBacks);
+        PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSetCreate.Value, Native.Library, "CFSetCreate"), arg_allocator, arg_values, arg_numValues, arg_callBacks, "CFSetCreate");
     private static class Cache_CFSetCreateCopy { internal static nint Value; }
     public static void* CFSetCreateCopy(void* arg_allocator, void* arg_theSet) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFSetCreateCopy.Value, Native.Library, "CFSetCreateCopy"))(arg_allocator, arg_theSet);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSetCreateCopy.Value, Native.Library, "CFSetCreateCopy"), arg_allocator, arg_theSet, "CFSetCreateCopy");
     private static class Cache_CFSetCreateMutable { internal static nint Value; }
     public static void* CFSetCreateMutable(void* arg_allocator, long arg_capacity, CoreFoundation.CFSetCallBacks* arg_callBacks) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFSetCallBacks*, void*>) ObjCRuntime.Export(ref Cache_CFSetCreateMutable.Value, Native.Library, "CFSetCreateMutable"))(arg_allocator, arg_capacity, arg_callBacks);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSetCreateMutable.Value, Native.Library, "CFSetCreateMutable"), arg_allocator, arg_capacity, arg_callBacks, "CFSetCreateMutable");
     private static class Cache_CFSetCreateMutableCopy { internal static nint Value; }
     public static void* CFSetCreateMutableCopy(void* arg_allocator, long arg_capacity, void* arg_theSet) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFSetCreateMutableCopy.Value, Native.Library, "CFSetCreateMutableCopy"))(arg_allocator, arg_capacity, arg_theSet);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSetCreateMutableCopy.Value, Native.Library, "CFSetCreateMutableCopy"), arg_allocator, arg_capacity, arg_theSet, "CFSetCreateMutableCopy");
     private static class Cache_CFSetGetCount { internal static nint Value; }
     public static long CFSetGetCount(void* arg_theSet) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFSetGetCount.Value, Native.Library, "CFSetGetCount"))(arg_theSet);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFSetGetCount.Value, Native.Library, "CFSetGetCount"), arg_theSet, "CFSetGetCount");
     private static class Cache_CFSetGetCountOfValue { internal static nint Value; }
     public static long CFSetGetCountOfValue(void* arg_theSet, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, long>) ObjCRuntime.Export(ref Cache_CFSetGetCountOfValue.Value, Native.Library, "CFSetGetCountOfValue"))(arg_theSet, arg_value);
+        PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFSetGetCountOfValue.Value, Native.Library, "CFSetGetCountOfValue"), arg_theSet, arg_value, "CFSetGetCountOfValue");
     private static class Cache_CFSetContainsValue { internal static nint Value; }
     public static byte CFSetContainsValue(void* arg_theSet, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFSetContainsValue.Value, Native.Library, "CFSetContainsValue"))(arg_theSet, arg_value);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFSetContainsValue.Value, Native.Library, "CFSetContainsValue"), arg_theSet, arg_value, "CFSetContainsValue");
     private static class Cache_CFSetGetValue { internal static nint Value; }
     public static void* CFSetGetValue(void* arg_theSet, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFSetGetValue.Value, Native.Library, "CFSetGetValue"))(arg_theSet, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFSetGetValue.Value, Native.Library, "CFSetGetValue"), arg_theSet, arg_value, "CFSetGetValue");
     private static class Cache_CFSetGetValueIfPresent { internal static nint Value; }
     public static byte CFSetGetValueIfPresent(void* arg_theSet, void* arg_candidate, void** arg_value) =>
-        ((delegate* unmanaged<void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFSetGetValueIfPresent.Value, Native.Library, "CFSetGetValueIfPresent"))(arg_theSet, arg_candidate, arg_value);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFSetGetValueIfPresent.Value, Native.Library, "CFSetGetValueIfPresent"), arg_theSet, arg_candidate, arg_value, "CFSetGetValueIfPresent");
     private static class Cache_CFSetGetValues { internal static nint Value; }
     public static void CFSetGetValues(void* arg_theSet, void** arg_values) =>
-        ((delegate* unmanaged<void*, void**, void>) ObjCRuntime.Export(ref Cache_CFSetGetValues.Value, Native.Library, "CFSetGetValues"))(arg_theSet, arg_values);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFSetGetValues.Value, Native.Library, "CFSetGetValues"), arg_theSet, arg_values, "CFSetGetValues");
     private static class Cache_CFSetApplyFunction { internal static nint Value; }
     public static void CFSetApplyFunction(void* arg_theSet, void* arg_applier, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFSetApplyFunction.Value, Native.Library, "CFSetApplyFunction"))(arg_theSet, arg_applier, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFSetApplyFunction.Value, Native.Library, "CFSetApplyFunction"), arg_theSet, arg_applier, arg_context, "CFSetApplyFunction");
     private static class Cache_CFSetAddValue { internal static nint Value; }
     public static void CFSetAddValue(void* arg_theSet, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFSetAddValue.Value, Native.Library, "CFSetAddValue"))(arg_theSet, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFSetAddValue.Value, Native.Library, "CFSetAddValue"), arg_theSet, arg_value, "CFSetAddValue");
     private static class Cache_CFSetReplaceValue { internal static nint Value; }
     public static void CFSetReplaceValue(void* arg_theSet, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFSetReplaceValue.Value, Native.Library, "CFSetReplaceValue"))(arg_theSet, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFSetReplaceValue.Value, Native.Library, "CFSetReplaceValue"), arg_theSet, arg_value, "CFSetReplaceValue");
     private static class Cache_CFSetSetValue { internal static nint Value; }
     public static void CFSetSetValue(void* arg_theSet, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFSetSetValue.Value, Native.Library, "CFSetSetValue"))(arg_theSet, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFSetSetValue.Value, Native.Library, "CFSetSetValue"), arg_theSet, arg_value, "CFSetSetValue");
     private static class Cache_CFSetRemoveValue { internal static nint Value; }
     public static void CFSetRemoveValue(void* arg_theSet, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFSetRemoveValue.Value, Native.Library, "CFSetRemoveValue"))(arg_theSet, arg_value);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFSetRemoveValue.Value, Native.Library, "CFSetRemoveValue"), arg_theSet, arg_value, "CFSetRemoveValue");
     private static class Cache_CFSetRemoveAllValues { internal static nint Value; }
     public static void CFSetRemoveAllValues(void* arg_theSet) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFSetRemoveAllValues.Value, Native.Library, "CFSetRemoveAllValues"))(arg_theSet);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFSetRemoveAllValues.Value, Native.Library, "CFSetRemoveAllValues"), arg_theSet, "CFSetRemoveAllValues");
     private static class Cache_CFTreeGetTypeID { internal static nint Value; }
     public static ulong CFTreeGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFTreeGetTypeID.Value, Native.Library, "CFTreeGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFTreeGetTypeID.Value, Native.Library, "CFTreeGetTypeID"), "CFTreeGetTypeID");
     private static class Cache_CFTreeCreate { internal static nint Value; }
     public static void* CFTreeCreate(void* arg_allocator, CoreFoundation.CFTreeContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFTreeContext*, void*>) ObjCRuntime.Export(ref Cache_CFTreeCreate.Value, Native.Library, "CFTreeCreate"))(arg_allocator, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTreeCreate.Value, Native.Library, "CFTreeCreate"), arg_allocator, arg_context, "CFTreeCreate");
     private static class Cache_CFTreeGetParent { internal static nint Value; }
     public static void* CFTreeGetParent(void* arg_tree) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFTreeGetParent.Value, Native.Library, "CFTreeGetParent"))(arg_tree);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTreeGetParent.Value, Native.Library, "CFTreeGetParent"), arg_tree, "CFTreeGetParent");
     private static class Cache_CFTreeGetNextSibling { internal static nint Value; }
     public static void* CFTreeGetNextSibling(void* arg_tree) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFTreeGetNextSibling.Value, Native.Library, "CFTreeGetNextSibling"))(arg_tree);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTreeGetNextSibling.Value, Native.Library, "CFTreeGetNextSibling"), arg_tree, "CFTreeGetNextSibling");
     private static class Cache_CFTreeGetFirstChild { internal static nint Value; }
     public static void* CFTreeGetFirstChild(void* arg_tree) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFTreeGetFirstChild.Value, Native.Library, "CFTreeGetFirstChild"))(arg_tree);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTreeGetFirstChild.Value, Native.Library, "CFTreeGetFirstChild"), arg_tree, "CFTreeGetFirstChild");
     private static class Cache_CFTreeGetContext { internal static nint Value; }
     public static void CFTreeGetContext(void* arg_tree, CoreFoundation.CFTreeContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFTreeContext*, void>) ObjCRuntime.Export(ref Cache_CFTreeGetContext.Value, Native.Library, "CFTreeGetContext"))(arg_tree, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeGetContext.Value, Native.Library, "CFTreeGetContext"), arg_tree, arg_context, "CFTreeGetContext");
     private static class Cache_CFTreeGetChildCount { internal static nint Value; }
     public static long CFTreeGetChildCount(void* arg_tree) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFTreeGetChildCount.Value, Native.Library, "CFTreeGetChildCount"))(arg_tree);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFTreeGetChildCount.Value, Native.Library, "CFTreeGetChildCount"), arg_tree, "CFTreeGetChildCount");
     private static class Cache_CFTreeGetChildAtIndex { internal static nint Value; }
     public static void* CFTreeGetChildAtIndex(void* arg_tree, long arg_idx) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_CFTreeGetChildAtIndex.Value, Native.Library, "CFTreeGetChildAtIndex"))(arg_tree, arg_idx);
+        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFTreeGetChildAtIndex.Value, Native.Library, "CFTreeGetChildAtIndex"), arg_tree, arg_idx, "CFTreeGetChildAtIndex");
     private static class Cache_CFTreeGetChildren { internal static nint Value; }
     public static void CFTreeGetChildren(void* arg_tree, void** arg_children) =>
-        ((delegate* unmanaged<void*, void**, void>) ObjCRuntime.Export(ref Cache_CFTreeGetChildren.Value, Native.Library, "CFTreeGetChildren"))(arg_tree, arg_children);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeGetChildren.Value, Native.Library, "CFTreeGetChildren"), arg_tree, arg_children, "CFTreeGetChildren");
     private static class Cache_CFTreeApplyFunctionToChildren { internal static nint Value; }
     public static void CFTreeApplyFunctionToChildren(void* arg_tree, void* arg_applier, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFTreeApplyFunctionToChildren.Value, Native.Library, "CFTreeApplyFunctionToChildren"))(arg_tree, arg_applier, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeApplyFunctionToChildren.Value, Native.Library, "CFTreeApplyFunctionToChildren"), arg_tree, arg_applier, arg_context, "CFTreeApplyFunctionToChildren");
     private static class Cache_CFTreeFindRoot { internal static nint Value; }
     public static void* CFTreeFindRoot(void* arg_tree) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFTreeFindRoot.Value, Native.Library, "CFTreeFindRoot"))(arg_tree);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFTreeFindRoot.Value, Native.Library, "CFTreeFindRoot"), arg_tree, "CFTreeFindRoot");
     private static class Cache_CFTreeSetContext { internal static nint Value; }
     public static void CFTreeSetContext(void* arg_tree, CoreFoundation.CFTreeContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFTreeContext*, void>) ObjCRuntime.Export(ref Cache_CFTreeSetContext.Value, Native.Library, "CFTreeSetContext"))(arg_tree, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeSetContext.Value, Native.Library, "CFTreeSetContext"), arg_tree, arg_context, "CFTreeSetContext");
     private static class Cache_CFTreePrependChild { internal static nint Value; }
     public static void CFTreePrependChild(void* arg_tree, void* arg_newChild) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFTreePrependChild.Value, Native.Library, "CFTreePrependChild"))(arg_tree, arg_newChild);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFTreePrependChild.Value, Native.Library, "CFTreePrependChild"), arg_tree, arg_newChild, "CFTreePrependChild");
     private static class Cache_CFTreeAppendChild { internal static nint Value; }
     public static void CFTreeAppendChild(void* arg_tree, void* arg_newChild) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFTreeAppendChild.Value, Native.Library, "CFTreeAppendChild"))(arg_tree, arg_newChild);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeAppendChild.Value, Native.Library, "CFTreeAppendChild"), arg_tree, arg_newChild, "CFTreeAppendChild");
     private static class Cache_CFTreeInsertSibling { internal static nint Value; }
     public static void CFTreeInsertSibling(void* arg_tree, void* arg_newSibling) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFTreeInsertSibling.Value, Native.Library, "CFTreeInsertSibling"))(arg_tree, arg_newSibling);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeInsertSibling.Value, Native.Library, "CFTreeInsertSibling"), arg_tree, arg_newSibling, "CFTreeInsertSibling");
     private static class Cache_CFTreeRemove { internal static nint Value; }
     public static void CFTreeRemove(void* arg_tree) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFTreeRemove.Value, Native.Library, "CFTreeRemove"))(arg_tree);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeRemove.Value, Native.Library, "CFTreeRemove"), arg_tree, "CFTreeRemove");
     private static class Cache_CFTreeRemoveAllChildren { internal static nint Value; }
     public static void CFTreeRemoveAllChildren(void* arg_tree) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFTreeRemoveAllChildren.Value, Native.Library, "CFTreeRemoveAllChildren"))(arg_tree);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeRemoveAllChildren.Value, Native.Library, "CFTreeRemoveAllChildren"), arg_tree, "CFTreeRemoveAllChildren");
     private static class Cache_CFTreeSortChildren { internal static nint Value; }
     public static void CFTreeSortChildren(void* arg_tree, void* arg_comparator, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFTreeSortChildren.Value, Native.Library, "CFTreeSortChildren"))(arg_tree, arg_comparator, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFTreeSortChildren.Value, Native.Library, "CFTreeSortChildren"), arg_tree, arg_comparator, arg_context, "CFTreeSortChildren");
     private static class Cache_CFURLCreateDataAndPropertiesFromResource { internal static nint Value; }
     public static byte CFURLCreateDataAndPropertiesFromResource(void* arg_alloc, void* arg_url, void** arg_resourceData, void** arg_properties, void* arg_desiredProperties, int* arg_errorCode) =>
-        ((delegate* unmanaged<void*, void*, void**, void**, void*, int*, byte>) ObjCRuntime.Export(ref Cache_CFURLCreateDataAndPropertiesFromResource.Value, Native.Library, "CFURLCreateDataAndPropertiesFromResource"))(arg_alloc, arg_url, arg_resourceData, arg_properties, arg_desiredProperties, arg_errorCode);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLCreateDataAndPropertiesFromResource.Value, Native.Library, "CFURLCreateDataAndPropertiesFromResource"), arg_alloc, arg_url, arg_resourceData, arg_properties, arg_desiredProperties, arg_errorCode, "CFURLCreateDataAndPropertiesFromResource");
     private static class Cache_CFURLWriteDataAndPropertiesToResource { internal static nint Value; }
     public static byte CFURLWriteDataAndPropertiesToResource(void* arg_url, void* arg_dataToWrite, void* arg_propertiesToWrite, int* arg_errorCode) =>
-        ((delegate* unmanaged<void*, void*, void*, int*, byte>) ObjCRuntime.Export(ref Cache_CFURLWriteDataAndPropertiesToResource.Value, Native.Library, "CFURLWriteDataAndPropertiesToResource"))(arg_url, arg_dataToWrite, arg_propertiesToWrite, arg_errorCode);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLWriteDataAndPropertiesToResource.Value, Native.Library, "CFURLWriteDataAndPropertiesToResource"), arg_url, arg_dataToWrite, arg_propertiesToWrite, arg_errorCode, "CFURLWriteDataAndPropertiesToResource");
     private static class Cache_CFURLDestroyResource { internal static nint Value; }
     public static byte CFURLDestroyResource(void* arg_url, int* arg_errorCode) =>
-        ((delegate* unmanaged<void*, int*, byte>) ObjCRuntime.Export(ref Cache_CFURLDestroyResource.Value, Native.Library, "CFURLDestroyResource"))(arg_url, arg_errorCode);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLDestroyResource.Value, Native.Library, "CFURLDestroyResource"), arg_url, arg_errorCode, "CFURLDestroyResource");
     private static class Cache_CFURLCreatePropertyFromResource { internal static nint Value; }
     public static void* CFURLCreatePropertyFromResource(void* arg_alloc, void* arg_url, void* arg_property, int* arg_errorCode) =>
-        ((delegate* unmanaged<void*, void*, void*, int*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreatePropertyFromResource.Value, Native.Library, "CFURLCreatePropertyFromResource"))(arg_alloc, arg_url, arg_property, arg_errorCode);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreatePropertyFromResource.Value, Native.Library, "CFURLCreatePropertyFromResource"), arg_alloc, arg_url, arg_property, arg_errorCode, "CFURLCreatePropertyFromResource");
     private static class Cache_CFUUIDGetTypeID { internal static nint Value; }
     public static ulong CFUUIDGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFUUIDGetTypeID.Value, Native.Library, "CFUUIDGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFUUIDGetTypeID.Value, Native.Library, "CFUUIDGetTypeID"), "CFUUIDGetTypeID");
     private static class Cache_CFUUIDCreate { internal static nint Value; }
     public static void* CFUUIDCreate(void* arg_alloc) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFUUIDCreate.Value, Native.Library, "CFUUIDCreate"))(arg_alloc);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFUUIDCreate.Value, Native.Library, "CFUUIDCreate"), arg_alloc, "CFUUIDCreate");
     private static class Cache_CFUUIDCreateWithBytes { internal static nint Value; }
     public static void* CFUUIDCreateWithBytes(void* arg_alloc, byte arg_byte0, byte arg_byte1, byte arg_byte2, byte arg_byte3, byte arg_byte4, byte arg_byte5, byte arg_byte6, byte arg_byte7, byte arg_byte8, byte arg_byte9, byte arg_byte10, byte arg_byte11, byte arg_byte12, byte arg_byte13, byte arg_byte14, byte arg_byte15) =>
-        ((delegate* unmanaged<void*, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, void*>) ObjCRuntime.Export(ref Cache_CFUUIDCreateWithBytes.Value, Native.Library, "CFUUIDCreateWithBytes"))(arg_alloc, arg_byte0, arg_byte1, arg_byte2, arg_byte3, arg_byte4, arg_byte5, arg_byte6, arg_byte7, arg_byte8, arg_byte9, arg_byte10, arg_byte11, arg_byte12, arg_byte13, arg_byte14, arg_byte15);
+        PommeDispatch.call_ptr_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_ptr(ObjCRuntime.Export(ref Cache_CFUUIDCreateWithBytes.Value, Native.Library, "CFUUIDCreateWithBytes"), arg_alloc, arg_byte0, arg_byte1, arg_byte2, arg_byte3, arg_byte4, arg_byte5, arg_byte6, arg_byte7, arg_byte8, arg_byte9, arg_byte10, arg_byte11, arg_byte12, arg_byte13, arg_byte14, arg_byte15, "CFUUIDCreateWithBytes");
     private static class Cache_CFUUIDCreateFromString { internal static nint Value; }
     public static void* CFUUIDCreateFromString(void* arg_alloc, void* arg_uuidStr) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFUUIDCreateFromString.Value, Native.Library, "CFUUIDCreateFromString"))(arg_alloc, arg_uuidStr);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFUUIDCreateFromString.Value, Native.Library, "CFUUIDCreateFromString"), arg_alloc, arg_uuidStr, "CFUUIDCreateFromString");
     private static class Cache_CFUUIDCreateString { internal static nint Value; }
     public static void* CFUUIDCreateString(void* arg_alloc, void* arg_uuid) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFUUIDCreateString.Value, Native.Library, "CFUUIDCreateString"))(arg_alloc, arg_uuid);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFUUIDCreateString.Value, Native.Library, "CFUUIDCreateString"), arg_alloc, arg_uuid, "CFUUIDCreateString");
     private static class Cache_CFUUIDGetConstantUUIDWithBytes { internal static nint Value; }
     public static void* CFUUIDGetConstantUUIDWithBytes(void* arg_alloc, byte arg_byte0, byte arg_byte1, byte arg_byte2, byte arg_byte3, byte arg_byte4, byte arg_byte5, byte arg_byte6, byte arg_byte7, byte arg_byte8, byte arg_byte9, byte arg_byte10, byte arg_byte11, byte arg_byte12, byte arg_byte13, byte arg_byte14, byte arg_byte15) =>
-        ((delegate* unmanaged<void*, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, void*>) ObjCRuntime.Export(ref Cache_CFUUIDGetConstantUUIDWithBytes.Value, Native.Library, "CFUUIDGetConstantUUIDWithBytes"))(arg_alloc, arg_byte0, arg_byte1, arg_byte2, arg_byte3, arg_byte4, arg_byte5, arg_byte6, arg_byte7, arg_byte8, arg_byte9, arg_byte10, arg_byte11, arg_byte12, arg_byte13, arg_byte14, arg_byte15);
+        PommeDispatch.call_ptr_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_byte_ptr(ObjCRuntime.Export(ref Cache_CFUUIDGetConstantUUIDWithBytes.Value, Native.Library, "CFUUIDGetConstantUUIDWithBytes"), arg_alloc, arg_byte0, arg_byte1, arg_byte2, arg_byte3, arg_byte4, arg_byte5, arg_byte6, arg_byte7, arg_byte8, arg_byte9, arg_byte10, arg_byte11, arg_byte12, arg_byte13, arg_byte14, arg_byte15, "CFUUIDGetConstantUUIDWithBytes");
     private static class Cache_CFUUIDGetUUIDBytes { internal static nint Value; }
     public static CoreFoundation.CFUUIDBytes CFUUIDGetUUIDBytes(void* arg_uuid) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFUUIDBytes>) ObjCRuntime.Export(ref Cache_CFUUIDGetUUIDBytes.Value, Native.Library, "CFUUIDGetUUIDBytes"))(arg_uuid);
+        PommeDispatch.call_ptr_CoreFoundation_CFUUIDBytes(ObjCRuntime.Export(ref Cache_CFUUIDGetUUIDBytes.Value, Native.Library, "CFUUIDGetUUIDBytes"), arg_uuid, "CFUUIDGetUUIDBytes");
     private static class Cache_CFUUIDCreateFromUUIDBytes { internal static nint Value; }
     public static void* CFUUIDCreateFromUUIDBytes(void* arg_alloc, CoreFoundation.CFUUIDBytes arg_bytes) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFUUIDBytes, void*>) ObjCRuntime.Export(ref Cache_CFUUIDCreateFromUUIDBytes.Value, Native.Library, "CFUUIDCreateFromUUIDBytes"))(arg_alloc, arg_bytes);
+        PommeDispatch.call_ptr_CoreFoundation_CFUUIDBytes_ptr(ObjCRuntime.Export(ref Cache_CFUUIDCreateFromUUIDBytes.Value, Native.Library, "CFUUIDCreateFromUUIDBytes"), arg_alloc, arg_bytes, "CFUUIDCreateFromUUIDBytes");
     private static class Cache_CFBundleGetMainBundle { internal static nint Value; }
     public static void* CFBundleGetMainBundle() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFBundleGetMainBundle.Value, Native.Library, "CFBundleGetMainBundle"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetMainBundle.Value, Native.Library, "CFBundleGetMainBundle"), "CFBundleGetMainBundle");
     private static class Cache_CFBundleGetBundleWithIdentifier { internal static nint Value; }
     public static void* CFBundleGetBundleWithIdentifier(void* arg_bundleID) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetBundleWithIdentifier.Value, Native.Library, "CFBundleGetBundleWithIdentifier"))(arg_bundleID);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetBundleWithIdentifier.Value, Native.Library, "CFBundleGetBundleWithIdentifier"), arg_bundleID, "CFBundleGetBundleWithIdentifier");
     private static class Cache_CFBundleGetAllBundles { internal static nint Value; }
     public static void* CFBundleGetAllBundles() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFBundleGetAllBundles.Value, Native.Library, "CFBundleGetAllBundles"))();
+        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetAllBundles.Value, Native.Library, "CFBundleGetAllBundles"), "CFBundleGetAllBundles");
     private static class Cache_CFBundleGetTypeID { internal static nint Value; }
     public static ulong CFBundleGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFBundleGetTypeID.Value, Native.Library, "CFBundleGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFBundleGetTypeID.Value, Native.Library, "CFBundleGetTypeID"), "CFBundleGetTypeID");
     private static class Cache_CFBundleCreate { internal static nint Value; }
     public static void* CFBundleCreate(void* arg_allocator, void* arg_bundleURL) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCreate.Value, Native.Library, "CFBundleCreate"))(arg_allocator, arg_bundleURL);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCreate.Value, Native.Library, "CFBundleCreate"), arg_allocator, arg_bundleURL, "CFBundleCreate");
     private static class Cache_CFBundleCreateBundlesFromDirectory { internal static nint Value; }
     public static void* CFBundleCreateBundlesFromDirectory(void* arg_allocator, void* arg_directoryURL, void* arg_bundleType) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCreateBundlesFromDirectory.Value, Native.Library, "CFBundleCreateBundlesFromDirectory"))(arg_allocator, arg_directoryURL, arg_bundleType);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCreateBundlesFromDirectory.Value, Native.Library, "CFBundleCreateBundlesFromDirectory"), arg_allocator, arg_directoryURL, arg_bundleType, "CFBundleCreateBundlesFromDirectory");
     private static class Cache_CFBundleCopyBundleURL { internal static nint Value; }
     public static void* CFBundleCopyBundleURL(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyBundleURL.Value, Native.Library, "CFBundleCopyBundleURL"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyBundleURL.Value, Native.Library, "CFBundleCopyBundleURL"), arg_bundle, "CFBundleCopyBundleURL");
     private static class Cache_CFBundleGetValueForInfoDictionaryKey { internal static nint Value; }
     public static void* CFBundleGetValueForInfoDictionaryKey(void* arg_bundle, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetValueForInfoDictionaryKey.Value, Native.Library, "CFBundleGetValueForInfoDictionaryKey"))(arg_bundle, arg_key);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetValueForInfoDictionaryKey.Value, Native.Library, "CFBundleGetValueForInfoDictionaryKey"), arg_bundle, arg_key, "CFBundleGetValueForInfoDictionaryKey");
     private static class Cache_CFBundleGetInfoDictionary { internal static nint Value; }
     public static void* CFBundleGetInfoDictionary(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetInfoDictionary.Value, Native.Library, "CFBundleGetInfoDictionary"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetInfoDictionary.Value, Native.Library, "CFBundleGetInfoDictionary"), arg_bundle, "CFBundleGetInfoDictionary");
     private static class Cache_CFBundleGetLocalInfoDictionary { internal static nint Value; }
     public static void* CFBundleGetLocalInfoDictionary(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetLocalInfoDictionary.Value, Native.Library, "CFBundleGetLocalInfoDictionary"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetLocalInfoDictionary.Value, Native.Library, "CFBundleGetLocalInfoDictionary"), arg_bundle, "CFBundleGetLocalInfoDictionary");
     private static class Cache_CFBundleGetPackageInfo { internal static nint Value; }
     public static void CFBundleGetPackageInfo(void* arg_bundle, uint* arg_packageType, uint* arg_packageCreator) =>
-        ((delegate* unmanaged<void*, uint*, uint*, void>) ObjCRuntime.Export(ref Cache_CFBundleGetPackageInfo.Value, Native.Library, "CFBundleGetPackageInfo"))(arg_bundle, arg_packageType, arg_packageCreator);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBundleGetPackageInfo.Value, Native.Library, "CFBundleGetPackageInfo"), arg_bundle, arg_packageType, arg_packageCreator, "CFBundleGetPackageInfo");
     private static class Cache_CFBundleGetIdentifier { internal static nint Value; }
     public static void* CFBundleGetIdentifier(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetIdentifier.Value, Native.Library, "CFBundleGetIdentifier"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetIdentifier.Value, Native.Library, "CFBundleGetIdentifier"), arg_bundle, "CFBundleGetIdentifier");
     private static class Cache_CFBundleGetVersionNumber { internal static nint Value; }
     public static uint CFBundleGetVersionNumber(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CFBundleGetVersionNumber.Value, Native.Library, "CFBundleGetVersionNumber"))(arg_bundle);
+        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CFBundleGetVersionNumber.Value, Native.Library, "CFBundleGetVersionNumber"), arg_bundle, "CFBundleGetVersionNumber");
     private static class Cache_CFBundleGetDevelopmentRegion { internal static nint Value; }
     public static void* CFBundleGetDevelopmentRegion(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetDevelopmentRegion.Value, Native.Library, "CFBundleGetDevelopmentRegion"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetDevelopmentRegion.Value, Native.Library, "CFBundleGetDevelopmentRegion"), arg_bundle, "CFBundleGetDevelopmentRegion");
     private static class Cache_CFBundleCopySupportFilesDirectoryURL { internal static nint Value; }
     public static void* CFBundleCopySupportFilesDirectoryURL(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopySupportFilesDirectoryURL.Value, Native.Library, "CFBundleCopySupportFilesDirectoryURL"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopySupportFilesDirectoryURL.Value, Native.Library, "CFBundleCopySupportFilesDirectoryURL"), arg_bundle, "CFBundleCopySupportFilesDirectoryURL");
     private static class Cache_CFBundleCopyResourcesDirectoryURL { internal static nint Value; }
     public static void* CFBundleCopyResourcesDirectoryURL(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyResourcesDirectoryURL.Value, Native.Library, "CFBundleCopyResourcesDirectoryURL"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyResourcesDirectoryURL.Value, Native.Library, "CFBundleCopyResourcesDirectoryURL"), arg_bundle, "CFBundleCopyResourcesDirectoryURL");
     private static class Cache_CFBundleCopyPrivateFrameworksURL { internal static nint Value; }
     public static void* CFBundleCopyPrivateFrameworksURL(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyPrivateFrameworksURL.Value, Native.Library, "CFBundleCopyPrivateFrameworksURL"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyPrivateFrameworksURL.Value, Native.Library, "CFBundleCopyPrivateFrameworksURL"), arg_bundle, "CFBundleCopyPrivateFrameworksURL");
     private static class Cache_CFBundleCopySharedFrameworksURL { internal static nint Value; }
     public static void* CFBundleCopySharedFrameworksURL(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopySharedFrameworksURL.Value, Native.Library, "CFBundleCopySharedFrameworksURL"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopySharedFrameworksURL.Value, Native.Library, "CFBundleCopySharedFrameworksURL"), arg_bundle, "CFBundleCopySharedFrameworksURL");
     private static class Cache_CFBundleCopySharedSupportURL { internal static nint Value; }
     public static void* CFBundleCopySharedSupportURL(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopySharedSupportURL.Value, Native.Library, "CFBundleCopySharedSupportURL"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopySharedSupportURL.Value, Native.Library, "CFBundleCopySharedSupportURL"), arg_bundle, "CFBundleCopySharedSupportURL");
     private static class Cache_CFBundleCopyBuiltInPlugInsURL { internal static nint Value; }
     public static void* CFBundleCopyBuiltInPlugInsURL(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyBuiltInPlugInsURL.Value, Native.Library, "CFBundleCopyBuiltInPlugInsURL"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyBuiltInPlugInsURL.Value, Native.Library, "CFBundleCopyBuiltInPlugInsURL"), arg_bundle, "CFBundleCopyBuiltInPlugInsURL");
     private static class Cache_CFBundleCopyInfoDictionaryInDirectory { internal static nint Value; }
     public static void* CFBundleCopyInfoDictionaryInDirectory(void* arg_bundleURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyInfoDictionaryInDirectory.Value, Native.Library, "CFBundleCopyInfoDictionaryInDirectory"))(arg_bundleURL);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyInfoDictionaryInDirectory.Value, Native.Library, "CFBundleCopyInfoDictionaryInDirectory"), arg_bundleURL, "CFBundleCopyInfoDictionaryInDirectory");
     private static class Cache_CFBundleGetPackageInfoInDirectory { internal static nint Value; }
     public static byte CFBundleGetPackageInfoInDirectory(void* arg_url, uint* arg_packageType, uint* arg_packageCreator) =>
-        ((delegate* unmanaged<void*, uint*, uint*, byte>) ObjCRuntime.Export(ref Cache_CFBundleGetPackageInfoInDirectory.Value, Native.Library, "CFBundleGetPackageInfoInDirectory"))(arg_url, arg_packageType, arg_packageCreator);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFBundleGetPackageInfoInDirectory.Value, Native.Library, "CFBundleGetPackageInfoInDirectory"), arg_url, arg_packageType, arg_packageCreator, "CFBundleGetPackageInfoInDirectory");
     private static class Cache_CFBundleCopyResourceURL { internal static nint Value; }
     public static void* CFBundleCopyResourceURL(void* arg_bundle, void* arg_resourceName, void* arg_resourceType, void* arg_subDirName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURL.Value, Native.Library, "CFBundleCopyResourceURL"))(arg_bundle, arg_resourceName, arg_resourceType, arg_subDirName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURL.Value, Native.Library, "CFBundleCopyResourceURL"), arg_bundle, arg_resourceName, arg_resourceType, arg_subDirName, "CFBundleCopyResourceURL");
     private static class Cache_CFBundleCopyResourceURLsOfType { internal static nint Value; }
     public static void* CFBundleCopyResourceURLsOfType(void* arg_bundle, void* arg_resourceType, void* arg_subDirName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLsOfType.Value, Native.Library, "CFBundleCopyResourceURLsOfType"))(arg_bundle, arg_resourceType, arg_subDirName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLsOfType.Value, Native.Library, "CFBundleCopyResourceURLsOfType"), arg_bundle, arg_resourceType, arg_subDirName, "CFBundleCopyResourceURLsOfType");
     private static class Cache_CFBundleCopyLocalizedString { internal static nint Value; }
     public static void* CFBundleCopyLocalizedString(void* arg_bundle, void* arg_key, void* arg_value, void* arg_tableName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyLocalizedString.Value, Native.Library, "CFBundleCopyLocalizedString"))(arg_bundle, arg_key, arg_value, arg_tableName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyLocalizedString.Value, Native.Library, "CFBundleCopyLocalizedString"), arg_bundle, arg_key, arg_value, arg_tableName, "CFBundleCopyLocalizedString");
     private static class Cache_CFBundleCopyLocalizedStringForLocalizations { internal static nint Value; }
     public static void* CFBundleCopyLocalizedStringForLocalizations(void* arg_bundle, void* arg_key, void* arg_value, void* arg_tableName, void* arg_localizations) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyLocalizedStringForLocalizations.Value, Native.Library, "CFBundleCopyLocalizedStringForLocalizations"))(arg_bundle, arg_key, arg_value, arg_tableName, arg_localizations);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyLocalizedStringForLocalizations.Value, Native.Library, "CFBundleCopyLocalizedStringForLocalizations"), arg_bundle, arg_key, arg_value, arg_tableName, arg_localizations, "CFBundleCopyLocalizedStringForLocalizations");
     private static class Cache_CFBundleCopyResourceURLInDirectory { internal static nint Value; }
     public static void* CFBundleCopyResourceURLInDirectory(void* arg_bundleURL, void* arg_resourceName, void* arg_resourceType, void* arg_subDirName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLInDirectory.Value, Native.Library, "CFBundleCopyResourceURLInDirectory"))(arg_bundleURL, arg_resourceName, arg_resourceType, arg_subDirName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLInDirectory.Value, Native.Library, "CFBundleCopyResourceURLInDirectory"), arg_bundleURL, arg_resourceName, arg_resourceType, arg_subDirName, "CFBundleCopyResourceURLInDirectory");
     private static class Cache_CFBundleCopyResourceURLsOfTypeInDirectory { internal static nint Value; }
     public static void* CFBundleCopyResourceURLsOfTypeInDirectory(void* arg_bundleURL, void* arg_resourceType, void* arg_subDirName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLsOfTypeInDirectory.Value, Native.Library, "CFBundleCopyResourceURLsOfTypeInDirectory"))(arg_bundleURL, arg_resourceType, arg_subDirName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLsOfTypeInDirectory.Value, Native.Library, "CFBundleCopyResourceURLsOfTypeInDirectory"), arg_bundleURL, arg_resourceType, arg_subDirName, "CFBundleCopyResourceURLsOfTypeInDirectory");
     private static class Cache_CFBundleCopyBundleLocalizations { internal static nint Value; }
     public static void* CFBundleCopyBundleLocalizations(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyBundleLocalizations.Value, Native.Library, "CFBundleCopyBundleLocalizations"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyBundleLocalizations.Value, Native.Library, "CFBundleCopyBundleLocalizations"), arg_bundle, "CFBundleCopyBundleLocalizations");
     private static class Cache_CFBundleCopyPreferredLocalizationsFromArray { internal static nint Value; }
     public static void* CFBundleCopyPreferredLocalizationsFromArray(void* arg_locArray) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyPreferredLocalizationsFromArray.Value, Native.Library, "CFBundleCopyPreferredLocalizationsFromArray"))(arg_locArray);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyPreferredLocalizationsFromArray.Value, Native.Library, "CFBundleCopyPreferredLocalizationsFromArray"), arg_locArray, "CFBundleCopyPreferredLocalizationsFromArray");
     private static class Cache_CFBundleCopyLocalizationsForPreferences { internal static nint Value; }
     public static void* CFBundleCopyLocalizationsForPreferences(void* arg_locArray, void* arg_prefArray) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyLocalizationsForPreferences.Value, Native.Library, "CFBundleCopyLocalizationsForPreferences"))(arg_locArray, arg_prefArray);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyLocalizationsForPreferences.Value, Native.Library, "CFBundleCopyLocalizationsForPreferences"), arg_locArray, arg_prefArray, "CFBundleCopyLocalizationsForPreferences");
     private static class Cache_CFBundleCopyResourceURLForLocalization { internal static nint Value; }
     public static void* CFBundleCopyResourceURLForLocalization(void* arg_bundle, void* arg_resourceName, void* arg_resourceType, void* arg_subDirName, void* arg_localizationName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLForLocalization.Value, Native.Library, "CFBundleCopyResourceURLForLocalization"))(arg_bundle, arg_resourceName, arg_resourceType, arg_subDirName, arg_localizationName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLForLocalization.Value, Native.Library, "CFBundleCopyResourceURLForLocalization"), arg_bundle, arg_resourceName, arg_resourceType, arg_subDirName, arg_localizationName, "CFBundleCopyResourceURLForLocalization");
     private static class Cache_CFBundleCopyResourceURLsOfTypeForLocalization { internal static nint Value; }
     public static void* CFBundleCopyResourceURLsOfTypeForLocalization(void* arg_bundle, void* arg_resourceType, void* arg_subDirName, void* arg_localizationName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLsOfTypeForLocalization.Value, Native.Library, "CFBundleCopyResourceURLsOfTypeForLocalization"))(arg_bundle, arg_resourceType, arg_subDirName, arg_localizationName);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyResourceURLsOfTypeForLocalization.Value, Native.Library, "CFBundleCopyResourceURLsOfTypeForLocalization"), arg_bundle, arg_resourceType, arg_subDirName, arg_localizationName, "CFBundleCopyResourceURLsOfTypeForLocalization");
     private static class Cache_CFBundleCopyInfoDictionaryForURL { internal static nint Value; }
     public static void* CFBundleCopyInfoDictionaryForURL(void* arg_url) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyInfoDictionaryForURL.Value, Native.Library, "CFBundleCopyInfoDictionaryForURL"))(arg_url);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyInfoDictionaryForURL.Value, Native.Library, "CFBundleCopyInfoDictionaryForURL"), arg_url, "CFBundleCopyInfoDictionaryForURL");
     private static class Cache_CFBundleCopyLocalizationsForURL { internal static nint Value; }
     public static void* CFBundleCopyLocalizationsForURL(void* arg_url) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyLocalizationsForURL.Value, Native.Library, "CFBundleCopyLocalizationsForURL"))(arg_url);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyLocalizationsForURL.Value, Native.Library, "CFBundleCopyLocalizationsForURL"), arg_url, "CFBundleCopyLocalizationsForURL");
     private static class Cache_CFBundleCopyExecutableArchitecturesForURL { internal static nint Value; }
     public static void* CFBundleCopyExecutableArchitecturesForURL(void* arg_url) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyExecutableArchitecturesForURL.Value, Native.Library, "CFBundleCopyExecutableArchitecturesForURL"))(arg_url);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyExecutableArchitecturesForURL.Value, Native.Library, "CFBundleCopyExecutableArchitecturesForURL"), arg_url, "CFBundleCopyExecutableArchitecturesForURL");
     private static class Cache_CFBundleCopyExecutableURL { internal static nint Value; }
     public static void* CFBundleCopyExecutableURL(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyExecutableURL.Value, Native.Library, "CFBundleCopyExecutableURL"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyExecutableURL.Value, Native.Library, "CFBundleCopyExecutableURL"), arg_bundle, "CFBundleCopyExecutableURL");
     private static class Cache_CFBundleCopyExecutableArchitectures { internal static nint Value; }
     public static void* CFBundleCopyExecutableArchitectures(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyExecutableArchitectures.Value, Native.Library, "CFBundleCopyExecutableArchitectures"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyExecutableArchitectures.Value, Native.Library, "CFBundleCopyExecutableArchitectures"), arg_bundle, "CFBundleCopyExecutableArchitectures");
     private static class Cache_CFBundlePreflightExecutable { internal static nint Value; }
     public static byte CFBundlePreflightExecutable(void* arg_bundle, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFBundlePreflightExecutable.Value, Native.Library, "CFBundlePreflightExecutable"))(arg_bundle, arg_error);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFBundlePreflightExecutable.Value, Native.Library, "CFBundlePreflightExecutable"), arg_bundle, arg_error, "CFBundlePreflightExecutable");
     private static class Cache_CFBundleLoadExecutableAndReturnError { internal static nint Value; }
     public static byte CFBundleLoadExecutableAndReturnError(void* arg_bundle, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFBundleLoadExecutableAndReturnError.Value, Native.Library, "CFBundleLoadExecutableAndReturnError"))(arg_bundle, arg_error);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFBundleLoadExecutableAndReturnError.Value, Native.Library, "CFBundleLoadExecutableAndReturnError"), arg_bundle, arg_error, "CFBundleLoadExecutableAndReturnError");
     private static class Cache_CFBundleLoadExecutable { internal static nint Value; }
     public static byte CFBundleLoadExecutable(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFBundleLoadExecutable.Value, Native.Library, "CFBundleLoadExecutable"))(arg_bundle);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFBundleLoadExecutable.Value, Native.Library, "CFBundleLoadExecutable"), arg_bundle, "CFBundleLoadExecutable");
     private static class Cache_CFBundleIsExecutableLoaded { internal static nint Value; }
     public static byte CFBundleIsExecutableLoaded(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFBundleIsExecutableLoaded.Value, Native.Library, "CFBundleIsExecutableLoaded"))(arg_bundle);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFBundleIsExecutableLoaded.Value, Native.Library, "CFBundleIsExecutableLoaded"), arg_bundle, "CFBundleIsExecutableLoaded");
     private static class Cache_CFBundleUnloadExecutable { internal static nint Value; }
     public static void CFBundleUnloadExecutable(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFBundleUnloadExecutable.Value, Native.Library, "CFBundleUnloadExecutable"))(arg_bundle);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFBundleUnloadExecutable.Value, Native.Library, "CFBundleUnloadExecutable"), arg_bundle, "CFBundleUnloadExecutable");
     private static class Cache_CFBundleGetFunctionPointerForName { internal static nint Value; }
     public static void* CFBundleGetFunctionPointerForName(void* arg_bundle, void* arg_functionName) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetFunctionPointerForName.Value, Native.Library, "CFBundleGetFunctionPointerForName"))(arg_bundle, arg_functionName);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetFunctionPointerForName.Value, Native.Library, "CFBundleGetFunctionPointerForName"), arg_bundle, arg_functionName, "CFBundleGetFunctionPointerForName");
     private static class Cache_CFBundleGetFunctionPointersForNames { internal static nint Value; }
     public static void CFBundleGetFunctionPointersForNames(void* arg_bundle, void* arg_functionNames, void** arg_ftbl) =>
-        ((delegate* unmanaged<void*, void*, void**, void>) ObjCRuntime.Export(ref Cache_CFBundleGetFunctionPointersForNames.Value, Native.Library, "CFBundleGetFunctionPointersForNames"))(arg_bundle, arg_functionNames, arg_ftbl);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBundleGetFunctionPointersForNames.Value, Native.Library, "CFBundleGetFunctionPointersForNames"), arg_bundle, arg_functionNames, arg_ftbl, "CFBundleGetFunctionPointersForNames");
     private static class Cache_CFBundleGetDataPointerForName { internal static nint Value; }
     public static void* CFBundleGetDataPointerForName(void* arg_bundle, void* arg_symbolName) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetDataPointerForName.Value, Native.Library, "CFBundleGetDataPointerForName"))(arg_bundle, arg_symbolName);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetDataPointerForName.Value, Native.Library, "CFBundleGetDataPointerForName"), arg_bundle, arg_symbolName, "CFBundleGetDataPointerForName");
     private static class Cache_CFBundleGetDataPointersForNames { internal static nint Value; }
     public static void CFBundleGetDataPointersForNames(void* arg_bundle, void* arg_symbolNames, void** arg_stbl) =>
-        ((delegate* unmanaged<void*, void*, void**, void>) ObjCRuntime.Export(ref Cache_CFBundleGetDataPointersForNames.Value, Native.Library, "CFBundleGetDataPointersForNames"))(arg_bundle, arg_symbolNames, arg_stbl);
+        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFBundleGetDataPointersForNames.Value, Native.Library, "CFBundleGetDataPointersForNames"), arg_bundle, arg_symbolNames, arg_stbl, "CFBundleGetDataPointersForNames");
     private static class Cache_CFBundleCopyAuxiliaryExecutableURL { internal static nint Value; }
     public static void* CFBundleCopyAuxiliaryExecutableURL(void* arg_bundle, void* arg_executableName) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleCopyAuxiliaryExecutableURL.Value, Native.Library, "CFBundleCopyAuxiliaryExecutableURL"))(arg_bundle, arg_executableName);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleCopyAuxiliaryExecutableURL.Value, Native.Library, "CFBundleCopyAuxiliaryExecutableURL"), arg_bundle, arg_executableName, "CFBundleCopyAuxiliaryExecutableURL");
     private static class Cache_CFBundleIsExecutableLoadable { internal static nint Value; }
     public static byte CFBundleIsExecutableLoadable(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFBundleIsExecutableLoadable.Value, Native.Library, "CFBundleIsExecutableLoadable"))(arg_bundle);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFBundleIsExecutableLoadable.Value, Native.Library, "CFBundleIsExecutableLoadable"), arg_bundle, "CFBundleIsExecutableLoadable");
     private static class Cache_CFBundleIsExecutableLoadableForURL { internal static nint Value; }
     public static byte CFBundleIsExecutableLoadableForURL(void* arg_url) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFBundleIsExecutableLoadableForURL.Value, Native.Library, "CFBundleIsExecutableLoadableForURL"))(arg_url);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFBundleIsExecutableLoadableForURL.Value, Native.Library, "CFBundleIsExecutableLoadableForURL"), arg_url, "CFBundleIsExecutableLoadableForURL");
     private static class Cache_CFBundleIsArchitectureLoadable { internal static nint Value; }
     public static byte CFBundleIsArchitectureLoadable(int arg_arch) =>
-        ((delegate* unmanaged<int, byte>) ObjCRuntime.Export(ref Cache_CFBundleIsArchitectureLoadable.Value, Native.Library, "CFBundleIsArchitectureLoadable"))(arg_arch);
+        PommeDispatch.call_int_byte(ObjCRuntime.Export(ref Cache_CFBundleIsArchitectureLoadable.Value, Native.Library, "CFBundleIsArchitectureLoadable"), arg_arch, "CFBundleIsArchitectureLoadable");
     private static class Cache_CFBundleGetPlugIn { internal static nint Value; }
     public static void* CFBundleGetPlugIn(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFBundleGetPlugIn.Value, Native.Library, "CFBundleGetPlugIn"))(arg_bundle);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFBundleGetPlugIn.Value, Native.Library, "CFBundleGetPlugIn"), arg_bundle, "CFBundleGetPlugIn");
     private static class Cache_CFBundleOpenBundleResourceMap { internal static nint Value; }
     public static int CFBundleOpenBundleResourceMap(void* arg_bundle) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CFBundleOpenBundleResourceMap.Value, Native.Library, "CFBundleOpenBundleResourceMap"))(arg_bundle);
+        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CFBundleOpenBundleResourceMap.Value, Native.Library, "CFBundleOpenBundleResourceMap"), arg_bundle, "CFBundleOpenBundleResourceMap");
     private static class Cache_CFBundleOpenBundleResourceFiles { internal static nint Value; }
     public static int CFBundleOpenBundleResourceFiles(void* arg_bundle, int* arg_refNum, int* arg_localizedRefNum) =>
-        ((delegate* unmanaged<void*, int*, int*, int>) ObjCRuntime.Export(ref Cache_CFBundleOpenBundleResourceFiles.Value, Native.Library, "CFBundleOpenBundleResourceFiles"))(arg_bundle, arg_refNum, arg_localizedRefNum);
+        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CFBundleOpenBundleResourceFiles.Value, Native.Library, "CFBundleOpenBundleResourceFiles"), arg_bundle, arg_refNum, arg_localizedRefNum, "CFBundleOpenBundleResourceFiles");
     private static class Cache_CFBundleCloseBundleResourceMap { internal static nint Value; }
     public static void CFBundleCloseBundleResourceMap(void* arg_bundle, int arg_refNum) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_CFBundleCloseBundleResourceMap.Value, Native.Library, "CFBundleCloseBundleResourceMap"))(arg_bundle, arg_refNum);
+        PommeDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CFBundleCloseBundleResourceMap.Value, Native.Library, "CFBundleCloseBundleResourceMap"), arg_bundle, arg_refNum, "CFBundleCloseBundleResourceMap");
     private static class Cache_CFMessagePortGetTypeID { internal static nint Value; }
     public static ulong CFMessagePortGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFMessagePortGetTypeID.Value, Native.Library, "CFMessagePortGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFMessagePortGetTypeID.Value, Native.Library, "CFMessagePortGetTypeID"), "CFMessagePortGetTypeID");
     private static class Cache_CFMessagePortCreateLocal { internal static nint Value; }
     public static void* CFMessagePortCreateLocal(void* arg_allocator, void* arg_name, void* arg_callout, CoreFoundation.CFMessagePortContext* arg_context, byte* arg_shouldFreeInfo) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFMessagePortContext*, byte*, void*>) ObjCRuntime.Export(ref Cache_CFMessagePortCreateLocal.Value, Native.Library, "CFMessagePortCreateLocal"))(arg_allocator, arg_name, arg_callout, arg_context, arg_shouldFreeInfo);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFMessagePortCreateLocal.Value, Native.Library, "CFMessagePortCreateLocal"), arg_allocator, arg_name, arg_callout, arg_context, arg_shouldFreeInfo, "CFMessagePortCreateLocal");
     private static class Cache_CFMessagePortCreateRemote { internal static nint Value; }
     public static void* CFMessagePortCreateRemote(void* arg_allocator, void* arg_name) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFMessagePortCreateRemote.Value, Native.Library, "CFMessagePortCreateRemote"))(arg_allocator, arg_name);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFMessagePortCreateRemote.Value, Native.Library, "CFMessagePortCreateRemote"), arg_allocator, arg_name, "CFMessagePortCreateRemote");
     private static class Cache_CFMessagePortIsRemote { internal static nint Value; }
     public static byte CFMessagePortIsRemote(void* arg_ms) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFMessagePortIsRemote.Value, Native.Library, "CFMessagePortIsRemote"))(arg_ms);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFMessagePortIsRemote.Value, Native.Library, "CFMessagePortIsRemote"), arg_ms, "CFMessagePortIsRemote");
     private static class Cache_CFMessagePortGetName { internal static nint Value; }
     public static void* CFMessagePortGetName(void* arg_ms) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFMessagePortGetName.Value, Native.Library, "CFMessagePortGetName"))(arg_ms);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFMessagePortGetName.Value, Native.Library, "CFMessagePortGetName"), arg_ms, "CFMessagePortGetName");
     private static class Cache_CFMessagePortSetName { internal static nint Value; }
     public static byte CFMessagePortSetName(void* arg_ms, void* arg_newName) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFMessagePortSetName.Value, Native.Library, "CFMessagePortSetName"))(arg_ms, arg_newName);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFMessagePortSetName.Value, Native.Library, "CFMessagePortSetName"), arg_ms, arg_newName, "CFMessagePortSetName");
     private static class Cache_CFMessagePortGetContext { internal static nint Value; }
     public static void CFMessagePortGetContext(void* arg_ms, CoreFoundation.CFMessagePortContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFMessagePortContext*, void>) ObjCRuntime.Export(ref Cache_CFMessagePortGetContext.Value, Native.Library, "CFMessagePortGetContext"))(arg_ms, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFMessagePortGetContext.Value, Native.Library, "CFMessagePortGetContext"), arg_ms, arg_context, "CFMessagePortGetContext");
     private static class Cache_CFMessagePortInvalidate { internal static nint Value; }
     public static void CFMessagePortInvalidate(void* arg_ms) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFMessagePortInvalidate.Value, Native.Library, "CFMessagePortInvalidate"))(arg_ms);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFMessagePortInvalidate.Value, Native.Library, "CFMessagePortInvalidate"), arg_ms, "CFMessagePortInvalidate");
     private static class Cache_CFMessagePortIsValid { internal static nint Value; }
     public static byte CFMessagePortIsValid(void* arg_ms) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFMessagePortIsValid.Value, Native.Library, "CFMessagePortIsValid"))(arg_ms);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFMessagePortIsValid.Value, Native.Library, "CFMessagePortIsValid"), arg_ms, "CFMessagePortIsValid");
     private static class Cache_CFMessagePortGetInvalidationCallBack { internal static nint Value; }
     public static void* CFMessagePortGetInvalidationCallBack(void* arg_ms) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFMessagePortGetInvalidationCallBack.Value, Native.Library, "CFMessagePortGetInvalidationCallBack"))(arg_ms);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFMessagePortGetInvalidationCallBack.Value, Native.Library, "CFMessagePortGetInvalidationCallBack"), arg_ms, "CFMessagePortGetInvalidationCallBack");
     private static class Cache_CFMessagePortSetInvalidationCallBack { internal static nint Value; }
     public static void CFMessagePortSetInvalidationCallBack(void* arg_ms, void* arg_callout) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFMessagePortSetInvalidationCallBack.Value, Native.Library, "CFMessagePortSetInvalidationCallBack"))(arg_ms, arg_callout);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFMessagePortSetInvalidationCallBack.Value, Native.Library, "CFMessagePortSetInvalidationCallBack"), arg_ms, arg_callout, "CFMessagePortSetInvalidationCallBack");
     private static class Cache_CFMessagePortSendRequest { internal static nint Value; }
     public static int CFMessagePortSendRequest(void* arg_remote, int arg_msgid, void* arg_data, double arg_sendTimeout, double arg_rcvTimeout, void* arg_replyMode, void** arg_returnData) =>
-        ((delegate* unmanaged<void*, int, void*, double, double, void*, void**, int>) ObjCRuntime.Export(ref Cache_CFMessagePortSendRequest.Value, Native.Library, "CFMessagePortSendRequest"))(arg_remote, arg_msgid, arg_data, arg_sendTimeout, arg_rcvTimeout, arg_replyMode, arg_returnData);
+        PommeDispatch.call_ptr_int_ptr_double_double_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CFMessagePortSendRequest.Value, Native.Library, "CFMessagePortSendRequest"), arg_remote, arg_msgid, arg_data, arg_sendTimeout, arg_rcvTimeout, arg_replyMode, arg_returnData, "CFMessagePortSendRequest");
     private static class Cache_CFMessagePortCreateRunLoopSource { internal static nint Value; }
     public static void* CFMessagePortCreateRunLoopSource(void* arg_allocator, void* arg_local, long arg_order) =>
-        ((delegate* unmanaged<void*, void*, long, void*>) ObjCRuntime.Export(ref Cache_CFMessagePortCreateRunLoopSource.Value, Native.Library, "CFMessagePortCreateRunLoopSource"))(arg_allocator, arg_local, arg_order);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFMessagePortCreateRunLoopSource.Value, Native.Library, "CFMessagePortCreateRunLoopSource"), arg_allocator, arg_local, arg_order, "CFMessagePortCreateRunLoopSource");
     private static class Cache_CFMessagePortSetDispatchQueue { internal static nint Value; }
     public static void CFMessagePortSetDispatchQueue(void* arg_ms, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_CFMessagePortSetDispatchQueue.Value, Native.Library, "CFMessagePortSetDispatchQueue"))(arg_ms, arg_queue);
+        PommeDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_CFMessagePortSetDispatchQueue.Value, Native.Library, "CFMessagePortSetDispatchQueue"), arg_ms, arg_queue.Handle, "CFMessagePortSetDispatchQueue");
     private static class Cache_CFPlugInGetTypeID { internal static nint Value; }
     public static ulong CFPlugInGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFPlugInGetTypeID.Value, Native.Library, "CFPlugInGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFPlugInGetTypeID.Value, Native.Library, "CFPlugInGetTypeID"), "CFPlugInGetTypeID");
     private static class Cache_CFPlugInCreate { internal static nint Value; }
     public static void* CFPlugInCreate(void* arg_allocator, void* arg_plugInURL) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPlugInCreate.Value, Native.Library, "CFPlugInCreate"))(arg_allocator, arg_plugInURL);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPlugInCreate.Value, Native.Library, "CFPlugInCreate"), arg_allocator, arg_plugInURL, "CFPlugInCreate");
     private static class Cache_CFPlugInGetBundle { internal static nint Value; }
     public static void* CFPlugInGetBundle(void* arg_plugIn) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFPlugInGetBundle.Value, Native.Library, "CFPlugInGetBundle"))(arg_plugIn);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPlugInGetBundle.Value, Native.Library, "CFPlugInGetBundle"), arg_plugIn, "CFPlugInGetBundle");
     private static class Cache_CFPlugInSetLoadOnDemand { internal static nint Value; }
     public static void CFPlugInSetLoadOnDemand(void* arg_plugIn, byte arg_flag) =>
-        ((delegate* unmanaged<void*, byte, void>) ObjCRuntime.Export(ref Cache_CFPlugInSetLoadOnDemand.Value, Native.Library, "CFPlugInSetLoadOnDemand"))(arg_plugIn, arg_flag);
+        PommeDispatch.call_ptr_byte_void(ObjCRuntime.Export(ref Cache_CFPlugInSetLoadOnDemand.Value, Native.Library, "CFPlugInSetLoadOnDemand"), arg_plugIn, arg_flag, "CFPlugInSetLoadOnDemand");
     private static class Cache_CFPlugInIsLoadOnDemand { internal static nint Value; }
     public static byte CFPlugInIsLoadOnDemand(void* arg_plugIn) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFPlugInIsLoadOnDemand.Value, Native.Library, "CFPlugInIsLoadOnDemand"))(arg_plugIn);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFPlugInIsLoadOnDemand.Value, Native.Library, "CFPlugInIsLoadOnDemand"), arg_plugIn, "CFPlugInIsLoadOnDemand");
     private static class Cache_CFPlugInFindFactoriesForPlugInType { internal static nint Value; }
     public static void* CFPlugInFindFactoriesForPlugInType(void* arg_typeUUID) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFPlugInFindFactoriesForPlugInType.Value, Native.Library, "CFPlugInFindFactoriesForPlugInType"))(arg_typeUUID);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPlugInFindFactoriesForPlugInType.Value, Native.Library, "CFPlugInFindFactoriesForPlugInType"), arg_typeUUID, "CFPlugInFindFactoriesForPlugInType");
     private static class Cache_CFPlugInFindFactoriesForPlugInTypeInPlugIn { internal static nint Value; }
     public static void* CFPlugInFindFactoriesForPlugInTypeInPlugIn(void* arg_typeUUID, void* arg_plugIn) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPlugInFindFactoriesForPlugInTypeInPlugIn.Value, Native.Library, "CFPlugInFindFactoriesForPlugInTypeInPlugIn"))(arg_typeUUID, arg_plugIn);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPlugInFindFactoriesForPlugInTypeInPlugIn.Value, Native.Library, "CFPlugInFindFactoriesForPlugInTypeInPlugIn"), arg_typeUUID, arg_plugIn, "CFPlugInFindFactoriesForPlugInTypeInPlugIn");
     private static class Cache_CFPlugInInstanceCreate { internal static nint Value; }
     public static void* CFPlugInInstanceCreate(void* arg_allocator, void* arg_factoryUUID, void* arg_typeUUID) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPlugInInstanceCreate.Value, Native.Library, "CFPlugInInstanceCreate"))(arg_allocator, arg_factoryUUID, arg_typeUUID);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPlugInInstanceCreate.Value, Native.Library, "CFPlugInInstanceCreate"), arg_allocator, arg_factoryUUID, arg_typeUUID, "CFPlugInInstanceCreate");
     private static class Cache_CFPlugInRegisterFactoryFunction { internal static nint Value; }
     public static byte CFPlugInRegisterFactoryFunction(void* arg_factoryUUID, void* arg_func) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFPlugInRegisterFactoryFunction.Value, Native.Library, "CFPlugInRegisterFactoryFunction"))(arg_factoryUUID, arg_func);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFPlugInRegisterFactoryFunction.Value, Native.Library, "CFPlugInRegisterFactoryFunction"), arg_factoryUUID, arg_func, "CFPlugInRegisterFactoryFunction");
     private static class Cache_CFPlugInRegisterFactoryFunctionByName { internal static nint Value; }
     public static byte CFPlugInRegisterFactoryFunctionByName(void* arg_factoryUUID, void* arg_plugIn, void* arg_functionName) =>
-        ((delegate* unmanaged<void*, void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFPlugInRegisterFactoryFunctionByName.Value, Native.Library, "CFPlugInRegisterFactoryFunctionByName"))(arg_factoryUUID, arg_plugIn, arg_functionName);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFPlugInRegisterFactoryFunctionByName.Value, Native.Library, "CFPlugInRegisterFactoryFunctionByName"), arg_factoryUUID, arg_plugIn, arg_functionName, "CFPlugInRegisterFactoryFunctionByName");
     private static class Cache_CFPlugInUnregisterFactory { internal static nint Value; }
     public static byte CFPlugInUnregisterFactory(void* arg_factoryUUID) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFPlugInUnregisterFactory.Value, Native.Library, "CFPlugInUnregisterFactory"))(arg_factoryUUID);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFPlugInUnregisterFactory.Value, Native.Library, "CFPlugInUnregisterFactory"), arg_factoryUUID, "CFPlugInUnregisterFactory");
     private static class Cache_CFPlugInRegisterPlugInType { internal static nint Value; }
     public static byte CFPlugInRegisterPlugInType(void* arg_factoryUUID, void* arg_typeUUID) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFPlugInRegisterPlugInType.Value, Native.Library, "CFPlugInRegisterPlugInType"))(arg_factoryUUID, arg_typeUUID);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFPlugInRegisterPlugInType.Value, Native.Library, "CFPlugInRegisterPlugInType"), arg_factoryUUID, arg_typeUUID, "CFPlugInRegisterPlugInType");
     private static class Cache_CFPlugInUnregisterPlugInType { internal static nint Value; }
     public static byte CFPlugInUnregisterPlugInType(void* arg_factoryUUID, void* arg_typeUUID) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFPlugInUnregisterPlugInType.Value, Native.Library, "CFPlugInUnregisterPlugInType"))(arg_factoryUUID, arg_typeUUID);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFPlugInUnregisterPlugInType.Value, Native.Library, "CFPlugInUnregisterPlugInType"), arg_factoryUUID, arg_typeUUID, "CFPlugInUnregisterPlugInType");
     private static class Cache_CFPlugInAddInstanceForFactory { internal static nint Value; }
     public static void CFPlugInAddInstanceForFactory(void* arg_factoryID) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFPlugInAddInstanceForFactory.Value, Native.Library, "CFPlugInAddInstanceForFactory"))(arg_factoryID);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFPlugInAddInstanceForFactory.Value, Native.Library, "CFPlugInAddInstanceForFactory"), arg_factoryID, "CFPlugInAddInstanceForFactory");
     private static class Cache_CFPlugInRemoveInstanceForFactory { internal static nint Value; }
     public static void CFPlugInRemoveInstanceForFactory(void* arg_factoryID) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFPlugInRemoveInstanceForFactory.Value, Native.Library, "CFPlugInRemoveInstanceForFactory"))(arg_factoryID);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFPlugInRemoveInstanceForFactory.Value, Native.Library, "CFPlugInRemoveInstanceForFactory"), arg_factoryID, "CFPlugInRemoveInstanceForFactory");
     private static class Cache_CFPlugInInstanceGetInterfaceFunctionTable { internal static nint Value; }
     public static byte CFPlugInInstanceGetInterfaceFunctionTable(void* arg_instance, void* arg_interfaceName, void** arg_ftbl) =>
-        ((delegate* unmanaged<void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFPlugInInstanceGetInterfaceFunctionTable.Value, Native.Library, "CFPlugInInstanceGetInterfaceFunctionTable"))(arg_instance, arg_interfaceName, arg_ftbl);
+        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFPlugInInstanceGetInterfaceFunctionTable.Value, Native.Library, "CFPlugInInstanceGetInterfaceFunctionTable"), arg_instance, arg_interfaceName, arg_ftbl, "CFPlugInInstanceGetInterfaceFunctionTable");
     private static class Cache_CFPlugInInstanceGetFactoryName { internal static nint Value; }
     public static void* CFPlugInInstanceGetFactoryName(void* arg_instance) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFPlugInInstanceGetFactoryName.Value, Native.Library, "CFPlugInInstanceGetFactoryName"))(arg_instance);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPlugInInstanceGetFactoryName.Value, Native.Library, "CFPlugInInstanceGetFactoryName"), arg_instance, "CFPlugInInstanceGetFactoryName");
     private static class Cache_CFPlugInInstanceGetInstanceData { internal static nint Value; }
     public static void* CFPlugInInstanceGetInstanceData(void* arg_instance) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFPlugInInstanceGetInstanceData.Value, Native.Library, "CFPlugInInstanceGetInstanceData"))(arg_instance);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPlugInInstanceGetInstanceData.Value, Native.Library, "CFPlugInInstanceGetInstanceData"), arg_instance, "CFPlugInInstanceGetInstanceData");
     private static class Cache_CFPlugInInstanceGetTypeID { internal static nint Value; }
     public static ulong CFPlugInInstanceGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFPlugInInstanceGetTypeID.Value, Native.Library, "CFPlugInInstanceGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFPlugInInstanceGetTypeID.Value, Native.Library, "CFPlugInInstanceGetTypeID"), "CFPlugInInstanceGetTypeID");
     private static class Cache_CFPlugInInstanceCreateWithInstanceDataSize { internal static nint Value; }
     public static void* CFPlugInInstanceCreateWithInstanceDataSize(void* arg_allocator, long arg_instanceDataSize, void* arg_deallocateInstanceFunction, void* arg_factoryName, void* arg_getInterfaceFunction) =>
-        ((delegate* unmanaged<void*, long, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFPlugInInstanceCreateWithInstanceDataSize.Value, Native.Library, "CFPlugInInstanceCreateWithInstanceDataSize"))(arg_allocator, arg_instanceDataSize, arg_deallocateInstanceFunction, arg_factoryName, arg_getInterfaceFunction);
+        PommeDispatch.call_ptr_long_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFPlugInInstanceCreateWithInstanceDataSize.Value, Native.Library, "CFPlugInInstanceCreateWithInstanceDataSize"), arg_allocator, arg_instanceDataSize, arg_deallocateInstanceFunction, arg_factoryName, arg_getInterfaceFunction, "CFPlugInInstanceCreateWithInstanceDataSize");
     private static class Cache_CFMachPortGetTypeID { internal static nint Value; }
     public static ulong CFMachPortGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFMachPortGetTypeID.Value, Native.Library, "CFMachPortGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFMachPortGetTypeID.Value, Native.Library, "CFMachPortGetTypeID"), "CFMachPortGetTypeID");
     private static class Cache_CFMachPortCreate { internal static nint Value; }
     public static void* CFMachPortCreate(void* arg_allocator, void* arg_callout, CoreFoundation.CFMachPortContext* arg_context, byte* arg_shouldFreeInfo) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFMachPortContext*, byte*, void*>) ObjCRuntime.Export(ref Cache_CFMachPortCreate.Value, Native.Library, "CFMachPortCreate"))(arg_allocator, arg_callout, arg_context, arg_shouldFreeInfo);
+        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFMachPortCreate.Value, Native.Library, "CFMachPortCreate"), arg_allocator, arg_callout, arg_context, arg_shouldFreeInfo, "CFMachPortCreate");
     private static class Cache_CFMachPortCreateWithPort { internal static nint Value; }
     public static void* CFMachPortCreateWithPort(void* arg_allocator, uint arg_portNum, void* arg_callout, CoreFoundation.CFMachPortContext* arg_context, byte* arg_shouldFreeInfo) =>
-        ((delegate* unmanaged<void*, uint, void*, CoreFoundation.CFMachPortContext*, byte*, void*>) ObjCRuntime.Export(ref Cache_CFMachPortCreateWithPort.Value, Native.Library, "CFMachPortCreateWithPort"))(arg_allocator, arg_portNum, arg_callout, arg_context, arg_shouldFreeInfo);
+        PommeDispatch.call_ptr_uint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFMachPortCreateWithPort.Value, Native.Library, "CFMachPortCreateWithPort"), arg_allocator, arg_portNum, arg_callout, arg_context, arg_shouldFreeInfo, "CFMachPortCreateWithPort");
     private static class Cache_CFMachPortGetPort { internal static nint Value; }
     public static uint CFMachPortGetPort(void* arg_port) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CFMachPortGetPort.Value, Native.Library, "CFMachPortGetPort"))(arg_port);
+        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CFMachPortGetPort.Value, Native.Library, "CFMachPortGetPort"), arg_port, "CFMachPortGetPort");
     private static class Cache_CFMachPortGetContext { internal static nint Value; }
     public static void CFMachPortGetContext(void* arg_port, CoreFoundation.CFMachPortContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFMachPortContext*, void>) ObjCRuntime.Export(ref Cache_CFMachPortGetContext.Value, Native.Library, "CFMachPortGetContext"))(arg_port, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFMachPortGetContext.Value, Native.Library, "CFMachPortGetContext"), arg_port, arg_context, "CFMachPortGetContext");
     private static class Cache_CFMachPortInvalidate { internal static nint Value; }
     public static void CFMachPortInvalidate(void* arg_port) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFMachPortInvalidate.Value, Native.Library, "CFMachPortInvalidate"))(arg_port);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFMachPortInvalidate.Value, Native.Library, "CFMachPortInvalidate"), arg_port, "CFMachPortInvalidate");
     private static class Cache_CFMachPortIsValid { internal static nint Value; }
     public static byte CFMachPortIsValid(void* arg_port) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFMachPortIsValid.Value, Native.Library, "CFMachPortIsValid"))(arg_port);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFMachPortIsValid.Value, Native.Library, "CFMachPortIsValid"), arg_port, "CFMachPortIsValid");
     private static class Cache_CFMachPortGetInvalidationCallBack { internal static nint Value; }
     public static void* CFMachPortGetInvalidationCallBack(void* arg_port) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFMachPortGetInvalidationCallBack.Value, Native.Library, "CFMachPortGetInvalidationCallBack"))(arg_port);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFMachPortGetInvalidationCallBack.Value, Native.Library, "CFMachPortGetInvalidationCallBack"), arg_port, "CFMachPortGetInvalidationCallBack");
     private static class Cache_CFMachPortSetInvalidationCallBack { internal static nint Value; }
     public static void CFMachPortSetInvalidationCallBack(void* arg_port, void* arg_callout) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFMachPortSetInvalidationCallBack.Value, Native.Library, "CFMachPortSetInvalidationCallBack"))(arg_port, arg_callout);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFMachPortSetInvalidationCallBack.Value, Native.Library, "CFMachPortSetInvalidationCallBack"), arg_port, arg_callout, "CFMachPortSetInvalidationCallBack");
     private static class Cache_CFMachPortCreateRunLoopSource { internal static nint Value; }
     public static void* CFMachPortCreateRunLoopSource(void* arg_allocator, void* arg_port, long arg_order) =>
-        ((delegate* unmanaged<void*, void*, long, void*>) ObjCRuntime.Export(ref Cache_CFMachPortCreateRunLoopSource.Value, Native.Library, "CFMachPortCreateRunLoopSource"))(arg_allocator, arg_port, arg_order);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFMachPortCreateRunLoopSource.Value, Native.Library, "CFMachPortCreateRunLoopSource"), arg_allocator, arg_port, arg_order, "CFMachPortCreateRunLoopSource");
     private static class Cache_CFAttributedStringGetTypeID { internal static nint Value; }
     public static ulong CFAttributedStringGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetTypeID.Value, Native.Library, "CFAttributedStringGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFAttributedStringGetTypeID.Value, Native.Library, "CFAttributedStringGetTypeID"), "CFAttributedStringGetTypeID");
     private static class Cache_CFAttributedStringCreate { internal static nint Value; }
     public static void* CFAttributedStringCreate(void* arg_alloc, void* arg_str, void* arg_attributes) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringCreate.Value, Native.Library, "CFAttributedStringCreate"))(arg_alloc, arg_str, arg_attributes);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringCreate.Value, Native.Library, "CFAttributedStringCreate"), arg_alloc, arg_str, arg_attributes, "CFAttributedStringCreate");
     private static class Cache_CFAttributedStringCreateWithSubstring { internal static nint Value; }
     public static void* CFAttributedStringCreateWithSubstring(void* arg_alloc, void* arg_aStr, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringCreateWithSubstring.Value, Native.Library, "CFAttributedStringCreateWithSubstring"))(arg_alloc, arg_aStr, arg_range);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringCreateWithSubstring.Value, Native.Library, "CFAttributedStringCreateWithSubstring"), arg_alloc, arg_aStr, arg_range, "CFAttributedStringCreateWithSubstring");
     private static class Cache_CFAttributedStringCreateCopy { internal static nint Value; }
     public static void* CFAttributedStringCreateCopy(void* arg_alloc, void* arg_aStr) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringCreateCopy.Value, Native.Library, "CFAttributedStringCreateCopy"))(arg_alloc, arg_aStr);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringCreateCopy.Value, Native.Library, "CFAttributedStringCreateCopy"), arg_alloc, arg_aStr, "CFAttributedStringCreateCopy");
     private static class Cache_CFAttributedStringGetString { internal static nint Value; }
     public static void* CFAttributedStringGetString(void* arg_aStr) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetString.Value, Native.Library, "CFAttributedStringGetString"))(arg_aStr);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringGetString.Value, Native.Library, "CFAttributedStringGetString"), arg_aStr, "CFAttributedStringGetString");
     private static class Cache_CFAttributedStringGetLength { internal static nint Value; }
     public static long CFAttributedStringGetLength(void* arg_aStr) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetLength.Value, Native.Library, "CFAttributedStringGetLength"))(arg_aStr);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFAttributedStringGetLength.Value, Native.Library, "CFAttributedStringGetLength"), arg_aStr, "CFAttributedStringGetLength");
     private static class Cache_CFAttributedStringGetAttributes { internal static nint Value; }
     public static void* CFAttributedStringGetAttributes(void* arg_aStr, long arg_loc, CoreFoundation.CFRange* arg_effectiveRange) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFRange*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetAttributes.Value, Native.Library, "CFAttributedStringGetAttributes"))(arg_aStr, arg_loc, arg_effectiveRange);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringGetAttributes.Value, Native.Library, "CFAttributedStringGetAttributes"), arg_aStr, arg_loc, arg_effectiveRange, "CFAttributedStringGetAttributes");
     private static class Cache_CFAttributedStringGetAttribute { internal static nint Value; }
     public static void* CFAttributedStringGetAttribute(void* arg_aStr, long arg_loc, void* arg_attrName, CoreFoundation.CFRange* arg_effectiveRange) =>
-        ((delegate* unmanaged<void*, long, void*, CoreFoundation.CFRange*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetAttribute.Value, Native.Library, "CFAttributedStringGetAttribute"))(arg_aStr, arg_loc, arg_attrName, arg_effectiveRange);
+        PommeDispatch.call_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringGetAttribute.Value, Native.Library, "CFAttributedStringGetAttribute"), arg_aStr, arg_loc, arg_attrName, arg_effectiveRange, "CFAttributedStringGetAttribute");
     private static class Cache_CFAttributedStringGetAttributesAndLongestEffectiveRange { internal static nint Value; }
     public static void* CFAttributedStringGetAttributesAndLongestEffectiveRange(void* arg_aStr, long arg_loc, CoreFoundation.CFRange arg_inRange, CoreFoundation.CFRange* arg_longestEffectiveRange) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFRange, CoreFoundation.CFRange*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetAttributesAndLongestEffectiveRange.Value, Native.Library, "CFAttributedStringGetAttributesAndLongestEffectiveRange"))(arg_aStr, arg_loc, arg_inRange, arg_longestEffectiveRange);
+        PommeDispatch.call_ptr_long_CoreFoundation_CFRange_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringGetAttributesAndLongestEffectiveRange.Value, Native.Library, "CFAttributedStringGetAttributesAndLongestEffectiveRange"), arg_aStr, arg_loc, arg_inRange, arg_longestEffectiveRange, "CFAttributedStringGetAttributesAndLongestEffectiveRange");
     private static class Cache_CFAttributedStringGetAttributeAndLongestEffectiveRange { internal static nint Value; }
     public static void* CFAttributedStringGetAttributeAndLongestEffectiveRange(void* arg_aStr, long arg_loc, void* arg_attrName, CoreFoundation.CFRange arg_inRange, CoreFoundation.CFRange* arg_longestEffectiveRange) =>
-        ((delegate* unmanaged<void*, long, void*, CoreFoundation.CFRange, CoreFoundation.CFRange*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetAttributeAndLongestEffectiveRange.Value, Native.Library, "CFAttributedStringGetAttributeAndLongestEffectiveRange"))(arg_aStr, arg_loc, arg_attrName, arg_inRange, arg_longestEffectiveRange);
+        PommeDispatch.call_ptr_long_ptr_CoreFoundation_CFRange_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringGetAttributeAndLongestEffectiveRange.Value, Native.Library, "CFAttributedStringGetAttributeAndLongestEffectiveRange"), arg_aStr, arg_loc, arg_attrName, arg_inRange, arg_longestEffectiveRange, "CFAttributedStringGetAttributeAndLongestEffectiveRange");
     private static class Cache_CFAttributedStringCreateMutableCopy { internal static nint Value; }
     public static void* CFAttributedStringCreateMutableCopy(void* arg_alloc, long arg_maxLength, void* arg_aStr) =>
-        ((delegate* unmanaged<void*, long, void*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringCreateMutableCopy.Value, Native.Library, "CFAttributedStringCreateMutableCopy"))(arg_alloc, arg_maxLength, arg_aStr);
+        PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringCreateMutableCopy.Value, Native.Library, "CFAttributedStringCreateMutableCopy"), arg_alloc, arg_maxLength, arg_aStr, "CFAttributedStringCreateMutableCopy");
     private static class Cache_CFAttributedStringCreateMutable { internal static nint Value; }
     public static void* CFAttributedStringCreateMutable(void* arg_alloc, long arg_maxLength) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringCreateMutable.Value, Native.Library, "CFAttributedStringCreateMutable"))(arg_alloc, arg_maxLength);
+        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringCreateMutable.Value, Native.Library, "CFAttributedStringCreateMutable"), arg_alloc, arg_maxLength, "CFAttributedStringCreateMutable");
     private static class Cache_CFAttributedStringReplaceString { internal static nint Value; }
     public static void CFAttributedStringReplaceString(void* arg_aStr, CoreFoundation.CFRange arg_range, void* arg_replacement) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void>) ObjCRuntime.Export(ref Cache_CFAttributedStringReplaceString.Value, Native.Library, "CFAttributedStringReplaceString"))(arg_aStr, arg_range, arg_replacement);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CFAttributedStringReplaceString.Value, Native.Library, "CFAttributedStringReplaceString"), arg_aStr, arg_range, arg_replacement, "CFAttributedStringReplaceString");
     private static class Cache_CFAttributedStringGetMutableString { internal static nint Value; }
     public static void* CFAttributedStringGetMutableString(void* arg_aStr) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetMutableString.Value, Native.Library, "CFAttributedStringGetMutableString"))(arg_aStr);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFAttributedStringGetMutableString.Value, Native.Library, "CFAttributedStringGetMutableString"), arg_aStr, "CFAttributedStringGetMutableString");
     private static class Cache_CFAttributedStringSetAttributes { internal static nint Value; }
     public static void CFAttributedStringSetAttributes(void* arg_aStr, CoreFoundation.CFRange arg_range, void* arg_replacement, byte arg_clearOtherAttributes) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, byte, void>) ObjCRuntime.Export(ref Cache_CFAttributedStringSetAttributes.Value, Native.Library, "CFAttributedStringSetAttributes"))(arg_aStr, arg_range, arg_replacement, arg_clearOtherAttributes);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_byte_void(ObjCRuntime.Export(ref Cache_CFAttributedStringSetAttributes.Value, Native.Library, "CFAttributedStringSetAttributes"), arg_aStr, arg_range, arg_replacement, arg_clearOtherAttributes, "CFAttributedStringSetAttributes");
     private static class Cache_CFAttributedStringSetAttribute { internal static nint Value; }
     public static void CFAttributedStringSetAttribute(void* arg_aStr, CoreFoundation.CFRange arg_range, void* arg_attrName, void* arg_value) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFAttributedStringSetAttribute.Value, Native.Library, "CFAttributedStringSetAttribute"))(arg_aStr, arg_range, arg_attrName, arg_value);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFAttributedStringSetAttribute.Value, Native.Library, "CFAttributedStringSetAttribute"), arg_aStr, arg_range, arg_attrName, arg_value, "CFAttributedStringSetAttribute");
     private static class Cache_CFAttributedStringRemoveAttribute { internal static nint Value; }
     public static void CFAttributedStringRemoveAttribute(void* arg_aStr, CoreFoundation.CFRange arg_range, void* arg_attrName) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void>) ObjCRuntime.Export(ref Cache_CFAttributedStringRemoveAttribute.Value, Native.Library, "CFAttributedStringRemoveAttribute"))(arg_aStr, arg_range, arg_attrName);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CFAttributedStringRemoveAttribute.Value, Native.Library, "CFAttributedStringRemoveAttribute"), arg_aStr, arg_range, arg_attrName, "CFAttributedStringRemoveAttribute");
     private static class Cache_CFAttributedStringReplaceAttributedString { internal static nint Value; }
     public static void CFAttributedStringReplaceAttributedString(void* arg_aStr, CoreFoundation.CFRange arg_range, void* arg_replacement) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void>) ObjCRuntime.Export(ref Cache_CFAttributedStringReplaceAttributedString.Value, Native.Library, "CFAttributedStringReplaceAttributedString"))(arg_aStr, arg_range, arg_replacement);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CFAttributedStringReplaceAttributedString.Value, Native.Library, "CFAttributedStringReplaceAttributedString"), arg_aStr, arg_range, arg_replacement, "CFAttributedStringReplaceAttributedString");
     private static class Cache_CFAttributedStringBeginEditing { internal static nint Value; }
     public static void CFAttributedStringBeginEditing(void* arg_aStr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFAttributedStringBeginEditing.Value, Native.Library, "CFAttributedStringBeginEditing"))(arg_aStr);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFAttributedStringBeginEditing.Value, Native.Library, "CFAttributedStringBeginEditing"), arg_aStr, "CFAttributedStringBeginEditing");
     private static class Cache_CFAttributedStringEndEditing { internal static nint Value; }
     public static void CFAttributedStringEndEditing(void* arg_aStr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFAttributedStringEndEditing.Value, Native.Library, "CFAttributedStringEndEditing"))(arg_aStr);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFAttributedStringEndEditing.Value, Native.Library, "CFAttributedStringEndEditing"), arg_aStr, "CFAttributedStringEndEditing");
     private static class Cache_CFAttributedStringGetBidiLevelsAndResolvedDirections { internal static nint Value; }
     public static bool CFAttributedStringGetBidiLevelsAndResolvedDirections(void* arg_attributedString, CoreFoundation.CFRange arg_range, sbyte arg_baseDirection, byte* arg_bidiLevels, byte* arg_baseDirections) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, sbyte, byte*, byte*, bool>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetBidiLevelsAndResolvedDirections.Value, Native.Library, "CFAttributedStringGetBidiLevelsAndResolvedDirections"))(arg_attributedString, arg_range, arg_baseDirection, arg_bidiLevels, arg_baseDirections);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_sbyte_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CFAttributedStringGetBidiLevelsAndResolvedDirections.Value, Native.Library, "CFAttributedStringGetBidiLevelsAndResolvedDirections"), arg_attributedString, arg_range, arg_baseDirection, arg_bidiLevels, arg_baseDirections, "CFAttributedStringGetBidiLevelsAndResolvedDirections");
     private static class Cache_CFAttributedStringGetStatisticalWritingDirections { internal static nint Value; }
     public static bool CFAttributedStringGetStatisticalWritingDirections(void* arg_attributedString, CoreFoundation.CFRange arg_range, sbyte arg_baseDirection, byte* arg_bidiLevels, byte* arg_baseDirections) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, sbyte, byte*, byte*, bool>) ObjCRuntime.Export(ref Cache_CFAttributedStringGetStatisticalWritingDirections.Value, Native.Library, "CFAttributedStringGetStatisticalWritingDirections"))(arg_attributedString, arg_range, arg_baseDirection, arg_bidiLevels, arg_baseDirections);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_sbyte_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CFAttributedStringGetStatisticalWritingDirections.Value, Native.Library, "CFAttributedStringGetStatisticalWritingDirections"), arg_attributedString, arg_range, arg_baseDirection, arg_bidiLevels, arg_baseDirections, "CFAttributedStringGetStatisticalWritingDirections");
     private static class Cache_CFURLEnumeratorGetTypeID { internal static nint Value; }
     public static ulong CFURLEnumeratorGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFURLEnumeratorGetTypeID.Value, Native.Library, "CFURLEnumeratorGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFURLEnumeratorGetTypeID.Value, Native.Library, "CFURLEnumeratorGetTypeID"), "CFURLEnumeratorGetTypeID");
     private static class Cache_CFURLEnumeratorCreateForDirectoryURL { internal static nint Value; }
     public static void* CFURLEnumeratorCreateForDirectoryURL(void* arg_alloc, void* arg_directoryURL, CoreFoundation.CFURLEnumeratorOptions arg_option, void* arg_propertyKeys) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFURLEnumeratorOptions, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLEnumeratorCreateForDirectoryURL.Value, Native.Library, "CFURLEnumeratorCreateForDirectoryURL"))(arg_alloc, arg_directoryURL, arg_option, arg_propertyKeys);
+        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLEnumeratorCreateForDirectoryURL.Value, Native.Library, "CFURLEnumeratorCreateForDirectoryURL"), arg_alloc, arg_directoryURL, (ulong)arg_option, arg_propertyKeys, "CFURLEnumeratorCreateForDirectoryURL");
     private static class Cache_CFURLEnumeratorCreateForMountedVolumes { internal static nint Value; }
     public static void* CFURLEnumeratorCreateForMountedVolumes(void* arg_alloc, CoreFoundation.CFURLEnumeratorOptions arg_option, void* arg_propertyKeys) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFURLEnumeratorOptions, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLEnumeratorCreateForMountedVolumes.Value, Native.Library, "CFURLEnumeratorCreateForMountedVolumes"))(arg_alloc, arg_option, arg_propertyKeys);
+        PommeDispatch.call_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLEnumeratorCreateForMountedVolumes.Value, Native.Library, "CFURLEnumeratorCreateForMountedVolumes"), arg_alloc, (ulong)arg_option, arg_propertyKeys, "CFURLEnumeratorCreateForMountedVolumes");
     private static class Cache_CFURLEnumeratorGetNextURL { internal static nint Value; }
     public static CoreFoundation.CFURLEnumeratorResult CFURLEnumeratorGetNextURL(void* arg_enumerator, void** arg_url, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, void**, CoreFoundation.CFURLEnumeratorResult>) ObjCRuntime.Export(ref Cache_CFURLEnumeratorGetNextURL.Value, Native.Library, "CFURLEnumeratorGetNextURL"))(arg_enumerator, arg_url, arg_error);
+        (CoreFoundation.CFURLEnumeratorResult)PommeDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFURLEnumeratorGetNextURL.Value, Native.Library, "CFURLEnumeratorGetNextURL"), arg_enumerator, arg_url, arg_error, "CFURLEnumeratorGetNextURL");
     private static class Cache_CFURLEnumeratorSkipDescendents { internal static nint Value; }
     public static void CFURLEnumeratorSkipDescendents(void* arg_enumerator) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFURLEnumeratorSkipDescendents.Value, Native.Library, "CFURLEnumeratorSkipDescendents"))(arg_enumerator);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFURLEnumeratorSkipDescendents.Value, Native.Library, "CFURLEnumeratorSkipDescendents"), arg_enumerator, "CFURLEnumeratorSkipDescendents");
     private static class Cache_CFURLEnumeratorGetDescendentLevel { internal static nint Value; }
     public static long CFURLEnumeratorGetDescendentLevel(void* arg_enumerator) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFURLEnumeratorGetDescendentLevel.Value, Native.Library, "CFURLEnumeratorGetDescendentLevel"))(arg_enumerator);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFURLEnumeratorGetDescendentLevel.Value, Native.Library, "CFURLEnumeratorGetDescendentLevel"), arg_enumerator, "CFURLEnumeratorGetDescendentLevel");
     private static class Cache_CFURLEnumeratorGetSourceDidChange { internal static nint Value; }
     public static byte CFURLEnumeratorGetSourceDidChange(void* arg_enumerator) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFURLEnumeratorGetSourceDidChange.Value, Native.Library, "CFURLEnumeratorGetSourceDidChange"))(arg_enumerator);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLEnumeratorGetSourceDidChange.Value, Native.Library, "CFURLEnumeratorGetSourceDidChange"), arg_enumerator, "CFURLEnumeratorGetSourceDidChange");
     private static class Cache_CFFileSecurityGetTypeID { internal static nint Value; }
     public static ulong CFFileSecurityGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFFileSecurityGetTypeID.Value, Native.Library, "CFFileSecurityGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFFileSecurityGetTypeID.Value, Native.Library, "CFFileSecurityGetTypeID"), "CFFileSecurityGetTypeID");
     private static class Cache_CFFileSecurityCreate { internal static nint Value; }
     public static void* CFFileSecurityCreate(void* arg_allocator) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFFileSecurityCreate.Value, Native.Library, "CFFileSecurityCreate"))(arg_allocator);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFFileSecurityCreate.Value, Native.Library, "CFFileSecurityCreate"), arg_allocator, "CFFileSecurityCreate");
     private static class Cache_CFFileSecurityCreateCopy { internal static nint Value; }
     public static void* CFFileSecurityCreateCopy(void* arg_allocator, void* arg_fileSec) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFFileSecurityCreateCopy.Value, Native.Library, "CFFileSecurityCreateCopy"))(arg_allocator, arg_fileSec);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFFileSecurityCreateCopy.Value, Native.Library, "CFFileSecurityCreateCopy"), arg_allocator, arg_fileSec, "CFFileSecurityCreateCopy");
     private static class Cache_CFFileSecurityCopyOwnerUUID { internal static nint Value; }
     public static byte CFFileSecurityCopyOwnerUUID(void* arg_fileSec, void** arg_ownerUUID) =>
-        ((delegate* unmanaged<void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFFileSecurityCopyOwnerUUID.Value, Native.Library, "CFFileSecurityCopyOwnerUUID"))(arg_fileSec, arg_ownerUUID);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecurityCopyOwnerUUID.Value, Native.Library, "CFFileSecurityCopyOwnerUUID"), arg_fileSec, arg_ownerUUID, "CFFileSecurityCopyOwnerUUID");
     private static class Cache_CFFileSecuritySetOwnerUUID { internal static nint Value; }
     public static byte CFFileSecuritySetOwnerUUID(void* arg_fileSec, void* arg_ownerUUID) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFFileSecuritySetOwnerUUID.Value, Native.Library, "CFFileSecuritySetOwnerUUID"))(arg_fileSec, arg_ownerUUID);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecuritySetOwnerUUID.Value, Native.Library, "CFFileSecuritySetOwnerUUID"), arg_fileSec, arg_ownerUUID, "CFFileSecuritySetOwnerUUID");
     private static class Cache_CFFileSecurityCopyGroupUUID { internal static nint Value; }
     public static byte CFFileSecurityCopyGroupUUID(void* arg_fileSec, void** arg_groupUUID) =>
-        ((delegate* unmanaged<void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFFileSecurityCopyGroupUUID.Value, Native.Library, "CFFileSecurityCopyGroupUUID"))(arg_fileSec, arg_groupUUID);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecurityCopyGroupUUID.Value, Native.Library, "CFFileSecurityCopyGroupUUID"), arg_fileSec, arg_groupUUID, "CFFileSecurityCopyGroupUUID");
     private static class Cache_CFFileSecuritySetGroupUUID { internal static nint Value; }
     public static byte CFFileSecuritySetGroupUUID(void* arg_fileSec, void* arg_groupUUID) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFFileSecuritySetGroupUUID.Value, Native.Library, "CFFileSecuritySetGroupUUID"))(arg_fileSec, arg_groupUUID);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecuritySetGroupUUID.Value, Native.Library, "CFFileSecuritySetGroupUUID"), arg_fileSec, arg_groupUUID, "CFFileSecuritySetGroupUUID");
     private static class Cache_CFFileSecurityCopyAccessControlList { internal static nint Value; }
     public static byte CFFileSecurityCopyAccessControlList(void* arg_fileSec, void** arg_accessControlList) =>
-        ((delegate* unmanaged<void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFFileSecurityCopyAccessControlList.Value, Native.Library, "CFFileSecurityCopyAccessControlList"))(arg_fileSec, arg_accessControlList);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecurityCopyAccessControlList.Value, Native.Library, "CFFileSecurityCopyAccessControlList"), arg_fileSec, arg_accessControlList, "CFFileSecurityCopyAccessControlList");
     private static class Cache_CFFileSecuritySetAccessControlList { internal static nint Value; }
     public static byte CFFileSecuritySetAccessControlList(void* arg_fileSec, void* arg_accessControlList) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFFileSecuritySetAccessControlList.Value, Native.Library, "CFFileSecuritySetAccessControlList"))(arg_fileSec, arg_accessControlList);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecuritySetAccessControlList.Value, Native.Library, "CFFileSecuritySetAccessControlList"), arg_fileSec, arg_accessControlList, "CFFileSecuritySetAccessControlList");
     private static class Cache_CFFileSecurityGetOwner { internal static nint Value; }
     public static byte CFFileSecurityGetOwner(void* arg_fileSec, uint* arg_owner) =>
-        ((delegate* unmanaged<void*, uint*, byte>) ObjCRuntime.Export(ref Cache_CFFileSecurityGetOwner.Value, Native.Library, "CFFileSecurityGetOwner"))(arg_fileSec, arg_owner);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecurityGetOwner.Value, Native.Library, "CFFileSecurityGetOwner"), arg_fileSec, arg_owner, "CFFileSecurityGetOwner");
     private static class Cache_CFFileSecuritySetOwner { internal static nint Value; }
     public static byte CFFileSecuritySetOwner(void* arg_fileSec, uint arg_owner) =>
-        ((delegate* unmanaged<void*, uint, byte>) ObjCRuntime.Export(ref Cache_CFFileSecuritySetOwner.Value, Native.Library, "CFFileSecuritySetOwner"))(arg_fileSec, arg_owner);
+        PommeDispatch.call_ptr_uint_byte(ObjCRuntime.Export(ref Cache_CFFileSecuritySetOwner.Value, Native.Library, "CFFileSecuritySetOwner"), arg_fileSec, arg_owner, "CFFileSecuritySetOwner");
     private static class Cache_CFFileSecurityGetGroup { internal static nint Value; }
     public static byte CFFileSecurityGetGroup(void* arg_fileSec, uint* arg_group) =>
-        ((delegate* unmanaged<void*, uint*, byte>) ObjCRuntime.Export(ref Cache_CFFileSecurityGetGroup.Value, Native.Library, "CFFileSecurityGetGroup"))(arg_fileSec, arg_group);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecurityGetGroup.Value, Native.Library, "CFFileSecurityGetGroup"), arg_fileSec, arg_group, "CFFileSecurityGetGroup");
     private static class Cache_CFFileSecuritySetGroup { internal static nint Value; }
     public static byte CFFileSecuritySetGroup(void* arg_fileSec, uint arg_group) =>
-        ((delegate* unmanaged<void*, uint, byte>) ObjCRuntime.Export(ref Cache_CFFileSecuritySetGroup.Value, Native.Library, "CFFileSecuritySetGroup"))(arg_fileSec, arg_group);
+        PommeDispatch.call_ptr_uint_byte(ObjCRuntime.Export(ref Cache_CFFileSecuritySetGroup.Value, Native.Library, "CFFileSecuritySetGroup"), arg_fileSec, arg_group, "CFFileSecuritySetGroup");
     private static class Cache_CFFileSecurityGetMode { internal static nint Value; }
     public static byte CFFileSecurityGetMode(void* arg_fileSec, ushort* arg_mode) =>
-        ((delegate* unmanaged<void*, ushort*, byte>) ObjCRuntime.Export(ref Cache_CFFileSecurityGetMode.Value, Native.Library, "CFFileSecurityGetMode"))(arg_fileSec, arg_mode);
+        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileSecurityGetMode.Value, Native.Library, "CFFileSecurityGetMode"), arg_fileSec, arg_mode, "CFFileSecurityGetMode");
     private static class Cache_CFFileSecuritySetMode { internal static nint Value; }
     public static byte CFFileSecuritySetMode(void* arg_fileSec, ushort arg_mode) =>
-        ((delegate* unmanaged<void*, ushort, byte>) ObjCRuntime.Export(ref Cache_CFFileSecuritySetMode.Value, Native.Library, "CFFileSecuritySetMode"))(arg_fileSec, arg_mode);
+        PommeDispatch.call_ptr_ushort_byte(ObjCRuntime.Export(ref Cache_CFFileSecuritySetMode.Value, Native.Library, "CFFileSecuritySetMode"), arg_fileSec, arg_mode, "CFFileSecuritySetMode");
     private static class Cache_CFFileSecurityClearProperties { internal static nint Value; }
     public static byte CFFileSecurityClearProperties(void* arg_fileSec, CoreFoundation.CFFileSecurityClearOptions arg_clearPropertyMask) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFFileSecurityClearOptions, byte>) ObjCRuntime.Export(ref Cache_CFFileSecurityClearProperties.Value, Native.Library, "CFFileSecurityClearProperties"))(arg_fileSec, arg_clearPropertyMask);
+        PommeDispatch.call_ptr_ulong_byte(ObjCRuntime.Export(ref Cache_CFFileSecurityClearProperties.Value, Native.Library, "CFFileSecurityClearProperties"), arg_fileSec, (ulong)arg_clearPropertyMask, "CFFileSecurityClearProperties");
     private static class Cache_CFStringTokenizerCopyBestStringLanguage { internal static nint Value; }
     public static void* CFStringTokenizerCopyBestStringLanguage(void* arg_string, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*>) ObjCRuntime.Export(ref Cache_CFStringTokenizerCopyBestStringLanguage.Value, Native.Library, "CFStringTokenizerCopyBestStringLanguage"))(arg_string, arg_range);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr(ObjCRuntime.Export(ref Cache_CFStringTokenizerCopyBestStringLanguage.Value, Native.Library, "CFStringTokenizerCopyBestStringLanguage"), arg_string, arg_range, "CFStringTokenizerCopyBestStringLanguage");
     private static class Cache_CFStringTokenizerGetTypeID { internal static nint Value; }
     public static ulong CFStringTokenizerGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFStringTokenizerGetTypeID.Value, Native.Library, "CFStringTokenizerGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFStringTokenizerGetTypeID.Value, Native.Library, "CFStringTokenizerGetTypeID"), "CFStringTokenizerGetTypeID");
     private static class Cache_CFStringTokenizerCreate { internal static nint Value; }
     public static void* CFStringTokenizerCreate(void* arg_alloc, void* arg_string, CoreFoundation.CFRange arg_range, ulong arg_options, void* arg_locale) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, ulong, void*, void*>) ObjCRuntime.Export(ref Cache_CFStringTokenizerCreate.Value, Native.Library, "CFStringTokenizerCreate"))(arg_alloc, arg_string, arg_range, arg_options, arg_locale);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_CFStringTokenizerCreate.Value, Native.Library, "CFStringTokenizerCreate"), arg_alloc, arg_string, arg_range, arg_options, arg_locale, "CFStringTokenizerCreate");
     private static class Cache_CFStringTokenizerSetString { internal static nint Value; }
     public static void CFStringTokenizerSetString(void* arg_tokenizer, void* arg_string, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, void>) ObjCRuntime.Export(ref Cache_CFStringTokenizerSetString.Value, Native.Library, "CFStringTokenizerSetString"))(arg_tokenizer, arg_string, arg_range);
+        PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_void(ObjCRuntime.Export(ref Cache_CFStringTokenizerSetString.Value, Native.Library, "CFStringTokenizerSetString"), arg_tokenizer, arg_string, arg_range, "CFStringTokenizerSetString");
     private static class Cache_CFStringTokenizerGoToTokenAtIndex { internal static nint Value; }
     public static CoreFoundation.CFStringTokenizerTokenType CFStringTokenizerGoToTokenAtIndex(void* arg_tokenizer, long arg_index) =>
-        ((delegate* unmanaged<void*, long, CoreFoundation.CFStringTokenizerTokenType>) ObjCRuntime.Export(ref Cache_CFStringTokenizerGoToTokenAtIndex.Value, Native.Library, "CFStringTokenizerGoToTokenAtIndex"))(arg_tokenizer, arg_index);
+        (CoreFoundation.CFStringTokenizerTokenType)PommeDispatch.call_ptr_long_ulong(ObjCRuntime.Export(ref Cache_CFStringTokenizerGoToTokenAtIndex.Value, Native.Library, "CFStringTokenizerGoToTokenAtIndex"), arg_tokenizer, arg_index, "CFStringTokenizerGoToTokenAtIndex");
     private static class Cache_CFStringTokenizerAdvanceToNextToken { internal static nint Value; }
     public static CoreFoundation.CFStringTokenizerTokenType CFStringTokenizerAdvanceToNextToken(void* arg_tokenizer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStringTokenizerTokenType>) ObjCRuntime.Export(ref Cache_CFStringTokenizerAdvanceToNextToken.Value, Native.Library, "CFStringTokenizerAdvanceToNextToken"))(arg_tokenizer);
+        (CoreFoundation.CFStringTokenizerTokenType)PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CFStringTokenizerAdvanceToNextToken.Value, Native.Library, "CFStringTokenizerAdvanceToNextToken"), arg_tokenizer, "CFStringTokenizerAdvanceToNextToken");
     private static class Cache_CFStringTokenizerGetCurrentTokenRange { internal static nint Value; }
     public static CoreFoundation.CFRange CFStringTokenizerGetCurrentTokenRange(void* arg_tokenizer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CFStringTokenizerGetCurrentTokenRange.Value, Native.Library, "CFStringTokenizerGetCurrentTokenRange"))(arg_tokenizer);
+        PommeDispatch.call_ptr_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CFStringTokenizerGetCurrentTokenRange.Value, Native.Library, "CFStringTokenizerGetCurrentTokenRange"), arg_tokenizer, "CFStringTokenizerGetCurrentTokenRange");
     private static class Cache_CFStringTokenizerCopyCurrentTokenAttribute { internal static nint Value; }
     public static void* CFStringTokenizerCopyCurrentTokenAttribute(void* arg_tokenizer, ulong arg_attribute) =>
-        ((delegate* unmanaged<void*, ulong, void*>) ObjCRuntime.Export(ref Cache_CFStringTokenizerCopyCurrentTokenAttribute.Value, Native.Library, "CFStringTokenizerCopyCurrentTokenAttribute"))(arg_tokenizer, arg_attribute);
+        PommeDispatch.call_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_CFStringTokenizerCopyCurrentTokenAttribute.Value, Native.Library, "CFStringTokenizerCopyCurrentTokenAttribute"), arg_tokenizer, arg_attribute, "CFStringTokenizerCopyCurrentTokenAttribute");
     private static class Cache_CFStringTokenizerGetCurrentSubTokens { internal static nint Value; }
     public static long CFStringTokenizerGetCurrentSubTokens(void* arg_tokenizer, CoreFoundation.CFRange* arg_ranges, long arg_maxRangeLength, void* arg_derivedSubTokens) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange*, long, void*, long>) ObjCRuntime.Export(ref Cache_CFStringTokenizerGetCurrentSubTokens.Value, Native.Library, "CFStringTokenizerGetCurrentSubTokens"))(arg_tokenizer, arg_ranges, arg_maxRangeLength, arg_derivedSubTokens);
+        PommeDispatch.call_ptr_ptr_long_ptr_long(ObjCRuntime.Export(ref Cache_CFStringTokenizerGetCurrentSubTokens.Value, Native.Library, "CFStringTokenizerGetCurrentSubTokens"), arg_tokenizer, arg_ranges, arg_maxRangeLength, arg_derivedSubTokens, "CFStringTokenizerGetCurrentSubTokens");
     private static class Cache_CFFileDescriptorGetTypeID { internal static nint Value; }
     public static ulong CFFileDescriptorGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFFileDescriptorGetTypeID.Value, Native.Library, "CFFileDescriptorGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFFileDescriptorGetTypeID.Value, Native.Library, "CFFileDescriptorGetTypeID"), "CFFileDescriptorGetTypeID");
     private static class Cache_CFFileDescriptorCreate { internal static nint Value; }
     public static void* CFFileDescriptorCreate(void* arg_allocator, int arg_fd, byte arg_closeOnInvalidate, void* arg_callout, CoreFoundation.CFFileDescriptorContext* arg_context) =>
-        ((delegate* unmanaged<void*, int, byte, void*, CoreFoundation.CFFileDescriptorContext*, void*>) ObjCRuntime.Export(ref Cache_CFFileDescriptorCreate.Value, Native.Library, "CFFileDescriptorCreate"))(arg_allocator, arg_fd, arg_closeOnInvalidate, arg_callout, arg_context);
+        PommeDispatch.call_ptr_int_byte_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFFileDescriptorCreate.Value, Native.Library, "CFFileDescriptorCreate"), arg_allocator, arg_fd, arg_closeOnInvalidate, arg_callout, arg_context, "CFFileDescriptorCreate");
     private static class Cache_CFFileDescriptorGetNativeDescriptor { internal static nint Value; }
     public static int CFFileDescriptorGetNativeDescriptor(void* arg_f) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CFFileDescriptorGetNativeDescriptor.Value, Native.Library, "CFFileDescriptorGetNativeDescriptor"))(arg_f);
+        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CFFileDescriptorGetNativeDescriptor.Value, Native.Library, "CFFileDescriptorGetNativeDescriptor"), arg_f, "CFFileDescriptorGetNativeDescriptor");
     private static class Cache_CFFileDescriptorGetContext { internal static nint Value; }
     public static void CFFileDescriptorGetContext(void* arg_f, CoreFoundation.CFFileDescriptorContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFFileDescriptorContext*, void>) ObjCRuntime.Export(ref Cache_CFFileDescriptorGetContext.Value, Native.Library, "CFFileDescriptorGetContext"))(arg_f, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFFileDescriptorGetContext.Value, Native.Library, "CFFileDescriptorGetContext"), arg_f, arg_context, "CFFileDescriptorGetContext");
     private static class Cache_CFFileDescriptorEnableCallBacks { internal static nint Value; }
     public static void CFFileDescriptorEnableCallBacks(void* arg_f, ulong arg_callBackTypes) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CFFileDescriptorEnableCallBacks.Value, Native.Library, "CFFileDescriptorEnableCallBacks"))(arg_f, arg_callBackTypes);
+        PommeDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CFFileDescriptorEnableCallBacks.Value, Native.Library, "CFFileDescriptorEnableCallBacks"), arg_f, arg_callBackTypes, "CFFileDescriptorEnableCallBacks");
     private static class Cache_CFFileDescriptorDisableCallBacks { internal static nint Value; }
     public static void CFFileDescriptorDisableCallBacks(void* arg_f, ulong arg_callBackTypes) =>
-        ((delegate* unmanaged<void*, ulong, void>) ObjCRuntime.Export(ref Cache_CFFileDescriptorDisableCallBacks.Value, Native.Library, "CFFileDescriptorDisableCallBacks"))(arg_f, arg_callBackTypes);
+        PommeDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_CFFileDescriptorDisableCallBacks.Value, Native.Library, "CFFileDescriptorDisableCallBacks"), arg_f, arg_callBackTypes, "CFFileDescriptorDisableCallBacks");
     private static class Cache_CFFileDescriptorInvalidate { internal static nint Value; }
     public static void CFFileDescriptorInvalidate(void* arg_f) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFFileDescriptorInvalidate.Value, Native.Library, "CFFileDescriptorInvalidate"))(arg_f);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFFileDescriptorInvalidate.Value, Native.Library, "CFFileDescriptorInvalidate"), arg_f, "CFFileDescriptorInvalidate");
     private static class Cache_CFFileDescriptorIsValid { internal static nint Value; }
     public static byte CFFileDescriptorIsValid(void* arg_f) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFFileDescriptorIsValid.Value, Native.Library, "CFFileDescriptorIsValid"))(arg_f);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFFileDescriptorIsValid.Value, Native.Library, "CFFileDescriptorIsValid"), arg_f, "CFFileDescriptorIsValid");
     private static class Cache_CFFileDescriptorCreateRunLoopSource { internal static nint Value; }
     public static void* CFFileDescriptorCreateRunLoopSource(void* arg_allocator, void* arg_f, long arg_order) =>
-        ((delegate* unmanaged<void*, void*, long, void*>) ObjCRuntime.Export(ref Cache_CFFileDescriptorCreateRunLoopSource.Value, Native.Library, "CFFileDescriptorCreateRunLoopSource"))(arg_allocator, arg_f, arg_order);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFFileDescriptorCreateRunLoopSource.Value, Native.Library, "CFFileDescriptorCreateRunLoopSource"), arg_allocator, arg_f, arg_order, "CFFileDescriptorCreateRunLoopSource");
     private static class Cache_CFUserNotificationGetTypeID { internal static nint Value; }
     public static ulong CFUserNotificationGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFUserNotificationGetTypeID.Value, Native.Library, "CFUserNotificationGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFUserNotificationGetTypeID.Value, Native.Library, "CFUserNotificationGetTypeID"), "CFUserNotificationGetTypeID");
     private static class Cache_CFUserNotificationCreate { internal static nint Value; }
     public static void* CFUserNotificationCreate(void* arg_allocator, double arg_timeout, ulong arg_flags, int* arg_error, void* arg_dictionary) =>
-        ((delegate* unmanaged<void*, double, ulong, int*, void*, void*>) ObjCRuntime.Export(ref Cache_CFUserNotificationCreate.Value, Native.Library, "CFUserNotificationCreate"))(arg_allocator, arg_timeout, arg_flags, arg_error, arg_dictionary);
+        PommeDispatch.call_ptr_double_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFUserNotificationCreate.Value, Native.Library, "CFUserNotificationCreate"), arg_allocator, arg_timeout, arg_flags, arg_error, arg_dictionary, "CFUserNotificationCreate");
     private static class Cache_CFUserNotificationReceiveResponse { internal static nint Value; }
     public static int CFUserNotificationReceiveResponse(void* arg_userNotification, double arg_timeout, ulong* arg_responseFlags) =>
-        ((delegate* unmanaged<void*, double, ulong*, int>) ObjCRuntime.Export(ref Cache_CFUserNotificationReceiveResponse.Value, Native.Library, "CFUserNotificationReceiveResponse"))(arg_userNotification, arg_timeout, arg_responseFlags);
+        PommeDispatch.call_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_CFUserNotificationReceiveResponse.Value, Native.Library, "CFUserNotificationReceiveResponse"), arg_userNotification, arg_timeout, arg_responseFlags, "CFUserNotificationReceiveResponse");
     private static class Cache_CFUserNotificationGetResponseValue { internal static nint Value; }
     public static void* CFUserNotificationGetResponseValue(void* arg_userNotification, void* arg_key, long arg_idx) =>
-        ((delegate* unmanaged<void*, void*, long, void*>) ObjCRuntime.Export(ref Cache_CFUserNotificationGetResponseValue.Value, Native.Library, "CFUserNotificationGetResponseValue"))(arg_userNotification, arg_key, arg_idx);
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFUserNotificationGetResponseValue.Value, Native.Library, "CFUserNotificationGetResponseValue"), arg_userNotification, arg_key, arg_idx, "CFUserNotificationGetResponseValue");
     private static class Cache_CFUserNotificationGetResponseDictionary { internal static nint Value; }
     public static void* CFUserNotificationGetResponseDictionary(void* arg_userNotification) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFUserNotificationGetResponseDictionary.Value, Native.Library, "CFUserNotificationGetResponseDictionary"))(arg_userNotification);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFUserNotificationGetResponseDictionary.Value, Native.Library, "CFUserNotificationGetResponseDictionary"), arg_userNotification, "CFUserNotificationGetResponseDictionary");
     private static class Cache_CFUserNotificationUpdate { internal static nint Value; }
     public static int CFUserNotificationUpdate(void* arg_userNotification, double arg_timeout, ulong arg_flags, void* arg_dictionary) =>
-        ((delegate* unmanaged<void*, double, ulong, void*, int>) ObjCRuntime.Export(ref Cache_CFUserNotificationUpdate.Value, Native.Library, "CFUserNotificationUpdate"))(arg_userNotification, arg_timeout, arg_flags, arg_dictionary);
+        PommeDispatch.call_ptr_double_ulong_ptr_int(ObjCRuntime.Export(ref Cache_CFUserNotificationUpdate.Value, Native.Library, "CFUserNotificationUpdate"), arg_userNotification, arg_timeout, arg_flags, arg_dictionary, "CFUserNotificationUpdate");
     private static class Cache_CFUserNotificationCancel { internal static nint Value; }
     public static int CFUserNotificationCancel(void* arg_userNotification) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CFUserNotificationCancel.Value, Native.Library, "CFUserNotificationCancel"))(arg_userNotification);
+        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CFUserNotificationCancel.Value, Native.Library, "CFUserNotificationCancel"), arg_userNotification, "CFUserNotificationCancel");
     private static class Cache_CFUserNotificationCreateRunLoopSource { internal static nint Value; }
     public static void* CFUserNotificationCreateRunLoopSource(void* arg_allocator, void* arg_userNotification, void* arg_callout, long arg_order) =>
-        ((delegate* unmanaged<void*, void*, void*, long, void*>) ObjCRuntime.Export(ref Cache_CFUserNotificationCreateRunLoopSource.Value, Native.Library, "CFUserNotificationCreateRunLoopSource"))(arg_allocator, arg_userNotification, arg_callout, arg_order);
+        PommeDispatch.call_ptr_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFUserNotificationCreateRunLoopSource.Value, Native.Library, "CFUserNotificationCreateRunLoopSource"), arg_allocator, arg_userNotification, arg_callout, arg_order, "CFUserNotificationCreateRunLoopSource");
     private static class Cache_CFUserNotificationDisplayNotice { internal static nint Value; }
     public static int CFUserNotificationDisplayNotice(double arg_timeout, ulong arg_flags, void* arg_iconURL, void* arg_soundURL, void* arg_localizationURL, void* arg_alertHeader, void* arg_alertMessage, void* arg_defaultButtonTitle) =>
-        ((delegate* unmanaged<double, ulong, void*, void*, void*, void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CFUserNotificationDisplayNotice.Value, Native.Library, "CFUserNotificationDisplayNotice"))(arg_timeout, arg_flags, arg_iconURL, arg_soundURL, arg_localizationURL, arg_alertHeader, arg_alertMessage, arg_defaultButtonTitle);
+        PommeDispatch.call_double_ulong_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CFUserNotificationDisplayNotice.Value, Native.Library, "CFUserNotificationDisplayNotice"), arg_timeout, arg_flags, arg_iconURL, arg_soundURL, arg_localizationURL, arg_alertHeader, arg_alertMessage, arg_defaultButtonTitle, "CFUserNotificationDisplayNotice");
     private static class Cache_CFUserNotificationDisplayAlert { internal static nint Value; }
     public static int CFUserNotificationDisplayAlert(double arg_timeout, ulong arg_flags, void* arg_iconURL, void* arg_soundURL, void* arg_localizationURL, void* arg_alertHeader, void* arg_alertMessage, void* arg_defaultButtonTitle, void* arg_alternateButtonTitle, void* arg_otherButtonTitle, ulong* arg_responseFlags) =>
-        ((delegate* unmanaged<double, ulong, void*, void*, void*, void*, void*, void*, void*, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_CFUserNotificationDisplayAlert.Value, Native.Library, "CFUserNotificationDisplayAlert"))(arg_timeout, arg_flags, arg_iconURL, arg_soundURL, arg_localizationURL, arg_alertHeader, arg_alertMessage, arg_defaultButtonTitle, arg_alternateButtonTitle, arg_otherButtonTitle, arg_responseFlags);
+        PommeDispatch.call_double_ulong_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CFUserNotificationDisplayAlert.Value, Native.Library, "CFUserNotificationDisplayAlert"), arg_timeout, arg_flags, arg_iconURL, arg_soundURL, arg_localizationURL, arg_alertHeader, arg_alertMessage, arg_defaultButtonTitle, arg_alternateButtonTitle, arg_otherButtonTitle, arg_responseFlags, "CFUserNotificationDisplayAlert");
     private static class Cache_CFXMLNodeGetTypeID { internal static nint Value; }
     public static ulong CFXMLNodeGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFXMLNodeGetTypeID.Value, Native.Library, "CFXMLNodeGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFXMLNodeGetTypeID.Value, Native.Library, "CFXMLNodeGetTypeID"), "CFXMLNodeGetTypeID");
     private static class Cache_CFXMLNodeCreate { internal static nint Value; }
     public static void* CFXMLNodeCreate(void* arg_alloc, CoreFoundation.CFXMLNodeTypeCode arg_xmlType, void* arg_dataString, void* arg_additionalInfoPtr, long arg_version) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFXMLNodeTypeCode, void*, void*, long, void*>) ObjCRuntime.Export(ref Cache_CFXMLNodeCreate.Value, Native.Library, "CFXMLNodeCreate"))(arg_alloc, arg_xmlType, arg_dataString, arg_additionalInfoPtr, arg_version);
+        PommeDispatch.call_ptr_long_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CFXMLNodeCreate.Value, Native.Library, "CFXMLNodeCreate"), arg_alloc, (long)arg_xmlType, arg_dataString, arg_additionalInfoPtr, arg_version, "CFXMLNodeCreate");
     private static class Cache_CFXMLNodeCreateCopy { internal static nint Value; }
     public static void* CFXMLNodeCreateCopy(void* arg_alloc, void* arg_origNode) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLNodeCreateCopy.Value, Native.Library, "CFXMLNodeCreateCopy"))(arg_alloc, arg_origNode);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLNodeCreateCopy.Value, Native.Library, "CFXMLNodeCreateCopy"), arg_alloc, arg_origNode, "CFXMLNodeCreateCopy");
     private static class Cache_CFXMLNodeGetTypeCode { internal static nint Value; }
     public static CoreFoundation.CFXMLNodeTypeCode CFXMLNodeGetTypeCode(void* arg_node) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFXMLNodeTypeCode>) ObjCRuntime.Export(ref Cache_CFXMLNodeGetTypeCode.Value, Native.Library, "CFXMLNodeGetTypeCode"))(arg_node);
+        (CoreFoundation.CFXMLNodeTypeCode)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFXMLNodeGetTypeCode.Value, Native.Library, "CFXMLNodeGetTypeCode"), arg_node, "CFXMLNodeGetTypeCode");
     private static class Cache_CFXMLNodeGetString { internal static nint Value; }
     public static void* CFXMLNodeGetString(void* arg_node) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLNodeGetString.Value, Native.Library, "CFXMLNodeGetString"))(arg_node);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLNodeGetString.Value, Native.Library, "CFXMLNodeGetString"), arg_node, "CFXMLNodeGetString");
     private static class Cache_CFXMLNodeGetInfoPtr { internal static nint Value; }
     public static void* CFXMLNodeGetInfoPtr(void* arg_node) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLNodeGetInfoPtr.Value, Native.Library, "CFXMLNodeGetInfoPtr"))(arg_node);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLNodeGetInfoPtr.Value, Native.Library, "CFXMLNodeGetInfoPtr"), arg_node, "CFXMLNodeGetInfoPtr");
     private static class Cache_CFXMLNodeGetVersion { internal static nint Value; }
     public static long CFXMLNodeGetVersion(void* arg_node) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFXMLNodeGetVersion.Value, Native.Library, "CFXMLNodeGetVersion"))(arg_node);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFXMLNodeGetVersion.Value, Native.Library, "CFXMLNodeGetVersion"), arg_node, "CFXMLNodeGetVersion");
     private static class Cache_CFXMLTreeCreateWithNode { internal static nint Value; }
     public static void* CFXMLTreeCreateWithNode(void* arg_allocator, void* arg_node) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLTreeCreateWithNode.Value, Native.Library, "CFXMLTreeCreateWithNode"))(arg_allocator, arg_node);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLTreeCreateWithNode.Value, Native.Library, "CFXMLTreeCreateWithNode"), arg_allocator, arg_node, "CFXMLTreeCreateWithNode");
     private static class Cache_CFXMLTreeGetNode { internal static nint Value; }
     public static void* CFXMLTreeGetNode(void* arg_xmlTree) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLTreeGetNode.Value, Native.Library, "CFXMLTreeGetNode"))(arg_xmlTree);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLTreeGetNode.Value, Native.Library, "CFXMLTreeGetNode"), arg_xmlTree, "CFXMLTreeGetNode");
     private static class Cache_CFXMLParserGetTypeID { internal static nint Value; }
     public static ulong CFXMLParserGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFXMLParserGetTypeID.Value, Native.Library, "CFXMLParserGetTypeID"))();
+        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFXMLParserGetTypeID.Value, Native.Library, "CFXMLParserGetTypeID"), "CFXMLParserGetTypeID");
     private static class Cache_CFXMLParserCreate { internal static nint Value; }
     public static void* CFXMLParserCreate(void* arg_allocator, void* arg_xmlData, void* arg_dataSource, ulong arg_parseOptions, long arg_versionOfNodes, CoreFoundation.CFXMLParserCallBacks* arg_callBacks, CoreFoundation.CFXMLParserContext* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, ulong, long, CoreFoundation.CFXMLParserCallBacks*, CoreFoundation.CFXMLParserContext*, void*>) ObjCRuntime.Export(ref Cache_CFXMLParserCreate.Value, Native.Library, "CFXMLParserCreate"))(arg_allocator, arg_xmlData, arg_dataSource, arg_parseOptions, arg_versionOfNodes, arg_callBacks, arg_context);
+        PommeDispatch.call_ptr_ptr_ptr_ulong_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLParserCreate.Value, Native.Library, "CFXMLParserCreate"), arg_allocator, arg_xmlData, arg_dataSource, arg_parseOptions, arg_versionOfNodes, arg_callBacks, arg_context, "CFXMLParserCreate");
     private static class Cache_CFXMLParserCreateWithDataFromURL { internal static nint Value; }
     public static void* CFXMLParserCreateWithDataFromURL(void* arg_allocator, void* arg_dataSource, ulong arg_parseOptions, long arg_versionOfNodes, CoreFoundation.CFXMLParserCallBacks* arg_callBacks, CoreFoundation.CFXMLParserContext* arg_context) =>
-        ((delegate* unmanaged<void*, void*, ulong, long, CoreFoundation.CFXMLParserCallBacks*, CoreFoundation.CFXMLParserContext*, void*>) ObjCRuntime.Export(ref Cache_CFXMLParserCreateWithDataFromURL.Value, Native.Library, "CFXMLParserCreateWithDataFromURL"))(arg_allocator, arg_dataSource, arg_parseOptions, arg_versionOfNodes, arg_callBacks, arg_context);
+        PommeDispatch.call_ptr_ptr_ulong_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLParserCreateWithDataFromURL.Value, Native.Library, "CFXMLParserCreateWithDataFromURL"), arg_allocator, arg_dataSource, arg_parseOptions, arg_versionOfNodes, arg_callBacks, arg_context, "CFXMLParserCreateWithDataFromURL");
     private static class Cache_CFXMLParserGetContext { internal static nint Value; }
     public static void CFXMLParserGetContext(void* arg_parser, CoreFoundation.CFXMLParserContext* arg_context) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFXMLParserContext*, void>) ObjCRuntime.Export(ref Cache_CFXMLParserGetContext.Value, Native.Library, "CFXMLParserGetContext"))(arg_parser, arg_context);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFXMLParserGetContext.Value, Native.Library, "CFXMLParserGetContext"), arg_parser, arg_context, "CFXMLParserGetContext");
     private static class Cache_CFXMLParserGetCallBacks { internal static nint Value; }
     public static void CFXMLParserGetCallBacks(void* arg_parser, CoreFoundation.CFXMLParserCallBacks* arg_callBacks) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFXMLParserCallBacks*, void>) ObjCRuntime.Export(ref Cache_CFXMLParserGetCallBacks.Value, Native.Library, "CFXMLParserGetCallBacks"))(arg_parser, arg_callBacks);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFXMLParserGetCallBacks.Value, Native.Library, "CFXMLParserGetCallBacks"), arg_parser, arg_callBacks, "CFXMLParserGetCallBacks");
     private static class Cache_CFXMLParserGetSourceURL { internal static nint Value; }
     public static void* CFXMLParserGetSourceURL(void* arg_parser) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLParserGetSourceURL.Value, Native.Library, "CFXMLParserGetSourceURL"))(arg_parser);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLParserGetSourceURL.Value, Native.Library, "CFXMLParserGetSourceURL"), arg_parser, "CFXMLParserGetSourceURL");
     private static class Cache_CFXMLParserGetLocation { internal static nint Value; }
     public static long CFXMLParserGetLocation(void* arg_parser) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFXMLParserGetLocation.Value, Native.Library, "CFXMLParserGetLocation"))(arg_parser);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFXMLParserGetLocation.Value, Native.Library, "CFXMLParserGetLocation"), arg_parser, "CFXMLParserGetLocation");
     private static class Cache_CFXMLParserGetLineNumber { internal static nint Value; }
     public static long CFXMLParserGetLineNumber(void* arg_parser) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFXMLParserGetLineNumber.Value, Native.Library, "CFXMLParserGetLineNumber"))(arg_parser);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFXMLParserGetLineNumber.Value, Native.Library, "CFXMLParserGetLineNumber"), arg_parser, "CFXMLParserGetLineNumber");
     private static class Cache_CFXMLParserGetDocument { internal static nint Value; }
     public static void* CFXMLParserGetDocument(void* arg_parser) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLParserGetDocument.Value, Native.Library, "CFXMLParserGetDocument"))(arg_parser);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLParserGetDocument.Value, Native.Library, "CFXMLParserGetDocument"), arg_parser, "CFXMLParserGetDocument");
     private static class Cache_CFXMLParserGetStatusCode { internal static nint Value; }
     public static CoreFoundation.CFXMLParserStatusCode CFXMLParserGetStatusCode(void* arg_parser) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFXMLParserStatusCode>) ObjCRuntime.Export(ref Cache_CFXMLParserGetStatusCode.Value, Native.Library, "CFXMLParserGetStatusCode"))(arg_parser);
+        (CoreFoundation.CFXMLParserStatusCode)PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFXMLParserGetStatusCode.Value, Native.Library, "CFXMLParserGetStatusCode"), arg_parser, "CFXMLParserGetStatusCode");
     private static class Cache_CFXMLParserCopyErrorDescription { internal static nint Value; }
     public static void* CFXMLParserCopyErrorDescription(void* arg_parser) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLParserCopyErrorDescription.Value, Native.Library, "CFXMLParserCopyErrorDescription"))(arg_parser);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLParserCopyErrorDescription.Value, Native.Library, "CFXMLParserCopyErrorDescription"), arg_parser, "CFXMLParserCopyErrorDescription");
     private static class Cache_CFXMLParserAbort { internal static nint Value; }
     public static void CFXMLParserAbort(void* arg_parser, CoreFoundation.CFXMLParserStatusCode arg_errorCode, void* arg_errorDescription) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFXMLParserStatusCode, void*, void>) ObjCRuntime.Export(ref Cache_CFXMLParserAbort.Value, Native.Library, "CFXMLParserAbort"))(arg_parser, arg_errorCode, arg_errorDescription);
+        PommeDispatch.call_ptr_long_ptr_void(ObjCRuntime.Export(ref Cache_CFXMLParserAbort.Value, Native.Library, "CFXMLParserAbort"), arg_parser, (long)arg_errorCode, arg_errorDescription, "CFXMLParserAbort");
     private static class Cache_CFXMLParserParse { internal static nint Value; }
     public static byte CFXMLParserParse(void* arg_parser) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFXMLParserParse.Value, Native.Library, "CFXMLParserParse"))(arg_parser);
+        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFXMLParserParse.Value, Native.Library, "CFXMLParserParse"), arg_parser, "CFXMLParserParse");
     private static class Cache_CFXMLTreeCreateFromData { internal static nint Value; }
     public static void* CFXMLTreeCreateFromData(void* arg_allocator, void* arg_xmlData, void* arg_dataSource, ulong arg_parseOptions, long arg_versionOfNodes) =>
-        ((delegate* unmanaged<void*, void*, void*, ulong, long, void*>) ObjCRuntime.Export(ref Cache_CFXMLTreeCreateFromData.Value, Native.Library, "CFXMLTreeCreateFromData"))(arg_allocator, arg_xmlData, arg_dataSource, arg_parseOptions, arg_versionOfNodes);
+        PommeDispatch.call_ptr_ptr_ptr_ulong_long_ptr(ObjCRuntime.Export(ref Cache_CFXMLTreeCreateFromData.Value, Native.Library, "CFXMLTreeCreateFromData"), arg_allocator, arg_xmlData, arg_dataSource, arg_parseOptions, arg_versionOfNodes, "CFXMLTreeCreateFromData");
     private static class Cache_CFXMLTreeCreateFromDataWithError { internal static nint Value; }
     public static void* CFXMLTreeCreateFromDataWithError(void* arg_allocator, void* arg_xmlData, void* arg_dataSource, ulong arg_parseOptions, long arg_versionOfNodes, void** arg_errorDict) =>
-        ((delegate* unmanaged<void*, void*, void*, ulong, long, void**, void*>) ObjCRuntime.Export(ref Cache_CFXMLTreeCreateFromDataWithError.Value, Native.Library, "CFXMLTreeCreateFromDataWithError"))(arg_allocator, arg_xmlData, arg_dataSource, arg_parseOptions, arg_versionOfNodes, arg_errorDict);
+        PommeDispatch.call_ptr_ptr_ptr_ulong_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLTreeCreateFromDataWithError.Value, Native.Library, "CFXMLTreeCreateFromDataWithError"), arg_allocator, arg_xmlData, arg_dataSource, arg_parseOptions, arg_versionOfNodes, arg_errorDict, "CFXMLTreeCreateFromDataWithError");
     private static class Cache_CFXMLTreeCreateWithDataFromURL { internal static nint Value; }
     public static void* CFXMLTreeCreateWithDataFromURL(void* arg_allocator, void* arg_dataSource, ulong arg_parseOptions, long arg_versionOfNodes) =>
-        ((delegate* unmanaged<void*, void*, ulong, long, void*>) ObjCRuntime.Export(ref Cache_CFXMLTreeCreateWithDataFromURL.Value, Native.Library, "CFXMLTreeCreateWithDataFromURL"))(arg_allocator, arg_dataSource, arg_parseOptions, arg_versionOfNodes);
+        PommeDispatch.call_ptr_ptr_ulong_long_ptr(ObjCRuntime.Export(ref Cache_CFXMLTreeCreateWithDataFromURL.Value, Native.Library, "CFXMLTreeCreateWithDataFromURL"), arg_allocator, arg_dataSource, arg_parseOptions, arg_versionOfNodes, "CFXMLTreeCreateWithDataFromURL");
     private static class Cache_CFXMLTreeCreateXMLData { internal static nint Value; }
     public static void* CFXMLTreeCreateXMLData(void* arg_allocator, void* arg_xmlTree) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLTreeCreateXMLData.Value, Native.Library, "CFXMLTreeCreateXMLData"))(arg_allocator, arg_xmlTree);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLTreeCreateXMLData.Value, Native.Library, "CFXMLTreeCreateXMLData"), arg_allocator, arg_xmlTree, "CFXMLTreeCreateXMLData");
     private static class Cache_CFXMLCreateStringByEscapingEntities { internal static nint Value; }
     public static void* CFXMLCreateStringByEscapingEntities(void* arg_allocator, void* arg_string, void* arg_entitiesDictionary) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLCreateStringByEscapingEntities.Value, Native.Library, "CFXMLCreateStringByEscapingEntities"))(arg_allocator, arg_string, arg_entitiesDictionary);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLCreateStringByEscapingEntities.Value, Native.Library, "CFXMLCreateStringByEscapingEntities"), arg_allocator, arg_string, arg_entitiesDictionary, "CFXMLCreateStringByEscapingEntities");
     private static class Cache_CFXMLCreateStringByUnescapingEntities { internal static nint Value; }
     public static void* CFXMLCreateStringByUnescapingEntities(void* arg_allocator, void* arg_string, void* arg_entitiesDictionary) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFXMLCreateStringByUnescapingEntities.Value, Native.Library, "CFXMLCreateStringByUnescapingEntities"))(arg_allocator, arg_string, arg_entitiesDictionary);
+        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFXMLCreateStringByUnescapingEntities.Value, Native.Library, "CFXMLCreateStringByUnescapingEntities"), arg_allocator, arg_string, arg_entitiesDictionary, "CFXMLCreateStringByUnescapingEntities");
     private static class Cache_kCFCoreFoundationVersionNumber { internal static nint Value; }
     public static double kCFCoreFoundationVersionNumber => *(double*)ObjCRuntime.Export(ref Cache_kCFCoreFoundationVersionNumber.Value, Native.Library, "kCFCoreFoundationVersionNumber");
     private static class Cache_kCFNull { internal static nint Value; }

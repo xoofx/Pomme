@@ -17,13 +17,13 @@ public static unsafe partial class SafetyKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_Response { internal static nint Value; }
         public SafetyKit.SACrashDetectionEventResponse Response() =>
-            ((delegate* unmanaged<nint, nint, SafetyKit.SACrashDetectionEventResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Response.Value, Native.Library, "response"u8));
+            (SafetyKit.SACrashDetectionEventResponse)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Response.Value, Native.Library, "response"u8));
         private static class Cache_Location { internal static nint Value; }
         public _LocationEssentials.CLLocation Location() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
+            new _LocationEssentials.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
     }
     public readonly partial struct SACrashDetectionManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -34,19 +34,19 @@ public static unsafe partial class SafetyKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RequestAuthorizationWithCompletionHandler { internal static nint Value; }
         public void RequestAuthorizationWithCompletionHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationWithCompletionHandler.Value, Native.Library, "requestAuthorizationWithCompletionHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationWithCompletionHandler.Value, Native.Library, "requestAuthorizationWithCompletionHandler:"u8), arg_handler);
         private static class Cache_IsAvailable { internal static nint Value; }
         public static bool IsAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public SafetyKit.SAAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, SafetyKit.SAAuthorizationStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (SafetyKit.SAAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public SafetyKit.SACrashDetectionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, SafetyKit.SACrashDetectionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new SafetyKit.SACrashDetectionDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(SafetyKit.SACrashDetectionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, SafetyKit.SACrashDetectionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct SACrashDetectionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -59,7 +59,7 @@ public static unsafe partial class SafetyKit
         public bool CanInvoke_CrashDetectionManagerDidDetectEvent() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CrashDetectionManagerDidDetectEvent.Value, Native.Library, "crashDetectionManager:didDetectEvent:"u8)));
         public void CrashDetectionManagerDidDetectEvent(SafetyKit.SACrashDetectionManager arg_crashDetectionManager, SafetyKit.SACrashDetectionEvent arg_event) =>
-            ((delegate* unmanaged<nint, nint, SafetyKit.SACrashDetectionManager, SafetyKit.SACrashDetectionEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CrashDetectionManagerDidDetectEvent.Value, Native.Library, "crashDetectionManager:didDetectEvent:"u8), arg_crashDetectionManager, arg_event);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CrashDetectionManagerDidDetectEvent.Value, Native.Library, "crashDetectionManager:didDetectEvent:"u8), arg_crashDetectionManager.Handle, arg_event.Handle);
     }
     public readonly partial struct SAEmergencyResponseManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -70,13 +70,13 @@ public static unsafe partial class SafetyKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DialVoiceCallToPhoneNumberCompletionHandler { internal static nint Value; }
         public void DialVoiceCallToPhoneNumberCompletionHandler(Foundation.NSString arg_phoneNumber, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DialVoiceCallToPhoneNumberCompletionHandler.Value, Native.Library, "dialVoiceCallToPhoneNumber:completionHandler:"u8), arg_phoneNumber, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DialVoiceCallToPhoneNumberCompletionHandler.Value, Native.Library, "dialVoiceCallToPhoneNumber:completionHandler:"u8), arg_phoneNumber.Handle, arg_handler);
         private static class Cache_Delegate { internal static nint Value; }
         public SafetyKit.SAEmergencyResponseDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, SafetyKit.SAEmergencyResponseDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new SafetyKit.SAEmergencyResponseDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(SafetyKit.SAEmergencyResponseDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, SafetyKit.SAEmergencyResponseDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct SAEmergencyResponseDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -89,7 +89,7 @@ public static unsafe partial class SafetyKit
         public bool CanInvoke_EmergencyResponseManagerDidUpdateVoiceCallStatus() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EmergencyResponseManagerDidUpdateVoiceCallStatus.Value, Native.Library, "emergencyResponseManager:didUpdateVoiceCallStatus:"u8)));
         public void EmergencyResponseManagerDidUpdateVoiceCallStatus(SafetyKit.SAEmergencyResponseManager arg_emergencyResponseManager, SafetyKit.SAEmergencyResponseManagerVoiceCallStatus arg_voiceCallStatus) =>
-            ((delegate* unmanaged<nint, nint, SafetyKit.SAEmergencyResponseManager, SafetyKit.SAEmergencyResponseManagerVoiceCallStatus, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmergencyResponseManagerDidUpdateVoiceCallStatus.Value, Native.Library, "emergencyResponseManager:didUpdateVoiceCallStatus:"u8), arg_emergencyResponseManager, arg_voiceCallStatus);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_EmergencyResponseManagerDidUpdateVoiceCallStatus.Value, Native.Library, "emergencyResponseManager:didUpdateVoiceCallStatus:"u8), arg_emergencyResponseManager.Handle, (long)arg_voiceCallStatus);
     }
     public enum SAAuthorizationStatus : long
     {

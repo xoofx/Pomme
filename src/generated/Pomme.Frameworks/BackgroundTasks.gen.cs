@@ -16,13 +16,13 @@ public static unsafe partial class BackgroundTasks
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_EarliestBeginDate { internal static nint Value; }
         public Foundation.NSDate EarliestBeginDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EarliestBeginDate.Value, Native.Library, "earliestBeginDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EarliestBeginDate.Value, Native.Library, "earliestBeginDate"u8)));
         private static class Cache_SetEarliestBeginDate { internal static nint Value; }
         public void SetEarliestBeginDate(Foundation.NSDate arg_earliestBeginDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEarliestBeginDate.Value, Native.Library, "setEarliestBeginDate:"u8), arg_earliestBeginDate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEarliestBeginDate.Value, Native.Library, "setEarliestBeginDate:"u8), arg_earliestBeginDate.Handle);
     }
     public readonly partial struct BGAppRefreshTaskRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -33,7 +33,7 @@ public static unsafe partial class BackgroundTasks
         public BackgroundTasks.BGTaskRequest AsBGTaskRequest => new(Handle);
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public BGAppRefreshTaskRequest InitWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, BGAppRefreshTaskRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier);
+            new BGAppRefreshTaskRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier.Handle));
     }
     public readonly partial struct BGProcessingTaskRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -44,19 +44,19 @@ public static unsafe partial class BackgroundTasks
         public BackgroundTasks.BGTaskRequest AsBGTaskRequest => new(Handle);
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public BGProcessingTaskRequest InitWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, BGProcessingTaskRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier);
+            new BGProcessingTaskRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_RequiresNetworkConnectivity { internal static nint Value; }
         public bool RequiresNetworkConnectivity() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiresNetworkConnectivity.Value, Native.Library, "requiresNetworkConnectivity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequiresNetworkConnectivity.Value, Native.Library, "requiresNetworkConnectivity"u8));
         private static class Cache_SetRequiresNetworkConnectivity { internal static nint Value; }
         public void SetRequiresNetworkConnectivity(bool arg_requiresNetworkConnectivity) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresNetworkConnectivity.Value, Native.Library, "setRequiresNetworkConnectivity:"u8), arg_requiresNetworkConnectivity);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresNetworkConnectivity.Value, Native.Library, "setRequiresNetworkConnectivity:"u8), arg_requiresNetworkConnectivity);
         private static class Cache_RequiresExternalPower { internal static nint Value; }
         public bool RequiresExternalPower() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiresExternalPower.Value, Native.Library, "requiresExternalPower"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequiresExternalPower.Value, Native.Library, "requiresExternalPower"u8));
         private static class Cache_SetRequiresExternalPower { internal static nint Value; }
         public void SetRequiresExternalPower(bool arg_requiresExternalPower) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresExternalPower.Value, Native.Library, "setRequiresExternalPower:"u8), arg_requiresExternalPower);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresExternalPower.Value, Native.Library, "setRequiresExternalPower:"u8), arg_requiresExternalPower);
     }
     public readonly partial struct BGHealthResearchTaskRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -67,10 +67,10 @@ public static unsafe partial class BackgroundTasks
         public BackgroundTasks.BGProcessingTaskRequest AsBGProcessingTaskRequest => new(Handle);
         private static class Cache_ProtectionTypeOfRequiredData { internal static nint Value; }
         public Foundation.NSString ProtectionTypeOfRequiredData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProtectionTypeOfRequiredData.Value, Native.Library, "protectionTypeOfRequiredData"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProtectionTypeOfRequiredData.Value, Native.Library, "protectionTypeOfRequiredData"u8)));
         private static class Cache_SetProtectionTypeOfRequiredData { internal static nint Value; }
         public void SetProtectionTypeOfRequiredData(Foundation.NSString arg_protectionTypeOfRequiredData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProtectionTypeOfRequiredData.Value, Native.Library, "setProtectionTypeOfRequiredData:"u8), arg_protectionTypeOfRequiredData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProtectionTypeOfRequiredData.Value, Native.Library, "setProtectionTypeOfRequiredData:"u8), arg_protectionTypeOfRequiredData.Handle);
     }
     public readonly partial struct BGContinuedProcessingTaskRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -81,31 +81,31 @@ public static unsafe partial class BackgroundTasks
         public BackgroundTasks.BGTaskRequest AsBGTaskRequest => new(Handle);
         private static class Cache_InitWithIdentifierTitleSubtitle { internal static nint Value; }
         public BGContinuedProcessingTaskRequest InitWithIdentifierTitleSubtitle(Foundation.NSString arg_identifier, Foundation.NSString arg_title, Foundation.NSString arg_subtitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, BGContinuedProcessingTaskRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierTitleSubtitle.Value, Native.Library, "initWithIdentifier:title:subtitle:"u8), arg_identifier, arg_title, arg_subtitle);
+            new BGContinuedProcessingTaskRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierTitleSubtitle.Value, Native.Library, "initWithIdentifier:title:subtitle:"u8), arg_identifier.Handle, arg_title.Handle, arg_subtitle.Handle));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_Subtitle { internal static nint Value; }
         public Foundation.NSString Subtitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8)));
         private static class Cache_SetSubtitle { internal static nint Value; }
         public void SetSubtitle(Foundation.NSString arg_subtitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSubtitle.Value, Native.Library, "setSubtitle:"u8), arg_subtitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSubtitle.Value, Native.Library, "setSubtitle:"u8), arg_subtitle.Handle);
         private static class Cache_Strategy { internal static nint Value; }
         public BackgroundTasks.BGContinuedProcessingTaskRequestSubmissionStrategy Strategy() =>
-            ((delegate* unmanaged<nint, nint, BackgroundTasks.BGContinuedProcessingTaskRequestSubmissionStrategy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Strategy.Value, Native.Library, "strategy"u8));
+            (BackgroundTasks.BGContinuedProcessingTaskRequestSubmissionStrategy)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Strategy.Value, Native.Library, "strategy"u8));
         private static class Cache_SetStrategy { internal static nint Value; }
         public void SetStrategy(BackgroundTasks.BGContinuedProcessingTaskRequestSubmissionStrategy arg_strategy) =>
-            ((delegate* unmanaged<nint, nint, BackgroundTasks.BGContinuedProcessingTaskRequestSubmissionStrategy, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStrategy.Value, Native.Library, "setStrategy:"u8), arg_strategy);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrategy.Value, Native.Library, "setStrategy:"u8), (long)arg_strategy);
         private static class Cache_RequiredResources { internal static nint Value; }
         public BackgroundTasks.BGContinuedProcessingTaskRequestResources RequiredResources() =>
-            ((delegate* unmanaged<nint, nint, BackgroundTasks.BGContinuedProcessingTaskRequestResources>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredResources.Value, Native.Library, "requiredResources"u8));
+            (BackgroundTasks.BGContinuedProcessingTaskRequestResources)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RequiredResources.Value, Native.Library, "requiredResources"u8));
         private static class Cache_SetRequiredResources { internal static nint Value; }
         public void SetRequiredResources(BackgroundTasks.BGContinuedProcessingTaskRequestResources arg_requiredResources) =>
-            ((delegate* unmanaged<nint, nint, BackgroundTasks.BGContinuedProcessingTaskRequestResources, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiredResources.Value, Native.Library, "setRequiredResources:"u8), arg_requiredResources);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequiredResources.Value, Native.Library, "setRequiredResources:"u8), (long)arg_requiredResources);
     }
     public readonly partial struct BGTaskScheduler(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -116,22 +116,22 @@ public static unsafe partial class BackgroundTasks
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RegisterForTaskWithIdentifierUsingQueueLaunchHandler { internal static nint Value; }
         public bool RegisterForTaskWithIdentifierUsingQueueLaunchHandler(Foundation.NSString arg_identifier, ObjCRuntime.NSObject arg_queue, nint arg_launchHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.NSObject, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterForTaskWithIdentifierUsingQueueLaunchHandler.Value, Native.Library, "registerForTaskWithIdentifier:usingQueue:launchHandler:"u8), arg_identifier, arg_queue, arg_launchHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RegisterForTaskWithIdentifierUsingQueueLaunchHandler.Value, Native.Library, "registerForTaskWithIdentifier:usingQueue:launchHandler:"u8), arg_identifier.Handle, arg_queue.Handle, arg_launchHandler);
         private static class Cache_SubmitTaskRequestError { internal static nint Value; }
         public bool SubmitTaskRequestError(BackgroundTasks.BGTaskRequest arg_taskRequest, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, BackgroundTasks.BGTaskRequest, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmitTaskRequestError.Value, Native.Library, "submitTaskRequest:error:"u8), arg_taskRequest, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SubmitTaskRequestError.Value, Native.Library, "submitTaskRequest:error:"u8), arg_taskRequest.Handle, arg_error);
         private static class Cache_CancelTaskRequestWithIdentifier { internal static nint Value; }
         public void CancelTaskRequestWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelTaskRequestWithIdentifier.Value, Native.Library, "cancelTaskRequestWithIdentifier:"u8), arg_identifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelTaskRequestWithIdentifier.Value, Native.Library, "cancelTaskRequestWithIdentifier:"u8), arg_identifier.Handle);
         private static class Cache_CancelAllTaskRequests { internal static nint Value; }
         public void CancelAllTaskRequests() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelAllTaskRequests.Value, Native.Library, "cancelAllTaskRequests"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelAllTaskRequests.Value, Native.Library, "cancelAllTaskRequests"u8));
         private static class Cache_GetPendingTaskRequestsWithCompletionHandler { internal static nint Value; }
         public void GetPendingTaskRequestsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPendingTaskRequestsWithCompletionHandler.Value, Native.Library, "getPendingTaskRequestsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetPendingTaskRequestsWithCompletionHandler.Value, Native.Library, "getPendingTaskRequestsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SharedScheduler { internal static nint Value; }
         public static BackgroundTasks.BGTaskScheduler SharedScheduler() =>
-            ((delegate* unmanaged<nint, nint, BackgroundTasks.BGTaskScheduler>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedScheduler.Value, Native.Library, "sharedScheduler"u8));
+            new BackgroundTasks.BGTaskScheduler(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedScheduler.Value, Native.Library, "sharedScheduler"u8)));
     }
     public readonly partial struct BGTask(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -142,16 +142,16 @@ public static unsafe partial class BackgroundTasks
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetTaskCompletedWithSuccess { internal static nint Value; }
         public void SetTaskCompletedWithSuccess(bool arg_success) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTaskCompletedWithSuccess.Value, Native.Library, "setTaskCompletedWithSuccess:"u8), arg_success);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetTaskCompletedWithSuccess.Value, Native.Library, "setTaskCompletedWithSuccess:"u8), arg_success);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_ExpirationHandler { internal static nint Value; }
         public nint ExpirationHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExpirationHandler.Value, Native.Library, "expirationHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExpirationHandler.Value, Native.Library, "expirationHandler"u8));
         private static class Cache_SetExpirationHandler { internal static nint Value; }
         public void SetExpirationHandler(nint arg_expirationHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExpirationHandler.Value, Native.Library, "setExpirationHandler:"u8), arg_expirationHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExpirationHandler.Value, Native.Library, "setExpirationHandler:"u8), arg_expirationHandler);
     }
     public readonly partial struct BGProcessingTask(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -187,13 +187,13 @@ public static unsafe partial class BackgroundTasks
         public Foundation.NSProgressReportingProtocol AsNSProgressReportingProtocol => new(Handle);
         private static class Cache_UpdateTitleSubtitle { internal static nint Value; }
         public void UpdateTitleSubtitle(Foundation.NSString arg_title, Foundation.NSString arg_subtitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateTitleSubtitle.Value, Native.Library, "updateTitle:subtitle:"u8), arg_title, arg_subtitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateTitleSubtitle.Value, Native.Library, "updateTitle:subtitle:"u8), arg_title.Handle, arg_subtitle.Handle);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_Subtitle { internal static nint Value; }
         public Foundation.NSString Subtitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8)));
     }
     public enum BGContinuedProcessingTaskRequestSubmissionStrategy : long
     {

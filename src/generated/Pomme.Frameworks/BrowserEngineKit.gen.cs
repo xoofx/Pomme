@@ -24,19 +24,19 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LayerHierarchyWithError { internal static nint Value; }
         public static BrowserEngineKit.BELayerHierarchy LayerHierarchyWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, BrowserEngineKit.BELayerHierarchy>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayerHierarchyWithError.Value, Native.Library, "layerHierarchyWithError:"u8), arg_error);
+            new BrowserEngineKit.BELayerHierarchy(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayerHierarchyWithError.Value, Native.Library, "layerHierarchyWithError:"u8), arg_error));
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_InstanceHandle { internal static nint Value; }
         public BrowserEngineKit.BELayerHierarchyHandle InstanceHandle() =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BELayerHierarchyHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceHandle.Value, Native.Library, "handle"u8));
+            new BrowserEngineKit.BELayerHierarchyHandle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceHandle.Value, Native.Library, "handle"u8)));
         private static class Cache_Layer { internal static nint Value; }
         public QuartzCore.CALayer Layer() =>
-            ((delegate* unmanaged<nint, nint, QuartzCore.CALayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8));
+            new QuartzCore.CALayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
         private static class Cache_SetLayer { internal static nint Value; }
         public void SetLayer(QuartzCore.CALayer arg_layer) =>
-            ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLayer.Value, Native.Library, "setLayer:"u8), arg_layer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLayer.Value, Native.Library, "setLayer:"u8), arg_layer.Handle);
     }
     public readonly partial struct BELayerHierarchyHostingTransactionCoordinator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -48,13 +48,13 @@ public static unsafe partial class BrowserEngineKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CoordinatorWithError { internal static nint Value; }
         public static BrowserEngineKit.BELayerHierarchyHostingTransactionCoordinator CoordinatorWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, BrowserEngineKit.BELayerHierarchyHostingTransactionCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CoordinatorWithError.Value, Native.Library, "coordinatorWithError:"u8), arg_error);
+            new BrowserEngineKit.BELayerHierarchyHostingTransactionCoordinator(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CoordinatorWithError.Value, Native.Library, "coordinatorWithError:"u8), arg_error));
         private static class Cache_AddLayerHierarchy { internal static nint Value; }
         public void AddLayerHierarchy(BrowserEngineKit.BELayerHierarchy arg_layerHierarchy) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BELayerHierarchy, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddLayerHierarchy.Value, Native.Library, "addLayerHierarchy:"u8), arg_layerHierarchy);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddLayerHierarchy.Value, Native.Library, "addLayerHierarchy:"u8), arg_layerHierarchy.Handle);
         private static class Cache_Commit { internal static nint Value; }
         public void Commit() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Commit.Value, Native.Library, "commit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Commit.Value, Native.Library, "commit"u8));
     }
     public readonly partial struct BEExtensionProcessProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -65,10 +65,10 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_MakeLibXPCConnectionError { internal static nint Value; }
         public ObjCRuntime.NSObject MakeLibXPCConnectionError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeLibXPCConnectionError.Value, Native.Library, "makeLibXPCConnectionError:"u8), arg_error);
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_MakeLibXPCConnectionError.Value, Native.Library, "makeLibXPCConnectionError:"u8), arg_error));
     }
     public readonly partial struct BEWebContentProcess(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -80,22 +80,22 @@ public static unsafe partial class BrowserEngineKit
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
         private static class Cache_WebContentProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void WebContentProcessWithInterruptionHandlerCompletion(nint arg_interruptionHandler, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WebContentProcessWithInterruptionHandlerCompletion.Value, Native.Library, "webContentProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WebContentProcessWithInterruptionHandlerCompletion.Value, Native.Library, "webContentProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
         private static class Cache_WebContentProcessWithBundleIDInterruptionHandlerCompletion { internal static nint Value; }
         public static void WebContentProcessWithBundleIDInterruptionHandlerCompletion(Foundation.NSString arg_bundleID, nint arg_interruptionHandler, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WebContentProcessWithBundleIDInterruptionHandlerCompletion.Value, Native.Library, "webContentProcessWithBundleID:interruptionHandler:completion:"u8), arg_bundleID, arg_interruptionHandler, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WebContentProcessWithBundleIDInterruptionHandlerCompletion.Value, Native.Library, "webContentProcessWithBundleID:interruptionHandler:completion:"u8), arg_bundleID.Handle, arg_interruptionHandler, arg_completion);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_MakeLibXPCConnectionError { internal static nint Value; }
         public ObjCRuntime.NSObject MakeLibXPCConnectionError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeLibXPCConnectionError.Value, Native.Library, "makeLibXPCConnectionError:"u8), arg_error);
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_MakeLibXPCConnectionError.Value, Native.Library, "makeLibXPCConnectionError:"u8), arg_error));
         private static class Cache_GrantCapabilityError { internal static nint Value; }
         public BrowserEngineKit.BEProcessCapabilityGrantProtocol GrantCapabilityError(BrowserEngineKit.BEProcessCapability arg_capability, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEProcessCapability, Foundation.NSError*, BrowserEngineKit.BEProcessCapabilityGrantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityError.Value, Native.Library, "grantCapability:error:"u8), arg_capability, arg_error);
+            new BrowserEngineKit.BEProcessCapabilityGrantProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityError.Value, Native.Library, "grantCapability:error:"u8), arg_capability.Handle, arg_error));
         private static class Cache_GrantCapabilityErrorInvalidationHandler { internal static nint Value; }
         public BrowserEngineKit.BEProcessCapabilityGrantProtocol GrantCapabilityErrorInvalidationHandler(BrowserEngineKit.BEProcessCapability arg_capability, Foundation.NSError* arg_error, nint arg_invalidationHandler) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEProcessCapability, Foundation.NSError*, nint, BrowserEngineKit.BEProcessCapabilityGrantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityErrorInvalidationHandler.Value, Native.Library, "grantCapability:error:invalidationHandler:"u8), arg_capability, arg_error, arg_invalidationHandler);
+            new BrowserEngineKit.BEProcessCapabilityGrantProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityErrorInvalidationHandler.Value, Native.Library, "grantCapability:error:invalidationHandler:"u8), arg_capability.Handle, arg_error, arg_invalidationHandler));
     }
     public readonly partial struct BENetworkingProcess(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -107,22 +107,22 @@ public static unsafe partial class BrowserEngineKit
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
         private static class Cache_NetworkProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void NetworkProcessWithInterruptionHandlerCompletion(nint arg_interruptionHandler, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProcessWithInterruptionHandlerCompletion.Value, Native.Library, "networkProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProcessWithInterruptionHandlerCompletion.Value, Native.Library, "networkProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
         private static class Cache_NetworkProcessWithBundleIDInterruptionHandlerCompletion { internal static nint Value; }
         public static void NetworkProcessWithBundleIDInterruptionHandlerCompletion(Foundation.NSString arg_bundleID, nint arg_interruptionHandler, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProcessWithBundleIDInterruptionHandlerCompletion.Value, Native.Library, "networkProcessWithBundleID:interruptionHandler:completion:"u8), arg_bundleID, arg_interruptionHandler, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProcessWithBundleIDInterruptionHandlerCompletion.Value, Native.Library, "networkProcessWithBundleID:interruptionHandler:completion:"u8), arg_bundleID.Handle, arg_interruptionHandler, arg_completion);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_MakeLibXPCConnectionError { internal static nint Value; }
         public ObjCRuntime.NSObject MakeLibXPCConnectionError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeLibXPCConnectionError.Value, Native.Library, "makeLibXPCConnectionError:"u8), arg_error);
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_MakeLibXPCConnectionError.Value, Native.Library, "makeLibXPCConnectionError:"u8), arg_error));
         private static class Cache_GrantCapabilityError { internal static nint Value; }
         public BrowserEngineKit.BEProcessCapabilityGrantProtocol GrantCapabilityError(BrowserEngineKit.BEProcessCapability arg_capability, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEProcessCapability, Foundation.NSError*, BrowserEngineKit.BEProcessCapabilityGrantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityError.Value, Native.Library, "grantCapability:error:"u8), arg_capability, arg_error);
+            new BrowserEngineKit.BEProcessCapabilityGrantProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityError.Value, Native.Library, "grantCapability:error:"u8), arg_capability.Handle, arg_error));
         private static class Cache_GrantCapabilityErrorInvalidationHandler { internal static nint Value; }
         public BrowserEngineKit.BEProcessCapabilityGrantProtocol GrantCapabilityErrorInvalidationHandler(BrowserEngineKit.BEProcessCapability arg_capability, Foundation.NSError* arg_error, nint arg_invalidationHandler) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEProcessCapability, Foundation.NSError*, nint, BrowserEngineKit.BEProcessCapabilityGrantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityErrorInvalidationHandler.Value, Native.Library, "grantCapability:error:invalidationHandler:"u8), arg_capability, arg_error, arg_invalidationHandler);
+            new BrowserEngineKit.BEProcessCapabilityGrantProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityErrorInvalidationHandler.Value, Native.Library, "grantCapability:error:invalidationHandler:"u8), arg_capability.Handle, arg_error, arg_invalidationHandler));
     }
     public readonly partial struct BERenderingProcess(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -134,22 +134,22 @@ public static unsafe partial class BrowserEngineKit
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
         private static class Cache_RenderingProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void RenderingProcessWithInterruptionHandlerCompletion(nint arg_interruptionHandler, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RenderingProcessWithInterruptionHandlerCompletion.Value, Native.Library, "renderingProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RenderingProcessWithInterruptionHandlerCompletion.Value, Native.Library, "renderingProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
         private static class Cache_RenderingProcessWithBundleIDInterruptionHandlerCompletion { internal static nint Value; }
         public static void RenderingProcessWithBundleIDInterruptionHandlerCompletion(Foundation.NSString arg_bundleID, nint arg_interruptionHandler, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RenderingProcessWithBundleIDInterruptionHandlerCompletion.Value, Native.Library, "renderingProcessWithBundleID:interruptionHandler:completion:"u8), arg_bundleID, arg_interruptionHandler, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RenderingProcessWithBundleIDInterruptionHandlerCompletion.Value, Native.Library, "renderingProcessWithBundleID:interruptionHandler:completion:"u8), arg_bundleID.Handle, arg_interruptionHandler, arg_completion);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_MakeLibXPCConnectionError { internal static nint Value; }
         public ObjCRuntime.NSObject MakeLibXPCConnectionError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeLibXPCConnectionError.Value, Native.Library, "makeLibXPCConnectionError:"u8), arg_error);
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_MakeLibXPCConnectionError.Value, Native.Library, "makeLibXPCConnectionError:"u8), arg_error));
         private static class Cache_GrantCapabilityError { internal static nint Value; }
         public BrowserEngineKit.BEProcessCapabilityGrantProtocol GrantCapabilityError(BrowserEngineKit.BEProcessCapability arg_capability, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEProcessCapability, Foundation.NSError*, BrowserEngineKit.BEProcessCapabilityGrantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityError.Value, Native.Library, "grantCapability:error:"u8), arg_capability, arg_error);
+            new BrowserEngineKit.BEProcessCapabilityGrantProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityError.Value, Native.Library, "grantCapability:error:"u8), arg_capability.Handle, arg_error));
         private static class Cache_GrantCapabilityErrorInvalidationHandler { internal static nint Value; }
         public BrowserEngineKit.BEProcessCapabilityGrantProtocol GrantCapabilityErrorInvalidationHandler(BrowserEngineKit.BEProcessCapability arg_capability, Foundation.NSError* arg_error, nint arg_invalidationHandler) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEProcessCapability, Foundation.NSError*, nint, BrowserEngineKit.BEProcessCapabilityGrantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityErrorInvalidationHandler.Value, Native.Library, "grantCapability:error:invalidationHandler:"u8), arg_capability, arg_error, arg_invalidationHandler);
+            new BrowserEngineKit.BEProcessCapabilityGrantProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GrantCapabilityErrorInvalidationHandler.Value, Native.Library, "grantCapability:error:invalidationHandler:"u8), arg_capability.Handle, arg_error, arg_invalidationHandler));
     }
     public readonly partial struct BETextInputDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -159,22 +159,22 @@ public static unsafe partial class BrowserEngineKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BETextInputDelegate"u8);
         private static class Cache_ShouldDeferEventHandlingToSystemForTextInputContext { internal static nint Value; }
         public bool ShouldDeferEventHandlingToSystemForTextInputContext(BrowserEngineKit.BETextInputProtocol arg_textInput, BrowserEngineKit.BEKeyEntryContext arg_keyEventContext) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInputProtocol, BrowserEngineKit.BEKeyEntryContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldDeferEventHandlingToSystemForTextInputContext.Value, Native.Library, "shouldDeferEventHandlingToSystemForTextInput:context:"u8), arg_textInput, arg_keyEventContext);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldDeferEventHandlingToSystemForTextInputContext.Value, Native.Library, "shouldDeferEventHandlingToSystemForTextInput:context:"u8), arg_textInput.Handle, arg_keyEventContext.Handle);
         private static class Cache_TextInputSetCandidateSuggestions { internal static nint Value; }
         public void TextInputSetCandidateSuggestions(BrowserEngineKit.BETextInputProtocol arg_textInput, Foundation.NSArray arg_suggestions) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInputProtocol, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextInputSetCandidateSuggestions.Value, Native.Library, "textInput:setCandidateSuggestions:"u8), arg_textInput, arg_suggestions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextInputSetCandidateSuggestions.Value, Native.Library, "textInput:setCandidateSuggestions:"u8), arg_textInput.Handle, arg_suggestions.Handle);
         private static class Cache_SelectionWillChangeForTextInput { internal static nint Value; }
         public void SelectionWillChangeForTextInput(BrowserEngineKit.BETextInputProtocol arg_textInput) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInputProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectionWillChangeForTextInput.Value, Native.Library, "selectionWillChangeForTextInput:"u8), arg_textInput);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SelectionWillChangeForTextInput.Value, Native.Library, "selectionWillChangeForTextInput:"u8), arg_textInput.Handle);
         private static class Cache_SelectionDidChangeForTextInput { internal static nint Value; }
         public void SelectionDidChangeForTextInput(BrowserEngineKit.BETextInputProtocol arg_textInput) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInputProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectionDidChangeForTextInput.Value, Native.Library, "selectionDidChangeForTextInput:"u8), arg_textInput);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SelectionDidChangeForTextInput.Value, Native.Library, "selectionDidChangeForTextInput:"u8), arg_textInput.Handle);
         private static class Cache_TextInputDeferReplaceTextActionToSystem { internal static nint Value; }
         public void TextInputDeferReplaceTextActionToSystem(BrowserEngineKit.BETextInputProtocol arg_textInput, ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInputProtocol, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextInputDeferReplaceTextActionToSystem.Value, Native.Library, "textInput:deferReplaceTextActionToSystem:"u8), arg_textInput, arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextInputDeferReplaceTextActionToSystem.Value, Native.Library, "textInput:deferReplaceTextActionToSystem:"u8), arg_textInput.Handle, arg_sender.Handle);
         private static class Cache_InvalidateTextEntryContextForTextInput { internal static nint Value; }
         public void InvalidateTextEntryContextForTextInput(BrowserEngineKit.BETextInputProtocol arg_textInput) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInputProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InvalidateTextEntryContextForTextInput.Value, Native.Library, "invalidateTextEntryContextForTextInput:"u8), arg_textInput);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InvalidateTextEntryContextForTextInput.Value, Native.Library, "invalidateTextEntryContextForTextInput:"u8), arg_textInput.Handle);
     }
     public readonly partial struct BETextInputProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -199,10 +199,10 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInputText { internal static nint Value; }
         public BETextSuggestion InitWithInputText(Foundation.NSString arg_inputText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, BETextSuggestion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputText.Value, Native.Library, "initWithInputText:"u8), arg_inputText);
+            new BETextSuggestion(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputText.Value, Native.Library, "initWithInputText:"u8), arg_inputText.Handle));
         private static class Cache_InputText { internal static nint Value; }
         public Foundation.NSString InputText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputText.Value, Native.Library, "inputText"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputText.Value, Native.Library, "inputText"u8)));
     }
     public readonly partial struct BETextAlternatives(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -213,10 +213,10 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PrimaryString { internal static nint Value; }
         public Foundation.NSString PrimaryString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryString.Value, Native.Library, "primaryString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PrimaryString.Value, Native.Library, "primaryString"u8)));
         private static class Cache_AlternativeStrings { internal static nint Value; }
         public Foundation.NSArray AlternativeStrings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlternativeStrings.Value, Native.Library, "alternativeStrings"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AlternativeStrings.Value, Native.Library, "alternativeStrings"u8)));
     }
     public readonly partial struct BETextInteractionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -226,10 +226,10 @@ public static unsafe partial class BrowserEngineKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BETextInteractionDelegate"u8);
         private static class Cache_SystemWillChangeSelectionForInteraction { internal static nint Value; }
         public void SystemWillChangeSelectionForInteraction(BrowserEngineKit.BETextInteraction arg_textInteraction) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemWillChangeSelectionForInteraction.Value, Native.Library, "systemWillChangeSelectionForInteraction:"u8), arg_textInteraction);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SystemWillChangeSelectionForInteraction.Value, Native.Library, "systemWillChangeSelectionForInteraction:"u8), arg_textInteraction.Handle);
         private static class Cache_SystemDidChangeSelectionForInteraction { internal static nint Value; }
         public void SystemDidChangeSelectionForInteraction(BrowserEngineKit.BETextInteraction arg_textInteraction) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemDidChangeSelectionForInteraction.Value, Native.Library, "systemDidChangeSelectionForInteraction:"u8), arg_textInteraction);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SystemDidChangeSelectionForInteraction.Value, Native.Library, "systemDidChangeSelectionForInteraction:"u8), arg_textInteraction.Handle);
     }
     public readonly partial struct BETextInteraction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -247,10 +247,10 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public bool Invalidate() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_IsValid { internal static nint Value; }
         public bool IsValid() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsValid.Value, Native.Library, "isValid"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsValid.Value, Native.Library, "isValid"u8));
     }
     public readonly partial struct BEMediaEnvironment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -261,16 +261,16 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithWebPageURL { internal static nint Value; }
         public BEMediaEnvironment InitWithWebPageURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, BEMediaEnvironment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithWebPageURL.Value, Native.Library, "initWithWebPageURL:"u8), arg_url);
+            new BEMediaEnvironment(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithWebPageURL.Value, Native.Library, "initWithWebPageURL:"u8), arg_url.Handle));
         private static class Cache_ActivateWithError { internal static nint Value; }
         public bool ActivateWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivateWithError.Value, Native.Library, "activateWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ActivateWithError.Value, Native.Library, "activateWithError:"u8), arg_error);
         private static class Cache_SuspendWithError { internal static nint Value; }
         public bool SuspendWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SuspendWithError.Value, Native.Library, "suspendWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SuspendWithError.Value, Native.Library, "suspendWithError:"u8), arg_error);
         private static class Cache_MakeCaptureSessionWithError { internal static nint Value; }
         public AVFoundation.AVCaptureSession MakeCaptureSessionWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, AVFoundation.AVCaptureSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeCaptureSessionWithError.Value, Native.Library, "makeCaptureSessionWithError:"u8), arg_error);
+            new AVFoundation.AVCaptureSession(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_MakeCaptureSessionWithError.Value, Native.Library, "makeCaptureSessionWithError:"u8), arg_error));
     }
     public readonly partial struct BEProcessCapability(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -281,16 +281,16 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Background { internal static nint Value; }
         public static BEProcessCapability Background() =>
-            ((delegate* unmanaged<nint, nint, BEProcessCapability>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Background.Value, Native.Library, "background"u8));
+            new BEProcessCapability(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Background.Value, Native.Library, "background"u8)));
         private static class Cache_Foreground { internal static nint Value; }
         public static BEProcessCapability Foreground() =>
-            ((delegate* unmanaged<nint, nint, BEProcessCapability>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Foreground.Value, Native.Library, "foreground"u8));
+            new BEProcessCapability(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Foreground.Value, Native.Library, "foreground"u8)));
         private static class Cache_Suspended { internal static nint Value; }
         public static BEProcessCapability Suspended() =>
-            ((delegate* unmanaged<nint, nint, BEProcessCapability>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Suspended.Value, Native.Library, "suspended"u8));
+            new BEProcessCapability(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Suspended.Value, Native.Library, "suspended"u8)));
         private static class Cache_RequestWithError { internal static nint Value; }
         public BrowserEngineKit.BEProcessCapabilityGrantProtocol RequestWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, BrowserEngineKit.BEProcessCapabilityGrantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestWithError.Value, Native.Library, "requestWithError:"u8), arg_error);
+            new BrowserEngineKit.BEProcessCapabilityGrantProtocol(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RequestWithError.Value, Native.Library, "requestWithError:"u8), arg_error));
     }
     public readonly partial struct BEWebAppManifest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -301,13 +301,13 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithJSONDataManifestURL { internal static nint Value; }
         public BrowserEngineKit.BEWebAppManifest InitWithJSONDataManifestURL(Foundation.NSData arg_jsonData, Foundation.NSURL arg_manifestURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSURL, BrowserEngineKit.BEWebAppManifest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithJSONDataManifestURL.Value, Native.Library, "initWithJSONData:manifestURL:"u8), arg_jsonData, arg_manifestURL);
+            new BrowserEngineKit.BEWebAppManifest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithJSONDataManifestURL.Value, Native.Library, "initWithJSONData:manifestURL:"u8), arg_jsonData.Handle, arg_manifestURL.Handle));
         private static class Cache_JsonData { internal static nint Value; }
         public Foundation.NSData JsonData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JsonData.Value, Native.Library, "jsonData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JsonData.Value, Native.Library, "jsonData"u8)));
         private static class Cache_ManifestURL { internal static nint Value; }
         public Foundation.NSURL ManifestURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManifestURL.Value, Native.Library, "manifestURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ManifestURL.Value, Native.Library, "manifestURL"u8)));
     }
     public readonly partial struct BEWebContentFilter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -318,13 +318,13 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EvaluateURLCompletionHandler { internal static nint Value; }
         public void EvaluateURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EvaluateURLCompletionHandler.Value, Native.Library, "evaluateURL:completionHandler:"u8), arg_url, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EvaluateURLCompletionHandler.Value, Native.Library, "evaluateURL:completionHandler:"u8), arg_url.Handle, arg_completionHandler);
         private static class Cache_AllowURLCompletionHandler { internal static nint Value; }
         public void AllowURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowURLCompletionHandler.Value, Native.Library, "allowURL:completionHandler:"u8), arg_url, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AllowURLCompletionHandler.Value, Native.Library, "allowURL:completionHandler:"u8), arg_url.Handle, arg_completionHandler);
         private static class Cache_ShouldEvaluateURLs { internal static nint Value; }
         public static bool ShouldEvaluateURLs() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShouldEvaluateURLs.Value, Native.Library, "shouldEvaluateURLs"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShouldEvaluateURLs.Value, Native.Library, "shouldEvaluateURLs"u8));
     }
     public readonly partial struct BEAccessibilityTextMarker(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -347,16 +347,16 @@ public static unsafe partial class BrowserEngineKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_StartMarker { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarker StartMarker() =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMarker.Value, Native.Library, "startMarker"u8));
+            new BrowserEngineKit.BEAccessibilityTextMarker(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartMarker.Value, Native.Library, "startMarker"u8)));
         private static class Cache_SetStartMarker { internal static nint Value; }
         public void SetStartMarker(BrowserEngineKit.BEAccessibilityTextMarker arg_startMarker) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarker, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStartMarker.Value, Native.Library, "setStartMarker:"u8), arg_startMarker);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStartMarker.Value, Native.Library, "setStartMarker:"u8), arg_startMarker.Handle);
         private static class Cache_EndMarker { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarker EndMarker() =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndMarker.Value, Native.Library, "endMarker"u8));
+            new BrowserEngineKit.BEAccessibilityTextMarker(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndMarker.Value, Native.Library, "endMarker"u8)));
         private static class Cache_SetEndMarker { internal static nint Value; }
         public void SetEndMarker(BrowserEngineKit.BEAccessibilityTextMarker arg_endMarker) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarker, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEndMarker.Value, Native.Library, "setEndMarker:"u8), arg_endMarker);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEndMarker.Value, Native.Library, "setEndMarker:"u8), arg_endMarker.Handle);
     }
     public readonly partial struct BEAccessibilityTextMarkerSupportProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -367,40 +367,40 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityBoundsForTextMarkerRange { internal static nint Value; }
         public CoreFoundation.CGRect AccessibilityBoundsForTextMarkerRange(BrowserEngineKit.BEAccessibilityTextMarkerRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarkerRange, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityBoundsForTextMarkerRange.Value, Native.Library, "accessibilityBoundsForTextMarkerRange:"u8), arg_range);
+            PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityBoundsForTextMarkerRange.Value, Native.Library, "accessibilityBoundsForTextMarkerRange:"u8), arg_range.Handle);
         private static class Cache_AccessibilityContentForTextMarkerRange { internal static nint Value; }
         public Foundation.NSString AccessibilityContentForTextMarkerRange(BrowserEngineKit.BEAccessibilityTextMarkerRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarkerRange, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityContentForTextMarkerRange.Value, Native.Library, "accessibilityContentForTextMarkerRange:"u8), arg_range);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityContentForTextMarkerRange.Value, Native.Library, "accessibilityContentForTextMarkerRange:"u8), arg_range.Handle));
         private static class Cache_AccessibilityTextMarkerRangeForCurrentSelection { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarkerRange AccessibilityTextMarkerRangeForCurrentSelection() =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarkerRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTextMarkerRangeForCurrentSelection.Value, Native.Library, "accessibilityTextMarkerRangeForCurrentSelection"u8));
+            new BrowserEngineKit.BEAccessibilityTextMarkerRange(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTextMarkerRangeForCurrentSelection.Value, Native.Library, "accessibilityTextMarkerRangeForCurrentSelection"u8)));
         private static class Cache_AccessibilityTextMarkerRange { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarkerRange AccessibilityTextMarkerRange() =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarkerRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTextMarkerRange.Value, Native.Library, "accessibilityTextMarkerRange"u8));
+            new BrowserEngineKit.BEAccessibilityTextMarkerRange(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTextMarkerRange.Value, Native.Library, "accessibilityTextMarkerRange"u8)));
         private static class Cache_AccessibilityNextTextMarker { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarker AccessibilityNextTextMarker(BrowserEngineKit.BEAccessibilityTextMarker arg_marker) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarker, BrowserEngineKit.BEAccessibilityTextMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityNextTextMarker.Value, Native.Library, "accessibilityNextTextMarker:"u8), arg_marker);
+            new BrowserEngineKit.BEAccessibilityTextMarker(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityNextTextMarker.Value, Native.Library, "accessibilityNextTextMarker:"u8), arg_marker.Handle));
         private static class Cache_AccessibilityPreviousTextMarker { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarker AccessibilityPreviousTextMarker(BrowserEngineKit.BEAccessibilityTextMarker arg_marker) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarker, BrowserEngineKit.BEAccessibilityTextMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityPreviousTextMarker.Value, Native.Library, "accessibilityPreviousTextMarker:"u8), arg_marker);
+            new BrowserEngineKit.BEAccessibilityTextMarker(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityPreviousTextMarker.Value, Native.Library, "accessibilityPreviousTextMarker:"u8), arg_marker.Handle));
         private static class Cache_AccessibilityLineEndMarkerForMarker { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarker AccessibilityLineEndMarkerForMarker(BrowserEngineKit.BEAccessibilityTextMarker arg_marker) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarker, BrowserEngineKit.BEAccessibilityTextMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineEndMarkerForMarker.Value, Native.Library, "accessibilityLineEndMarkerForMarker:"u8), arg_marker);
+            new BrowserEngineKit.BEAccessibilityTextMarker(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineEndMarkerForMarker.Value, Native.Library, "accessibilityLineEndMarkerForMarker:"u8), arg_marker.Handle));
         private static class Cache_AccessibilityLineStartMarkerForMarker { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarker AccessibilityLineStartMarkerForMarker(BrowserEngineKit.BEAccessibilityTextMarker arg_marker) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarker, BrowserEngineKit.BEAccessibilityTextMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineStartMarkerForMarker.Value, Native.Library, "accessibilityLineStartMarkerForMarker:"u8), arg_marker);
+            new BrowserEngineKit.BEAccessibilityTextMarker(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineStartMarkerForMarker.Value, Native.Library, "accessibilityLineStartMarkerForMarker:"u8), arg_marker.Handle));
         private static class Cache_AccessibilityMarkerForPoint { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarker AccessibilityMarkerForPoint(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, BrowserEngineKit.BEAccessibilityTextMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMarkerForPoint.Value, Native.Library, "accessibilityMarkerForPoint:"u8), arg_point);
+            new BrowserEngineKit.BEAccessibilityTextMarker(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMarkerForPoint.Value, Native.Library, "accessibilityMarkerForPoint:"u8), arg_point));
         private static class Cache_AccessibilityTextMarkerForPosition { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarker AccessibilityTextMarkerForPosition(nint arg_position) =>
-            ((delegate* unmanaged<nint, nint, nint, BrowserEngineKit.BEAccessibilityTextMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTextMarkerForPosition.Value, Native.Library, "accessibilityTextMarkerForPosition:"u8), arg_position);
+            new BrowserEngineKit.BEAccessibilityTextMarker(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTextMarkerForPosition.Value, Native.Library, "accessibilityTextMarkerForPosition:"u8), arg_position));
         private static class Cache_AccessibilityTextMarkerRangeForRange { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityTextMarkerRange AccessibilityTextMarkerRangeForRange(Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, BrowserEngineKit.BEAccessibilityTextMarkerRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTextMarkerRangeForRange.Value, Native.Library, "accessibilityTextMarkerRangeForRange:"u8), arg_range);
+            new BrowserEngineKit.BEAccessibilityTextMarkerRange(PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTextMarkerRangeForRange.Value, Native.Library, "accessibilityTextMarkerRangeForRange:"u8), arg_range));
         private static class Cache_AccessibilityRangeForTextMarkerRange { internal static nint Value; }
         public Foundation.NSRange AccessibilityRangeForTextMarkerRange(BrowserEngineKit.BEAccessibilityTextMarkerRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityTextMarkerRange, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityRangeForTextMarkerRange.Value, Native.Library, "accessibilityRangeForTextMarkerRange:"u8), arg_range);
+            PommeFrameworksDispatch.msg_nint_nint_nint_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityRangeForTextMarkerRange.Value, Native.Library, "accessibilityRangeForTextMarkerRange:"u8), arg_range.Handle);
     }
     public readonly partial struct BEDownloadMonitorLocation(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -411,10 +411,10 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_BookmarkData { internal static nint Value; }
         public Foundation.NSData BookmarkData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BookmarkData.Value, Native.Library, "bookmarkData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BookmarkData.Value, Native.Library, "bookmarkData"u8)));
     }
     public readonly partial struct BEDownloadMonitor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -425,28 +425,28 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithSourceURLDestinationURLObservedProgressLiveActivityAccessToken { internal static nint Value; }
         public BEDownloadMonitor InitWithSourceURLDestinationURLObservedProgressLiveActivityAccessToken(Foundation.NSURL arg_sourceURL, Foundation.NSURL arg_destinationURL, Foundation.NSProgress arg_observedProgress, Foundation.NSData arg_liveActivityAccessToken) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURL, Foundation.NSProgress, Foundation.NSData, BEDownloadMonitor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceURLDestinationURLObservedProgressLiveActivityAccessToken.Value, Native.Library, "initWithSourceURL:destinationURL:observedProgress:liveActivityAccessToken:"u8), arg_sourceURL, arg_destinationURL, arg_observedProgress, arg_liveActivityAccessToken);
+            new BEDownloadMonitor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceURLDestinationURLObservedProgressLiveActivityAccessToken.Value, Native.Library, "initWithSourceURL:destinationURL:observedProgress:liveActivityAccessToken:"u8), arg_sourceURL.Handle, arg_destinationURL.Handle, arg_observedProgress.Handle, arg_liveActivityAccessToken.Handle));
         private static class Cache_UseDownloadsFolderWithPlaceholderTypeFinalFileCreatedHandler { internal static nint Value; }
         public void UseDownloadsFolderWithPlaceholderTypeFinalFileCreatedHandler(UniformTypeIdentifiers.UTType arg_type, nint arg_finalFileCreatedHandler) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UseDownloadsFolderWithPlaceholderTypeFinalFileCreatedHandler.Value, Native.Library, "useDownloadsFolderWithPlaceholderType:finalFileCreatedHandler:"u8), arg_type, arg_finalFileCreatedHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UseDownloadsFolderWithPlaceholderTypeFinalFileCreatedHandler.Value, Native.Library, "useDownloadsFolderWithPlaceholderType:finalFileCreatedHandler:"u8), arg_type.Handle, arg_finalFileCreatedHandler);
         private static class Cache_BeginMonitoring { internal static nint Value; }
         public void BeginMonitoring(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginMonitoring.Value, Native.Library, "beginMonitoring:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginMonitoring.Value, Native.Library, "beginMonitoring:"u8), arg_completion);
         private static class Cache_ResumeMonitoringCompletionHandler { internal static nint Value; }
         public void ResumeMonitoringCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeMonitoringCompletionHandler.Value, Native.Library, "resumeMonitoring:completionHandler:"u8), arg_url, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResumeMonitoringCompletionHandler.Value, Native.Library, "resumeMonitoring:completionHandler:"u8), arg_url.Handle, arg_completionHandler);
         private static class Cache_CreateAccessToken { internal static nint Value; }
         public static Foundation.NSData CreateAccessToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CreateAccessToken.Value, Native.Library, "createAccessToken"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CreateAccessToken.Value, Native.Library, "createAccessToken"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSUUID Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_SourceURL { internal static nint Value; }
         public Foundation.NSURL SourceURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceURL.Value, Native.Library, "sourceURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceURL.Value, Native.Library, "sourceURL"u8)));
         private static class Cache_DestinationURL { internal static nint Value; }
         public Foundation.NSURL DestinationURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationURL.Value, Native.Library, "destinationURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationURL.Value, Native.Library, "destinationURL"u8)));
     }
     public enum BEGestureType : long
     {
@@ -509,72 +509,72 @@ public static unsafe partial class BrowserEngineKit
         public ObjCRuntime.NSObject Receiver => new(Handle);
         private static class Cache_BrowserAccessibilitySelectedTextRange { internal static nint Value; }
         public Foundation.NSRange BrowserAccessibilitySelectedTextRange() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilitySelectedTextRange.Value, Native.Library, "browserAccessibilitySelectedTextRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilitySelectedTextRange.Value, Native.Library, "browserAccessibilitySelectedTextRange"u8));
         private static class Cache_BrowserAccessibilitySetSelectedTextRange { internal static nint Value; }
         public void BrowserAccessibilitySetSelectedTextRange(Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilitySetSelectedTextRange.Value, Native.Library, "browserAccessibilitySetSelectedTextRange:"u8), arg_range);
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilitySetSelectedTextRange.Value, Native.Library, "browserAccessibilitySetSelectedTextRange:"u8), arg_range);
         private static class Cache_BrowserAccessibilityValueInRange { internal static nint Value; }
         public Foundation.NSString BrowserAccessibilityValueInRange(Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityValueInRange.Value, Native.Library, "browserAccessibilityValueInRange:"u8), arg_range);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_nint(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityValueInRange.Value, Native.Library, "browserAccessibilityValueInRange:"u8), arg_range));
         private static class Cache_BrowserAccessibilityAttributedValueInRange { internal static nint Value; }
         public Foundation.NSAttributedString BrowserAccessibilityAttributedValueInRange(Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityAttributedValueInRange.Value, Native.Library, "browserAccessibilityAttributedValueInRange:"u8), arg_range);
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_nint(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityAttributedValueInRange.Value, Native.Library, "browserAccessibilityAttributedValueInRange:"u8), arg_range));
         private static class Cache_BrowserAccessibilityInsertTextAtCursor { internal static nint Value; }
         public void BrowserAccessibilityInsertTextAtCursor(Foundation.NSString arg_text) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityInsertTextAtCursor.Value, Native.Library, "browserAccessibilityInsertTextAtCursor:"u8), arg_text);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityInsertTextAtCursor.Value, Native.Library, "browserAccessibilityInsertTextAtCursor:"u8), arg_text.Handle);
         private static class Cache_BrowserAccessibilityDeleteTextAtCursor { internal static nint Value; }
         public void BrowserAccessibilityDeleteTextAtCursor(nint arg_numberOfCharacters) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityDeleteTextAtCursor.Value, Native.Library, "browserAccessibilityDeleteTextAtCursor:"u8), arg_numberOfCharacters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityDeleteTextAtCursor.Value, Native.Library, "browserAccessibilityDeleteTextAtCursor:"u8), arg_numberOfCharacters);
         private static class Cache_AccessibilityLineEndPositionFromCurrentSelection { internal static nint Value; }
         public nint AccessibilityLineEndPositionFromCurrentSelection() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineEndPositionFromCurrentSelection.Value, Native.Library, "accessibilityLineEndPositionFromCurrentSelection"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineEndPositionFromCurrentSelection.Value, Native.Library, "accessibilityLineEndPositionFromCurrentSelection"u8));
         private static class Cache_AccessibilityLineStartPositionFromCurrentSelection { internal static nint Value; }
         public nint AccessibilityLineStartPositionFromCurrentSelection() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineStartPositionFromCurrentSelection.Value, Native.Library, "accessibilityLineStartPositionFromCurrentSelection"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineStartPositionFromCurrentSelection.Value, Native.Library, "accessibilityLineStartPositionFromCurrentSelection"u8));
         private static class Cache_AccessibilityLineRangeForPosition { internal static nint Value; }
         public Foundation.NSRange AccessibilityLineRangeForPosition(nint arg_position) =>
-            ((delegate* unmanaged<nint, nint, nint, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineRangeForPosition.Value, Native.Library, "accessibilityLineRangeForPosition:"u8), arg_position);
+            PommeFrameworksDispatch.msg_nint_nint_nint_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLineRangeForPosition.Value, Native.Library, "accessibilityLineRangeForPosition:"u8), arg_position);
         private static class Cache_BrowserAccessibilityCurrentStatus { internal static nint Value; }
         public Foundation.NSString BrowserAccessibilityCurrentStatus() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityCurrentStatus.Value, Native.Library, "browserAccessibilityCurrentStatus"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityCurrentStatus.Value, Native.Library, "browserAccessibilityCurrentStatus"u8)));
         private static class Cache_SetBrowserAccessibilityCurrentStatus { internal static nint Value; }
         public void SetBrowserAccessibilityCurrentStatus(Foundation.NSString arg_browserAccessibilityCurrentStatus) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityCurrentStatus.Value, Native.Library, "setBrowserAccessibilityCurrentStatus:"u8), arg_browserAccessibilityCurrentStatus);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityCurrentStatus.Value, Native.Library, "setBrowserAccessibilityCurrentStatus:"u8), arg_browserAccessibilityCurrentStatus.Handle);
         private static class Cache_BrowserAccessibilitySortDirection { internal static nint Value; }
         public Foundation.NSString BrowserAccessibilitySortDirection() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilitySortDirection.Value, Native.Library, "browserAccessibilitySortDirection"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilitySortDirection.Value, Native.Library, "browserAccessibilitySortDirection"u8)));
         private static class Cache_SetBrowserAccessibilitySortDirection { internal static nint Value; }
         public void SetBrowserAccessibilitySortDirection(Foundation.NSString arg_browserAccessibilitySortDirection) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilitySortDirection.Value, Native.Library, "setBrowserAccessibilitySortDirection:"u8), arg_browserAccessibilitySortDirection);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilitySortDirection.Value, Native.Library, "setBrowserAccessibilitySortDirection:"u8), arg_browserAccessibilitySortDirection.Handle);
         private static class Cache_BrowserAccessibilityRoleDescription { internal static nint Value; }
         public Foundation.NSString BrowserAccessibilityRoleDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityRoleDescription.Value, Native.Library, "browserAccessibilityRoleDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityRoleDescription.Value, Native.Library, "browserAccessibilityRoleDescription"u8)));
         private static class Cache_SetBrowserAccessibilityRoleDescription { internal static nint Value; }
         public void SetBrowserAccessibilityRoleDescription(Foundation.NSString arg_browserAccessibilityRoleDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityRoleDescription.Value, Native.Library, "setBrowserAccessibilityRoleDescription:"u8), arg_browserAccessibilityRoleDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityRoleDescription.Value, Native.Library, "setBrowserAccessibilityRoleDescription:"u8), arg_browserAccessibilityRoleDescription.Handle);
         private static class Cache_BrowserAccessibilityIsRequired { internal static nint Value; }
         public bool BrowserAccessibilityIsRequired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityIsRequired.Value, Native.Library, "browserAccessibilityIsRequired"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityIsRequired.Value, Native.Library, "browserAccessibilityIsRequired"u8));
         private static class Cache_SetBrowserAccessibilityIsRequired { internal static nint Value; }
         public void SetBrowserAccessibilityIsRequired(bool arg_browserAccessibilityIsRequired) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityIsRequired.Value, Native.Library, "setBrowserAccessibilityIsRequired:"u8), arg_browserAccessibilityIsRequired);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityIsRequired.Value, Native.Library, "setBrowserAccessibilityIsRequired:"u8), arg_browserAccessibilityIsRequired);
         private static class Cache_BrowserAccessibilityPressedState { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityPressedState BrowserAccessibilityPressedState() =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityPressedState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityPressedState.Value, Native.Library, "browserAccessibilityPressedState"u8));
+            (BrowserEngineKit.BEAccessibilityPressedState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityPressedState.Value, Native.Library, "browserAccessibilityPressedState"u8));
         private static class Cache_SetBrowserAccessibilityPressedState { internal static nint Value; }
         public void SetBrowserAccessibilityPressedState(BrowserEngineKit.BEAccessibilityPressedState arg_browserAccessibilityPressedState) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityPressedState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityPressedState.Value, Native.Library, "setBrowserAccessibilityPressedState:"u8), arg_browserAccessibilityPressedState);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityPressedState.Value, Native.Library, "setBrowserAccessibilityPressedState:"u8), (long)arg_browserAccessibilityPressedState);
         private static class Cache_BrowserAccessibilityHasDOMFocus { internal static nint Value; }
         public bool BrowserAccessibilityHasDOMFocus() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityHasDOMFocus.Value, Native.Library, "browserAccessibilityHasDOMFocus"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityHasDOMFocus.Value, Native.Library, "browserAccessibilityHasDOMFocus"u8));
         private static class Cache_SetBrowserAccessibilityHasDOMFocus { internal static nint Value; }
         public void SetBrowserAccessibilityHasDOMFocus(bool arg_browserAccessibilityHasDOMFocus) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityHasDOMFocus.Value, Native.Library, "setBrowserAccessibilityHasDOMFocus:"u8), arg_browserAccessibilityHasDOMFocus);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityHasDOMFocus.Value, Native.Library, "setBrowserAccessibilityHasDOMFocus:"u8), arg_browserAccessibilityHasDOMFocus);
         private static class Cache_BrowserAccessibilityContainerType { internal static nint Value; }
         public BrowserEngineKit.BEAccessibilityContainerType BrowserAccessibilityContainerType() =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityContainerType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityContainerType.Value, Native.Library, "browserAccessibilityContainerType"u8));
+            (BrowserEngineKit.BEAccessibilityContainerType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_BrowserAccessibilityContainerType.Value, Native.Library, "browserAccessibilityContainerType"u8));
         private static class Cache_SetBrowserAccessibilityContainerType { internal static nint Value; }
         public void SetBrowserAccessibilityContainerType(BrowserEngineKit.BEAccessibilityContainerType arg_browserAccessibilityContainerType) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEAccessibilityContainerType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityContainerType.Value, Native.Library, "setBrowserAccessibilityContainerType:"u8), arg_browserAccessibilityContainerType);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetBrowserAccessibilityContainerType.Value, Native.Library, "setBrowserAccessibilityContainerType:"u8), (ulong)arg_browserAccessibilityContainerType);
     }
 }

@@ -15,70 +15,70 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SourceAppStoreItemIdentifier { internal static nint Value; }
         public Foundation.NSNumber SourceAppStoreItemIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceAppStoreItemIdentifier.Value, Native.Library, "sourceAppStoreItemIdentifier"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceAppStoreItemIdentifier.Value, Native.Library, "sourceAppStoreItemIdentifier"u8)));
         private static class Cache_SetSourceAppStoreItemIdentifier { internal static nint Value; }
         public void SetSourceAppStoreItemIdentifier(Foundation.NSNumber arg_sourceAppStoreItemIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSourceAppStoreItemIdentifier.Value, Native.Library, "setSourceAppStoreItemIdentifier:"u8), arg_sourceAppStoreItemIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSourceAppStoreItemIdentifier.Value, Native.Library, "setSourceAppStoreItemIdentifier:"u8), arg_sourceAppStoreItemIdentifier.Handle);
         private static class Cache_AdvertisedAppStoreItemIdentifier { internal static nint Value; }
         public Foundation.NSNumber AdvertisedAppStoreItemIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertisedAppStoreItemIdentifier.Value, Native.Library, "advertisedAppStoreItemIdentifier"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdvertisedAppStoreItemIdentifier.Value, Native.Library, "advertisedAppStoreItemIdentifier"u8)));
         private static class Cache_SetAdvertisedAppStoreItemIdentifier { internal static nint Value; }
         public void SetAdvertisedAppStoreItemIdentifier(Foundation.NSNumber arg_advertisedAppStoreItemIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdvertisedAppStoreItemIdentifier.Value, Native.Library, "setAdvertisedAppStoreItemIdentifier:"u8), arg_advertisedAppStoreItemIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdvertisedAppStoreItemIdentifier.Value, Native.Library, "setAdvertisedAppStoreItemIdentifier:"u8), arg_advertisedAppStoreItemIdentifier.Handle);
         private static class Cache_AdNetworkIdentifier { internal static nint Value; }
         public Foundation.NSString AdNetworkIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdNetworkIdentifier.Value, Native.Library, "adNetworkIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdNetworkIdentifier.Value, Native.Library, "adNetworkIdentifier"u8)));
         private static class Cache_SetAdNetworkIdentifier { internal static nint Value; }
         public void SetAdNetworkIdentifier(Foundation.NSString arg_adNetworkIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdNetworkIdentifier.Value, Native.Library, "setAdNetworkIdentifier:"u8), arg_adNetworkIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdNetworkIdentifier.Value, Native.Library, "setAdNetworkIdentifier:"u8), arg_adNetworkIdentifier.Handle);
         private static class Cache_AdCampaignIdentifier { internal static nint Value; }
         public Foundation.NSNumber AdCampaignIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdCampaignIdentifier.Value, Native.Library, "adCampaignIdentifier"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdCampaignIdentifier.Value, Native.Library, "adCampaignIdentifier"u8)));
         private static class Cache_SetAdCampaignIdentifier { internal static nint Value; }
         public void SetAdCampaignIdentifier(Foundation.NSNumber arg_adCampaignIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdCampaignIdentifier.Value, Native.Library, "setAdCampaignIdentifier:"u8), arg_adCampaignIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdCampaignIdentifier.Value, Native.Library, "setAdCampaignIdentifier:"u8), arg_adCampaignIdentifier.Handle);
         private static class Cache_AdImpressionIdentifier { internal static nint Value; }
         public Foundation.NSString AdImpressionIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdImpressionIdentifier.Value, Native.Library, "adImpressionIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdImpressionIdentifier.Value, Native.Library, "adImpressionIdentifier"u8)));
         private static class Cache_SetAdImpressionIdentifier { internal static nint Value; }
         public void SetAdImpressionIdentifier(Foundation.NSString arg_adImpressionIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdImpressionIdentifier.Value, Native.Library, "setAdImpressionIdentifier:"u8), arg_adImpressionIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdImpressionIdentifier.Value, Native.Library, "setAdImpressionIdentifier:"u8), arg_adImpressionIdentifier.Handle);
         private static class Cache_AdType { internal static nint Value; }
         public Foundation.NSString AdType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdType.Value, Native.Library, "adType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdType.Value, Native.Library, "adType"u8)));
         private static class Cache_SetAdType { internal static nint Value; }
         public void SetAdType(Foundation.NSString arg_adType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdType.Value, Native.Library, "setAdType:"u8), arg_adType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdType.Value, Native.Library, "setAdType:"u8), arg_adType.Handle);
         private static class Cache_AdDescription { internal static nint Value; }
         public Foundation.NSString AdDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdDescription.Value, Native.Library, "adDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdDescription.Value, Native.Library, "adDescription"u8)));
         private static class Cache_SetAdDescription { internal static nint Value; }
         public void SetAdDescription(Foundation.NSString arg_adDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdDescription.Value, Native.Library, "setAdDescription:"u8), arg_adDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdDescription.Value, Native.Library, "setAdDescription:"u8), arg_adDescription.Handle);
         private static class Cache_AdPurchaserName { internal static nint Value; }
         public Foundation.NSString AdPurchaserName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdPurchaserName.Value, Native.Library, "adPurchaserName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdPurchaserName.Value, Native.Library, "adPurchaserName"u8)));
         private static class Cache_SetAdPurchaserName { internal static nint Value; }
         public void SetAdPurchaserName(Foundation.NSString arg_adPurchaserName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdPurchaserName.Value, Native.Library, "setAdPurchaserName:"u8), arg_adPurchaserName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdPurchaserName.Value, Native.Library, "setAdPurchaserName:"u8), arg_adPurchaserName.Handle);
         private static class Cache_Timestamp { internal static nint Value; }
         public Foundation.NSNumber Timestamp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8)));
         private static class Cache_SetTimestamp { internal static nint Value; }
         public void SetTimestamp(Foundation.NSNumber arg_timestamp) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimestamp.Value, Native.Library, "setTimestamp:"u8), arg_timestamp);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimestamp.Value, Native.Library, "setTimestamp:"u8), arg_timestamp.Handle);
         private static class Cache_Signature { internal static nint Value; }
         public Foundation.NSString Signature() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Signature.Value, Native.Library, "signature"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Signature.Value, Native.Library, "signature"u8)));
         private static class Cache_SetSignature { internal static nint Value; }
         public void SetSignature(Foundation.NSString arg_signature) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSignature.Value, Native.Library, "setSignature:"u8), arg_signature);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSignature.Value, Native.Library, "setSignature:"u8), arg_signature.Handle);
         private static class Cache_Version { internal static nint Value; }
         public Foundation.NSString Version() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8)));
         private static class Cache_SetVersion { internal static nint Value; }
         public void SetVersion(Foundation.NSString arg_version) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVersion.Value, Native.Library, "setVersion:"u8), arg_version);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVersion.Value, Native.Library, "setVersion:"u8), arg_version.Handle);
     }
     public readonly partial struct SKAdNetwork(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -97,13 +97,13 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RegisterArcadeAppWithRandomFromLibRandomFromLibLengthResultHandler { internal static nint Value; }
         public static void RegisterArcadeAppWithRandomFromLibRandomFromLibLengthResultHandler(Foundation.NSData arg_randomFromLib, uint arg_randomFromLibLength, nint arg_resultHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, uint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterArcadeAppWithRandomFromLibRandomFromLibLengthResultHandler.Value, Native.Library, "registerArcadeAppWithRandomFromLib:randomFromLibLength:resultHandler:"u8), arg_randomFromLib, arg_randomFromLibLength, arg_resultHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_uint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterArcadeAppWithRandomFromLibRandomFromLibLengthResultHandler.Value, Native.Library, "registerArcadeAppWithRandomFromLib:randomFromLibLength:resultHandler:"u8), arg_randomFromLib.Handle, arg_randomFromLibLength, arg_resultHandler);
         private static class Cache_ArcadeSubscriptionStatusWithNonceResultHandler { internal static nint Value; }
         public static void ArcadeSubscriptionStatusWithNonceResultHandler(ulong arg_nonce, nint arg_resultHandler) =>
-            ((delegate* unmanaged<nint, nint, ulong, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ArcadeSubscriptionStatusWithNonceResultHandler.Value, Native.Library, "arcadeSubscriptionStatusWithNonce:resultHandler:"u8), arg_nonce, arg_resultHandler);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ArcadeSubscriptionStatusWithNonceResultHandler.Value, Native.Library, "arcadeSubscriptionStatusWithNonce:resultHandler:"u8), arg_nonce, arg_resultHandler);
         private static class Cache_RepairArcadeApp { internal static nint Value; }
         public static void RepairArcadeApp() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RepairArcadeApp.Value, Native.Library, "repairArcadeApp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RepairArcadeApp.Value, Native.Library, "repairArcadeApp"u8));
     }
     public readonly partial struct SKCloudServiceController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -114,22 +114,22 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static StoreKit.SKCloudServiceAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKCloudServiceAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (StoreKit.SKCloudServiceAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_RequestAuthorization { internal static nint Value; }
         public static void RequestAuthorization(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorization.Value, Native.Library, "requestAuthorization:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorization.Value, Native.Library, "requestAuthorization:"u8), arg_completionHandler);
         private static class Cache_RequestCapabilitiesWithCompletionHandler { internal static nint Value; }
         public void RequestCapabilitiesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestCapabilitiesWithCompletionHandler.Value, Native.Library, "requestCapabilitiesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestCapabilitiesWithCompletionHandler.Value, Native.Library, "requestCapabilitiesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RequestStorefrontCountryCodeWithCompletionHandler { internal static nint Value; }
         public void RequestStorefrontCountryCodeWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestStorefrontCountryCodeWithCompletionHandler.Value, Native.Library, "requestStorefrontCountryCodeWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestStorefrontCountryCodeWithCompletionHandler.Value, Native.Library, "requestStorefrontCountryCodeWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RequestStorefrontIdentifierWithCompletionHandler { internal static nint Value; }
         public void RequestStorefrontIdentifierWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestStorefrontIdentifierWithCompletionHandler.Value, Native.Library, "requestStorefrontIdentifierWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestStorefrontIdentifierWithCompletionHandler.Value, Native.Library, "requestStorefrontIdentifierWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RequestUserTokenForDeveloperTokenCompletionHandler { internal static nint Value; }
         public void RequestUserTokenForDeveloperTokenCompletionHandler(Foundation.NSString arg_developerToken, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestUserTokenForDeveloperTokenCompletionHandler.Value, Native.Library, "requestUserTokenForDeveloperToken:completionHandler:"u8), arg_developerToken, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestUserTokenForDeveloperTokenCompletionHandler.Value, Native.Library, "requestUserTokenForDeveloperToken:completionHandler:"u8), arg_developerToken.Handle, arg_completionHandler);
     }
     public readonly partial struct SKCloudServiceSetupViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -140,13 +140,13 @@ public static unsafe partial class StoreKit
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_LoadWithOptionsCompletionHandler { internal static nint Value; }
         public void LoadWithOptionsCompletionHandler(Foundation.NSDictionary arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadWithOptionsCompletionHandler.Value, Native.Library, "loadWithOptions:completionHandler:"u8), arg_options, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadWithOptionsCompletionHandler.Value, Native.Library, "loadWithOptions:completionHandler:"u8), arg_options.Handle, arg_completionHandler);
         private static class Cache_Delegate { internal static nint Value; }
         public StoreKit.SKCloudServiceSetupViewControllerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKCloudServiceSetupViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new StoreKit.SKCloudServiceSetupViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(StoreKit.SKCloudServiceSetupViewControllerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKCloudServiceSetupViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct SKCloudServiceSetupViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -159,7 +159,7 @@ public static unsafe partial class StoreKit
         public bool CanInvoke_CloudServiceSetupViewControllerDidDismiss() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CloudServiceSetupViewControllerDidDismiss.Value, Native.Library, "cloudServiceSetupViewControllerDidDismiss:"u8)));
         public void CloudServiceSetupViewControllerDidDismiss(StoreKit.SKCloudServiceSetupViewController arg_cloudServiceSetupViewController) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKCloudServiceSetupViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CloudServiceSetupViewControllerDidDismiss.Value, Native.Library, "cloudServiceSetupViewControllerDidDismiss:"u8), arg_cloudServiceSetupViewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CloudServiceSetupViewControllerDidDismiss.Value, Native.Library, "cloudServiceSetupViewControllerDidDismiss:"u8), arg_cloudServiceSetupViewController.Handle);
     }
     public readonly partial struct SKDownload(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -170,40 +170,40 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContentURLForProductID { internal static nint Value; }
         public static Foundation.NSURL ContentURLForProductID(Foundation.NSString arg_productID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContentURLForProductID.Value, Native.Library, "contentURLForProductID:"u8), arg_productID);
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContentURLForProductID.Value, Native.Library, "contentURLForProductID:"u8), arg_productID.Handle));
         private static class Cache_DeleteContentForProductID { internal static nint Value; }
         public static void DeleteContentForProductID(Foundation.NSString arg_productID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeleteContentForProductID.Value, Native.Library, "deleteContentForProductID:"u8), arg_productID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeleteContentForProductID.Value, Native.Library, "deleteContentForProductID:"u8), arg_productID.Handle);
         private static class Cache_State { internal static nint Value; }
         public StoreKit.SKDownloadState State() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKDownloadState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (StoreKit.SKDownloadState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_ContentLength { internal static nint Value; }
         public Foundation.NSNumber ContentLength() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentLength.Value, Native.Library, "contentLength"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentLength.Value, Native.Library, "contentLength"u8)));
         private static class Cache_ExpectedContentLength { internal static nint Value; }
         public long ExpectedContentLength() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExpectedContentLength.Value, Native.Library, "expectedContentLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ExpectedContentLength.Value, Native.Library, "expectedContentLength"u8));
         private static class Cache_ContentIdentifier { internal static nint Value; }
         public Foundation.NSString ContentIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentIdentifier.Value, Native.Library, "contentIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentIdentifier.Value, Native.Library, "contentIdentifier"u8)));
         private static class Cache_ContentURL { internal static nint Value; }
         public Foundation.NSURL ContentURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentURL.Value, Native.Library, "contentURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentURL.Value, Native.Library, "contentURL"u8)));
         private static class Cache_ContentVersion { internal static nint Value; }
         public Foundation.NSString ContentVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentVersion.Value, Native.Library, "contentVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentVersion.Value, Native.Library, "contentVersion"u8)));
         private static class Cache_Error { internal static nint Value; }
         public Foundation.NSError Error() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8)));
         private static class Cache_Progress { internal static nint Value; }
         public float Progress() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Progress.Value, Native.Library, "progress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Progress.Value, Native.Library, "progress"u8));
         private static class Cache_TimeRemaining { internal static nint Value; }
         public double TimeRemaining() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRemaining.Value, Native.Library, "timeRemaining"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimeRemaining.Value, Native.Library, "timeRemaining"u8));
         private static class Cache_Transaction { internal static nint Value; }
         public StoreKit.SKPaymentTransaction Transaction() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentTransaction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Transaction.Value, Native.Library, "transaction"u8));
+            new StoreKit.SKPaymentTransaction(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Transaction.Value, Native.Library, "transaction"u8)));
     }
     public readonly partial struct SKPaymentTransaction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -214,25 +214,25 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Error { internal static nint Value; }
         public Foundation.NSError Error() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8)));
         private static class Cache_OriginalTransaction { internal static nint Value; }
         public StoreKit.SKPaymentTransaction OriginalTransaction() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentTransaction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginalTransaction.Value, Native.Library, "originalTransaction"u8));
+            new StoreKit.SKPaymentTransaction(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OriginalTransaction.Value, Native.Library, "originalTransaction"u8)));
         private static class Cache_Payment { internal static nint Value; }
         public StoreKit.SKPayment Payment() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPayment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Payment.Value, Native.Library, "payment"u8));
+            new StoreKit.SKPayment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Payment.Value, Native.Library, "payment"u8)));
         private static class Cache_Downloads { internal static nint Value; }
         public Foundation.NSArray Downloads() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Downloads.Value, Native.Library, "downloads"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Downloads.Value, Native.Library, "downloads"u8)));
         private static class Cache_TransactionDate { internal static nint Value; }
         public Foundation.NSDate TransactionDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransactionDate.Value, Native.Library, "transactionDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TransactionDate.Value, Native.Library, "transactionDate"u8)));
         private static class Cache_TransactionIdentifier { internal static nint Value; }
         public Foundation.NSString TransactionIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransactionIdentifier.Value, Native.Library, "transactionIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TransactionIdentifier.Value, Native.Library, "transactionIdentifier"u8)));
         private static class Cache_TransactionState { internal static nint Value; }
         public StoreKit.SKPaymentTransactionState TransactionState() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentTransactionState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransactionState.Value, Native.Library, "transactionState"u8));
+            (StoreKit.SKPaymentTransactionState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TransactionState.Value, Native.Library, "transactionState"u8));
     }
     public readonly partial struct SKPayment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -245,25 +245,25 @@ public static unsafe partial class StoreKit
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_PaymentWithProduct { internal static nint Value; }
         public static SKPayment PaymentWithProduct(StoreKit.SKProduct arg_product) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProduct, SKPayment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PaymentWithProduct.Value, Native.Library, "paymentWithProduct:"u8), arg_product);
+            new SKPayment(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PaymentWithProduct.Value, Native.Library, "paymentWithProduct:"u8), arg_product.Handle));
         private static class Cache_ProductIdentifier { internal static nint Value; }
         public Foundation.NSString ProductIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductIdentifier.Value, Native.Library, "productIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProductIdentifier.Value, Native.Library, "productIdentifier"u8)));
         private static class Cache_RequestData { internal static nint Value; }
         public Foundation.NSData RequestData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestData.Value, Native.Library, "requestData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RequestData.Value, Native.Library, "requestData"u8)));
         private static class Cache_Quantity { internal static nint Value; }
         public nint Quantity() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Quantity.Value, Native.Library, "quantity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Quantity.Value, Native.Library, "quantity"u8));
         private static class Cache_ApplicationUsername { internal static nint Value; }
         public Foundation.NSString ApplicationUsername() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationUsername.Value, Native.Library, "applicationUsername"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationUsername.Value, Native.Library, "applicationUsername"u8)));
         private static class Cache_SimulatesAskToBuyInSandbox { internal static nint Value; }
         public bool SimulatesAskToBuyInSandbox() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SimulatesAskToBuyInSandbox.Value, Native.Library, "simulatesAskToBuyInSandbox"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SimulatesAskToBuyInSandbox.Value, Native.Library, "simulatesAskToBuyInSandbox"u8));
         private static class Cache_PaymentDiscount { internal static nint Value; }
         public StoreKit.SKPaymentDiscount PaymentDiscount() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentDiscount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentDiscount.Value, Native.Library, "paymentDiscount"u8));
+            new StoreKit.SKPaymentDiscount(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PaymentDiscount.Value, Native.Library, "paymentDiscount"u8)));
     }
     public readonly partial struct SKProduct(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -274,52 +274,52 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
         private static class Cache_LocalizedTitle { internal static nint Value; }
         public Foundation.NSString LocalizedTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedTitle.Value, Native.Library, "localizedTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedTitle.Value, Native.Library, "localizedTitle"u8)));
         private static class Cache_Price { internal static nint Value; }
         public Foundation.NSDecimalNumber Price() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDecimalNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Price.Value, Native.Library, "price"u8));
+            new Foundation.NSDecimalNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Price.Value, Native.Library, "price"u8)));
         private static class Cache_PriceLocale { internal static nint Value; }
         public Foundation.NSLocale PriceLocale() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSLocale>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PriceLocale.Value, Native.Library, "priceLocale"u8));
+            new Foundation.NSLocale(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PriceLocale.Value, Native.Library, "priceLocale"u8)));
         private static class Cache_ProductIdentifier { internal static nint Value; }
         public Foundation.NSString ProductIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductIdentifier.Value, Native.Library, "productIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProductIdentifier.Value, Native.Library, "productIdentifier"u8)));
         private static class Cache_IsDownloadable { internal static nint Value; }
         public bool IsDownloadable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDownloadable.Value, Native.Library, "isDownloadable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDownloadable.Value, Native.Library, "isDownloadable"u8));
         private static class Cache_Downloadable { internal static nint Value; }
         public bool Downloadable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Downloadable.Value, Native.Library, "downloadable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Downloadable.Value, Native.Library, "downloadable"u8));
         private static class Cache_IsFamilyShareable { internal static nint Value; }
         public bool IsFamilyShareable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFamilyShareable.Value, Native.Library, "isFamilyShareable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsFamilyShareable.Value, Native.Library, "isFamilyShareable"u8));
         private static class Cache_ContentLengths { internal static nint Value; }
         public Foundation.NSArray ContentLengths() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentLengths.Value, Native.Library, "contentLengths"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentLengths.Value, Native.Library, "contentLengths"u8)));
         private static class Cache_DownloadContentLengths { internal static nint Value; }
         public Foundation.NSArray DownloadContentLengths() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadContentLengths.Value, Native.Library, "downloadContentLengths"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DownloadContentLengths.Value, Native.Library, "downloadContentLengths"u8)));
         private static class Cache_ContentVersion { internal static nint Value; }
         public Foundation.NSString ContentVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentVersion.Value, Native.Library, "contentVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentVersion.Value, Native.Library, "contentVersion"u8)));
         private static class Cache_DownloadContentVersion { internal static nint Value; }
         public Foundation.NSString DownloadContentVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadContentVersion.Value, Native.Library, "downloadContentVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DownloadContentVersion.Value, Native.Library, "downloadContentVersion"u8)));
         private static class Cache_SubscriptionPeriod { internal static nint Value; }
         public StoreKit.SKProductSubscriptionPeriod SubscriptionPeriod() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductSubscriptionPeriod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubscriptionPeriod.Value, Native.Library, "subscriptionPeriod"u8));
+            new StoreKit.SKProductSubscriptionPeriod(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubscriptionPeriod.Value, Native.Library, "subscriptionPeriod"u8)));
         private static class Cache_IntroductoryPrice { internal static nint Value; }
         public StoreKit.SKProductDiscount IntroductoryPrice() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductDiscount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntroductoryPrice.Value, Native.Library, "introductoryPrice"u8));
+            new StoreKit.SKProductDiscount(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IntroductoryPrice.Value, Native.Library, "introductoryPrice"u8)));
         private static class Cache_SubscriptionGroupIdentifier { internal static nint Value; }
         public Foundation.NSString SubscriptionGroupIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubscriptionGroupIdentifier.Value, Native.Library, "subscriptionGroupIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubscriptionGroupIdentifier.Value, Native.Library, "subscriptionGroupIdentifier"u8)));
         private static class Cache_Discounts { internal static nint Value; }
         public Foundation.NSArray Discounts() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Discounts.Value, Native.Library, "discounts"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Discounts.Value, Native.Library, "discounts"u8)));
     }
     public readonly partial struct SKProductSubscriptionPeriod(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -330,10 +330,10 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_NumberOfUnits { internal static nint Value; }
         public nuint NumberOfUnits() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfUnits.Value, Native.Library, "numberOfUnits"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfUnits.Value, Native.Library, "numberOfUnits"u8));
         private static class Cache_Unit { internal static nint Value; }
         public StoreKit.SKProductPeriodUnit Unit() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductPeriodUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Unit.Value, Native.Library, "unit"u8));
+            (StoreKit.SKProductPeriodUnit)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Unit.Value, Native.Library, "unit"u8));
     }
     public readonly partial struct SKProductDiscount(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -344,25 +344,25 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Price { internal static nint Value; }
         public Foundation.NSDecimalNumber Price() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDecimalNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Price.Value, Native.Library, "price"u8));
+            new Foundation.NSDecimalNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Price.Value, Native.Library, "price"u8)));
         private static class Cache_PriceLocale { internal static nint Value; }
         public Foundation.NSLocale PriceLocale() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSLocale>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PriceLocale.Value, Native.Library, "priceLocale"u8));
+            new Foundation.NSLocale(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PriceLocale.Value, Native.Library, "priceLocale"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_SubscriptionPeriod { internal static nint Value; }
         public StoreKit.SKProductSubscriptionPeriod SubscriptionPeriod() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductSubscriptionPeriod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubscriptionPeriod.Value, Native.Library, "subscriptionPeriod"u8));
+            new StoreKit.SKProductSubscriptionPeriod(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubscriptionPeriod.Value, Native.Library, "subscriptionPeriod"u8)));
         private static class Cache_NumberOfPeriods { internal static nint Value; }
         public nuint NumberOfPeriods() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfPeriods.Value, Native.Library, "numberOfPeriods"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfPeriods.Value, Native.Library, "numberOfPeriods"u8));
         private static class Cache_PaymentMode { internal static nint Value; }
         public StoreKit.SKProductDiscountPaymentMode PaymentMode() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductDiscountPaymentMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentMode.Value, Native.Library, "paymentMode"u8));
+            (StoreKit.SKProductDiscountPaymentMode)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_PaymentMode.Value, Native.Library, "paymentMode"u8));
         private static class Cache_Type { internal static nint Value; }
         public StoreKit.SKProductDiscountType Type() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductDiscountType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (StoreKit.SKProductDiscountType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
     }
     public readonly partial struct SKPaymentDiscount(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -373,22 +373,22 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithIdentifierKeyIdentifierNonceSignatureTimestamp { internal static nint Value; }
         public SKPaymentDiscount InitWithIdentifierKeyIdentifierNonceSignatureTimestamp(Foundation.NSString arg_identifier, Foundation.NSString arg_keyIdentifier, Foundation.NSUUID arg_nonce, Foundation.NSString arg_signature, Foundation.NSNumber arg_timestamp) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSUUID, Foundation.NSString, Foundation.NSNumber, SKPaymentDiscount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierKeyIdentifierNonceSignatureTimestamp.Value, Native.Library, "initWithIdentifier:keyIdentifier:nonce:signature:timestamp:"u8), arg_identifier, arg_keyIdentifier, arg_nonce, arg_signature, arg_timestamp);
+            new SKPaymentDiscount(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierKeyIdentifierNonceSignatureTimestamp.Value, Native.Library, "initWithIdentifier:keyIdentifier:nonce:signature:timestamp:"u8), arg_identifier.Handle, arg_keyIdentifier.Handle, arg_nonce.Handle, arg_signature.Handle, arg_timestamp.Handle));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_KeyIdentifier { internal static nint Value; }
         public Foundation.NSString KeyIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KeyIdentifier.Value, Native.Library, "keyIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KeyIdentifier.Value, Native.Library, "keyIdentifier"u8)));
         private static class Cache_Nonce { internal static nint Value; }
         public Foundation.NSUUID Nonce() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Nonce.Value, Native.Library, "nonce"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Nonce.Value, Native.Library, "nonce"u8)));
         private static class Cache_Signature { internal static nint Value; }
         public Foundation.NSString Signature() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Signature.Value, Native.Library, "signature"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Signature.Value, Native.Library, "signature"u8)));
         private static class Cache_Timestamp { internal static nint Value; }
         public Foundation.NSNumber Timestamp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8)));
     }
     public readonly partial struct SKDownloaderExtensionProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -409,27 +409,27 @@ public static unsafe partial class StoreKit
         public bool CanInvoke_StoreOverlayDidFailToLoadWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StoreOverlayDidFailToLoadWithError.Value, Native.Library, "storeOverlay:didFailToLoadWithError:"u8)));
         public void StoreOverlayDidFailToLoadWithError(StoreKit.SKOverlay arg_overlay, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlay, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayDidFailToLoadWithError.Value, Native.Library, "storeOverlay:didFailToLoadWithError:"u8), arg_overlay, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayDidFailToLoadWithError.Value, Native.Library, "storeOverlay:didFailToLoadWithError:"u8), arg_overlay.Handle, arg_error.Handle);
         private static class Cache_StoreOverlayWillStartPresentation { internal static nint Value; }
         public bool CanInvoke_StoreOverlayWillStartPresentation() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StoreOverlayWillStartPresentation.Value, Native.Library, "storeOverlay:willStartPresentation:"u8)));
         public void StoreOverlayWillStartPresentation(StoreKit.SKOverlay arg_overlay, StoreKit.SKOverlayTransitionContext arg_transitionContext) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlay, StoreKit.SKOverlayTransitionContext, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayWillStartPresentation.Value, Native.Library, "storeOverlay:willStartPresentation:"u8), arg_overlay, arg_transitionContext);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayWillStartPresentation.Value, Native.Library, "storeOverlay:willStartPresentation:"u8), arg_overlay.Handle, arg_transitionContext.Handle);
         private static class Cache_StoreOverlayDidFinishPresentation { internal static nint Value; }
         public bool CanInvoke_StoreOverlayDidFinishPresentation() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StoreOverlayDidFinishPresentation.Value, Native.Library, "storeOverlay:didFinishPresentation:"u8)));
         public void StoreOverlayDidFinishPresentation(StoreKit.SKOverlay arg_overlay, StoreKit.SKOverlayTransitionContext arg_transitionContext) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlay, StoreKit.SKOverlayTransitionContext, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayDidFinishPresentation.Value, Native.Library, "storeOverlay:didFinishPresentation:"u8), arg_overlay, arg_transitionContext);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayDidFinishPresentation.Value, Native.Library, "storeOverlay:didFinishPresentation:"u8), arg_overlay.Handle, arg_transitionContext.Handle);
         private static class Cache_StoreOverlayWillStartDismissal { internal static nint Value; }
         public bool CanInvoke_StoreOverlayWillStartDismissal() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StoreOverlayWillStartDismissal.Value, Native.Library, "storeOverlay:willStartDismissal:"u8)));
         public void StoreOverlayWillStartDismissal(StoreKit.SKOverlay arg_overlay, StoreKit.SKOverlayTransitionContext arg_transitionContext) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlay, StoreKit.SKOverlayTransitionContext, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayWillStartDismissal.Value, Native.Library, "storeOverlay:willStartDismissal:"u8), arg_overlay, arg_transitionContext);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayWillStartDismissal.Value, Native.Library, "storeOverlay:willStartDismissal:"u8), arg_overlay.Handle, arg_transitionContext.Handle);
         private static class Cache_StoreOverlayDidFinishDismissal { internal static nint Value; }
         public bool CanInvoke_StoreOverlayDidFinishDismissal() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StoreOverlayDidFinishDismissal.Value, Native.Library, "storeOverlay:didFinishDismissal:"u8)));
         public void StoreOverlayDidFinishDismissal(StoreKit.SKOverlay arg_overlay, StoreKit.SKOverlayTransitionContext arg_transitionContext) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlay, StoreKit.SKOverlayTransitionContext, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayDidFinishDismissal.Value, Native.Library, "storeOverlay:didFinishDismissal:"u8), arg_overlay, arg_transitionContext);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StoreOverlayDidFinishDismissal.Value, Native.Library, "storeOverlay:didFinishDismissal:"u8), arg_overlay.Handle, arg_transitionContext.Handle);
     }
     public readonly partial struct SKOverlay(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -440,16 +440,16 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public SKOverlay InitWithConfiguration(StoreKit.SKOverlayConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayConfiguration, SKOverlay>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
+            new SKOverlay(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration.Handle));
         private static class Cache_Delegate { internal static nint Value; }
         public StoreKit.SKOverlayDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new StoreKit.SKOverlayDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(StoreKit.SKOverlayDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Configuration { internal static nint Value; }
         public StoreKit.SKOverlayConfiguration Configuration() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
+            new StoreKit.SKOverlayConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
     }
     public readonly partial struct SKOverlayConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -476,43 +476,43 @@ public static unsafe partial class StoreKit
         public StoreKit.SKOverlayConfiguration AsSKOverlayConfiguration => new(Handle);
         private static class Cache_InitWithAppIdentifierPosition { internal static nint Value; }
         public SKOverlayAppConfiguration InitWithAppIdentifierPosition(Foundation.NSString arg_appIdentifier, StoreKit.SKOverlayPosition arg_position) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, StoreKit.SKOverlayPosition, SKOverlayAppConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAppIdentifierPosition.Value, Native.Library, "initWithAppIdentifier:position:"u8), arg_appIdentifier, arg_position);
+            new SKOverlayAppConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAppIdentifierPosition.Value, Native.Library, "initWithAppIdentifier:position:"u8), arg_appIdentifier.Handle, (long)arg_position));
         private static class Cache_SetAdditionalValueForKey { internal static nint Value; }
         public void SetAdditionalValueForKey(ObjCRuntime.ObjCObject arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalValueForKey.Value, Native.Library, "setAdditionalValue:forKey:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalValueForKey.Value, Native.Library, "setAdditionalValue:forKey:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_AdditionalValueForKey { internal static nint Value; }
         public ObjCRuntime.ObjCObject AdditionalValueForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdditionalValueForKey.Value, Native.Library, "additionalValueForKey:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdditionalValueForKey.Value, Native.Library, "additionalValueForKey:"u8), arg_key.Handle));
         private static class Cache_AppIdentifier { internal static nint Value; }
         public Foundation.NSString AppIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppIdentifier.Value, Native.Library, "appIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppIdentifier.Value, Native.Library, "appIdentifier"u8)));
         private static class Cache_SetAppIdentifier { internal static nint Value; }
         public void SetAppIdentifier(Foundation.NSString arg_appIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppIdentifier.Value, Native.Library, "setAppIdentifier:"u8), arg_appIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppIdentifier.Value, Native.Library, "setAppIdentifier:"u8), arg_appIdentifier.Handle);
         private static class Cache_CampaignToken { internal static nint Value; }
         public Foundation.NSString CampaignToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CampaignToken.Value, Native.Library, "campaignToken"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CampaignToken.Value, Native.Library, "campaignToken"u8)));
         private static class Cache_SetCampaignToken { internal static nint Value; }
         public void SetCampaignToken(Foundation.NSString arg_campaignToken) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCampaignToken.Value, Native.Library, "setCampaignToken:"u8), arg_campaignToken);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCampaignToken.Value, Native.Library, "setCampaignToken:"u8), arg_campaignToken.Handle);
         private static class Cache_ProviderToken { internal static nint Value; }
         public Foundation.NSString ProviderToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderToken.Value, Native.Library, "providerToken"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderToken.Value, Native.Library, "providerToken"u8)));
         private static class Cache_SetProviderToken { internal static nint Value; }
         public void SetProviderToken(Foundation.NSString arg_providerToken) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderToken.Value, Native.Library, "setProviderToken:"u8), arg_providerToken);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProviderToken.Value, Native.Library, "setProviderToken:"u8), arg_providerToken.Handle);
         private static class Cache_Position { internal static nint Value; }
         public StoreKit.SKOverlayPosition Position() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayPosition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
+            (StoreKit.SKOverlayPosition)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
         private static class Cache_SetPosition { internal static nint Value; }
         public void SetPosition(StoreKit.SKOverlayPosition arg_position) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayPosition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), arg_position);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), (long)arg_position);
         private static class Cache_UserDismissible { internal static nint Value; }
         public bool UserDismissible() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserDismissible.Value, Native.Library, "userDismissible"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UserDismissible.Value, Native.Library, "userDismissible"u8));
         private static class Cache_SetUserDismissible { internal static nint Value; }
         public void SetUserDismissible(bool arg_userDismissible) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserDismissible.Value, Native.Library, "setUserDismissible:"u8), arg_userDismissible);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserDismissible.Value, Native.Library, "setUserDismissible:"u8), arg_userDismissible);
     }
     public readonly partial struct SKOverlayAppClipConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -523,31 +523,31 @@ public static unsafe partial class StoreKit
         public StoreKit.SKOverlayConfiguration AsSKOverlayConfiguration => new(Handle);
         private static class Cache_InitWithPosition { internal static nint Value; }
         public SKOverlayAppClipConfiguration InitWithPosition(StoreKit.SKOverlayPosition arg_position) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayPosition, SKOverlayAppClipConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPosition.Value, Native.Library, "initWithPosition:"u8), arg_position);
+            new SKOverlayAppClipConfiguration(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPosition.Value, Native.Library, "initWithPosition:"u8), (long)arg_position));
         private static class Cache_SetAdditionalValueForKey { internal static nint Value; }
         public void SetAdditionalValueForKey(ObjCRuntime.ObjCObject arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalValueForKey.Value, Native.Library, "setAdditionalValue:forKey:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalValueForKey.Value, Native.Library, "setAdditionalValue:forKey:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_AdditionalValueForKey { internal static nint Value; }
         public ObjCRuntime.ObjCObject AdditionalValueForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdditionalValueForKey.Value, Native.Library, "additionalValueForKey:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdditionalValueForKey.Value, Native.Library, "additionalValueForKey:"u8), arg_key.Handle));
         private static class Cache_CampaignToken { internal static nint Value; }
         public Foundation.NSString CampaignToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CampaignToken.Value, Native.Library, "campaignToken"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CampaignToken.Value, Native.Library, "campaignToken"u8)));
         private static class Cache_SetCampaignToken { internal static nint Value; }
         public void SetCampaignToken(Foundation.NSString arg_campaignToken) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCampaignToken.Value, Native.Library, "setCampaignToken:"u8), arg_campaignToken);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCampaignToken.Value, Native.Library, "setCampaignToken:"u8), arg_campaignToken.Handle);
         private static class Cache_ProviderToken { internal static nint Value; }
         public Foundation.NSString ProviderToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderToken.Value, Native.Library, "providerToken"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderToken.Value, Native.Library, "providerToken"u8)));
         private static class Cache_SetProviderToken { internal static nint Value; }
         public void SetProviderToken(Foundation.NSString arg_providerToken) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderToken.Value, Native.Library, "setProviderToken:"u8), arg_providerToken);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProviderToken.Value, Native.Library, "setProviderToken:"u8), arg_providerToken.Handle);
         private static class Cache_Position { internal static nint Value; }
         public StoreKit.SKOverlayPosition Position() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayPosition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
+            (StoreKit.SKOverlayPosition)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
         private static class Cache_SetPosition { internal static nint Value; }
         public void SetPosition(StoreKit.SKOverlayPosition arg_position) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKOverlayPosition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), arg_position);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), (long)arg_position);
     }
     public readonly partial struct SKMutablePayment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -558,40 +558,40 @@ public static unsafe partial class StoreKit
         public StoreKit.SKPayment AsSKPayment => new(Handle);
         private static class Cache_ApplicationUsername { internal static nint Value; }
         public Foundation.NSString ApplicationUsername() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationUsername.Value, Native.Library, "applicationUsername"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationUsername.Value, Native.Library, "applicationUsername"u8)));
         private static class Cache_SetApplicationUsername { internal static nint Value; }
         public void SetApplicationUsername(Foundation.NSString arg_applicationUsername) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetApplicationUsername.Value, Native.Library, "setApplicationUsername:"u8), arg_applicationUsername);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetApplicationUsername.Value, Native.Library, "setApplicationUsername:"u8), arg_applicationUsername.Handle);
         private static class Cache_PaymentDiscount { internal static nint Value; }
         public StoreKit.SKPaymentDiscount PaymentDiscount() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentDiscount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentDiscount.Value, Native.Library, "paymentDiscount"u8));
+            new StoreKit.SKPaymentDiscount(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PaymentDiscount.Value, Native.Library, "paymentDiscount"u8)));
         private static class Cache_SetPaymentDiscount { internal static nint Value; }
         public void SetPaymentDiscount(StoreKit.SKPaymentDiscount arg_paymentDiscount) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentDiscount, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPaymentDiscount.Value, Native.Library, "setPaymentDiscount:"u8), arg_paymentDiscount);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaymentDiscount.Value, Native.Library, "setPaymentDiscount:"u8), arg_paymentDiscount.Handle);
         private static class Cache_ProductIdentifier { internal static nint Value; }
         public Foundation.NSString ProductIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductIdentifier.Value, Native.Library, "productIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProductIdentifier.Value, Native.Library, "productIdentifier"u8)));
         private static class Cache_SetProductIdentifier { internal static nint Value; }
         public void SetProductIdentifier(Foundation.NSString arg_productIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProductIdentifier.Value, Native.Library, "setProductIdentifier:"u8), arg_productIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProductIdentifier.Value, Native.Library, "setProductIdentifier:"u8), arg_productIdentifier.Handle);
         private static class Cache_Quantity { internal static nint Value; }
         public nint Quantity() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Quantity.Value, Native.Library, "quantity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Quantity.Value, Native.Library, "quantity"u8));
         private static class Cache_SetQuantity { internal static nint Value; }
         public void SetQuantity(nint arg_quantity) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetQuantity.Value, Native.Library, "setQuantity:"u8), arg_quantity);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetQuantity.Value, Native.Library, "setQuantity:"u8), arg_quantity);
         private static class Cache_RequestData { internal static nint Value; }
         public Foundation.NSData RequestData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestData.Value, Native.Library, "requestData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RequestData.Value, Native.Library, "requestData"u8)));
         private static class Cache_SetRequestData { internal static nint Value; }
         public void SetRequestData(Foundation.NSData arg_requestData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequestData.Value, Native.Library, "setRequestData:"u8), arg_requestData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequestData.Value, Native.Library, "setRequestData:"u8), arg_requestData.Handle);
         private static class Cache_SimulatesAskToBuyInSandbox { internal static nint Value; }
         public bool SimulatesAskToBuyInSandbox() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SimulatesAskToBuyInSandbox.Value, Native.Library, "simulatesAskToBuyInSandbox"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SimulatesAskToBuyInSandbox.Value, Native.Library, "simulatesAskToBuyInSandbox"u8));
         private static class Cache_SetSimulatesAskToBuyInSandbox { internal static nint Value; }
         public void SetSimulatesAskToBuyInSandbox(bool arg_simulatesAskToBuyInSandbox) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSimulatesAskToBuyInSandbox.Value, Native.Library, "setSimulatesAskToBuyInSandbox:"u8), arg_simulatesAskToBuyInSandbox);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSimulatesAskToBuyInSandbox.Value, Native.Library, "setSimulatesAskToBuyInSandbox:"u8), arg_simulatesAskToBuyInSandbox);
     }
     public readonly partial struct SKPaymentQueue(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -602,55 +602,55 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultQueue { internal static nint Value; }
         public static SKPaymentQueue DefaultQueue() =>
-            ((delegate* unmanaged<nint, nint, SKPaymentQueue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultQueue.Value, Native.Library, "defaultQueue"u8));
+            new SKPaymentQueue(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultQueue.Value, Native.Library, "defaultQueue"u8)));
         private static class Cache_CanMakePayments { internal static nint Value; }
         public static bool CanMakePayments() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanMakePayments.Value, Native.Library, "canMakePayments"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanMakePayments.Value, Native.Library, "canMakePayments"u8));
         private static class Cache_AddPayment { internal static nint Value; }
         public void AddPayment(StoreKit.SKPayment arg_payment) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPayment, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddPayment.Value, Native.Library, "addPayment:"u8), arg_payment);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddPayment.Value, Native.Library, "addPayment:"u8), arg_payment.Handle);
         private static class Cache_RestoreCompletedTransactions { internal static nint Value; }
         public void RestoreCompletedTransactions() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RestoreCompletedTransactions.Value, Native.Library, "restoreCompletedTransactions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RestoreCompletedTransactions.Value, Native.Library, "restoreCompletedTransactions"u8));
         private static class Cache_RestoreCompletedTransactionsWithApplicationUsername { internal static nint Value; }
         public void RestoreCompletedTransactionsWithApplicationUsername(Foundation.NSString arg_username) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RestoreCompletedTransactionsWithApplicationUsername.Value, Native.Library, "restoreCompletedTransactionsWithApplicationUsername:"u8), arg_username);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RestoreCompletedTransactionsWithApplicationUsername.Value, Native.Library, "restoreCompletedTransactionsWithApplicationUsername:"u8), arg_username.Handle);
         private static class Cache_FinishTransaction { internal static nint Value; }
         public void FinishTransaction(StoreKit.SKPaymentTransaction arg_transaction) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentTransaction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishTransaction.Value, Native.Library, "finishTransaction:"u8), arg_transaction);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishTransaction.Value, Native.Library, "finishTransaction:"u8), arg_transaction.Handle);
         private static class Cache_StartDownloads { internal static nint Value; }
         public void StartDownloads(Foundation.NSArray arg_downloads) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDownloads.Value, Native.Library, "startDownloads:"u8), arg_downloads);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartDownloads.Value, Native.Library, "startDownloads:"u8), arg_downloads.Handle);
         private static class Cache_PauseDownloads { internal static nint Value; }
         public void PauseDownloads(Foundation.NSArray arg_downloads) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PauseDownloads.Value, Native.Library, "pauseDownloads:"u8), arg_downloads);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PauseDownloads.Value, Native.Library, "pauseDownloads:"u8), arg_downloads.Handle);
         private static class Cache_ResumeDownloads { internal static nint Value; }
         public void ResumeDownloads(Foundation.NSArray arg_downloads) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeDownloads.Value, Native.Library, "resumeDownloads:"u8), arg_downloads);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResumeDownloads.Value, Native.Library, "resumeDownloads:"u8), arg_downloads.Handle);
         private static class Cache_CancelDownloads { internal static nint Value; }
         public void CancelDownloads(Foundation.NSArray arg_downloads) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelDownloads.Value, Native.Library, "cancelDownloads:"u8), arg_downloads);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelDownloads.Value, Native.Library, "cancelDownloads:"u8), arg_downloads.Handle);
         private static class Cache_AddTransactionObserver { internal static nint Value; }
         public void AddTransactionObserver(StoreKit.SKPaymentTransactionObserverProtocol arg_observer) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentTransactionObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddTransactionObserver.Value, Native.Library, "addTransactionObserver:"u8), arg_observer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddTransactionObserver.Value, Native.Library, "addTransactionObserver:"u8), arg_observer.Handle);
         private static class Cache_RemoveTransactionObserver { internal static nint Value; }
         public void RemoveTransactionObserver(StoreKit.SKPaymentTransactionObserverProtocol arg_observer) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentTransactionObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveTransactionObserver.Value, Native.Library, "removeTransactionObserver:"u8), arg_observer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveTransactionObserver.Value, Native.Library, "removeTransactionObserver:"u8), arg_observer.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public StoreKit.SKPaymentQueueDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueueDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new StoreKit.SKPaymentQueueDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(StoreKit.SKPaymentQueueDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueueDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Storefront { internal static nint Value; }
         public StoreKit.SKStorefront Storefront() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKStorefront>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Storefront.Value, Native.Library, "storefront"u8));
+            new StoreKit.SKStorefront(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Storefront.Value, Native.Library, "storefront"u8)));
         private static class Cache_TransactionObservers { internal static nint Value; }
         public Foundation.NSArray TransactionObservers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransactionObservers.Value, Native.Library, "transactionObservers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TransactionObservers.Value, Native.Library, "transactionObservers"u8)));
         private static class Cache_Transactions { internal static nint Value; }
         public Foundation.NSArray Transactions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Transactions.Value, Native.Library, "transactions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Transactions.Value, Native.Library, "transactions"u8)));
     }
     public readonly partial struct SKPaymentQueueDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -663,7 +663,7 @@ public static unsafe partial class StoreKit
         public bool CanInvoke_PaymentQueueShouldContinueTransactionInStorefront() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentQueueShouldContinueTransactionInStorefront.Value, Native.Library, "paymentQueue:shouldContinueTransaction:inStorefront:"u8)));
         public bool PaymentQueueShouldContinueTransactionInStorefront(StoreKit.SKPaymentQueue arg_paymentQueue, StoreKit.SKPaymentTransaction arg_transaction, StoreKit.SKStorefront arg_newStorefront) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, StoreKit.SKPaymentTransaction, StoreKit.SKStorefront, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueShouldContinueTransactionInStorefront.Value, Native.Library, "paymentQueue:shouldContinueTransaction:inStorefront:"u8), arg_paymentQueue, arg_transaction, arg_newStorefront);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueShouldContinueTransactionInStorefront.Value, Native.Library, "paymentQueue:shouldContinueTransaction:inStorefront:"u8), arg_paymentQueue.Handle, arg_transaction.Handle, arg_newStorefront.Handle);
     }
     public readonly partial struct SKStorefront(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -674,10 +674,10 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CountryCode { internal static nint Value; }
         public Foundation.NSString CountryCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountryCode.Value, Native.Library, "countryCode"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CountryCode.Value, Native.Library, "countryCode"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
     }
     public readonly partial struct SKPaymentTransactionObserverProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -688,42 +688,42 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PaymentQueueUpdatedTransactions { internal static nint Value; }
         public void PaymentQueueUpdatedTransactions(StoreKit.SKPaymentQueue arg_queue, Foundation.NSArray arg_transactions) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueUpdatedTransactions.Value, Native.Library, "paymentQueue:updatedTransactions:"u8), arg_queue, arg_transactions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueUpdatedTransactions.Value, Native.Library, "paymentQueue:updatedTransactions:"u8), arg_queue.Handle, arg_transactions.Handle);
         private static class Cache_PaymentQueueRemovedTransactions { internal static nint Value; }
         public bool CanInvoke_PaymentQueueRemovedTransactions() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentQueueRemovedTransactions.Value, Native.Library, "paymentQueue:removedTransactions:"u8)));
         public void PaymentQueueRemovedTransactions(StoreKit.SKPaymentQueue arg_queue, Foundation.NSArray arg_transactions) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueRemovedTransactions.Value, Native.Library, "paymentQueue:removedTransactions:"u8), arg_queue, arg_transactions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueRemovedTransactions.Value, Native.Library, "paymentQueue:removedTransactions:"u8), arg_queue.Handle, arg_transactions.Handle);
         private static class Cache_PaymentQueueRestoreCompletedTransactionsFailedWithError { internal static nint Value; }
         public bool CanInvoke_PaymentQueueRestoreCompletedTransactionsFailedWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentQueueRestoreCompletedTransactionsFailedWithError.Value, Native.Library, "paymentQueue:restoreCompletedTransactionsFailedWithError:"u8)));
         public void PaymentQueueRestoreCompletedTransactionsFailedWithError(StoreKit.SKPaymentQueue arg_queue, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueRestoreCompletedTransactionsFailedWithError.Value, Native.Library, "paymentQueue:restoreCompletedTransactionsFailedWithError:"u8), arg_queue, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueRestoreCompletedTransactionsFailedWithError.Value, Native.Library, "paymentQueue:restoreCompletedTransactionsFailedWithError:"u8), arg_queue.Handle, arg_error.Handle);
         private static class Cache_PaymentQueueRestoreCompletedTransactionsFinished { internal static nint Value; }
         public bool CanInvoke_PaymentQueueRestoreCompletedTransactionsFinished() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentQueueRestoreCompletedTransactionsFinished.Value, Native.Library, "paymentQueueRestoreCompletedTransactionsFinished:"u8)));
         public void PaymentQueueRestoreCompletedTransactionsFinished(StoreKit.SKPaymentQueue arg_queue) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueRestoreCompletedTransactionsFinished.Value, Native.Library, "paymentQueueRestoreCompletedTransactionsFinished:"u8), arg_queue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueRestoreCompletedTransactionsFinished.Value, Native.Library, "paymentQueueRestoreCompletedTransactionsFinished:"u8), arg_queue.Handle);
         private static class Cache_PaymentQueueUpdatedDownloads { internal static nint Value; }
         public bool CanInvoke_PaymentQueueUpdatedDownloads() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentQueueUpdatedDownloads.Value, Native.Library, "paymentQueue:updatedDownloads:"u8)));
         public void PaymentQueueUpdatedDownloads(StoreKit.SKPaymentQueue arg_queue, Foundation.NSArray arg_downloads) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueUpdatedDownloads.Value, Native.Library, "paymentQueue:updatedDownloads:"u8), arg_queue, arg_downloads);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueUpdatedDownloads.Value, Native.Library, "paymentQueue:updatedDownloads:"u8), arg_queue.Handle, arg_downloads.Handle);
         private static class Cache_PaymentQueueShouldAddStorePaymentForProduct { internal static nint Value; }
         public bool CanInvoke_PaymentQueueShouldAddStorePaymentForProduct() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentQueueShouldAddStorePaymentForProduct.Value, Native.Library, "paymentQueue:shouldAddStorePayment:forProduct:"u8)));
         public bool PaymentQueueShouldAddStorePaymentForProduct(StoreKit.SKPaymentQueue arg_queue, StoreKit.SKPayment arg_payment, StoreKit.SKProduct arg_product) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, StoreKit.SKPayment, StoreKit.SKProduct, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueShouldAddStorePaymentForProduct.Value, Native.Library, "paymentQueue:shouldAddStorePayment:forProduct:"u8), arg_queue, arg_payment, arg_product);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueShouldAddStorePaymentForProduct.Value, Native.Library, "paymentQueue:shouldAddStorePayment:forProduct:"u8), arg_queue.Handle, arg_payment.Handle, arg_product.Handle);
         private static class Cache_PaymentQueueDidChangeStorefront { internal static nint Value; }
         public bool CanInvoke_PaymentQueueDidChangeStorefront() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentQueueDidChangeStorefront.Value, Native.Library, "paymentQueueDidChangeStorefront:"u8)));
         public void PaymentQueueDidChangeStorefront(StoreKit.SKPaymentQueue arg_queue) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueDidChangeStorefront.Value, Native.Library, "paymentQueueDidChangeStorefront:"u8), arg_queue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueDidChangeStorefront.Value, Native.Library, "paymentQueueDidChangeStorefront:"u8), arg_queue.Handle);
         private static class Cache_PaymentQueueDidRevokeEntitlementsForProductIdentifiers { internal static nint Value; }
         public bool CanInvoke_PaymentQueueDidRevokeEntitlementsForProductIdentifiers() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentQueueDidRevokeEntitlementsForProductIdentifiers.Value, Native.Library, "paymentQueue:didRevokeEntitlementsForProductIdentifiers:"u8)));
         public void PaymentQueueDidRevokeEntitlementsForProductIdentifiers(StoreKit.SKPaymentQueue arg_queue, Foundation.NSArray arg_productIdentifiers) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKPaymentQueue, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueDidRevokeEntitlementsForProductIdentifiers.Value, Native.Library, "paymentQueue:didRevokeEntitlementsForProductIdentifiers:"u8), arg_queue, arg_productIdentifiers);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PaymentQueueDidRevokeEntitlementsForProductIdentifiers.Value, Native.Library, "paymentQueue:didRevokeEntitlementsForProductIdentifiers:"u8), arg_queue.Handle, arg_productIdentifiers.Handle);
     }
     public readonly partial struct SKRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -734,16 +734,16 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
         private static class Cache_Start { internal static nint Value; }
         public void Start() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public StoreKit.SKRequestDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKRequestDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new StoreKit.SKRequestDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(StoreKit.SKRequestDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKRequestDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct SKRequestDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -756,12 +756,12 @@ public static unsafe partial class StoreKit
         public bool CanInvoke_RequestDidFinish() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequestDidFinish.Value, Native.Library, "requestDidFinish:"u8)));
         public void RequestDidFinish(StoreKit.SKRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFinish.Value, Native.Library, "requestDidFinish:"u8), arg_request);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFinish.Value, Native.Library, "requestDidFinish:"u8), arg_request.Handle);
         private static class Cache_RequestDidFailWithError { internal static nint Value; }
         public bool CanInvoke_RequestDidFailWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequestDidFailWithError.Value, Native.Library, "request:didFailWithError:"u8)));
         public void RequestDidFailWithError(StoreKit.SKRequest arg_request, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKRequest, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFailWithError.Value, Native.Library, "request:didFailWithError:"u8), arg_request, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFailWithError.Value, Native.Library, "request:didFailWithError:"u8), arg_request.Handle, arg_error.Handle);
     }
     public readonly partial struct SKProductsRequestDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -772,7 +772,7 @@ public static unsafe partial class StoreKit
         public StoreKit.SKRequestDelegateProtocol AsSKRequestDelegateProtocol => new(Handle);
         private static class Cache_ProductsRequestDidReceiveResponse { internal static nint Value; }
         public void ProductsRequestDidReceiveResponse(StoreKit.SKProductsRequest arg_request, StoreKit.SKProductsResponse arg_response) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductsRequest, StoreKit.SKProductsResponse, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductsRequestDidReceiveResponse.Value, Native.Library, "productsRequest:didReceiveResponse:"u8), arg_request, arg_response);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProductsRequestDidReceiveResponse.Value, Native.Library, "productsRequest:didReceiveResponse:"u8), arg_request.Handle, arg_response.Handle);
     }
     public readonly partial struct SKProductsRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -783,13 +783,13 @@ public static unsafe partial class StoreKit
         public StoreKit.SKRequest AsSKRequest => new(Handle);
         private static class Cache_InitWithProductIdentifiers { internal static nint Value; }
         public SKProductsRequest InitWithProductIdentifiers(Foundation.NSSet arg_productIdentifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, SKProductsRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProductIdentifiers.Value, Native.Library, "initWithProductIdentifiers:"u8), arg_productIdentifiers);
+            new SKProductsRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithProductIdentifiers.Value, Native.Library, "initWithProductIdentifiers:"u8), arg_productIdentifiers.Handle));
         private static class Cache_Delegate { internal static nint Value; }
         public StoreKit.SKProductsRequestDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductsRequestDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new StoreKit.SKProductsRequestDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(StoreKit.SKProductsRequestDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductsRequestDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct SKProductsResponse(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -800,10 +800,10 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Products { internal static nint Value; }
         public Foundation.NSArray Products() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Products.Value, Native.Library, "products"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Products.Value, Native.Library, "products"u8)));
         private static class Cache_InvalidProductIdentifiers { internal static nint Value; }
         public Foundation.NSArray InvalidProductIdentifiers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InvalidProductIdentifiers.Value, Native.Library, "invalidProductIdentifiers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InvalidProductIdentifiers.Value, Native.Library, "invalidProductIdentifiers"u8)));
     }
     public readonly partial struct SKProductStorePromotionController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -814,19 +814,19 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultController { internal static nint Value; }
         public static SKProductStorePromotionController DefaultController() =>
-            ((delegate* unmanaged<nint, nint, SKProductStorePromotionController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultController.Value, Native.Library, "defaultController"u8));
+            new SKProductStorePromotionController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultController.Value, Native.Library, "defaultController"u8)));
         private static class Cache_FetchStorePromotionVisibilityForProductCompletionHandler { internal static nint Value; }
         public void FetchStorePromotionVisibilityForProductCompletionHandler(StoreKit.SKProduct arg_product, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProduct, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchStorePromotionVisibilityForProductCompletionHandler.Value, Native.Library, "fetchStorePromotionVisibilityForProduct:completionHandler:"u8), arg_product, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FetchStorePromotionVisibilityForProductCompletionHandler.Value, Native.Library, "fetchStorePromotionVisibilityForProduct:completionHandler:"u8), arg_product.Handle, arg_completionHandler);
         private static class Cache_UpdateStorePromotionVisibilityForProductCompletionHandler { internal static nint Value; }
         public void UpdateStorePromotionVisibilityForProductCompletionHandler(StoreKit.SKProductStorePromotionVisibility arg_promotionVisibility, StoreKit.SKProduct arg_product, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKProductStorePromotionVisibility, StoreKit.SKProduct, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateStorePromotionVisibilityForProductCompletionHandler.Value, Native.Library, "updateStorePromotionVisibility:forProduct:completionHandler:"u8), arg_promotionVisibility, arg_product, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateStorePromotionVisibilityForProductCompletionHandler.Value, Native.Library, "updateStorePromotionVisibility:forProduct:completionHandler:"u8), (long)arg_promotionVisibility, arg_product.Handle, arg_completionHandler);
         private static class Cache_FetchStorePromotionOrderWithCompletionHandler { internal static nint Value; }
         public void FetchStorePromotionOrderWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchStorePromotionOrderWithCompletionHandler.Value, Native.Library, "fetchStorePromotionOrderWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FetchStorePromotionOrderWithCompletionHandler.Value, Native.Library, "fetchStorePromotionOrderWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_UpdateStorePromotionOrderCompletionHandler { internal static nint Value; }
         public void UpdateStorePromotionOrderCompletionHandler(Foundation.NSArray arg_promotionOrder, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateStorePromotionOrderCompletionHandler.Value, Native.Library, "updateStorePromotionOrder:completionHandler:"u8), arg_promotionOrder, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateStorePromotionOrderCompletionHandler.Value, Native.Library, "updateStorePromotionOrder:completionHandler:"u8), arg_promotionOrder.Handle, arg_completionHandler);
     }
     public readonly partial struct SKReceiptRefreshRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -837,10 +837,10 @@ public static unsafe partial class StoreKit
         public StoreKit.SKRequest AsSKRequest => new(Handle);
         private static class Cache_InitWithReceiptProperties { internal static nint Value; }
         public SKReceiptRefreshRequest InitWithReceiptProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, SKReceiptRefreshRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithReceiptProperties.Value, Native.Library, "initWithReceiptProperties:"u8), arg_properties);
+            new SKReceiptRefreshRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithReceiptProperties.Value, Native.Library, "initWithReceiptProperties:"u8), arg_properties.Handle));
         private static class Cache_ReceiptProperties { internal static nint Value; }
         public Foundation.NSDictionary ReceiptProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReceiptProperties.Value, Native.Library, "receiptProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReceiptProperties.Value, Native.Library, "receiptProperties"u8)));
     }
     public readonly partial struct SKStoreProductViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -851,13 +851,13 @@ public static unsafe partial class StoreKit
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_LoadProductWithParametersCompletionBlock { internal static nint Value; }
         public void LoadProductWithParametersCompletionBlock(Foundation.NSDictionary arg_parameters, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadProductWithParametersCompletionBlock.Value, Native.Library, "loadProductWithParameters:completionBlock:"u8), arg_parameters, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadProductWithParametersCompletionBlock.Value, Native.Library, "loadProductWithParameters:completionBlock:"u8), arg_parameters.Handle, arg_block);
         private static class Cache_Delegate { internal static nint Value; }
         public StoreKit.SKStoreProductViewControllerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKStoreProductViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new StoreKit.SKStoreProductViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(StoreKit.SKStoreProductViewControllerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKStoreProductViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct SKStoreProductViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -870,7 +870,7 @@ public static unsafe partial class StoreKit
         public bool CanInvoke_ProductViewControllerDidFinish() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProductViewControllerDidFinish.Value, Native.Library, "productViewControllerDidFinish:"u8)));
         public void ProductViewControllerDidFinish(StoreKit.SKStoreProductViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, StoreKit.SKStoreProductViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductViewControllerDidFinish.Value, Native.Library, "productViewControllerDidFinish:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProductViewControllerDidFinish.Value, Native.Library, "productViewControllerDidFinish:"u8), arg_viewController.Handle);
     }
     public readonly partial struct SKStoreReviewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -881,7 +881,7 @@ public static unsafe partial class StoreKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RequestReview { internal static nint Value; }
         public static void RequestReview() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestReview.Value, Native.Library, "requestReview"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestReview.Value, Native.Library, "requestReview"u8));
     }
     public enum SKANError : long
     {
@@ -985,7 +985,7 @@ public static unsafe partial class StoreKit
     }
     private static class Cache_SKTerminateForInvalidReceipt { internal static nint Value; }
     public static void SKTerminateForInvalidReceipt() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_SKTerminateForInvalidReceipt.Value, Native.Library, "SKTerminateForInvalidReceipt"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_SKTerminateForInvalidReceipt.Value, Native.Library, "SKTerminateForInvalidReceipt"), "SKTerminateForInvalidReceipt");
     private static class Cache_SKCloudServiceCapabilitiesDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString SKCloudServiceCapabilitiesDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SKCloudServiceCapabilitiesDidChangeNotification.Value, Native.Library, "SKCloudServiceCapabilitiesDidChangeNotification");
     private static class Cache_SKStorefrontCountryCodeDidChangeNotification { internal static nint Value; }

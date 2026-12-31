@@ -15,67 +15,67 @@ public static unsafe partial class IOBluetoothUI
         public AppKit.NSWindowController AsNSWindowController => new(Handle);
         private static class Cache_DeviceSelector { internal static nint Value; }
         public static IOBluetoothUI.IOBluetoothDeviceSelectorController DeviceSelector() =>
-            ((delegate* unmanaged<nint, nint, IOBluetoothUI.IOBluetoothDeviceSelectorController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceSelector.Value, Native.Library, "deviceSelector"u8));
+            new IOBluetoothUI.IOBluetoothDeviceSelectorController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceSelector.Value, Native.Library, "deviceSelector"u8)));
         private static class Cache_RunModal { internal static nint Value; }
         public int RunModal() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
         private static class Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public int BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo(AppKit.NSWindow arg_sheetWindow, ObjCRuntime.ObjCObject arg_modalDelegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_sheetWindow, arg_modalDelegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_sheetWindow.Handle, arg_modalDelegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_GetResults { internal static nint Value; }
         public Foundation.NSArray GetResults() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetResults.Value, Native.Library, "getResults"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetResults.Value, Native.Library, "getResults"u8)));
         private static class Cache_SetOptions { internal static nint Value; }
         public void SetOptions(uint arg_options) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_options);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_options);
         private static class Cache_GetOptions { internal static nint Value; }
         public uint GetOptions() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetOptions.Value, Native.Library, "getOptions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_GetOptions.Value, Native.Library, "getOptions"u8));
         private static class Cache_SetSearchAttributes { internal static nint Value; }
         public void SetSearchAttributes(IOBluetooth.IOBluetoothDeviceSearchAttributes* arg_searchAttributes) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceSearchAttributes*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSearchAttributes.Value, Native.Library, "setSearchAttributes:"u8), arg_searchAttributes);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetSearchAttributes.Value, Native.Library, "setSearchAttributes:"u8), arg_searchAttributes);
         private static class Cache_GetSearchAttributes { internal static nint Value; }
         public IOBluetooth.IOBluetoothDeviceSearchAttributes* GetSearchAttributes() =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceSearchAttributes*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetSearchAttributes.Value, Native.Library, "getSearchAttributes"u8));
+            (IOBluetooth.IOBluetoothDeviceSearchAttributes*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSearchAttributes.Value, Native.Library, "getSearchAttributes"u8));
         private static class Cache_AddAllowedUUID { internal static nint Value; }
         public void AddAllowedUUID(IOBluetooth.IOBluetoothSDPUUID arg_allowedUUID) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothSDPUUID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUID.Value, Native.Library, "addAllowedUUID:"u8), arg_allowedUUID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUID.Value, Native.Library, "addAllowedUUID:"u8), arg_allowedUUID.Handle);
         private static class Cache_AddAllowedUUIDArray { internal static nint Value; }
         public void AddAllowedUUIDArray(Foundation.NSArray arg_allowedUUIDArray) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUIDArray.Value, Native.Library, "addAllowedUUIDArray:"u8), arg_allowedUUIDArray);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUIDArray.Value, Native.Library, "addAllowedUUIDArray:"u8), arg_allowedUUIDArray.Handle);
         private static class Cache_ClearAllowedUUIDs { internal static nint Value; }
         public void ClearAllowedUUIDs() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClearAllowedUUIDs.Value, Native.Library, "clearAllowedUUIDs"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClearAllowedUUIDs.Value, Native.Library, "clearAllowedUUIDs"u8));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_windowTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_windowTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_windowTitle.Handle);
         private static class Cache_GetTitle { internal static nint Value; }
         public Foundation.NSString GetTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetTitle.Value, Native.Library, "getTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetTitle.Value, Native.Library, "getTitle"u8)));
         private static class Cache_SetHeader { internal static nint Value; }
         public void SetHeader(Foundation.NSString arg_headerText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHeader.Value, Native.Library, "setHeader:"u8), arg_headerText);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHeader.Value, Native.Library, "setHeader:"u8), arg_headerText.Handle);
         private static class Cache_GetHeader { internal static nint Value; }
         public Foundation.NSString GetHeader() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetHeader.Value, Native.Library, "getHeader"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetHeader.Value, Native.Library, "getHeader"u8)));
         private static class Cache_SetDescriptionText { internal static nint Value; }
         public void SetDescriptionText(Foundation.NSString arg_descriptionText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDescriptionText.Value, Native.Library, "setDescriptionText:"u8), arg_descriptionText);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDescriptionText.Value, Native.Library, "setDescriptionText:"u8), arg_descriptionText.Handle);
         private static class Cache_GetDescriptionText { internal static nint Value; }
         public Foundation.NSString GetDescriptionText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDescriptionText.Value, Native.Library, "getDescriptionText"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetDescriptionText.Value, Native.Library, "getDescriptionText"u8)));
         private static class Cache_SetPrompt { internal static nint Value; }
         public void SetPrompt(Foundation.NSString arg_prompt) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrompt.Value, Native.Library, "setPrompt:"u8), arg_prompt);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPrompt.Value, Native.Library, "setPrompt:"u8), arg_prompt.Handle);
         private static class Cache_GetPrompt { internal static nint Value; }
         public Foundation.NSString GetPrompt() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPrompt.Value, Native.Library, "getPrompt"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetPrompt.Value, Native.Library, "getPrompt"u8)));
         private static class Cache_SetCancel { internal static nint Value; }
         public void SetCancel(Foundation.NSString arg_prompt) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCancel.Value, Native.Library, "setCancel:"u8), arg_prompt);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCancel.Value, Native.Library, "setCancel:"u8), arg_prompt.Handle);
         private static class Cache_GetCancel { internal static nint Value; }
         public Foundation.NSString GetCancel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetCancel.Value, Native.Library, "getCancel"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetCancel.Value, Native.Library, "getCancel"u8)));
     }
     public readonly partial struct IOBluetoothPairingController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -86,52 +86,52 @@ public static unsafe partial class IOBluetoothUI
         public AppKit.NSWindowController AsNSWindowController => new(Handle);
         private static class Cache_PairingController { internal static nint Value; }
         public static IOBluetoothUI.IOBluetoothPairingController PairingController() =>
-            ((delegate* unmanaged<nint, nint, IOBluetoothUI.IOBluetoothPairingController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PairingController.Value, Native.Library, "pairingController"u8));
+            new IOBluetoothUI.IOBluetoothPairingController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PairingController.Value, Native.Library, "pairingController"u8)));
         private static class Cache_RunModal { internal static nint Value; }
         public int RunModal() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
         private static class Cache_GetResults { internal static nint Value; }
         public Foundation.NSArray GetResults() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetResults.Value, Native.Library, "getResults"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetResults.Value, Native.Library, "getResults"u8)));
         private static class Cache_SetOptions { internal static nint Value; }
         public void SetOptions(uint arg_options) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_options);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_options);
         private static class Cache_GetOptions { internal static nint Value; }
         public uint GetOptions() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetOptions.Value, Native.Library, "getOptions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_GetOptions.Value, Native.Library, "getOptions"u8));
         private static class Cache_SetSearchAttributes { internal static nint Value; }
         public void SetSearchAttributes(IOBluetooth.IOBluetoothDeviceSearchAttributes* arg_searchAttributes) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceSearchAttributes*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSearchAttributes.Value, Native.Library, "setSearchAttributes:"u8), arg_searchAttributes);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetSearchAttributes.Value, Native.Library, "setSearchAttributes:"u8), arg_searchAttributes);
         private static class Cache_GetSearchAttributes { internal static nint Value; }
         public IOBluetooth.IOBluetoothDeviceSearchAttributes* GetSearchAttributes() =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceSearchAttributes*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetSearchAttributes.Value, Native.Library, "getSearchAttributes"u8));
+            (IOBluetooth.IOBluetoothDeviceSearchAttributes*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSearchAttributes.Value, Native.Library, "getSearchAttributes"u8));
         private static class Cache_AddAllowedUUID { internal static nint Value; }
         public void AddAllowedUUID(IOBluetooth.IOBluetoothSDPUUID arg_allowedUUID) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothSDPUUID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUID.Value, Native.Library, "addAllowedUUID:"u8), arg_allowedUUID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUID.Value, Native.Library, "addAllowedUUID:"u8), arg_allowedUUID.Handle);
         private static class Cache_AddAllowedUUIDArray { internal static nint Value; }
         public void AddAllowedUUIDArray(Foundation.NSArray arg_allowedUUIDArray) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUIDArray.Value, Native.Library, "addAllowedUUIDArray:"u8), arg_allowedUUIDArray);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUIDArray.Value, Native.Library, "addAllowedUUIDArray:"u8), arg_allowedUUIDArray.Handle);
         private static class Cache_ClearAllowedUUIDs { internal static nint Value; }
         public void ClearAllowedUUIDs() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClearAllowedUUIDs.Value, Native.Library, "clearAllowedUUIDs"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClearAllowedUUIDs.Value, Native.Library, "clearAllowedUUIDs"u8));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_windowTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_windowTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_windowTitle.Handle);
         private static class Cache_GetTitle { internal static nint Value; }
         public Foundation.NSString GetTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetTitle.Value, Native.Library, "getTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetTitle.Value, Native.Library, "getTitle"u8)));
         private static class Cache_SetDescriptionText { internal static nint Value; }
         public void SetDescriptionText(Foundation.NSString arg_descriptionText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDescriptionText.Value, Native.Library, "setDescriptionText:"u8), arg_descriptionText);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDescriptionText.Value, Native.Library, "setDescriptionText:"u8), arg_descriptionText.Handle);
         private static class Cache_GetDescriptionText { internal static nint Value; }
         public Foundation.NSString GetDescriptionText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDescriptionText.Value, Native.Library, "getDescriptionText"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetDescriptionText.Value, Native.Library, "getDescriptionText"u8)));
         private static class Cache_SetPrompt { internal static nint Value; }
         public void SetPrompt(Foundation.NSString arg_prompt) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrompt.Value, Native.Library, "setPrompt:"u8), arg_prompt);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPrompt.Value, Native.Library, "setPrompt:"u8), arg_prompt.Handle);
         private static class Cache_GetPrompt { internal static nint Value; }
         public Foundation.NSString GetPrompt() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPrompt.Value, Native.Library, "getPrompt"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetPrompt.Value, Native.Library, "getPrompt"u8)));
     }
     public readonly partial struct IOBluetoothServiceBrowserController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -142,76 +142,76 @@ public static unsafe partial class IOBluetoothUI
         public AppKit.NSWindowController AsNSWindowController => new(Handle);
         private static class Cache_ServiceBrowserController { internal static nint Value; }
         public static IOBluetoothUI.IOBluetoothServiceBrowserController ServiceBrowserController(uint arg_inOptions) =>
-            ((delegate* unmanaged<nint, nint, uint, IOBluetoothUI.IOBluetoothServiceBrowserController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ServiceBrowserController.Value, Native.Library, "serviceBrowserController:"u8), arg_inOptions);
+            new IOBluetoothUI.IOBluetoothServiceBrowserController(PommeFrameworksDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ServiceBrowserController.Value, Native.Library, "serviceBrowserController:"u8), arg_inOptions));
         private static class Cache_BrowseDevicesOptions { internal static nint Value; }
         public static int BrowseDevicesOptions(IOBluetooth.IOBluetoothSDPServiceRecord* arg_outRecord, uint arg_inOptions) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothSDPServiceRecord*, uint, int>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BrowseDevicesOptions.Value, Native.Library, "browseDevices:options:"u8), arg_outRecord, arg_inOptions);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_int(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BrowseDevicesOptions.Value, Native.Library, "browseDevices:options:"u8), arg_outRecord, arg_inOptions);
         private static class Cache_BrowseDevicesAsSheetForWindowOptionsWindow { internal static nint Value; }
         public static int BrowseDevicesAsSheetForWindowOptionsWindow(IOBluetooth.IOBluetoothSDPServiceRecord* arg_outRecord, uint arg_inOptions, AppKit.NSWindow arg_inWindow) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothSDPServiceRecord*, uint, AppKit.NSWindow, int>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BrowseDevicesAsSheetForWindowOptionsWindow.Value, Native.Library, "browseDevicesAsSheetForWindow:options:window:"u8), arg_outRecord, arg_inOptions, arg_inWindow);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_int(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BrowseDevicesAsSheetForWindowOptionsWindow.Value, Native.Library, "browseDevicesAsSheetForWindow:options:window:"u8), arg_outRecord, arg_inOptions, arg_inWindow.Handle);
         private static class Cache_WithServiceBrowserControllerRef { internal static nint Value; }
         public static IOBluetoothUI.IOBluetoothServiceBrowserController WithServiceBrowserControllerRef(void* arg_serviceBrowserControllerRef) =>
-            ((delegate* unmanaged<nint, nint, void*, IOBluetoothUI.IOBluetoothServiceBrowserController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithServiceBrowserControllerRef.Value, Native.Library, "withServiceBrowserControllerRef:"u8), arg_serviceBrowserControllerRef);
+            new IOBluetoothUI.IOBluetoothServiceBrowserController(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithServiceBrowserControllerRef.Value, Native.Library, "withServiceBrowserControllerRef:"u8), arg_serviceBrowserControllerRef));
         private static class Cache_GetServiceBrowserControllerRef { internal static nint Value; }
         public void* GetServiceBrowserControllerRef() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetServiceBrowserControllerRef.Value, Native.Library, "getServiceBrowserControllerRef"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetServiceBrowserControllerRef.Value, Native.Library, "getServiceBrowserControllerRef"u8));
         private static class Cache_Discover { internal static nint Value; }
         public int Discover(IOBluetooth.IOBluetoothSDPServiceRecord* arg_outRecord) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothSDPServiceRecord*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Discover.Value, Native.Library, "discover:"u8), arg_outRecord);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_Discover.Value, Native.Library, "discover:"u8), arg_outRecord);
         private static class Cache_DiscoverAsSheetForWindowWithRecord { internal static nint Value; }
         public int DiscoverAsSheetForWindowWithRecord(AppKit.NSWindow arg_sheetWindow, IOBluetooth.IOBluetoothSDPServiceRecord* arg_outRecord) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, IOBluetooth.IOBluetoothSDPServiceRecord*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoverAsSheetForWindowWithRecord.Value, Native.Library, "discoverAsSheetForWindow:withRecord:"u8), arg_sheetWindow, arg_outRecord);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_DiscoverAsSheetForWindowWithRecord.Value, Native.Library, "discoverAsSheetForWindow:withRecord:"u8), arg_sheetWindow.Handle, arg_outRecord);
         private static class Cache_DiscoverWithDeviceAttributesServiceListServiceRecord { internal static nint Value; }
         public int DiscoverWithDeviceAttributesServiceListServiceRecord(IOBluetooth.IOBluetoothDeviceSearchAttributes* arg_deviceAttributes, Foundation.NSArray arg_serviceArray, IOBluetooth.IOBluetoothSDPServiceRecord* arg_outRecord) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceSearchAttributes*, Foundation.NSArray, IOBluetooth.IOBluetoothSDPServiceRecord*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoverWithDeviceAttributesServiceListServiceRecord.Value, Native.Library, "discoverWithDeviceAttributes:serviceList:serviceRecord:"u8), arg_deviceAttributes, arg_serviceArray, arg_outRecord);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_DiscoverWithDeviceAttributesServiceListServiceRecord.Value, Native.Library, "discoverWithDeviceAttributes:serviceList:serviceRecord:"u8), arg_deviceAttributes, arg_serviceArray.Handle, arg_outRecord);
         private static class Cache_SetOptions { internal static nint Value; }
         public void SetOptions(uint arg_inOptions) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_inOptions);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOptions.Value, Native.Library, "setOptions:"u8), arg_inOptions);
         private static class Cache_RunModal { internal static nint Value; }
         public int RunModal() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
         private static class Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public int BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo(AppKit.NSWindow arg_sheetWindow, ObjCRuntime.ObjCObject arg_modalDelegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_sheetWindow, arg_modalDelegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_sheetWindow.Handle, arg_modalDelegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_GetResults { internal static nint Value; }
         public Foundation.NSArray GetResults() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetResults.Value, Native.Library, "getResults"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetResults.Value, Native.Library, "getResults"u8)));
         private static class Cache_GetOptions { internal static nint Value; }
         public uint GetOptions() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetOptions.Value, Native.Library, "getOptions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_GetOptions.Value, Native.Library, "getOptions"u8));
         private static class Cache_SetSearchAttributes { internal static nint Value; }
         public void SetSearchAttributes(IOBluetooth.IOBluetoothDeviceSearchAttributes* arg_searchAttributes) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceSearchAttributes*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSearchAttributes.Value, Native.Library, "setSearchAttributes:"u8), arg_searchAttributes);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetSearchAttributes.Value, Native.Library, "setSearchAttributes:"u8), arg_searchAttributes);
         private static class Cache_GetSearchAttributes { internal static nint Value; }
         public IOBluetooth.IOBluetoothDeviceSearchAttributes* GetSearchAttributes() =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceSearchAttributes*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetSearchAttributes.Value, Native.Library, "getSearchAttributes"u8));
+            (IOBluetooth.IOBluetoothDeviceSearchAttributes*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSearchAttributes.Value, Native.Library, "getSearchAttributes"u8));
         private static class Cache_AddAllowedUUID { internal static nint Value; }
         public void AddAllowedUUID(IOBluetooth.IOBluetoothSDPUUID arg_allowedUUID) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothSDPUUID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUID.Value, Native.Library, "addAllowedUUID:"u8), arg_allowedUUID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUID.Value, Native.Library, "addAllowedUUID:"u8), arg_allowedUUID.Handle);
         private static class Cache_AddAllowedUUIDArray { internal static nint Value; }
         public void AddAllowedUUIDArray(Foundation.NSArray arg_allowedUUIDArray) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUIDArray.Value, Native.Library, "addAllowedUUIDArray:"u8), arg_allowedUUIDArray);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAllowedUUIDArray.Value, Native.Library, "addAllowedUUIDArray:"u8), arg_allowedUUIDArray.Handle);
         private static class Cache_ClearAllowedUUIDs { internal static nint Value; }
         public void ClearAllowedUUIDs() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClearAllowedUUIDs.Value, Native.Library, "clearAllowedUUIDs"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClearAllowedUUIDs.Value, Native.Library, "clearAllowedUUIDs"u8));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_windowTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_windowTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_windowTitle.Handle);
         private static class Cache_GetTitle { internal static nint Value; }
         public Foundation.NSString GetTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetTitle.Value, Native.Library, "getTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetTitle.Value, Native.Library, "getTitle"u8)));
         private static class Cache_SetDescriptionText { internal static nint Value; }
         public void SetDescriptionText(Foundation.NSString arg_descriptionText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDescriptionText.Value, Native.Library, "setDescriptionText:"u8), arg_descriptionText);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDescriptionText.Value, Native.Library, "setDescriptionText:"u8), arg_descriptionText.Handle);
         private static class Cache_GetDescriptionText { internal static nint Value; }
         public Foundation.NSString GetDescriptionText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDescriptionText.Value, Native.Library, "getDescriptionText"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetDescriptionText.Value, Native.Library, "getDescriptionText"u8)));
         private static class Cache_SetPrompt { internal static nint Value; }
         public void SetPrompt(Foundation.NSString arg_prompt) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrompt.Value, Native.Library, "setPrompt:"u8), arg_prompt);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPrompt.Value, Native.Library, "setPrompt:"u8), arg_prompt.Handle);
         private static class Cache_GetPrompt { internal static nint Value; }
         public Foundation.NSString GetPrompt() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPrompt.Value, Native.Library, "getPrompt"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetPrompt.Value, Native.Library, "getPrompt"u8)));
     }
     public readonly partial struct IOBluetoothObjectPushUIController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -222,34 +222,34 @@ public static unsafe partial class IOBluetoothUI
         public AppKit.NSWindowController AsNSWindowController => new(Handle);
         private static class Cache_InitObjectPushWithBluetoothDeviceWithFilesDelegate { internal static nint Value; }
         public IOBluetoothUI.IOBluetoothObjectPushUIController InitObjectPushWithBluetoothDeviceWithFilesDelegate(IOBluetooth.IOBluetoothDevice arg_inDevice, Foundation.NSArray arg_inFiles, ObjCRuntime.ObjCObject arg_inDelegate) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDevice, Foundation.NSArray, ObjCRuntime.ObjCObject, IOBluetoothUI.IOBluetoothObjectPushUIController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitObjectPushWithBluetoothDeviceWithFilesDelegate.Value, Native.Library, "initObjectPushWithBluetoothDevice:withFiles:delegate:"u8), arg_inDevice, arg_inFiles, arg_inDelegate);
+            new IOBluetoothUI.IOBluetoothObjectPushUIController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitObjectPushWithBluetoothDeviceWithFilesDelegate.Value, Native.Library, "initObjectPushWithBluetoothDevice:withFiles:delegate:"u8), arg_inDevice.Handle, arg_inFiles.Handle, arg_inDelegate.Handle));
         private static class Cache_RunModal { internal static nint Value; }
         public void RunModal() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunModal.Value, Native.Library, "runModal"u8));
         private static class Cache_RunPanel { internal static nint Value; }
         public void RunPanel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunPanel.Value, Native.Library, "runPanel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunPanel.Value, Native.Library, "runPanel"u8));
         private static class Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public int BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo(AppKit.NSWindow arg_sheetWindow, ObjCRuntime.ObjCObject arg_modalDelegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_sheetWindow, arg_modalDelegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetModalForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_sheetWindow.Handle, arg_modalDelegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_windowTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_windowTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_windowTitle.Handle);
         private static class Cache_GetTitle { internal static nint Value; }
         public Foundation.NSString GetTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetTitle.Value, Native.Library, "getTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetTitle.Value, Native.Library, "getTitle"u8)));
         private static class Cache_SetIconImage { internal static nint Value; }
         public void SetIconImage(AppKit.NSImage arg_image) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIconImage.Value, Native.Library, "setIconImage:"u8), arg_image);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIconImage.Value, Native.Library, "setIconImage:"u8), arg_image.Handle);
         private static class Cache_GetDevice { internal static nint Value; }
         public IOBluetooth.IOBluetoothDevice GetDevice() =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDevice.Value, Native.Library, "getDevice"u8));
+            new IOBluetooth.IOBluetoothDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetDevice.Value, Native.Library, "getDevice"u8)));
         private static class Cache_IsTransferInProgress { internal static nint Value; }
         public bool IsTransferInProgress() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsTransferInProgress.Value, Native.Library, "isTransferInProgress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsTransferInProgress.Value, Native.Library, "isTransferInProgress"u8));
     }
     public readonly partial struct IOBluetoothPasskeyDisplay(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -260,76 +260,76 @@ public static unsafe partial class IOBluetoothUI
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SharedDisplayView { internal static nint Value; }
         public static IOBluetoothUI.IOBluetoothPasskeyDisplay SharedDisplayView() =>
-            ((delegate* unmanaged<nint, nint, IOBluetoothUI.IOBluetoothPasskeyDisplay>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedDisplayView.Value, Native.Library, "sharedDisplayView"u8));
+            new IOBluetoothUI.IOBluetoothPasskeyDisplay(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedDisplayView.Value, Native.Library, "sharedDisplayView"u8)));
         private static class Cache_SetPasskeyForDeviceUsingSSP { internal static nint Value; }
         public void SetPasskeyForDeviceUsingSSP(Foundation.NSString arg_inString, IOBluetooth.IOBluetoothDevice arg_device, bool arg_isSSP) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, IOBluetooth.IOBluetoothDevice, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPasskeyForDeviceUsingSSP.Value, Native.Library, "setPasskey:forDevice:usingSSP:"u8), arg_inString, arg_device, arg_isSSP);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPasskeyForDeviceUsingSSP.Value, Native.Library, "setPasskey:forDevice:usingSSP:"u8), arg_inString.Handle, arg_device.Handle, arg_isSSP);
         private static class Cache_AdvancePasskeyIndicator { internal static nint Value; }
         public void AdvancePasskeyIndicator() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvancePasskeyIndicator.Value, Native.Library, "advancePasskeyIndicator"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AdvancePasskeyIndicator.Value, Native.Library, "advancePasskeyIndicator"u8));
         private static class Cache_RetreatPasskeyIndicator { internal static nint Value; }
         public void RetreatPasskeyIndicator() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RetreatPasskeyIndicator.Value, Native.Library, "retreatPasskeyIndicator"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RetreatPasskeyIndicator.Value, Native.Library, "retreatPasskeyIndicator"u8));
         private static class Cache_ResetPasskeyIndicator { internal static nint Value; }
         public void ResetPasskeyIndicator() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetPasskeyIndicator.Value, Native.Library, "resetPasskeyIndicator"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResetPasskeyIndicator.Value, Native.Library, "resetPasskeyIndicator"u8));
         private static class Cache_SetupUIForDevice { internal static nint Value; }
         public void SetupUIForDevice(IOBluetooth.IOBluetoothDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetupUIForDevice.Value, Native.Library, "setupUIForDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetupUIForDevice.Value, Native.Library, "setupUIForDevice:"u8), arg_device.Handle);
         private static class Cache_SetupUIForSSPDevice { internal static nint Value; }
         public void SetupUIForSSPDevice(IOBluetooth.IOBluetoothDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetupUIForSSPDevice.Value, Native.Library, "setupUIForSSPDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetupUIForSSPDevice.Value, Native.Library, "setupUIForSSPDevice:"u8), arg_device.Handle);
         private static class Cache_SetPasskeyString { internal static nint Value; }
         public void SetPasskeyString(Foundation.NSString arg_inString) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPasskeyString.Value, Native.Library, "setPasskeyString:"u8), arg_inString);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPasskeyString.Value, Native.Library, "setPasskeyString:"u8), arg_inString.Handle);
         private static class Cache_SetPasskeyIndicatorEnabled { internal static nint Value; }
         public void SetPasskeyIndicatorEnabled(bool arg_inEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPasskeyIndicatorEnabled.Value, Native.Library, "setPasskeyIndicatorEnabled:"u8), arg_inEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPasskeyIndicatorEnabled.Value, Native.Library, "setPasskeyIndicatorEnabled:"u8), arg_inEnabled);
         private static class Cache_ResetAll { internal static nint Value; }
         public void ResetAll() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetAll.Value, Native.Library, "resetAll"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResetAll.Value, Native.Library, "resetAll"u8));
         private static class Cache_UsePasskeyNotificaitons { internal static nint Value; }
         public bool UsePasskeyNotificaitons() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsePasskeyNotificaitons.Value, Native.Library, "usePasskeyNotificaitons"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsePasskeyNotificaitons.Value, Native.Library, "usePasskeyNotificaitons"u8));
         private static class Cache_SetUsePasskeyNotificaitons { internal static nint Value; }
         public void SetUsePasskeyNotificaitons(bool arg_usePasskeyNotificaitons) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsePasskeyNotificaitons.Value, Native.Library, "setUsePasskeyNotificaitons:"u8), arg_usePasskeyNotificaitons);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsePasskeyNotificaitons.Value, Native.Library, "setUsePasskeyNotificaitons:"u8), arg_usePasskeyNotificaitons);
         private static class Cache_IsIncomingRequest { internal static nint Value; }
         public bool IsIncomingRequest() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsIncomingRequest.Value, Native.Library, "isIncomingRequest"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsIncomingRequest.Value, Native.Library, "isIncomingRequest"u8));
         private static class Cache_SetIsIncomingRequest { internal static nint Value; }
         public void SetIsIncomingRequest(bool arg_isIncomingRequest) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIsIncomingRequest.Value, Native.Library, "setIsIncomingRequest:"u8), arg_isIncomingRequest);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIsIncomingRequest.Value, Native.Library, "setIsIncomingRequest:"u8), arg_isIncomingRequest);
         private static class Cache_Passkey { internal static nint Value; }
         public Foundation.NSString Passkey() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Passkey.Value, Native.Library, "passkey"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Passkey.Value, Native.Library, "passkey"u8)));
         private static class Cache_SetPasskey { internal static nint Value; }
         public void SetPasskey(Foundation.NSString arg_passkey) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPasskey.Value, Native.Library, "setPasskey:"u8), arg_passkey);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPasskey.Value, Native.Library, "setPasskey:"u8), arg_passkey.Handle);
         private static class Cache_ReturnImage { internal static nint Value; }
         public AppKit.NSImage ReturnImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReturnImage.Value, Native.Library, "returnImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReturnImage.Value, Native.Library, "returnImage"u8)));
         private static class Cache_SetReturnImage { internal static nint Value; }
         public void SetReturnImage(AppKit.NSImage arg_returnImage) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReturnImage.Value, Native.Library, "setReturnImage:"u8), arg_returnImage);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetReturnImage.Value, Native.Library, "setReturnImage:"u8), arg_returnImage.Handle);
         private static class Cache_ReturnHighlightImage { internal static nint Value; }
         public AppKit.NSImage ReturnHighlightImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReturnHighlightImage.Value, Native.Library, "returnHighlightImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReturnHighlightImage.Value, Native.Library, "returnHighlightImage"u8)));
         private static class Cache_SetReturnHighlightImage { internal static nint Value; }
         public void SetReturnHighlightImage(AppKit.NSImage arg_returnHighlightImage) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReturnHighlightImage.Value, Native.Library, "setReturnHighlightImage:"u8), arg_returnHighlightImage);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetReturnHighlightImage.Value, Native.Library, "setReturnHighlightImage:"u8), arg_returnHighlightImage.Handle);
         private static class Cache_CenteredView { internal static nint Value; }
         public AppKit.NSView CenteredView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CenteredView.Value, Native.Library, "centeredView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CenteredView.Value, Native.Library, "centeredView"u8)));
         private static class Cache_SetCenteredView { internal static nint Value; }
         public void SetCenteredView(AppKit.NSView arg_centeredView) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCenteredView.Value, Native.Library, "setCenteredView:"u8), arg_centeredView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCenteredView.Value, Native.Library, "setCenteredView:"u8), arg_centeredView.Handle);
         private static class Cache_BackgroundImageConstraint { internal static nint Value; }
         public AppKit.NSLayoutConstraint BackgroundImageConstraint() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSLayoutConstraint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundImageConstraint.Value, Native.Library, "backgroundImageConstraint"u8));
+            new AppKit.NSLayoutConstraint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundImageConstraint.Value, Native.Library, "backgroundImageConstraint"u8)));
         private static class Cache_SetBackgroundImageConstraint { internal static nint Value; }
         public void SetBackgroundImageConstraint(AppKit.NSLayoutConstraint arg_backgroundImageConstraint) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSLayoutConstraint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundImageConstraint.Value, Native.Library, "setBackgroundImageConstraint:"u8), arg_backgroundImageConstraint);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundImageConstraint.Value, Native.Library, "setBackgroundImageConstraint:"u8), arg_backgroundImageConstraint.Handle);
     }
     public readonly partial struct IOBluetoothAccessibilityIgnoredTextFieldCell(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -361,11 +361,11 @@ public static unsafe partial class IOBluetoothUI
     public const int kIOBluetoothUIUserCanceledErr = unchecked((int)-1001);
     private static class Cache_IOBluetoothValidateHardwareWithDescription { internal static nint Value; }
     public static int IOBluetoothValidateHardwareWithDescription(void* arg_cancelButtonTitle, void* arg_descriptionText) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_IOBluetoothValidateHardwareWithDescription.Value, Native.Library, "IOBluetoothValidateHardwareWithDescription"))(arg_cancelButtonTitle, arg_descriptionText);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOBluetoothValidateHardwareWithDescription.Value, Native.Library, "IOBluetoothValidateHardwareWithDescription"), arg_cancelButtonTitle, arg_descriptionText, "IOBluetoothValidateHardwareWithDescription");
     private static class Cache_IOBluetoothGetPairingController { internal static nint Value; }
     public static void* IOBluetoothGetPairingController() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_IOBluetoothGetPairingController.Value, Native.Library, "IOBluetoothGetPairingController"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_IOBluetoothGetPairingController.Value, Native.Library, "IOBluetoothGetPairingController"), "IOBluetoothGetPairingController");
     private static class Cache_IOBluetoothGetDeviceSelectorController { internal static nint Value; }
     public static void* IOBluetoothGetDeviceSelectorController() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_IOBluetoothGetDeviceSelectorController.Value, Native.Library, "IOBluetoothGetDeviceSelectorController"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_IOBluetoothGetDeviceSelectorController.Value, Native.Library, "IOBluetoothGetDeviceSelectorController"), "IOBluetoothGetDeviceSelectorController");
 }

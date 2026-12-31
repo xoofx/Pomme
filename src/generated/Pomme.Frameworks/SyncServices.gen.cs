@@ -15,22 +15,22 @@ public static unsafe partial class SyncServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ChangeWithTypeRecordIdentifierChanges { internal static nint Value; }
         public static ObjCRuntime.ObjCObject ChangeWithTypeRecordIdentifierChanges(int arg_type, Foundation.NSString arg_recordIdentifier, Foundation.NSArray arg_changes) =>
-            ((delegate* unmanaged<nint, nint, int, Foundation.NSString, Foundation.NSArray, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeWithTypeRecordIdentifierChanges.Value, Native.Library, "changeWithType:recordIdentifier:changes:"u8), arg_type, arg_recordIdentifier, arg_changes);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_int_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeWithTypeRecordIdentifierChanges.Value, Native.Library, "changeWithType:recordIdentifier:changes:"u8), arg_type, arg_recordIdentifier.Handle, arg_changes.Handle));
         private static class Cache_InitWithChangeTypeRecordIdentifierChanges { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithChangeTypeRecordIdentifierChanges(int arg_type, Foundation.NSString arg_recordIdentifier, Foundation.NSArray arg_changes) =>
-            ((delegate* unmanaged<nint, nint, int, Foundation.NSString, Foundation.NSArray, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChangeTypeRecordIdentifierChanges.Value, Native.Library, "initWithChangeType:recordIdentifier:changes:"u8), arg_type, arg_recordIdentifier, arg_changes);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_int_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChangeTypeRecordIdentifierChanges.Value, Native.Library, "initWithChangeType:recordIdentifier:changes:"u8), arg_type, arg_recordIdentifier.Handle, arg_changes.Handle));
         private static class Cache_Type { internal static nint Value; }
         public int Type() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_RecordIdentifier { internal static nint Value; }
         public Foundation.NSString RecordIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordIdentifier.Value, Native.Library, "recordIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordIdentifier.Value, Native.Library, "recordIdentifier"u8)));
         private static class Cache_Record { internal static nint Value; }
         public Foundation.NSDictionary Record() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Record.Value, Native.Library, "record"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Record.Value, Native.Library, "record"u8)));
         private static class Cache_Changes { internal static nint Value; }
         public Foundation.NSArray Changes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Changes.Value, Native.Library, "changes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Changes.Value, Native.Library, "changes"u8)));
     }
     public readonly partial struct ISyncClient(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -41,85 +41,85 @@ public static unsafe partial class SyncServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ClientIdentifier { internal static nint Value; }
         public Foundation.NSString ClientIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientIdentifier.Value, Native.Library, "clientIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClientIdentifier.Value, Native.Library, "clientIdentifier"u8)));
         private static class Cache_ClientType { internal static nint Value; }
         public Foundation.NSString ClientType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientType.Value, Native.Library, "clientType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClientType.Value, Native.Library, "clientType"u8)));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
         private static class Cache_SetDisplayName { internal static nint Value; }
         public void SetDisplayName(Foundation.NSString arg_displayName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayName.Value, Native.Library, "setDisplayName:"u8), arg_displayName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayName.Value, Native.Library, "setDisplayName:"u8), arg_displayName.Handle);
         private static class Cache_ImagePath { internal static nint Value; }
         public Foundation.NSString ImagePath() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImagePath.Value, Native.Library, "imagePath"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImagePath.Value, Native.Library, "imagePath"u8)));
         private static class Cache_SetImagePath { internal static nint Value; }
         public void SetImagePath(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImagePath.Value, Native.Library, "setImagePath:"u8), arg_path);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImagePath.Value, Native.Library, "setImagePath:"u8), arg_path.Handle);
         private static class Cache_SupportedEntityNames { internal static nint Value; }
         public Foundation.NSArray SupportedEntityNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedEntityNames.Value, Native.Library, "supportedEntityNames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SupportedEntityNames.Value, Native.Library, "supportedEntityNames"u8)));
         private static class Cache_CanPushChangesForEntityName { internal static nint Value; }
         public bool CanPushChangesForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanPushChangesForEntityName.Value, Native.Library, "canPushChangesForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanPushChangesForEntityName.Value, Native.Library, "canPushChangesForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_CanPullChangesForEntityName { internal static nint Value; }
         public bool CanPullChangesForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanPullChangesForEntityName.Value, Native.Library, "canPullChangesForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanPullChangesForEntityName.Value, Native.Library, "canPullChangesForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_LastSyncDateForEntityName { internal static nint Value; }
         public Foundation.NSDate LastSyncDateForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastSyncDateForEntityName.Value, Native.Library, "lastSyncDateForEntityName:"u8), arg_entityName);
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastSyncDateForEntityName.Value, Native.Library, "lastSyncDateForEntityName:"u8), arg_entityName.Handle));
         private static class Cache_LastSyncStatusForEntityName { internal static nint Value; }
         public int LastSyncStatusForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastSyncStatusForEntityName.Value, Native.Library, "lastSyncStatusForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_LastSyncStatusForEntityName.Value, Native.Library, "lastSyncStatusForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_EnabledEntityNames { internal static nint Value; }
         public Foundation.NSArray EnabledEntityNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnabledEntityNames.Value, Native.Library, "enabledEntityNames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EnabledEntityNames.Value, Native.Library, "enabledEntityNames"u8)));
         private static class Cache_IsEnabledForEntityName { internal static nint Value; }
         public bool IsEnabledForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabledForEntityName.Value, Native.Library, "isEnabledForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabledForEntityName.Value, Native.Library, "isEnabledForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_SetEnabledForEntityNames { internal static nint Value; }
         public void SetEnabledForEntityNames(bool arg_flag, Foundation.NSArray arg_entityNames) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledForEntityNames.Value, Native.Library, "setEnabled:forEntityNames:"u8), arg_flag, arg_entityNames);
+            PommeFrameworksDispatch.msg_nint_nint_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledForEntityNames.Value, Native.Library, "setEnabled:forEntityNames:"u8), arg_flag, arg_entityNames.Handle);
         private static class Cache_FormatsRelationships { internal static nint Value; }
         public bool FormatsRelationships() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FormatsRelationships.Value, Native.Library, "formatsRelationships"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FormatsRelationships.Value, Native.Library, "formatsRelationships"u8));
         private static class Cache_SetFormatsRelationships { internal static nint Value; }
         public void SetFormatsRelationships(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFormatsRelationships.Value, Native.Library, "setFormatsRelationships:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetFormatsRelationships.Value, Native.Library, "setFormatsRelationships:"u8), arg_flag);
         private static class Cache_ShouldReplaceClientRecordsForEntityName { internal static nint Value; }
         public bool ShouldReplaceClientRecordsForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldReplaceClientRecordsForEntityName.Value, Native.Library, "shouldReplaceClientRecordsForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldReplaceClientRecordsForEntityName.Value, Native.Library, "shouldReplaceClientRecordsForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_SetShouldReplaceClientRecordsForEntityNames { internal static nint Value; }
         public void SetShouldReplaceClientRecordsForEntityNames(bool arg_flag, Foundation.NSArray arg_entityNames) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldReplaceClientRecordsForEntityNames.Value, Native.Library, "setShouldReplaceClientRecords:forEntityNames:"u8), arg_flag, arg_entityNames);
+            PommeFrameworksDispatch.msg_nint_nint_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldReplaceClientRecordsForEntityNames.Value, Native.Library, "setShouldReplaceClientRecords:forEntityNames:"u8), arg_flag, arg_entityNames.Handle);
         private static class Cache_ObjectForKey { internal static nint Value; }
         public ObjCRuntime.ObjCObject ObjectForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKey.Value, Native.Library, "objectForKey:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKey.Value, Native.Library, "objectForKey:"u8), arg_key.Handle));
         private static class Cache_SetObjectForKey { internal static nint Value; }
         public void SetObjectForKey(Foundation.NSCodingProtocol arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCodingProtocol, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetObjectForKey.Value, Native.Library, "setObject:forKey:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetObjectForKey.Value, Native.Library, "setObject:forKey:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_Filters { internal static nint Value; }
         public Foundation.NSArray Filters() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Filters.Value, Native.Library, "filters"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Filters.Value, Native.Library, "filters"u8)));
         private static class Cache_SetFilters { internal static nint Value; }
         public void SetFilters(Foundation.NSArray arg_filters) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilters.Value, Native.Library, "setFilters:"u8), arg_filters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilters.Value, Native.Library, "setFilters:"u8), arg_filters.Handle);
         private static class Cache_ShouldSynchronizeWithClientsOfType { internal static nint Value; }
         public bool ShouldSynchronizeWithClientsOfType(Foundation.NSString arg_clientType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldSynchronizeWithClientsOfType.Value, Native.Library, "shouldSynchronizeWithClientsOfType:"u8), arg_clientType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldSynchronizeWithClientsOfType.Value, Native.Library, "shouldSynchronizeWithClientsOfType:"u8), arg_clientType.Handle);
         private static class Cache_SetShouldSynchronizeWithClientsOfType { internal static nint Value; }
         public void SetShouldSynchronizeWithClientsOfType(bool arg_flag, Foundation.NSString arg_clientType) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldSynchronizeWithClientsOfType.Value, Native.Library, "setShouldSynchronize:withClientsOfType:"u8), arg_flag, arg_clientType);
+            PommeFrameworksDispatch.msg_nint_nint_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldSynchronizeWithClientsOfType.Value, Native.Library, "setShouldSynchronize:withClientsOfType:"u8), arg_flag, arg_clientType.Handle);
         private static class Cache_SyncAlertToolPath { internal static nint Value; }
         public Foundation.NSString SyncAlertToolPath() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SyncAlertToolPath.Value, Native.Library, "syncAlertToolPath"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SyncAlertToolPath.Value, Native.Library, "syncAlertToolPath"u8)));
         private static class Cache_SetSyncAlertToolPath { internal static nint Value; }
         public void SetSyncAlertToolPath(Foundation.NSString arg_path) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSyncAlertToolPath.Value, Native.Library, "setSyncAlertToolPath:"u8), arg_path);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSyncAlertToolPath.Value, Native.Library, "setSyncAlertToolPath:"u8), arg_path.Handle);
         private static class Cache_SetSyncAlertHandlerSelector { internal static nint Value; }
         public void SetSyncAlertHandlerSelector(ObjCRuntime.ObjCObject arg_handler, ObjCRuntime.ObjCSelector arg_selector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSyncAlertHandlerSelector.Value, Native.Library, "setSyncAlertHandler:selector:"u8), arg_handler, arg_selector);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSyncAlertHandlerSelector.Value, Native.Library, "setSyncAlertHandler:selector:"u8), arg_handler.Handle, arg_selector.Handle);
     }
     public readonly partial struct ISyncFilteringProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -130,13 +130,13 @@ public static unsafe partial class SyncServices
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_IsEqual { internal static nint Value; }
         public bool IsEqual(ObjCRuntime.ObjCObject arg_anotherFilter) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_anotherFilter);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_anotherFilter.Handle);
         private static class Cache_SupportedEntityNames { internal static nint Value; }
         public Foundation.NSArray SupportedEntityNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedEntityNames.Value, Native.Library, "supportedEntityNames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SupportedEntityNames.Value, Native.Library, "supportedEntityNames"u8)));
         private static class Cache_ShouldApplyRecordWithRecordIdentifier { internal static nint Value; }
         public bool ShouldApplyRecordWithRecordIdentifier(Foundation.NSDictionary arg_record, Foundation.NSString arg_recordId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldApplyRecordWithRecordIdentifier.Value, Native.Library, "shouldApplyRecord:withRecordIdentifier:"u8), arg_record, arg_recordId);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldApplyRecordWithRecordIdentifier.Value, Native.Library, "shouldApplyRecord:withRecordIdentifier:"u8), arg_record.Handle, arg_recordId.Handle);
     }
     public readonly partial struct ISyncFilter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -147,10 +147,10 @@ public static unsafe partial class SyncServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FilterMatchingAllFilters { internal static nint Value; }
         public static SyncServices.ISyncFilteringProtocol FilterMatchingAllFilters(Foundation.NSArray arg_filters) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SyncServices.ISyncFilteringProtocol>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterMatchingAllFilters.Value, Native.Library, "filterMatchingAllFilters:"u8), arg_filters);
+            new SyncServices.ISyncFilteringProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterMatchingAllFilters.Value, Native.Library, "filterMatchingAllFilters:"u8), arg_filters.Handle));
         private static class Cache_FilterMatchingAtLeastOneFilter { internal static nint Value; }
         public static SyncServices.ISyncFilteringProtocol FilterMatchingAtLeastOneFilter(Foundation.NSArray arg_filters) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SyncServices.ISyncFilteringProtocol>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterMatchingAtLeastOneFilter.Value, Native.Library, "filterMatchingAtLeastOneFilter:"u8), arg_filters);
+            new SyncServices.ISyncFilteringProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterMatchingAtLeastOneFilter.Value, Native.Library, "filterMatchingAtLeastOneFilter:"u8), arg_filters.Handle));
     }
     public readonly partial struct ISyncManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -161,43 +161,43 @@ public static unsafe partial class SyncServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static SyncServices.ISyncManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new SyncServices.ISyncManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SyncDisabledReason { internal static nint Value; }
         public Foundation.NSError SyncDisabledReason() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SyncDisabledReason.Value, Native.Library, "syncDisabledReason"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SyncDisabledReason.Value, Native.Library, "syncDisabledReason"u8)));
         private static class Cache_ClientWithIdentifier { internal static nint Value; }
         public SyncServices.ISyncClient ClientWithIdentifier(Foundation.NSString arg_clientId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SyncServices.ISyncClient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientWithIdentifier.Value, Native.Library, "clientWithIdentifier:"u8), arg_clientId);
+            new SyncServices.ISyncClient(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClientWithIdentifier.Value, Native.Library, "clientWithIdentifier:"u8), arg_clientId.Handle));
         private static class Cache_RegisterClientWithIdentifierDescriptionFilePath { internal static nint Value; }
         public SyncServices.ISyncClient RegisterClientWithIdentifierDescriptionFilePath(Foundation.NSString arg_clientId, Foundation.NSString arg_descriptionFilePath) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, SyncServices.ISyncClient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterClientWithIdentifierDescriptionFilePath.Value, Native.Library, "registerClientWithIdentifier:descriptionFilePath:"u8), arg_clientId, arg_descriptionFilePath);
+            new SyncServices.ISyncClient(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisterClientWithIdentifierDescriptionFilePath.Value, Native.Library, "registerClientWithIdentifier:descriptionFilePath:"u8), arg_clientId.Handle, arg_descriptionFilePath.Handle));
         private static class Cache_UnregisterClient { internal static nint Value; }
         public void UnregisterClient(SyncServices.ISyncClient arg_client) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncClient, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnregisterClient.Value, Native.Library, "unregisterClient:"u8), arg_client);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnregisterClient.Value, Native.Library, "unregisterClient:"u8), arg_client.Handle);
         private static class Cache_RegisterSchemaWithBundlePath { internal static nint Value; }
         public bool RegisterSchemaWithBundlePath(Foundation.NSString arg_bundlePath) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterSchemaWithBundlePath.Value, Native.Library, "registerSchemaWithBundlePath:"u8), arg_bundlePath);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RegisterSchemaWithBundlePath.Value, Native.Library, "registerSchemaWithBundlePath:"u8), arg_bundlePath.Handle);
         private static class Cache_UnregisterSchemaWithName { internal static nint Value; }
         public void UnregisterSchemaWithName(Foundation.NSString arg_schemaName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnregisterSchemaWithName.Value, Native.Library, "unregisterSchemaWithName:"u8), arg_schemaName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnregisterSchemaWithName.Value, Native.Library, "unregisterSchemaWithName:"u8), arg_schemaName.Handle);
         private static class Cache_ClientWithIdentifierNeedsSyncing { internal static nint Value; }
         public void ClientWithIdentifierNeedsSyncing(Foundation.NSString arg_clientId, bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientWithIdentifierNeedsSyncing.Value, Native.Library, "clientWithIdentifier:needsSyncing:"u8), arg_clientId, arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_ClientWithIdentifierNeedsSyncing.Value, Native.Library, "clientWithIdentifier:needsSyncing:"u8), arg_clientId.Handle, arg_flag);
         private static class Cache_SnapshotOfRecordsInTruthWithEntityNamesUsingIdentifiersForClient { internal static nint Value; }
         public SyncServices.ISyncRecordSnapshot SnapshotOfRecordsInTruthWithEntityNamesUsingIdentifiersForClient(Foundation.NSArray arg_entityNames, SyncServices.ISyncClient arg_client) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SyncServices.ISyncClient, SyncServices.ISyncRecordSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SnapshotOfRecordsInTruthWithEntityNamesUsingIdentifiersForClient.Value, Native.Library, "snapshotOfRecordsInTruthWithEntityNames:usingIdentifiersForClient:"u8), arg_entityNames, arg_client);
+            new SyncServices.ISyncRecordSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SnapshotOfRecordsInTruthWithEntityNamesUsingIdentifiersForClient.Value, Native.Library, "snapshotOfRecordsInTruthWithEntityNames:usingIdentifiersForClient:"u8), arg_entityNames.Handle, arg_client.Handle));
         private static class Cache_AddRequestMode { internal static nint Value; }
         public void AddRequestMode(Foundation.NSString arg_mode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRequestMode.Value, Native.Library, "addRequestMode:"u8), arg_mode);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddRequestMode.Value, Native.Library, "addRequestMode:"u8), arg_mode.Handle);
         private static class Cache_RemoveRequestMode { internal static nint Value; }
         public void RemoveRequestMode(Foundation.NSString arg_mode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveRequestMode.Value, Native.Library, "removeRequestMode:"u8), arg_mode);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveRequestMode.Value, Native.Library, "removeRequestMode:"u8), arg_mode.Handle);
         private static class Cache_RequestModes { internal static nint Value; }
         public Foundation.NSArray RequestModes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestModes.Value, Native.Library, "requestModes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RequestModes.Value, Native.Library, "requestModes"u8)));
     }
     public readonly partial struct ISyncRecordSnapshot(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -208,22 +208,22 @@ public static unsafe partial class SyncServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RecordsWithIdentifiers { internal static nint Value; }
         public Foundation.NSDictionary RecordsWithIdentifiers(Foundation.NSArray arg_recordIds) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordsWithIdentifiers.Value, Native.Library, "recordsWithIdentifiers:"u8), arg_recordIds);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordsWithIdentifiers.Value, Native.Library, "recordsWithIdentifiers:"u8), arg_recordIds.Handle));
         private static class Cache_TargetIdentifiersForRelationshipNameWithSourceIdentifier { internal static nint Value; }
         public Foundation.NSArray TargetIdentifiersForRelationshipNameWithSourceIdentifier(Foundation.NSString arg_relationshipName, Foundation.NSString arg_sourceId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TargetIdentifiersForRelationshipNameWithSourceIdentifier.Value, Native.Library, "targetIdentifiersForRelationshipName:withSourceIdentifier:"u8), arg_relationshipName, arg_sourceId);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TargetIdentifiersForRelationshipNameWithSourceIdentifier.Value, Native.Library, "targetIdentifiersForRelationshipName:withSourceIdentifier:"u8), arg_relationshipName.Handle, arg_sourceId.Handle));
         private static class Cache_SourceIdentifiersForRelationshipNameWithTargetIdentifier { internal static nint Value; }
         public Foundation.NSArray SourceIdentifiersForRelationshipNameWithTargetIdentifier(Foundation.NSString arg_relationshipName, Foundation.NSString arg_sourceId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceIdentifiersForRelationshipNameWithTargetIdentifier.Value, Native.Library, "sourceIdentifiersForRelationshipName:withTargetIdentifier:"u8), arg_relationshipName, arg_sourceId);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceIdentifiersForRelationshipNameWithTargetIdentifier.Value, Native.Library, "sourceIdentifiersForRelationshipName:withTargetIdentifier:"u8), arg_relationshipName.Handle, arg_sourceId.Handle));
         private static class Cache_RecordsWithMatchingAttributes { internal static nint Value; }
         public Foundation.NSDictionary RecordsWithMatchingAttributes(Foundation.NSDictionary arg_attributes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordsWithMatchingAttributes.Value, Native.Library, "recordsWithMatchingAttributes:"u8), arg_attributes);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordsWithMatchingAttributes.Value, Native.Library, "recordsWithMatchingAttributes:"u8), arg_attributes.Handle));
         private static class Cache_RecordReferenceForRecordWithIdentifier { internal static nint Value; }
         public SyncServices.ISyncRecordReference RecordReferenceForRecordWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SyncServices.ISyncRecordReference>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordReferenceForRecordWithIdentifier.Value, Native.Library, "recordReferenceForRecordWithIdentifier:"u8), arg_identifier);
+            new SyncServices.ISyncRecordReference(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordReferenceForRecordWithIdentifier.Value, Native.Library, "recordReferenceForRecordWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_RecordIdentifierForReferenceIsModified { internal static nint Value; }
         public Foundation.NSString RecordIdentifierForReferenceIsModified(SyncServices.ISyncRecordReference arg_reference, bool* arg_pModified) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncRecordReference, bool*, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordIdentifierForReferenceIsModified.Value, Native.Library, "recordIdentifierForReference:isModified:"u8), arg_reference, arg_pModified);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordIdentifierForReferenceIsModified.Value, Native.Library, "recordIdentifierForReference:isModified:"u8), arg_reference.Handle, arg_pModified));
     }
     public readonly partial struct ISyncRecordReference(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -243,97 +243,97 @@ public static unsafe partial class SyncServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BeginSessionWithClientEntityNamesBeforeDate { internal static nint Value; }
         public static SyncServices.ISyncSession BeginSessionWithClientEntityNamesBeforeDate(SyncServices.ISyncClient arg_client, Foundation.NSArray arg_entityNames, Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncClient, Foundation.NSArray, Foundation.NSDate, SyncServices.ISyncSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionWithClientEntityNamesBeforeDate.Value, Native.Library, "beginSessionWithClient:entityNames:beforeDate:"u8), arg_client, arg_entityNames, arg_date);
+            new SyncServices.ISyncSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionWithClientEntityNamesBeforeDate.Value, Native.Library, "beginSessionWithClient:entityNames:beforeDate:"u8), arg_client.Handle, arg_entityNames.Handle, arg_date.Handle));
         private static class Cache_BeginSessionInBackgroundWithClientEntityNamesTargetSelector { internal static nint Value; }
         public static void BeginSessionInBackgroundWithClientEntityNamesTargetSelector(SyncServices.ISyncClient arg_client, Foundation.NSArray arg_entityNames, ObjCRuntime.ObjCObject arg_target, ObjCRuntime.ObjCSelector arg_selector) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncClient, Foundation.NSArray, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionInBackgroundWithClientEntityNamesTargetSelector.Value, Native.Library, "beginSessionInBackgroundWithClient:entityNames:target:selector:"u8), arg_client, arg_entityNames, arg_target, arg_selector);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionInBackgroundWithClientEntityNamesTargetSelector.Value, Native.Library, "beginSessionInBackgroundWithClient:entityNames:target:selector:"u8), arg_client.Handle, arg_entityNames.Handle, arg_target.Handle, arg_selector.Handle);
         private static class Cache_CancelPreviousBeginSessionWithClient { internal static nint Value; }
         public static void CancelPreviousBeginSessionWithClient(SyncServices.ISyncClient arg_client) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncClient, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CancelPreviousBeginSessionWithClient.Value, Native.Library, "cancelPreviousBeginSessionWithClient:"u8), arg_client);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CancelPreviousBeginSessionWithClient.Value, Native.Library, "cancelPreviousBeginSessionWithClient:"u8), arg_client.Handle);
         private static class Cache_BeginSessionWithClientEntityNamesBeforeDateLastAnchors { internal static nint Value; }
         public static SyncServices.ISyncSession BeginSessionWithClientEntityNamesBeforeDateLastAnchors(SyncServices.ISyncClient arg_client, Foundation.NSArray arg_entityNames, Foundation.NSDate arg_date, Foundation.NSDictionary arg_anchors) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncClient, Foundation.NSArray, Foundation.NSDate, Foundation.NSDictionary, SyncServices.ISyncSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionWithClientEntityNamesBeforeDateLastAnchors.Value, Native.Library, "beginSessionWithClient:entityNames:beforeDate:lastAnchors:"u8), arg_client, arg_entityNames, arg_date, arg_anchors);
+            new SyncServices.ISyncSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionWithClientEntityNamesBeforeDateLastAnchors.Value, Native.Library, "beginSessionWithClient:entityNames:beforeDate:lastAnchors:"u8), arg_client.Handle, arg_entityNames.Handle, arg_date.Handle, arg_anchors.Handle));
         private static class Cache_BeginSessionInBackgroundWithClientEntityNamesTargetSelectorLastAnchors { internal static nint Value; }
         public static void BeginSessionInBackgroundWithClientEntityNamesTargetSelectorLastAnchors(SyncServices.ISyncClient arg_client, Foundation.NSArray arg_entityNames, ObjCRuntime.ObjCObject arg_target, ObjCRuntime.ObjCSelector arg_selector, Foundation.NSDictionary arg_anchors) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncClient, Foundation.NSArray, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionInBackgroundWithClientEntityNamesTargetSelectorLastAnchors.Value, Native.Library, "beginSessionInBackgroundWithClient:entityNames:target:selector:lastAnchors:"u8), arg_client, arg_entityNames, arg_target, arg_selector, arg_anchors);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionInBackgroundWithClientEntityNamesTargetSelectorLastAnchors.Value, Native.Library, "beginSessionInBackgroundWithClient:entityNames:target:selector:lastAnchors:"u8), arg_client.Handle, arg_entityNames.Handle, arg_target.Handle, arg_selector.Handle, arg_anchors.Handle);
         private static class Cache_ClientDidResetEntityNames { internal static nint Value; }
         public void ClientDidResetEntityNames(Foundation.NSArray arg_entityNames) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientDidResetEntityNames.Value, Native.Library, "clientDidResetEntityNames:"u8), arg_entityNames);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientDidResetEntityNames.Value, Native.Library, "clientDidResetEntityNames:"u8), arg_entityNames.Handle);
         private static class Cache_ClientWantsToPushAllRecordsForEntityNames { internal static nint Value; }
         public void ClientWantsToPushAllRecordsForEntityNames(Foundation.NSArray arg_entityNames) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientWantsToPushAllRecordsForEntityNames.Value, Native.Library, "clientWantsToPushAllRecordsForEntityNames:"u8), arg_entityNames);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientWantsToPushAllRecordsForEntityNames.Value, Native.Library, "clientWantsToPushAllRecordsForEntityNames:"u8), arg_entityNames.Handle);
         private static class Cache_ShouldPushChangesForEntityName { internal static nint Value; }
         public bool ShouldPushChangesForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldPushChangesForEntityName.Value, Native.Library, "shouldPushChangesForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldPushChangesForEntityName.Value, Native.Library, "shouldPushChangesForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_ShouldPushAllRecordsForEntityName { internal static nint Value; }
         public bool ShouldPushAllRecordsForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldPushAllRecordsForEntityName.Value, Native.Library, "shouldPushAllRecordsForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldPushAllRecordsForEntityName.Value, Native.Library, "shouldPushAllRecordsForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_ShouldPullChangesForEntityName { internal static nint Value; }
         public bool ShouldPullChangesForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldPullChangesForEntityName.Value, Native.Library, "shouldPullChangesForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldPullChangesForEntityName.Value, Native.Library, "shouldPullChangesForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_ShouldReplaceAllRecordsOnClientForEntityName { internal static nint Value; }
         public bool ShouldReplaceAllRecordsOnClientForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldReplaceAllRecordsOnClientForEntityName.Value, Native.Library, "shouldReplaceAllRecordsOnClientForEntityName:"u8), arg_entityName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldReplaceAllRecordsOnClientForEntityName.Value, Native.Library, "shouldReplaceAllRecordsOnClientForEntityName:"u8), arg_entityName.Handle);
         private static class Cache_PushChange { internal static nint Value; }
         public void PushChange(SyncServices.ISyncChange arg_change) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncChange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushChange.Value, Native.Library, "pushChange:"u8), arg_change);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PushChange.Value, Native.Library, "pushChange:"u8), arg_change.Handle);
         private static class Cache_PushChangesFromRecordWithIdentifier { internal static nint Value; }
         public void PushChangesFromRecordWithIdentifier(Foundation.NSDictionary arg_record, Foundation.NSString arg_recordId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushChangesFromRecordWithIdentifier.Value, Native.Library, "pushChangesFromRecord:withIdentifier:"u8), arg_record, arg_recordId);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PushChangesFromRecordWithIdentifier.Value, Native.Library, "pushChangesFromRecord:withIdentifier:"u8), arg_record.Handle, arg_recordId.Handle);
         private static class Cache_DeleteRecordWithIdentifier { internal static nint Value; }
         public void DeleteRecordWithIdentifier(Foundation.NSString arg_recordId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteRecordWithIdentifier.Value, Native.Library, "deleteRecordWithIdentifier:"u8), arg_recordId);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteRecordWithIdentifier.Value, Native.Library, "deleteRecordWithIdentifier:"u8), arg_recordId.Handle);
         private static class Cache_ClientLostRecordWithIdentifierShouldReplaceOnNextSync { internal static nint Value; }
         public void ClientLostRecordWithIdentifierShouldReplaceOnNextSync(Foundation.NSString arg_recordId, bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientLostRecordWithIdentifierShouldReplaceOnNextSync.Value, Native.Library, "clientLostRecordWithIdentifier:shouldReplaceOnNextSync:"u8), arg_recordId, arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_ClientLostRecordWithIdentifierShouldReplaceOnNextSync.Value, Native.Library, "clientLostRecordWithIdentifier:shouldReplaceOnNextSync:"u8), arg_recordId.Handle, arg_flag);
         private static class Cache_ClientFinishedPushingChangesWithNextAnchors { internal static nint Value; }
         public void ClientFinishedPushingChangesWithNextAnchors(Foundation.NSDictionary arg_anchors) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientFinishedPushingChangesWithNextAnchors.Value, Native.Library, "clientFinishedPushingChangesWithNextAnchors:"u8), arg_anchors);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientFinishedPushingChangesWithNextAnchors.Value, Native.Library, "clientFinishedPushingChangesWithNextAnchors:"u8), arg_anchors.Handle);
         private static class Cache_PrepareToPullChangesForEntityNamesBeforeDate { internal static nint Value; }
         public bool PrepareToPullChangesForEntityNamesBeforeDate(Foundation.NSArray arg_entityNames, Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDate, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPullChangesForEntityNamesBeforeDate.Value, Native.Library, "prepareToPullChangesForEntityNames:beforeDate:"u8), arg_entityNames, arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPullChangesForEntityNamesBeforeDate.Value, Native.Library, "prepareToPullChangesForEntityNames:beforeDate:"u8), arg_entityNames.Handle, arg_date.Handle);
         private static class Cache_PrepareToPullChangesInBackgroundForEntityNamesTargetSelector { internal static nint Value; }
         public void PrepareToPullChangesInBackgroundForEntityNamesTargetSelector(Foundation.NSArray arg_entityNames, ObjCRuntime.ObjCObject arg_target, ObjCRuntime.ObjCSelector arg_selector) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPullChangesInBackgroundForEntityNamesTargetSelector.Value, Native.Library, "prepareToPullChangesInBackgroundForEntityNames:target:selector:"u8), arg_entityNames, arg_target, arg_selector);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPullChangesInBackgroundForEntityNamesTargetSelector.Value, Native.Library, "prepareToPullChangesInBackgroundForEntityNames:target:selector:"u8), arg_entityNames.Handle, arg_target.Handle, arg_selector.Handle);
         private static class Cache_ChangeEnumeratorForEntityNames { internal static nint Value; }
         public Foundation.NSEnumerator ChangeEnumeratorForEntityNames(Foundation.NSArray arg_entityNames) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSEnumerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangeEnumeratorForEntityNames.Value, Native.Library, "changeEnumeratorForEntityNames:"u8), arg_entityNames);
+            new Foundation.NSEnumerator(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChangeEnumeratorForEntityNames.Value, Native.Library, "changeEnumeratorForEntityNames:"u8), arg_entityNames.Handle));
         private static class Cache_ClientAcceptedChangesForRecordWithIdentifierFormattedRecordNewRecordIdentifier { internal static nint Value; }
         public void ClientAcceptedChangesForRecordWithIdentifierFormattedRecordNewRecordIdentifier(Foundation.NSString arg_recordId, Foundation.NSDictionary arg_formattedRecord, Foundation.NSString arg2) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientAcceptedChangesForRecordWithIdentifierFormattedRecordNewRecordIdentifier.Value, Native.Library, "clientAcceptedChangesForRecordWithIdentifier:formattedRecord:newRecordIdentifier:"u8), arg_recordId, arg_formattedRecord, arg2);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientAcceptedChangesForRecordWithIdentifierFormattedRecordNewRecordIdentifier.Value, Native.Library, "clientAcceptedChangesForRecordWithIdentifier:formattedRecord:newRecordIdentifier:"u8), arg_recordId.Handle, arg_formattedRecord.Handle, arg2.Handle);
         private static class Cache_ClientRefusedChangesForRecordWithIdentifier { internal static nint Value; }
         public void ClientRefusedChangesForRecordWithIdentifier(Foundation.NSString arg_recordId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientRefusedChangesForRecordWithIdentifier.Value, Native.Library, "clientRefusedChangesForRecordWithIdentifier:"u8), arg_recordId);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientRefusedChangesForRecordWithIdentifier.Value, Native.Library, "clientRefusedChangesForRecordWithIdentifier:"u8), arg_recordId.Handle);
         private static class Cache_ClientCommittedAcceptedChanges { internal static nint Value; }
         public void ClientCommittedAcceptedChanges() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientCommittedAcceptedChanges.Value, Native.Library, "clientCommittedAcceptedChanges"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientCommittedAcceptedChanges.Value, Native.Library, "clientCommittedAcceptedChanges"u8));
         private static class Cache_ClientCommittedAcceptedChangesWithNextAnchors { internal static nint Value; }
         public void ClientCommittedAcceptedChangesWithNextAnchors(Foundation.NSDictionary arg_anchors) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientCommittedAcceptedChangesWithNextAnchors.Value, Native.Library, "clientCommittedAcceptedChangesWithNextAnchors:"u8), arg_anchors);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientCommittedAcceptedChangesWithNextAnchors.Value, Native.Library, "clientCommittedAcceptedChangesWithNextAnchors:"u8), arg_anchors.Handle);
         private static class Cache_ClientChangedRecordIdentifiers { internal static nint Value; }
         public void ClientChangedRecordIdentifiers(Foundation.NSDictionary arg_oldToNew) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientChangedRecordIdentifiers.Value, Native.Library, "clientChangedRecordIdentifiers:"u8), arg_oldToNew);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClientChangedRecordIdentifiers.Value, Native.Library, "clientChangedRecordIdentifiers:"u8), arg_oldToNew.Handle);
         private static class Cache_IsCancelled { internal static nint Value; }
         public bool IsCancelled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCancelled.Value, Native.Library, "isCancelled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCancelled.Value, Native.Library, "isCancelled"u8));
         private static class Cache_CancelSyncing { internal static nint Value; }
         public void CancelSyncing() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelSyncing.Value, Native.Library, "cancelSyncing"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelSyncing.Value, Native.Library, "cancelSyncing"u8));
         private static class Cache_FinishSyncing { internal static nint Value; }
         public void FinishSyncing() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncing.Value, Native.Library, "finishSyncing"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncing.Value, Native.Library, "finishSyncing"u8));
         private static class Cache_ClientInfoForRecordWithIdentifier { internal static nint Value; }
         public ObjCRuntime.ObjCObject ClientInfoForRecordWithIdentifier(Foundation.NSString arg_recordId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientInfoForRecordWithIdentifier.Value, Native.Library, "clientInfoForRecordWithIdentifier:"u8), arg_recordId);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClientInfoForRecordWithIdentifier.Value, Native.Library, "clientInfoForRecordWithIdentifier:"u8), arg_recordId.Handle));
         private static class Cache_SetClientInfoForRecordWithIdentifier { internal static nint Value; }
         public void SetClientInfoForRecordWithIdentifier(Foundation.NSCodingProtocol arg_clientInfo, Foundation.NSString arg_recordId) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCodingProtocol, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetClientInfoForRecordWithIdentifier.Value, Native.Library, "setClientInfo:forRecordWithIdentifier:"u8), arg_clientInfo, arg_recordId);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetClientInfoForRecordWithIdentifier.Value, Native.Library, "setClientInfo:forRecordWithIdentifier:"u8), arg_clientInfo.Handle, arg_recordId.Handle);
         private static class Cache_SnapshotOfRecordsInTruth { internal static nint Value; }
         public SyncServices.ISyncRecordSnapshot SnapshotOfRecordsInTruth() =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncRecordSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SnapshotOfRecordsInTruth.Value, Native.Library, "snapshotOfRecordsInTruth"u8));
+            new SyncServices.ISyncRecordSnapshot(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SnapshotOfRecordsInTruth.Value, Native.Library, "snapshotOfRecordsInTruth"u8)));
         private static class Cache_Ping { internal static nint Value; }
         public void Ping() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ping.Value, Native.Library, "ping"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Ping.Value, Native.Library, "ping"u8));
     }
     public readonly partial struct ISyncSessionDriver(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -344,40 +344,40 @@ public static unsafe partial class SyncServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SessionDriverWithDataSource { internal static nint Value; }
         public static SyncServices.ISyncSessionDriver SessionDriverWithDataSource(SyncServices.ISyncSessionDriverDataSourceProtocol arg_dataSource) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriverDataSourceProtocol, SyncServices.ISyncSessionDriver>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWithDataSource.Value, Native.Library, "sessionDriverWithDataSource:"u8), arg_dataSource);
+            new SyncServices.ISyncSessionDriver(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWithDataSource.Value, Native.Library, "sessionDriverWithDataSource:"u8), arg_dataSource.Handle));
         private static class Cache_Sync { internal static nint Value; }
         public bool Sync() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sync.Value, Native.Library, "sync"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Sync.Value, Native.Library, "sync"u8));
         private static class Cache_StartAsynchronousSync { internal static nint Value; }
         public bool StartAsynchronousSync(Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAsynchronousSync.Value, Native.Library, "startAsynchronousSync:"u8), arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartAsynchronousSync.Value, Native.Library, "startAsynchronousSync:"u8), arg_outError);
         private static class Cache_LastError { internal static nint Value; }
         public Foundation.NSError LastError() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastError.Value, Native.Library, "lastError"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastError.Value, Native.Library, "lastError"u8)));
         private static class Cache_DataSource { internal static nint Value; }
         public SyncServices.ISyncSessionDriverDataSourceProtocol DataSource() =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriverDataSourceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataSource.Value, Native.Library, "dataSource"u8));
+            new SyncServices.ISyncSessionDriverDataSourceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DataSource.Value, Native.Library, "dataSource"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetHandlesSyncAlerts { internal static nint Value; }
         public void SetHandlesSyncAlerts(bool arg_yesOrNo) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHandlesSyncAlerts.Value, Native.Library, "setHandlesSyncAlerts:"u8), arg_yesOrNo);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHandlesSyncAlerts.Value, Native.Library, "setHandlesSyncAlerts:"u8), arg_yesOrNo);
         private static class Cache_HandlesSyncAlerts { internal static nint Value; }
         public bool HandlesSyncAlerts() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlesSyncAlerts.Value, Native.Library, "handlesSyncAlerts"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HandlesSyncAlerts.Value, Native.Library, "handlesSyncAlerts"u8));
         private static class Cache_Client { internal static nint Value; }
         public SyncServices.ISyncClient Client() =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncClient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Client.Value, Native.Library, "client"u8));
+            new SyncServices.ISyncClient(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Client.Value, Native.Library, "client"u8)));
         private static class Cache_Session { internal static nint Value; }
         public SyncServices.ISyncSession Session() =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Session.Value, Native.Library, "session"u8));
+            new SyncServices.ISyncSession(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Session.Value, Native.Library, "session"u8)));
         private static class Cache_FinishSyncing { internal static nint Value; }
         public void FinishSyncing() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncing.Value, Native.Library, "finishSyncing"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncing.Value, Native.Library, "finishSyncing"u8));
     }
     public readonly partial struct ISyncSessionDriverDataSourceProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -387,70 +387,70 @@ public static unsafe partial class SyncServices
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ISyncSessionDriverDataSource"u8);
         private static class Cache_ClientIdentifier { internal static nint Value; }
         public Foundation.NSString ClientIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientIdentifier.Value, Native.Library, "clientIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClientIdentifier.Value, Native.Library, "clientIdentifier"u8)));
         private static class Cache_ClientDescriptionURL { internal static nint Value; }
         public Foundation.NSURL ClientDescriptionURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientDescriptionURL.Value, Native.Library, "clientDescriptionURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClientDescriptionURL.Value, Native.Library, "clientDescriptionURL"u8)));
         private static class Cache_SchemaBundleURLs { internal static nint Value; }
         public Foundation.NSArray SchemaBundleURLs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SchemaBundleURLs.Value, Native.Library, "schemaBundleURLs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SchemaBundleURLs.Value, Native.Library, "schemaBundleURLs"u8)));
         private static class Cache_PreferredSyncModeForEntityName { internal static nint Value; }
         public SyncServices.ISyncSessionDriverMode PreferredSyncModeForEntityName(Foundation.NSString arg_entity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SyncServices.ISyncSessionDriverMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredSyncModeForEntityName.Value, Native.Library, "preferredSyncModeForEntityName:"u8), arg_entity);
+            (SyncServices.ISyncSessionDriverMode)PommeFrameworksDispatch.msg_nint_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PreferredSyncModeForEntityName.Value, Native.Library, "preferredSyncModeForEntityName:"u8), arg_entity.Handle);
         private static class Cache_RecordsForEntityNameMoreComingError { internal static nint Value; }
         public Foundation.NSDictionary RecordsForEntityNameMoreComingError(Foundation.NSString arg_entity, bool* arg_moreComing, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool*, Foundation.NSError*, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordsForEntityNameMoreComingError.Value, Native.Library, "recordsForEntityName:moreComing:error:"u8), arg_entity, arg_moreComing, arg_outError);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordsForEntityNameMoreComingError.Value, Native.Library, "recordsForEntityName:moreComing:error:"u8), arg_entity.Handle, arg_moreComing, arg_outError));
         private static class Cache_ApplyChangeForEntityNameRemappedRecordIdentifierFormattedRecordError { internal static nint Value; }
         public SyncServices.ISyncSessionDriverChangeResult ApplyChangeForEntityNameRemappedRecordIdentifierFormattedRecordError(SyncServices.ISyncChange arg_change, Foundation.NSString arg_entityName, Foundation.NSString* arg_outRecordIdentifier, Foundation.NSDictionary* arg_outRecord, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncChange, Foundation.NSString, Foundation.NSString*, Foundation.NSDictionary*, Foundation.NSError*, SyncServices.ISyncSessionDriverChangeResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyChangeForEntityNameRemappedRecordIdentifierFormattedRecordError.Value, Native.Library, "applyChange:forEntityName:remappedRecordIdentifier:formattedRecord:error:"u8), arg_change, arg_entityName, arg_outRecordIdentifier, arg_outRecord, arg_outError);
+            (SyncServices.ISyncSessionDriverChangeResult)PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_ptr_uint(Handle, ObjCRuntime.Selector(ref Cache_ApplyChangeForEntityNameRemappedRecordIdentifierFormattedRecordError.Value, Native.Library, "applyChange:forEntityName:remappedRecordIdentifier:formattedRecord:error:"u8), arg_change.Handle, arg_entityName.Handle, arg_outRecordIdentifier, arg_outRecord, arg_outError);
         private static class Cache_DeleteAllRecordsForEntityNameError { internal static nint Value; }
         public bool DeleteAllRecordsForEntityNameError(Foundation.NSString arg_entityName, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteAllRecordsForEntityNameError.Value, Native.Library, "deleteAllRecordsForEntityName:error:"u8), arg_entityName, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_DeleteAllRecordsForEntityNameError.Value, Native.Library, "deleteAllRecordsForEntityName:error:"u8), arg_entityName.Handle, arg_outError);
         private static class Cache_EntityNamesToSync { internal static nint Value; }
         public bool CanInvoke_EntityNamesToSync() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EntityNamesToSync.Value, Native.Library, "entityNamesToSync"u8)));
         public Foundation.NSArray EntityNamesToSync() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityNamesToSync.Value, Native.Library, "entityNamesToSync"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EntityNamesToSync.Value, Native.Library, "entityNamesToSync"u8)));
         private static class Cache_EntityNamesToPull { internal static nint Value; }
         public bool CanInvoke_EntityNamesToPull() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EntityNamesToPull.Value, Native.Library, "entityNamesToPull"u8)));
         public Foundation.NSArray EntityNamesToPull() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityNamesToPull.Value, Native.Library, "entityNamesToPull"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EntityNamesToPull.Value, Native.Library, "entityNamesToPull"u8)));
         private static class Cache_SessionBeginTimeout { internal static nint Value; }
         public bool CanInvoke_SessionBeginTimeout() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionBeginTimeout.Value, Native.Library, "sessionBeginTimeout"u8)));
         public double SessionBeginTimeout() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionBeginTimeout.Value, Native.Library, "sessionBeginTimeout"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SessionBeginTimeout.Value, Native.Library, "sessionBeginTimeout"u8));
         private static class Cache_SessionPullChangesTimeout { internal static nint Value; }
         public bool CanInvoke_SessionPullChangesTimeout() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionPullChangesTimeout.Value, Native.Library, "sessionPullChangesTimeout"u8)));
         public double SessionPullChangesTimeout() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPullChangesTimeout.Value, Native.Library, "sessionPullChangesTimeout"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SessionPullChangesTimeout.Value, Native.Library, "sessionPullChangesTimeout"u8));
         private static class Cache_LastAnchorForEntityName { internal static nint Value; }
         public bool CanInvoke_LastAnchorForEntityName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LastAnchorForEntityName.Value, Native.Library, "lastAnchorForEntityName:"u8)));
         public Foundation.NSString LastAnchorForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastAnchorForEntityName.Value, Native.Library, "lastAnchorForEntityName:"u8), arg_entityName);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastAnchorForEntityName.Value, Native.Library, "lastAnchorForEntityName:"u8), arg_entityName.Handle));
         private static class Cache_NextAnchorForEntityName { internal static nint Value; }
         public bool CanInvoke_NextAnchorForEntityName() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_NextAnchorForEntityName.Value, Native.Library, "nextAnchorForEntityName:"u8)));
         public Foundation.NSString NextAnchorForEntityName(Foundation.NSString arg_entityName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextAnchorForEntityName.Value, Native.Library, "nextAnchorForEntityName:"u8), arg_entityName);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextAnchorForEntityName.Value, Native.Library, "nextAnchorForEntityName:"u8), arg_entityName.Handle));
         private static class Cache_ChangedRecordsForEntityNameMoreComingError { internal static nint Value; }
         public bool CanInvoke_ChangedRecordsForEntityNameMoreComingError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ChangedRecordsForEntityNameMoreComingError.Value, Native.Library, "changedRecordsForEntityName:moreComing:error:"u8)));
         public Foundation.NSDictionary ChangedRecordsForEntityNameMoreComingError(Foundation.NSString arg_entity, bool* arg_moreComing, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool*, Foundation.NSError*, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangedRecordsForEntityNameMoreComingError.Value, Native.Library, "changedRecordsForEntityName:moreComing:error:"u8), arg_entity, arg_moreComing, arg_outError);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ChangedRecordsForEntityNameMoreComingError.Value, Native.Library, "changedRecordsForEntityName:moreComing:error:"u8), arg_entity.Handle, arg_moreComing, arg_outError));
         private static class Cache_ChangesForEntityNameMoreComingError { internal static nint Value; }
         public bool CanInvoke_ChangesForEntityNameMoreComingError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ChangesForEntityNameMoreComingError.Value, Native.Library, "changesForEntityName:moreComing:error:"u8)));
         public Foundation.NSArray ChangesForEntityNameMoreComingError(Foundation.NSString arg_entity, bool* arg_moreComing, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool*, Foundation.NSError*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangesForEntityNameMoreComingError.Value, Native.Library, "changesForEntityName:moreComing:error:"u8), arg_entity, arg_moreComing, arg_outError);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ChangesForEntityNameMoreComingError.Value, Native.Library, "changesForEntityName:moreComing:error:"u8), arg_entity.Handle, arg_moreComing, arg_outError));
         private static class Cache_IdentifiersForRecordsToDeleteForEntityNameMoreComingError { internal static nint Value; }
         public bool CanInvoke_IdentifiersForRecordsToDeleteForEntityNameMoreComingError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IdentifiersForRecordsToDeleteForEntityNameMoreComingError.Value, Native.Library, "identifiersForRecordsToDeleteForEntityName:moreComing:error:"u8)));
         public Foundation.NSArray IdentifiersForRecordsToDeleteForEntityNameMoreComingError(Foundation.NSString arg_entityName, bool* arg_moreComing, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool*, Foundation.NSError*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentifiersForRecordsToDeleteForEntityNameMoreComingError.Value, Native.Library, "identifiersForRecordsToDeleteForEntityName:moreComing:error:"u8), arg_entityName, arg_moreComing, arg_outError);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentifiersForRecordsToDeleteForEntityNameMoreComingError.Value, Native.Library, "identifiersForRecordsToDeleteForEntityName:moreComing:error:"u8), arg_entityName.Handle, arg_moreComing, arg_outError));
     }
     public readonly partial struct NSPersistentStoreCoordinatorSyncingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -463,72 +463,72 @@ public static unsafe partial class SyncServices
         public bool CanInvoke_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator:"u8)));
         public Foundation.NSArray ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator(CoreData.NSPersistentStoreCoordinator arg_coordinator) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator:"u8), arg_coordinator);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator:"u8), arg_coordinator.Handle));
         private static class Cache_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator { internal static nint Value; }
         public bool CanInvoke_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator:"u8)));
         public Foundation.NSArray ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator(CoreData.NSPersistentStoreCoordinator arg_coordinator) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator:"u8), arg_coordinator);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator:"u8), arg_coordinator.Handle));
         private static class Cache_PersistentStoreCoordinatorShouldStartSyncing { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorShouldStartSyncing() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorShouldStartSyncing.Value, Native.Library, "persistentStoreCoordinatorShouldStartSyncing:"u8)));
         public bool PersistentStoreCoordinatorShouldStartSyncing(CoreData.NSPersistentStoreCoordinator arg_coordinator) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorShouldStartSyncing.Value, Native.Library, "persistentStoreCoordinatorShouldStartSyncing:"u8), arg_coordinator);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorShouldStartSyncing.Value, Native.Library, "persistentStoreCoordinatorShouldStartSyncing:"u8), arg_coordinator.Handle);
         private static class Cache_PersistentStoreCoordinatorWillPushChangesInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorWillPushChangesInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushChangesInSyncSession:"u8)));
         public void PersistentStoreCoordinatorWillPushChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushChangesInSyncSession:"u8), arg_coordinator, arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushChangesInSyncSession:"u8), arg_coordinator.Handle, arg_session.Handle);
         private static class Cache_PersistentStoreCoordinatorDidPushChangesInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorDidPushChangesInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPushChangesInSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidPushChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPushChangesInSyncSession:"u8), arg_coordinator, arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPushChangesInSyncSession:"u8), arg_coordinator.Handle, arg_session.Handle);
         private static class Cache_PersistentStoreCoordinatorWillPullChangesInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorWillPullChangesInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPullChangesInSyncSession:"u8)));
         public void PersistentStoreCoordinatorWillPullChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPullChangesInSyncSession:"u8), arg_coordinator, arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPullChangesInSyncSession:"u8), arg_coordinator.Handle, arg_session.Handle);
         private static class Cache_PersistentStoreCoordinatorDidPullChangesInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorDidPullChangesInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPullChangesInSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidPullChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPullChangesInSyncSession:"u8), arg_coordinator, arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPullChangesInSyncSession:"u8), arg_coordinator.Handle, arg_session.Handle);
         private static class Cache_PersistentStoreCoordinatorDidFinishSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorDidFinishSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidFinishSyncSession.Value, Native.Library, "persistentStoreCoordinator:didFinishSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidFinishSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidFinishSyncSession.Value, Native.Library, "persistentStoreCoordinator:didFinishSyncSession:"u8), arg_coordinator, arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidFinishSyncSession.Value, Native.Library, "persistentStoreCoordinator:didFinishSyncSession:"u8), arg_coordinator.Handle, arg_session.Handle);
         private static class Cache_PersistentStoreCoordinatorDidCancelSyncSessionError { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorDidCancelSyncSessionError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCancelSyncSessionError.Value, Native.Library, "persistentStoreCoordinator:didCancelSyncSession:error:"u8)));
         public void PersistentStoreCoordinatorDidCancelSyncSessionError(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCancelSyncSessionError.Value, Native.Library, "persistentStoreCoordinator:didCancelSyncSession:error:"u8), arg_coordinator, arg_session, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCancelSyncSessionError.Value, Native.Library, "persistentStoreCoordinator:didCancelSyncSession:error:"u8), arg_coordinator.Handle, arg_session.Handle, arg_error.Handle);
         private static class Cache_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushRecord:forManagedObject:inSyncSession:"u8)));
         public Foundation.NSDictionary PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, Foundation.NSDictionary arg_record, CoreData.NSManagedObject arg_managedObject, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSDictionary, CoreData.NSManagedObject, SyncServices.ISyncSession, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushRecord:forManagedObject:inSyncSession:"u8), arg_coordinator, arg_record, arg_managedObject, arg_session);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushRecord:forManagedObject:inSyncSession:"u8), arg_coordinator.Handle, arg_record.Handle, arg_managedObject.Handle, arg_session.Handle));
         private static class Cache_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willDeleteRecordWithIdentifier:inSyncSession:"u8)));
         public bool PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, Foundation.NSString arg_identifier, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSString, SyncServices.ISyncSession, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willDeleteRecordWithIdentifier:inSyncSession:"u8), arg_coordinator, arg_identifier, arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willDeleteRecordWithIdentifier:inSyncSession:"u8), arg_coordinator.Handle, arg_identifier.Handle, arg_session.Handle);
         private static class Cache_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willApplyChange:toManagedObject:inSyncSession:"u8)));
         public SyncServices.ISyncChange PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncChange arg_change, CoreData.NSManagedObject arg_managedObject, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncChange, CoreData.NSManagedObject, SyncServices.ISyncSession, SyncServices.ISyncChange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willApplyChange:toManagedObject:inSyncSession:"u8), arg_coordinator, arg_change, arg_managedObject, arg_session);
+            new SyncServices.ISyncChange(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willApplyChange:toManagedObject:inSyncSession:"u8), arg_coordinator.Handle, arg_change.Handle, arg_managedObject.Handle, arg_session.Handle));
         private static class Cache_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didApplyChange:toManagedObject:inSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncChange arg_change, CoreData.NSManagedObject arg_managedObject, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncChange, CoreData.NSManagedObject, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didApplyChange:toManagedObject:inSyncSession:"u8), arg_coordinator, arg_change, arg_managedObject, arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didApplyChange:toManagedObject:inSyncSession:"u8), arg_coordinator.Handle, arg_change.Handle, arg_managedObject.Handle, arg_session.Handle);
         private static class Cache_PersistentStoreCoordinatorDidCommitChangesInSyncSession { internal static nint Value; }
         public bool CanInvoke_PersistentStoreCoordinatorDidCommitChangesInSyncSession() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCommitChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didCommitChanges:inSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidCommitChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, Foundation.NSDictionary arg_changes, SyncServices.ISyncSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSDictionary, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCommitChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didCommitChanges:inSyncSession:"u8), arg_coordinator, arg_changes, arg_session);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCommitChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didCommitChanges:inSyncSession:"u8), arg_coordinator.Handle, arg_changes.Handle, arg_session.Handle);
     }
     public enum __ISyncChangeType : uint
     {
@@ -577,40 +577,40 @@ public static unsafe partial class SyncServices
         public ObjCRuntime.NSObject Receiver => new(Handle);
         private static class Cache_SessionDriverDidRegisterClientAndReturnError { internal static nint Value; }
         public bool SessionDriverDidRegisterClientAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidRegisterClientAndReturnError.Value, Native.Library, "sessionDriver:didRegisterClientAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidRegisterClientAndReturnError.Value, Native.Library, "sessionDriver:didRegisterClientAndReturnError:"u8), arg_sender.Handle, arg_outError);
         private static class Cache_SessionDriverWillNegotiateAndReturnError { internal static nint Value; }
         public bool SessionDriverWillNegotiateAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillNegotiateAndReturnError.Value, Native.Library, "sessionDriver:willNegotiateAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillNegotiateAndReturnError.Value, Native.Library, "sessionDriver:willNegotiateAndReturnError:"u8), arg_sender.Handle, arg_outError);
         private static class Cache_SessionDriverDidNegotiateAndReturnError { internal static nint Value; }
         public bool SessionDriverDidNegotiateAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidNegotiateAndReturnError.Value, Native.Library, "sessionDriver:didNegotiateAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidNegotiateAndReturnError.Value, Native.Library, "sessionDriver:didNegotiateAndReturnError:"u8), arg_sender.Handle, arg_outError);
         private static class Cache_SessionDriverWillPushAndReturnError { internal static nint Value; }
         public bool SessionDriverWillPushAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillPushAndReturnError.Value, Native.Library, "sessionDriver:willPushAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillPushAndReturnError.Value, Native.Library, "sessionDriver:willPushAndReturnError:"u8), arg_sender.Handle, arg_outError);
         private static class Cache_SessionDriverDidPushAndReturnError { internal static nint Value; }
         public bool SessionDriverDidPushAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidPushAndReturnError.Value, Native.Library, "sessionDriver:didPushAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidPushAndReturnError.Value, Native.Library, "sessionDriver:didPushAndReturnError:"u8), arg_sender.Handle, arg_outError);
         private static class Cache_SessionDriverWillPullAndReturnError { internal static nint Value; }
         public bool SessionDriverWillPullAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillPullAndReturnError.Value, Native.Library, "sessionDriver:willPullAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillPullAndReturnError.Value, Native.Library, "sessionDriver:willPullAndReturnError:"u8), arg_sender.Handle, arg_outError);
         private static class Cache_SessionDriverDidPullAndReturnError { internal static nint Value; }
         public bool SessionDriverDidPullAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidPullAndReturnError.Value, Native.Library, "sessionDriver:didPullAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidPullAndReturnError.Value, Native.Library, "sessionDriver:didPullAndReturnError:"u8), arg_sender.Handle, arg_outError);
         private static class Cache_SessionDriverWillFinishSessionAndReturnError { internal static nint Value; }
         public bool SessionDriverWillFinishSessionAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillFinishSessionAndReturnError.Value, Native.Library, "sessionDriver:willFinishSessionAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillFinishSessionAndReturnError.Value, Native.Library, "sessionDriver:willFinishSessionAndReturnError:"u8), arg_sender.Handle, arg_outError);
         private static class Cache_SessionDriverDidFinishSession { internal static nint Value; }
         public void SessionDriverDidFinishSession(SyncServices.ISyncSessionDriver arg_sender) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidFinishSession.Value, Native.Library, "sessionDriverDidFinishSession:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidFinishSession.Value, Native.Library, "sessionDriverDidFinishSession:"u8), arg_sender.Handle);
         private static class Cache_SessionDriverWillCancelSession { internal static nint Value; }
         public void SessionDriverWillCancelSession(SyncServices.ISyncSessionDriver arg_sender) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillCancelSession.Value, Native.Library, "sessionDriverWillCancelSession:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWillCancelSession.Value, Native.Library, "sessionDriverWillCancelSession:"u8), arg_sender.Handle);
         private static class Cache_SessionDriverDidCancelSession { internal static nint Value; }
         public void SessionDriverDidCancelSession(SyncServices.ISyncSessionDriver arg_sender) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidCancelSession.Value, Native.Library, "sessionDriverDidCancelSession:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidCancelSession.Value, Native.Library, "sessionDriverDidCancelSession:"u8), arg_sender.Handle);
         private static class Cache_SessionDriverDidReceiveSyncAlertAndReturnError { internal static nint Value; }
         public bool SessionDriverDidReceiveSyncAlertAndReturnError(SyncServices.ISyncSessionDriver arg_sender, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncSessionDriver, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidReceiveSyncAlertAndReturnError.Value, Native.Library, "sessionDriver:didReceiveSyncAlertAndReturnError:"u8), arg_sender, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SessionDriverDidReceiveSyncAlertAndReturnError.Value, Native.Library, "sessionDriver:didReceiveSyncAlertAndReturnError:"u8), arg_sender.Handle, arg_outError);
     }
     public static NSPersistentStoreCoordinatorCategory AsSyncServices(this CoreData.NSPersistentStoreCoordinator value) => new(value.Handle);
     public readonly partial struct NSPersistentStoreCoordinatorCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -621,10 +621,10 @@ public static unsafe partial class SyncServices
         public CoreData.NSPersistentStoreCoordinator Receiver => new(Handle);
         private static class Cache_SyncWithClientInBackgroundHandlerError { internal static nint Value; }
         public bool SyncWithClientInBackgroundHandlerError(SyncServices.ISyncClient arg_client, bool arg_flag, SyncServices.NSPersistentStoreCoordinatorSyncingProtocol arg_syncHandler, Foundation.NSError* arg_rError) =>
-            ((delegate* unmanaged<nint, nint, SyncServices.ISyncClient, bool, SyncServices.NSPersistentStoreCoordinatorSyncingProtocol, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SyncWithClientInBackgroundHandlerError.Value, Native.Library, "syncWithClient:inBackground:handler:error:"u8), arg_client, arg_flag, arg_syncHandler, arg_rError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SyncWithClientInBackgroundHandlerError.Value, Native.Library, "syncWithClient:inBackground:handler:error:"u8), arg_client.Handle, arg_flag, arg_syncHandler.Handle, arg_rError);
         private static class Cache_SetStoresFastSyncDetailsAtURLForPersistentStore { internal static nint Value; }
         public void SetStoresFastSyncDetailsAtURLForPersistentStore(Foundation.NSURL arg_url, CoreData.NSPersistentStore arg_store) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, CoreData.NSPersistentStore, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStoresFastSyncDetailsAtURLForPersistentStore.Value, Native.Library, "setStoresFastSyncDetailsAtURL:forPersistentStore:"u8), arg_url, arg_store);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStoresFastSyncDetailsAtURLForPersistentStore.Value, Native.Library, "setStoresFastSyncDetailsAtURL:forPersistentStore:"u8), arg_url.Handle, arg_store.Handle);
     }
     public const uint ISyncSessionClientAlreadySyncingError = unchecked((uint)100);
     public const uint ISyncSessionUserCanceledSessionError = unchecked((uint)101);

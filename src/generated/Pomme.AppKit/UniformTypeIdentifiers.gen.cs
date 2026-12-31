@@ -17,79 +17,79 @@ public static unsafe partial class UniformTypeIdentifiers
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TypeWithIdentifier { internal static nint Value; }
         public static UTType TypeWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithIdentifier.Value, Native.Library, "typeWithIdentifier:"u8), arg_identifier);
+            new UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithIdentifier.Value, Native.Library, "typeWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_TypeWithFilenameExtension { internal static nint Value; }
         public static UTType TypeWithFilenameExtension(Foundation.NSString arg_filenameExtension) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithFilenameExtension.Value, Native.Library, "typeWithFilenameExtension:"u8), arg_filenameExtension);
+            new UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithFilenameExtension.Value, Native.Library, "typeWithFilenameExtension:"u8), arg_filenameExtension.Handle));
         private static class Cache_TypeWithFilenameExtensionConformingToType { internal static nint Value; }
         public static UTType TypeWithFilenameExtensionConformingToType(Foundation.NSString arg_filenameExtension, UniformTypeIdentifiers.UTType arg_supertype) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UniformTypeIdentifiers.UTType, UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithFilenameExtensionConformingToType.Value, Native.Library, "typeWithFilenameExtension:conformingToType:"u8), arg_filenameExtension, arg_supertype);
+            new UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithFilenameExtensionConformingToType.Value, Native.Library, "typeWithFilenameExtension:conformingToType:"u8), arg_filenameExtension.Handle, arg_supertype.Handle));
         private static class Cache_TypeWithMIMEType { internal static nint Value; }
         public static UTType TypeWithMIMEType(Foundation.NSString arg_mimeType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithMIMEType.Value, Native.Library, "typeWithMIMEType:"u8), arg_mimeType);
+            new UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithMIMEType.Value, Native.Library, "typeWithMIMEType:"u8), arg_mimeType.Handle));
         private static class Cache_TypeWithMIMETypeConformingToType { internal static nint Value; }
         public static UTType TypeWithMIMETypeConformingToType(Foundation.NSString arg_mimeType, UniformTypeIdentifiers.UTType arg_supertype) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UniformTypeIdentifiers.UTType, UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithMIMETypeConformingToType.Value, Native.Library, "typeWithMIMEType:conformingToType:"u8), arg_mimeType, arg_supertype);
+            new UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithMIMETypeConformingToType.Value, Native.Library, "typeWithMIMEType:conformingToType:"u8), arg_mimeType.Handle, arg_supertype.Handle));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_PreferredFilenameExtension { internal static nint Value; }
         public Foundation.NSString PreferredFilenameExtension() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredFilenameExtension.Value, Native.Library, "preferredFilenameExtension"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredFilenameExtension.Value, Native.Library, "preferredFilenameExtension"u8)));
         private static class Cache_PreferredMIMEType { internal static nint Value; }
         public Foundation.NSString PreferredMIMEType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredMIMEType.Value, Native.Library, "preferredMIMEType"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredMIMEType.Value, Native.Library, "preferredMIMEType"u8)));
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
         private static class Cache_Version { internal static nint Value; }
         public Foundation.NSNumber Version() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8)));
         private static class Cache_ReferenceURL { internal static nint Value; }
         public Foundation.NSURL ReferenceURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReferenceURL.Value, Native.Library, "referenceURL"u8));
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReferenceURL.Value, Native.Library, "referenceURL"u8)));
         private static class Cache_IsDynamic { internal static nint Value; }
         public bool IsDynamic() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDynamic.Value, Native.Library, "isDynamic"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDynamic.Value, Native.Library, "isDynamic"u8));
         private static class Cache_IsDeclared { internal static nint Value; }
         public bool IsDeclared() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDeclared.Value, Native.Library, "isDeclared"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDeclared.Value, Native.Library, "isDeclared"u8));
         private static class Cache_IsPublicType { internal static nint Value; }
         public bool IsPublicType() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPublicType.Value, Native.Library, "isPublicType"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPublicType.Value, Native.Library, "isPublicType"u8));
         private static class Cache_ConformsToType { internal static nint Value; }
         public bool ConformsToType(UniformTypeIdentifiers.UTType arg_type) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConformsToType.Value, Native.Library, "conformsToType:"u8), arg_type);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ConformsToType.Value, Native.Library, "conformsToType:"u8), arg_type.Handle);
         private static class Cache_IsSupertypeOfType { internal static nint Value; }
         public bool IsSupertypeOfType(UniformTypeIdentifiers.UTType arg_type) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSupertypeOfType.Value, Native.Library, "isSupertypeOfType:"u8), arg_type);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSupertypeOfType.Value, Native.Library, "isSupertypeOfType:"u8), arg_type.Handle);
         private static class Cache_IsSubtypeOfType { internal static nint Value; }
         public bool IsSubtypeOfType(UniformTypeIdentifiers.UTType arg_type) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSubtypeOfType.Value, Native.Library, "isSubtypeOfType:"u8), arg_type);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSubtypeOfType.Value, Native.Library, "isSubtypeOfType:"u8), arg_type.Handle);
         private static class Cache_Supertypes { internal static nint Value; }
         public Foundation.NSSet Supertypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Supertypes.Value, Native.Library, "supertypes"u8));
+            new Foundation.NSSet(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Supertypes.Value, Native.Library, "supertypes"u8)));
         private static class Cache_TypeWithTagTagClassConformingToType { internal static nint Value; }
         public static UTType TypeWithTagTagClassConformingToType(Foundation.NSString arg_tag, Foundation.NSString arg_tagClass, UniformTypeIdentifiers.UTType arg_supertype) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, UniformTypeIdentifiers.UTType, UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithTagTagClassConformingToType.Value, Native.Library, "typeWithTag:tagClass:conformingToType:"u8), arg_tag, arg_tagClass, arg_supertype);
+            new UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithTagTagClassConformingToType.Value, Native.Library, "typeWithTag:tagClass:conformingToType:"u8), arg_tag.Handle, arg_tagClass.Handle, arg_supertype.Handle));
         private static class Cache_TypesWithTagTagClassConformingToType { internal static nint Value; }
         public static Foundation.NSArray TypesWithTagTagClassConformingToType(Foundation.NSString arg_tag, Foundation.NSString arg_tagClass, UniformTypeIdentifiers.UTType arg_supertype) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, UniformTypeIdentifiers.UTType, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypesWithTagTagClassConformingToType.Value, Native.Library, "typesWithTag:tagClass:conformingToType:"u8), arg_tag, arg_tagClass, arg_supertype);
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypesWithTagTagClassConformingToType.Value, Native.Library, "typesWithTag:tagClass:conformingToType:"u8), arg_tag.Handle, arg_tagClass.Handle, arg_supertype.Handle));
         private static class Cache_Tags { internal static nint Value; }
         public Foundation.NSDictionary Tags() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tags.Value, Native.Library, "tags"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Tags.Value, Native.Library, "tags"u8)));
         private static class Cache_ExportedTypeWithIdentifier { internal static nint Value; }
         public static UniformTypeIdentifiers.UTType ExportedTypeWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExportedTypeWithIdentifier.Value, Native.Library, "exportedTypeWithIdentifier:"u8), arg_identifier);
+            new UniformTypeIdentifiers.UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExportedTypeWithIdentifier.Value, Native.Library, "exportedTypeWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_ExportedTypeWithIdentifierConformingToType { internal static nint Value; }
         public static UniformTypeIdentifiers.UTType ExportedTypeWithIdentifierConformingToType(Foundation.NSString arg_identifier, UniformTypeIdentifiers.UTType arg_parentType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UniformTypeIdentifiers.UTType, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExportedTypeWithIdentifierConformingToType.Value, Native.Library, "exportedTypeWithIdentifier:conformingToType:"u8), arg_identifier, arg_parentType);
+            new UniformTypeIdentifiers.UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExportedTypeWithIdentifierConformingToType.Value, Native.Library, "exportedTypeWithIdentifier:conformingToType:"u8), arg_identifier.Handle, arg_parentType.Handle));
         private static class Cache_ImportedTypeWithIdentifier { internal static nint Value; }
         public static UniformTypeIdentifiers.UTType ImportedTypeWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImportedTypeWithIdentifier.Value, Native.Library, "importedTypeWithIdentifier:"u8), arg_identifier);
+            new UniformTypeIdentifiers.UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImportedTypeWithIdentifier.Value, Native.Library, "importedTypeWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_ImportedTypeWithIdentifierConformingToType { internal static nint Value; }
         public static UniformTypeIdentifiers.UTType ImportedTypeWithIdentifierConformingToType(Foundation.NSString arg_identifier, UniformTypeIdentifiers.UTType arg_parentType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UniformTypeIdentifiers.UTType, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImportedTypeWithIdentifierConformingToType.Value, Native.Library, "importedTypeWithIdentifier:conformingToType:"u8), arg_identifier, arg_parentType);
+            new UniformTypeIdentifiers.UTType(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImportedTypeWithIdentifierConformingToType.Value, Native.Library, "importedTypeWithIdentifier:conformingToType:"u8), arg_identifier.Handle, arg_parentType.Handle));
     }
     public static NSStringCategory AsUniformTypeIdentifiers(this Foundation.NSString value) => new(value.Handle);
     public readonly partial struct NSStringCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -100,10 +100,10 @@ public static unsafe partial class UniformTypeIdentifiers
         public Foundation.NSString Receiver => new(Handle);
         private static class Cache_StringByAppendingPathComponentConformingToType { internal static nint Value; }
         public Foundation.NSString StringByAppendingPathComponentConformingToType(Foundation.NSString arg_partialName, UniformTypeIdentifiers.UTType arg_contentType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UniformTypeIdentifiers.UTType, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringByAppendingPathComponentConformingToType.Value, Native.Library, "stringByAppendingPathComponent:conformingToType:"u8), arg_partialName, arg_contentType);
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StringByAppendingPathComponentConformingToType.Value, Native.Library, "stringByAppendingPathComponent:conformingToType:"u8), arg_partialName.Handle, arg_contentType.Handle));
         private static class Cache_StringByAppendingPathExtensionForType { internal static nint Value; }
         public Foundation.NSString StringByAppendingPathExtensionForType(UniformTypeIdentifiers.UTType arg_contentType) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringByAppendingPathExtensionForType.Value, Native.Library, "stringByAppendingPathExtensionForType:"u8), arg_contentType);
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StringByAppendingPathExtensionForType.Value, Native.Library, "stringByAppendingPathExtensionForType:"u8), arg_contentType.Handle));
     }
     public static NSURLCategory AsUniformTypeIdentifiers(this Foundation.NSURL value) => new(value.Handle);
     public readonly partial struct NSURLCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -114,10 +114,10 @@ public static unsafe partial class UniformTypeIdentifiers
         public Foundation.NSURL Receiver => new(Handle);
         private static class Cache_URLByAppendingPathComponentConformingToType { internal static nint Value; }
         public Foundation.NSURL URLByAppendingPathComponentConformingToType(Foundation.NSString arg_partialName, UniformTypeIdentifiers.UTType arg_contentType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UniformTypeIdentifiers.UTType, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLByAppendingPathComponentConformingToType.Value, Native.Library, "URLByAppendingPathComponent:conformingToType:"u8), arg_partialName, arg_contentType);
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URLByAppendingPathComponentConformingToType.Value, Native.Library, "URLByAppendingPathComponent:conformingToType:"u8), arg_partialName.Handle, arg_contentType.Handle));
         private static class Cache_URLByAppendingPathExtensionForType { internal static nint Value; }
         public Foundation.NSURL URLByAppendingPathExtensionForType(UniformTypeIdentifiers.UTType arg_contentType) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLByAppendingPathExtensionForType.Value, Native.Library, "URLByAppendingPathExtensionForType:"u8), arg_contentType);
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URLByAppendingPathExtensionForType.Value, Native.Library, "URLByAppendingPathExtensionForType:"u8), arg_contentType.Handle));
     }
     public static NSItemProviderCategory AsUniformTypeIdentifiers(this Foundation.NSItemProvider value) => new(value.Handle);
     public readonly partial struct NSItemProviderCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -128,28 +128,28 @@ public static unsafe partial class UniformTypeIdentifiers
         public Foundation.NSItemProvider Receiver => new(Handle);
         private static class Cache_InitWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility { internal static nint Value; }
         public Foundation.NSItemProvider InitWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(Foundation.NSURL arg_fileURL, UniformTypeIdentifiers.UTType arg_contentType, bool arg_openInPlace, bool arg_coordinated, Foundation.NSItemProviderRepresentationVisibility arg_visibility) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, UniformTypeIdentifiers.UTType, bool, bool, Foundation.NSItemProviderRepresentationVisibility, Foundation.NSItemProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility.Value, Native.Library, "initWithContentsOfURL:contentType:openInPlace:coordinated:visibility:"u8), arg_fileURL, arg_contentType, arg_openInPlace, arg_coordinated, arg_visibility);
+            new Foundation.NSItemProvider(PommeAppKitDispatch.msg_nint_nint_nint_nint_bool_bool_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility.Value, Native.Library, "initWithContentsOfURL:contentType:openInPlace:coordinated:visibility:"u8), arg_fileURL.Handle, arg_contentType.Handle, arg_openInPlace, arg_coordinated, (long)arg_visibility));
         private static class Cache_RegisterDataRepresentationForContentTypeVisibilityLoadHandler { internal static nint Value; }
         public void RegisterDataRepresentationForContentTypeVisibilityLoadHandler(UniformTypeIdentifiers.UTType arg_contentType, Foundation.NSItemProviderRepresentationVisibility arg_visibility, nint arg_loadHandler) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, Foundation.NSItemProviderRepresentationVisibility, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterDataRepresentationForContentTypeVisibilityLoadHandler.Value, Native.Library, "registerDataRepresentationForContentType:visibility:loadHandler:"u8), arg_contentType, arg_visibility, arg_loadHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RegisterDataRepresentationForContentTypeVisibilityLoadHandler.Value, Native.Library, "registerDataRepresentationForContentType:visibility:loadHandler:"u8), arg_contentType.Handle, (long)arg_visibility, arg_loadHandler);
         private static class Cache_RegisterFileRepresentationForContentTypeVisibilityOpenInPlaceLoadHandler { internal static nint Value; }
         public void RegisterFileRepresentationForContentTypeVisibilityOpenInPlaceLoadHandler(UniformTypeIdentifiers.UTType arg_contentType, Foundation.NSItemProviderRepresentationVisibility arg_visibility, bool arg_openInPlace, nint arg_loadHandler) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, Foundation.NSItemProviderRepresentationVisibility, bool, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterFileRepresentationForContentTypeVisibilityOpenInPlaceLoadHandler.Value, Native.Library, "registerFileRepresentationForContentType:visibility:openInPlace:loadHandler:"u8), arg_contentType, arg_visibility, arg_openInPlace, arg_loadHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_long_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RegisterFileRepresentationForContentTypeVisibilityOpenInPlaceLoadHandler.Value, Native.Library, "registerFileRepresentationForContentType:visibility:openInPlace:loadHandler:"u8), arg_contentType.Handle, (long)arg_visibility, arg_openInPlace, arg_loadHandler);
         private static class Cache_RegisteredContentTypesConformingToContentType { internal static nint Value; }
         public Foundation.NSArray RegisteredContentTypesConformingToContentType(UniformTypeIdentifiers.UTType arg_contentType) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisteredContentTypesConformingToContentType.Value, Native.Library, "registeredContentTypesConformingToContentType:"u8), arg_contentType);
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisteredContentTypesConformingToContentType.Value, Native.Library, "registeredContentTypesConformingToContentType:"u8), arg_contentType.Handle));
         private static class Cache_LoadDataRepresentationForContentTypeCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress LoadDataRepresentationForContentTypeCompletionHandler(UniformTypeIdentifiers.UTType arg_contentType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadDataRepresentationForContentTypeCompletionHandler.Value, Native.Library, "loadDataRepresentationForContentType:completionHandler:"u8), arg_contentType, arg_completionHandler);
+            new Foundation.NSProgress(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LoadDataRepresentationForContentTypeCompletionHandler.Value, Native.Library, "loadDataRepresentationForContentType:completionHandler:"u8), arg_contentType.Handle, arg_completionHandler));
         private static class Cache_LoadFileRepresentationForContentTypeOpenInPlaceCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress LoadFileRepresentationForContentTypeOpenInPlaceCompletionHandler(UniformTypeIdentifiers.UTType arg_contentType, bool arg_openInPlace, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, bool, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFileRepresentationForContentTypeOpenInPlaceCompletionHandler.Value, Native.Library, "loadFileRepresentationForContentType:openInPlace:completionHandler:"u8), arg_contentType, arg_openInPlace, arg_completionHandler);
+            new Foundation.NSProgress(PommeAppKitDispatch.msg_nint_nint_nint_bool_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LoadFileRepresentationForContentTypeOpenInPlaceCompletionHandler.Value, Native.Library, "loadFileRepresentationForContentType:openInPlace:completionHandler:"u8), arg_contentType.Handle, arg_openInPlace, arg_completionHandler));
         private static class Cache_RegisteredContentTypes { internal static nint Value; }
         public Foundation.NSArray RegisteredContentTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisteredContentTypes.Value, Native.Library, "registeredContentTypes"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisteredContentTypes.Value, Native.Library, "registeredContentTypes"u8)));
         private static class Cache_RegisteredContentTypesForOpenInPlace { internal static nint Value; }
         public Foundation.NSArray RegisteredContentTypesForOpenInPlace() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisteredContentTypesForOpenInPlace.Value, Native.Library, "registeredContentTypesForOpenInPlace"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisteredContentTypesForOpenInPlace.Value, Native.Library, "registeredContentTypesForOpenInPlace"u8)));
     }
     private static class Cache_UTTagClassFilenameExtension { internal static nint Value; }
     public static Foundation.NSString UTTagClassFilenameExtension => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_UTTagClassFilenameExtension.Value, Native.Library, "UTTagClassFilenameExtension");

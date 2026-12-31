@@ -15,12 +15,12 @@ public static unsafe partial class AdSupport
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static AdSupport.ASIdentifierManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, AdSupport.ASIdentifierManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new AdSupport.ASIdentifierManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
         private static class Cache_AdvertisingIdentifier { internal static nint Value; }
         public Foundation.NSUUID AdvertisingIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertisingIdentifier.Value, Native.Library, "advertisingIdentifier"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdvertisingIdentifier.Value, Native.Library, "advertisingIdentifier"u8)));
         private static class Cache_IsAdvertisingTrackingEnabled { internal static nint Value; }
         public bool IsAdvertisingTrackingEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAdvertisingTrackingEnabled.Value, Native.Library, "isAdvertisingTrackingEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAdvertisingTrackingEnabled.Value, Native.Library, "isAdvertisingTrackingEnabled"u8));
     }
 }

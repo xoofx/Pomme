@@ -26,52 +26,52 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ContentByUpdatingWithProviderError { internal static nint Value; }
         public UserNotifications.UNNotificationContent ContentByUpdatingWithProviderError(UserNotifications.UNNotificationContentProvidingProtocol arg_provider, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationContentProvidingProtocol, Foundation.NSError*, UserNotifications.UNNotificationContent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentByUpdatingWithProviderError.Value, Native.Library, "contentByUpdatingWithProvider:error:"u8), arg_provider, arg_outError);
+            new UserNotifications.UNNotificationContent(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentByUpdatingWithProviderError.Value, Native.Library, "contentByUpdatingWithProvider:error:"u8), arg_provider.Handle, arg_outError));
         private static class Cache_Attachments { internal static nint Value; }
         public Foundation.NSArray Attachments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachments.Value, Native.Library, "attachments"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachments.Value, Native.Library, "attachments"u8)));
         private static class Cache_Badge { internal static nint Value; }
         public Foundation.NSNumber Badge() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Badge.Value, Native.Library, "badge"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Badge.Value, Native.Library, "badge"u8)));
         private static class Cache_Body { internal static nint Value; }
         public Foundation.NSString Body() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Body.Value, Native.Library, "body"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Body.Value, Native.Library, "body"u8)));
         private static class Cache_CategoryIdentifier { internal static nint Value; }
         public Foundation.NSString CategoryIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryIdentifier.Value, Native.Library, "categoryIdentifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CategoryIdentifier.Value, Native.Library, "categoryIdentifier"u8)));
         private static class Cache_Sound { internal static nint Value; }
         public UserNotifications.UNNotificationSound Sound() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSound>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sound.Value, Native.Library, "sound"u8));
+            new UserNotifications.UNNotificationSound(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sound.Value, Native.Library, "sound"u8)));
         private static class Cache_Subtitle { internal static nint Value; }
         public Foundation.NSString Subtitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8)));
         private static class Cache_ThreadIdentifier { internal static nint Value; }
         public Foundation.NSString ThreadIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ThreadIdentifier.Value, Native.Library, "threadIdentifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ThreadIdentifier.Value, Native.Library, "threadIdentifier"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_UserInfo { internal static nint Value; }
         public Foundation.NSDictionary UserInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8)));
         private static class Cache_SummaryArgument { internal static nint Value; }
         public Foundation.NSString SummaryArgument() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SummaryArgument.Value, Native.Library, "summaryArgument"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SummaryArgument.Value, Native.Library, "summaryArgument"u8)));
         private static class Cache_SummaryArgumentCount { internal static nint Value; }
         public nuint SummaryArgumentCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SummaryArgumentCount.Value, Native.Library, "summaryArgumentCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_SummaryArgumentCount.Value, Native.Library, "summaryArgumentCount"u8));
         private static class Cache_TargetContentIdentifier { internal static nint Value; }
         public Foundation.NSString TargetContentIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TargetContentIdentifier.Value, Native.Library, "targetContentIdentifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TargetContentIdentifier.Value, Native.Library, "targetContentIdentifier"u8)));
         private static class Cache_InterruptionLevel { internal static nint Value; }
         public UserNotifications.UNNotificationInterruptionLevel InterruptionLevel() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationInterruptionLevel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterruptionLevel.Value, Native.Library, "interruptionLevel"u8));
+            (UserNotifications.UNNotificationInterruptionLevel)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_InterruptionLevel.Value, Native.Library, "interruptionLevel"u8));
         private static class Cache_RelevanceScore { internal static nint Value; }
         public double RelevanceScore() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelevanceScore.Value, Native.Library, "relevanceScore"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RelevanceScore.Value, Native.Library, "relevanceScore"u8));
         private static class Cache_FilterCriteria { internal static nint Value; }
         public Foundation.NSString FilterCriteria() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterCriteria.Value, Native.Library, "filterCriteria"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterCriteria.Value, Native.Library, "filterCriteria"u8)));
     }
     public readonly partial struct UNNotificationAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -84,16 +84,16 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AttachmentWithIdentifierURLOptionsError { internal static nint Value; }
         public static UNNotificationAttachment AttachmentWithIdentifierURLOptionsError(Foundation.NSString arg_identifier, Foundation.NSURL arg_URL, Foundation.NSDictionary arg_options, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL, Foundation.NSDictionary, Foundation.NSError*, UNNotificationAttachment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttachmentWithIdentifierURLOptionsError.Value, Native.Library, "attachmentWithIdentifier:URL:options:error:"u8), arg_identifier, arg_URL, arg_options, arg_error);
+            new UNNotificationAttachment(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttachmentWithIdentifierURLOptionsError.Value, Native.Library, "attachmentWithIdentifier:URL:options:error:"u8), arg_identifier.Handle, arg_URL.Handle, arg_options.Handle, arg_error));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_Type { internal static nint Value; }
         public Foundation.NSString Type() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
     }
     public readonly partial struct UNNotificationSound(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -106,22 +106,22 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DefaultCriticalSoundWithAudioVolume { internal static nint Value; }
         public static UNNotificationSound DefaultCriticalSoundWithAudioVolume(float arg_volume) =>
-            ((delegate* unmanaged<nint, nint, float, UNNotificationSound>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultCriticalSoundWithAudioVolume.Value, Native.Library, "defaultCriticalSoundWithAudioVolume:"u8), arg_volume);
+            new UNNotificationSound(PommeAppKitDispatch.msg_nint_nint_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultCriticalSoundWithAudioVolume.Value, Native.Library, "defaultCriticalSoundWithAudioVolume:"u8), arg_volume));
         private static class Cache_SoundNamed { internal static nint Value; }
         public static UNNotificationSound SoundNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UNNotificationSound>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SoundNamed.Value, Native.Library, "soundNamed:"u8), arg_name);
+            new UNNotificationSound(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SoundNamed.Value, Native.Library, "soundNamed:"u8), arg_name.Handle));
         private static class Cache_CriticalSoundNamed { internal static nint Value; }
         public static UNNotificationSound CriticalSoundNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UNNotificationSound>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CriticalSoundNamed.Value, Native.Library, "criticalSoundNamed:"u8), arg_name);
+            new UNNotificationSound(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CriticalSoundNamed.Value, Native.Library, "criticalSoundNamed:"u8), arg_name.Handle));
         private static class Cache_CriticalSoundNamedWithAudioVolume { internal static nint Value; }
         public static UNNotificationSound CriticalSoundNamedWithAudioVolume(Foundation.NSString arg_name, float arg_volume) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, float, UNNotificationSound>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CriticalSoundNamedWithAudioVolume.Value, Native.Library, "criticalSoundNamed:withAudioVolume:"u8), arg_name, arg_volume);
+            new UNNotificationSound(PommeAppKitDispatch.msg_nint_nint_nint_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CriticalSoundNamedWithAudioVolume.Value, Native.Library, "criticalSoundNamed:withAudioVolume:"u8), arg_name.Handle, arg_volume));
         private static class Cache_DefaultSound { internal static nint Value; }
         public static UserNotifications.UNNotificationSound DefaultSound() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSound>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSound.Value, Native.Library, "defaultSound"u8));
+            new UserNotifications.UNNotificationSound(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSound.Value, Native.Library, "defaultSound"u8)));
         private static class Cache_DefaultCriticalSound { internal static nint Value; }
         public static UserNotifications.UNNotificationSound DefaultCriticalSound() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSound>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultCriticalSound.Value, Native.Library, "defaultCriticalSound"u8));
+            new UserNotifications.UNNotificationSound(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultCriticalSound.Value, Native.Library, "defaultCriticalSound"u8)));
     }
     public readonly partial struct UNMutableNotificationContent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -132,94 +132,94 @@ public static unsafe partial class UserNotifications
         public UserNotifications.UNNotificationContent AsUNNotificationContent => new(Handle);
         private static class Cache_Attachments { internal static nint Value; }
         public Foundation.NSArray Attachments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachments.Value, Native.Library, "attachments"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachments.Value, Native.Library, "attachments"u8)));
         private static class Cache_SetAttachments { internal static nint Value; }
         public void SetAttachments(Foundation.NSArray arg_attachments) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttachments.Value, Native.Library, "setAttachments:"u8), arg_attachments);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttachments.Value, Native.Library, "setAttachments:"u8), arg_attachments.Handle);
         private static class Cache_Badge { internal static nint Value; }
         public Foundation.NSNumber Badge() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Badge.Value, Native.Library, "badge"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Badge.Value, Native.Library, "badge"u8)));
         private static class Cache_SetBadge { internal static nint Value; }
         public void SetBadge(Foundation.NSNumber arg_badge) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBadge.Value, Native.Library, "setBadge:"u8), arg_badge);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBadge.Value, Native.Library, "setBadge:"u8), arg_badge.Handle);
         private static class Cache_Body { internal static nint Value; }
         public Foundation.NSString Body() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Body.Value, Native.Library, "body"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Body.Value, Native.Library, "body"u8)));
         private static class Cache_SetBody { internal static nint Value; }
         public void SetBody(Foundation.NSString arg_body) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBody.Value, Native.Library, "setBody:"u8), arg_body);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBody.Value, Native.Library, "setBody:"u8), arg_body.Handle);
         private static class Cache_CategoryIdentifier { internal static nint Value; }
         public Foundation.NSString CategoryIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryIdentifier.Value, Native.Library, "categoryIdentifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CategoryIdentifier.Value, Native.Library, "categoryIdentifier"u8)));
         private static class Cache_SetCategoryIdentifier { internal static nint Value; }
         public void SetCategoryIdentifier(Foundation.NSString arg_categoryIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryIdentifier.Value, Native.Library, "setCategoryIdentifier:"u8), arg_categoryIdentifier);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryIdentifier.Value, Native.Library, "setCategoryIdentifier:"u8), arg_categoryIdentifier.Handle);
         private static class Cache_Sound { internal static nint Value; }
         public UserNotifications.UNNotificationSound Sound() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSound>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sound.Value, Native.Library, "sound"u8));
+            new UserNotifications.UNNotificationSound(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sound.Value, Native.Library, "sound"u8)));
         private static class Cache_SetSound { internal static nint Value; }
         public void SetSound(UserNotifications.UNNotificationSound arg_sound) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSound, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSound.Value, Native.Library, "setSound:"u8), arg_sound);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSound.Value, Native.Library, "setSound:"u8), arg_sound.Handle);
         private static class Cache_Subtitle { internal static nint Value; }
         public Foundation.NSString Subtitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8)));
         private static class Cache_SetSubtitle { internal static nint Value; }
         public void SetSubtitle(Foundation.NSString arg_subtitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSubtitle.Value, Native.Library, "setSubtitle:"u8), arg_subtitle);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSubtitle.Value, Native.Library, "setSubtitle:"u8), arg_subtitle.Handle);
         private static class Cache_ThreadIdentifier { internal static nint Value; }
         public Foundation.NSString ThreadIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ThreadIdentifier.Value, Native.Library, "threadIdentifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ThreadIdentifier.Value, Native.Library, "threadIdentifier"u8)));
         private static class Cache_SetThreadIdentifier { internal static nint Value; }
         public void SetThreadIdentifier(Foundation.NSString arg_threadIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetThreadIdentifier.Value, Native.Library, "setThreadIdentifier:"u8), arg_threadIdentifier);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetThreadIdentifier.Value, Native.Library, "setThreadIdentifier:"u8), arg_threadIdentifier.Handle);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_UserInfo { internal static nint Value; }
         public Foundation.NSDictionary UserInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8)));
         private static class Cache_SetUserInfo { internal static nint Value; }
         public void SetUserInfo(Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserInfo.Value, Native.Library, "setUserInfo:"u8), arg_userInfo);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserInfo.Value, Native.Library, "setUserInfo:"u8), arg_userInfo.Handle);
         private static class Cache_SummaryArgument { internal static nint Value; }
         public Foundation.NSString SummaryArgument() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SummaryArgument.Value, Native.Library, "summaryArgument"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SummaryArgument.Value, Native.Library, "summaryArgument"u8)));
         private static class Cache_SetSummaryArgument { internal static nint Value; }
         public void SetSummaryArgument(Foundation.NSString arg_summaryArgument) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSummaryArgument.Value, Native.Library, "setSummaryArgument:"u8), arg_summaryArgument);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSummaryArgument.Value, Native.Library, "setSummaryArgument:"u8), arg_summaryArgument.Handle);
         private static class Cache_SummaryArgumentCount { internal static nint Value; }
         public nuint SummaryArgumentCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SummaryArgumentCount.Value, Native.Library, "summaryArgumentCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_SummaryArgumentCount.Value, Native.Library, "summaryArgumentCount"u8));
         private static class Cache_SetSummaryArgumentCount { internal static nint Value; }
         public void SetSummaryArgumentCount(nuint arg_summaryArgumentCount) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSummaryArgumentCount.Value, Native.Library, "setSummaryArgumentCount:"u8), arg_summaryArgumentCount);
+            PommeAppKitDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSummaryArgumentCount.Value, Native.Library, "setSummaryArgumentCount:"u8), arg_summaryArgumentCount);
         private static class Cache_TargetContentIdentifier { internal static nint Value; }
         public Foundation.NSString TargetContentIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TargetContentIdentifier.Value, Native.Library, "targetContentIdentifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TargetContentIdentifier.Value, Native.Library, "targetContentIdentifier"u8)));
         private static class Cache_SetTargetContentIdentifier { internal static nint Value; }
         public void SetTargetContentIdentifier(Foundation.NSString arg_targetContentIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTargetContentIdentifier.Value, Native.Library, "setTargetContentIdentifier:"u8), arg_targetContentIdentifier);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTargetContentIdentifier.Value, Native.Library, "setTargetContentIdentifier:"u8), arg_targetContentIdentifier.Handle);
         private static class Cache_InterruptionLevel { internal static nint Value; }
         public UserNotifications.UNNotificationInterruptionLevel InterruptionLevel() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationInterruptionLevel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterruptionLevel.Value, Native.Library, "interruptionLevel"u8));
+            (UserNotifications.UNNotificationInterruptionLevel)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_InterruptionLevel.Value, Native.Library, "interruptionLevel"u8));
         private static class Cache_SetInterruptionLevel { internal static nint Value; }
         public void SetInterruptionLevel(UserNotifications.UNNotificationInterruptionLevel arg_interruptionLevel) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationInterruptionLevel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInterruptionLevel.Value, Native.Library, "setInterruptionLevel:"u8), arg_interruptionLevel);
+            PommeAppKitDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetInterruptionLevel.Value, Native.Library, "setInterruptionLevel:"u8), (ulong)arg_interruptionLevel);
         private static class Cache_RelevanceScore { internal static nint Value; }
         public double RelevanceScore() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelevanceScore.Value, Native.Library, "relevanceScore"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RelevanceScore.Value, Native.Library, "relevanceScore"u8));
         private static class Cache_SetRelevanceScore { internal static nint Value; }
         public void SetRelevanceScore(double arg_relevanceScore) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRelevanceScore.Value, Native.Library, "setRelevanceScore:"u8), arg_relevanceScore);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRelevanceScore.Value, Native.Library, "setRelevanceScore:"u8), arg_relevanceScore);
         private static class Cache_FilterCriteria { internal static nint Value; }
         public Foundation.NSString FilterCriteria() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterCriteria.Value, Native.Library, "filterCriteria"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterCriteria.Value, Native.Library, "filterCriteria"u8)));
         private static class Cache_SetFilterCriteria { internal static nint Value; }
         public void SetFilterCriteria(Foundation.NSString arg_filterCriteria) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilterCriteria.Value, Native.Library, "setFilterCriteria:"u8), arg_filterCriteria);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilterCriteria.Value, Native.Library, "setFilterCriteria:"u8), arg_filterCriteria.Handle);
     }
     public readonly partial struct UNNotification(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -232,10 +232,10 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_Request { internal static nint Value; }
         public UserNotifications.UNNotificationRequest Request() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Request.Value, Native.Library, "request"u8));
+            new UserNotifications.UNNotificationRequest(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Request.Value, Native.Library, "request"u8)));
     }
     public readonly partial struct UNNotificationRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -248,16 +248,16 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_RequestWithIdentifierContentTrigger { internal static nint Value; }
         public static UNNotificationRequest RequestWithIdentifierContentTrigger(Foundation.NSString arg_identifier, UserNotifications.UNNotificationContent arg_content, UserNotifications.UNNotificationTrigger arg_trigger) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UserNotifications.UNNotificationContent, UserNotifications.UNNotificationTrigger, UNNotificationRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestWithIdentifierContentTrigger.Value, Native.Library, "requestWithIdentifier:content:trigger:"u8), arg_identifier, arg_content, arg_trigger);
+            new UNNotificationRequest(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestWithIdentifierContentTrigger.Value, Native.Library, "requestWithIdentifier:content:trigger:"u8), arg_identifier.Handle, arg_content.Handle, arg_trigger.Handle));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Content { internal static nint Value; }
         public UserNotifications.UNNotificationContent Content() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationContent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8));
+            new UserNotifications.UNNotificationContent(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8)));
         private static class Cache_Trigger { internal static nint Value; }
         public UserNotifications.UNNotificationTrigger Trigger() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationTrigger>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Trigger.Value, Native.Library, "trigger"u8));
+            new UserNotifications.UNNotificationTrigger(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Trigger.Value, Native.Library, "trigger"u8)));
     }
     public readonly partial struct UNNotificationTrigger(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -270,7 +270,7 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Repeats { internal static nint Value; }
         public bool Repeats() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Repeats.Value, Native.Library, "repeats"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Repeats.Value, Native.Library, "repeats"u8));
     }
     public readonly partial struct UNNotificationAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -283,22 +283,22 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ActionWithIdentifierTitleOptions { internal static nint Value; }
         public static UNNotificationAction ActionWithIdentifierTitleOptions(Foundation.NSString arg_identifier, Foundation.NSString arg_title, UserNotifications.UNNotificationActionOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, UserNotifications.UNNotificationActionOptions, UNNotificationAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionWithIdentifierTitleOptions.Value, Native.Library, "actionWithIdentifier:title:options:"u8), arg_identifier, arg_title, arg_options);
+            new UNNotificationAction(PommeAppKitDispatch.msg_nint_nint_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionWithIdentifierTitleOptions.Value, Native.Library, "actionWithIdentifier:title:options:"u8), arg_identifier.Handle, arg_title.Handle, (ulong)arg_options));
         private static class Cache_ActionWithIdentifierTitleOptionsIcon { internal static nint Value; }
         public static UNNotificationAction ActionWithIdentifierTitleOptionsIcon(Foundation.NSString arg_identifier, Foundation.NSString arg_title, UserNotifications.UNNotificationActionOptions arg_options, UserNotifications.UNNotificationActionIcon arg_icon) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, UserNotifications.UNNotificationActionOptions, UserNotifications.UNNotificationActionIcon, UNNotificationAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionWithIdentifierTitleOptionsIcon.Value, Native.Library, "actionWithIdentifier:title:options:icon:"u8), arg_identifier, arg_title, arg_options, arg_icon);
+            new UNNotificationAction(PommeAppKitDispatch.msg_nint_nint_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionWithIdentifierTitleOptionsIcon.Value, Native.Library, "actionWithIdentifier:title:options:icon:"u8), arg_identifier.Handle, arg_title.Handle, (ulong)arg_options, arg_icon.Handle));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_Options { internal static nint Value; }
         public UserNotifications.UNNotificationActionOptions Options() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationActionOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
+            (UserNotifications.UNNotificationActionOptions)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
         private static class Cache_Icon { internal static nint Value; }
         public UserNotifications.UNNotificationActionIcon Icon() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationActionIcon>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Icon.Value, Native.Library, "icon"u8));
+            new UserNotifications.UNNotificationActionIcon(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Icon.Value, Native.Library, "icon"u8)));
     }
     public readonly partial struct UNNotificationActionIcon(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -311,10 +311,10 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_IconWithTemplateImageName { internal static nint Value; }
         public static UNNotificationActionIcon IconWithTemplateImageName(Foundation.NSString arg_templateImageName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UNNotificationActionIcon>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IconWithTemplateImageName.Value, Native.Library, "iconWithTemplateImageName:"u8), arg_templateImageName);
+            new UNNotificationActionIcon(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IconWithTemplateImageName.Value, Native.Library, "iconWithTemplateImageName:"u8), arg_templateImageName.Handle));
         private static class Cache_IconWithSystemImageName { internal static nint Value; }
         public static UNNotificationActionIcon IconWithSystemImageName(Foundation.NSString arg_systemImageName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, UNNotificationActionIcon>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IconWithSystemImageName.Value, Native.Library, "iconWithSystemImageName:"u8), arg_systemImageName);
+            new UNNotificationActionIcon(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IconWithSystemImageName.Value, Native.Library, "iconWithSystemImageName:"u8), arg_systemImageName.Handle));
     }
     public readonly partial struct UNTextInputNotificationAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -325,16 +325,16 @@ public static unsafe partial class UserNotifications
         public UserNotifications.UNNotificationAction AsUNNotificationAction => new(Handle);
         private static class Cache_ActionWithIdentifierTitleOptionsTextInputButtonTitleTextInputPlaceholder { internal static nint Value; }
         public static UNTextInputNotificationAction ActionWithIdentifierTitleOptionsTextInputButtonTitleTextInputPlaceholder(Foundation.NSString arg_identifier, Foundation.NSString arg_title, UserNotifications.UNNotificationActionOptions arg_options, Foundation.NSString arg_textInputButtonTitle, Foundation.NSString arg_textInputPlaceholder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, UserNotifications.UNNotificationActionOptions, Foundation.NSString, Foundation.NSString, UNTextInputNotificationAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionWithIdentifierTitleOptionsTextInputButtonTitleTextInputPlaceholder.Value, Native.Library, "actionWithIdentifier:title:options:textInputButtonTitle:textInputPlaceholder:"u8), arg_identifier, arg_title, arg_options, arg_textInputButtonTitle, arg_textInputPlaceholder);
+            new UNTextInputNotificationAction(PommeAppKitDispatch.msg_nint_nint_nint_nint_ulong_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionWithIdentifierTitleOptionsTextInputButtonTitleTextInputPlaceholder.Value, Native.Library, "actionWithIdentifier:title:options:textInputButtonTitle:textInputPlaceholder:"u8), arg_identifier.Handle, arg_title.Handle, (ulong)arg_options, arg_textInputButtonTitle.Handle, arg_textInputPlaceholder.Handle));
         private static class Cache_ActionWithIdentifierTitleOptionsIconTextInputButtonTitleTextInputPlaceholder { internal static nint Value; }
         public static UNTextInputNotificationAction ActionWithIdentifierTitleOptionsIconTextInputButtonTitleTextInputPlaceholder(Foundation.NSString arg_identifier, Foundation.NSString arg_title, UserNotifications.UNNotificationActionOptions arg_options, UserNotifications.UNNotificationActionIcon arg_icon, Foundation.NSString arg_textInputButtonTitle, Foundation.NSString arg_textInputPlaceholder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, UserNotifications.UNNotificationActionOptions, UserNotifications.UNNotificationActionIcon, Foundation.NSString, Foundation.NSString, UNTextInputNotificationAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionWithIdentifierTitleOptionsIconTextInputButtonTitleTextInputPlaceholder.Value, Native.Library, "actionWithIdentifier:title:options:icon:textInputButtonTitle:textInputPlaceholder:"u8), arg_identifier, arg_title, arg_options, arg_icon, arg_textInputButtonTitle, arg_textInputPlaceholder);
+            new UNTextInputNotificationAction(PommeAppKitDispatch.msg_nint_nint_nint_nint_ulong_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionWithIdentifierTitleOptionsIconTextInputButtonTitleTextInputPlaceholder.Value, Native.Library, "actionWithIdentifier:title:options:icon:textInputButtonTitle:textInputPlaceholder:"u8), arg_identifier.Handle, arg_title.Handle, (ulong)arg_options, arg_icon.Handle, arg_textInputButtonTitle.Handle, arg_textInputPlaceholder.Handle));
         private static class Cache_TextInputButtonTitle { internal static nint Value; }
         public Foundation.NSString TextInputButtonTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextInputButtonTitle.Value, Native.Library, "textInputButtonTitle"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextInputButtonTitle.Value, Native.Library, "textInputButtonTitle"u8)));
         private static class Cache_TextInputPlaceholder { internal static nint Value; }
         public Foundation.NSString TextInputPlaceholder() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextInputPlaceholder.Value, Native.Library, "textInputPlaceholder"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextInputPlaceholder.Value, Native.Library, "textInputPlaceholder"u8)));
     }
     public readonly partial struct UNNotificationAttributedMessageContext(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -346,7 +346,7 @@ public static unsafe partial class UserNotifications
         public UserNotifications.UNNotificationContentProvidingProtocol AsUNNotificationContentProvidingProtocol => new(Handle);
         private static class Cache_ContextWithSendMessageIntentAttributedContent { internal static nint Value; }
         public static UNNotificationAttributedMessageContext ContextWithSendMessageIntentAttributedContent(Intents.INSendMessageIntent arg_sendMessageIntent, Foundation.NSAttributedString arg_attributedContent) =>
-            ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, Foundation.NSAttributedString, UNNotificationAttributedMessageContext>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextWithSendMessageIntentAttributedContent.Value, Native.Library, "contextWithSendMessageIntent:attributedContent:"u8), arg_sendMessageIntent, arg_attributedContent);
+            new UNNotificationAttributedMessageContext(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextWithSendMessageIntentAttributedContent.Value, Native.Library, "contextWithSendMessageIntent:attributedContent:"u8), arg_sendMessageIntent.Handle, arg_attributedContent.Handle));
     }
     public readonly partial struct UNNotificationCategory(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -359,31 +359,31 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CategoryWithIdentifierActionsIntentIdentifiersOptions { internal static nint Value; }
         public static UNNotificationCategory CategoryWithIdentifierActionsIntentIdentifiersOptions(Foundation.NSString arg_identifier, Foundation.NSArray arg_actions, Foundation.NSArray arg_intentIdentifiers, UserNotifications.UNNotificationCategoryOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSArray, UserNotifications.UNNotificationCategoryOptions, UNNotificationCategory>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategoryWithIdentifierActionsIntentIdentifiersOptions.Value, Native.Library, "categoryWithIdentifier:actions:intentIdentifiers:options:"u8), arg_identifier, arg_actions, arg_intentIdentifiers, arg_options);
+            new UNNotificationCategory(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategoryWithIdentifierActionsIntentIdentifiersOptions.Value, Native.Library, "categoryWithIdentifier:actions:intentIdentifiers:options:"u8), arg_identifier.Handle, arg_actions.Handle, arg_intentIdentifiers.Handle, (ulong)arg_options));
         private static class Cache_CategoryWithIdentifierActionsIntentIdentifiersHiddenPreviewsBodyPlaceholderOptions { internal static nint Value; }
         public static UNNotificationCategory CategoryWithIdentifierActionsIntentIdentifiersHiddenPreviewsBodyPlaceholderOptions(Foundation.NSString arg_identifier, Foundation.NSArray arg_actions, Foundation.NSArray arg_intentIdentifiers, Foundation.NSString arg_hiddenPreviewsBodyPlaceholder, UserNotifications.UNNotificationCategoryOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSArray, Foundation.NSString, UserNotifications.UNNotificationCategoryOptions, UNNotificationCategory>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategoryWithIdentifierActionsIntentIdentifiersHiddenPreviewsBodyPlaceholderOptions.Value, Native.Library, "categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:options:"u8), arg_identifier, arg_actions, arg_intentIdentifiers, arg_hiddenPreviewsBodyPlaceholder, arg_options);
+            new UNNotificationCategory(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategoryWithIdentifierActionsIntentIdentifiersHiddenPreviewsBodyPlaceholderOptions.Value, Native.Library, "categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:options:"u8), arg_identifier.Handle, arg_actions.Handle, arg_intentIdentifiers.Handle, arg_hiddenPreviewsBodyPlaceholder.Handle, (ulong)arg_options));
         private static class Cache_CategoryWithIdentifierActionsIntentIdentifiersHiddenPreviewsBodyPlaceholderCategorySummaryFormatOptions { internal static nint Value; }
         public static UNNotificationCategory CategoryWithIdentifierActionsIntentIdentifiersHiddenPreviewsBodyPlaceholderCategorySummaryFormatOptions(Foundation.NSString arg_identifier, Foundation.NSArray arg_actions, Foundation.NSArray arg_intentIdentifiers, Foundation.NSString arg_hiddenPreviewsBodyPlaceholder, Foundation.NSString arg_categorySummaryFormat, UserNotifications.UNNotificationCategoryOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSArray, Foundation.NSString, Foundation.NSString, UserNotifications.UNNotificationCategoryOptions, UNNotificationCategory>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategoryWithIdentifierActionsIntentIdentifiersHiddenPreviewsBodyPlaceholderCategorySummaryFormatOptions.Value, Native.Library, "categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:categorySummaryFormat:options:"u8), arg_identifier, arg_actions, arg_intentIdentifiers, arg_hiddenPreviewsBodyPlaceholder, arg_categorySummaryFormat, arg_options);
+            new UNNotificationCategory(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CategoryWithIdentifierActionsIntentIdentifiersHiddenPreviewsBodyPlaceholderCategorySummaryFormatOptions.Value, Native.Library, "categoryWithIdentifier:actions:intentIdentifiers:hiddenPreviewsBodyPlaceholder:categorySummaryFormat:options:"u8), arg_identifier.Handle, arg_actions.Handle, arg_intentIdentifiers.Handle, arg_hiddenPreviewsBodyPlaceholder.Handle, arg_categorySummaryFormat.Handle, (ulong)arg_options));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Actions { internal static nint Value; }
         public Foundation.NSArray Actions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Actions.Value, Native.Library, "actions"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Actions.Value, Native.Library, "actions"u8)));
         private static class Cache_IntentIdentifiers { internal static nint Value; }
         public Foundation.NSArray IntentIdentifiers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntentIdentifiers.Value, Native.Library, "intentIdentifiers"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IntentIdentifiers.Value, Native.Library, "intentIdentifiers"u8)));
         private static class Cache_Options { internal static nint Value; }
         public UserNotifications.UNNotificationCategoryOptions Options() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationCategoryOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
+            (UserNotifications.UNNotificationCategoryOptions)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
         private static class Cache_HiddenPreviewsBodyPlaceholder { internal static nint Value; }
         public Foundation.NSString HiddenPreviewsBodyPlaceholder() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HiddenPreviewsBodyPlaceholder.Value, Native.Library, "hiddenPreviewsBodyPlaceholder"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HiddenPreviewsBodyPlaceholder.Value, Native.Library, "hiddenPreviewsBodyPlaceholder"u8)));
         private static class Cache_CategorySummaryFormat { internal static nint Value; }
         public Foundation.NSString CategorySummaryFormat() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategorySummaryFormat.Value, Native.Library, "categorySummaryFormat"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CategorySummaryFormat.Value, Native.Library, "categorySummaryFormat"u8)));
     }
     public readonly partial struct UNNotificationResponse(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -396,10 +396,10 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Notification { internal static nint Value; }
         public UserNotifications.UNNotification Notification() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Notification.Value, Native.Library, "notification"u8));
+            new UserNotifications.UNNotification(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Notification.Value, Native.Library, "notification"u8)));
         private static class Cache_ActionIdentifier { internal static nint Value; }
         public Foundation.NSString ActionIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActionIdentifier.Value, Native.Library, "actionIdentifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActionIdentifier.Value, Native.Library, "actionIdentifier"u8)));
     }
     public readonly partial struct UNTextInputNotificationResponse(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -410,7 +410,7 @@ public static unsafe partial class UserNotifications
         public UserNotifications.UNNotificationResponse AsUNNotificationResponse => new(Handle);
         private static class Cache_UserText { internal static nint Value; }
         public Foundation.NSString UserText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserText.Value, Native.Library, "userText"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserText.Value, Native.Library, "userText"u8)));
     }
     public readonly partial struct UNNotificationServiceExtension(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -421,10 +421,10 @@ public static unsafe partial class UserNotifications
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DidReceiveNotificationRequestWithContentHandler { internal static nint Value; }
         public void DidReceiveNotificationRequestWithContentHandler(UserNotifications.UNNotificationRequest arg_request, nint arg_contentHandler) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveNotificationRequestWithContentHandler.Value, Native.Library, "didReceiveNotificationRequest:withContentHandler:"u8), arg_request, arg_contentHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveNotificationRequestWithContentHandler.Value, Native.Library, "didReceiveNotificationRequest:withContentHandler:"u8), arg_request.Handle, arg_contentHandler);
         private static class Cache_ServiceExtensionTimeWillExpire { internal static nint Value; }
         public void ServiceExtensionTimeWillExpire() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceExtensionTimeWillExpire.Value, Native.Library, "serviceExtensionTimeWillExpire"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ServiceExtensionTimeWillExpire.Value, Native.Library, "serviceExtensionTimeWillExpire"u8));
     }
     public readonly partial struct UNNotificationSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -437,43 +437,43 @@ public static unsafe partial class UserNotifications
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public UserNotifications.UNAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNAuthorizationStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (UserNotifications.UNAuthorizationStatus)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_SoundSetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting SoundSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SoundSetting.Value, Native.Library, "soundSetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SoundSetting.Value, Native.Library, "soundSetting"u8));
         private static class Cache_BadgeSetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting BadgeSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BadgeSetting.Value, Native.Library, "badgeSetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BadgeSetting.Value, Native.Library, "badgeSetting"u8));
         private static class Cache_AlertSetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting AlertSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlertSetting.Value, Native.Library, "alertSetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AlertSetting.Value, Native.Library, "alertSetting"u8));
         private static class Cache_NotificationCenterSetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting NotificationCenterSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotificationCenterSetting.Value, Native.Library, "notificationCenterSetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_NotificationCenterSetting.Value, Native.Library, "notificationCenterSetting"u8));
         private static class Cache_LockScreenSetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting LockScreenSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LockScreenSetting.Value, Native.Library, "lockScreenSetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_LockScreenSetting.Value, Native.Library, "lockScreenSetting"u8));
         private static class Cache_AlertStyle { internal static nint Value; }
         public UserNotifications.UNAlertStyle AlertStyle() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNAlertStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlertStyle.Value, Native.Library, "alertStyle"u8));
+            (UserNotifications.UNAlertStyle)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AlertStyle.Value, Native.Library, "alertStyle"u8));
         private static class Cache_ShowPreviewsSetting { internal static nint Value; }
         public UserNotifications.UNShowPreviewsSetting ShowPreviewsSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNShowPreviewsSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowPreviewsSetting.Value, Native.Library, "showPreviewsSetting"u8));
+            (UserNotifications.UNShowPreviewsSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ShowPreviewsSetting.Value, Native.Library, "showPreviewsSetting"u8));
         private static class Cache_CriticalAlertSetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting CriticalAlertSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CriticalAlertSetting.Value, Native.Library, "criticalAlertSetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CriticalAlertSetting.Value, Native.Library, "criticalAlertSetting"u8));
         private static class Cache_ProvidesAppNotificationSettings { internal static nint Value; }
         public bool ProvidesAppNotificationSettings() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProvidesAppNotificationSettings.Value, Native.Library, "providesAppNotificationSettings"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ProvidesAppNotificationSettings.Value, Native.Library, "providesAppNotificationSettings"u8));
         private static class Cache_TimeSensitiveSetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting TimeSensitiveSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeSensitiveSetting.Value, Native.Library, "timeSensitiveSetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TimeSensitiveSetting.Value, Native.Library, "timeSensitiveSetting"u8));
         private static class Cache_ScheduledDeliverySetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting ScheduledDeliverySetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduledDeliverySetting.Value, Native.Library, "scheduledDeliverySetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ScheduledDeliverySetting.Value, Native.Library, "scheduledDeliverySetting"u8));
         private static class Cache_DirectMessagesSetting { internal static nint Value; }
         public UserNotifications.UNNotificationSetting DirectMessagesSetting() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationSetting>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DirectMessagesSetting.Value, Native.Library, "directMessagesSetting"u8));
+            (UserNotifications.UNNotificationSetting)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DirectMessagesSetting.Value, Native.Library, "directMessagesSetting"u8));
     }
     public readonly partial struct UNPushNotificationTrigger(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -492,13 +492,13 @@ public static unsafe partial class UserNotifications
         public UserNotifications.UNNotificationTrigger AsUNNotificationTrigger => new(Handle);
         private static class Cache_TriggerWithTimeIntervalRepeats { internal static nint Value; }
         public static UNTimeIntervalNotificationTrigger TriggerWithTimeIntervalRepeats(double arg_timeInterval, bool arg_repeats) =>
-            ((delegate* unmanaged<nint, nint, double, bool, UNTimeIntervalNotificationTrigger>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TriggerWithTimeIntervalRepeats.Value, Native.Library, "triggerWithTimeInterval:repeats:"u8), arg_timeInterval, arg_repeats);
+            new UNTimeIntervalNotificationTrigger(PommeAppKitDispatch.msg_nint_nint_double_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TriggerWithTimeIntervalRepeats.Value, Native.Library, "triggerWithTimeInterval:repeats:"u8), arg_timeInterval, arg_repeats));
         private static class Cache_NextTriggerDate { internal static nint Value; }
         public Foundation.NSDate NextTriggerDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextTriggerDate.Value, Native.Library, "nextTriggerDate"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextTriggerDate.Value, Native.Library, "nextTriggerDate"u8)));
         private static class Cache_TimeInterval { internal static nint Value; }
         public double TimeInterval() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeInterval.Value, Native.Library, "timeInterval"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimeInterval.Value, Native.Library, "timeInterval"u8));
     }
     public readonly partial struct UNCalendarNotificationTrigger(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -509,13 +509,13 @@ public static unsafe partial class UserNotifications
         public UserNotifications.UNNotificationTrigger AsUNNotificationTrigger => new(Handle);
         private static class Cache_TriggerWithDateMatchingComponentsRepeats { internal static nint Value; }
         public static UNCalendarNotificationTrigger TriggerWithDateMatchingComponentsRepeats(Foundation.NSDateComponents arg_dateComponents, bool arg_repeats) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateComponents, bool, UNCalendarNotificationTrigger>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TriggerWithDateMatchingComponentsRepeats.Value, Native.Library, "triggerWithDateMatchingComponents:repeats:"u8), arg_dateComponents, arg_repeats);
+            new UNCalendarNotificationTrigger(PommeAppKitDispatch.msg_nint_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TriggerWithDateMatchingComponentsRepeats.Value, Native.Library, "triggerWithDateMatchingComponents:repeats:"u8), arg_dateComponents.Handle, arg_repeats));
         private static class Cache_NextTriggerDate { internal static nint Value; }
         public Foundation.NSDate NextTriggerDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextTriggerDate.Value, Native.Library, "nextTriggerDate"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextTriggerDate.Value, Native.Library, "nextTriggerDate"u8)));
         private static class Cache_DateComponents { internal static nint Value; }
         public Foundation.NSDateComponents DateComponents() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateComponents.Value, Native.Library, "dateComponents"u8));
+            new Foundation.NSDateComponents(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DateComponents.Value, Native.Library, "dateComponents"u8)));
     }
     public readonly partial struct UNLocationNotificationTrigger(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -526,10 +526,10 @@ public static unsafe partial class UserNotifications
         public UserNotifications.UNNotificationTrigger AsUNNotificationTrigger => new(Handle);
         private static class Cache_TriggerWithRegionRepeats { internal static nint Value; }
         public static UNLocationNotificationTrigger TriggerWithRegionRepeats(CoreLocation.CLRegion arg_region, bool arg_repeats) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLRegion, bool, UNLocationNotificationTrigger>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TriggerWithRegionRepeats.Value, Native.Library, "triggerWithRegion:repeats:"u8), arg_region, arg_repeats);
+            new UNLocationNotificationTrigger(PommeAppKitDispatch.msg_nint_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TriggerWithRegionRepeats.Value, Native.Library, "triggerWithRegion:repeats:"u8), arg_region.Handle, arg_repeats));
         private static class Cache_Region { internal static nint Value; }
         public CoreLocation.CLRegion Region() =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Region.Value, Native.Library, "region"u8));
+            new CoreLocation.CLRegion(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Region.Value, Native.Library, "region"u8)));
     }
     public readonly partial struct UNUserNotificationCenter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -540,52 +540,52 @@ public static unsafe partial class UserNotifications
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CurrentNotificationCenter { internal static nint Value; }
         public static UserNotifications.UNUserNotificationCenter CurrentNotificationCenter() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNUserNotificationCenter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentNotificationCenter.Value, Native.Library, "currentNotificationCenter"u8));
+            new UserNotifications.UNUserNotificationCenter(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentNotificationCenter.Value, Native.Library, "currentNotificationCenter"u8)));
         private static class Cache_RequestAuthorizationWithOptionsCompletionHandler { internal static nint Value; }
         public void RequestAuthorizationWithOptionsCompletionHandler(UserNotifications.UNAuthorizationOptions arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNAuthorizationOptions, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationWithOptionsCompletionHandler.Value, Native.Library, "requestAuthorizationWithOptions:completionHandler:"u8), arg_options, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_ulong_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationWithOptionsCompletionHandler.Value, Native.Library, "requestAuthorizationWithOptions:completionHandler:"u8), (ulong)arg_options, arg_completionHandler);
         private static class Cache_SetNotificationCategories { internal static nint Value; }
         public void SetNotificationCategories(Foundation.NSSet arg_categories) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNotificationCategories.Value, Native.Library, "setNotificationCategories:"u8), arg_categories);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNotificationCategories.Value, Native.Library, "setNotificationCategories:"u8), arg_categories.Handle);
         private static class Cache_GetNotificationCategoriesWithCompletionHandler { internal static nint Value; }
         public void GetNotificationCategoriesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetNotificationCategoriesWithCompletionHandler.Value, Native.Library, "getNotificationCategoriesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetNotificationCategoriesWithCompletionHandler.Value, Native.Library, "getNotificationCategoriesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GetNotificationSettingsWithCompletionHandler { internal static nint Value; }
         public void GetNotificationSettingsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetNotificationSettingsWithCompletionHandler.Value, Native.Library, "getNotificationSettingsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetNotificationSettingsWithCompletionHandler.Value, Native.Library, "getNotificationSettingsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_AddNotificationRequestWithCompletionHandler { internal static nint Value; }
         public void AddNotificationRequestWithCompletionHandler(UserNotifications.UNNotificationRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddNotificationRequestWithCompletionHandler.Value, Native.Library, "addNotificationRequest:withCompletionHandler:"u8), arg_request, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddNotificationRequestWithCompletionHandler.Value, Native.Library, "addNotificationRequest:withCompletionHandler:"u8), arg_request.Handle, arg_completionHandler);
         private static class Cache_GetPendingNotificationRequestsWithCompletionHandler { internal static nint Value; }
         public void GetPendingNotificationRequestsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPendingNotificationRequestsWithCompletionHandler.Value, Native.Library, "getPendingNotificationRequestsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetPendingNotificationRequestsWithCompletionHandler.Value, Native.Library, "getPendingNotificationRequestsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RemovePendingNotificationRequestsWithIdentifiers { internal static nint Value; }
         public void RemovePendingNotificationRequestsWithIdentifiers(Foundation.NSArray arg_identifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemovePendingNotificationRequestsWithIdentifiers.Value, Native.Library, "removePendingNotificationRequestsWithIdentifiers:"u8), arg_identifiers);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemovePendingNotificationRequestsWithIdentifiers.Value, Native.Library, "removePendingNotificationRequestsWithIdentifiers:"u8), arg_identifiers.Handle);
         private static class Cache_RemoveAllPendingNotificationRequests { internal static nint Value; }
         public void RemoveAllPendingNotificationRequests() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllPendingNotificationRequests.Value, Native.Library, "removeAllPendingNotificationRequests"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllPendingNotificationRequests.Value, Native.Library, "removeAllPendingNotificationRequests"u8));
         private static class Cache_GetDeliveredNotificationsWithCompletionHandler { internal static nint Value; }
         public void GetDeliveredNotificationsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDeliveredNotificationsWithCompletionHandler.Value, Native.Library, "getDeliveredNotificationsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetDeliveredNotificationsWithCompletionHandler.Value, Native.Library, "getDeliveredNotificationsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RemoveDeliveredNotificationsWithIdentifiers { internal static nint Value; }
         public void RemoveDeliveredNotificationsWithIdentifiers(Foundation.NSArray arg_identifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveDeliveredNotificationsWithIdentifiers.Value, Native.Library, "removeDeliveredNotificationsWithIdentifiers:"u8), arg_identifiers);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveDeliveredNotificationsWithIdentifiers.Value, Native.Library, "removeDeliveredNotificationsWithIdentifiers:"u8), arg_identifiers.Handle);
         private static class Cache_RemoveAllDeliveredNotifications { internal static nint Value; }
         public void RemoveAllDeliveredNotifications() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllDeliveredNotifications.Value, Native.Library, "removeAllDeliveredNotifications"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllDeliveredNotifications.Value, Native.Library, "removeAllDeliveredNotifications"u8));
         private static class Cache_SetBadgeCountWithCompletionHandler { internal static nint Value; }
         public void SetBadgeCountWithCompletionHandler(nint arg_newBadgeCount, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBadgeCountWithCompletionHandler.Value, Native.Library, "setBadgeCount:withCompletionHandler:"u8), arg_newBadgeCount, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBadgeCountWithCompletionHandler.Value, Native.Library, "setBadgeCount:withCompletionHandler:"u8), arg_newBadgeCount, arg_completionHandler);
         private static class Cache_Delegate { internal static nint Value; }
         public UserNotifications.UNUserNotificationCenterDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNUserNotificationCenterDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new UserNotifications.UNUserNotificationCenterDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(UserNotifications.UNUserNotificationCenterDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNUserNotificationCenterDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_SupportsContentExtensions { internal static nint Value; }
         public bool SupportsContentExtensions() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsContentExtensions.Value, Native.Library, "supportsContentExtensions"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsContentExtensions.Value, Native.Library, "supportsContentExtensions"u8));
     }
     public readonly partial struct UNUserNotificationCenterDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -598,17 +598,17 @@ public static unsafe partial class UserNotifications
         public bool CanInvoke_UserNotificationCenterWillPresentNotificationWithCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UserNotificationCenterWillPresentNotificationWithCompletionHandler.Value, Native.Library, "userNotificationCenter:willPresentNotification:withCompletionHandler:"u8)));
         public void UserNotificationCenterWillPresentNotificationWithCompletionHandler(UserNotifications.UNUserNotificationCenter arg_center, UserNotifications.UNNotification arg_notification, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNUserNotificationCenter, UserNotifications.UNNotification, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserNotificationCenterWillPresentNotificationWithCompletionHandler.Value, Native.Library, "userNotificationCenter:willPresentNotification:withCompletionHandler:"u8), arg_center, arg_notification, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UserNotificationCenterWillPresentNotificationWithCompletionHandler.Value, Native.Library, "userNotificationCenter:willPresentNotification:withCompletionHandler:"u8), arg_center.Handle, arg_notification.Handle, arg_completionHandler);
         private static class Cache_UserNotificationCenterDidReceiveNotificationResponseWithCompletionHandler { internal static nint Value; }
         public bool CanInvoke_UserNotificationCenterDidReceiveNotificationResponseWithCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UserNotificationCenterDidReceiveNotificationResponseWithCompletionHandler.Value, Native.Library, "userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:"u8)));
         public void UserNotificationCenterDidReceiveNotificationResponseWithCompletionHandler(UserNotifications.UNUserNotificationCenter arg_center, UserNotifications.UNNotificationResponse arg_response, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNUserNotificationCenter, UserNotifications.UNNotificationResponse, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserNotificationCenterDidReceiveNotificationResponseWithCompletionHandler.Value, Native.Library, "userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:"u8), arg_center, arg_response, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UserNotificationCenterDidReceiveNotificationResponseWithCompletionHandler.Value, Native.Library, "userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:"u8), arg_center.Handle, arg_response.Handle, arg_completionHandler);
         private static class Cache_UserNotificationCenterOpenSettingsForNotification { internal static nint Value; }
         public bool CanInvoke_UserNotificationCenterOpenSettingsForNotification() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UserNotificationCenterOpenSettingsForNotification.Value, Native.Library, "userNotificationCenter:openSettingsForNotification:"u8)));
         public void UserNotificationCenterOpenSettingsForNotification(UserNotifications.UNUserNotificationCenter arg_center, UserNotifications.UNNotification arg_notification) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNUserNotificationCenter, UserNotifications.UNNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserNotificationCenterOpenSettingsForNotification.Value, Native.Library, "userNotificationCenter:openSettingsForNotification:"u8), arg_center, arg_notification);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UserNotificationCenterOpenSettingsForNotification.Value, Native.Library, "userNotificationCenter:openSettingsForNotification:"u8), arg_center.Handle, arg_notification.Handle);
     }
     public enum UNNotificationInterruptionLevel : ulong
     {
@@ -701,7 +701,7 @@ public static unsafe partial class UserNotifications
         public Foundation.NSString Receiver => new(Handle);
         private static class Cache_LocalizedUserNotificationStringForKeyArguments { internal static nint Value; }
         public static Foundation.NSString LocalizedUserNotificationStringForKeyArguments(Foundation.NSString arg_key, Foundation.NSArray arg_arguments) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalizedUserNotificationStringForKeyArguments.Value, Native.Library, "localizedUserNotificationStringForKey:arguments:"u8), arg_key, arg_arguments);
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalizedUserNotificationStringForKeyArguments.Value, Native.Library, "localizedUserNotificationStringForKey:arguments:"u8), arg_key.Handle, arg_arguments.Handle));
     }
     private static class Cache_UNErrorDomain { internal static nint Value; }
     public static Foundation.NSString UNErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_UNErrorDomain.Value, Native.Library, "UNErrorDomain");

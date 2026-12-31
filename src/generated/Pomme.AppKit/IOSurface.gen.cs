@@ -16,106 +16,106 @@ public static unsafe partial class IOSurface
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithProperties { internal static nint Value; }
         public IOSurfaceObject InitWithProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, IOSurfaceObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProperties.Value, Native.Library, "initWithProperties:"u8), arg_properties);
+            new IOSurfaceObject(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithProperties.Value, Native.Library, "initWithProperties:"u8), arg_properties.Handle));
         private static class Cache_LockWithOptionsSeed { internal static nint Value; }
         public int LockWithOptionsSeed(IOSurface.IOSurfaceLockOptions arg_options, uint* arg_seed) =>
-            ((delegate* unmanaged<nint, nint, IOSurface.IOSurfaceLockOptions, uint*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LockWithOptionsSeed.Value, Native.Library, "lockWithOptions:seed:"u8), arg_options, arg_seed);
+            PommeAppKitDispatch.msg_nint_nint_uint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_LockWithOptionsSeed.Value, Native.Library, "lockWithOptions:seed:"u8), (uint)arg_options, arg_seed);
         private static class Cache_UnlockWithOptionsSeed { internal static nint Value; }
         public int UnlockWithOptionsSeed(IOSurface.IOSurfaceLockOptions arg_options, uint* arg_seed) =>
-            ((delegate* unmanaged<nint, nint, IOSurface.IOSurfaceLockOptions, uint*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnlockWithOptionsSeed.Value, Native.Library, "unlockWithOptions:seed:"u8), arg_options, arg_seed);
+            PommeAppKitDispatch.msg_nint_nint_uint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_UnlockWithOptionsSeed.Value, Native.Library, "unlockWithOptions:seed:"u8), (uint)arg_options, arg_seed);
         private static class Cache_WidthOfPlaneAtIndex { internal static nint Value; }
         public nint WidthOfPlaneAtIndex(nuint arg_planeIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidthOfPlaneAtIndex.Value, Native.Library, "widthOfPlaneAtIndex:"u8), arg_planeIndex);
+            PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_WidthOfPlaneAtIndex.Value, Native.Library, "widthOfPlaneAtIndex:"u8), arg_planeIndex);
         private static class Cache_HeightOfPlaneAtIndex { internal static nint Value; }
         public nint HeightOfPlaneAtIndex(nuint arg_planeIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HeightOfPlaneAtIndex.Value, Native.Library, "heightOfPlaneAtIndex:"u8), arg_planeIndex);
+            PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_HeightOfPlaneAtIndex.Value, Native.Library, "heightOfPlaneAtIndex:"u8), arg_planeIndex);
         private static class Cache_BytesPerRowOfPlaneAtIndex { internal static nint Value; }
         public nint BytesPerRowOfPlaneAtIndex(nuint arg_planeIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BytesPerRowOfPlaneAtIndex.Value, Native.Library, "bytesPerRowOfPlaneAtIndex:"u8), arg_planeIndex);
+            PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_BytesPerRowOfPlaneAtIndex.Value, Native.Library, "bytesPerRowOfPlaneAtIndex:"u8), arg_planeIndex);
         private static class Cache_BytesPerElementOfPlaneAtIndex { internal static nint Value; }
         public nint BytesPerElementOfPlaneAtIndex(nuint arg_planeIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BytesPerElementOfPlaneAtIndex.Value, Native.Library, "bytesPerElementOfPlaneAtIndex:"u8), arg_planeIndex);
+            PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_BytesPerElementOfPlaneAtIndex.Value, Native.Library, "bytesPerElementOfPlaneAtIndex:"u8), arg_planeIndex);
         private static class Cache_ElementWidthOfPlaneAtIndex { internal static nint Value; }
         public nint ElementWidthOfPlaneAtIndex(nuint arg_planeIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementWidthOfPlaneAtIndex.Value, Native.Library, "elementWidthOfPlaneAtIndex:"u8), arg_planeIndex);
+            PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementWidthOfPlaneAtIndex.Value, Native.Library, "elementWidthOfPlaneAtIndex:"u8), arg_planeIndex);
         private static class Cache_ElementHeightOfPlaneAtIndex { internal static nint Value; }
         public nint ElementHeightOfPlaneAtIndex(nuint arg_planeIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementHeightOfPlaneAtIndex.Value, Native.Library, "elementHeightOfPlaneAtIndex:"u8), arg_planeIndex);
+            PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementHeightOfPlaneAtIndex.Value, Native.Library, "elementHeightOfPlaneAtIndex:"u8), arg_planeIndex);
         private static class Cache_BaseAddressOfPlaneAtIndex { internal static nint Value; }
         public void* BaseAddressOfPlaneAtIndex(nuint arg_planeIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseAddressOfPlaneAtIndex.Value, Native.Library, "baseAddressOfPlaneAtIndex:"u8), arg_planeIndex);
+            PommeAppKitDispatch.msg_nint_nint_nuint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BaseAddressOfPlaneAtIndex.Value, Native.Library, "baseAddressOfPlaneAtIndex:"u8), arg_planeIndex);
         private static class Cache_SetAttachmentForKey { internal static nint Value; }
         public void SetAttachmentForKey(ObjCRuntime.ObjCObject arg_anObject, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttachmentForKey.Value, Native.Library, "setAttachment:forKey:"u8), arg_anObject, arg_key);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttachmentForKey.Value, Native.Library, "setAttachment:forKey:"u8), arg_anObject.Handle, arg_key.Handle);
         private static class Cache_AttachmentForKey { internal static nint Value; }
         public ObjCRuntime.ObjCObject AttachmentForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachmentForKey.Value, Native.Library, "attachmentForKey:"u8), arg_key);
+            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttachmentForKey.Value, Native.Library, "attachmentForKey:"u8), arg_key.Handle));
         private static class Cache_RemoveAttachmentForKey { internal static nint Value; }
         public void RemoveAttachmentForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAttachmentForKey.Value, Native.Library, "removeAttachmentForKey:"u8), arg_key);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAttachmentForKey.Value, Native.Library, "removeAttachmentForKey:"u8), arg_key.Handle);
         private static class Cache_SetAllAttachments { internal static nint Value; }
         public void SetAllAttachments(Foundation.NSDictionary arg_dict) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllAttachments.Value, Native.Library, "setAllAttachments:"u8), arg_dict);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllAttachments.Value, Native.Library, "setAllAttachments:"u8), arg_dict.Handle);
         private static class Cache_AllAttachments { internal static nint Value; }
         public Foundation.NSDictionary AllAttachments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllAttachments.Value, Native.Library, "allAttachments"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllAttachments.Value, Native.Library, "allAttachments"u8)));
         private static class Cache_RemoveAllAttachments { internal static nint Value; }
         public void RemoveAllAttachments() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllAttachments.Value, Native.Library, "removeAllAttachments"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllAttachments.Value, Native.Library, "removeAllAttachments"u8));
         private static class Cache_IncrementUseCount { internal static nint Value; }
         public void IncrementUseCount() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncrementUseCount.Value, Native.Library, "incrementUseCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_IncrementUseCount.Value, Native.Library, "incrementUseCount"u8));
         private static class Cache_DecrementUseCount { internal static nint Value; }
         public void DecrementUseCount() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DecrementUseCount.Value, Native.Library, "decrementUseCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DecrementUseCount.Value, Native.Library, "decrementUseCount"u8));
         private static class Cache_SetPurgeableOldState { internal static nint Value; }
         public int SetPurgeableOldState(IOSurface.IOSurfacePurgeabilityState arg_newState, IOSurface.IOSurfacePurgeabilityState* arg_oldState) =>
-            ((delegate* unmanaged<nint, nint, IOSurface.IOSurfacePurgeabilityState, IOSurface.IOSurfacePurgeabilityState*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPurgeableOldState.Value, Native.Library, "setPurgeable:oldState:"u8), arg_newState, arg_oldState);
+            PommeAppKitDispatch.msg_nint_nint_uint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_SetPurgeableOldState.Value, Native.Library, "setPurgeable:oldState:"u8), (uint)arg_newState, arg_oldState);
         private static class Cache_AllocationSize { internal static nint Value; }
         public nint AllocationSize() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllocationSize.Value, Native.Library, "allocationSize"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllocationSize.Value, Native.Library, "allocationSize"u8));
         private static class Cache_Width { internal static nint Value; }
         public nint Width() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
         private static class Cache_Height { internal static nint Value; }
         public nint Height() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Height.Value, Native.Library, "height"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Height.Value, Native.Library, "height"u8));
         private static class Cache_BaseAddress { internal static nint Value; }
         public void* BaseAddress() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseAddress.Value, Native.Library, "baseAddress"u8));
+            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BaseAddress.Value, Native.Library, "baseAddress"u8));
         private static class Cache_PixelFormat { internal static nint Value; }
         public uint PixelFormat() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PixelFormat.Value, Native.Library, "pixelFormat"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PixelFormat.Value, Native.Library, "pixelFormat"u8));
         private static class Cache_BytesPerRow { internal static nint Value; }
         public nint BytesPerRow() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BytesPerRow.Value, Native.Library, "bytesPerRow"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BytesPerRow.Value, Native.Library, "bytesPerRow"u8));
         private static class Cache_BytesPerElement { internal static nint Value; }
         public nint BytesPerElement() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BytesPerElement.Value, Native.Library, "bytesPerElement"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BytesPerElement.Value, Native.Library, "bytesPerElement"u8));
         private static class Cache_ElementWidth { internal static nint Value; }
         public nint ElementWidth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementWidth.Value, Native.Library, "elementWidth"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementWidth.Value, Native.Library, "elementWidth"u8));
         private static class Cache_ElementHeight { internal static nint Value; }
         public nint ElementHeight() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementHeight.Value, Native.Library, "elementHeight"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ElementHeight.Value, Native.Library, "elementHeight"u8));
         private static class Cache_SurfaceID { internal static nint Value; }
         public uint SurfaceID() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SurfaceID.Value, Native.Library, "surfaceID"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_SurfaceID.Value, Native.Library, "surfaceID"u8));
         private static class Cache_Seed { internal static nint Value; }
         public uint Seed() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Seed.Value, Native.Library, "seed"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Seed.Value, Native.Library, "seed"u8));
         private static class Cache_PlaneCount { internal static nint Value; }
         public nuint PlaneCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlaneCount.Value, Native.Library, "planeCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_PlaneCount.Value, Native.Library, "planeCount"u8));
         private static class Cache_IsInUse { internal static nint Value; }
         public bool IsInUse() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInUse.Value, Native.Library, "isInUse"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsInUse.Value, Native.Library, "isInUse"u8));
         private static class Cache_LocalUseCount { internal static nint Value; }
         public int LocalUseCount() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalUseCount.Value, Native.Library, "localUseCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_LocalUseCount.Value, Native.Library, "localUseCount"u8));
         private static class Cache_AllowsPixelSizeCasting { internal static nint Value; }
         public bool AllowsPixelSizeCasting() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsPixelSizeCasting.Value, Native.Library, "allowsPixelSizeCasting"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsPixelSizeCasting.Value, Native.Library, "allowsPixelSizeCasting"u8));
     }
     public enum IOSurfaceLockOptions : uint
     {
@@ -190,157 +190,157 @@ public static unsafe partial class IOSurface
     public const uint kIOSurfaceMapCopybackInnerCache = unchecked((uint)1280);
     private static class Cache_IOSurfaceGetTypeID { internal static nint Value; }
     public static ulong IOSurfaceGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_IOSurfaceGetTypeID.Value, Native.Library, "IOSurfaceGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_IOSurfaceGetTypeID.Value, Native.Library, "IOSurfaceGetTypeID"), "IOSurfaceGetTypeID");
     private static class Cache_IOSurfaceCreate { internal static nint Value; }
     public static void* IOSurfaceCreate(void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_IOSurfaceCreate.Value, Native.Library, "IOSurfaceCreate"))(arg_properties);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOSurfaceCreate.Value, Native.Library, "IOSurfaceCreate"), arg_properties, "IOSurfaceCreate");
     private static class Cache_IOSurfaceLookup { internal static nint Value; }
     public static void* IOSurfaceLookup(uint arg_csid) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_IOSurfaceLookup.Value, Native.Library, "IOSurfaceLookup"))(arg_csid);
+        PommeAppKitDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOSurfaceLookup.Value, Native.Library, "IOSurfaceLookup"), arg_csid, "IOSurfaceLookup");
     private static class Cache_IOSurfaceGetID { internal static nint Value; }
     public static uint IOSurfaceGetID(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetID.Value, Native.Library, "IOSurfaceGetID"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_IOSurfaceGetID.Value, Native.Library, "IOSurfaceGetID"), arg_buffer, "IOSurfaceGetID");
     private static class Cache_IOSurfaceLock { internal static nint Value; }
     public static int IOSurfaceLock(void* arg_buffer, IOSurface.IOSurfaceLockOptions arg_options, uint* arg_seed) =>
-        ((delegate* unmanaged<void*, IOSurface.IOSurfaceLockOptions, uint*, int>) ObjCRuntime.Export(ref Cache_IOSurfaceLock.Value, Native.Library, "IOSurfaceLock"))(arg_buffer, arg_options, arg_seed);
+        PommeAppKitDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOSurfaceLock.Value, Native.Library, "IOSurfaceLock"), arg_buffer, (uint)arg_options, arg_seed, "IOSurfaceLock");
     private static class Cache_IOSurfaceUnlock { internal static nint Value; }
     public static int IOSurfaceUnlock(void* arg_buffer, IOSurface.IOSurfaceLockOptions arg_options, uint* arg_seed) =>
-        ((delegate* unmanaged<void*, IOSurface.IOSurfaceLockOptions, uint*, int>) ObjCRuntime.Export(ref Cache_IOSurfaceUnlock.Value, Native.Library, "IOSurfaceUnlock"))(arg_buffer, arg_options, arg_seed);
+        PommeAppKitDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOSurfaceUnlock.Value, Native.Library, "IOSurfaceUnlock"), arg_buffer, (uint)arg_options, arg_seed, "IOSurfaceUnlock");
     private static class Cache_IOSurfaceGetAllocSize { internal static nint Value; }
     public static nuint IOSurfaceGetAllocSize(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetAllocSize.Value, Native.Library, "IOSurfaceGetAllocSize"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetAllocSize.Value, Native.Library, "IOSurfaceGetAllocSize"), arg_buffer, "IOSurfaceGetAllocSize");
     private static class Cache_IOSurfaceGetWidth { internal static nint Value; }
     public static nuint IOSurfaceGetWidth(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetWidth.Value, Native.Library, "IOSurfaceGetWidth"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetWidth.Value, Native.Library, "IOSurfaceGetWidth"), arg_buffer, "IOSurfaceGetWidth");
     private static class Cache_IOSurfaceGetHeight { internal static nint Value; }
     public static nuint IOSurfaceGetHeight(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetHeight.Value, Native.Library, "IOSurfaceGetHeight"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetHeight.Value, Native.Library, "IOSurfaceGetHeight"), arg_buffer, "IOSurfaceGetHeight");
     private static class Cache_IOSurfaceGetBytesPerElement { internal static nint Value; }
     public static nuint IOSurfaceGetBytesPerElement(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetBytesPerElement.Value, Native.Library, "IOSurfaceGetBytesPerElement"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetBytesPerElement.Value, Native.Library, "IOSurfaceGetBytesPerElement"), arg_buffer, "IOSurfaceGetBytesPerElement");
     private static class Cache_IOSurfaceGetBytesPerRow { internal static nint Value; }
     public static nuint IOSurfaceGetBytesPerRow(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetBytesPerRow.Value, Native.Library, "IOSurfaceGetBytesPerRow"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetBytesPerRow.Value, Native.Library, "IOSurfaceGetBytesPerRow"), arg_buffer, "IOSurfaceGetBytesPerRow");
     private static class Cache_IOSurfaceGetBaseAddress { internal static nint Value; }
     public static void* IOSurfaceGetBaseAddress(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_IOSurfaceGetBaseAddress.Value, Native.Library, "IOSurfaceGetBaseAddress"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOSurfaceGetBaseAddress.Value, Native.Library, "IOSurfaceGetBaseAddress"), arg_buffer, "IOSurfaceGetBaseAddress");
     private static class Cache_IOSurfaceGetElementWidth { internal static nint Value; }
     public static nuint IOSurfaceGetElementWidth(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetElementWidth.Value, Native.Library, "IOSurfaceGetElementWidth"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetElementWidth.Value, Native.Library, "IOSurfaceGetElementWidth"), arg_buffer, "IOSurfaceGetElementWidth");
     private static class Cache_IOSurfaceGetElementHeight { internal static nint Value; }
     public static nuint IOSurfaceGetElementHeight(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetElementHeight.Value, Native.Library, "IOSurfaceGetElementHeight"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetElementHeight.Value, Native.Library, "IOSurfaceGetElementHeight"), arg_buffer, "IOSurfaceGetElementHeight");
     private static class Cache_IOSurfaceGetPixelFormat { internal static nint Value; }
     public static uint IOSurfaceGetPixelFormat(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetPixelFormat.Value, Native.Library, "IOSurfaceGetPixelFormat"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_IOSurfaceGetPixelFormat.Value, Native.Library, "IOSurfaceGetPixelFormat"), arg_buffer, "IOSurfaceGetPixelFormat");
     private static class Cache_IOSurfaceGetSeed { internal static nint Value; }
     public static uint IOSurfaceGetSeed(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetSeed.Value, Native.Library, "IOSurfaceGetSeed"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_IOSurfaceGetSeed.Value, Native.Library, "IOSurfaceGetSeed"), arg_buffer, "IOSurfaceGetSeed");
     private static class Cache_IOSurfaceGetPlaneCount { internal static nint Value; }
     public static nuint IOSurfaceGetPlaneCount(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetPlaneCount.Value, Native.Library, "IOSurfaceGetPlaneCount"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetPlaneCount.Value, Native.Library, "IOSurfaceGetPlaneCount"), arg_buffer, "IOSurfaceGetPlaneCount");
     private static class Cache_IOSurfaceGetWidthOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetWidthOfPlane(void* arg_buffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetWidthOfPlane.Value, Native.Library, "IOSurfaceGetWidthOfPlane"))(arg_buffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetWidthOfPlane.Value, Native.Library, "IOSurfaceGetWidthOfPlane"), arg_buffer, arg_planeIndex, "IOSurfaceGetWidthOfPlane");
     private static class Cache_IOSurfaceGetHeightOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetHeightOfPlane(void* arg_buffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetHeightOfPlane.Value, Native.Library, "IOSurfaceGetHeightOfPlane"))(arg_buffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetHeightOfPlane.Value, Native.Library, "IOSurfaceGetHeightOfPlane"), arg_buffer, arg_planeIndex, "IOSurfaceGetHeightOfPlane");
     private static class Cache_IOSurfaceGetBytesPerElementOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetBytesPerElementOfPlane(void* arg_buffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetBytesPerElementOfPlane.Value, Native.Library, "IOSurfaceGetBytesPerElementOfPlane"))(arg_buffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetBytesPerElementOfPlane.Value, Native.Library, "IOSurfaceGetBytesPerElementOfPlane"), arg_buffer, arg_planeIndex, "IOSurfaceGetBytesPerElementOfPlane");
     private static class Cache_IOSurfaceGetBytesPerRowOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetBytesPerRowOfPlane(void* arg_buffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetBytesPerRowOfPlane.Value, Native.Library, "IOSurfaceGetBytesPerRowOfPlane"))(arg_buffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetBytesPerRowOfPlane.Value, Native.Library, "IOSurfaceGetBytesPerRowOfPlane"), arg_buffer, arg_planeIndex, "IOSurfaceGetBytesPerRowOfPlane");
     private static class Cache_IOSurfaceGetBaseAddressOfPlane { internal static nint Value; }
     public static void* IOSurfaceGetBaseAddressOfPlane(void* arg_buffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, void*>) ObjCRuntime.Export(ref Cache_IOSurfaceGetBaseAddressOfPlane.Value, Native.Library, "IOSurfaceGetBaseAddressOfPlane"))(arg_buffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_IOSurfaceGetBaseAddressOfPlane.Value, Native.Library, "IOSurfaceGetBaseAddressOfPlane"), arg_buffer, arg_planeIndex, "IOSurfaceGetBaseAddressOfPlane");
     private static class Cache_IOSurfaceGetElementWidthOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetElementWidthOfPlane(void* arg_buffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetElementWidthOfPlane.Value, Native.Library, "IOSurfaceGetElementWidthOfPlane"))(arg_buffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetElementWidthOfPlane.Value, Native.Library, "IOSurfaceGetElementWidthOfPlane"), arg_buffer, arg_planeIndex, "IOSurfaceGetElementWidthOfPlane");
     private static class Cache_IOSurfaceGetElementHeightOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetElementHeightOfPlane(void* arg_buffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetElementHeightOfPlane.Value, Native.Library, "IOSurfaceGetElementHeightOfPlane"))(arg_buffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetElementHeightOfPlane.Value, Native.Library, "IOSurfaceGetElementHeightOfPlane"), arg_buffer, arg_planeIndex, "IOSurfaceGetElementHeightOfPlane");
     private static class Cache_IOSurfaceGetNumberOfComponentsOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetNumberOfComponentsOfPlane(void* arg_buffer, nuint arg_planeIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetNumberOfComponentsOfPlane.Value, Native.Library, "IOSurfaceGetNumberOfComponentsOfPlane"))(arg_buffer, arg_planeIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetNumberOfComponentsOfPlane.Value, Native.Library, "IOSurfaceGetNumberOfComponentsOfPlane"), arg_buffer, arg_planeIndex, "IOSurfaceGetNumberOfComponentsOfPlane");
     private static class Cache_IOSurfaceGetNameOfComponentOfPlane { internal static nint Value; }
     public static IOSurface.IOSurfaceComponentName IOSurfaceGetNameOfComponentOfPlane(void* arg_buffer, nuint arg_planeIndex, nuint arg_componentIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint, IOSurface.IOSurfaceComponentName>) ObjCRuntime.Export(ref Cache_IOSurfaceGetNameOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetNameOfComponentOfPlane"))(arg_buffer, arg_planeIndex, arg_componentIndex);
+        (IOSurface.IOSurfaceComponentName)PommeAppKitDispatch.call_ptr_nuint_nuint_int(ObjCRuntime.Export(ref Cache_IOSurfaceGetNameOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetNameOfComponentOfPlane"), arg_buffer, arg_planeIndex, arg_componentIndex, "IOSurfaceGetNameOfComponentOfPlane");
     private static class Cache_IOSurfaceGetTypeOfComponentOfPlane { internal static nint Value; }
     public static IOSurface.IOSurfaceComponentType IOSurfaceGetTypeOfComponentOfPlane(void* arg_buffer, nuint arg_planeIndex, nuint arg_componentIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint, IOSurface.IOSurfaceComponentType>) ObjCRuntime.Export(ref Cache_IOSurfaceGetTypeOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetTypeOfComponentOfPlane"))(arg_buffer, arg_planeIndex, arg_componentIndex);
+        (IOSurface.IOSurfaceComponentType)PommeAppKitDispatch.call_ptr_nuint_nuint_int(ObjCRuntime.Export(ref Cache_IOSurfaceGetTypeOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetTypeOfComponentOfPlane"), arg_buffer, arg_planeIndex, arg_componentIndex, "IOSurfaceGetTypeOfComponentOfPlane");
     private static class Cache_IOSurfaceGetRangeOfComponentOfPlane { internal static nint Value; }
     public static IOSurface.IOSurfaceComponentRange IOSurfaceGetRangeOfComponentOfPlane(void* arg_buffer, nuint arg_planeIndex, nuint arg_componentIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint, IOSurface.IOSurfaceComponentRange>) ObjCRuntime.Export(ref Cache_IOSurfaceGetRangeOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetRangeOfComponentOfPlane"))(arg_buffer, arg_planeIndex, arg_componentIndex);
+        (IOSurface.IOSurfaceComponentRange)PommeAppKitDispatch.call_ptr_nuint_nuint_int(ObjCRuntime.Export(ref Cache_IOSurfaceGetRangeOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetRangeOfComponentOfPlane"), arg_buffer, arg_planeIndex, arg_componentIndex, "IOSurfaceGetRangeOfComponentOfPlane");
     private static class Cache_IOSurfaceGetBitDepthOfComponentOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetBitDepthOfComponentOfPlane(void* arg_buffer, nuint arg_planeIndex, nuint arg_componentIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetBitDepthOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetBitDepthOfComponentOfPlane"))(arg_buffer, arg_planeIndex, arg_componentIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetBitDepthOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetBitDepthOfComponentOfPlane"), arg_buffer, arg_planeIndex, arg_componentIndex, "IOSurfaceGetBitDepthOfComponentOfPlane");
     private static class Cache_IOSurfaceGetBitOffsetOfComponentOfPlane { internal static nint Value; }
     public static nuint IOSurfaceGetBitOffsetOfComponentOfPlane(void* arg_buffer, nuint arg_planeIndex, nuint arg_componentIndex) =>
-        ((delegate* unmanaged<void*, nuint, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetBitOffsetOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetBitOffsetOfComponentOfPlane"))(arg_buffer, arg_planeIndex, arg_componentIndex);
+        PommeAppKitDispatch.call_ptr_nuint_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetBitOffsetOfComponentOfPlane.Value, Native.Library, "IOSurfaceGetBitOffsetOfComponentOfPlane"), arg_buffer, arg_planeIndex, arg_componentIndex, "IOSurfaceGetBitOffsetOfComponentOfPlane");
     private static class Cache_IOSurfaceGetSubsampling { internal static nint Value; }
     public static IOSurface.IOSurfaceSubsampling IOSurfaceGetSubsampling(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, IOSurface.IOSurfaceSubsampling>) ObjCRuntime.Export(ref Cache_IOSurfaceGetSubsampling.Value, Native.Library, "IOSurfaceGetSubsampling"))(arg_buffer);
+        (IOSurface.IOSurfaceSubsampling)PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_IOSurfaceGetSubsampling.Value, Native.Library, "IOSurfaceGetSubsampling"), arg_buffer, "IOSurfaceGetSubsampling");
     private static class Cache_IOSurfaceSetValue { internal static nint Value; }
     public static void IOSurfaceSetValue(void* arg_buffer, void* arg_key, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_IOSurfaceSetValue.Value, Native.Library, "IOSurfaceSetValue"))(arg_buffer, arg_key, arg_value);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_IOSurfaceSetValue.Value, Native.Library, "IOSurfaceSetValue"), arg_buffer, arg_key, arg_value, "IOSurfaceSetValue");
     private static class Cache_IOSurfaceCopyValue { internal static nint Value; }
     public static void* IOSurfaceCopyValue(void* arg_buffer, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_IOSurfaceCopyValue.Value, Native.Library, "IOSurfaceCopyValue"))(arg_buffer, arg_key);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOSurfaceCopyValue.Value, Native.Library, "IOSurfaceCopyValue"), arg_buffer, arg_key, "IOSurfaceCopyValue");
     private static class Cache_IOSurfaceRemoveValue { internal static nint Value; }
     public static void IOSurfaceRemoveValue(void* arg_buffer, void* arg_key) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_IOSurfaceRemoveValue.Value, Native.Library, "IOSurfaceRemoveValue"))(arg_buffer, arg_key);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_IOSurfaceRemoveValue.Value, Native.Library, "IOSurfaceRemoveValue"), arg_buffer, arg_key, "IOSurfaceRemoveValue");
     private static class Cache_IOSurfaceSetValues { internal static nint Value; }
     public static void IOSurfaceSetValues(void* arg_buffer, void* arg_keysAndValues) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_IOSurfaceSetValues.Value, Native.Library, "IOSurfaceSetValues"))(arg_buffer, arg_keysAndValues);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_IOSurfaceSetValues.Value, Native.Library, "IOSurfaceSetValues"), arg_buffer, arg_keysAndValues, "IOSurfaceSetValues");
     private static class Cache_IOSurfaceCopyAllValues { internal static nint Value; }
     public static void* IOSurfaceCopyAllValues(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_IOSurfaceCopyAllValues.Value, Native.Library, "IOSurfaceCopyAllValues"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOSurfaceCopyAllValues.Value, Native.Library, "IOSurfaceCopyAllValues"), arg_buffer, "IOSurfaceCopyAllValues");
     private static class Cache_IOSurfaceRemoveAllValues { internal static nint Value; }
     public static void IOSurfaceRemoveAllValues(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_IOSurfaceRemoveAllValues.Value, Native.Library, "IOSurfaceRemoveAllValues"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_IOSurfaceRemoveAllValues.Value, Native.Library, "IOSurfaceRemoveAllValues"), arg_buffer, "IOSurfaceRemoveAllValues");
     private static class Cache_IOSurfaceCreateMachPort { internal static nint Value; }
     public static uint IOSurfaceCreateMachPort(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_IOSurfaceCreateMachPort.Value, Native.Library, "IOSurfaceCreateMachPort"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_IOSurfaceCreateMachPort.Value, Native.Library, "IOSurfaceCreateMachPort"), arg_buffer, "IOSurfaceCreateMachPort");
     private static class Cache_IOSurfaceLookupFromMachPort { internal static nint Value; }
     public static void* IOSurfaceLookupFromMachPort(uint arg_port) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_IOSurfaceLookupFromMachPort.Value, Native.Library, "IOSurfaceLookupFromMachPort"))(arg_port);
+        PommeAppKitDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOSurfaceLookupFromMachPort.Value, Native.Library, "IOSurfaceLookupFromMachPort"), arg_port, "IOSurfaceLookupFromMachPort");
     private static class Cache_IOSurfaceGetPropertyMaximum { internal static nint Value; }
     public static nuint IOSurfaceGetPropertyMaximum(void* arg_property) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetPropertyMaximum.Value, Native.Library, "IOSurfaceGetPropertyMaximum"))(arg_property);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetPropertyMaximum.Value, Native.Library, "IOSurfaceGetPropertyMaximum"), arg_property, "IOSurfaceGetPropertyMaximum");
     private static class Cache_IOSurfaceGetPropertyAlignment { internal static nint Value; }
     public static nuint IOSurfaceGetPropertyAlignment(void* arg_property) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceGetPropertyAlignment.Value, Native.Library, "IOSurfaceGetPropertyAlignment"))(arg_property);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceGetPropertyAlignment.Value, Native.Library, "IOSurfaceGetPropertyAlignment"), arg_property, "IOSurfaceGetPropertyAlignment");
     private static class Cache_IOSurfaceAlignProperty { internal static nint Value; }
     public static nuint IOSurfaceAlignProperty(void* arg_property, nuint arg_value) =>
-        ((delegate* unmanaged<void*, nuint, nuint>) ObjCRuntime.Export(ref Cache_IOSurfaceAlignProperty.Value, Native.Library, "IOSurfaceAlignProperty"))(arg_property, arg_value);
+        PommeAppKitDispatch.call_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_IOSurfaceAlignProperty.Value, Native.Library, "IOSurfaceAlignProperty"), arg_property, arg_value, "IOSurfaceAlignProperty");
     private static class Cache_IOSurfaceIncrementUseCount { internal static nint Value; }
     public static void IOSurfaceIncrementUseCount(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_IOSurfaceIncrementUseCount.Value, Native.Library, "IOSurfaceIncrementUseCount"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_IOSurfaceIncrementUseCount.Value, Native.Library, "IOSurfaceIncrementUseCount"), arg_buffer, "IOSurfaceIncrementUseCount");
     private static class Cache_IOSurfaceDecrementUseCount { internal static nint Value; }
     public static void IOSurfaceDecrementUseCount(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_IOSurfaceDecrementUseCount.Value, Native.Library, "IOSurfaceDecrementUseCount"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_IOSurfaceDecrementUseCount.Value, Native.Library, "IOSurfaceDecrementUseCount"), arg_buffer, "IOSurfaceDecrementUseCount");
     private static class Cache_IOSurfaceGetUseCount { internal static nint Value; }
     public static int IOSurfaceGetUseCount(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_IOSurfaceGetUseCount.Value, Native.Library, "IOSurfaceGetUseCount"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_IOSurfaceGetUseCount.Value, Native.Library, "IOSurfaceGetUseCount"), arg_buffer, "IOSurfaceGetUseCount");
     private static class Cache_IOSurfaceIsInUse { internal static nint Value; }
     public static byte IOSurfaceIsInUse(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_IOSurfaceIsInUse.Value, Native.Library, "IOSurfaceIsInUse"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IOSurfaceIsInUse.Value, Native.Library, "IOSurfaceIsInUse"), arg_buffer, "IOSurfaceIsInUse");
     private static class Cache_IOSurfaceAllowsPixelSizeCasting { internal static nint Value; }
     public static byte IOSurfaceAllowsPixelSizeCasting(void* arg_buffer) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_IOSurfaceAllowsPixelSizeCasting.Value, Native.Library, "IOSurfaceAllowsPixelSizeCasting"))(arg_buffer);
+        PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IOSurfaceAllowsPixelSizeCasting.Value, Native.Library, "IOSurfaceAllowsPixelSizeCasting"), arg_buffer, "IOSurfaceAllowsPixelSizeCasting");
     private static class Cache_IOSurfaceSetPurgeable { internal static nint Value; }
     public static int IOSurfaceSetPurgeable(void* arg_buffer, uint arg_newState, uint* arg_oldState) =>
-        ((delegate* unmanaged<void*, uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOSurfaceSetPurgeable.Value, Native.Library, "IOSurfaceSetPurgeable"))(arg_buffer, arg_newState, arg_oldState);
+        PommeAppKitDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOSurfaceSetPurgeable.Value, Native.Library, "IOSurfaceSetPurgeable"), arg_buffer, arg_newState, arg_oldState, "IOSurfaceSetPurgeable");
     private static class Cache_IOSurfaceSetOwnershipIdentity { internal static nint Value; }
     public static int IOSurfaceSetOwnershipIdentity(void* arg_buffer, uint arg_task_id_token, int arg_newLedgerTag, uint arg_newLedgerOptions) =>
-        ((delegate* unmanaged<void*, uint, int, uint, int>) ObjCRuntime.Export(ref Cache_IOSurfaceSetOwnershipIdentity.Value, Native.Library, "IOSurfaceSetOwnershipIdentity"))(arg_buffer, arg_task_id_token, arg_newLedgerTag, arg_newLedgerOptions);
+        PommeAppKitDispatch.call_ptr_uint_int_uint_int(ObjCRuntime.Export(ref Cache_IOSurfaceSetOwnershipIdentity.Value, Native.Library, "IOSurfaceSetOwnershipIdentity"), arg_buffer, arg_task_id_token, arg_newLedgerTag, arg_newLedgerOptions, "IOSurfaceSetOwnershipIdentity");
     private static class Cache_IOSurfaceCreateXPCObject { internal static nint Value; }
     public static ObjCRuntime.NSObject IOSurfaceCreateXPCObject(void* arg_aSurface) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_IOSurfaceCreateXPCObject.Value, Native.Library, "IOSurfaceCreateXPCObject"))(arg_aSurface);
+        new ObjCRuntime.NSObject(PommeAppKitDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_IOSurfaceCreateXPCObject.Value, Native.Library, "IOSurfaceCreateXPCObject"), arg_aSurface, "IOSurfaceCreateXPCObject"));
     private static class Cache_IOSurfaceLookupFromXPCObject { internal static nint Value; }
     public static void* IOSurfaceLookupFromXPCObject(ObjCRuntime.NSObject arg_xobj) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*>) ObjCRuntime.Export(ref Cache_IOSurfaceLookupFromXPCObject.Value, Native.Library, "IOSurfaceLookupFromXPCObject"))(arg_xobj);
+        PommeAppKitDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_IOSurfaceLookupFromXPCObject.Value, Native.Library, "IOSurfaceLookupFromXPCObject"), arg_xobj.Handle, "IOSurfaceLookupFromXPCObject");
     private static class Cache_kIOSurfaceAllocSize { internal static nint Value; }
     public static void* kIOSurfaceAllocSize => *(void**)ObjCRuntime.Export(ref Cache_kIOSurfaceAllocSize.Value, Native.Library, "kIOSurfaceAllocSize");
     private static class Cache_kIOSurfaceWidth { internal static nint Value; }

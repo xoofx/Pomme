@@ -16,33 +16,33 @@ public static unsafe partial class SecurityFoundation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Authorization { internal static nint Value; }
         public static ObjCRuntime.ObjCObject Authorization() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Authorization.Value, Native.Library, "authorization"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Authorization.Value, Native.Library, "authorization"u8)));
         private static class Cache_AuthorizationRef { internal static nint Value; }
         public void* AuthorizationRef() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRef.Value, Native.Library, "authorizationRef"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRef.Value, Native.Library, "authorizationRef"u8));
         private static class Cache_AuthorizationWithFlagsRightsEnvironment { internal static nint Value; }
         public static ObjCRuntime.ObjCObject AuthorizationWithFlagsRightsEnvironment(Security.AuthorizationFlags arg_flags, Security.AuthorizationItemSet* arg_rights, Security.AuthorizationItemSet* arg_environment) =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationFlags, Security.AuthorizationItemSet*, Security.AuthorizationItemSet*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationWithFlagsRightsEnvironment.Value, Native.Library, "authorizationWithFlags:rights:environment:"u8), arg_flags, arg_rights, arg_environment);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_uint_ptr_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationWithFlagsRightsEnvironment.Value, Native.Library, "authorizationWithFlags:rights:environment:"u8), (uint)arg_flags, arg_rights, arg_environment));
         private static class Cache_InitWithFlagsRightsEnvironment { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithFlagsRightsEnvironment(Security.AuthorizationFlags arg_flags, Security.AuthorizationItemSet* arg_rights, Security.AuthorizationItemSet* arg_environment) =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationFlags, Security.AuthorizationItemSet*, Security.AuthorizationItemSet*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFlagsRightsEnvironment.Value, Native.Library, "initWithFlags:rights:environment:"u8), arg_flags, arg_rights, arg_environment);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_uint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFlagsRightsEnvironment.Value, Native.Library, "initWithFlags:rights:environment:"u8), (uint)arg_flags, arg_rights, arg_environment));
         private static class Cache_Init { internal static nint Value; }
         public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InvalidateCredentials { internal static nint Value; }
         public void InvalidateCredentials() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InvalidateCredentials.Value, Native.Library, "invalidateCredentials"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InvalidateCredentials.Value, Native.Library, "invalidateCredentials"u8));
         private static class Cache_ObtainWithRightFlagsError { internal static nint Value; }
         public bool ObtainWithRightFlagsError(sbyte* arg_rightName, Security.AuthorizationFlags arg_flags, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, sbyte*, Security.AuthorizationFlags, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObtainWithRightFlagsError.Value, Native.Library, "obtainWithRight:flags:error:"u8), arg_rightName, arg_flags, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ObtainWithRightFlagsError.Value, Native.Library, "obtainWithRight:flags:error:"u8), arg_rightName, (uint)arg_flags, arg_error);
         private static class Cache_ObtainWithRightsFlagsEnvironmentAuthorizedRightsError { internal static nint Value; }
         public bool ObtainWithRightsFlagsEnvironmentAuthorizedRightsError(Security.AuthorizationItemSet* arg_rights, Security.AuthorizationFlags arg_flags, Security.AuthorizationItemSet* arg_environment, Security.AuthorizationItemSet** arg_authorizedRights, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationItemSet*, Security.AuthorizationFlags, Security.AuthorizationItemSet*, Security.AuthorizationItemSet**, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObtainWithRightsFlagsEnvironmentAuthorizedRightsError.Value, Native.Library, "obtainWithRights:flags:environment:authorizedRights:error:"u8), arg_rights, arg_flags, arg_environment, arg_authorizedRights, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ptr_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ObtainWithRightsFlagsEnvironmentAuthorizedRightsError.Value, Native.Library, "obtainWithRights:flags:environment:authorizedRights:error:"u8), arg_rights, (uint)arg_flags, arg_environment, arg_authorizedRights, arg_error);
         private static class Cache_PermitWithRightsFlagsEnvironmentAuthorizedRights { internal static nint Value; }
         public int PermitWithRightsFlagsEnvironmentAuthorizedRights(Security.AuthorizationItemSet* arg_rights, Security.AuthorizationFlags arg_flags, Security.AuthorizationItemSet* arg_environment, Security.AuthorizationItemSet* arg_authorizedRights) =>
-            ((delegate* unmanaged<nint, nint, Security.AuthorizationItemSet*, Security.AuthorizationFlags, Security.AuthorizationItemSet*, Security.AuthorizationItemSet*, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PermitWithRightsFlagsEnvironmentAuthorizedRights.Value, Native.Library, "permitWithRights:flags:environment:authorizedRights:"u8), arg_rights, arg_flags, arg_environment, arg_authorizedRights);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ptr_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_PermitWithRightsFlagsEnvironmentAuthorizedRights.Value, Native.Library, "permitWithRights:flags:environment:authorizedRights:"u8), arg_rights, (uint)arg_flags, arg_environment, arg_authorizedRights);
         private static class Cache_PermitWithRightFlags { internal static nint Value; }
         public int PermitWithRightFlags(sbyte* arg_rightName, Security.AuthorizationFlags arg_flags) =>
-            ((delegate* unmanaged<nint, nint, sbyte*, Security.AuthorizationFlags, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PermitWithRightFlags.Value, Native.Library, "permitWithRight:flags:"u8), arg_rightName, arg_flags);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_int(Handle, ObjCRuntime.Selector(ref Cache_PermitWithRightFlags.Value, Native.Library, "permitWithRight:flags:"u8), arg_rightName, (uint)arg_flags);
     }
 }

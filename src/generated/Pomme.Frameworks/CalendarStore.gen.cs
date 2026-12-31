@@ -15,61 +15,61 @@ public static unsafe partial class CalendarStore
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultCalendarStore { internal static nint Value; }
         public static CalendarStore.CalCalendarStore DefaultCalendarStore() =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalCalendarStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultCalendarStore.Value, Native.Library, "defaultCalendarStore"u8));
+            new CalendarStore.CalCalendarStore(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultCalendarStore.Value, Native.Library, "defaultCalendarStore"u8)));
         private static class Cache_Calendars { internal static nint Value; }
         public Foundation.NSArray Calendars() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Calendars.Value, Native.Library, "calendars"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Calendars.Value, Native.Library, "calendars"u8)));
         private static class Cache_CalendarWithUID { internal static nint Value; }
         public CalendarStore.CalCalendar CalendarWithUID(Foundation.NSString arg_UID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CalendarStore.CalCalendar>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CalendarWithUID.Value, Native.Library, "calendarWithUID:"u8), arg_UID);
+            new CalendarStore.CalCalendar(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CalendarWithUID.Value, Native.Library, "calendarWithUID:"u8), arg_UID.Handle));
         private static class Cache_SaveCalendarError { internal static nint Value; }
         public bool SaveCalendarError(CalendarStore.CalCalendar arg_calendar, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalCalendar, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveCalendarError.Value, Native.Library, "saveCalendar:error:"u8), arg_calendar, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SaveCalendarError.Value, Native.Library, "saveCalendar:error:"u8), arg_calendar.Handle, arg_error);
         private static class Cache_RemoveCalendarError { internal static nint Value; }
         public bool RemoveCalendarError(CalendarStore.CalCalendar arg_calendar, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalCalendar, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveCalendarError.Value, Native.Library, "removeCalendar:error:"u8), arg_calendar, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveCalendarError.Value, Native.Library, "removeCalendar:error:"u8), arg_calendar.Handle, arg_error);
         private static class Cache_EventsWithPredicate { internal static nint Value; }
         public Foundation.NSArray EventsWithPredicate(Foundation.NSPredicate arg_predicate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EventsWithPredicate.Value, Native.Library, "eventsWithPredicate:"u8), arg_predicate);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EventsWithPredicate.Value, Native.Library, "eventsWithPredicate:"u8), arg_predicate.Handle));
         private static class Cache_EventWithUIDOccurrence { internal static nint Value; }
         public CalendarStore.CalEvent EventWithUIDOccurrence(Foundation.NSString arg_uid, Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDate, CalendarStore.CalEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EventWithUIDOccurrence.Value, Native.Library, "eventWithUID:occurrence:"u8), arg_uid, arg_date);
+            new CalendarStore.CalEvent(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EventWithUIDOccurrence.Value, Native.Library, "eventWithUID:occurrence:"u8), arg_uid.Handle, arg_date.Handle));
         private static class Cache_TasksWithPredicate { internal static nint Value; }
         public Foundation.NSArray TasksWithPredicate(Foundation.NSPredicate arg_predicate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TasksWithPredicate.Value, Native.Library, "tasksWithPredicate:"u8), arg_predicate);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TasksWithPredicate.Value, Native.Library, "tasksWithPredicate:"u8), arg_predicate.Handle));
         private static class Cache_TaskWithUID { internal static nint Value; }
         public CalendarStore.CalTask TaskWithUID(Foundation.NSString arg_uid) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CalendarStore.CalTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TaskWithUID.Value, Native.Library, "taskWithUID:"u8), arg_uid);
+            new CalendarStore.CalTask(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TaskWithUID.Value, Native.Library, "taskWithUID:"u8), arg_uid.Handle));
         private static class Cache_SaveEventSpanError { internal static nint Value; }
         public bool SaveEventSpanError(CalendarStore.CalEvent arg_event, CalendarStore.CalSpan arg_span, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalEvent, CalendarStore.CalSpan, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveEventSpanError.Value, Native.Library, "saveEvent:span:error:"u8), arg_event, arg_span, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SaveEventSpanError.Value, Native.Library, "saveEvent:span:error:"u8), arg_event.Handle, (uint)arg_span, arg_error);
         private static class Cache_RemoveEventSpanError { internal static nint Value; }
         public bool RemoveEventSpanError(CalendarStore.CalEvent arg_event, CalendarStore.CalSpan arg_span, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalEvent, CalendarStore.CalSpan, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveEventSpanError.Value, Native.Library, "removeEvent:span:error:"u8), arg_event, arg_span, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveEventSpanError.Value, Native.Library, "removeEvent:span:error:"u8), arg_event.Handle, (uint)arg_span, arg_error);
         private static class Cache_SaveTaskError { internal static nint Value; }
         public bool SaveTaskError(CalendarStore.CalTask arg_task, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalTask, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveTaskError.Value, Native.Library, "saveTask:error:"u8), arg_task, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SaveTaskError.Value, Native.Library, "saveTask:error:"u8), arg_task.Handle, arg_error);
         private static class Cache_RemoveTaskError { internal static nint Value; }
         public bool RemoveTaskError(CalendarStore.CalTask arg_task, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalTask, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveTaskError.Value, Native.Library, "removeTask:error:"u8), arg_task, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveTaskError.Value, Native.Library, "removeTask:error:"u8), arg_task.Handle, arg_error);
         private static class Cache_EventPredicateWithStartDateEndDateCalendars { internal static nint Value; }
         public static Foundation.NSPredicate EventPredicateWithStartDateEndDateCalendars(Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSArray arg_calendars) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, Foundation.NSArray, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EventPredicateWithStartDateEndDateCalendars.Value, Native.Library, "eventPredicateWithStartDate:endDate:calendars:"u8), arg_startDate, arg_endDate, arg_calendars);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EventPredicateWithStartDateEndDateCalendars.Value, Native.Library, "eventPredicateWithStartDate:endDate:calendars:"u8), arg_startDate.Handle, arg_endDate.Handle, arg_calendars.Handle));
         private static class Cache_EventPredicateWithStartDateEndDateUIDCalendars { internal static nint Value; }
         public static Foundation.NSPredicate EventPredicateWithStartDateEndDateUIDCalendars(Foundation.NSDate arg_startDate, Foundation.NSDate arg_endDate, Foundation.NSString arg_UID, Foundation.NSArray arg_calendars) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate, Foundation.NSString, Foundation.NSArray, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EventPredicateWithStartDateEndDateUIDCalendars.Value, Native.Library, "eventPredicateWithStartDate:endDate:UID:calendars:"u8), arg_startDate, arg_endDate, arg_UID, arg_calendars);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EventPredicateWithStartDateEndDateUIDCalendars.Value, Native.Library, "eventPredicateWithStartDate:endDate:UID:calendars:"u8), arg_startDate.Handle, arg_endDate.Handle, arg_UID.Handle, arg_calendars.Handle));
         private static class Cache_TaskPredicateWithCalendars { internal static nint Value; }
         public static Foundation.NSPredicate TaskPredicateWithCalendars(Foundation.NSArray arg_calendars) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TaskPredicateWithCalendars.Value, Native.Library, "taskPredicateWithCalendars:"u8), arg_calendars);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TaskPredicateWithCalendars.Value, Native.Library, "taskPredicateWithCalendars:"u8), arg_calendars.Handle));
         private static class Cache_TaskPredicateWithUncompletedTasks { internal static nint Value; }
         public static Foundation.NSPredicate TaskPredicateWithUncompletedTasks(Foundation.NSArray arg_calendars) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TaskPredicateWithUncompletedTasks.Value, Native.Library, "taskPredicateWithUncompletedTasks:"u8), arg_calendars);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TaskPredicateWithUncompletedTasks.Value, Native.Library, "taskPredicateWithUncompletedTasks:"u8), arg_calendars.Handle));
         private static class Cache_TaskPredicateWithUncompletedTasksDueBeforeCalendars { internal static nint Value; }
         public static Foundation.NSPredicate TaskPredicateWithUncompletedTasksDueBeforeCalendars(Foundation.NSDate arg_dueDate, Foundation.NSArray arg_calendars) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSArray, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TaskPredicateWithUncompletedTasksDueBeforeCalendars.Value, Native.Library, "taskPredicateWithUncompletedTasksDueBefore:calendars:"u8), arg_dueDate, arg_calendars);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TaskPredicateWithUncompletedTasksDueBeforeCalendars.Value, Native.Library, "taskPredicateWithUncompletedTasksDueBefore:calendars:"u8), arg_dueDate.Handle, arg_calendars.Handle));
         private static class Cache_TaskPredicateWithTasksCompletedSinceCalendars { internal static nint Value; }
         public static Foundation.NSPredicate TaskPredicateWithTasksCompletedSinceCalendars(Foundation.NSDate arg_completedSince, Foundation.NSArray arg_calendars) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSArray, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TaskPredicateWithTasksCompletedSinceCalendars.Value, Native.Library, "taskPredicateWithTasksCompletedSince:calendars:"u8), arg_completedSince, arg_calendars);
+            new Foundation.NSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TaskPredicateWithTasksCompletedSinceCalendars.Value, Native.Library, "taskPredicateWithTasksCompletedSince:calendars:"u8), arg_completedSince.Handle, arg_calendars.Handle));
     }
     public readonly partial struct CalCalendar(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -81,34 +81,34 @@ public static unsafe partial class CalendarStore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Calendar { internal static nint Value; }
         public static ObjCRuntime.ObjCObject Calendar() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Calendar.Value, Native.Library, "calendar"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Calendar.Value, Native.Library, "calendar"u8)));
         private static class Cache_Color { internal static nint Value; }
         public AppKit.NSColor Color() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8)));
         private static class Cache_SetColor { internal static nint Value; }
         public void SetColor(AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color.Handle);
         private static class Cache_Notes { internal static nint Value; }
         public Foundation.NSString Notes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Notes.Value, Native.Library, "notes"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Notes.Value, Native.Library, "notes"u8)));
         private static class Cache_SetNotes { internal static nint Value; }
         public void SetNotes(Foundation.NSString arg_notes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNotes.Value, Native.Library, "setNotes:"u8), arg_notes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNotes.Value, Native.Library, "setNotes:"u8), arg_notes.Handle);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_Type { internal static nint Value; }
         public Foundation.NSString Type() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
         private static class Cache_Uid { internal static nint Value; }
         public Foundation.NSString Uid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Uid.Value, Native.Library, "uid"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Uid.Value, Native.Library, "uid"u8)));
         private static class Cache_IsEditable { internal static nint Value; }
         public bool IsEditable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEditable.Value, Native.Library, "isEditable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEditable.Value, Native.Library, "isEditable"u8));
     }
     public readonly partial struct CalEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -119,46 +119,46 @@ public static unsafe partial class CalendarStore
         public CalendarStore.CalCalendarItem AsCalCalendarItem => new(Handle);
         private static class Cache_Event { internal static nint Value; }
         public static ObjCRuntime.ObjCObject Event() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Event.Value, Native.Library, "event"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Event.Value, Native.Library, "event"u8)));
         private static class Cache_IsAllDay { internal static nint Value; }
         public bool IsAllDay() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAllDay.Value, Native.Library, "isAllDay"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAllDay.Value, Native.Library, "isAllDay"u8));
         private static class Cache_SetIsAllDay { internal static nint Value; }
         public void SetIsAllDay(bool arg_isAllDay) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIsAllDay.Value, Native.Library, "setIsAllDay:"u8), arg_isAllDay);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIsAllDay.Value, Native.Library, "setIsAllDay:"u8), arg_isAllDay);
         private static class Cache_Location { internal static nint Value; }
         public Foundation.NSString Location() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_SetLocation { internal static nint Value; }
         public void SetLocation(Foundation.NSString arg_location) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocation.Value, Native.Library, "setLocation:"u8), arg_location);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocation.Value, Native.Library, "setLocation:"u8), arg_location.Handle);
         private static class Cache_RecurrenceRule { internal static nint Value; }
         public CalendarStore.CalRecurrenceRule RecurrenceRule() =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalRecurrenceRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecurrenceRule.Value, Native.Library, "recurrenceRule"u8));
+            new CalendarStore.CalRecurrenceRule(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecurrenceRule.Value, Native.Library, "recurrenceRule"u8)));
         private static class Cache_SetRecurrenceRule { internal static nint Value; }
         public void SetRecurrenceRule(CalendarStore.CalRecurrenceRule arg_recurrenceRule) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalRecurrenceRule, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRecurrenceRule.Value, Native.Library, "setRecurrenceRule:"u8), arg_recurrenceRule);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRecurrenceRule.Value, Native.Library, "setRecurrenceRule:"u8), arg_recurrenceRule.Handle);
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_SetStartDate { internal static nint Value; }
         public void SetStartDate(Foundation.NSDate arg_startDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStartDate.Value, Native.Library, "setStartDate:"u8), arg_startDate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStartDate.Value, Native.Library, "setStartDate:"u8), arg_startDate.Handle);
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_SetEndDate { internal static nint Value; }
         public void SetEndDate(Foundation.NSDate arg_endDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEndDate.Value, Native.Library, "setEndDate:"u8), arg_endDate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEndDate.Value, Native.Library, "setEndDate:"u8), arg_endDate.Handle);
         private static class Cache_Attendees { internal static nint Value; }
         public Foundation.NSArray Attendees() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attendees.Value, Native.Library, "attendees"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attendees.Value, Native.Library, "attendees"u8)));
         private static class Cache_IsDetached { internal static nint Value; }
         public bool IsDetached() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDetached.Value, Native.Library, "isDetached"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDetached.Value, Native.Library, "isDetached"u8));
         private static class Cache_Occurrence { internal static nint Value; }
         public Foundation.NSDate Occurrence() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Occurrence.Value, Native.Library, "occurrence"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Occurrence.Value, Native.Library, "occurrence"u8)));
     }
     public readonly partial struct CalCalendarItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -170,58 +170,58 @@ public static unsafe partial class CalendarStore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_HasAlarm { internal static nint Value; }
         public bool HasAlarm() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasAlarm.Value, Native.Library, "hasAlarm"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasAlarm.Value, Native.Library, "hasAlarm"u8));
         private static class Cache_NextAlarmDate { internal static nint Value; }
         public Foundation.NSDate NextAlarmDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextAlarmDate.Value, Native.Library, "nextAlarmDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextAlarmDate.Value, Native.Library, "nextAlarmDate"u8)));
         private static class Cache_AddAlarm { internal static nint Value; }
         public void AddAlarm(CalendarStore.CalAlarm arg_alarm) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalAlarm, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAlarm.Value, Native.Library, "addAlarm:"u8), arg_alarm);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAlarm.Value, Native.Library, "addAlarm:"u8), arg_alarm.Handle);
         private static class Cache_AddAlarms { internal static nint Value; }
         public void AddAlarms(Foundation.NSArray arg_alarms) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAlarms.Value, Native.Library, "addAlarms:"u8), arg_alarms);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAlarms.Value, Native.Library, "addAlarms:"u8), arg_alarms.Handle);
         private static class Cache_RemoveAlarm { internal static nint Value; }
         public void RemoveAlarm(CalendarStore.CalAlarm arg_alarm) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalAlarm, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAlarm.Value, Native.Library, "removeAlarm:"u8), arg_alarm);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAlarm.Value, Native.Library, "removeAlarm:"u8), arg_alarm.Handle);
         private static class Cache_RemoveAlarms { internal static nint Value; }
         public void RemoveAlarms(Foundation.NSArray arg_alarms) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAlarms.Value, Native.Library, "removeAlarms:"u8), arg_alarms);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAlarms.Value, Native.Library, "removeAlarms:"u8), arg_alarms.Handle);
         private static class Cache_Calendar { internal static nint Value; }
         public CalendarStore.CalCalendar Calendar() =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalCalendar>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Calendar.Value, Native.Library, "calendar"u8));
+            new CalendarStore.CalCalendar(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Calendar.Value, Native.Library, "calendar"u8)));
         private static class Cache_SetCalendar { internal static nint Value; }
         public void SetCalendar(CalendarStore.CalCalendar arg_calendar) =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalCalendar, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCalendar.Value, Native.Library, "setCalendar:"u8), arg_calendar);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCalendar.Value, Native.Library, "setCalendar:"u8), arg_calendar.Handle);
         private static class Cache_Notes { internal static nint Value; }
         public Foundation.NSString Notes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Notes.Value, Native.Library, "notes"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Notes.Value, Native.Library, "notes"u8)));
         private static class Cache_SetNotes { internal static nint Value; }
         public void SetNotes(Foundation.NSString arg_notes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNotes.Value, Native.Library, "setNotes:"u8), arg_notes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNotes.Value, Native.Library, "setNotes:"u8), arg_notes.Handle);
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_SetUrl { internal static nint Value; }
         public void SetUrl(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUrl.Value, Native.Library, "setUrl:"u8), arg_url);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUrl.Value, Native.Library, "setUrl:"u8), arg_url.Handle);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_Uid { internal static nint Value; }
         public Foundation.NSString Uid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Uid.Value, Native.Library, "uid"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Uid.Value, Native.Library, "uid"u8)));
         private static class Cache_DateStamp { internal static nint Value; }
         public Foundation.NSDate DateStamp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateStamp.Value, Native.Library, "dateStamp"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DateStamp.Value, Native.Library, "dateStamp"u8)));
         private static class Cache_Alarms { internal static nint Value; }
         public Foundation.NSArray Alarms() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Alarms.Value, Native.Library, "alarms"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Alarms.Value, Native.Library, "alarms"u8)));
         private static class Cache_SetAlarms { internal static nint Value; }
         public void SetAlarms(Foundation.NSArray arg_alarms) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAlarms.Value, Native.Library, "setAlarms:"u8), arg_alarms);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlarms.Value, Native.Library, "setAlarms:"u8), arg_alarms.Handle);
     }
     public readonly partial struct CalAlarm(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -233,58 +233,58 @@ public static unsafe partial class CalendarStore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Alarm { internal static nint Value; }
         public static ObjCRuntime.ObjCObject Alarm() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Alarm.Value, Native.Library, "alarm"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Alarm.Value, Native.Library, "alarm"u8)));
         private static class Cache_SetAcknowledged { internal static nint Value; }
         public void SetAcknowledged(Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAcknowledged.Value, Native.Library, "setAcknowledged:"u8), arg_date);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAcknowledged.Value, Native.Library, "setAcknowledged:"u8), arg_date.Handle);
         private static class Cache_Acknowledged { internal static nint Value; }
         public Foundation.NSDate Acknowledged() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Acknowledged.Value, Native.Library, "acknowledged"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Acknowledged.Value, Native.Library, "acknowledged"u8)));
         private static class Cache_SetRelatedTo { internal static nint Value; }
         public void SetRelatedTo(Foundation.NSString arg_relatedTo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRelatedTo.Value, Native.Library, "setRelatedTo:"u8), arg_relatedTo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRelatedTo.Value, Native.Library, "setRelatedTo:"u8), arg_relatedTo.Handle);
         private static class Cache_RelatedTo { internal static nint Value; }
         public Foundation.NSString RelatedTo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelatedTo.Value, Native.Library, "relatedTo"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RelatedTo.Value, Native.Library, "relatedTo"u8)));
         private static class Cache_TriggerDateRelativeTo { internal static nint Value; }
         public Foundation.NSDate TriggerDateRelativeTo(Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerDateRelativeTo.Value, Native.Library, "triggerDateRelativeTo:"u8), arg_date);
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TriggerDateRelativeTo.Value, Native.Library, "triggerDateRelativeTo:"u8), arg_date.Handle));
         private static class Cache_Action { internal static nint Value; }
         public Foundation.NSString Action() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8)));
         private static class Cache_SetAction { internal static nint Value; }
         public void SetAction(Foundation.NSString arg_action) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAction.Value, Native.Library, "setAction:"u8), arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAction.Value, Native.Library, "setAction:"u8), arg_action.Handle);
         private static class Cache_Sound { internal static nint Value; }
         public Foundation.NSString Sound() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sound.Value, Native.Library, "sound"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sound.Value, Native.Library, "sound"u8)));
         private static class Cache_SetSound { internal static nint Value; }
         public void SetSound(Foundation.NSString arg_sound) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSound.Value, Native.Library, "setSound:"u8), arg_sound);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSound.Value, Native.Library, "setSound:"u8), arg_sound.Handle);
         private static class Cache_EmailAddress { internal static nint Value; }
         public Foundation.NSString EmailAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmailAddress.Value, Native.Library, "emailAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmailAddress.Value, Native.Library, "emailAddress"u8)));
         private static class Cache_SetEmailAddress { internal static nint Value; }
         public void SetEmailAddress(Foundation.NSString arg_emailAddress) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEmailAddress.Value, Native.Library, "setEmailAddress:"u8), arg_emailAddress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmailAddress.Value, Native.Library, "setEmailAddress:"u8), arg_emailAddress.Handle);
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_SetUrl { internal static nint Value; }
         public void SetUrl(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUrl.Value, Native.Library, "setUrl:"u8), arg_url);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUrl.Value, Native.Library, "setUrl:"u8), arg_url.Handle);
         private static class Cache_RelativeTrigger { internal static nint Value; }
         public double RelativeTrigger() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelativeTrigger.Value, Native.Library, "relativeTrigger"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RelativeTrigger.Value, Native.Library, "relativeTrigger"u8));
         private static class Cache_SetRelativeTrigger { internal static nint Value; }
         public void SetRelativeTrigger(double arg_relativeTrigger) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRelativeTrigger.Value, Native.Library, "setRelativeTrigger:"u8), arg_relativeTrigger);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRelativeTrigger.Value, Native.Library, "setRelativeTrigger:"u8), arg_relativeTrigger);
         private static class Cache_AbsoluteTrigger { internal static nint Value; }
         public Foundation.NSDate AbsoluteTrigger() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AbsoluteTrigger.Value, Native.Library, "absoluteTrigger"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AbsoluteTrigger.Value, Native.Library, "absoluteTrigger"u8)));
         private static class Cache_SetAbsoluteTrigger { internal static nint Value; }
         public void SetAbsoluteTrigger(Foundation.NSDate arg_absoluteTrigger) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAbsoluteTrigger.Value, Native.Library, "setAbsoluteTrigger:"u8), arg_absoluteTrigger);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAbsoluteTrigger.Value, Native.Library, "setAbsoluteTrigger:"u8), arg_absoluteTrigger.Handle);
     }
     public readonly partial struct CalRecurrenceRule(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -296,55 +296,55 @@ public static unsafe partial class CalendarStore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitDailyRecurrenceWithIntervalEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitDailyRecurrenceWithIntervalEnd(nuint arg_interval, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitDailyRecurrenceWithIntervalEnd.Value, Native.Library, "initDailyRecurrenceWithInterval:end:"u8), arg_interval, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitDailyRecurrenceWithIntervalEnd.Value, Native.Library, "initDailyRecurrenceWithInterval:end:"u8), arg_interval, arg_end.Handle));
         private static class Cache_InitWeeklyRecurrenceWithIntervalEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWeeklyRecurrenceWithIntervalEnd(nuint arg_interval, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWeeklyRecurrenceWithIntervalEnd.Value, Native.Library, "initWeeklyRecurrenceWithInterval:end:"u8), arg_interval, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWeeklyRecurrenceWithIntervalEnd.Value, Native.Library, "initWeeklyRecurrenceWithInterval:end:"u8), arg_interval, arg_end.Handle));
         private static class Cache_InitWeeklyRecurrenceWithIntervalForDaysOfTheWeekEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWeeklyRecurrenceWithIntervalForDaysOfTheWeekEnd(nuint arg_interval, Foundation.NSArray arg_days, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSArray, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWeeklyRecurrenceWithIntervalForDaysOfTheWeekEnd.Value, Native.Library, "initWeeklyRecurrenceWithInterval:forDaysOfTheWeek:end:"u8), arg_interval, arg_days, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWeeklyRecurrenceWithIntervalForDaysOfTheWeekEnd.Value, Native.Library, "initWeeklyRecurrenceWithInterval:forDaysOfTheWeek:end:"u8), arg_interval, arg_days.Handle, arg_end.Handle));
         private static class Cache_InitMonthlyRecurrenceWithIntervalEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitMonthlyRecurrenceWithIntervalEnd(nuint arg_interval, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitMonthlyRecurrenceWithIntervalEnd.Value, Native.Library, "initMonthlyRecurrenceWithInterval:end:"u8), arg_interval, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitMonthlyRecurrenceWithIntervalEnd.Value, Native.Library, "initMonthlyRecurrenceWithInterval:end:"u8), arg_interval, arg_end.Handle));
         private static class Cache_InitMonthlyRecurrenceWithIntervalForDaysOfTheMonthEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitMonthlyRecurrenceWithIntervalForDaysOfTheMonthEnd(nuint arg_interval, Foundation.NSArray arg_monthDays, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSArray, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitMonthlyRecurrenceWithIntervalForDaysOfTheMonthEnd.Value, Native.Library, "initMonthlyRecurrenceWithInterval:forDaysOfTheMonth:end:"u8), arg_interval, arg_monthDays, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitMonthlyRecurrenceWithIntervalForDaysOfTheMonthEnd.Value, Native.Library, "initMonthlyRecurrenceWithInterval:forDaysOfTheMonth:end:"u8), arg_interval, arg_monthDays.Handle, arg_end.Handle));
         private static class Cache_InitMonthlyRecurrenceWithIntervalForDayOfTheWeekForWeekOfTheMonthEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitMonthlyRecurrenceWithIntervalForDayOfTheWeekForWeekOfTheMonthEnd(nuint arg_interval, nuint arg_weekDay, nint arg_monthWeek, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, nint, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitMonthlyRecurrenceWithIntervalForDayOfTheWeekForWeekOfTheMonthEnd.Value, Native.Library, "initMonthlyRecurrenceWithInterval:forDayOfTheWeek:forWeekOfTheMonth:end:"u8), arg_interval, arg_weekDay, arg_monthWeek, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitMonthlyRecurrenceWithIntervalForDayOfTheWeekForWeekOfTheMonthEnd.Value, Native.Library, "initMonthlyRecurrenceWithInterval:forDayOfTheWeek:forWeekOfTheMonth:end:"u8), arg_interval, arg_weekDay, arg_monthWeek, arg_end.Handle));
         private static class Cache_InitYearlyRecurrenceWithIntervalEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitYearlyRecurrenceWithIntervalEnd(nuint arg_interval, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitYearlyRecurrenceWithIntervalEnd.Value, Native.Library, "initYearlyRecurrenceWithInterval:end:"u8), arg_interval, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitYearlyRecurrenceWithIntervalEnd.Value, Native.Library, "initYearlyRecurrenceWithInterval:end:"u8), arg_interval, arg_end.Handle));
         private static class Cache_InitYearlyRecurrenceWithIntervalForMonthsOfTheYearEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitYearlyRecurrenceWithIntervalForMonthsOfTheYearEnd(nuint arg_interval, Foundation.NSArray arg_months, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSArray, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitYearlyRecurrenceWithIntervalForMonthsOfTheYearEnd.Value, Native.Library, "initYearlyRecurrenceWithInterval:forMonthsOfTheYear:end:"u8), arg_interval, arg_months, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitYearlyRecurrenceWithIntervalForMonthsOfTheYearEnd.Value, Native.Library, "initYearlyRecurrenceWithInterval:forMonthsOfTheYear:end:"u8), arg_interval, arg_months.Handle, arg_end.Handle));
         private static class Cache_InitYearlyRecurrenceWithIntervalForDayOfTheWeekForWeekOfTheMonthForMonthsOfTheYearEnd { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitYearlyRecurrenceWithIntervalForDayOfTheWeekForWeekOfTheMonthForMonthsOfTheYearEnd(nuint arg_interval, nuint arg_weekDay, nint arg_monthWeek, Foundation.NSArray arg_months, CalendarStore.CalRecurrenceEnd arg_end) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, nint, Foundation.NSArray, CalendarStore.CalRecurrenceEnd, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitYearlyRecurrenceWithIntervalForDayOfTheWeekForWeekOfTheMonthForMonthsOfTheYearEnd.Value, Native.Library, "initYearlyRecurrenceWithInterval:forDayOfTheWeek:forWeekOfTheMonth:forMonthsOfTheYear:end:"u8), arg_interval, arg_weekDay, arg_monthWeek, arg_months, arg_end);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitYearlyRecurrenceWithIntervalForDayOfTheWeekForWeekOfTheMonthForMonthsOfTheYearEnd.Value, Native.Library, "initYearlyRecurrenceWithInterval:forDayOfTheWeek:forWeekOfTheMonth:forMonthsOfTheYear:end:"u8), arg_interval, arg_weekDay, arg_monthWeek, arg_months.Handle, arg_end.Handle));
         private static class Cache_RecurrenceEnd { internal static nint Value; }
         public CalendarStore.CalRecurrenceEnd RecurrenceEnd() =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalRecurrenceEnd>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecurrenceEnd.Value, Native.Library, "recurrenceEnd"u8));
+            new CalendarStore.CalRecurrenceEnd(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecurrenceEnd.Value, Native.Library, "recurrenceEnd"u8)));
         private static class Cache_RecurrenceType { internal static nint Value; }
         public CalendarStore.CalRecurrenceType RecurrenceType() =>
-            ((delegate* unmanaged<nint, nint, CalendarStore.CalRecurrenceType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecurrenceType.Value, Native.Library, "recurrenceType"u8));
+            (CalendarStore.CalRecurrenceType)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_RecurrenceType.Value, Native.Library, "recurrenceType"u8));
         private static class Cache_RecurrenceInterval { internal static nint Value; }
         public nuint RecurrenceInterval() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecurrenceInterval.Value, Native.Library, "recurrenceInterval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_RecurrenceInterval.Value, Native.Library, "recurrenceInterval"u8));
         private static class Cache_FirstDayOfTheWeek { internal static nint Value; }
         public nuint FirstDayOfTheWeek() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FirstDayOfTheWeek.Value, Native.Library, "firstDayOfTheWeek"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_FirstDayOfTheWeek.Value, Native.Library, "firstDayOfTheWeek"u8));
         private static class Cache_DaysOfTheWeek { internal static nint Value; }
         public Foundation.NSArray DaysOfTheWeek() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DaysOfTheWeek.Value, Native.Library, "daysOfTheWeek"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DaysOfTheWeek.Value, Native.Library, "daysOfTheWeek"u8)));
         private static class Cache_DaysOfTheMonth { internal static nint Value; }
         public Foundation.NSArray DaysOfTheMonth() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DaysOfTheMonth.Value, Native.Library, "daysOfTheMonth"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DaysOfTheMonth.Value, Native.Library, "daysOfTheMonth"u8)));
         private static class Cache_NthWeekDaysOfTheMonth { internal static nint Value; }
         public Foundation.NSArray NthWeekDaysOfTheMonth() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NthWeekDaysOfTheMonth.Value, Native.Library, "nthWeekDaysOfTheMonth"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NthWeekDaysOfTheMonth.Value, Native.Library, "nthWeekDaysOfTheMonth"u8)));
         private static class Cache_MonthsOfTheYear { internal static nint Value; }
         public Foundation.NSArray MonthsOfTheYear() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MonthsOfTheYear.Value, Native.Library, "monthsOfTheYear"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MonthsOfTheYear.Value, Native.Library, "monthsOfTheYear"u8)));
     }
     public readonly partial struct CalRecurrenceEnd(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -356,19 +356,19 @@ public static unsafe partial class CalendarStore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RecurrenceEndWithEndDate { internal static nint Value; }
         public static ObjCRuntime.ObjCObject RecurrenceEndWithEndDate(Foundation.NSDate arg_endDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecurrenceEndWithEndDate.Value, Native.Library, "recurrenceEndWithEndDate:"u8), arg_endDate);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecurrenceEndWithEndDate.Value, Native.Library, "recurrenceEndWithEndDate:"u8), arg_endDate.Handle));
         private static class Cache_RecurrenceEndWithOccurrenceCount { internal static nint Value; }
         public static ObjCRuntime.ObjCObject RecurrenceEndWithOccurrenceCount(nuint arg_occurrenceCount) =>
-            ((delegate* unmanaged<nint, nint, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecurrenceEndWithOccurrenceCount.Value, Native.Library, "recurrenceEndWithOccurrenceCount:"u8), arg_occurrenceCount);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecurrenceEndWithOccurrenceCount.Value, Native.Library, "recurrenceEndWithOccurrenceCount:"u8), arg_occurrenceCount));
         private static class Cache_UsesEndDate { internal static nint Value; }
         public bool UsesEndDate() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesEndDate.Value, Native.Library, "usesEndDate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesEndDate.Value, Native.Library, "usesEndDate"u8));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_OccurrenceCount { internal static nint Value; }
         public nuint OccurrenceCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OccurrenceCount.Value, Native.Library, "occurrenceCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OccurrenceCount.Value, Native.Library, "occurrenceCount"u8));
     }
     public readonly partial struct CalTask(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -379,31 +379,31 @@ public static unsafe partial class CalendarStore
         public CalendarStore.CalCalendarItem AsCalCalendarItem => new(Handle);
         private static class Cache_Task { internal static nint Value; }
         public static ObjCRuntime.ObjCObject Task() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Task.Value, Native.Library, "task"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Task.Value, Native.Library, "task"u8)));
         private static class Cache_DueDate { internal static nint Value; }
         public Foundation.NSDate DueDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DueDate.Value, Native.Library, "dueDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DueDate.Value, Native.Library, "dueDate"u8)));
         private static class Cache_SetDueDate { internal static nint Value; }
         public void SetDueDate(Foundation.NSDate arg_dueDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDueDate.Value, Native.Library, "setDueDate:"u8), arg_dueDate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDueDate.Value, Native.Library, "setDueDate:"u8), arg_dueDate.Handle);
         private static class Cache_Priority { internal static nint Value; }
         public nuint Priority() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Priority.Value, Native.Library, "priority"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Priority.Value, Native.Library, "priority"u8));
         private static class Cache_SetPriority { internal static nint Value; }
         public void SetPriority(nuint arg_priority) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPriority.Value, Native.Library, "setPriority:"u8), arg_priority);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPriority.Value, Native.Library, "setPriority:"u8), arg_priority);
         private static class Cache_IsCompleted { internal static nint Value; }
         public bool IsCompleted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompleted.Value, Native.Library, "isCompleted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCompleted.Value, Native.Library, "isCompleted"u8));
         private static class Cache_SetIsCompleted { internal static nint Value; }
         public void SetIsCompleted(bool arg_isCompleted) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIsCompleted.Value, Native.Library, "setIsCompleted:"u8), arg_isCompleted);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIsCompleted.Value, Native.Library, "setIsCompleted:"u8), arg_isCompleted);
         private static class Cache_CompletedDate { internal static nint Value; }
         public Foundation.NSDate CompletedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompletedDate.Value, Native.Library, "completedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompletedDate.Value, Native.Library, "completedDate"u8)));
         private static class Cache_SetCompletedDate { internal static nint Value; }
         public void SetCompletedDate(Foundation.NSDate arg_completedDate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCompletedDate.Value, Native.Library, "setCompletedDate:"u8), arg_completedDate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCompletedDate.Value, Native.Library, "setCompletedDate:"u8), arg_completedDate.Handle);
     }
     public readonly partial struct CalNthWeekDay(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -415,10 +415,10 @@ public static unsafe partial class CalendarStore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DayOfTheWeek { internal static nint Value; }
         public nuint DayOfTheWeek() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DayOfTheWeek.Value, Native.Library, "dayOfTheWeek"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_DayOfTheWeek.Value, Native.Library, "dayOfTheWeek"u8));
         private static class Cache_WeekNumber { internal static nint Value; }
         public nint WeekNumber() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WeekNumber.Value, Native.Library, "weekNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WeekNumber.Value, Native.Library, "weekNumber"u8));
     }
     public readonly partial struct CalAttendee(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -430,13 +430,13 @@ public static unsafe partial class CalendarStore
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Address { internal static nint Value; }
         public Foundation.NSURL Address() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8)));
         private static class Cache_CommonName { internal static nint Value; }
         public Foundation.NSString CommonName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommonName.Value, Native.Library, "commonName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CommonName.Value, Native.Library, "commonName"u8)));
         private static class Cache_Status { internal static nint Value; }
         public Foundation.NSString Status() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8)));
     }
     public enum CalSpan : uint
     {

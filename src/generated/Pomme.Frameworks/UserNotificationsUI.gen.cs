@@ -15,37 +15,37 @@ public static unsafe partial class UserNotificationsUI
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidReceiveNotification { internal static nint Value; }
         public void DidReceiveNotification(UserNotifications.UNNotification arg_notification) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveNotification.Value, Native.Library, "didReceiveNotification:"u8), arg_notification);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveNotification.Value, Native.Library, "didReceiveNotification:"u8), arg_notification.Handle);
         private static class Cache_DidReceiveNotificationResponseCompletionHandler { internal static nint Value; }
         public bool CanInvoke_DidReceiveNotificationResponseCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidReceiveNotificationResponseCompletionHandler.Value, Native.Library, "didReceiveNotificationResponse:completionHandler:"u8)));
         public void DidReceiveNotificationResponseCompletionHandler(UserNotifications.UNNotificationResponse arg_response, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, UserNotifications.UNNotificationResponse, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveNotificationResponseCompletionHandler.Value, Native.Library, "didReceiveNotificationResponse:completionHandler:"u8), arg_response, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveNotificationResponseCompletionHandler.Value, Native.Library, "didReceiveNotificationResponse:completionHandler:"u8), arg_response.Handle, arg_completion);
         private static class Cache_MediaPlay { internal static nint Value; }
         public bool CanInvoke_MediaPlay() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MediaPlay.Value, Native.Library, "mediaPlay"u8)));
         public void MediaPlay() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaPlay.Value, Native.Library, "mediaPlay"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MediaPlay.Value, Native.Library, "mediaPlay"u8));
         private static class Cache_MediaPause { internal static nint Value; }
         public bool CanInvoke_MediaPause() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MediaPause.Value, Native.Library, "mediaPause"u8)));
         public void MediaPause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaPause.Value, Native.Library, "mediaPause"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MediaPause.Value, Native.Library, "mediaPause"u8));
         private static class Cache_MediaPlayPauseButtonType { internal static nint Value; }
         public bool CanInvoke_MediaPlayPauseButtonType() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonType.Value, Native.Library, "mediaPlayPauseButtonType"u8)));
         public UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonType MediaPlayPauseButtonType() =>
-            ((delegate* unmanaged<nint, nint, UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonType.Value, Native.Library, "mediaPlayPauseButtonType"u8));
+            (UserNotificationsUI.UNNotificationContentExtensionMediaPlayPauseButtonType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonType.Value, Native.Library, "mediaPlayPauseButtonType"u8));
         private static class Cache_MediaPlayPauseButtonFrame { internal static nint Value; }
         public bool CanInvoke_MediaPlayPauseButtonFrame() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonFrame.Value, Native.Library, "mediaPlayPauseButtonFrame"u8)));
         public CoreFoundation.CGRect MediaPlayPauseButtonFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonFrame.Value, Native.Library, "mediaPlayPauseButtonFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonFrame.Value, Native.Library, "mediaPlayPauseButtonFrame"u8));
         private static class Cache_MediaPlayPauseButtonTintColor { internal static nint Value; }
         public bool CanInvoke_MediaPlayPauseButtonTintColor() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonTintColor.Value, Native.Library, "mediaPlayPauseButtonTintColor"u8)));
         public AppKit.NSColor MediaPlayPauseButtonTintColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonTintColor.Value, Native.Library, "mediaPlayPauseButtonTintColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayPauseButtonTintColor.Value, Native.Library, "mediaPlayPauseButtonTintColor"u8)));
     }
     public enum UNNotificationContentExtensionMediaPlayPauseButtonType : ulong
     {
@@ -68,21 +68,21 @@ public static unsafe partial class UserNotificationsUI
         public Foundation.NSExtensionContext Receiver => new(Handle);
         private static class Cache_PerformNotificationDefaultAction { internal static nint Value; }
         public void PerformNotificationDefaultAction() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformNotificationDefaultAction.Value, Native.Library, "performNotificationDefaultAction"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PerformNotificationDefaultAction.Value, Native.Library, "performNotificationDefaultAction"u8));
         private static class Cache_DismissNotificationContentExtension { internal static nint Value; }
         public void DismissNotificationContentExtension() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DismissNotificationContentExtension.Value, Native.Library, "dismissNotificationContentExtension"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DismissNotificationContentExtension.Value, Native.Library, "dismissNotificationContentExtension"u8));
         private static class Cache_MediaPlayingStarted { internal static nint Value; }
         public void MediaPlayingStarted() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayingStarted.Value, Native.Library, "mediaPlayingStarted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayingStarted.Value, Native.Library, "mediaPlayingStarted"u8));
         private static class Cache_MediaPlayingPaused { internal static nint Value; }
         public void MediaPlayingPaused() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayingPaused.Value, Native.Library, "mediaPlayingPaused"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MediaPlayingPaused.Value, Native.Library, "mediaPlayingPaused"u8));
         private static class Cache_NotificationActions { internal static nint Value; }
         public Foundation.NSArray NotificationActions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotificationActions.Value, Native.Library, "notificationActions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NotificationActions.Value, Native.Library, "notificationActions"u8)));
         private static class Cache_SetNotificationActions { internal static nint Value; }
         public void SetNotificationActions(Foundation.NSArray arg_notificationActions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNotificationActions.Value, Native.Library, "setNotificationActions:"u8), arg_notificationActions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNotificationActions.Value, Native.Library, "setNotificationActions:"u8), arg_notificationActions.Handle);
     }
 }

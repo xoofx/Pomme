@@ -15,10 +15,10 @@ public static unsafe partial class ReplayKit
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_PreviewControllerDelegate { internal static nint Value; }
         public ReplayKit.RPPreviewViewControllerDelegateProtocol PreviewControllerDelegate() =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPPreviewViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewControllerDelegate.Value, Native.Library, "previewControllerDelegate"u8));
+            new ReplayKit.RPPreviewViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviewControllerDelegate.Value, Native.Library, "previewControllerDelegate"u8)));
         private static class Cache_SetPreviewControllerDelegate { internal static nint Value; }
         public void SetPreviewControllerDelegate(ReplayKit.RPPreviewViewControllerDelegateProtocol arg_previewControllerDelegate) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPPreviewViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreviewControllerDelegate.Value, Native.Library, "setPreviewControllerDelegate:"u8), arg_previewControllerDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreviewControllerDelegate.Value, Native.Library, "setPreviewControllerDelegate:"u8), arg_previewControllerDelegate.Handle);
     }
     public readonly partial struct RPPreviewViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -31,12 +31,12 @@ public static unsafe partial class ReplayKit
         public bool CanInvoke_PreviewControllerDidFinish() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinish.Value, Native.Library, "previewControllerDidFinish:"u8)));
         public void PreviewControllerDidFinish(ReplayKit.RPPreviewViewController arg_previewController) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPPreviewViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinish.Value, Native.Library, "previewControllerDidFinish:"u8), arg_previewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinish.Value, Native.Library, "previewControllerDidFinish:"u8), arg_previewController.Handle);
         private static class Cache_PreviewControllerDidFinishWithActivityTypes { internal static nint Value; }
         public bool CanInvoke_PreviewControllerDidFinishWithActivityTypes() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinishWithActivityTypes.Value, Native.Library, "previewController:didFinishWithActivityTypes:"u8)));
         public void PreviewControllerDidFinishWithActivityTypes(ReplayKit.RPPreviewViewController arg_previewController, Foundation.NSSet arg_activityTypes) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPPreviewViewController, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinishWithActivityTypes.Value, Native.Library, "previewController:didFinishWithActivityTypes:"u8), arg_previewController, arg_activityTypes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinishWithActivityTypes.Value, Native.Library, "previewController:didFinishWithActivityTypes:"u8), arg_previewController.Handle, arg_activityTypes.Handle);
     }
     public readonly partial struct RPBroadcastHandler(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -48,10 +48,10 @@ public static unsafe partial class ReplayKit
         public Foundation.NSExtensionRequestHandlingProtocol AsNSExtensionRequestHandlingProtocol => new(Handle);
         private static class Cache_UpdateServiceInfo { internal static nint Value; }
         public void UpdateServiceInfo(Foundation.NSDictionary arg_serviceInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateServiceInfo.Value, Native.Library, "updateServiceInfo:"u8), arg_serviceInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateServiceInfo.Value, Native.Library, "updateServiceInfo:"u8), arg_serviceInfo.Handle);
         private static class Cache_UpdateBroadcastURL { internal static nint Value; }
         public void UpdateBroadcastURL(Foundation.NSURL arg_broadcastURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateBroadcastURL.Value, Native.Library, "updateBroadcastURL:"u8), arg_broadcastURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateBroadcastURL.Value, Native.Library, "updateBroadcastURL:"u8), arg_broadcastURL.Handle);
     }
     public readonly partial struct RPBroadcastSampleHandler(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -62,25 +62,25 @@ public static unsafe partial class ReplayKit
         public ReplayKit.RPBroadcastHandler AsRPBroadcastHandler => new(Handle);
         private static class Cache_BroadcastStartedWithSetupInfo { internal static nint Value; }
         public void BroadcastStartedWithSetupInfo(Foundation.NSDictionary arg_setupInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastStartedWithSetupInfo.Value, Native.Library, "broadcastStartedWithSetupInfo:"u8), arg_setupInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastStartedWithSetupInfo.Value, Native.Library, "broadcastStartedWithSetupInfo:"u8), arg_setupInfo.Handle);
         private static class Cache_BroadcastPaused { internal static nint Value; }
         public void BroadcastPaused() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastPaused.Value, Native.Library, "broadcastPaused"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastPaused.Value, Native.Library, "broadcastPaused"u8));
         private static class Cache_BroadcastResumed { internal static nint Value; }
         public void BroadcastResumed() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastResumed.Value, Native.Library, "broadcastResumed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastResumed.Value, Native.Library, "broadcastResumed"u8));
         private static class Cache_BroadcastFinished { internal static nint Value; }
         public void BroadcastFinished() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastFinished.Value, Native.Library, "broadcastFinished"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastFinished.Value, Native.Library, "broadcastFinished"u8));
         private static class Cache_BroadcastAnnotatedWithApplicationInfo { internal static nint Value; }
         public void BroadcastAnnotatedWithApplicationInfo(Foundation.NSDictionary arg_applicationInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastAnnotatedWithApplicationInfo.Value, Native.Library, "broadcastAnnotatedWithApplicationInfo:"u8), arg_applicationInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastAnnotatedWithApplicationInfo.Value, Native.Library, "broadcastAnnotatedWithApplicationInfo:"u8), arg_applicationInfo.Handle);
         private static class Cache_ProcessSampleBufferWithType { internal static nint Value; }
         public void ProcessSampleBufferWithType(void* arg_sampleBuffer, ReplayKit.RPSampleBufferType arg_sampleBufferType) =>
-            ((delegate* unmanaged<nint, nint, void*, ReplayKit.RPSampleBufferType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessSampleBufferWithType.Value, Native.Library, "processSampleBuffer:withType:"u8), arg_sampleBuffer, arg_sampleBufferType);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_long_void(Handle, ObjCRuntime.Selector(ref Cache_ProcessSampleBufferWithType.Value, Native.Library, "processSampleBuffer:withType:"u8), arg_sampleBuffer, (long)arg_sampleBufferType);
         private static class Cache_FinishBroadcastWithError { internal static nint Value; }
         public void FinishBroadcastWithError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishBroadcastWithError.Value, Native.Library, "finishBroadcastWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishBroadcastWithError.Value, Native.Library, "finishBroadcastWithError:"u8), arg_error.Handle);
     }
     public readonly partial struct RPScreenRecorder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -91,67 +91,67 @@ public static unsafe partial class ReplayKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedRecorder { internal static nint Value; }
         public static ReplayKit.RPScreenRecorder SharedRecorder() =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorder>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedRecorder.Value, Native.Library, "sharedRecorder"u8));
+            new ReplayKit.RPScreenRecorder(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedRecorder.Value, Native.Library, "sharedRecorder"u8)));
         private static class Cache_StartRecordingWithHandler { internal static nint Value; }
         public void StartRecordingWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartRecordingWithHandler.Value, Native.Library, "startRecordingWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartRecordingWithHandler.Value, Native.Library, "startRecordingWithHandler:"u8), arg_handler);
         private static class Cache_StopRecordingWithHandler { internal static nint Value; }
         public void StopRecordingWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopRecordingWithHandler.Value, Native.Library, "stopRecordingWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopRecordingWithHandler.Value, Native.Library, "stopRecordingWithHandler:"u8), arg_handler);
         private static class Cache_StopRecordingWithOutputURLCompletionHandler { internal static nint Value; }
         public void StopRecordingWithOutputURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopRecordingWithOutputURLCompletionHandler.Value, Native.Library, "stopRecordingWithOutputURL:completionHandler:"u8), arg_url, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopRecordingWithOutputURLCompletionHandler.Value, Native.Library, "stopRecordingWithOutputURL:completionHandler:"u8), arg_url.Handle, arg_completionHandler);
         private static class Cache_DiscardRecordingWithHandler { internal static nint Value; }
         public void DiscardRecordingWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscardRecordingWithHandler.Value, Native.Library, "discardRecordingWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DiscardRecordingWithHandler.Value, Native.Library, "discardRecordingWithHandler:"u8), arg_handler);
         private static class Cache_StartCaptureWithHandlerCompletionHandler { internal static nint Value; }
         public void StartCaptureWithHandlerCompletionHandler(nint arg_captureHandler, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartCaptureWithHandlerCompletionHandler.Value, Native.Library, "startCaptureWithHandler:completionHandler:"u8), arg_captureHandler, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartCaptureWithHandlerCompletionHandler.Value, Native.Library, "startCaptureWithHandler:completionHandler:"u8), arg_captureHandler, arg_completionHandler);
         private static class Cache_StopCaptureWithHandler { internal static nint Value; }
         public void StopCaptureWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopCaptureWithHandler.Value, Native.Library, "stopCaptureWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopCaptureWithHandler.Value, Native.Library, "stopCaptureWithHandler:"u8), arg_handler);
         private static class Cache_StartClipBufferingWithCompletionHandler { internal static nint Value; }
         public void StartClipBufferingWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartClipBufferingWithCompletionHandler.Value, Native.Library, "startClipBufferingWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartClipBufferingWithCompletionHandler.Value, Native.Library, "startClipBufferingWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_StopClipBufferingWithCompletionHandler { internal static nint Value; }
         public void StopClipBufferingWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopClipBufferingWithCompletionHandler.Value, Native.Library, "stopClipBufferingWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopClipBufferingWithCompletionHandler.Value, Native.Library, "stopClipBufferingWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_ExportClipToURLDurationCompletionHandler { internal static nint Value; }
         public void ExportClipToURLDurationCompletionHandler(Foundation.NSURL arg_url, double arg_duration, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, double, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExportClipToURLDurationCompletionHandler.Value, Native.Library, "exportClipToURL:duration:completionHandler:"u8), arg_url, arg_duration, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ExportClipToURLDurationCompletionHandler.Value, Native.Library, "exportClipToURL:duration:completionHandler:"u8), arg_url.Handle, arg_duration, arg_completionHandler);
         private static class Cache_Delegate { internal static nint Value; }
         public ReplayKit.RPScreenRecorderDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorderDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ReplayKit.RPScreenRecorderDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ReplayKit.RPScreenRecorderDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorderDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_IsAvailable { internal static nint Value; }
         public bool IsAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
         private static class Cache_IsRecording { internal static nint Value; }
         public bool IsRecording() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRecording.Value, Native.Library, "isRecording"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRecording.Value, Native.Library, "isRecording"u8));
         private static class Cache_IsMicrophoneEnabled { internal static nint Value; }
         public bool IsMicrophoneEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMicrophoneEnabled.Value, Native.Library, "isMicrophoneEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMicrophoneEnabled.Value, Native.Library, "isMicrophoneEnabled"u8));
         private static class Cache_SetMicrophoneEnabled { internal static nint Value; }
         public void SetMicrophoneEnabled(bool arg_microphoneEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMicrophoneEnabled.Value, Native.Library, "setMicrophoneEnabled:"u8), arg_microphoneEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMicrophoneEnabled.Value, Native.Library, "setMicrophoneEnabled:"u8), arg_microphoneEnabled);
         private static class Cache_IsCameraEnabled { internal static nint Value; }
         public bool IsCameraEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraEnabled.Value, Native.Library, "isCameraEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCameraEnabled.Value, Native.Library, "isCameraEnabled"u8));
         private static class Cache_SetCameraEnabled { internal static nint Value; }
         public void SetCameraEnabled(bool arg_cameraEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraEnabled.Value, Native.Library, "setCameraEnabled:"u8), arg_cameraEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCameraEnabled.Value, Native.Library, "setCameraEnabled:"u8), arg_cameraEnabled);
         private static class Cache_CameraPosition { internal static nint Value; }
         public ReplayKit.RPCameraPosition CameraPosition() =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPCameraPosition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraPosition.Value, Native.Library, "cameraPosition"u8));
+            (ReplayKit.RPCameraPosition)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CameraPosition.Value, Native.Library, "cameraPosition"u8));
         private static class Cache_SetCameraPosition { internal static nint Value; }
         public void SetCameraPosition(ReplayKit.RPCameraPosition arg_cameraPosition) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPCameraPosition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraPosition.Value, Native.Library, "setCameraPosition:"u8), arg_cameraPosition);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetCameraPosition.Value, Native.Library, "setCameraPosition:"u8), (long)arg_cameraPosition);
         private static class Cache_CameraPreviewView { internal static nint Value; }
         public AppKit.NSView CameraPreviewView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraPreviewView.Value, Native.Library, "cameraPreviewView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CameraPreviewView.Value, Native.Library, "cameraPreviewView"u8)));
     }
     public readonly partial struct RPScreenRecorderDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -164,12 +164,12 @@ public static unsafe partial class ReplayKit
         public bool CanInvoke_ScreenRecorderDidStopRecordingWithPreviewViewControllerError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScreenRecorderDidStopRecordingWithPreviewViewControllerError.Value, Native.Library, "screenRecorder:didStopRecordingWithPreviewViewController:error:"u8)));
         public void ScreenRecorderDidStopRecordingWithPreviewViewControllerError(ReplayKit.RPScreenRecorder arg_screenRecorder, ReplayKit.RPPreviewViewController arg_previewViewController, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorder, ReplayKit.RPPreviewViewController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScreenRecorderDidStopRecordingWithPreviewViewControllerError.Value, Native.Library, "screenRecorder:didStopRecordingWithPreviewViewController:error:"u8), arg_screenRecorder, arg_previewViewController, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScreenRecorderDidStopRecordingWithPreviewViewControllerError.Value, Native.Library, "screenRecorder:didStopRecordingWithPreviewViewController:error:"u8), arg_screenRecorder.Handle, arg_previewViewController.Handle, arg_error.Handle);
         private static class Cache_ScreenRecorderDidChangeAvailability { internal static nint Value; }
         public bool CanInvoke_ScreenRecorderDidChangeAvailability() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScreenRecorderDidChangeAvailability.Value, Native.Library, "screenRecorderDidChangeAvailability:"u8)));
         public void ScreenRecorderDidChangeAvailability(ReplayKit.RPScreenRecorder arg_screenRecorder) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorder, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScreenRecorderDidChangeAvailability.Value, Native.Library, "screenRecorderDidChangeAvailability:"u8), arg_screenRecorder);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScreenRecorderDidChangeAvailability.Value, Native.Library, "screenRecorderDidChangeAvailability:"u8), arg_screenRecorder.Handle);
     }
     public readonly partial struct RPBroadcastActivityController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -180,13 +180,13 @@ public static unsafe partial class ReplayKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ShowBroadcastPickerAtPointFromWindowPreferredExtensionIdentifierCompletionHandler { internal static nint Value; }
         public static void ShowBroadcastPickerAtPointFromWindowPreferredExtensionIdentifierCompletionHandler(CoreFoundation.CGPoint arg_point, AppKit.NSWindow arg_window, Foundation.NSString arg_preferredExtension, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, AppKit.NSWindow, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowBroadcastPickerAtPointFromWindowPreferredExtensionIdentifierCompletionHandler.Value, Native.Library, "showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:"u8), arg_point, arg_window, arg_preferredExtension, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowBroadcastPickerAtPointFromWindowPreferredExtensionIdentifierCompletionHandler.Value, Native.Library, "showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:"u8), arg_point, arg_window.Handle, arg_preferredExtension.Handle, arg_handler);
         private static class Cache_Delegate { internal static nint Value; }
         public ReplayKit.RPBroadcastActivityControllerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastActivityControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ReplayKit.RPBroadcastActivityControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ReplayKit.RPBroadcastActivityControllerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastActivityControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct RPBroadcastActivityControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -197,7 +197,7 @@ public static unsafe partial class ReplayKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BroadcastActivityControllerDidFinishWithBroadcastControllerError { internal static nint Value; }
         public void BroadcastActivityControllerDidFinishWithBroadcastControllerError(ReplayKit.RPBroadcastActivityController arg_broadcastActivityController, ReplayKit.RPBroadcastController arg_broadcastController, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastActivityController, ReplayKit.RPBroadcastController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastActivityControllerDidFinishWithBroadcastControllerError.Value, Native.Library, "broadcastActivityController:didFinishWithBroadcastController:error:"u8), arg_broadcastActivityController, arg_broadcastController, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastActivityControllerDidFinishWithBroadcastControllerError.Value, Native.Library, "broadcastActivityController:didFinishWithBroadcastController:error:"u8), arg_broadcastActivityController.Handle, arg_broadcastController.Handle, arg_error.Handle);
     }
     public readonly partial struct RPBroadcastController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -208,34 +208,34 @@ public static unsafe partial class ReplayKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartBroadcastWithHandler { internal static nint Value; }
         public void StartBroadcastWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartBroadcastWithHandler.Value, Native.Library, "startBroadcastWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartBroadcastWithHandler.Value, Native.Library, "startBroadcastWithHandler:"u8), arg_handler);
         private static class Cache_PauseBroadcast { internal static nint Value; }
         public void PauseBroadcast() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PauseBroadcast.Value, Native.Library, "pauseBroadcast"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PauseBroadcast.Value, Native.Library, "pauseBroadcast"u8));
         private static class Cache_ResumeBroadcast { internal static nint Value; }
         public void ResumeBroadcast() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeBroadcast.Value, Native.Library, "resumeBroadcast"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResumeBroadcast.Value, Native.Library, "resumeBroadcast"u8));
         private static class Cache_FinishBroadcastWithHandler { internal static nint Value; }
         public void FinishBroadcastWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishBroadcastWithHandler.Value, Native.Library, "finishBroadcastWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishBroadcastWithHandler.Value, Native.Library, "finishBroadcastWithHandler:"u8), arg_handler);
         private static class Cache_IsBroadcasting { internal static nint Value; }
         public bool IsBroadcasting() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsBroadcasting.Value, Native.Library, "isBroadcasting"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsBroadcasting.Value, Native.Library, "isBroadcasting"u8));
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
         private static class Cache_BroadcastURL { internal static nint Value; }
         public Foundation.NSURL BroadcastURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastURL.Value, Native.Library, "broadcastURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BroadcastURL.Value, Native.Library, "broadcastURL"u8)));
         private static class Cache_ServiceInfo { internal static nint Value; }
         public Foundation.NSDictionary ServiceInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceInfo.Value, Native.Library, "serviceInfo"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServiceInfo.Value, Native.Library, "serviceInfo"u8)));
         private static class Cache_Delegate { internal static nint Value; }
         public ReplayKit.RPBroadcastControllerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ReplayKit.RPBroadcastControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ReplayKit.RPBroadcastControllerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct RPBroadcastControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -248,17 +248,17 @@ public static unsafe partial class ReplayKit
         public bool CanInvoke_BroadcastControllerDidFinishWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BroadcastControllerDidFinishWithError.Value, Native.Library, "broadcastController:didFinishWithError:"u8)));
         public void BroadcastControllerDidFinishWithError(ReplayKit.RPBroadcastController arg_broadcastController, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidFinishWithError.Value, Native.Library, "broadcastController:didFinishWithError:"u8), arg_broadcastController, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidFinishWithError.Value, Native.Library, "broadcastController:didFinishWithError:"u8), arg_broadcastController.Handle, arg_error.Handle);
         private static class Cache_BroadcastControllerDidUpdateServiceInfo { internal static nint Value; }
         public bool CanInvoke_BroadcastControllerDidUpdateServiceInfo() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateServiceInfo.Value, Native.Library, "broadcastController:didUpdateServiceInfo:"u8)));
         public void BroadcastControllerDidUpdateServiceInfo(ReplayKit.RPBroadcastController arg_broadcastController, Foundation.NSDictionary arg_serviceInfo) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastController, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateServiceInfo.Value, Native.Library, "broadcastController:didUpdateServiceInfo:"u8), arg_broadcastController, arg_serviceInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateServiceInfo.Value, Native.Library, "broadcastController:didUpdateServiceInfo:"u8), arg_broadcastController.Handle, arg_serviceInfo.Handle);
         private static class Cache_BroadcastControllerDidUpdateBroadcastURL { internal static nint Value; }
         public bool CanInvoke_BroadcastControllerDidUpdateBroadcastURL() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateBroadcastURL.Value, Native.Library, "broadcastController:didUpdateBroadcastURL:"u8)));
         public void BroadcastControllerDidUpdateBroadcastURL(ReplayKit.RPBroadcastController arg_broadcastController, Foundation.NSURL arg_broadcastURL) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastController, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateBroadcastURL.Value, Native.Library, "broadcastController:didUpdateBroadcastURL:"u8), arg_broadcastController, arg_broadcastURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateBroadcastURL.Value, Native.Library, "broadcastController:didUpdateBroadcastURL:"u8), arg_broadcastController.Handle, arg_broadcastURL.Handle);
     }
     public enum RPSampleBufferType : long
     {
@@ -321,10 +321,10 @@ public static unsafe partial class ReplayKit
         public Foundation.NSExtensionContext Receiver => new(Handle);
         private static class Cache_LoadBroadcastingApplicationInfoWithCompletion { internal static nint Value; }
         public void LoadBroadcastingApplicationInfoWithCompletion(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadBroadcastingApplicationInfoWithCompletion.Value, Native.Library, "loadBroadcastingApplicationInfoWithCompletion:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadBroadcastingApplicationInfoWithCompletion.Value, Native.Library, "loadBroadcastingApplicationInfoWithCompletion:"u8), arg_handler);
         private static class Cache_CompleteRequestWithBroadcastURLSetupInfo { internal static nint Value; }
         public void CompleteRequestWithBroadcastURLSetupInfo(Foundation.NSURL arg_broadcastURL, Foundation.NSDictionary arg_setupInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequestWithBroadcastURLSetupInfo.Value, Native.Library, "completeRequestWithBroadcastURL:setupInfo:"u8), arg_broadcastURL, arg_setupInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequestWithBroadcastURLSetupInfo.Value, Native.Library, "completeRequestWithBroadcastURL:setupInfo:"u8), arg_broadcastURL.Handle, arg_setupInfo.Handle);
     }
     private static class Cache_RPVideoSampleOrientationKey { internal static nint Value; }
     public static Foundation.NSString RPVideoSampleOrientationKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_RPVideoSampleOrientationKey.Value, Native.Library, "RPVideoSampleOrientationKey");

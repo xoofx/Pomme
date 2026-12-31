@@ -28,92 +28,92 @@ public static unsafe partial class LatentSemanticMapping
     public const uint kLSMTextApplySpamHeuristics = unchecked((uint)4);
     private static class Cache_LSMMapGetTypeID { internal static nint Value; }
     public static ulong LSMMapGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_LSMMapGetTypeID.Value, Native.Library, "LSMMapGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_LSMMapGetTypeID.Value, Native.Library, "LSMMapGetTypeID"), "LSMMapGetTypeID");
     private static class Cache_LSMTextGetTypeID { internal static nint Value; }
     public static ulong LSMTextGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_LSMTextGetTypeID.Value, Native.Library, "LSMTextGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_LSMTextGetTypeID.Value, Native.Library, "LSMTextGetTypeID"), "LSMTextGetTypeID");
     private static class Cache_LSMResultGetTypeID { internal static nint Value; }
     public static ulong LSMResultGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_LSMResultGetTypeID.Value, Native.Library, "LSMResultGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_LSMResultGetTypeID.Value, Native.Library, "LSMResultGetTypeID"), "LSMResultGetTypeID");
     private static class Cache_LSMMapCreate { internal static nint Value; }
     public static void* LSMMapCreate(void* arg_alloc, ulong arg_flags) =>
-        ((delegate* unmanaged<void*, ulong, void*>) ObjCRuntime.Export(ref Cache_LSMMapCreate.Value, Native.Library, "LSMMapCreate"))(arg_alloc, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_LSMMapCreate.Value, Native.Library, "LSMMapCreate"), arg_alloc, arg_flags, "LSMMapCreate");
     private static class Cache_LSMMapSetProperties { internal static nint Value; }
     public static void LSMMapSetProperties(void* arg_mapref, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_LSMMapSetProperties.Value, Native.Library, "LSMMapSetProperties"))(arg_mapref, arg_properties);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_LSMMapSetProperties.Value, Native.Library, "LSMMapSetProperties"), arg_mapref, arg_properties, "LSMMapSetProperties");
     private static class Cache_LSMMapGetProperties { internal static nint Value; }
     public static void* LSMMapGetProperties(void* arg_mapref) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_LSMMapGetProperties.Value, Native.Library, "LSMMapGetProperties"))(arg_mapref);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSMMapGetProperties.Value, Native.Library, "LSMMapGetProperties"), arg_mapref, "LSMMapGetProperties");
     private static class Cache_LSMMapStartTraining { internal static nint Value; }
     public static int LSMMapStartTraining(void* arg_mapref) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_LSMMapStartTraining.Value, Native.Library, "LSMMapStartTraining"))(arg_mapref);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_LSMMapStartTraining.Value, Native.Library, "LSMMapStartTraining"), arg_mapref, "LSMMapStartTraining");
     private static class Cache_LSMMapAddCategory { internal static nint Value; }
     public static uint LSMMapAddCategory(void* arg_mapref) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_LSMMapAddCategory.Value, Native.Library, "LSMMapAddCategory"))(arg_mapref);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_LSMMapAddCategory.Value, Native.Library, "LSMMapAddCategory"), arg_mapref, "LSMMapAddCategory");
     private static class Cache_LSMMapGetCategoryCount { internal static nint Value; }
     public static long LSMMapGetCategoryCount(void* arg_mapref) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_LSMMapGetCategoryCount.Value, Native.Library, "LSMMapGetCategoryCount"))(arg_mapref);
+        PommeFrameworksDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_LSMMapGetCategoryCount.Value, Native.Library, "LSMMapGetCategoryCount"), arg_mapref, "LSMMapGetCategoryCount");
     private static class Cache_LSMMapSetStopWords { internal static nint Value; }
     public static int LSMMapSetStopWords(void* arg_mapref, void* arg_textref) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_LSMMapSetStopWords.Value, Native.Library, "LSMMapSetStopWords"))(arg_mapref, arg_textref);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSMMapSetStopWords.Value, Native.Library, "LSMMapSetStopWords"), arg_mapref, arg_textref, "LSMMapSetStopWords");
     private static class Cache_LSMMapAddText { internal static nint Value; }
     public static int LSMMapAddText(void* arg_mapref, void* arg_textref, uint arg_category) =>
-        ((delegate* unmanaged<void*, void*, uint, int>) ObjCRuntime.Export(ref Cache_LSMMapAddText.Value, Native.Library, "LSMMapAddText"))(arg_mapref, arg_textref, arg_category);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_LSMMapAddText.Value, Native.Library, "LSMMapAddText"), arg_mapref, arg_textref, arg_category, "LSMMapAddText");
     private static class Cache_LSMMapAddTextWithWeight { internal static nint Value; }
     public static int LSMMapAddTextWithWeight(void* arg_mapref, void* arg_textref, uint arg_category, float arg_weight) =>
-        ((delegate* unmanaged<void*, void*, uint, float, int>) ObjCRuntime.Export(ref Cache_LSMMapAddTextWithWeight.Value, Native.Library, "LSMMapAddTextWithWeight"))(arg_mapref, arg_textref, arg_category, arg_weight);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_float_int(ObjCRuntime.Export(ref Cache_LSMMapAddTextWithWeight.Value, Native.Library, "LSMMapAddTextWithWeight"), arg_mapref, arg_textref, arg_category, arg_weight, "LSMMapAddTextWithWeight");
     private static class Cache_LSMMapCompile { internal static nint Value; }
     public static int LSMMapCompile(void* arg_mapref) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_LSMMapCompile.Value, Native.Library, "LSMMapCompile"))(arg_mapref);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_LSMMapCompile.Value, Native.Library, "LSMMapCompile"), arg_mapref, "LSMMapCompile");
     private static class Cache_LSMMapCreateClusters { internal static nint Value; }
     public static void* LSMMapCreateClusters(void* arg_alloc, void* arg_mapref, void* arg_subset, long arg_numClusters, ulong arg_flags) =>
-        ((delegate* unmanaged<void*, void*, void*, long, ulong, void*>) ObjCRuntime.Export(ref Cache_LSMMapCreateClusters.Value, Native.Library, "LSMMapCreateClusters"))(arg_alloc, arg_mapref, arg_subset, arg_numClusters, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_long_ulong_ptr(ObjCRuntime.Export(ref Cache_LSMMapCreateClusters.Value, Native.Library, "LSMMapCreateClusters"), arg_alloc, arg_mapref, arg_subset, arg_numClusters, arg_flags, "LSMMapCreateClusters");
     private static class Cache_LSMMapApplyClusters { internal static nint Value; }
     public static int LSMMapApplyClusters(void* arg_mapref, void* arg_clusters) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_LSMMapApplyClusters.Value, Native.Library, "LSMMapApplyClusters"))(arg_mapref, arg_clusters);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSMMapApplyClusters.Value, Native.Library, "LSMMapApplyClusters"), arg_mapref, arg_clusters, "LSMMapApplyClusters");
     private static class Cache_LSMResultCreate { internal static nint Value; }
     public static void* LSMResultCreate(void* arg_alloc, void* arg_mapref, void* arg_textref, long arg_numResults, ulong arg_flags) =>
-        ((delegate* unmanaged<void*, void*, void*, long, ulong, void*>) ObjCRuntime.Export(ref Cache_LSMResultCreate.Value, Native.Library, "LSMResultCreate"))(arg_alloc, arg_mapref, arg_textref, arg_numResults, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_long_ulong_ptr(ObjCRuntime.Export(ref Cache_LSMResultCreate.Value, Native.Library, "LSMResultCreate"), arg_alloc, arg_mapref, arg_textref, arg_numResults, arg_flags, "LSMResultCreate");
     private static class Cache_LSMResultGetCount { internal static nint Value; }
     public static long LSMResultGetCount(void* arg_result) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_LSMResultGetCount.Value, Native.Library, "LSMResultGetCount"))(arg_result);
+        PommeFrameworksDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_LSMResultGetCount.Value, Native.Library, "LSMResultGetCount"), arg_result, "LSMResultGetCount");
     private static class Cache_LSMResultGetCategory { internal static nint Value; }
     public static uint LSMResultGetCategory(void* arg_result, long arg_n) =>
-        ((delegate* unmanaged<void*, long, uint>) ObjCRuntime.Export(ref Cache_LSMResultGetCategory.Value, Native.Library, "LSMResultGetCategory"))(arg_result, arg_n);
+        PommeFrameworksDispatch.call_ptr_long_uint(ObjCRuntime.Export(ref Cache_LSMResultGetCategory.Value, Native.Library, "LSMResultGetCategory"), arg_result, arg_n, "LSMResultGetCategory");
     private static class Cache_LSMResultGetScore { internal static nint Value; }
     public static float LSMResultGetScore(void* arg_result, long arg_n) =>
-        ((delegate* unmanaged<void*, long, float>) ObjCRuntime.Export(ref Cache_LSMResultGetScore.Value, Native.Library, "LSMResultGetScore"))(arg_result, arg_n);
+        PommeFrameworksDispatch.call_ptr_long_float(ObjCRuntime.Export(ref Cache_LSMResultGetScore.Value, Native.Library, "LSMResultGetScore"), arg_result, arg_n, "LSMResultGetScore");
     private static class Cache_LSMResultCopyWord { internal static nint Value; }
     public static void* LSMResultCopyWord(void* arg_result, long arg_n) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_LSMResultCopyWord.Value, Native.Library, "LSMResultCopyWord"))(arg_result, arg_n);
+        PommeFrameworksDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_LSMResultCopyWord.Value, Native.Library, "LSMResultCopyWord"), arg_result, arg_n, "LSMResultCopyWord");
     private static class Cache_LSMResultCopyToken { internal static nint Value; }
     public static void* LSMResultCopyToken(void* arg_result, long arg_n) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_LSMResultCopyToken.Value, Native.Library, "LSMResultCopyToken"))(arg_result, arg_n);
+        PommeFrameworksDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_LSMResultCopyToken.Value, Native.Library, "LSMResultCopyToken"), arg_result, arg_n, "LSMResultCopyToken");
     private static class Cache_LSMResultCopyWordCluster { internal static nint Value; }
     public static void* LSMResultCopyWordCluster(void* arg_result, long arg_n) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_LSMResultCopyWordCluster.Value, Native.Library, "LSMResultCopyWordCluster"))(arg_result, arg_n);
+        PommeFrameworksDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_LSMResultCopyWordCluster.Value, Native.Library, "LSMResultCopyWordCluster"), arg_result, arg_n, "LSMResultCopyWordCluster");
     private static class Cache_LSMResultCopyTokenCluster { internal static nint Value; }
     public static void* LSMResultCopyTokenCluster(void* arg_result, long arg_n) =>
-        ((delegate* unmanaged<void*, long, void*>) ObjCRuntime.Export(ref Cache_LSMResultCopyTokenCluster.Value, Native.Library, "LSMResultCopyTokenCluster"))(arg_result, arg_n);
+        PommeFrameworksDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_LSMResultCopyTokenCluster.Value, Native.Library, "LSMResultCopyTokenCluster"), arg_result, arg_n, "LSMResultCopyTokenCluster");
     private static class Cache_LSMMapWriteToURL { internal static nint Value; }
     public static int LSMMapWriteToURL(void* arg_mapref, void* arg_file, ulong arg_flags) =>
-        ((delegate* unmanaged<void*, void*, ulong, int>) ObjCRuntime.Export(ref Cache_LSMMapWriteToURL.Value, Native.Library, "LSMMapWriteToURL"))(arg_mapref, arg_file, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_LSMMapWriteToURL.Value, Native.Library, "LSMMapWriteToURL"), arg_mapref, arg_file, arg_flags, "LSMMapWriteToURL");
     private static class Cache_LSMMapCreateFromURL { internal static nint Value; }
     public static void* LSMMapCreateFromURL(void* arg_alloc, void* arg_file, ulong arg_flags) =>
-        ((delegate* unmanaged<void*, void*, ulong, void*>) ObjCRuntime.Export(ref Cache_LSMMapCreateFromURL.Value, Native.Library, "LSMMapCreateFromURL"))(arg_alloc, arg_file, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_LSMMapCreateFromURL.Value, Native.Library, "LSMMapCreateFromURL"), arg_alloc, arg_file, arg_flags, "LSMMapCreateFromURL");
     private static class Cache_LSMMapWriteToStream { internal static nint Value; }
     public static int LSMMapWriteToStream(void* arg_mapref, void* arg_textref, void* arg_stream, ulong arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, ulong, int>) ObjCRuntime.Export(ref Cache_LSMMapWriteToStream.Value, Native.Library, "LSMMapWriteToStream"))(arg_mapref, arg_textref, arg_stream, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_LSMMapWriteToStream.Value, Native.Library, "LSMMapWriteToStream"), arg_mapref, arg_textref, arg_stream, arg_options, "LSMMapWriteToStream");
     private static class Cache_LSMTextCreate { internal static nint Value; }
     public static void* LSMTextCreate(void* arg_alloc, void* arg_mapref) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_LSMTextCreate.Value, Native.Library, "LSMTextCreate"))(arg_alloc, arg_mapref);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSMTextCreate.Value, Native.Library, "LSMTextCreate"), arg_alloc, arg_mapref, "LSMTextCreate");
     private static class Cache_LSMTextAddWord { internal static nint Value; }
     public static int LSMTextAddWord(void* arg_textref, void* arg_word) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_LSMTextAddWord.Value, Native.Library, "LSMTextAddWord"))(arg_textref, arg_word);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSMTextAddWord.Value, Native.Library, "LSMTextAddWord"), arg_textref, arg_word, "LSMTextAddWord");
     private static class Cache_LSMTextAddWords { internal static nint Value; }
     public static int LSMTextAddWords(void* arg_textref, void* arg_words, void* arg_locale, ulong arg_flags) =>
-        ((delegate* unmanaged<void*, void*, void*, ulong, int>) ObjCRuntime.Export(ref Cache_LSMTextAddWords.Value, Native.Library, "LSMTextAddWords"))(arg_textref, arg_words, arg_locale, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_LSMTextAddWords.Value, Native.Library, "LSMTextAddWords"), arg_textref, arg_words, arg_locale, arg_flags, "LSMTextAddWords");
     private static class Cache_LSMTextAddToken { internal static nint Value; }
     public static int LSMTextAddToken(void* arg_textref, void* arg_token) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_LSMTextAddToken.Value, Native.Library, "LSMTextAddToken"))(arg_textref, arg_token);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSMTextAddToken.Value, Native.Library, "LSMTextAddToken"), arg_textref, arg_token, "LSMTextAddToken");
 }

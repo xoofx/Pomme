@@ -17,46 +17,46 @@ public static unsafe partial class LinkPresentation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_OriginalURL { internal static nint Value; }
         public Foundation.NSURL OriginalURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginalURL.Value, Native.Library, "originalURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OriginalURL.Value, Native.Library, "originalURL"u8)));
         private static class Cache_SetOriginalURL { internal static nint Value; }
         public void SetOriginalURL(Foundation.NSURL arg_originalURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOriginalURL.Value, Native.Library, "setOriginalURL:"u8), arg_originalURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOriginalURL.Value, Native.Library, "setOriginalURL:"u8), arg_originalURL.Handle);
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_SetURL { internal static nint Value; }
         public void SetURL(Foundation.NSURL arg_URL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetURL.Value, Native.Library, "setURL:"u8), arg_URL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetURL.Value, Native.Library, "setURL:"u8), arg_URL.Handle);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_IconProvider { internal static nint Value; }
         public Foundation.NSItemProvider IconProvider() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSItemProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IconProvider.Value, Native.Library, "iconProvider"u8));
+            new Foundation.NSItemProvider(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IconProvider.Value, Native.Library, "iconProvider"u8)));
         private static class Cache_SetIconProvider { internal static nint Value; }
         public void SetIconProvider(Foundation.NSItemProvider arg_iconProvider) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSItemProvider, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIconProvider.Value, Native.Library, "setIconProvider:"u8), arg_iconProvider);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIconProvider.Value, Native.Library, "setIconProvider:"u8), arg_iconProvider.Handle);
         private static class Cache_ImageProvider { internal static nint Value; }
         public Foundation.NSItemProvider ImageProvider() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSItemProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageProvider.Value, Native.Library, "imageProvider"u8));
+            new Foundation.NSItemProvider(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageProvider.Value, Native.Library, "imageProvider"u8)));
         private static class Cache_SetImageProvider { internal static nint Value; }
         public void SetImageProvider(Foundation.NSItemProvider arg_imageProvider) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSItemProvider, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImageProvider.Value, Native.Library, "setImageProvider:"u8), arg_imageProvider);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageProvider.Value, Native.Library, "setImageProvider:"u8), arg_imageProvider.Handle);
         private static class Cache_VideoProvider { internal static nint Value; }
         public Foundation.NSItemProvider VideoProvider() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSItemProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoProvider.Value, Native.Library, "videoProvider"u8));
+            new Foundation.NSItemProvider(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VideoProvider.Value, Native.Library, "videoProvider"u8)));
         private static class Cache_SetVideoProvider { internal static nint Value; }
         public void SetVideoProvider(Foundation.NSItemProvider arg_videoProvider) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSItemProvider, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVideoProvider.Value, Native.Library, "setVideoProvider:"u8), arg_videoProvider);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVideoProvider.Value, Native.Library, "setVideoProvider:"u8), arg_videoProvider.Handle);
         private static class Cache_RemoteVideoURL { internal static nint Value; }
         public Foundation.NSURL RemoteVideoURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteVideoURL.Value, Native.Library, "remoteVideoURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteVideoURL.Value, Native.Library, "remoteVideoURL"u8)));
         private static class Cache_SetRemoteVideoURL { internal static nint Value; }
         public void SetRemoteVideoURL(Foundation.NSURL arg_remoteVideoURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRemoteVideoURL.Value, Native.Library, "setRemoteVideoURL:"u8), arg_remoteVideoURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRemoteVideoURL.Value, Native.Library, "setRemoteVideoURL:"u8), arg_remoteVideoURL.Handle);
     }
     public readonly partial struct LPLinkView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -67,16 +67,16 @@ public static unsafe partial class LinkPresentation
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
         public LPLinkView InitWithURL(Foundation.NSURL arg_URL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, LPLinkView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL);
+            new LPLinkView(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL.Handle));
         private static class Cache_InitWithMetadata { internal static nint Value; }
         public LPLinkView InitWithMetadata(LinkPresentation.LPLinkMetadata arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, LinkPresentation.LPLinkMetadata, LPLinkView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMetadata.Value, Native.Library, "initWithMetadata:"u8), arg_metadata);
+            new LPLinkView(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMetadata.Value, Native.Library, "initWithMetadata:"u8), arg_metadata.Handle));
         private static class Cache_Metadata { internal static nint Value; }
         public LinkPresentation.LPLinkMetadata Metadata() =>
-            ((delegate* unmanaged<nint, nint, LinkPresentation.LPLinkMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
+            new LinkPresentation.LPLinkMetadata(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
         private static class Cache_SetMetadata { internal static nint Value; }
         public void SetMetadata(LinkPresentation.LPLinkMetadata arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, LinkPresentation.LPLinkMetadata, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMetadata.Value, Native.Library, "setMetadata:"u8), arg_metadata);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMetadata.Value, Native.Library, "setMetadata:"u8), arg_metadata.Handle);
     }
     public readonly partial struct LPMetadataProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -87,25 +87,25 @@ public static unsafe partial class LinkPresentation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartFetchingMetadataForURLCompletionHandler { internal static nint Value; }
         public void StartFetchingMetadataForURLCompletionHandler(Foundation.NSURL arg_URL, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartFetchingMetadataForURLCompletionHandler.Value, Native.Library, "startFetchingMetadataForURL:completionHandler:"u8), arg_URL, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartFetchingMetadataForURLCompletionHandler.Value, Native.Library, "startFetchingMetadataForURL:completionHandler:"u8), arg_URL.Handle, arg_completionHandler);
         private static class Cache_StartFetchingMetadataForRequestCompletionHandler { internal static nint Value; }
         public void StartFetchingMetadataForRequestCompletionHandler(Foundation.NSURLRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartFetchingMetadataForRequestCompletionHandler.Value, Native.Library, "startFetchingMetadataForRequest:completionHandler:"u8), arg_request, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartFetchingMetadataForRequestCompletionHandler.Value, Native.Library, "startFetchingMetadataForRequest:completionHandler:"u8), arg_request.Handle, arg_completionHandler);
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
         private static class Cache_ShouldFetchSubresources { internal static nint Value; }
         public bool ShouldFetchSubresources() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldFetchSubresources.Value, Native.Library, "shouldFetchSubresources"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldFetchSubresources.Value, Native.Library, "shouldFetchSubresources"u8));
         private static class Cache_SetShouldFetchSubresources { internal static nint Value; }
         public void SetShouldFetchSubresources(bool arg_shouldFetchSubresources) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldFetchSubresources.Value, Native.Library, "setShouldFetchSubresources:"u8), arg_shouldFetchSubresources);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldFetchSubresources.Value, Native.Library, "setShouldFetchSubresources:"u8), arg_shouldFetchSubresources);
         private static class Cache_Timeout { internal static nint Value; }
         public double Timeout() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timeout.Value, Native.Library, "timeout"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Timeout.Value, Native.Library, "timeout"u8));
         private static class Cache_SetTimeout { internal static nint Value; }
         public void SetTimeout(double arg_timeout) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimeout.Value, Native.Library, "setTimeout:"u8), arg_timeout);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimeout.Value, Native.Library, "setTimeout:"u8), arg_timeout);
     }
     public enum LPErrorCode : long
     {

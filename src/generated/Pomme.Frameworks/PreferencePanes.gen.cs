@@ -15,73 +15,73 @@ public static unsafe partial class PreferencePanes
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBundle { internal static nint Value; }
         public NSPreferencePane InitWithBundle(Foundation.NSBundle arg_bundle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSBundle, NSPreferencePane>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundle.Value, Native.Library, "initWithBundle:"u8), arg_bundle);
+            new NSPreferencePane(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundle.Value, Native.Library, "initWithBundle:"u8), arg_bundle.Handle));
         private static class Cache_LoadMainView { internal static nint Value; }
         public AppKit.NSView LoadMainView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadMainView.Value, Native.Library, "loadMainView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LoadMainView.Value, Native.Library, "loadMainView"u8)));
         private static class Cache_MainViewDidLoad { internal static nint Value; }
         public void MainViewDidLoad() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MainViewDidLoad.Value, Native.Library, "mainViewDidLoad"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MainViewDidLoad.Value, Native.Library, "mainViewDidLoad"u8));
         private static class Cache_AssignMainView { internal static nint Value; }
         public void AssignMainView() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssignMainView.Value, Native.Library, "assignMainView"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AssignMainView.Value, Native.Library, "assignMainView"u8));
         private static class Cache_WillSelect { internal static nint Value; }
         public void WillSelect() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WillSelect.Value, Native.Library, "willSelect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WillSelect.Value, Native.Library, "willSelect"u8));
         private static class Cache_DidSelect { internal static nint Value; }
         public void DidSelect() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidSelect.Value, Native.Library, "didSelect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidSelect.Value, Native.Library, "didSelect"u8));
         private static class Cache_ReplyToShouldUnselect { internal static nint Value; }
         public void ReplyToShouldUnselect(bool arg_shouldUnselect) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplyToShouldUnselect.Value, Native.Library, "replyToShouldUnselect:"u8), arg_shouldUnselect);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_ReplyToShouldUnselect.Value, Native.Library, "replyToShouldUnselect:"u8), arg_shouldUnselect);
         private static class Cache_WillUnselect { internal static nint Value; }
         public void WillUnselect() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WillUnselect.Value, Native.Library, "willUnselect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WillUnselect.Value, Native.Library, "willUnselect"u8));
         private static class Cache_DidUnselect { internal static nint Value; }
         public void DidUnselect() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidUnselect.Value, Native.Library, "didUnselect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidUnselect.Value, Native.Library, "didUnselect"u8));
         private static class Cache_UpdateHelpMenuWithArray { internal static nint Value; }
         public void UpdateHelpMenuWithArray(Foundation.NSArray arg_inArrayOfMenuItems) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateHelpMenuWithArray.Value, Native.Library, "updateHelpMenuWithArray:"u8), arg_inArrayOfMenuItems);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateHelpMenuWithArray.Value, Native.Library, "updateHelpMenuWithArray:"u8), arg_inArrayOfMenuItems.Handle);
         private static class Cache_Bundle { internal static nint Value; }
         public Foundation.NSBundle Bundle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSBundle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bundle.Value, Native.Library, "bundle"u8));
+            new Foundation.NSBundle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Bundle.Value, Native.Library, "bundle"u8)));
         private static class Cache_MainNibName { internal static nint Value; }
         public Foundation.NSString MainNibName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MainNibName.Value, Native.Library, "mainNibName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MainNibName.Value, Native.Library, "mainNibName"u8)));
         private static class Cache_ShouldUnselect { internal static nint Value; }
         public PreferencePanes.NSPreferencePaneUnselectReply ShouldUnselect() =>
-            ((delegate* unmanaged<nint, nint, PreferencePanes.NSPreferencePaneUnselectReply>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldUnselect.Value, Native.Library, "shouldUnselect"u8));
+            (PreferencePanes.NSPreferencePaneUnselectReply)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ShouldUnselect.Value, Native.Library, "shouldUnselect"u8));
         private static class Cache_MainView { internal static nint Value; }
         public AppKit.NSView MainView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MainView.Value, Native.Library, "mainView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MainView.Value, Native.Library, "mainView"u8)));
         private static class Cache_SetMainView { internal static nint Value; }
         public void SetMainView(AppKit.NSView arg_mainView) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMainView.Value, Native.Library, "setMainView:"u8), arg_mainView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMainView.Value, Native.Library, "setMainView:"u8), arg_mainView.Handle);
         private static class Cache_InitialKeyView { internal static nint Value; }
         public AppKit.NSView InitialKeyView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitialKeyView.Value, Native.Library, "initialKeyView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitialKeyView.Value, Native.Library, "initialKeyView"u8)));
         private static class Cache_SetInitialKeyView { internal static nint Value; }
         public void SetInitialKeyView(AppKit.NSView arg_initialKeyView) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInitialKeyView.Value, Native.Library, "setInitialKeyView:"u8), arg_initialKeyView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInitialKeyView.Value, Native.Library, "setInitialKeyView:"u8), arg_initialKeyView.Handle);
         private static class Cache_FirstKeyView { internal static nint Value; }
         public AppKit.NSView FirstKeyView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FirstKeyView.Value, Native.Library, "firstKeyView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FirstKeyView.Value, Native.Library, "firstKeyView"u8)));
         private static class Cache_SetFirstKeyView { internal static nint Value; }
         public void SetFirstKeyView(AppKit.NSView arg_firstKeyView) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFirstKeyView.Value, Native.Library, "setFirstKeyView:"u8), arg_firstKeyView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFirstKeyView.Value, Native.Library, "setFirstKeyView:"u8), arg_firstKeyView.Handle);
         private static class Cache_LastKeyView { internal static nint Value; }
         public AppKit.NSView LastKeyView() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastKeyView.Value, Native.Library, "lastKeyView"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastKeyView.Value, Native.Library, "lastKeyView"u8)));
         private static class Cache_SetLastKeyView { internal static nint Value; }
         public void SetLastKeyView(AppKit.NSView arg_lastKeyView) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLastKeyView.Value, Native.Library, "setLastKeyView:"u8), arg_lastKeyView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLastKeyView.Value, Native.Library, "setLastKeyView:"u8), arg_lastKeyView.Handle);
         private static class Cache_AutoSaveTextFields { internal static nint Value; }
         public bool AutoSaveTextFields() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutoSaveTextFields.Value, Native.Library, "autoSaveTextFields"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AutoSaveTextFields.Value, Native.Library, "autoSaveTextFields"u8));
         private static class Cache_IsSelected { internal static nint Value; }
         public bool IsSelected() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSelected.Value, Native.Library, "isSelected"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSelected.Value, Native.Library, "isSelected"u8));
     }
     public enum NSPreferencePaneUnselectReply : ulong
     {

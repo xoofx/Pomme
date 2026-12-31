@@ -17,274 +17,274 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public SKNode Init() =>
-            ((delegate* unmanaged<nint, nint, SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new SKNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SKNode InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new SKNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_Node { internal static nint Value; }
         public static SKNode Node() =>
-            ((delegate* unmanaged<nint, nint, SKNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Node.Value, Native.Library, "node"u8));
+            new SKNode(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Node.Value, Native.Library, "node"u8)));
         private static class Cache_NodeWithFileNamed { internal static nint Value; }
         public static SKNode NodeWithFileNamed(Foundation.NSString arg_filename) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NodeWithFileNamed.Value, Native.Library, "nodeWithFileNamed:"u8), arg_filename);
+            new SKNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NodeWithFileNamed.Value, Native.Library, "nodeWithFileNamed:"u8), arg_filename.Handle));
         private static class Cache_NodeWithFileNamedSecurelyWithClassesAndError { internal static nint Value; }
         public static SKNode NodeWithFileNamedSecurelyWithClassesAndError(Foundation.NSString arg_filename, Foundation.NSSet arg_classes, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSSet, Foundation.NSError*, SKNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NodeWithFileNamedSecurelyWithClassesAndError.Value, Native.Library, "nodeWithFileNamed:securelyWithClasses:andError:"u8), arg_filename, arg_classes, arg_error);
+            new SKNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NodeWithFileNamedSecurelyWithClassesAndError.Value, Native.Library, "nodeWithFileNamed:securelyWithClasses:andError:"u8), arg_filename.Handle, arg_classes.Handle, arg_error));
         private static class Cache_CalculateAccumulatedFrame { internal static nint Value; }
         public CoreFoundation.CGRect CalculateAccumulatedFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CalculateAccumulatedFrame.Value, Native.Library, "calculateAccumulatedFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_CalculateAccumulatedFrame.Value, Native.Library, "calculateAccumulatedFrame"u8));
         private static class Cache_ValueForAttributeNamed { internal static nint Value; }
         public SpriteKit.SKAttributeValue ValueForAttributeNamed(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAttributeValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key);
+            new SpriteKit.SKAttributeValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key.Handle));
         private static class Cache_SetValueForAttributeNamed { internal static nint Value; }
         public void SetValueForAttributeNamed(SpriteKit.SKAttributeValue arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAttributeValue, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_SetScale { internal static nint Value; }
         public void SetScale(double arg_scale) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScale.Value, Native.Library, "setScale:"u8), arg_scale);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetScale.Value, Native.Library, "setScale:"u8), arg_scale);
         private static class Cache_AddChild { internal static nint Value; }
         public void AddChild(SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddChild.Value, Native.Library, "addChild:"u8), arg_node);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddChild.Value, Native.Library, "addChild:"u8), arg_node.Handle);
         private static class Cache_InsertChildAtIndex { internal static nint Value; }
         public void InsertChildAtIndex(SpriteKit.SKNode arg_node, nint arg_index) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertChildAtIndex.Value, Native.Library, "insertChild:atIndex:"u8), arg_node, arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertChildAtIndex.Value, Native.Library, "insertChild:atIndex:"u8), arg_node.Handle, arg_index);
         private static class Cache_RemoveChildrenInArray { internal static nint Value; }
         public void RemoveChildrenInArray(Foundation.NSArray arg_nodes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveChildrenInArray.Value, Native.Library, "removeChildrenInArray:"u8), arg_nodes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveChildrenInArray.Value, Native.Library, "removeChildrenInArray:"u8), arg_nodes.Handle);
         private static class Cache_RemoveAllChildren { internal static nint Value; }
         public void RemoveAllChildren() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllChildren.Value, Native.Library, "removeAllChildren"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllChildren.Value, Native.Library, "removeAllChildren"u8));
         private static class Cache_RemoveFromParent { internal static nint Value; }
         public void RemoveFromParent() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromParent.Value, Native.Library, "removeFromParent"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromParent.Value, Native.Library, "removeFromParent"u8));
         private static class Cache_MoveToParent { internal static nint Value; }
         public void MoveToParent(SpriteKit.SKNode arg_parent) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MoveToParent.Value, Native.Library, "moveToParent:"u8), arg_parent);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MoveToParent.Value, Native.Library, "moveToParent:"u8), arg_parent.Handle);
         private static class Cache_ChildNodeWithName { internal static nint Value; }
         public SpriteKit.SKNode ChildNodeWithName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChildNodeWithName.Value, Native.Library, "childNodeWithName:"u8), arg_name);
+            new SpriteKit.SKNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChildNodeWithName.Value, Native.Library, "childNodeWithName:"u8), arg_name.Handle));
         private static class Cache_EnumerateChildNodesWithNameUsingBlock { internal static nint Value; }
         public void EnumerateChildNodesWithNameUsingBlock(Foundation.NSString arg_name, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateChildNodesWithNameUsingBlock.Value, Native.Library, "enumerateChildNodesWithName:usingBlock:"u8), arg_name, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateChildNodesWithNameUsingBlock.Value, Native.Library, "enumerateChildNodesWithName:usingBlock:"u8), arg_name.Handle, arg_block);
         private static class Cache_ObjectForKeyedSubscript { internal static nint Value; }
         public Foundation.NSArray ObjectForKeyedSubscript(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_name);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_name.Handle));
         private static class Cache_InParentHierarchy { internal static nint Value; }
         public bool InParentHierarchy(SpriteKit.SKNode arg_parent) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InParentHierarchy.Value, Native.Library, "inParentHierarchy:"u8), arg_parent);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_InParentHierarchy.Value, Native.Library, "inParentHierarchy:"u8), arg_parent.Handle);
         private static class Cache_RunAction { internal static nint Value; }
         public void RunAction(SpriteKit.SKAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunAction.Value, Native.Library, "runAction:"u8), arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunAction.Value, Native.Library, "runAction:"u8), arg_action.Handle);
         private static class Cache_RunActionCompletion { internal static nint Value; }
         public void RunActionCompletion(SpriteKit.SKAction arg_action, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunActionCompletion.Value, Native.Library, "runAction:completion:"u8), arg_action, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunActionCompletion.Value, Native.Library, "runAction:completion:"u8), arg_action.Handle, arg_block);
         private static class Cache_RunActionWithKey { internal static nint Value; }
         public void RunActionWithKey(SpriteKit.SKAction arg_action, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunActionWithKey.Value, Native.Library, "runAction:withKey:"u8), arg_action, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunActionWithKey.Value, Native.Library, "runAction:withKey:"u8), arg_action.Handle, arg_key.Handle);
         private static class Cache_HasActions { internal static nint Value; }
         public bool HasActions() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasActions.Value, Native.Library, "hasActions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasActions.Value, Native.Library, "hasActions"u8));
         private static class Cache_ActionForKey { internal static nint Value; }
         public SpriteKit.SKAction ActionForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActionForKey.Value, Native.Library, "actionForKey:"u8), arg_key);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActionForKey.Value, Native.Library, "actionForKey:"u8), arg_key.Handle));
         private static class Cache_RemoveActionForKey { internal static nint Value; }
         public void RemoveActionForKey(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveActionForKey.Value, Native.Library, "removeActionForKey:"u8), arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveActionForKey.Value, Native.Library, "removeActionForKey:"u8), arg_key.Handle);
         private static class Cache_RemoveAllActions { internal static nint Value; }
         public void RemoveAllActions() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllActions.Value, Native.Library, "removeAllActions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllActions.Value, Native.Library, "removeAllActions"u8));
         private static class Cache_ContainsPoint { internal static nint Value; }
         public bool ContainsPoint(CoreFoundation.CGPoint arg_p) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsPoint.Value, Native.Library, "containsPoint:"u8), arg_p);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsPoint.Value, Native.Library, "containsPoint:"u8), arg_p);
         private static class Cache_NodeAtPoint { internal static nint Value; }
         public SpriteKit.SKNode NodeAtPoint(CoreFoundation.CGPoint arg_p) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NodeAtPoint.Value, Native.Library, "nodeAtPoint:"u8), arg_p);
+            new SpriteKit.SKNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_NodeAtPoint.Value, Native.Library, "nodeAtPoint:"u8), arg_p));
         private static class Cache_NodesAtPoint { internal static nint Value; }
         public Foundation.NSArray NodesAtPoint(CoreFoundation.CGPoint arg_p) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NodesAtPoint.Value, Native.Library, "nodesAtPoint:"u8), arg_p);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_NodesAtPoint.Value, Native.Library, "nodesAtPoint:"u8), arg_p));
         private static class Cache_ConvertPointFromNode { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertPointFromNode(CoreFoundation.CGPoint arg_point, SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKNode, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointFromNode.Value, Native.Library, "convertPoint:fromNode:"u8), arg_point, arg_node);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointFromNode.Value, Native.Library, "convertPoint:fromNode:"u8), arg_point, arg_node.Handle);
         private static class Cache_ConvertPointToNode { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertPointToNode(CoreFoundation.CGPoint arg_point, SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKNode, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToNode.Value, Native.Library, "convertPoint:toNode:"u8), arg_point, arg_node);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToNode.Value, Native.Library, "convertPoint:toNode:"u8), arg_point, arg_node.Handle);
         private static class Cache_IntersectsNode { internal static nint Value; }
         public bool IntersectsNode(SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntersectsNode.Value, Native.Library, "intersectsNode:"u8), arg_node);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IntersectsNode.Value, Native.Library, "intersectsNode:"u8), arg_node.Handle);
         private static class Cache_IsEqualToNode { internal static nint Value; }
         public bool IsEqualToNode(SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToNode.Value, Native.Library, "isEqualToNode:"u8), arg_node);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToNode.Value, Native.Library, "isEqualToNode:"u8), arg_node.Handle);
         private static class Cache_Frame { internal static nint Value; }
         public CoreFoundation.CGRect Frame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frame.Value, Native.Library, "frame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Frame.Value, Native.Library, "frame"u8));
         private static class Cache_Position { internal static nint Value; }
         public CoreFoundation.CGPoint Position() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
         private static class Cache_SetPosition { internal static nint Value; }
         public void SetPosition(CoreFoundation.CGPoint arg_position) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), arg_position);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), arg_position);
         private static class Cache_ZPosition { internal static nint Value; }
         public double ZPosition() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZPosition.Value, Native.Library, "zPosition"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ZPosition.Value, Native.Library, "zPosition"u8));
         private static class Cache_SetZPosition { internal static nint Value; }
         public void SetZPosition(double arg_zPosition) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetZPosition.Value, Native.Library, "setZPosition:"u8), arg_zPosition);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetZPosition.Value, Native.Library, "setZPosition:"u8), arg_zPosition);
         private static class Cache_ZRotation { internal static nint Value; }
         public double ZRotation() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZRotation.Value, Native.Library, "zRotation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ZRotation.Value, Native.Library, "zRotation"u8));
         private static class Cache_SetZRotation { internal static nint Value; }
         public void SetZRotation(double arg_zRotation) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetZRotation.Value, Native.Library, "setZRotation:"u8), arg_zRotation);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetZRotation.Value, Native.Library, "setZRotation:"u8), arg_zRotation);
         private static class Cache_XScale { internal static nint Value; }
         public double XScale() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XScale.Value, Native.Library, "xScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_XScale.Value, Native.Library, "xScale"u8));
         private static class Cache_SetXScale { internal static nint Value; }
         public void SetXScale(double arg_xScale) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetXScale.Value, Native.Library, "setXScale:"u8), arg_xScale);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetXScale.Value, Native.Library, "setXScale:"u8), arg_xScale);
         private static class Cache_YScale { internal static nint Value; }
         public double YScale() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_YScale.Value, Native.Library, "yScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_YScale.Value, Native.Library, "yScale"u8));
         private static class Cache_SetYScale { internal static nint Value; }
         public void SetYScale(double arg_yScale) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetYScale.Value, Native.Library, "setYScale:"u8), arg_yScale);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetYScale.Value, Native.Library, "setYScale:"u8), arg_yScale);
         private static class Cache_Speed { internal static nint Value; }
         public double Speed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
         private static class Cache_SetSpeed { internal static nint Value; }
         public void SetSpeed(double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpeed.Value, Native.Library, "setSpeed:"u8), arg_speed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpeed.Value, Native.Library, "setSpeed:"u8), arg_speed);
         private static class Cache_Alpha { internal static nint Value; }
         public double Alpha() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Alpha.Value, Native.Library, "alpha"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Alpha.Value, Native.Library, "alpha"u8));
         private static class Cache_SetAlpha { internal static nint Value; }
         public void SetAlpha(double arg_alpha) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAlpha.Value, Native.Library, "setAlpha:"u8), arg_alpha);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlpha.Value, Native.Library, "setAlpha:"u8), arg_alpha);
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
         private static class Cache_SetPaused { internal static nint Value; }
         public void SetPaused(bool arg_paused) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), arg_paused);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), arg_paused);
         private static class Cache_IsHidden { internal static nint Value; }
         public bool IsHidden() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
         private static class Cache_SetHidden { internal static nint Value; }
         public void SetHidden(bool arg_hidden) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHidden.Value, Native.Library, "setHidden:"u8), arg_hidden);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHidden.Value, Native.Library, "setHidden:"u8), arg_hidden);
         private static class Cache_IsUserInteractionEnabled { internal static nint Value; }
         public bool IsUserInteractionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUserInteractionEnabled.Value, Native.Library, "isUserInteractionEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUserInteractionEnabled.Value, Native.Library, "isUserInteractionEnabled"u8));
         private static class Cache_SetUserInteractionEnabled { internal static nint Value; }
         public void SetUserInteractionEnabled(bool arg_userInteractionEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserInteractionEnabled.Value, Native.Library, "setUserInteractionEnabled:"u8), arg_userInteractionEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserInteractionEnabled.Value, Native.Library, "setUserInteractionEnabled:"u8), arg_userInteractionEnabled);
         private static class Cache_Parent { internal static nint Value; }
         public SpriteKit.SKNode Parent() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8));
+            new SpriteKit.SKNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8)));
         private static class Cache_Children { internal static nint Value; }
         public Foundation.NSArray Children() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Children.Value, Native.Library, "children"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Children.Value, Native.Library, "children"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name.Handle);
         private static class Cache_Scene { internal static nint Value; }
         public SpriteKit.SKScene Scene() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scene.Value, Native.Library, "scene"u8));
+            new SpriteKit.SKScene(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Scene.Value, Native.Library, "scene"u8)));
         private static class Cache_PhysicsBody { internal static nint Value; }
         public SpriteKit.SKPhysicsBody PhysicsBody() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhysicsBody.Value, Native.Library, "physicsBody"u8));
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PhysicsBody.Value, Native.Library, "physicsBody"u8)));
         private static class Cache_SetPhysicsBody { internal static nint Value; }
         public void SetPhysicsBody(SpriteKit.SKPhysicsBody arg_physicsBody) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPhysicsBody.Value, Native.Library, "setPhysicsBody:"u8), arg_physicsBody);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPhysicsBody.Value, Native.Library, "setPhysicsBody:"u8), arg_physicsBody.Handle);
         private static class Cache_UserData { internal static nint Value; }
         public Foundation.NSMutableDictionary UserData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserData.Value, Native.Library, "userData"u8));
+            new Foundation.NSMutableDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserData.Value, Native.Library, "userData"u8)));
         private static class Cache_SetUserData { internal static nint Value; }
         public void SetUserData(Foundation.NSMutableDictionary arg_userData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserData.Value, Native.Library, "setUserData:"u8), arg_userData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserData.Value, Native.Library, "setUserData:"u8), arg_userData.Handle);
         private static class Cache_ReachConstraints { internal static nint Value; }
         public SpriteKit.SKReachConstraints ReachConstraints() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKReachConstraints>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReachConstraints.Value, Native.Library, "reachConstraints"u8));
+            new SpriteKit.SKReachConstraints(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReachConstraints.Value, Native.Library, "reachConstraints"u8)));
         private static class Cache_SetReachConstraints { internal static nint Value; }
         public void SetReachConstraints(SpriteKit.SKReachConstraints arg_reachConstraints) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKReachConstraints, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReachConstraints.Value, Native.Library, "setReachConstraints:"u8), arg_reachConstraints);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetReachConstraints.Value, Native.Library, "setReachConstraints:"u8), arg_reachConstraints.Handle);
         private static class Cache_Constraints { internal static nint Value; }
         public Foundation.NSArray Constraints() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Constraints.Value, Native.Library, "constraints"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Constraints.Value, Native.Library, "constraints"u8)));
         private static class Cache_SetConstraints { internal static nint Value; }
         public void SetConstraints(Foundation.NSArray arg_constraints) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConstraints.Value, Native.Library, "setConstraints:"u8), arg_constraints);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConstraints.Value, Native.Library, "setConstraints:"u8), arg_constraints.Handle);
         private static class Cache_AttributeValues { internal static nint Value; }
         public Foundation.NSDictionary AttributeValues() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8)));
         private static class Cache_SetAttributeValues { internal static nint Value; }
         public void SetAttributeValues(Foundation.NSDictionary arg_attributeValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues.Handle);
         private static class Cache_AccessibilityHitTest { internal static nint Value; }
         public ObjCRuntime.ObjCObject AccessibilityHitTest(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityHitTest.Value, Native.Library, "accessibilityHitTest:"u8), arg_point);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityHitTest.Value, Native.Library, "accessibilityHitTest:"u8), arg_point));
         private static class Cache_IsAccessibilityElement { internal static nint Value; }
         public bool IsAccessibilityElement() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityElement.Value, Native.Library, "isAccessibilityElement"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityElement.Value, Native.Library, "isAccessibilityElement"u8));
         private static class Cache_SetAccessibilityElement { internal static nint Value; }
         public void SetAccessibilityElement(bool arg_accessibilityElement) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityElement.Value, Native.Library, "setAccessibilityElement:"u8), arg_accessibilityElement);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityElement.Value, Native.Library, "setAccessibilityElement:"u8), arg_accessibilityElement);
         private static class Cache_AccessibilityRole { internal static nint Value; }
         public Foundation.NSString AccessibilityRole() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityRole.Value, Native.Library, "accessibilityRole"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityRole.Value, Native.Library, "accessibilityRole"u8)));
         private static class Cache_SetAccessibilityRole { internal static nint Value; }
         public void SetAccessibilityRole(Foundation.NSString arg_accessibilityRole) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityRole.Value, Native.Library, "setAccessibilityRole:"u8), arg_accessibilityRole);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityRole.Value, Native.Library, "setAccessibilityRole:"u8), arg_accessibilityRole.Handle);
         private static class Cache_AccessibilityRoleDescription { internal static nint Value; }
         public Foundation.NSString AccessibilityRoleDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityRoleDescription.Value, Native.Library, "accessibilityRoleDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityRoleDescription.Value, Native.Library, "accessibilityRoleDescription"u8)));
         private static class Cache_SetAccessibilityRoleDescription { internal static nint Value; }
         public void SetAccessibilityRoleDescription(Foundation.NSString arg_accessibilityRoleDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityRoleDescription.Value, Native.Library, "setAccessibilityRoleDescription:"u8), arg_accessibilityRoleDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityRoleDescription.Value, Native.Library, "setAccessibilityRoleDescription:"u8), arg_accessibilityRoleDescription.Handle);
         private static class Cache_AccessibilitySubrole { internal static nint Value; }
         public Foundation.NSString AccessibilitySubrole() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilitySubrole.Value, Native.Library, "accessibilitySubrole"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilitySubrole.Value, Native.Library, "accessibilitySubrole"u8)));
         private static class Cache_SetAccessibilitySubrole { internal static nint Value; }
         public void SetAccessibilitySubrole(Foundation.NSString arg_accessibilitySubrole) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilitySubrole.Value, Native.Library, "setAccessibilitySubrole:"u8), arg_accessibilitySubrole);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilitySubrole.Value, Native.Library, "setAccessibilitySubrole:"u8), arg_accessibilitySubrole.Handle);
         private static class Cache_AccessibilityFrame { internal static nint Value; }
         public CoreFoundation.CGRect AccessibilityFrame() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityFrame.Value, Native.Library, "accessibilityFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityFrame.Value, Native.Library, "accessibilityFrame"u8));
         private static class Cache_SetAccessibilityFrame { internal static nint Value; }
         public void SetAccessibilityFrame(CoreFoundation.CGRect arg_accessibilityFrame) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityFrame.Value, Native.Library, "setAccessibilityFrame:"u8), arg_accessibilityFrame);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityFrame.Value, Native.Library, "setAccessibilityFrame:"u8), arg_accessibilityFrame);
         private static class Cache_AccessibilityParent { internal static nint Value; }
         public ObjCRuntime.ObjCObject AccessibilityParent() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityParent.Value, Native.Library, "accessibilityParent"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityParent.Value, Native.Library, "accessibilityParent"u8)));
         private static class Cache_SetAccessibilityParent { internal static nint Value; }
         public void SetAccessibilityParent(ObjCRuntime.ObjCObject arg_accessibilityParent) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityParent.Value, Native.Library, "setAccessibilityParent:"u8), arg_accessibilityParent);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityParent.Value, Native.Library, "setAccessibilityParent:"u8), arg_accessibilityParent.Handle);
         private static class Cache_AccessibilityChildren { internal static nint Value; }
         public Foundation.NSArray AccessibilityChildren() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityChildren.Value, Native.Library, "accessibilityChildren"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityChildren.Value, Native.Library, "accessibilityChildren"u8)));
         private static class Cache_SetAccessibilityChildren { internal static nint Value; }
         public void SetAccessibilityChildren(Foundation.NSArray arg_accessibilityChildren) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityChildren.Value, Native.Library, "setAccessibilityChildren:"u8), arg_accessibilityChildren);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityChildren.Value, Native.Library, "setAccessibilityChildren:"u8), arg_accessibilityChildren.Handle);
         private static class Cache_AccessibilityHelp { internal static nint Value; }
         public Foundation.NSString AccessibilityHelp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityHelp.Value, Native.Library, "accessibilityHelp"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityHelp.Value, Native.Library, "accessibilityHelp"u8)));
         private static class Cache_SetAccessibilityHelp { internal static nint Value; }
         public void SetAccessibilityHelp(Foundation.NSString arg_accessibilityHelp) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityHelp.Value, Native.Library, "setAccessibilityHelp:"u8), arg_accessibilityHelp);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityHelp.Value, Native.Library, "setAccessibilityHelp:"u8), arg_accessibilityHelp.Handle);
         private static class Cache_AccessibilityLabel { internal static nint Value; }
         public Foundation.NSString AccessibilityLabel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLabel.Value, Native.Library, "accessibilityLabel"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLabel.Value, Native.Library, "accessibilityLabel"u8)));
         private static class Cache_SetAccessibilityLabel { internal static nint Value; }
         public void SetAccessibilityLabel(Foundation.NSString arg_accessibilityLabel) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityLabel.Value, Native.Library, "setAccessibilityLabel:"u8), arg_accessibilityLabel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityLabel.Value, Native.Library, "setAccessibilityLabel:"u8), arg_accessibilityLabel.Handle);
         private static class Cache_IsAccessibilityEnabled { internal static nint Value; }
         public bool IsAccessibilityEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityEnabled.Value, Native.Library, "isAccessibilityEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityEnabled.Value, Native.Library, "isAccessibilityEnabled"u8));
         private static class Cache_SetAccessibilityEnabled { internal static nint Value; }
         public void SetAccessibilityEnabled(bool arg_accessibilityEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityEnabled.Value, Native.Library, "setAccessibilityEnabled:"u8), arg_accessibilityEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityEnabled.Value, Native.Library, "setAccessibilityEnabled:"u8), arg_accessibilityEnabled);
     }
     public readonly partial struct SKScene(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -295,94 +295,94 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKEffectNode AsSKEffectNode => new(Handle);
         private static class Cache_InitWithSize { internal static nint Value; }
         public SKScene InitWithSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SKScene>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSize.Value, Native.Library, "initWithSize:"u8), arg_size);
+            new SKScene(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSize.Value, Native.Library, "initWithSize:"u8), arg_size));
         private static class Cache_SceneWithSize { internal static nint Value; }
         public static SKScene SceneWithSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SKScene>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SceneWithSize.Value, Native.Library, "sceneWithSize:"u8), arg_size);
+            new SKScene(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SceneWithSize.Value, Native.Library, "sceneWithSize:"u8), arg_size));
         private static class Cache_SceneDidLoad { internal static nint Value; }
         public void SceneDidLoad() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SceneDidLoad.Value, Native.Library, "sceneDidLoad"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SceneDidLoad.Value, Native.Library, "sceneDidLoad"u8));
         private static class Cache_ConvertPointFromView { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertPointFromView(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointFromView.Value, Native.Library, "convertPointFromView:"u8), arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointFromView.Value, Native.Library, "convertPointFromView:"u8), arg_point);
         private static class Cache_ConvertPointToView { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertPointToView(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToView.Value, Native.Library, "convertPointToView:"u8), arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToView.Value, Native.Library, "convertPointToView:"u8), arg_point);
         private static class Cache_Update { internal static nint Value; }
         public void Update(double arg_currentTime) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Update.Value, Native.Library, "update:"u8), arg_currentTime);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_Update.Value, Native.Library, "update:"u8), arg_currentTime);
         private static class Cache_DidEvaluateActions { internal static nint Value; }
         public void DidEvaluateActions() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidEvaluateActions.Value, Native.Library, "didEvaluateActions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidEvaluateActions.Value, Native.Library, "didEvaluateActions"u8));
         private static class Cache_DidSimulatePhysics { internal static nint Value; }
         public void DidSimulatePhysics() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidSimulatePhysics.Value, Native.Library, "didSimulatePhysics"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidSimulatePhysics.Value, Native.Library, "didSimulatePhysics"u8));
         private static class Cache_DidApplyConstraints { internal static nint Value; }
         public void DidApplyConstraints() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidApplyConstraints.Value, Native.Library, "didApplyConstraints"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidApplyConstraints.Value, Native.Library, "didApplyConstraints"u8));
         private static class Cache_DidFinishUpdate { internal static nint Value; }
         public void DidFinishUpdate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidFinishUpdate.Value, Native.Library, "didFinishUpdate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidFinishUpdate.Value, Native.Library, "didFinishUpdate"u8));
         private static class Cache_DidMoveToView { internal static nint Value; }
         public void DidMoveToView(SpriteKit.SKView arg_view) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidMoveToView.Value, Native.Library, "didMoveToView:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidMoveToView.Value, Native.Library, "didMoveToView:"u8), arg_view.Handle);
         private static class Cache_WillMoveFromView { internal static nint Value; }
         public void WillMoveFromView(SpriteKit.SKView arg_view) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WillMoveFromView.Value, Native.Library, "willMoveFromView:"u8), arg_view);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WillMoveFromView.Value, Native.Library, "willMoveFromView:"u8), arg_view.Handle);
         private static class Cache_DidChangeSize { internal static nint Value; }
         public void DidChangeSize(CoreFoundation.CGSize arg_oldSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidChangeSize.Value, Native.Library, "didChangeSize:"u8), arg_oldSize);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_DidChangeSize.Value, Native.Library, "didChangeSize:"u8), arg_oldSize);
         private static class Cache_Size { internal static nint Value; }
         public CoreFoundation.CGSize Size() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_SetSize { internal static nint Value; }
         public void SetSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSize.Value, Native.Library, "setSize:"u8), arg_size);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetSize.Value, Native.Library, "setSize:"u8), arg_size);
         private static class Cache_ScaleMode { internal static nint Value; }
         public SpriteKit.SKSceneScaleMode ScaleMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKSceneScaleMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScaleMode.Value, Native.Library, "scaleMode"u8));
+            (SpriteKit.SKSceneScaleMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ScaleMode.Value, Native.Library, "scaleMode"u8));
         private static class Cache_SetScaleMode { internal static nint Value; }
         public void SetScaleMode(SpriteKit.SKSceneScaleMode arg_scaleMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKSceneScaleMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScaleMode.Value, Native.Library, "setScaleMode:"u8), arg_scaleMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetScaleMode.Value, Native.Library, "setScaleMode:"u8), (long)arg_scaleMode);
         private static class Cache_Camera { internal static nint Value; }
         public SpriteKit.SKCameraNode Camera() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKCameraNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Camera.Value, Native.Library, "camera"u8));
+            new SpriteKit.SKCameraNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Camera.Value, Native.Library, "camera"u8)));
         private static class Cache_SetCamera { internal static nint Value; }
         public void SetCamera(SpriteKit.SKCameraNode arg_camera) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKCameraNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCamera.Value, Native.Library, "setCamera:"u8), arg_camera);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCamera.Value, Native.Library, "setCamera:"u8), arg_camera.Handle);
         private static class Cache_Listener { internal static nint Value; }
         public SpriteKit.SKNode Listener() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Listener.Value, Native.Library, "listener"u8));
+            new SpriteKit.SKNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Listener.Value, Native.Library, "listener"u8)));
         private static class Cache_SetListener { internal static nint Value; }
         public void SetListener(SpriteKit.SKNode arg_listener) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListener.Value, Native.Library, "setListener:"u8), arg_listener);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetListener.Value, Native.Library, "setListener:"u8), arg_listener.Handle);
         private static class Cache_AudioEngine { internal static nint Value; }
         public AVFAudio.AVAudioEngine AudioEngine() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEngine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioEngine.Value, Native.Library, "audioEngine"u8));
+            new AVFAudio.AVAudioEngine(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AudioEngine.Value, Native.Library, "audioEngine"u8)));
         private static class Cache_BackgroundColor { internal static nint Value; }
         public AppKit.NSColor BackgroundColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8)));
         private static class Cache_SetBackgroundColor { internal static nint Value; }
         public void SetBackgroundColor(AppKit.NSColor arg_backgroundColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), arg_backgroundColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), arg_backgroundColor.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public SpriteKit.SKSceneDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKSceneDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new SpriteKit.SKSceneDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(SpriteKit.SKSceneDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKSceneDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_AnchorPoint { internal static nint Value; }
         public CoreFoundation.CGPoint AnchorPoint() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
         private static class Cache_SetAnchorPoint { internal static nint Value; }
         public void SetAnchorPoint(CoreFoundation.CGPoint arg_anchorPoint) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), arg_anchorPoint);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), arg_anchorPoint);
         private static class Cache_PhysicsWorld { internal static nint Value; }
         public SpriteKit.SKPhysicsWorld PhysicsWorld() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsWorld>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhysicsWorld.Value, Native.Library, "physicsWorld"u8));
+            new SpriteKit.SKPhysicsWorld(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PhysicsWorld.Value, Native.Library, "physicsWorld"u8)));
         private static class Cache_View { internal static nint Value; }
         public SpriteKit.SKView View() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_View.Value, Native.Library, "view"u8));
+            new SpriteKit.SKView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_View.Value, Native.Library, "view"u8)));
     }
     public readonly partial struct SKEffectNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -394,52 +394,52 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKWarpableProtocol AsSKWarpableProtocol => new(Handle);
         private static class Cache_ValueForAttributeNamed { internal static nint Value; }
         public SpriteKit.SKAttributeValue ValueForAttributeNamed(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAttributeValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key);
+            new SpriteKit.SKAttributeValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key.Handle));
         private static class Cache_SetValueForAttributeNamed { internal static nint Value; }
         public void SetValueForAttributeNamed(SpriteKit.SKAttributeValue arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAttributeValue, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_Filter { internal static nint Value; }
         public CoreImage.CIFilter Filter() =>
-            ((delegate* unmanaged<nint, nint, CoreImage.CIFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Filter.Value, Native.Library, "filter"u8));
+            new CoreImage.CIFilter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Filter.Value, Native.Library, "filter"u8)));
         private static class Cache_SetFilter { internal static nint Value; }
         public void SetFilter(CoreImage.CIFilter arg_filter) =>
-            ((delegate* unmanaged<nint, nint, CoreImage.CIFilter, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilter.Value, Native.Library, "setFilter:"u8), arg_filter);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilter.Value, Native.Library, "setFilter:"u8), arg_filter.Handle);
         private static class Cache_ShouldCenterFilter { internal static nint Value; }
         public bool ShouldCenterFilter() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldCenterFilter.Value, Native.Library, "shouldCenterFilter"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldCenterFilter.Value, Native.Library, "shouldCenterFilter"u8));
         private static class Cache_SetShouldCenterFilter { internal static nint Value; }
         public void SetShouldCenterFilter(bool arg_shouldCenterFilter) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldCenterFilter.Value, Native.Library, "setShouldCenterFilter:"u8), arg_shouldCenterFilter);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldCenterFilter.Value, Native.Library, "setShouldCenterFilter:"u8), arg_shouldCenterFilter);
         private static class Cache_ShouldEnableEffects { internal static nint Value; }
         public bool ShouldEnableEffects() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldEnableEffects.Value, Native.Library, "shouldEnableEffects"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldEnableEffects.Value, Native.Library, "shouldEnableEffects"u8));
         private static class Cache_SetShouldEnableEffects { internal static nint Value; }
         public void SetShouldEnableEffects(bool arg_shouldEnableEffects) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldEnableEffects.Value, Native.Library, "setShouldEnableEffects:"u8), arg_shouldEnableEffects);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldEnableEffects.Value, Native.Library, "setShouldEnableEffects:"u8), arg_shouldEnableEffects);
         private static class Cache_ShouldRasterize { internal static nint Value; }
         public bool ShouldRasterize() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldRasterize.Value, Native.Library, "shouldRasterize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldRasterize.Value, Native.Library, "shouldRasterize"u8));
         private static class Cache_SetShouldRasterize { internal static nint Value; }
         public void SetShouldRasterize(bool arg_shouldRasterize) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldRasterize.Value, Native.Library, "setShouldRasterize:"u8), arg_shouldRasterize);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldRasterize.Value, Native.Library, "setShouldRasterize:"u8), arg_shouldRasterize);
         private static class Cache_BlendMode { internal static nint Value; }
         public SpriteKit.SKBlendMode BlendMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
+            (SpriteKit.SKBlendMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
         private static class Cache_SetBlendMode { internal static nint Value; }
         public void SetBlendMode(SpriteKit.SKBlendMode arg_blendMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), arg_blendMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), (long)arg_blendMode);
         private static class Cache_Shader { internal static nint Value; }
         public SpriteKit.SKShader Shader() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8));
+            new SpriteKit.SKShader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8)));
         private static class Cache_SetShader { internal static nint Value; }
         public void SetShader(SpriteKit.SKShader arg_shader) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShader.Value, Native.Library, "setShader:"u8), arg_shader);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShader.Value, Native.Library, "setShader:"u8), arg_shader.Handle);
         private static class Cache_AttributeValues { internal static nint Value; }
         public Foundation.NSDictionary AttributeValues() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8)));
         private static class Cache_SetAttributeValues { internal static nint Value; }
         public void SetAttributeValues(Foundation.NSDictionary arg_attributeValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues.Handle);
     }
     public readonly partial struct SKWarpableProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -450,16 +450,16 @@ public static unsafe partial class SpriteKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WarpGeometry { internal static nint Value; }
         public SpriteKit.SKWarpGeometry WarpGeometry() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKWarpGeometry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WarpGeometry.Value, Native.Library, "warpGeometry"u8));
+            new SpriteKit.SKWarpGeometry(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WarpGeometry.Value, Native.Library, "warpGeometry"u8)));
         private static class Cache_SetWarpGeometry { internal static nint Value; }
         public void SetWarpGeometry(SpriteKit.SKWarpGeometry arg_warpGeometry) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKWarpGeometry, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWarpGeometry.Value, Native.Library, "setWarpGeometry:"u8), arg_warpGeometry);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWarpGeometry.Value, Native.Library, "setWarpGeometry:"u8), arg_warpGeometry.Handle);
         private static class Cache_SubdivisionLevels { internal static nint Value; }
         public nint SubdivisionLevels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubdivisionLevels.Value, Native.Library, "subdivisionLevels"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubdivisionLevels.Value, Native.Library, "subdivisionLevels"u8));
         private static class Cache_SetSubdivisionLevels { internal static nint Value; }
         public void SetSubdivisionLevels(nint arg_subdivisionLevels) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSubdivisionLevels.Value, Native.Library, "setSubdivisionLevels:"u8), arg_subdivisionLevels);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSubdivisionLevels.Value, Native.Library, "setSubdivisionLevels:"u8), arg_subdivisionLevels);
     }
     public readonly partial struct SKShader(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -472,49 +472,49 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSource { internal static nint Value; }
         public SKShader InitWithSource(Foundation.NSString arg_source) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKShader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSource.Value, Native.Library, "initWithSource:"u8), arg_source);
+            new SKShader(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSource.Value, Native.Library, "initWithSource:"u8), arg_source.Handle));
         private static class Cache_InitWithSourceUniforms { internal static nint Value; }
         public SKShader InitWithSourceUniforms(Foundation.NSString arg_source, Foundation.NSArray arg_uniforms) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, SKShader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceUniforms.Value, Native.Library, "initWithSource:uniforms:"u8), arg_source, arg_uniforms);
+            new SKShader(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceUniforms.Value, Native.Library, "initWithSource:uniforms:"u8), arg_source.Handle, arg_uniforms.Handle));
         private static class Cache_Shader { internal static nint Value; }
         public static SKShader Shader() =>
-            ((delegate* unmanaged<nint, nint, SKShader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8));
+            new SKShader(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8)));
         private static class Cache_ShaderWithSource { internal static nint Value; }
         public static SKShader ShaderWithSource(Foundation.NSString arg_source) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKShader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShaderWithSource.Value, Native.Library, "shaderWithSource:"u8), arg_source);
+            new SKShader(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShaderWithSource.Value, Native.Library, "shaderWithSource:"u8), arg_source.Handle));
         private static class Cache_ShaderWithSourceUniforms { internal static nint Value; }
         public static SKShader ShaderWithSourceUniforms(Foundation.NSString arg_source, Foundation.NSArray arg_uniforms) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, SKShader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShaderWithSourceUniforms.Value, Native.Library, "shaderWithSource:uniforms:"u8), arg_source, arg_uniforms);
+            new SKShader(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShaderWithSourceUniforms.Value, Native.Library, "shaderWithSource:uniforms:"u8), arg_source.Handle, arg_uniforms.Handle));
         private static class Cache_ShaderWithFileNamed { internal static nint Value; }
         public static SKShader ShaderWithFileNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKShader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShaderWithFileNamed.Value, Native.Library, "shaderWithFileNamed:"u8), arg_name);
+            new SKShader(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShaderWithFileNamed.Value, Native.Library, "shaderWithFileNamed:"u8), arg_name.Handle));
         private static class Cache_AddUniform { internal static nint Value; }
         public void AddUniform(SpriteKit.SKUniform arg_uniform) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKUniform, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddUniform.Value, Native.Library, "addUniform:"u8), arg_uniform);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddUniform.Value, Native.Library, "addUniform:"u8), arg_uniform.Handle);
         private static class Cache_UniformNamed { internal static nint Value; }
         public SpriteKit.SKUniform UniformNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKUniform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UniformNamed.Value, Native.Library, "uniformNamed:"u8), arg_name);
+            new SpriteKit.SKUniform(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UniformNamed.Value, Native.Library, "uniformNamed:"u8), arg_name.Handle));
         private static class Cache_RemoveUniformNamed { internal static nint Value; }
         public void RemoveUniformNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveUniformNamed.Value, Native.Library, "removeUniformNamed:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveUniformNamed.Value, Native.Library, "removeUniformNamed:"u8), arg_name.Handle);
         private static class Cache_Source { internal static nint Value; }
         public Foundation.NSString Source() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Source.Value, Native.Library, "source"u8)));
         private static class Cache_SetSource { internal static nint Value; }
         public void SetSource(Foundation.NSString arg_source) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSource.Value, Native.Library, "setSource:"u8), arg_source);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSource.Value, Native.Library, "setSource:"u8), arg_source.Handle);
         private static class Cache_Uniforms { internal static nint Value; }
         public Foundation.NSArray Uniforms() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Uniforms.Value, Native.Library, "uniforms"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Uniforms.Value, Native.Library, "uniforms"u8)));
         private static class Cache_SetUniforms { internal static nint Value; }
         public void SetUniforms(Foundation.NSArray arg_uniforms) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUniforms.Value, Native.Library, "setUniforms:"u8), arg_uniforms);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUniforms.Value, Native.Library, "setUniforms:"u8), arg_uniforms.Handle);
         private static class Cache_Attributes { internal static nint Value; }
         public Foundation.NSArray Attributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8)));
         private static class Cache_SetAttributes { internal static nint Value; }
         public void SetAttributes(Foundation.NSArray arg_attributes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributes.Value, Native.Library, "setAttributes:"u8), arg_attributes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributes.Value, Native.Library, "setAttributes:"u8), arg_attributes.Handle);
     }
     public readonly partial struct SKUniform(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -527,40 +527,40 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UniformWithName { internal static nint Value; }
         public static SKUniform UniformWithName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKUniform>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UniformWithName.Value, Native.Library, "uniformWithName:"u8), arg_name);
+            new SKUniform(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UniformWithName.Value, Native.Library, "uniformWithName:"u8), arg_name.Handle));
         private static class Cache_UniformWithNameTexture { internal static nint Value; }
         public static SKUniform UniformWithNameTexture(Foundation.NSString arg_name, SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKTexture, SKUniform>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UniformWithNameTexture.Value, Native.Library, "uniformWithName:texture:"u8), arg_name, arg_texture);
+            new SKUniform(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UniformWithNameTexture.Value, Native.Library, "uniformWithName:texture:"u8), arg_name.Handle, arg_texture.Handle));
         private static class Cache_UniformWithNameFloat { internal static nint Value; }
         public static SKUniform UniformWithNameFloat(Foundation.NSString arg_name, float arg_value) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, float, SKUniform>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UniformWithNameFloat.Value, Native.Library, "uniformWithName:float:"u8), arg_name, arg_value);
+            new SKUniform(PommeFrameworksDispatch.msg_nint_nint_nint_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UniformWithNameFloat.Value, Native.Library, "uniformWithName:float:"u8), arg_name.Handle, arg_value));
         private static class Cache_InitWithName { internal static nint Value; }
         public SKUniform InitWithName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKUniform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithName.Value, Native.Library, "initWithName:"u8), arg_name);
+            new SKUniform(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithName.Value, Native.Library, "initWithName:"u8), arg_name.Handle));
         private static class Cache_InitWithNameTexture { internal static nint Value; }
         public SKUniform InitWithNameTexture(Foundation.NSString arg_name, SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKTexture, SKUniform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameTexture.Value, Native.Library, "initWithName:texture:"u8), arg_name, arg_texture);
+            new SKUniform(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameTexture.Value, Native.Library, "initWithName:texture:"u8), arg_name.Handle, arg_texture.Handle));
         private static class Cache_InitWithNameFloat { internal static nint Value; }
         public SKUniform InitWithNameFloat(Foundation.NSString arg_name, float arg_value) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, float, SKUniform>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameFloat.Value, Native.Library, "initWithName:float:"u8), arg_name, arg_value);
+            new SKUniform(PommeFrameworksDispatch.msg_nint_nint_nint_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameFloat.Value, Native.Library, "initWithName:float:"u8), arg_name.Handle, arg_value));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_UniformType { internal static nint Value; }
         public SpriteKit.SKUniformType UniformType() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKUniformType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UniformType.Value, Native.Library, "uniformType"u8));
+            (SpriteKit.SKUniformType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_UniformType.Value, Native.Library, "uniformType"u8));
         private static class Cache_TextureValue { internal static nint Value; }
         public SpriteKit.SKTexture TextureValue() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureValue.Value, Native.Library, "textureValue"u8));
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureValue.Value, Native.Library, "textureValue"u8)));
         private static class Cache_SetTextureValue { internal static nint Value; }
         public void SetTextureValue(SpriteKit.SKTexture arg_textureValue) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTextureValue.Value, Native.Library, "setTextureValue:"u8), arg_textureValue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTextureValue.Value, Native.Library, "setTextureValue:"u8), arg_textureValue.Handle);
         private static class Cache_FloatValue { internal static nint Value; }
         public float FloatValue() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FloatValue.Value, Native.Library, "floatValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FloatValue.Value, Native.Library, "floatValue"u8));
         private static class Cache_SetFloatValue { internal static nint Value; }
         public void SetFloatValue(float arg_floatValue) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFloatValue.Value, Native.Library, "setFloatValue:"u8), arg_floatValue);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFloatValue.Value, Native.Library, "setFloatValue:"u8), arg_floatValue);
     }
     public readonly partial struct SKTexture(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -573,67 +573,67 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TextureWithImageNamed { internal static nint Value; }
         public static SKTexture TextureWithImageNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithImageNamed.Value, Native.Library, "textureWithImageNamed:"u8), arg_name);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithImageNamed.Value, Native.Library, "textureWithImageNamed:"u8), arg_name.Handle));
         private static class Cache_TextureWithRectInTexture { internal static nint Value; }
         public static SKTexture TextureWithRectInTexture(CoreFoundation.CGRect arg_rect, SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, SpriteKit.SKTexture, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithRectInTexture.Value, Native.Library, "textureWithRect:inTexture:"u8), arg_rect, arg_texture);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithRectInTexture.Value, Native.Library, "textureWithRect:inTexture:"u8), arg_rect, arg_texture.Handle));
         private static class Cache_TextureVectorNoiseWithSmoothnessSize { internal static nint Value; }
         public static SKTexture TextureVectorNoiseWithSmoothnessSize(double arg_smoothness, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, double, CoreFoundation.CGSize, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureVectorNoiseWithSmoothnessSize.Value, Native.Library, "textureVectorNoiseWithSmoothness:size:"u8), arg_smoothness, arg_size);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_double_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureVectorNoiseWithSmoothnessSize.Value, Native.Library, "textureVectorNoiseWithSmoothness:size:"u8), arg_smoothness, arg_size));
         private static class Cache_TextureNoiseWithSmoothnessSizeGrayscale { internal static nint Value; }
         public static SKTexture TextureNoiseWithSmoothnessSizeGrayscale(double arg_smoothness, CoreFoundation.CGSize arg_size, bool arg_grayscale) =>
-            ((delegate* unmanaged<nint, nint, double, CoreFoundation.CGSize, bool, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureNoiseWithSmoothnessSizeGrayscale.Value, Native.Library, "textureNoiseWithSmoothness:size:grayscale:"u8), arg_smoothness, arg_size, arg_grayscale);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_double_CoreFoundation_CGSize_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureNoiseWithSmoothnessSizeGrayscale.Value, Native.Library, "textureNoiseWithSmoothness:size:grayscale:"u8), arg_smoothness, arg_size, arg_grayscale));
         private static class Cache_TextureWithCGImage { internal static nint Value; }
         public static SKTexture TextureWithCGImage(void* arg_image) =>
-            ((delegate* unmanaged<nint, nint, void*, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImage.Value, Native.Library, "textureWithCGImage:"u8), arg_image);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImage.Value, Native.Library, "textureWithCGImage:"u8), arg_image));
         private static class Cache_TextureWithImage { internal static nint Value; }
         public static SKTexture TextureWithImage(AppKit.NSImage arg_image) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithImage.Value, Native.Library, "textureWithImage:"u8), arg_image);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithImage.Value, Native.Library, "textureWithImage:"u8), arg_image.Handle));
         private static class Cache_TextureWithDataSize { internal static nint Value; }
         public static SKTexture TextureWithDataSize(Foundation.NSData arg_pixelData, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, CoreFoundation.CGSize, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithDataSize.Value, Native.Library, "textureWithData:size:"u8), arg_pixelData, arg_size);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithDataSize.Value, Native.Library, "textureWithData:size:"u8), arg_pixelData.Handle, arg_size));
         private static class Cache_TextureWithDataSizeFlipped { internal static nint Value; }
         public static SKTexture TextureWithDataSizeFlipped(Foundation.NSData arg_pixelData, CoreFoundation.CGSize arg_size, bool arg_flipped) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, CoreFoundation.CGSize, bool, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithDataSizeFlipped.Value, Native.Library, "textureWithData:size:flipped:"u8), arg_pixelData, arg_size, arg_flipped);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithDataSizeFlipped.Value, Native.Library, "textureWithData:size:flipped:"u8), arg_pixelData.Handle, arg_size, arg_flipped));
         private static class Cache_TextureWithDataSizeRowLengthAlignment { internal static nint Value; }
         public static SKTexture TextureWithDataSizeRowLengthAlignment(Foundation.NSData arg_pixelData, CoreFoundation.CGSize arg_size, uint arg_rowLength, uint arg_alignment) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, CoreFoundation.CGSize, uint, uint, SKTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithDataSizeRowLengthAlignment.Value, Native.Library, "textureWithData:size:rowLength:alignment:"u8), arg_pixelData, arg_size, arg_rowLength, arg_alignment);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_uint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithDataSizeRowLengthAlignment.Value, Native.Library, "textureWithData:size:rowLength:alignment:"u8), arg_pixelData.Handle, arg_size, arg_rowLength, arg_alignment));
         private static class Cache_TextureByApplyingCIFilter { internal static nint Value; }
         public SKTexture TextureByApplyingCIFilter(CoreImage.CIFilter arg_filter) =>
-            ((delegate* unmanaged<nint, nint, CoreImage.CIFilter, SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureByApplyingCIFilter.Value, Native.Library, "textureByApplyingCIFilter:"u8), arg_filter);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureByApplyingCIFilter.Value, Native.Library, "textureByApplyingCIFilter:"u8), arg_filter.Handle));
         private static class Cache_TextureByGeneratingNormalMap { internal static nint Value; }
         public SKTexture TextureByGeneratingNormalMap() =>
-            ((delegate* unmanaged<nint, nint, SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureByGeneratingNormalMap.Value, Native.Library, "textureByGeneratingNormalMap"u8));
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureByGeneratingNormalMap.Value, Native.Library, "textureByGeneratingNormalMap"u8)));
         private static class Cache_TextureByGeneratingNormalMapWithSmoothnessContrast { internal static nint Value; }
         public SKTexture TextureByGeneratingNormalMapWithSmoothnessContrast(double arg_smoothness, double arg_contrast) =>
-            ((delegate* unmanaged<nint, nint, double, double, SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureByGeneratingNormalMapWithSmoothnessContrast.Value, Native.Library, "textureByGeneratingNormalMapWithSmoothness:contrast:"u8), arg_smoothness, arg_contrast);
+            new SKTexture(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureByGeneratingNormalMapWithSmoothnessContrast.Value, Native.Library, "textureByGeneratingNormalMapWithSmoothness:contrast:"u8), arg_smoothness, arg_contrast));
         private static class Cache_TextureRect { internal static nint Value; }
         public CoreFoundation.CGRect TextureRect() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureRect.Value, Native.Library, "textureRect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_TextureRect.Value, Native.Library, "textureRect"u8));
         private static class Cache_Size { internal static nint Value; }
         public CoreFoundation.CGSize Size() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_CGImage { internal static nint Value; }
         public void* CGImage() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
         private static class Cache_PreloadTexturesWithCompletionHandler { internal static nint Value; }
         public static void PreloadTexturesWithCompletionHandler(Foundation.NSArray arg_textures, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreloadTexturesWithCompletionHandler.Value, Native.Library, "preloadTextures:withCompletionHandler:"u8), arg_textures, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreloadTexturesWithCompletionHandler.Value, Native.Library, "preloadTextures:withCompletionHandler:"u8), arg_textures.Handle, arg_completionHandler);
         private static class Cache_PreloadWithCompletionHandler { internal static nint Value; }
         public void PreloadWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreloadWithCompletionHandler.Value, Native.Library, "preloadWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PreloadWithCompletionHandler.Value, Native.Library, "preloadWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_FilteringMode { internal static nint Value; }
         public SpriteKit.SKTextureFilteringMode FilteringMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTextureFilteringMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilteringMode.Value, Native.Library, "filteringMode"u8));
+            (SpriteKit.SKTextureFilteringMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_FilteringMode.Value, Native.Library, "filteringMode"u8));
         private static class Cache_SetFilteringMode { internal static nint Value; }
         public void SetFilteringMode(SpriteKit.SKTextureFilteringMode arg_filteringMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTextureFilteringMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilteringMode.Value, Native.Library, "setFilteringMode:"u8), arg_filteringMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilteringMode.Value, Native.Library, "setFilteringMode:"u8), (long)arg_filteringMode);
         private static class Cache_UsesMipmaps { internal static nint Value; }
         public bool UsesMipmaps() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesMipmaps.Value, Native.Library, "usesMipmaps"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesMipmaps.Value, Native.Library, "usesMipmaps"u8));
         private static class Cache_SetUsesMipmaps { internal static nint Value; }
         public void SetUsesMipmaps(bool arg_usesMipmaps) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsesMipmaps.Value, Native.Library, "setUsesMipmaps:"u8), arg_usesMipmaps);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsesMipmaps.Value, Native.Library, "setUsesMipmaps:"u8), arg_usesMipmaps);
     }
     public readonly partial struct SKAttribute(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -645,16 +645,16 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AttributeWithNameType { internal static nint Value; }
         public static SKAttribute AttributeWithNameType(Foundation.NSString arg_name, SpriteKit.SKAttributeType arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAttributeType, SKAttribute>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttributeWithNameType.Value, Native.Library, "attributeWithName:type:"u8), arg_name, arg_type);
+            new SKAttribute(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttributeWithNameType.Value, Native.Library, "attributeWithName:type:"u8), arg_name.Handle, (long)arg_type));
         private static class Cache_InitWithNameType { internal static nint Value; }
         public SKAttribute InitWithNameType(Foundation.NSString arg_name, SpriteKit.SKAttributeType arg_type) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAttributeType, SKAttribute>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameType.Value, Native.Library, "initWithName:type:"u8), arg_name, arg_type);
+            new SKAttribute(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameType.Value, Native.Library, "initWithName:type:"u8), arg_name.Handle, (long)arg_type));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Type { internal static nint Value; }
         public SpriteKit.SKAttributeType Type() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAttributeType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (SpriteKit.SKAttributeType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
     }
     public readonly partial struct SKAttributeValue(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -666,16 +666,16 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ValueWithFloat { internal static nint Value; }
         public static SKAttributeValue ValueWithFloat(float arg_value) =>
-            ((delegate* unmanaged<nint, nint, float, SKAttributeValue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithFloat.Value, Native.Library, "valueWithFloat:"u8), arg_value);
+            new SKAttributeValue(PommeFrameworksDispatch.msg_nint_nint_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithFloat.Value, Native.Library, "valueWithFloat:"u8), arg_value));
         private static class Cache_Init { internal static nint Value; }
         public SKAttributeValue Init() =>
-            ((delegate* unmanaged<nint, nint, SKAttributeValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new SKAttributeValue(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_FloatValue { internal static nint Value; }
         public float FloatValue() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FloatValue.Value, Native.Library, "floatValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FloatValue.Value, Native.Library, "floatValue"u8));
         private static class Cache_SetFloatValue { internal static nint Value; }
         public void SetFloatValue(float arg_floatValue) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFloatValue.Value, Native.Library, "setFloatValue:"u8), arg_floatValue);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFloatValue.Value, Native.Library, "setFloatValue:"u8), arg_floatValue);
     }
     public readonly partial struct SKCameraNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -686,10 +686,10 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_ContainsNode { internal static nint Value; }
         public bool ContainsNode(SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsNode.Value, Native.Library, "containsNode:"u8), arg_node);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsNode.Value, Native.Library, "containsNode:"u8), arg_node.Handle);
         private static class Cache_ContainedNodeSet { internal static nint Value; }
         public Foundation.NSSet ContainedNodeSet() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainedNodeSet.Value, Native.Library, "containedNodeSet"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContainedNodeSet.Value, Native.Library, "containedNodeSet"u8)));
     }
     public readonly partial struct SKSceneDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -702,27 +702,27 @@ public static unsafe partial class SpriteKit
         public bool CanInvoke_UpdateForScene() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UpdateForScene.Value, Native.Library, "update:forScene:"u8)));
         public void UpdateForScene(double arg_currentTime, SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateForScene.Value, Native.Library, "update:forScene:"u8), arg_currentTime, arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_double_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateForScene.Value, Native.Library, "update:forScene:"u8), arg_currentTime, arg_scene.Handle);
         private static class Cache_DidEvaluateActionsForScene { internal static nint Value; }
         public bool CanInvoke_DidEvaluateActionsForScene() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidEvaluateActionsForScene.Value, Native.Library, "didEvaluateActionsForScene:"u8)));
         public void DidEvaluateActionsForScene(SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidEvaluateActionsForScene.Value, Native.Library, "didEvaluateActionsForScene:"u8), arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidEvaluateActionsForScene.Value, Native.Library, "didEvaluateActionsForScene:"u8), arg_scene.Handle);
         private static class Cache_DidSimulatePhysicsForScene { internal static nint Value; }
         public bool CanInvoke_DidSimulatePhysicsForScene() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidSimulatePhysicsForScene.Value, Native.Library, "didSimulatePhysicsForScene:"u8)));
         public void DidSimulatePhysicsForScene(SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidSimulatePhysicsForScene.Value, Native.Library, "didSimulatePhysicsForScene:"u8), arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidSimulatePhysicsForScene.Value, Native.Library, "didSimulatePhysicsForScene:"u8), arg_scene.Handle);
         private static class Cache_DidApplyConstraintsForScene { internal static nint Value; }
         public bool CanInvoke_DidApplyConstraintsForScene() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidApplyConstraintsForScene.Value, Native.Library, "didApplyConstraintsForScene:"u8)));
         public void DidApplyConstraintsForScene(SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidApplyConstraintsForScene.Value, Native.Library, "didApplyConstraintsForScene:"u8), arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidApplyConstraintsForScene.Value, Native.Library, "didApplyConstraintsForScene:"u8), arg_scene.Handle);
         private static class Cache_DidFinishUpdateForScene { internal static nint Value; }
         public bool CanInvoke_DidFinishUpdateForScene() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidFinishUpdateForScene.Value, Native.Library, "didFinishUpdateForScene:"u8)));
         public void DidFinishUpdateForScene(SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidFinishUpdateForScene.Value, Native.Library, "didFinishUpdateForScene:"u8), arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidFinishUpdateForScene.Value, Native.Library, "didFinishUpdateForScene:"u8), arg_scene.Handle);
     }
     public readonly partial struct SKPhysicsWorld(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -734,49 +734,49 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AddJoint { internal static nint Value; }
         public void AddJoint(SpriteKit.SKPhysicsJoint arg_joint) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsJoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddJoint.Value, Native.Library, "addJoint:"u8), arg_joint);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddJoint.Value, Native.Library, "addJoint:"u8), arg_joint.Handle);
         private static class Cache_RemoveJoint { internal static nint Value; }
         public void RemoveJoint(SpriteKit.SKPhysicsJoint arg_joint) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsJoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveJoint.Value, Native.Library, "removeJoint:"u8), arg_joint);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveJoint.Value, Native.Library, "removeJoint:"u8), arg_joint.Handle);
         private static class Cache_RemoveAllJoints { internal static nint Value; }
         public void RemoveAllJoints() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllJoints.Value, Native.Library, "removeAllJoints"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllJoints.Value, Native.Library, "removeAllJoints"u8));
         private static class Cache_BodyAtPoint { internal static nint Value; }
         public SpriteKit.SKPhysicsBody BodyAtPoint(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BodyAtPoint.Value, Native.Library, "bodyAtPoint:"u8), arg_point);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_BodyAtPoint.Value, Native.Library, "bodyAtPoint:"u8), arg_point));
         private static class Cache_BodyInRect { internal static nint Value; }
         public SpriteKit.SKPhysicsBody BodyInRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BodyInRect.Value, Native.Library, "bodyInRect:"u8), arg_rect);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint(Handle, ObjCRuntime.Selector(ref Cache_BodyInRect.Value, Native.Library, "bodyInRect:"u8), arg_rect));
         private static class Cache_BodyAlongRayStartEnd { internal static nint Value; }
         public SpriteKit.SKPhysicsBody BodyAlongRayStartEnd(CoreFoundation.CGPoint arg_start, CoreFoundation.CGPoint arg_end) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGPoint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BodyAlongRayStartEnd.Value, Native.Library, "bodyAlongRayStart:end:"u8), arg_start, arg_end);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_BodyAlongRayStartEnd.Value, Native.Library, "bodyAlongRayStart:end:"u8), arg_start, arg_end));
         private static class Cache_EnumerateBodiesAtPointUsingBlock { internal static nint Value; }
         public void EnumerateBodiesAtPointUsingBlock(CoreFoundation.CGPoint arg_point, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateBodiesAtPointUsingBlock.Value, Native.Library, "enumerateBodiesAtPoint:usingBlock:"u8), arg_point, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateBodiesAtPointUsingBlock.Value, Native.Library, "enumerateBodiesAtPoint:usingBlock:"u8), arg_point, arg_block);
         private static class Cache_EnumerateBodiesInRectUsingBlock { internal static nint Value; }
         public void EnumerateBodiesInRectUsingBlock(CoreFoundation.CGRect arg_rect, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateBodiesInRectUsingBlock.Value, Native.Library, "enumerateBodiesInRect:usingBlock:"u8), arg_rect, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateBodiesInRectUsingBlock.Value, Native.Library, "enumerateBodiesInRect:usingBlock:"u8), arg_rect, arg_block);
         private static class Cache_EnumerateBodiesAlongRayStartEndUsingBlock { internal static nint Value; }
         public void EnumerateBodiesAlongRayStartEndUsingBlock(CoreFoundation.CGPoint arg_start, CoreFoundation.CGPoint arg_end, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGPoint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateBodiesAlongRayStartEndUsingBlock.Value, Native.Library, "enumerateBodiesAlongRayStart:end:usingBlock:"u8), arg_start, arg_end, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateBodiesAlongRayStartEndUsingBlock.Value, Native.Library, "enumerateBodiesAlongRayStart:end:usingBlock:"u8), arg_start, arg_end, arg_block);
         private static class Cache_Gravity { internal static nint Value; }
         public CoreFoundation.CGVector Gravity() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gravity.Value, Native.Library, "gravity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector(Handle, ObjCRuntime.Selector(ref Cache_Gravity.Value, Native.Library, "gravity"u8));
         private static class Cache_SetGravity { internal static nint Value; }
         public void SetGravity(CoreFoundation.CGVector arg_gravity) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGravity.Value, Native.Library, "setGravity:"u8), arg_gravity);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_void(Handle, ObjCRuntime.Selector(ref Cache_SetGravity.Value, Native.Library, "setGravity:"u8), arg_gravity);
         private static class Cache_Speed { internal static nint Value; }
         public double Speed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
         private static class Cache_SetSpeed { internal static nint Value; }
         public void SetSpeed(double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpeed.Value, Native.Library, "setSpeed:"u8), arg_speed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpeed.Value, Native.Library, "setSpeed:"u8), arg_speed);
         private static class Cache_ContactDelegate { internal static nint Value; }
         public SpriteKit.SKPhysicsContactDelegateProtocol ContactDelegate() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsContactDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactDelegate.Value, Native.Library, "contactDelegate"u8));
+            new SpriteKit.SKPhysicsContactDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContactDelegate.Value, Native.Library, "contactDelegate"u8)));
         private static class Cache_SetContactDelegate { internal static nint Value; }
         public void SetContactDelegate(SpriteKit.SKPhysicsContactDelegateProtocol arg_contactDelegate) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsContactDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContactDelegate.Value, Native.Library, "setContactDelegate:"u8), arg_contactDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContactDelegate.Value, Native.Library, "setContactDelegate:"u8), arg_contactDelegate.Handle);
     }
     public readonly partial struct SKPhysicsContactDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -789,12 +789,12 @@ public static unsafe partial class SpriteKit
         public bool CanInvoke_DidBeginContact() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidBeginContact.Value, Native.Library, "didBeginContact:"u8)));
         public void DidBeginContact(SpriteKit.SKPhysicsContact arg_contact) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsContact, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidBeginContact.Value, Native.Library, "didBeginContact:"u8), arg_contact);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidBeginContact.Value, Native.Library, "didBeginContact:"u8), arg_contact.Handle);
         private static class Cache_DidEndContact { internal static nint Value; }
         public bool CanInvoke_DidEndContact() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidEndContact.Value, Native.Library, "didEndContact:"u8)));
         public void DidEndContact(SpriteKit.SKPhysicsContact arg_contact) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsContact, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidEndContact.Value, Native.Library, "didEndContact:"u8), arg_contact);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidEndContact.Value, Native.Library, "didEndContact:"u8), arg_contact.Handle);
     }
     public readonly partial struct SKPhysicsContact(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -805,19 +805,19 @@ public static unsafe partial class SpriteKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BodyA { internal static nint Value; }
         public SpriteKit.SKPhysicsBody BodyA() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BodyA.Value, Native.Library, "bodyA"u8));
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BodyA.Value, Native.Library, "bodyA"u8)));
         private static class Cache_BodyB { internal static nint Value; }
         public SpriteKit.SKPhysicsBody BodyB() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BodyB.Value, Native.Library, "bodyB"u8));
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BodyB.Value, Native.Library, "bodyB"u8)));
         private static class Cache_ContactPoint { internal static nint Value; }
         public CoreFoundation.CGPoint ContactPoint() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactPoint.Value, Native.Library, "contactPoint"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ContactPoint.Value, Native.Library, "contactPoint"u8));
         private static class Cache_ContactNormal { internal static nint Value; }
         public CoreFoundation.CGVector ContactNormal() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactNormal.Value, Native.Library, "contactNormal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector(Handle, ObjCRuntime.Selector(ref Cache_ContactNormal.Value, Native.Library, "contactNormal"u8));
         private static class Cache_CollisionImpulse { internal static nint Value; }
         public double CollisionImpulse() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollisionImpulse.Value, Native.Library, "collisionImpulse"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CollisionImpulse.Value, Native.Library, "collisionImpulse"u8));
     }
     public readonly partial struct SKPhysicsBody(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -830,184 +830,184 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BodyWithCircleOfRadius { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithCircleOfRadius(double arg_r) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithCircleOfRadius.Value, Native.Library, "bodyWithCircleOfRadius:"u8), arg_r);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithCircleOfRadius.Value, Native.Library, "bodyWithCircleOfRadius:"u8), arg_r));
         private static class Cache_BodyWithCircleOfRadiusCenter { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithCircleOfRadiusCenter(double arg_r, CoreFoundation.CGPoint arg_center) =>
-            ((delegate* unmanaged<nint, nint, double, CoreFoundation.CGPoint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithCircleOfRadiusCenter.Value, Native.Library, "bodyWithCircleOfRadius:center:"u8), arg_r, arg_center);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_double_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithCircleOfRadiusCenter.Value, Native.Library, "bodyWithCircleOfRadius:center:"u8), arg_r, arg_center));
         private static class Cache_BodyWithRectangleOfSize { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithRectangleOfSize(CoreFoundation.CGSize arg_s) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithRectangleOfSize.Value, Native.Library, "bodyWithRectangleOfSize:"u8), arg_s);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithRectangleOfSize.Value, Native.Library, "bodyWithRectangleOfSize:"u8), arg_s));
         private static class Cache_BodyWithRectangleOfSizeCenter { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithRectangleOfSizeCenter(CoreFoundation.CGSize arg_s, CoreFoundation.CGPoint arg_center) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, CoreFoundation.CGPoint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithRectangleOfSizeCenter.Value, Native.Library, "bodyWithRectangleOfSize:center:"u8), arg_s, arg_center);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithRectangleOfSizeCenter.Value, Native.Library, "bodyWithRectangleOfSize:center:"u8), arg_s, arg_center));
         private static class Cache_BodyWithPolygonFromPath { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithPolygonFromPath(void* arg_path) =>
-            ((delegate* unmanaged<nint, nint, void*, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithPolygonFromPath.Value, Native.Library, "bodyWithPolygonFromPath:"u8), arg_path);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithPolygonFromPath.Value, Native.Library, "bodyWithPolygonFromPath:"u8), arg_path));
         private static class Cache_BodyWithEdgeFromPointToPoint { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithEdgeFromPointToPoint(CoreFoundation.CGPoint arg_p1, CoreFoundation.CGPoint arg_p2) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGPoint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeFromPointToPoint.Value, Native.Library, "bodyWithEdgeFromPoint:toPoint:"u8), arg_p1, arg_p2);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeFromPointToPoint.Value, Native.Library, "bodyWithEdgeFromPoint:toPoint:"u8), arg_p1, arg_p2));
         private static class Cache_BodyWithEdgeChainFromPath { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithEdgeChainFromPath(void* arg_path) =>
-            ((delegate* unmanaged<nint, nint, void*, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeChainFromPath.Value, Native.Library, "bodyWithEdgeChainFromPath:"u8), arg_path);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeChainFromPath.Value, Native.Library, "bodyWithEdgeChainFromPath:"u8), arg_path));
         private static class Cache_BodyWithEdgeLoopFromPath { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithEdgeLoopFromPath(void* arg_path) =>
-            ((delegate* unmanaged<nint, nint, void*, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeLoopFromPath.Value, Native.Library, "bodyWithEdgeLoopFromPath:"u8), arg_path);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeLoopFromPath.Value, Native.Library, "bodyWithEdgeLoopFromPath:"u8), arg_path));
         private static class Cache_BodyWithEdgeLoopFromRect { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithEdgeLoopFromRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeLoopFromRect.Value, Native.Library, "bodyWithEdgeLoopFromRect:"u8), arg_rect);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeLoopFromRect.Value, Native.Library, "bodyWithEdgeLoopFromRect:"u8), arg_rect));
         private static class Cache_BodyWithTextureSize { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithTextureSize(SpriteKit.SKTexture arg_texture, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, CoreFoundation.CGSize, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithTextureSize.Value, Native.Library, "bodyWithTexture:size:"u8), arg_texture, arg_size);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithTextureSize.Value, Native.Library, "bodyWithTexture:size:"u8), arg_texture.Handle, arg_size));
         private static class Cache_BodyWithTextureAlphaThresholdSize { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithTextureAlphaThresholdSize(SpriteKit.SKTexture arg_texture, float arg_alphaThreshold, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, float, CoreFoundation.CGSize, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithTextureAlphaThresholdSize.Value, Native.Library, "bodyWithTexture:alphaThreshold:size:"u8), arg_texture, arg_alphaThreshold, arg_size);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_nint_float_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithTextureAlphaThresholdSize.Value, Native.Library, "bodyWithTexture:alphaThreshold:size:"u8), arg_texture.Handle, arg_alphaThreshold, arg_size));
         private static class Cache_BodyWithBodies { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithBodies(Foundation.NSArray arg_bodies) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithBodies.Value, Native.Library, "bodyWithBodies:"u8), arg_bodies);
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithBodies.Value, Native.Library, "bodyWithBodies:"u8), arg_bodies.Handle));
         private static class Cache_ApplyForce { internal static nint Value; }
         public void ApplyForce(CoreFoundation.CGVector arg_force) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyForce.Value, Native.Library, "applyForce:"u8), arg_force);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_void(Handle, ObjCRuntime.Selector(ref Cache_ApplyForce.Value, Native.Library, "applyForce:"u8), arg_force);
         private static class Cache_ApplyForceAtPoint { internal static nint Value; }
         public void ApplyForceAtPoint(CoreFoundation.CGVector arg_force, CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyForceAtPoint.Value, Native.Library, "applyForce:atPoint:"u8), arg_force, arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_ApplyForceAtPoint.Value, Native.Library, "applyForce:atPoint:"u8), arg_force, arg_point);
         private static class Cache_ApplyTorque { internal static nint Value; }
         public void ApplyTorque(double arg_torque) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyTorque.Value, Native.Library, "applyTorque:"u8), arg_torque);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_ApplyTorque.Value, Native.Library, "applyTorque:"u8), arg_torque);
         private static class Cache_ApplyImpulse { internal static nint Value; }
         public void ApplyImpulse(CoreFoundation.CGVector arg_impulse) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyImpulse.Value, Native.Library, "applyImpulse:"u8), arg_impulse);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_void(Handle, ObjCRuntime.Selector(ref Cache_ApplyImpulse.Value, Native.Library, "applyImpulse:"u8), arg_impulse);
         private static class Cache_ApplyImpulseAtPoint { internal static nint Value; }
         public void ApplyImpulseAtPoint(CoreFoundation.CGVector arg_impulse, CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyImpulseAtPoint.Value, Native.Library, "applyImpulse:atPoint:"u8), arg_impulse, arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_ApplyImpulseAtPoint.Value, Native.Library, "applyImpulse:atPoint:"u8), arg_impulse, arg_point);
         private static class Cache_ApplyAngularImpulse { internal static nint Value; }
         public void ApplyAngularImpulse(double arg_impulse) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyAngularImpulse.Value, Native.Library, "applyAngularImpulse:"u8), arg_impulse);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_ApplyAngularImpulse.Value, Native.Library, "applyAngularImpulse:"u8), arg_impulse);
         private static class Cache_AllContactedBodies { internal static nint Value; }
         public Foundation.NSArray AllContactedBodies() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllContactedBodies.Value, Native.Library, "allContactedBodies"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllContactedBodies.Value, Native.Library, "allContactedBodies"u8)));
         private static class Cache_IsDynamic { internal static nint Value; }
         public bool IsDynamic() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDynamic.Value, Native.Library, "isDynamic"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDynamic.Value, Native.Library, "isDynamic"u8));
         private static class Cache_SetDynamic { internal static nint Value; }
         public void SetDynamic(bool arg_dynamic) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDynamic.Value, Native.Library, "setDynamic:"u8), arg_dynamic);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDynamic.Value, Native.Library, "setDynamic:"u8), arg_dynamic);
         private static class Cache_UsesPreciseCollisionDetection { internal static nint Value; }
         public bool UsesPreciseCollisionDetection() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesPreciseCollisionDetection.Value, Native.Library, "usesPreciseCollisionDetection"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesPreciseCollisionDetection.Value, Native.Library, "usesPreciseCollisionDetection"u8));
         private static class Cache_SetUsesPreciseCollisionDetection { internal static nint Value; }
         public void SetUsesPreciseCollisionDetection(bool arg_usesPreciseCollisionDetection) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsesPreciseCollisionDetection.Value, Native.Library, "setUsesPreciseCollisionDetection:"u8), arg_usesPreciseCollisionDetection);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsesPreciseCollisionDetection.Value, Native.Library, "setUsesPreciseCollisionDetection:"u8), arg_usesPreciseCollisionDetection);
         private static class Cache_AllowsRotation { internal static nint Value; }
         public bool AllowsRotation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsRotation.Value, Native.Library, "allowsRotation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsRotation.Value, Native.Library, "allowsRotation"u8));
         private static class Cache_SetAllowsRotation { internal static nint Value; }
         public void SetAllowsRotation(bool arg_allowsRotation) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsRotation.Value, Native.Library, "setAllowsRotation:"u8), arg_allowsRotation);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsRotation.Value, Native.Library, "setAllowsRotation:"u8), arg_allowsRotation);
         private static class Cache_Pinned { internal static nint Value; }
         public bool Pinned() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pinned.Value, Native.Library, "pinned"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Pinned.Value, Native.Library, "pinned"u8));
         private static class Cache_SetPinned { internal static nint Value; }
         public void SetPinned(bool arg_pinned) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPinned.Value, Native.Library, "setPinned:"u8), arg_pinned);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPinned.Value, Native.Library, "setPinned:"u8), arg_pinned);
         private static class Cache_IsResting { internal static nint Value; }
         public bool IsResting() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsResting.Value, Native.Library, "isResting"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsResting.Value, Native.Library, "isResting"u8));
         private static class Cache_SetResting { internal static nint Value; }
         public void SetResting(bool arg_resting) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetResting.Value, Native.Library, "setResting:"u8), arg_resting);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetResting.Value, Native.Library, "setResting:"u8), arg_resting);
         private static class Cache_Friction { internal static nint Value; }
         public double Friction() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Friction.Value, Native.Library, "friction"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Friction.Value, Native.Library, "friction"u8));
         private static class Cache_SetFriction { internal static nint Value; }
         public void SetFriction(double arg_friction) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFriction.Value, Native.Library, "setFriction:"u8), arg_friction);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFriction.Value, Native.Library, "setFriction:"u8), arg_friction);
         private static class Cache_Charge { internal static nint Value; }
         public double Charge() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Charge.Value, Native.Library, "charge"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Charge.Value, Native.Library, "charge"u8));
         private static class Cache_SetCharge { internal static nint Value; }
         public void SetCharge(double arg_charge) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCharge.Value, Native.Library, "setCharge:"u8), arg_charge);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetCharge.Value, Native.Library, "setCharge:"u8), arg_charge);
         private static class Cache_Restitution { internal static nint Value; }
         public double Restitution() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Restitution.Value, Native.Library, "restitution"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Restitution.Value, Native.Library, "restitution"u8));
         private static class Cache_SetRestitution { internal static nint Value; }
         public void SetRestitution(double arg_restitution) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRestitution.Value, Native.Library, "setRestitution:"u8), arg_restitution);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRestitution.Value, Native.Library, "setRestitution:"u8), arg_restitution);
         private static class Cache_LinearDamping { internal static nint Value; }
         public double LinearDamping() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LinearDamping.Value, Native.Library, "linearDamping"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LinearDamping.Value, Native.Library, "linearDamping"u8));
         private static class Cache_SetLinearDamping { internal static nint Value; }
         public void SetLinearDamping(double arg_linearDamping) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLinearDamping.Value, Native.Library, "setLinearDamping:"u8), arg_linearDamping);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLinearDamping.Value, Native.Library, "setLinearDamping:"u8), arg_linearDamping);
         private static class Cache_AngularDamping { internal static nint Value; }
         public double AngularDamping() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AngularDamping.Value, Native.Library, "angularDamping"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AngularDamping.Value, Native.Library, "angularDamping"u8));
         private static class Cache_SetAngularDamping { internal static nint Value; }
         public void SetAngularDamping(double arg_angularDamping) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAngularDamping.Value, Native.Library, "setAngularDamping:"u8), arg_angularDamping);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAngularDamping.Value, Native.Library, "setAngularDamping:"u8), arg_angularDamping);
         private static class Cache_Density { internal static nint Value; }
         public double Density() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Density.Value, Native.Library, "density"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Density.Value, Native.Library, "density"u8));
         private static class Cache_SetDensity { internal static nint Value; }
         public void SetDensity(double arg_density) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDensity.Value, Native.Library, "setDensity:"u8), arg_density);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDensity.Value, Native.Library, "setDensity:"u8), arg_density);
         private static class Cache_Mass { internal static nint Value; }
         public double Mass() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mass.Value, Native.Library, "mass"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Mass.Value, Native.Library, "mass"u8));
         private static class Cache_SetMass { internal static nint Value; }
         public void SetMass(double arg_mass) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMass.Value, Native.Library, "setMass:"u8), arg_mass);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetMass.Value, Native.Library, "setMass:"u8), arg_mass);
         private static class Cache_Area { internal static nint Value; }
         public double Area() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Area.Value, Native.Library, "area"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Area.Value, Native.Library, "area"u8));
         private static class Cache_AffectedByGravity { internal static nint Value; }
         public bool AffectedByGravity() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AffectedByGravity.Value, Native.Library, "affectedByGravity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AffectedByGravity.Value, Native.Library, "affectedByGravity"u8));
         private static class Cache_SetAffectedByGravity { internal static nint Value; }
         public void SetAffectedByGravity(bool arg_affectedByGravity) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAffectedByGravity.Value, Native.Library, "setAffectedByGravity:"u8), arg_affectedByGravity);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAffectedByGravity.Value, Native.Library, "setAffectedByGravity:"u8), arg_affectedByGravity);
         private static class Cache_FieldBitMask { internal static nint Value; }
         public uint FieldBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FieldBitMask.Value, Native.Library, "fieldBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_FieldBitMask.Value, Native.Library, "fieldBitMask"u8));
         private static class Cache_SetFieldBitMask { internal static nint Value; }
         public void SetFieldBitMask(uint arg_fieldBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFieldBitMask.Value, Native.Library, "setFieldBitMask:"u8), arg_fieldBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFieldBitMask.Value, Native.Library, "setFieldBitMask:"u8), arg_fieldBitMask);
         private static class Cache_CategoryBitMask { internal static nint Value; }
         public uint CategoryBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryBitMask.Value, Native.Library, "categoryBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_CategoryBitMask.Value, Native.Library, "categoryBitMask"u8));
         private static class Cache_SetCategoryBitMask { internal static nint Value; }
         public void SetCategoryBitMask(uint arg_categoryBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryBitMask.Value, Native.Library, "setCategoryBitMask:"u8), arg_categoryBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryBitMask.Value, Native.Library, "setCategoryBitMask:"u8), arg_categoryBitMask);
         private static class Cache_CollisionBitMask { internal static nint Value; }
         public uint CollisionBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollisionBitMask.Value, Native.Library, "collisionBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_CollisionBitMask.Value, Native.Library, "collisionBitMask"u8));
         private static class Cache_SetCollisionBitMask { internal static nint Value; }
         public void SetCollisionBitMask(uint arg_collisionBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCollisionBitMask.Value, Native.Library, "setCollisionBitMask:"u8), arg_collisionBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCollisionBitMask.Value, Native.Library, "setCollisionBitMask:"u8), arg_collisionBitMask);
         private static class Cache_ContactTestBitMask { internal static nint Value; }
         public uint ContactTestBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactTestBitMask.Value, Native.Library, "contactTestBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ContactTestBitMask.Value, Native.Library, "contactTestBitMask"u8));
         private static class Cache_SetContactTestBitMask { internal static nint Value; }
         public void SetContactTestBitMask(uint arg_contactTestBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContactTestBitMask.Value, Native.Library, "setContactTestBitMask:"u8), arg_contactTestBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContactTestBitMask.Value, Native.Library, "setContactTestBitMask:"u8), arg_contactTestBitMask);
         private static class Cache_Joints { internal static nint Value; }
         public Foundation.NSArray Joints() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Joints.Value, Native.Library, "joints"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Joints.Value, Native.Library, "joints"u8)));
         private static class Cache_Node { internal static nint Value; }
         public SpriteKit.SKNode Node() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Node.Value, Native.Library, "node"u8));
+            new SpriteKit.SKNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Node.Value, Native.Library, "node"u8)));
         private static class Cache_Velocity { internal static nint Value; }
         public CoreFoundation.CGVector Velocity() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
         private static class Cache_SetVelocity { internal static nint Value; }
         public void SetVelocity(CoreFoundation.CGVector arg_velocity) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), arg_velocity);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), arg_velocity);
         private static class Cache_AngularVelocity { internal static nint Value; }
         public double AngularVelocity() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AngularVelocity.Value, Native.Library, "angularVelocity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AngularVelocity.Value, Native.Library, "angularVelocity"u8));
         private static class Cache_SetAngularVelocity { internal static nint Value; }
         public void SetAngularVelocity(double arg_angularVelocity) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAngularVelocity.Value, Native.Library, "setAngularVelocity:"u8), arg_angularVelocity);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAngularVelocity.Value, Native.Library, "setAngularVelocity:"u8), arg_angularVelocity);
     }
     public readonly partial struct SKPhysicsJoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1019,22 +1019,22 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BodyA { internal static nint Value; }
         public SpriteKit.SKPhysicsBody BodyA() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BodyA.Value, Native.Library, "bodyA"u8));
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BodyA.Value, Native.Library, "bodyA"u8)));
         private static class Cache_SetBodyA { internal static nint Value; }
         public void SetBodyA(SpriteKit.SKPhysicsBody arg_bodyA) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBodyA.Value, Native.Library, "setBodyA:"u8), arg_bodyA);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBodyA.Value, Native.Library, "setBodyA:"u8), arg_bodyA.Handle);
         private static class Cache_BodyB { internal static nint Value; }
         public SpriteKit.SKPhysicsBody BodyB() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BodyB.Value, Native.Library, "bodyB"u8));
+            new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BodyB.Value, Native.Library, "bodyB"u8)));
         private static class Cache_SetBodyB { internal static nint Value; }
         public void SetBodyB(SpriteKit.SKPhysicsBody arg_bodyB) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBodyB.Value, Native.Library, "setBodyB:"u8), arg_bodyB);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBodyB.Value, Native.Library, "setBodyB:"u8), arg_bodyB.Handle);
         private static class Cache_ReactionForce { internal static nint Value; }
         public CoreFoundation.CGVector ReactionForce() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactionForce.Value, Native.Library, "reactionForce"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector(Handle, ObjCRuntime.Selector(ref Cache_ReactionForce.Value, Native.Library, "reactionForce"u8));
         private static class Cache_ReactionTorque { internal static nint Value; }
         public double ReactionTorque() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactionTorque.Value, Native.Library, "reactionTorque"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ReactionTorque.Value, Native.Library, "reactionTorque"u8));
     }
     public readonly partial struct SKView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1046,121 +1046,121 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_PresentScene { internal static nint Value; }
         public void PresentScene(SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentScene.Value, Native.Library, "presentScene:"u8), arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PresentScene.Value, Native.Library, "presentScene:"u8), arg_scene.Handle);
         private static class Cache_PresentSceneTransition { internal static nint Value; }
         public void PresentSceneTransition(SpriteKit.SKScene arg_scene, SpriteKit.SKTransition arg_transition) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, SpriteKit.SKTransition, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentSceneTransition.Value, Native.Library, "presentScene:transition:"u8), arg_scene, arg_transition);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PresentSceneTransition.Value, Native.Library, "presentScene:transition:"u8), arg_scene.Handle, arg_transition.Handle);
         private static class Cache_TextureFromNode { internal static nint Value; }
         public SpriteKit.SKTexture TextureFromNode(SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureFromNode.Value, Native.Library, "textureFromNode:"u8), arg_node);
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureFromNode.Value, Native.Library, "textureFromNode:"u8), arg_node.Handle));
         private static class Cache_TextureFromNodeCrop { internal static nint Value; }
         public SpriteKit.SKTexture TextureFromNodeCrop(SpriteKit.SKNode arg_node, CoreFoundation.CGRect arg_crop) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, CoreFoundation.CGRect, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureFromNodeCrop.Value, Native.Library, "textureFromNode:crop:"u8), arg_node, arg_crop);
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureFromNodeCrop.Value, Native.Library, "textureFromNode:crop:"u8), arg_node.Handle, arg_crop));
         private static class Cache_ConvertPointToScene { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertPointToScene(CoreFoundation.CGPoint arg_point, SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKScene, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToScene.Value, Native.Library, "convertPoint:toScene:"u8), arg_point, arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToScene.Value, Native.Library, "convertPoint:toScene:"u8), arg_point, arg_scene.Handle);
         private static class Cache_ConvertPointFromScene { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertPointFromScene(CoreFoundation.CGPoint arg_point, SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKScene, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointFromScene.Value, Native.Library, "convertPoint:fromScene:"u8), arg_point, arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointFromScene.Value, Native.Library, "convertPoint:fromScene:"u8), arg_point, arg_scene.Handle);
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
         private static class Cache_SetPaused { internal static nint Value; }
         public void SetPaused(bool arg_paused) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), arg_paused);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), arg_paused);
         private static class Cache_ShowsFPS { internal static nint Value; }
         public bool ShowsFPS() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsFPS.Value, Native.Library, "showsFPS"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsFPS.Value, Native.Library, "showsFPS"u8));
         private static class Cache_SetShowsFPS { internal static nint Value; }
         public void SetShowsFPS(bool arg_showsFPS) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsFPS.Value, Native.Library, "setShowsFPS:"u8), arg_showsFPS);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsFPS.Value, Native.Library, "setShowsFPS:"u8), arg_showsFPS);
         private static class Cache_ShowsDrawCount { internal static nint Value; }
         public bool ShowsDrawCount() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsDrawCount.Value, Native.Library, "showsDrawCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsDrawCount.Value, Native.Library, "showsDrawCount"u8));
         private static class Cache_SetShowsDrawCount { internal static nint Value; }
         public void SetShowsDrawCount(bool arg_showsDrawCount) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsDrawCount.Value, Native.Library, "setShowsDrawCount:"u8), arg_showsDrawCount);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsDrawCount.Value, Native.Library, "setShowsDrawCount:"u8), arg_showsDrawCount);
         private static class Cache_ShowsNodeCount { internal static nint Value; }
         public bool ShowsNodeCount() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsNodeCount.Value, Native.Library, "showsNodeCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsNodeCount.Value, Native.Library, "showsNodeCount"u8));
         private static class Cache_SetShowsNodeCount { internal static nint Value; }
         public void SetShowsNodeCount(bool arg_showsNodeCount) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsNodeCount.Value, Native.Library, "setShowsNodeCount:"u8), arg_showsNodeCount);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsNodeCount.Value, Native.Library, "setShowsNodeCount:"u8), arg_showsNodeCount);
         private static class Cache_ShowsQuadCount { internal static nint Value; }
         public bool ShowsQuadCount() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsQuadCount.Value, Native.Library, "showsQuadCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsQuadCount.Value, Native.Library, "showsQuadCount"u8));
         private static class Cache_SetShowsQuadCount { internal static nint Value; }
         public void SetShowsQuadCount(bool arg_showsQuadCount) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsQuadCount.Value, Native.Library, "setShowsQuadCount:"u8), arg_showsQuadCount);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsQuadCount.Value, Native.Library, "setShowsQuadCount:"u8), arg_showsQuadCount);
         private static class Cache_ShowsPhysics { internal static nint Value; }
         public bool ShowsPhysics() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsPhysics.Value, Native.Library, "showsPhysics"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsPhysics.Value, Native.Library, "showsPhysics"u8));
         private static class Cache_SetShowsPhysics { internal static nint Value; }
         public void SetShowsPhysics(bool arg_showsPhysics) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsPhysics.Value, Native.Library, "setShowsPhysics:"u8), arg_showsPhysics);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsPhysics.Value, Native.Library, "setShowsPhysics:"u8), arg_showsPhysics);
         private static class Cache_ShowsFields { internal static nint Value; }
         public bool ShowsFields() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsFields.Value, Native.Library, "showsFields"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsFields.Value, Native.Library, "showsFields"u8));
         private static class Cache_SetShowsFields { internal static nint Value; }
         public void SetShowsFields(bool arg_showsFields) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsFields.Value, Native.Library, "setShowsFields:"u8), arg_showsFields);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsFields.Value, Native.Library, "setShowsFields:"u8), arg_showsFields);
         private static class Cache_IsAsynchronous { internal static nint Value; }
         public bool IsAsynchronous() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAsynchronous.Value, Native.Library, "isAsynchronous"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAsynchronous.Value, Native.Library, "isAsynchronous"u8));
         private static class Cache_SetAsynchronous { internal static nint Value; }
         public void SetAsynchronous(bool arg_asynchronous) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAsynchronous.Value, Native.Library, "setAsynchronous:"u8), arg_asynchronous);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAsynchronous.Value, Native.Library, "setAsynchronous:"u8), arg_asynchronous);
         private static class Cache_AllowsTransparency { internal static nint Value; }
         public bool AllowsTransparency() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsTransparency.Value, Native.Library, "allowsTransparency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsTransparency.Value, Native.Library, "allowsTransparency"u8));
         private static class Cache_SetAllowsTransparency { internal static nint Value; }
         public void SetAllowsTransparency(bool arg_allowsTransparency) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsTransparency.Value, Native.Library, "setAllowsTransparency:"u8), arg_allowsTransparency);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsTransparency.Value, Native.Library, "setAllowsTransparency:"u8), arg_allowsTransparency);
         private static class Cache_IgnoresSiblingOrder { internal static nint Value; }
         public bool IgnoresSiblingOrder() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IgnoresSiblingOrder.Value, Native.Library, "ignoresSiblingOrder"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IgnoresSiblingOrder.Value, Native.Library, "ignoresSiblingOrder"u8));
         private static class Cache_SetIgnoresSiblingOrder { internal static nint Value; }
         public void SetIgnoresSiblingOrder(bool arg_ignoresSiblingOrder) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIgnoresSiblingOrder.Value, Native.Library, "setIgnoresSiblingOrder:"u8), arg_ignoresSiblingOrder);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIgnoresSiblingOrder.Value, Native.Library, "setIgnoresSiblingOrder:"u8), arg_ignoresSiblingOrder);
         private static class Cache_ShouldCullNonVisibleNodes { internal static nint Value; }
         public bool ShouldCullNonVisibleNodes() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldCullNonVisibleNodes.Value, Native.Library, "shouldCullNonVisibleNodes"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldCullNonVisibleNodes.Value, Native.Library, "shouldCullNonVisibleNodes"u8));
         private static class Cache_SetShouldCullNonVisibleNodes { internal static nint Value; }
         public void SetShouldCullNonVisibleNodes(bool arg_shouldCullNonVisibleNodes) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldCullNonVisibleNodes.Value, Native.Library, "setShouldCullNonVisibleNodes:"u8), arg_shouldCullNonVisibleNodes);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldCullNonVisibleNodes.Value, Native.Library, "setShouldCullNonVisibleNodes:"u8), arg_shouldCullNonVisibleNodes);
         private static class Cache_PreferredFramesPerSecond { internal static nint Value; }
         public nint PreferredFramesPerSecond() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredFramesPerSecond.Value, Native.Library, "preferredFramesPerSecond"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredFramesPerSecond.Value, Native.Library, "preferredFramesPerSecond"u8));
         private static class Cache_SetPreferredFramesPerSecond { internal static nint Value; }
         public void SetPreferredFramesPerSecond(nint arg_preferredFramesPerSecond) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFramesPerSecond.Value, Native.Library, "setPreferredFramesPerSecond:"u8), arg_preferredFramesPerSecond);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFramesPerSecond.Value, Native.Library, "setPreferredFramesPerSecond:"u8), arg_preferredFramesPerSecond);
         private static class Cache_DisableDepthStencilBuffer { internal static nint Value; }
         public bool DisableDepthStencilBuffer() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableDepthStencilBuffer.Value, Native.Library, "disableDepthStencilBuffer"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisableDepthStencilBuffer.Value, Native.Library, "disableDepthStencilBuffer"u8));
         private static class Cache_SetDisableDepthStencilBuffer { internal static nint Value; }
         public void SetDisableDepthStencilBuffer(bool arg_disableDepthStencilBuffer) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisableDepthStencilBuffer.Value, Native.Library, "setDisableDepthStencilBuffer:"u8), arg_disableDepthStencilBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisableDepthStencilBuffer.Value, Native.Library, "setDisableDepthStencilBuffer:"u8), arg_disableDepthStencilBuffer);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.NSObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.NSObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_FrameInterval { internal static nint Value; }
         public nint FrameInterval() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameInterval.Value, Native.Library, "frameInterval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameInterval.Value, Native.Library, "frameInterval"u8));
         private static class Cache_SetFrameInterval { internal static nint Value; }
         public void SetFrameInterval(nint arg_frameInterval) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrameInterval.Value, Native.Library, "setFrameInterval:"u8), arg_frameInterval);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrameInterval.Value, Native.Library, "setFrameInterval:"u8), arg_frameInterval);
         private static class Cache_PreferredFrameRate { internal static nint Value; }
         public float PreferredFrameRate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRate.Value, Native.Library, "preferredFrameRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRate.Value, Native.Library, "preferredFrameRate"u8));
         private static class Cache_SetPreferredFrameRate { internal static nint Value; }
         public void SetPreferredFrameRate(float arg_preferredFrameRate) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameRate.Value, Native.Library, "setPreferredFrameRate:"u8), arg_preferredFrameRate);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameRate.Value, Native.Library, "setPreferredFrameRate:"u8), arg_preferredFrameRate);
         private static class Cache_Scene { internal static nint Value; }
         public SpriteKit.SKScene Scene() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scene.Value, Native.Library, "scene"u8));
+            new SpriteKit.SKScene(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Scene.Value, Native.Library, "scene"u8)));
     }
     public readonly partial struct SKViewDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1173,7 +1173,7 @@ public static unsafe partial class SpriteKit
         public bool CanInvoke_ViewShouldRenderAtTime() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ViewShouldRenderAtTime.Value, Native.Library, "view:shouldRenderAtTime:"u8)));
         public bool ViewShouldRenderAtTime(SpriteKit.SKView arg_view, double arg_time) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKView, double, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ViewShouldRenderAtTime.Value, Native.Library, "view:shouldRenderAtTime:"u8), arg_view, arg_time);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_bool(Handle, ObjCRuntime.Selector(ref Cache_ViewShouldRenderAtTime.Value, Native.Library, "view:shouldRenderAtTime:"u8), arg_view.Handle, arg_time);
     }
     public readonly partial struct SKTransition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1185,58 +1185,58 @@ public static unsafe partial class SpriteKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CrossFadeWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition CrossFadeWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CrossFadeWithDuration.Value, Native.Library, "crossFadeWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CrossFadeWithDuration.Value, Native.Library, "crossFadeWithDuration:"u8), arg_sec));
         private static class Cache_FadeWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition FadeWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeWithDuration.Value, Native.Library, "fadeWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeWithDuration.Value, Native.Library, "fadeWithDuration:"u8), arg_sec));
         private static class Cache_FadeWithColorDuration { internal static nint Value; }
         public static SpriteKit.SKTransition FadeWithColorDuration(AppKit.NSColor arg_color, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeWithColorDuration.Value, Native.Library, "fadeWithColor:duration:"u8), arg_color, arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeWithColorDuration.Value, Native.Library, "fadeWithColor:duration:"u8), arg_color.Handle, arg_sec));
         private static class Cache_FlipHorizontalWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition FlipHorizontalWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FlipHorizontalWithDuration.Value, Native.Library, "flipHorizontalWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FlipHorizontalWithDuration.Value, Native.Library, "flipHorizontalWithDuration:"u8), arg_sec));
         private static class Cache_FlipVerticalWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition FlipVerticalWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FlipVerticalWithDuration.Value, Native.Library, "flipVerticalWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FlipVerticalWithDuration.Value, Native.Library, "flipVerticalWithDuration:"u8), arg_sec));
         private static class Cache_RevealWithDirectionDuration { internal static nint Value; }
         public static SpriteKit.SKTransition RevealWithDirectionDuration(SpriteKit.SKTransitionDirection arg_direction, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTransitionDirection, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RevealWithDirectionDuration.Value, Native.Library, "revealWithDirection:duration:"u8), arg_direction, arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_long_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RevealWithDirectionDuration.Value, Native.Library, "revealWithDirection:duration:"u8), (long)arg_direction, arg_sec));
         private static class Cache_MoveInWithDirectionDuration { internal static nint Value; }
         public static SpriteKit.SKTransition MoveInWithDirectionDuration(SpriteKit.SKTransitionDirection arg_direction, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTransitionDirection, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveInWithDirectionDuration.Value, Native.Library, "moveInWithDirection:duration:"u8), arg_direction, arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_long_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveInWithDirectionDuration.Value, Native.Library, "moveInWithDirection:duration:"u8), (long)arg_direction, arg_sec));
         private static class Cache_PushWithDirectionDuration { internal static nint Value; }
         public static SpriteKit.SKTransition PushWithDirectionDuration(SpriteKit.SKTransitionDirection arg_direction, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTransitionDirection, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PushWithDirectionDuration.Value, Native.Library, "pushWithDirection:duration:"u8), arg_direction, arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_long_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PushWithDirectionDuration.Value, Native.Library, "pushWithDirection:duration:"u8), (long)arg_direction, arg_sec));
         private static class Cache_DoorsOpenHorizontalWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition DoorsOpenHorizontalWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorsOpenHorizontalWithDuration.Value, Native.Library, "doorsOpenHorizontalWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorsOpenHorizontalWithDuration.Value, Native.Library, "doorsOpenHorizontalWithDuration:"u8), arg_sec));
         private static class Cache_DoorsOpenVerticalWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition DoorsOpenVerticalWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorsOpenVerticalWithDuration.Value, Native.Library, "doorsOpenVerticalWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorsOpenVerticalWithDuration.Value, Native.Library, "doorsOpenVerticalWithDuration:"u8), arg_sec));
         private static class Cache_DoorsCloseHorizontalWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition DoorsCloseHorizontalWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorsCloseHorizontalWithDuration.Value, Native.Library, "doorsCloseHorizontalWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorsCloseHorizontalWithDuration.Value, Native.Library, "doorsCloseHorizontalWithDuration:"u8), arg_sec));
         private static class Cache_DoorsCloseVerticalWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition DoorsCloseVerticalWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorsCloseVerticalWithDuration.Value, Native.Library, "doorsCloseVerticalWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorsCloseVerticalWithDuration.Value, Native.Library, "doorsCloseVerticalWithDuration:"u8), arg_sec));
         private static class Cache_DoorwayWithDuration { internal static nint Value; }
         public static SpriteKit.SKTransition DoorwayWithDuration(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorwayWithDuration.Value, Native.Library, "doorwayWithDuration:"u8), arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DoorwayWithDuration.Value, Native.Library, "doorwayWithDuration:"u8), arg_sec));
         private static class Cache_TransitionWithCIFilterDuration { internal static nint Value; }
         public static SpriteKit.SKTransition TransitionWithCIFilterDuration(CoreImage.CIFilter arg_filter, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, CoreImage.CIFilter, double, SpriteKit.SKTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TransitionWithCIFilterDuration.Value, Native.Library, "transitionWithCIFilter:duration:"u8), arg_filter, arg_sec);
+            new SpriteKit.SKTransition(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TransitionWithCIFilterDuration.Value, Native.Library, "transitionWithCIFilter:duration:"u8), arg_filter.Handle, arg_sec));
         private static class Cache_PausesIncomingScene { internal static nint Value; }
         public bool PausesIncomingScene() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PausesIncomingScene.Value, Native.Library, "pausesIncomingScene"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PausesIncomingScene.Value, Native.Library, "pausesIncomingScene"u8));
         private static class Cache_SetPausesIncomingScene { internal static nint Value; }
         public void SetPausesIncomingScene(bool arg_pausesIncomingScene) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPausesIncomingScene.Value, Native.Library, "setPausesIncomingScene:"u8), arg_pausesIncomingScene);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPausesIncomingScene.Value, Native.Library, "setPausesIncomingScene:"u8), arg_pausesIncomingScene);
         private static class Cache_PausesOutgoingScene { internal static nint Value; }
         public bool PausesOutgoingScene() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PausesOutgoingScene.Value, Native.Library, "pausesOutgoingScene"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PausesOutgoingScene.Value, Native.Library, "pausesOutgoingScene"u8));
         private static class Cache_SetPausesOutgoingScene { internal static nint Value; }
         public void SetPausesOutgoingScene(bool arg_pausesOutgoingScene) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPausesOutgoingScene.Value, Native.Library, "setPausesOutgoingScene:"u8), arg_pausesOutgoingScene);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPausesOutgoingScene.Value, Native.Library, "setPausesOutgoingScene:"u8), arg_pausesOutgoingScene);
     }
     public readonly partial struct SKReachConstraints(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1248,19 +1248,19 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithLowerAngleLimitUpperAngleLimit { internal static nint Value; }
         public SKReachConstraints InitWithLowerAngleLimitUpperAngleLimit(double arg_lowerAngleLimit, double arg_upperAngleLimit) =>
-            ((delegate* unmanaged<nint, nint, double, double, SKReachConstraints>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLowerAngleLimitUpperAngleLimit.Value, Native.Library, "initWithLowerAngleLimit:upperAngleLimit:"u8), arg_lowerAngleLimit, arg_upperAngleLimit);
+            new SKReachConstraints(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLowerAngleLimitUpperAngleLimit.Value, Native.Library, "initWithLowerAngleLimit:upperAngleLimit:"u8), arg_lowerAngleLimit, arg_upperAngleLimit));
         private static class Cache_LowerAngleLimit { internal static nint Value; }
         public double LowerAngleLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowerAngleLimit.Value, Native.Library, "lowerAngleLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LowerAngleLimit.Value, Native.Library, "lowerAngleLimit"u8));
         private static class Cache_SetLowerAngleLimit { internal static nint Value; }
         public void SetLowerAngleLimit(double arg_lowerAngleLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLowerAngleLimit.Value, Native.Library, "setLowerAngleLimit:"u8), arg_lowerAngleLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLowerAngleLimit.Value, Native.Library, "setLowerAngleLimit:"u8), arg_lowerAngleLimit);
         private static class Cache_UpperAngleLimit { internal static nint Value; }
         public double UpperAngleLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpperAngleLimit.Value, Native.Library, "upperAngleLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UpperAngleLimit.Value, Native.Library, "upperAngleLimit"u8));
         private static class Cache_SetUpperAngleLimit { internal static nint Value; }
         public void SetUpperAngleLimit(double arg_upperAngleLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUpperAngleLimit.Value, Native.Library, "setUpperAngleLimit:"u8), arg_upperAngleLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetUpperAngleLimit.Value, Native.Library, "setUpperAngleLimit:"u8), arg_upperAngleLimit);
     }
     public readonly partial struct SKConstraint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1273,46 +1273,46 @@ public static unsafe partial class SpriteKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PositionX { internal static nint Value; }
         public static SKConstraint PositionX(SpriteKit.SKRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRange, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PositionX.Value, Native.Library, "positionX:"u8), arg_range);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PositionX.Value, Native.Library, "positionX:"u8), arg_range.Handle));
         private static class Cache_PositionY { internal static nint Value; }
         public static SKConstraint PositionY(SpriteKit.SKRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRange, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PositionY.Value, Native.Library, "positionY:"u8), arg_range);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PositionY.Value, Native.Library, "positionY:"u8), arg_range.Handle));
         private static class Cache_PositionXY { internal static nint Value; }
         public static SKConstraint PositionXY(SpriteKit.SKRange arg_xRange, SpriteKit.SKRange arg_yRange) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRange, SpriteKit.SKRange, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PositionXY.Value, Native.Library, "positionX:Y:"u8), arg_xRange, arg_yRange);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PositionXY.Value, Native.Library, "positionX:Y:"u8), arg_xRange.Handle, arg_yRange.Handle));
         private static class Cache_DistanceToNode { internal static nint Value; }
         public static SKConstraint DistanceToNode(SpriteKit.SKRange arg_range, SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRange, SpriteKit.SKNode, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DistanceToNode.Value, Native.Library, "distance:toNode:"u8), arg_range, arg_node);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DistanceToNode.Value, Native.Library, "distance:toNode:"u8), arg_range.Handle, arg_node.Handle));
         private static class Cache_DistanceToPoint { internal static nint Value; }
         public static SKConstraint DistanceToPoint(SpriteKit.SKRange arg_range, CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRange, CoreFoundation.CGPoint, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DistanceToPoint.Value, Native.Library, "distance:toPoint:"u8), arg_range, arg_point);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DistanceToPoint.Value, Native.Library, "distance:toPoint:"u8), arg_range.Handle, arg_point));
         private static class Cache_DistanceToPointInNode { internal static nint Value; }
         public static SKConstraint DistanceToPointInNode(SpriteKit.SKRange arg_range, CoreFoundation.CGPoint arg_point, SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRange, CoreFoundation.CGPoint, SpriteKit.SKNode, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DistanceToPointInNode.Value, Native.Library, "distance:toPoint:inNode:"u8), arg_range, arg_point, arg_node);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGPoint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DistanceToPointInNode.Value, Native.Library, "distance:toPoint:inNode:"u8), arg_range.Handle, arg_point, arg_node.Handle));
         private static class Cache_ZRotation { internal static nint Value; }
         public static SKConstraint ZRotation(SpriteKit.SKRange arg_zRange) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRange, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ZRotation.Value, Native.Library, "zRotation:"u8), arg_zRange);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ZRotation.Value, Native.Library, "zRotation:"u8), arg_zRange.Handle));
         private static class Cache_OrientToNodeOffset { internal static nint Value; }
         public static SKConstraint OrientToNodeOffset(SpriteKit.SKNode arg_node, SpriteKit.SKRange arg_radians) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, SpriteKit.SKRange, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OrientToNodeOffset.Value, Native.Library, "orientToNode:offset:"u8), arg_node, arg_radians);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OrientToNodeOffset.Value, Native.Library, "orientToNode:offset:"u8), arg_node.Handle, arg_radians.Handle));
         private static class Cache_OrientToPointOffset { internal static nint Value; }
         public static SKConstraint OrientToPointOffset(CoreFoundation.CGPoint arg_point, SpriteKit.SKRange arg_radians) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKRange, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OrientToPointOffset.Value, Native.Library, "orientToPoint:offset:"u8), arg_point, arg_radians);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OrientToPointOffset.Value, Native.Library, "orientToPoint:offset:"u8), arg_point, arg_radians.Handle));
         private static class Cache_OrientToPointInNodeOffset { internal static nint Value; }
         public static SKConstraint OrientToPointInNodeOffset(CoreFoundation.CGPoint arg_point, SpriteKit.SKNode arg_node, SpriteKit.SKRange arg_radians) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKNode, SpriteKit.SKRange, SKConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OrientToPointInNodeOffset.Value, Native.Library, "orientToPoint:inNode:offset:"u8), arg_point, arg_node, arg_radians);
+            new SKConstraint(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OrientToPointInNodeOffset.Value, Native.Library, "orientToPoint:inNode:offset:"u8), arg_point, arg_node.Handle, arg_radians.Handle));
         private static class Cache_Enabled { internal static nint Value; }
         public bool Enabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Enabled.Value, Native.Library, "enabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Enabled.Value, Native.Library, "enabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_ReferenceNode { internal static nint Value; }
         public SpriteKit.SKNode ReferenceNode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReferenceNode.Value, Native.Library, "referenceNode"u8));
+            new SpriteKit.SKNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReferenceNode.Value, Native.Library, "referenceNode"u8)));
         private static class Cache_SetReferenceNode { internal static nint Value; }
         public void SetReferenceNode(SpriteKit.SKNode arg_referenceNode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReferenceNode.Value, Native.Library, "setReferenceNode:"u8), arg_referenceNode);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetReferenceNode.Value, Native.Library, "setReferenceNode:"u8), arg_referenceNode.Handle);
     }
     public readonly partial struct SKRange(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1325,37 +1325,37 @@ public static unsafe partial class SpriteKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithLowerLimitUpperLimit { internal static nint Value; }
         public SKRange InitWithLowerLimitUpperLimit(double arg_lower, double arg_upper) =>
-            ((delegate* unmanaged<nint, nint, double, double, SKRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLowerLimitUpperLimit.Value, Native.Library, "initWithLowerLimit:upperLimit:"u8), arg_lower, arg_upper);
+            new SKRange(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLowerLimitUpperLimit.Value, Native.Library, "initWithLowerLimit:upperLimit:"u8), arg_lower, arg_upper));
         private static class Cache_RangeWithLowerLimitUpperLimit { internal static nint Value; }
         public static SKRange RangeWithLowerLimitUpperLimit(double arg_lower, double arg_upper) =>
-            ((delegate* unmanaged<nint, nint, double, double, SKRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithLowerLimitUpperLimit.Value, Native.Library, "rangeWithLowerLimit:upperLimit:"u8), arg_lower, arg_upper);
+            new SKRange(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithLowerLimitUpperLimit.Value, Native.Library, "rangeWithLowerLimit:upperLimit:"u8), arg_lower, arg_upper));
         private static class Cache_RangeWithLowerLimit { internal static nint Value; }
         public static SKRange RangeWithLowerLimit(double arg_lower) =>
-            ((delegate* unmanaged<nint, nint, double, SKRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithLowerLimit.Value, Native.Library, "rangeWithLowerLimit:"u8), arg_lower);
+            new SKRange(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithLowerLimit.Value, Native.Library, "rangeWithLowerLimit:"u8), arg_lower));
         private static class Cache_RangeWithUpperLimit { internal static nint Value; }
         public static SKRange RangeWithUpperLimit(double arg_upper) =>
-            ((delegate* unmanaged<nint, nint, double, SKRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithUpperLimit.Value, Native.Library, "rangeWithUpperLimit:"u8), arg_upper);
+            new SKRange(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithUpperLimit.Value, Native.Library, "rangeWithUpperLimit:"u8), arg_upper));
         private static class Cache_RangeWithConstantValue { internal static nint Value; }
         public static SKRange RangeWithConstantValue(double arg_value) =>
-            ((delegate* unmanaged<nint, nint, double, SKRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithConstantValue.Value, Native.Library, "rangeWithConstantValue:"u8), arg_value);
+            new SKRange(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithConstantValue.Value, Native.Library, "rangeWithConstantValue:"u8), arg_value));
         private static class Cache_RangeWithValueVariance { internal static nint Value; }
         public static SKRange RangeWithValueVariance(double arg_value, double arg_variance) =>
-            ((delegate* unmanaged<nint, nint, double, double, SKRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithValueVariance.Value, Native.Library, "rangeWithValue:variance:"u8), arg_value, arg_variance);
+            new SKRange(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithValueVariance.Value, Native.Library, "rangeWithValue:variance:"u8), arg_value, arg_variance));
         private static class Cache_RangeWithNoLimits { internal static nint Value; }
         public static SKRange RangeWithNoLimits() =>
-            ((delegate* unmanaged<nint, nint, SKRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithNoLimits.Value, Native.Library, "rangeWithNoLimits"u8));
+            new SKRange(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithNoLimits.Value, Native.Library, "rangeWithNoLimits"u8)));
         private static class Cache_LowerLimit { internal static nint Value; }
         public double LowerLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowerLimit.Value, Native.Library, "lowerLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LowerLimit.Value, Native.Library, "lowerLimit"u8));
         private static class Cache_SetLowerLimit { internal static nint Value; }
         public void SetLowerLimit(double arg_lowerLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLowerLimit.Value, Native.Library, "setLowerLimit:"u8), arg_lowerLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLowerLimit.Value, Native.Library, "setLowerLimit:"u8), arg_lowerLimit);
         private static class Cache_UpperLimit { internal static nint Value; }
         public double UpperLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpperLimit.Value, Native.Library, "upperLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UpperLimit.Value, Native.Library, "upperLimit"u8));
         private static class Cache_SetUpperLimit { internal static nint Value; }
         public void SetUpperLimit(double arg_upperLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUpperLimit.Value, Native.Library, "setUpperLimit:"u8), arg_upperLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetUpperLimit.Value, Native.Library, "setUpperLimit:"u8), arg_upperLimit);
     }
     public readonly partial struct SKAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1368,313 +1368,313 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ReversedAction { internal static nint Value; }
         public SpriteKit.SKAction ReversedAction() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReversedAction.Value, Native.Library, "reversedAction"u8));
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReversedAction.Value, Native.Library, "reversedAction"u8)));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_SetDuration { internal static nint Value; }
         public void SetDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDuration.Value, Native.Library, "setDuration:"u8), arg_duration);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDuration.Value, Native.Library, "setDuration:"u8), arg_duration);
         private static class Cache_TimingMode { internal static nint Value; }
         public SpriteKit.SKActionTimingMode TimingMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKActionTimingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimingMode.Value, Native.Library, "timingMode"u8));
+            (SpriteKit.SKActionTimingMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TimingMode.Value, Native.Library, "timingMode"u8));
         private static class Cache_SetTimingMode { internal static nint Value; }
         public void SetTimingMode(SpriteKit.SKActionTimingMode arg_timingMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKActionTimingMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimingMode.Value, Native.Library, "setTimingMode:"u8), arg_timingMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimingMode.Value, Native.Library, "setTimingMode:"u8), (long)arg_timingMode);
         private static class Cache_TimingFunction { internal static nint Value; }
         public nint TimingFunction() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimingFunction.Value, Native.Library, "timingFunction"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimingFunction.Value, Native.Library, "timingFunction"u8));
         private static class Cache_SetTimingFunction { internal static nint Value; }
         public void SetTimingFunction(nint arg_timingFunction) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimingFunction.Value, Native.Library, "setTimingFunction:"u8), arg_timingFunction);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimingFunction.Value, Native.Library, "setTimingFunction:"u8), arg_timingFunction);
         private static class Cache_Speed { internal static nint Value; }
         public double Speed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
         private static class Cache_SetSpeed { internal static nint Value; }
         public void SetSpeed(double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpeed.Value, Native.Library, "setSpeed:"u8), arg_speed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpeed.Value, Native.Library, "setSpeed:"u8), arg_speed);
         private static class Cache_MoveByDuration { internal static nint Value; }
         public static SpriteKit.SKAction MoveByDuration(CoreFoundation.CGVector arg_delta, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveByDuration.Value, Native.Library, "moveBy:duration:"u8), arg_delta, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveByDuration.Value, Native.Library, "moveBy:duration:"u8), arg_delta, arg_duration));
         private static class Cache_MoveByXYDuration { internal static nint Value; }
         public static SpriteKit.SKAction MoveByXYDuration(double arg_deltaX, double arg_deltaY, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveByXYDuration.Value, Native.Library, "moveByX:y:duration:"u8), arg_deltaX, arg_deltaY, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveByXYDuration.Value, Native.Library, "moveByX:y:duration:"u8), arg_deltaX, arg_deltaY, arg_duration));
         private static class Cache_MoveToDuration { internal static nint Value; }
         public static SpriteKit.SKAction MoveToDuration(CoreFoundation.CGPoint arg_location, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveToDuration.Value, Native.Library, "moveTo:duration:"u8), arg_location, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveToDuration.Value, Native.Library, "moveTo:duration:"u8), arg_location, arg_duration));
         private static class Cache_MoveToXDuration { internal static nint Value; }
         public static SpriteKit.SKAction MoveToXDuration(double arg_x, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveToXDuration.Value, Native.Library, "moveToX:duration:"u8), arg_x, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveToXDuration.Value, Native.Library, "moveToX:duration:"u8), arg_x, arg_duration));
         private static class Cache_MoveToYDuration { internal static nint Value; }
         public static SpriteKit.SKAction MoveToYDuration(double arg_y, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveToYDuration.Value, Native.Library, "moveToY:duration:"u8), arg_y, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveToYDuration.Value, Native.Library, "moveToY:duration:"u8), arg_y, arg_duration));
         private static class Cache_RotateByAngleDuration { internal static nint Value; }
         public static SpriteKit.SKAction RotateByAngleDuration(double arg_radians, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateByAngleDuration.Value, Native.Library, "rotateByAngle:duration:"u8), arg_radians, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateByAngleDuration.Value, Native.Library, "rotateByAngle:duration:"u8), arg_radians, arg_duration));
         private static class Cache_RotateToAngleDuration { internal static nint Value; }
         public static SpriteKit.SKAction RotateToAngleDuration(double arg_radians, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateToAngleDuration.Value, Native.Library, "rotateToAngle:duration:"u8), arg_radians, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateToAngleDuration.Value, Native.Library, "rotateToAngle:duration:"u8), arg_radians, arg_duration));
         private static class Cache_RotateToAngleDurationShortestUnitArc { internal static nint Value; }
         public static SpriteKit.SKAction RotateToAngleDurationShortestUnitArc(double arg_radians, double arg_duration, bool arg_shortestUnitArc) =>
-            ((delegate* unmanaged<nint, nint, double, double, bool, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateToAngleDurationShortestUnitArc.Value, Native.Library, "rotateToAngle:duration:shortestUnitArc:"u8), arg_radians, arg_duration, arg_shortestUnitArc);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RotateToAngleDurationShortestUnitArc.Value, Native.Library, "rotateToAngle:duration:shortestUnitArc:"u8), arg_radians, arg_duration, arg_shortestUnitArc));
         private static class Cache_ResizeByWidthHeightDuration { internal static nint Value; }
         public static SpriteKit.SKAction ResizeByWidthHeightDuration(double arg_width, double arg_height, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResizeByWidthHeightDuration.Value, Native.Library, "resizeByWidth:height:duration:"u8), arg_width, arg_height, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResizeByWidthHeightDuration.Value, Native.Library, "resizeByWidth:height:duration:"u8), arg_width, arg_height, arg_duration));
         private static class Cache_ResizeToWidthHeightDuration { internal static nint Value; }
         public static SpriteKit.SKAction ResizeToWidthHeightDuration(double arg_width, double arg_height, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResizeToWidthHeightDuration.Value, Native.Library, "resizeToWidth:height:duration:"u8), arg_width, arg_height, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResizeToWidthHeightDuration.Value, Native.Library, "resizeToWidth:height:duration:"u8), arg_width, arg_height, arg_duration));
         private static class Cache_ResizeToWidthDuration { internal static nint Value; }
         public static SpriteKit.SKAction ResizeToWidthDuration(double arg_width, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResizeToWidthDuration.Value, Native.Library, "resizeToWidth:duration:"u8), arg_width, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResizeToWidthDuration.Value, Native.Library, "resizeToWidth:duration:"u8), arg_width, arg_duration));
         private static class Cache_ResizeToHeightDuration { internal static nint Value; }
         public static SpriteKit.SKAction ResizeToHeightDuration(double arg_height, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResizeToHeightDuration.Value, Native.Library, "resizeToHeight:duration:"u8), arg_height, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResizeToHeightDuration.Value, Native.Library, "resizeToHeight:duration:"u8), arg_height, arg_duration));
         private static class Cache_ScaleByDuration { internal static nint Value; }
         public static SpriteKit.SKAction ScaleByDuration(double arg_scale, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleByDuration.Value, Native.Library, "scaleBy:duration:"u8), arg_scale, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleByDuration.Value, Native.Library, "scaleBy:duration:"u8), arg_scale, arg_duration));
         private static class Cache_ScaleXByYDuration { internal static nint Value; }
         public static SpriteKit.SKAction ScaleXByYDuration(double arg_xScale, double arg_yScale, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleXByYDuration.Value, Native.Library, "scaleXBy:y:duration:"u8), arg_xScale, arg_yScale, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleXByYDuration.Value, Native.Library, "scaleXBy:y:duration:"u8), arg_xScale, arg_yScale, arg_duration));
         private static class Cache_ScaleToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ScaleToDuration(double arg_scale, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleToDuration.Value, Native.Library, "scaleTo:duration:"u8), arg_scale, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleToDuration.Value, Native.Library, "scaleTo:duration:"u8), arg_scale, arg_duration));
         private static class Cache_ScaleXToYDuration { internal static nint Value; }
         public static SpriteKit.SKAction ScaleXToYDuration(double arg_xScale, double arg_yScale, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleXToYDuration.Value, Native.Library, "scaleXTo:y:duration:"u8), arg_xScale, arg_yScale, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleXToYDuration.Value, Native.Library, "scaleXTo:y:duration:"u8), arg_xScale, arg_yScale, arg_duration));
         private static class Cache_ScaleXToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ScaleXToDuration(double arg_scale, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleXToDuration.Value, Native.Library, "scaleXTo:duration:"u8), arg_scale, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleXToDuration.Value, Native.Library, "scaleXTo:duration:"u8), arg_scale, arg_duration));
         private static class Cache_ScaleYToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ScaleYToDuration(double arg_scale, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleYToDuration.Value, Native.Library, "scaleYTo:duration:"u8), arg_scale, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleYToDuration.Value, Native.Library, "scaleYTo:duration:"u8), arg_scale, arg_duration));
         private static class Cache_ScaleToSizeDuration { internal static nint Value; }
         public static SpriteKit.SKAction ScaleToSizeDuration(CoreFoundation.CGSize arg_size, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleToSizeDuration.Value, Native.Library, "scaleToSize:duration:"u8), arg_size, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScaleToSizeDuration.Value, Native.Library, "scaleToSize:duration:"u8), arg_size, arg_duration));
         private static class Cache_Sequence { internal static nint Value; }
         public static SpriteKit.SKAction Sequence(Foundation.NSArray arg_actions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Sequence.Value, Native.Library, "sequence:"u8), arg_actions);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Sequence.Value, Native.Library, "sequence:"u8), arg_actions.Handle));
         private static class Cache_Group { internal static nint Value; }
         public static SpriteKit.SKAction Group(Foundation.NSArray arg_actions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Group.Value, Native.Library, "group:"u8), arg_actions);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Group.Value, Native.Library, "group:"u8), arg_actions.Handle));
         private static class Cache_RepeatActionCount { internal static nint Value; }
         public static SpriteKit.SKAction RepeatActionCount(SpriteKit.SKAction arg_action, nuint arg_count) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction, nuint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RepeatActionCount.Value, Native.Library, "repeatAction:count:"u8), arg_action, arg_count);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RepeatActionCount.Value, Native.Library, "repeatAction:count:"u8), arg_action.Handle, arg_count));
         private static class Cache_RepeatActionForever { internal static nint Value; }
         public static SpriteKit.SKAction RepeatActionForever(SpriteKit.SKAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RepeatActionForever.Value, Native.Library, "repeatActionForever:"u8), arg_action);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RepeatActionForever.Value, Native.Library, "repeatActionForever:"u8), arg_action.Handle));
         private static class Cache_FadeInWithDuration { internal static nint Value; }
         public static SpriteKit.SKAction FadeInWithDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeInWithDuration.Value, Native.Library, "fadeInWithDuration:"u8), arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeInWithDuration.Value, Native.Library, "fadeInWithDuration:"u8), arg_duration));
         private static class Cache_FadeOutWithDuration { internal static nint Value; }
         public static SpriteKit.SKAction FadeOutWithDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeOutWithDuration.Value, Native.Library, "fadeOutWithDuration:"u8), arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeOutWithDuration.Value, Native.Library, "fadeOutWithDuration:"u8), arg_duration));
         private static class Cache_FadeAlphaByDuration { internal static nint Value; }
         public static SpriteKit.SKAction FadeAlphaByDuration(double arg_factor, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeAlphaByDuration.Value, Native.Library, "fadeAlphaBy:duration:"u8), arg_factor, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeAlphaByDuration.Value, Native.Library, "fadeAlphaBy:duration:"u8), arg_factor, arg_duration));
         private static class Cache_FadeAlphaToDuration { internal static nint Value; }
         public static SpriteKit.SKAction FadeAlphaToDuration(double arg_alpha, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeAlphaToDuration.Value, Native.Library, "fadeAlphaTo:duration:"u8), arg_alpha, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeAlphaToDuration.Value, Native.Library, "fadeAlphaTo:duration:"u8), arg_alpha, arg_duration));
         private static class Cache_Hide { internal static nint Value; }
         public static SpriteKit.SKAction Hide() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Hide.Value, Native.Library, "hide"u8));
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Hide.Value, Native.Library, "hide"u8)));
         private static class Cache_Unhide { internal static nint Value; }
         public static SpriteKit.SKAction Unhide() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Unhide.Value, Native.Library, "unhide"u8));
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Unhide.Value, Native.Library, "unhide"u8)));
         private static class Cache_SetTexture { internal static nint Value; }
         public static SpriteKit.SKAction SetTexture(SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetTexture.Value, Native.Library, "setTexture:"u8), arg_texture);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetTexture.Value, Native.Library, "setTexture:"u8), arg_texture.Handle));
         private static class Cache_SetNormalTexture { internal static nint Value; }
         public static SpriteKit.SKAction SetNormalTexture(SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetNormalTexture.Value, Native.Library, "setNormalTexture:"u8), arg_texture);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetNormalTexture.Value, Native.Library, "setNormalTexture:"u8), arg_texture.Handle));
         private static class Cache_SetTextureResize { internal static nint Value; }
         public static SpriteKit.SKAction SetTextureResize(SpriteKit.SKTexture arg_texture, bool arg_resize) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, bool, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetTextureResize.Value, Native.Library, "setTexture:resize:"u8), arg_texture, arg_resize);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetTextureResize.Value, Native.Library, "setTexture:resize:"u8), arg_texture.Handle, arg_resize));
         private static class Cache_SetNormalTextureResize { internal static nint Value; }
         public static SpriteKit.SKAction SetNormalTextureResize(SpriteKit.SKTexture arg_texture, bool arg_resize) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, bool, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetNormalTextureResize.Value, Native.Library, "setNormalTexture:resize:"u8), arg_texture, arg_resize);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetNormalTextureResize.Value, Native.Library, "setNormalTexture:resize:"u8), arg_texture.Handle, arg_resize));
         private static class Cache_AnimateWithTexturesTimePerFrame { internal static nint Value; }
         public static SpriteKit.SKAction AnimateWithTexturesTimePerFrame(Foundation.NSArray arg_textures, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithTexturesTimePerFrame.Value, Native.Library, "animateWithTextures:timePerFrame:"u8), arg_textures, arg_sec);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithTexturesTimePerFrame.Value, Native.Library, "animateWithTextures:timePerFrame:"u8), arg_textures.Handle, arg_sec));
         private static class Cache_AnimateWithNormalTexturesTimePerFrame { internal static nint Value; }
         public static SpriteKit.SKAction AnimateWithNormalTexturesTimePerFrame(Foundation.NSArray arg_textures, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithNormalTexturesTimePerFrame.Value, Native.Library, "animateWithNormalTextures:timePerFrame:"u8), arg_textures, arg_sec);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithNormalTexturesTimePerFrame.Value, Native.Library, "animateWithNormalTextures:timePerFrame:"u8), arg_textures.Handle, arg_sec));
         private static class Cache_AnimateWithTexturesTimePerFrameResizeRestore { internal static nint Value; }
         public static SpriteKit.SKAction AnimateWithTexturesTimePerFrameResizeRestore(Foundation.NSArray arg_textures, double arg_sec, bool arg_resize, bool arg_restore) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, double, bool, bool, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithTexturesTimePerFrameResizeRestore.Value, Native.Library, "animateWithTextures:timePerFrame:resize:restore:"u8), arg_textures, arg_sec, arg_resize, arg_restore);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_double_bool_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithTexturesTimePerFrameResizeRestore.Value, Native.Library, "animateWithTextures:timePerFrame:resize:restore:"u8), arg_textures.Handle, arg_sec, arg_resize, arg_restore));
         private static class Cache_AnimateWithNormalTexturesTimePerFrameResizeRestore { internal static nint Value; }
         public static SpriteKit.SKAction AnimateWithNormalTexturesTimePerFrameResizeRestore(Foundation.NSArray arg_textures, double arg_sec, bool arg_resize, bool arg_restore) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, double, bool, bool, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithNormalTexturesTimePerFrameResizeRestore.Value, Native.Library, "animateWithNormalTextures:timePerFrame:resize:restore:"u8), arg_textures, arg_sec, arg_resize, arg_restore);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_double_bool_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithNormalTexturesTimePerFrameResizeRestore.Value, Native.Library, "animateWithNormalTextures:timePerFrame:resize:restore:"u8), arg_textures.Handle, arg_sec, arg_resize, arg_restore));
         private static class Cache_PlaySoundFileNamedWaitForCompletion { internal static nint Value; }
         public static SpriteKit.SKAction PlaySoundFileNamedWaitForCompletion(Foundation.NSString arg_soundFile, bool arg_wait) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlaySoundFileNamedWaitForCompletion.Value, Native.Library, "playSoundFileNamed:waitForCompletion:"u8), arg_soundFile, arg_wait);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlaySoundFileNamedWaitForCompletion.Value, Native.Library, "playSoundFileNamed:waitForCompletion:"u8), arg_soundFile.Handle, arg_wait));
         private static class Cache_ColorizeWithColorColorBlendFactorDuration { internal static nint Value; }
         public static SpriteKit.SKAction ColorizeWithColorColorBlendFactorDuration(AppKit.NSColor arg_color, double arg_colorBlendFactor, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorizeWithColorColorBlendFactorDuration.Value, Native.Library, "colorizeWithColor:colorBlendFactor:duration:"u8), arg_color, arg_colorBlendFactor, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorizeWithColorColorBlendFactorDuration.Value, Native.Library, "colorizeWithColor:colorBlendFactor:duration:"u8), arg_color.Handle, arg_colorBlendFactor, arg_duration));
         private static class Cache_ColorizeWithColorBlendFactorDuration { internal static nint Value; }
         public static SpriteKit.SKAction ColorizeWithColorBlendFactorDuration(double arg_colorBlendFactor, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorizeWithColorBlendFactorDuration.Value, Native.Library, "colorizeWithColorBlendFactor:duration:"u8), arg_colorBlendFactor, arg_sec);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorizeWithColorBlendFactorDuration.Value, Native.Library, "colorizeWithColorBlendFactor:duration:"u8), arg_colorBlendFactor, arg_sec));
         private static class Cache_FalloffToDuration { internal static nint Value; }
         public static SpriteKit.SKAction FalloffToDuration(float arg_falloff, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FalloffToDuration.Value, Native.Library, "falloffTo:duration:"u8), arg_falloff, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FalloffToDuration.Value, Native.Library, "falloffTo:duration:"u8), arg_falloff, arg_duration));
         private static class Cache_FalloffByDuration { internal static nint Value; }
         public static SpriteKit.SKAction FalloffByDuration(float arg_falloff, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FalloffByDuration.Value, Native.Library, "falloffBy:duration:"u8), arg_falloff, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FalloffByDuration.Value, Native.Library, "falloffBy:duration:"u8), arg_falloff, arg_duration));
         private static class Cache_FollowPathDuration { internal static nint Value; }
         public static SpriteKit.SKAction FollowPathDuration(void* arg_path, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, void*, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathDuration.Value, Native.Library, "followPath:duration:"u8), arg_path, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_ptr_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathDuration.Value, Native.Library, "followPath:duration:"u8), arg_path, arg_duration));
         private static class Cache_FollowPathAsOffsetOrientToPathDuration { internal static nint Value; }
         public static SpriteKit.SKAction FollowPathAsOffsetOrientToPathDuration(void* arg_path, bool arg_offset, bool arg_orient, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, void*, bool, bool, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathAsOffsetOrientToPathDuration.Value, Native.Library, "followPath:asOffset:orientToPath:duration:"u8), arg_path, arg_offset, arg_orient, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_ptr_bool_bool_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathAsOffsetOrientToPathDuration.Value, Native.Library, "followPath:asOffset:orientToPath:duration:"u8), arg_path, arg_offset, arg_orient, arg_duration));
         private static class Cache_FollowPathSpeed { internal static nint Value; }
         public static SpriteKit.SKAction FollowPathSpeed(void* arg_path, double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, void*, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathSpeed.Value, Native.Library, "followPath:speed:"u8), arg_path, arg_speed);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_ptr_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathSpeed.Value, Native.Library, "followPath:speed:"u8), arg_path, arg_speed));
         private static class Cache_FollowPathAsOffsetOrientToPathSpeed { internal static nint Value; }
         public static SpriteKit.SKAction FollowPathAsOffsetOrientToPathSpeed(void* arg_path, bool arg_offset, bool arg_orient, double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, void*, bool, bool, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathAsOffsetOrientToPathSpeed.Value, Native.Library, "followPath:asOffset:orientToPath:speed:"u8), arg_path, arg_offset, arg_orient, arg_speed);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_ptr_bool_bool_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathAsOffsetOrientToPathSpeed.Value, Native.Library, "followPath:asOffset:orientToPath:speed:"u8), arg_path, arg_offset, arg_orient, arg_speed));
         private static class Cache_SpeedByDuration { internal static nint Value; }
         public static SpriteKit.SKAction SpeedByDuration(double arg_speed, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeedByDuration.Value, Native.Library, "speedBy:duration:"u8), arg_speed, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeedByDuration.Value, Native.Library, "speedBy:duration:"u8), arg_speed, arg_duration));
         private static class Cache_SpeedToDuration { internal static nint Value; }
         public static SpriteKit.SKAction SpeedToDuration(double arg_speed, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeedToDuration.Value, Native.Library, "speedTo:duration:"u8), arg_speed, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeedToDuration.Value, Native.Library, "speedTo:duration:"u8), arg_speed, arg_duration));
         private static class Cache_ReachToRootNodeDuration { internal static nint Value; }
         public static SpriteKit.SKAction ReachToRootNodeDuration(CoreFoundation.CGPoint arg_position, SpriteKit.SKNode arg_root, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKNode, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReachToRootNodeDuration.Value, Native.Library, "reachTo:rootNode:duration:"u8), arg_position, arg_root, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReachToRootNodeDuration.Value, Native.Library, "reachTo:rootNode:duration:"u8), arg_position, arg_root.Handle, arg_duration));
         private static class Cache_ReachToRootNodeVelocity { internal static nint Value; }
         public static SpriteKit.SKAction ReachToRootNodeVelocity(CoreFoundation.CGPoint arg_position, SpriteKit.SKNode arg_root, double arg_velocity) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, SpriteKit.SKNode, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReachToRootNodeVelocity.Value, Native.Library, "reachTo:rootNode:velocity:"u8), arg_position, arg_root, arg_velocity);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReachToRootNodeVelocity.Value, Native.Library, "reachTo:rootNode:velocity:"u8), arg_position, arg_root.Handle, arg_velocity));
         private static class Cache_ReachToNodeRootNodeDuration { internal static nint Value; }
         public static SpriteKit.SKAction ReachToNodeRootNodeDuration(SpriteKit.SKNode arg_node, SpriteKit.SKNode arg_root, double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, SpriteKit.SKNode, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReachToNodeRootNodeDuration.Value, Native.Library, "reachToNode:rootNode:duration:"u8), arg_node, arg_root, arg_sec);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReachToNodeRootNodeDuration.Value, Native.Library, "reachToNode:rootNode:duration:"u8), arg_node.Handle, arg_root.Handle, arg_sec));
         private static class Cache_ReachToNodeRootNodeVelocity { internal static nint Value; }
         public static SpriteKit.SKAction ReachToNodeRootNodeVelocity(SpriteKit.SKNode arg_node, SpriteKit.SKNode arg_root, double arg_velocity) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, SpriteKit.SKNode, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReachToNodeRootNodeVelocity.Value, Native.Library, "reachToNode:rootNode:velocity:"u8), arg_node, arg_root, arg_velocity);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReachToNodeRootNodeVelocity.Value, Native.Library, "reachToNode:rootNode:velocity:"u8), arg_node.Handle, arg_root.Handle, arg_velocity));
         private static class Cache_StrengthToDuration { internal static nint Value; }
         public static SpriteKit.SKAction StrengthToDuration(float arg_strength, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StrengthToDuration.Value, Native.Library, "strengthTo:duration:"u8), arg_strength, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StrengthToDuration.Value, Native.Library, "strengthTo:duration:"u8), arg_strength, arg_duration));
         private static class Cache_StrengthByDuration { internal static nint Value; }
         public static SpriteKit.SKAction StrengthByDuration(float arg_strength, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StrengthByDuration.Value, Native.Library, "strengthBy:duration:"u8), arg_strength, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StrengthByDuration.Value, Native.Library, "strengthBy:duration:"u8), arg_strength, arg_duration));
         private static class Cache_WaitForDuration { internal static nint Value; }
         public static SpriteKit.SKAction WaitForDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WaitForDuration.Value, Native.Library, "waitForDuration:"u8), arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WaitForDuration.Value, Native.Library, "waitForDuration:"u8), arg_duration));
         private static class Cache_WaitForDurationWithRange { internal static nint Value; }
         public static SpriteKit.SKAction WaitForDurationWithRange(double arg_duration, double arg_durationRange) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WaitForDurationWithRange.Value, Native.Library, "waitForDuration:withRange:"u8), arg_duration, arg_durationRange);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WaitForDurationWithRange.Value, Native.Library, "waitForDuration:withRange:"u8), arg_duration, arg_durationRange));
         private static class Cache_RemoveFromParent { internal static nint Value; }
         public static SpriteKit.SKAction RemoveFromParent() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RemoveFromParent.Value, Native.Library, "removeFromParent"u8));
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RemoveFromParent.Value, Native.Library, "removeFromParent"u8)));
         private static class Cache_PerformSelectorOnTarget { internal static nint Value; }
         public static SpriteKit.SKAction PerformSelectorOnTarget(ObjCRuntime.ObjCSelector arg_selector, ObjCRuntime.ObjCObject arg_target) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, ObjCRuntime.ObjCObject, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PerformSelectorOnTarget.Value, Native.Library, "performSelector:onTarget:"u8), arg_selector, arg_target);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PerformSelectorOnTarget.Value, Native.Library, "performSelector:onTarget:"u8), arg_selector.Handle, arg_target.Handle));
         private static class Cache_RunBlock { internal static nint Value; }
         public static SpriteKit.SKAction RunBlock(nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunBlock.Value, Native.Library, "runBlock:"u8), arg_block);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunBlock.Value, Native.Library, "runBlock:"u8), arg_block));
         private static class Cache_RunBlockQueue { internal static nint Value; }
         public static SpriteKit.SKAction RunBlockQueue(nint arg_block, ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, nint, ObjCRuntime.NSObject, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunBlockQueue.Value, Native.Library, "runBlock:queue:"u8), arg_block, arg_queue);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunBlockQueue.Value, Native.Library, "runBlock:queue:"u8), arg_block, arg_queue.Handle));
         private static class Cache_RunActionOnChildWithName { internal static nint Value; }
         public static SpriteKit.SKAction RunActionOnChildWithName(SpriteKit.SKAction arg_action, Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction, Foundation.NSString, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunActionOnChildWithName.Value, Native.Library, "runAction:onChildWithName:"u8), arg_action, arg_name);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunActionOnChildWithName.Value, Native.Library, "runAction:onChildWithName:"u8), arg_action.Handle, arg_name.Handle));
         private static class Cache_CustomActionWithDurationActionBlock { internal static nint Value; }
         public static SpriteKit.SKAction CustomActionWithDurationActionBlock(double arg_duration, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, double, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomActionWithDurationActionBlock.Value, Native.Library, "customActionWithDuration:actionBlock:"u8), arg_duration, arg_block);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomActionWithDurationActionBlock.Value, Native.Library, "customActionWithDuration:actionBlock:"u8), arg_duration, arg_block));
         private static class Cache_ActionNamed { internal static nint Value; }
         public static SpriteKit.SKAction ActionNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionNamed.Value, Native.Library, "actionNamed:"u8), arg_name);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionNamed.Value, Native.Library, "actionNamed:"u8), arg_name.Handle));
         private static class Cache_ActionNamedDuration { internal static nint Value; }
         public static SpriteKit.SKAction ActionNamedDuration(Foundation.NSString arg_name, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionNamedDuration.Value, Native.Library, "actionNamed:duration:"u8), arg_name, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionNamedDuration.Value, Native.Library, "actionNamed:duration:"u8), arg_name.Handle, arg_duration));
         private static class Cache_ActionNamedFromURL { internal static nint Value; }
         public static SpriteKit.SKAction ActionNamedFromURL(Foundation.NSString arg_name, Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionNamedFromURL.Value, Native.Library, "actionNamed:fromURL:"u8), arg_name, arg_url);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionNamedFromURL.Value, Native.Library, "actionNamed:fromURL:"u8), arg_name.Handle, arg_url.Handle));
         private static class Cache_ActionNamedFromURLDuration { internal static nint Value; }
         public static SpriteKit.SKAction ActionNamedFromURLDuration(Foundation.NSString arg_name, Foundation.NSURL arg_url, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionNamedFromURLDuration.Value, Native.Library, "actionNamed:fromURL:duration:"u8), arg_name, arg_url, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActionNamedFromURLDuration.Value, Native.Library, "actionNamed:fromURL:duration:"u8), arg_name.Handle, arg_url.Handle, arg_duration));
         private static class Cache_ChangeChargeToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeChargeToDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeChargeToDuration.Value, Native.Library, "changeChargeTo:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeChargeToDuration.Value, Native.Library, "changeChargeTo:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeChargeByDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeChargeByDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeChargeByDuration.Value, Native.Library, "changeChargeBy:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeChargeByDuration.Value, Native.Library, "changeChargeBy:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeMassToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeMassToDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeMassToDuration.Value, Native.Library, "changeMassTo:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeMassToDuration.Value, Native.Library, "changeMassTo:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeMassByDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeMassByDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeMassByDuration.Value, Native.Library, "changeMassBy:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeMassByDuration.Value, Native.Library, "changeMassBy:duration:"u8), arg_v, arg_duration));
         private static class Cache_ApplyForceDuration { internal static nint Value; }
         public static SpriteKit.SKAction ApplyForceDuration(CoreFoundation.CGVector arg_force, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyForceDuration.Value, Native.Library, "applyForce:duration:"u8), arg_force, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyForceDuration.Value, Native.Library, "applyForce:duration:"u8), arg_force, arg_duration));
         private static class Cache_ApplyForceAtPointDuration { internal static nint Value; }
         public static SpriteKit.SKAction ApplyForceAtPointDuration(CoreFoundation.CGVector arg_force, CoreFoundation.CGPoint arg_point, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, CoreFoundation.CGPoint, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyForceAtPointDuration.Value, Native.Library, "applyForce:atPoint:duration:"u8), arg_force, arg_point, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_CoreFoundation_CGPoint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyForceAtPointDuration.Value, Native.Library, "applyForce:atPoint:duration:"u8), arg_force, arg_point, arg_duration));
         private static class Cache_ApplyTorqueDuration { internal static nint Value; }
         public static SpriteKit.SKAction ApplyTorqueDuration(double arg_torque, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyTorqueDuration.Value, Native.Library, "applyTorque:duration:"u8), arg_torque, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyTorqueDuration.Value, Native.Library, "applyTorque:duration:"u8), arg_torque, arg_duration));
         private static class Cache_ApplyImpulseDuration { internal static nint Value; }
         public static SpriteKit.SKAction ApplyImpulseDuration(CoreFoundation.CGVector arg_impulse, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyImpulseDuration.Value, Native.Library, "applyImpulse:duration:"u8), arg_impulse, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyImpulseDuration.Value, Native.Library, "applyImpulse:duration:"u8), arg_impulse, arg_duration));
         private static class Cache_ApplyImpulseAtPointDuration { internal static nint Value; }
         public static SpriteKit.SKAction ApplyImpulseAtPointDuration(CoreFoundation.CGVector arg_impulse, CoreFoundation.CGPoint arg_point, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, CoreFoundation.CGPoint, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyImpulseAtPointDuration.Value, Native.Library, "applyImpulse:atPoint:duration:"u8), arg_impulse, arg_point, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_CoreFoundation_CGPoint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyImpulseAtPointDuration.Value, Native.Library, "applyImpulse:atPoint:duration:"u8), arg_impulse, arg_point, arg_duration));
         private static class Cache_ApplyAngularImpulseDuration { internal static nint Value; }
         public static SpriteKit.SKAction ApplyAngularImpulseDuration(double arg_impulse, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyAngularImpulseDuration.Value, Native.Library, "applyAngularImpulse:duration:"u8), arg_impulse, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ApplyAngularImpulseDuration.Value, Native.Library, "applyAngularImpulse:duration:"u8), arg_impulse, arg_duration));
         private static class Cache_Play { internal static nint Value; }
         public static SpriteKit.SKAction Play() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play"u8));
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play"u8)));
         private static class Cache_Pause { internal static nint Value; }
         public static SpriteKit.SKAction Pause() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8)));
         private static class Cache_Stop { internal static nint Value; }
         public static SpriteKit.SKAction Stop() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8)));
         private static class Cache_ChangePlaybackRateToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangePlaybackRateToDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangePlaybackRateToDuration.Value, Native.Library, "changePlaybackRateTo:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangePlaybackRateToDuration.Value, Native.Library, "changePlaybackRateTo:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangePlaybackRateByDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangePlaybackRateByDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangePlaybackRateByDuration.Value, Native.Library, "changePlaybackRateBy:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangePlaybackRateByDuration.Value, Native.Library, "changePlaybackRateBy:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeVolumeToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeVolumeToDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeVolumeToDuration.Value, Native.Library, "changeVolumeTo:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeVolumeToDuration.Value, Native.Library, "changeVolumeTo:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeVolumeByDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeVolumeByDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeVolumeByDuration.Value, Native.Library, "changeVolumeBy:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeVolumeByDuration.Value, Native.Library, "changeVolumeBy:duration:"u8), arg_v, arg_duration));
         private static class Cache_WarpToDuration { internal static nint Value; }
         public static SpriteKit.SKAction WarpToDuration(SpriteKit.SKWarpGeometry arg_warp, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKWarpGeometry, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WarpToDuration.Value, Native.Library, "warpTo:duration:"u8), arg_warp, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WarpToDuration.Value, Native.Library, "warpTo:duration:"u8), arg_warp.Handle, arg_duration));
         private static class Cache_AnimateWithWarpsTimes { internal static nint Value; }
         public static SpriteKit.SKAction AnimateWithWarpsTimes(Foundation.NSArray arg_warps, Foundation.NSArray arg_times) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithWarpsTimes.Value, Native.Library, "animateWithWarps:times:"u8), arg_warps, arg_times);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithWarpsTimes.Value, Native.Library, "animateWithWarps:times:"u8), arg_warps.Handle, arg_times.Handle));
         private static class Cache_AnimateWithWarpsTimesRestore { internal static nint Value; }
         public static SpriteKit.SKAction AnimateWithWarpsTimesRestore(Foundation.NSArray arg_warps, Foundation.NSArray arg_times, bool arg_restore) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, bool, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithWarpsTimesRestore.Value, Native.Library, "animateWithWarps:times:restore:"u8), arg_warps, arg_times, arg_restore);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimateWithWarpsTimesRestore.Value, Native.Library, "animateWithWarps:times:restore:"u8), arg_warps.Handle, arg_times.Handle, arg_restore));
         private static class Cache_StereoPanToDuration { internal static nint Value; }
         public static SpriteKit.SKAction StereoPanToDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StereoPanToDuration.Value, Native.Library, "stereoPanTo:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StereoPanToDuration.Value, Native.Library, "stereoPanTo:duration:"u8), arg_v, arg_duration));
         private static class Cache_StereoPanByDuration { internal static nint Value; }
         public static SpriteKit.SKAction StereoPanByDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StereoPanByDuration.Value, Native.Library, "stereoPanBy:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StereoPanByDuration.Value, Native.Library, "stereoPanBy:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeReverbToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeReverbToDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeReverbToDuration.Value, Native.Library, "changeReverbTo:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeReverbToDuration.Value, Native.Library, "changeReverbTo:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeReverbByDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeReverbByDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeReverbByDuration.Value, Native.Library, "changeReverbBy:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeReverbByDuration.Value, Native.Library, "changeReverbBy:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeObstructionToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeObstructionToDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeObstructionToDuration.Value, Native.Library, "changeObstructionTo:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeObstructionToDuration.Value, Native.Library, "changeObstructionTo:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeObstructionByDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeObstructionByDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeObstructionByDuration.Value, Native.Library, "changeObstructionBy:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeObstructionByDuration.Value, Native.Library, "changeObstructionBy:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeOcclusionToDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeOcclusionToDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeOcclusionToDuration.Value, Native.Library, "changeOcclusionTo:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeOcclusionToDuration.Value, Native.Library, "changeOcclusionTo:duration:"u8), arg_v, arg_duration));
         private static class Cache_ChangeOcclusionByDuration { internal static nint Value; }
         public static SpriteKit.SKAction ChangeOcclusionByDuration(float arg_v, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeOcclusionByDuration.Value, Native.Library, "changeOcclusionBy:duration:"u8), arg_v, arg_duration);
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeOcclusionByDuration.Value, Native.Library, "changeOcclusionBy:duration:"u8), arg_v, arg_duration));
     }
     public readonly partial struct SKWarpGeometry(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1696,34 +1696,34 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SKWarpGeometryGrid InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SKWarpGeometryGrid>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new SKWarpGeometryGrid(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_Grid { internal static nint Value; }
         public static SKWarpGeometryGrid Grid() =>
-            ((delegate* unmanaged<nint, nint, SKWarpGeometryGrid>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Grid.Value, Native.Library, "grid"u8));
+            new SKWarpGeometryGrid(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Grid.Value, Native.Library, "grid"u8)));
         private static class Cache_GridWithColumnsRows { internal static nint Value; }
         public static SKWarpGeometryGrid GridWithColumnsRows(nint arg_cols, nint arg_rows) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, SKWarpGeometryGrid>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GridWithColumnsRows.Value, Native.Library, "gridWithColumns:rows:"u8), arg_cols, arg_rows);
+            new SKWarpGeometryGrid(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GridWithColumnsRows.Value, Native.Library, "gridWithColumns:rows:"u8), arg_cols, arg_rows));
         private static class Cache_GridWithColumnsRowsSourcePositionsDestPositions { internal static nint Value; }
         public static SKWarpGeometryGrid GridWithColumnsRowsSourcePositionsDestPositions(nint arg_cols, nint arg_rows, void* arg_sourcePositions, void* arg_destPositions) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, void*, void*, SKWarpGeometryGrid>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GridWithColumnsRowsSourcePositionsDestPositions.Value, Native.Library, "gridWithColumns:rows:sourcePositions:destPositions:"u8), arg_cols, arg_rows, arg_sourcePositions, arg_destPositions);
+            new SKWarpGeometryGrid(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GridWithColumnsRowsSourcePositionsDestPositions.Value, Native.Library, "gridWithColumns:rows:sourcePositions:destPositions:"u8), arg_cols, arg_rows, arg_sourcePositions, arg_destPositions));
         private static class Cache_InitWithColumnsRowsSourcePositionsDestPositions { internal static nint Value; }
         public SKWarpGeometryGrid InitWithColumnsRowsSourcePositionsDestPositions(nint arg_cols, nint arg_rows, void* arg_sourcePositions, void* arg_destPositions) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, void*, void*, SKWarpGeometryGrid>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithColumnsRowsSourcePositionsDestPositions.Value, Native.Library, "initWithColumns:rows:sourcePositions:destPositions:"u8), arg_cols, arg_rows, arg_sourcePositions, arg_destPositions);
+            new SKWarpGeometryGrid(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithColumnsRowsSourcePositionsDestPositions.Value, Native.Library, "initWithColumns:rows:sourcePositions:destPositions:"u8), arg_cols, arg_rows, arg_sourcePositions, arg_destPositions));
         private static class Cache_GridByReplacingSourcePositions { internal static nint Value; }
         public SKWarpGeometryGrid GridByReplacingSourcePositions(void* arg_sourcePositions) =>
-            ((delegate* unmanaged<nint, nint, void*, SKWarpGeometryGrid>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GridByReplacingSourcePositions.Value, Native.Library, "gridByReplacingSourcePositions:"u8), arg_sourcePositions);
+            new SKWarpGeometryGrid(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_GridByReplacingSourcePositions.Value, Native.Library, "gridByReplacingSourcePositions:"u8), arg_sourcePositions));
         private static class Cache_GridByReplacingDestPositions { internal static nint Value; }
         public SKWarpGeometryGrid GridByReplacingDestPositions(void* arg_destPositions) =>
-            ((delegate* unmanaged<nint, nint, void*, SKWarpGeometryGrid>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GridByReplacingDestPositions.Value, Native.Library, "gridByReplacingDestPositions:"u8), arg_destPositions);
+            new SKWarpGeometryGrid(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_GridByReplacingDestPositions.Value, Native.Library, "gridByReplacingDestPositions:"u8), arg_destPositions));
         private static class Cache_NumberOfColumns { internal static nint Value; }
         public nint NumberOfColumns() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColumns.Value, Native.Library, "numberOfColumns"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColumns.Value, Native.Library, "numberOfColumns"u8));
         private static class Cache_NumberOfRows { internal static nint Value; }
         public nint NumberOfRows() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfRows.Value, Native.Library, "numberOfRows"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfRows.Value, Native.Library, "numberOfRows"u8));
         private static class Cache_VertexCount { internal static nint Value; }
         public nint VertexCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VertexCount.Value, Native.Library, "vertexCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VertexCount.Value, Native.Library, "vertexCount"u8));
     }
     public readonly partial struct SKSpriteNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1735,124 +1735,124 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKWarpableProtocol AsSKWarpableProtocol => new(Handle);
         private static class Cache_SpriteNodeWithTextureSize { internal static nint Value; }
         public static SKSpriteNode SpriteNodeWithTextureSize(SpriteKit.SKTexture arg_texture, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, CoreFoundation.CGSize, SKSpriteNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithTextureSize.Value, Native.Library, "spriteNodeWithTexture:size:"u8), arg_texture, arg_size);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithTextureSize.Value, Native.Library, "spriteNodeWithTexture:size:"u8), arg_texture.Handle, arg_size));
         private static class Cache_SpriteNodeWithTexture { internal static nint Value; }
         public static SKSpriteNode SpriteNodeWithTexture(SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SKSpriteNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithTexture.Value, Native.Library, "spriteNodeWithTexture:"u8), arg_texture);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithTexture.Value, Native.Library, "spriteNodeWithTexture:"u8), arg_texture.Handle));
         private static class Cache_SpriteNodeWithTextureNormalMap { internal static nint Value; }
         public static SKSpriteNode SpriteNodeWithTextureNormalMap(SpriteKit.SKTexture arg_texture, SpriteKit.SKTexture arg_normalMap) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SpriteKit.SKTexture, SKSpriteNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithTextureNormalMap.Value, Native.Library, "spriteNodeWithTexture:normalMap:"u8), arg_texture, arg_normalMap);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithTextureNormalMap.Value, Native.Library, "spriteNodeWithTexture:normalMap:"u8), arg_texture.Handle, arg_normalMap.Handle));
         private static class Cache_SpriteNodeWithImageNamed { internal static nint Value; }
         public static SKSpriteNode SpriteNodeWithImageNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKSpriteNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithImageNamed.Value, Native.Library, "spriteNodeWithImageNamed:"u8), arg_name);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithImageNamed.Value, Native.Library, "spriteNodeWithImageNamed:"u8), arg_name.Handle));
         private static class Cache_SpriteNodeWithImageNamedNormalMapped { internal static nint Value; }
         public static SKSpriteNode SpriteNodeWithImageNamedNormalMapped(Foundation.NSString arg_name, bool arg_generateNormalMap) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, SKSpriteNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithImageNamedNormalMapped.Value, Native.Library, "spriteNodeWithImageNamed:normalMapped:"u8), arg_name, arg_generateNormalMap);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithImageNamedNormalMapped.Value, Native.Library, "spriteNodeWithImageNamed:normalMapped:"u8), arg_name.Handle, arg_generateNormalMap));
         private static class Cache_SpriteNodeWithColorSize { internal static nint Value; }
         public static SKSpriteNode SpriteNodeWithColorSize(AppKit.NSColor arg_color, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, CoreFoundation.CGSize, SKSpriteNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithColorSize.Value, Native.Library, "spriteNodeWithColor:size:"u8), arg_color, arg_size);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpriteNodeWithColorSize.Value, Native.Library, "spriteNodeWithColor:size:"u8), arg_color.Handle, arg_size));
         private static class Cache_InitWithTextureColorSize { internal static nint Value; }
         public SKSpriteNode InitWithTextureColorSize(SpriteKit.SKTexture arg_texture, AppKit.NSColor arg_color, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, AppKit.NSColor, CoreFoundation.CGSize, SKSpriteNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextureColorSize.Value, Native.Library, "initWithTexture:color:size:"u8), arg_texture, arg_color, arg_size);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextureColorSize.Value, Native.Library, "initWithTexture:color:size:"u8), arg_texture.Handle, arg_color.Handle, arg_size));
         private static class Cache_InitWithTexture { internal static nint Value; }
         public SKSpriteNode InitWithTexture(SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SKSpriteNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTexture.Value, Native.Library, "initWithTexture:"u8), arg_texture);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTexture.Value, Native.Library, "initWithTexture:"u8), arg_texture.Handle));
         private static class Cache_InitWithImageNamed { internal static nint Value; }
         public SKSpriteNode InitWithImageNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKSpriteNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithImageNamed.Value, Native.Library, "initWithImageNamed:"u8), arg_name);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithImageNamed.Value, Native.Library, "initWithImageNamed:"u8), arg_name.Handle));
         private static class Cache_InitWithColorSize { internal static nint Value; }
         public SKSpriteNode InitWithColorSize(AppKit.NSColor arg_color, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, CoreFoundation.CGSize, SKSpriteNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithColorSize.Value, Native.Library, "initWithColor:size:"u8), arg_color, arg_size);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithColorSize.Value, Native.Library, "initWithColor:size:"u8), arg_color.Handle, arg_size));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SKSpriteNode InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SKSpriteNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new SKSpriteNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_ScaleToSize { internal static nint Value; }
         public void ScaleToSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScaleToSize.Value, Native.Library, "scaleToSize:"u8), arg_size);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_ScaleToSize.Value, Native.Library, "scaleToSize:"u8), arg_size);
         private static class Cache_ValueForAttributeNamed { internal static nint Value; }
         public SpriteKit.SKAttributeValue ValueForAttributeNamed(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAttributeValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key);
+            new SpriteKit.SKAttributeValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key.Handle));
         private static class Cache_SetValueForAttributeNamed { internal static nint Value; }
         public void SetValueForAttributeNamed(SpriteKit.SKAttributeValue arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAttributeValue, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_Texture { internal static nint Value; }
         public SpriteKit.SKTexture Texture() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Texture.Value, Native.Library, "texture"u8));
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Texture.Value, Native.Library, "texture"u8)));
         private static class Cache_SetTexture { internal static nint Value; }
         public void SetTexture(SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTexture.Value, Native.Library, "setTexture:"u8), arg_texture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTexture.Value, Native.Library, "setTexture:"u8), arg_texture.Handle);
         private static class Cache_NormalTexture { internal static nint Value; }
         public SpriteKit.SKTexture NormalTexture() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NormalTexture.Value, Native.Library, "normalTexture"u8));
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NormalTexture.Value, Native.Library, "normalTexture"u8)));
         private static class Cache_SetNormalTexture { internal static nint Value; }
         public void SetNormalTexture(SpriteKit.SKTexture arg_normalTexture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNormalTexture.Value, Native.Library, "setNormalTexture:"u8), arg_normalTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNormalTexture.Value, Native.Library, "setNormalTexture:"u8), arg_normalTexture.Handle);
         private static class Cache_LightingBitMask { internal static nint Value; }
         public uint LightingBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LightingBitMask.Value, Native.Library, "lightingBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_LightingBitMask.Value, Native.Library, "lightingBitMask"u8));
         private static class Cache_SetLightingBitMask { internal static nint Value; }
         public void SetLightingBitMask(uint arg_lightingBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLightingBitMask.Value, Native.Library, "setLightingBitMask:"u8), arg_lightingBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLightingBitMask.Value, Native.Library, "setLightingBitMask:"u8), arg_lightingBitMask);
         private static class Cache_ShadowCastBitMask { internal static nint Value; }
         public uint ShadowCastBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShadowCastBitMask.Value, Native.Library, "shadowCastBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ShadowCastBitMask.Value, Native.Library, "shadowCastBitMask"u8));
         private static class Cache_SetShadowCastBitMask { internal static nint Value; }
         public void SetShadowCastBitMask(uint arg_shadowCastBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShadowCastBitMask.Value, Native.Library, "setShadowCastBitMask:"u8), arg_shadowCastBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowCastBitMask.Value, Native.Library, "setShadowCastBitMask:"u8), arg_shadowCastBitMask);
         private static class Cache_ShadowedBitMask { internal static nint Value; }
         public uint ShadowedBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShadowedBitMask.Value, Native.Library, "shadowedBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ShadowedBitMask.Value, Native.Library, "shadowedBitMask"u8));
         private static class Cache_SetShadowedBitMask { internal static nint Value; }
         public void SetShadowedBitMask(uint arg_shadowedBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShadowedBitMask.Value, Native.Library, "setShadowedBitMask:"u8), arg_shadowedBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowedBitMask.Value, Native.Library, "setShadowedBitMask:"u8), arg_shadowedBitMask);
         private static class Cache_CenterRect { internal static nint Value; }
         public CoreFoundation.CGRect CenterRect() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CenterRect.Value, Native.Library, "centerRect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_CenterRect.Value, Native.Library, "centerRect"u8));
         private static class Cache_SetCenterRect { internal static nint Value; }
         public void SetCenterRect(CoreFoundation.CGRect arg_centerRect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCenterRect.Value, Native.Library, "setCenterRect:"u8), arg_centerRect);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetCenterRect.Value, Native.Library, "setCenterRect:"u8), arg_centerRect);
         private static class Cache_ColorBlendFactor { internal static nint Value; }
         public double ColorBlendFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorBlendFactor.Value, Native.Library, "colorBlendFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ColorBlendFactor.Value, Native.Library, "colorBlendFactor"u8));
         private static class Cache_SetColorBlendFactor { internal static nint Value; }
         public void SetColorBlendFactor(double arg_colorBlendFactor) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorBlendFactor.Value, Native.Library, "setColorBlendFactor:"u8), arg_colorBlendFactor);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorBlendFactor.Value, Native.Library, "setColorBlendFactor:"u8), arg_colorBlendFactor);
         private static class Cache_Color { internal static nint Value; }
         public AppKit.NSColor Color() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8)));
         private static class Cache_SetColor { internal static nint Value; }
         public void SetColor(AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color.Handle);
         private static class Cache_BlendMode { internal static nint Value; }
         public SpriteKit.SKBlendMode BlendMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
+            (SpriteKit.SKBlendMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
         private static class Cache_SetBlendMode { internal static nint Value; }
         public void SetBlendMode(SpriteKit.SKBlendMode arg_blendMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), arg_blendMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), (long)arg_blendMode);
         private static class Cache_AnchorPoint { internal static nint Value; }
         public CoreFoundation.CGPoint AnchorPoint() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
         private static class Cache_SetAnchorPoint { internal static nint Value; }
         public void SetAnchorPoint(CoreFoundation.CGPoint arg_anchorPoint) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), arg_anchorPoint);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), arg_anchorPoint);
         private static class Cache_Size { internal static nint Value; }
         public CoreFoundation.CGSize Size() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_SetSize { internal static nint Value; }
         public void SetSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSize.Value, Native.Library, "setSize:"u8), arg_size);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetSize.Value, Native.Library, "setSize:"u8), arg_size);
         private static class Cache_Shader { internal static nint Value; }
         public SpriteKit.SKShader Shader() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8));
+            new SpriteKit.SKShader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8)));
         private static class Cache_SetShader { internal static nint Value; }
         public void SetShader(SpriteKit.SKShader arg_shader) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShader.Value, Native.Library, "setShader:"u8), arg_shader);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShader.Value, Native.Library, "setShader:"u8), arg_shader.Handle);
         private static class Cache_AttributeValues { internal static nint Value; }
         public Foundation.NSDictionary AttributeValues() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8)));
         private static class Cache_SetAttributeValues { internal static nint Value; }
         public void SetAttributeValues(Foundation.NSDictionary arg_attributeValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues.Handle);
     }
     public readonly partial struct SKKeyframeSequence(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1865,55 +1865,55 @@ public static unsafe partial class SpriteKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithKeyframeValuesTimes { internal static nint Value; }
         public SKKeyframeSequence InitWithKeyframeValuesTimes(Foundation.NSArray arg_values, Foundation.NSArray arg_times) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, SKKeyframeSequence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithKeyframeValuesTimes.Value, Native.Library, "initWithKeyframeValues:times:"u8), arg_values, arg_times);
+            new SKKeyframeSequence(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithKeyframeValuesTimes.Value, Native.Library, "initWithKeyframeValues:times:"u8), arg_values.Handle, arg_times.Handle));
         private static class Cache_InitWithCapacity { internal static nint Value; }
         public SKKeyframeSequence InitWithCapacity(nuint arg_numItems) =>
-            ((delegate* unmanaged<nint, nint, nuint, SKKeyframeSequence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCapacity.Value, Native.Library, "initWithCapacity:"u8), arg_numItems);
+            new SKKeyframeSequence(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCapacity.Value, Native.Library, "initWithCapacity:"u8), arg_numItems));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SKKeyframeSequence InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SKKeyframeSequence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new SKKeyframeSequence(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_Count { internal static nint Value; }
         public nuint Count() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
         private static class Cache_AddKeyframeValueTime { internal static nint Value; }
         public void AddKeyframeValueTime(ObjCRuntime.ObjCObject arg_value, double arg_time) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddKeyframeValueTime.Value, Native.Library, "addKeyframeValue:time:"u8), arg_value, arg_time);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_AddKeyframeValueTime.Value, Native.Library, "addKeyframeValue:time:"u8), arg_value.Handle, arg_time);
         private static class Cache_RemoveLastKeyframe { internal static nint Value; }
         public void RemoveLastKeyframe() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveLastKeyframe.Value, Native.Library, "removeLastKeyframe"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveLastKeyframe.Value, Native.Library, "removeLastKeyframe"u8));
         private static class Cache_RemoveKeyframeAtIndex { internal static nint Value; }
         public void RemoveKeyframeAtIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveKeyframeAtIndex.Value, Native.Library, "removeKeyframeAtIndex:"u8), arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveKeyframeAtIndex.Value, Native.Library, "removeKeyframeAtIndex:"u8), arg_index);
         private static class Cache_SetKeyframeValueForIndex { internal static nint Value; }
         public void SetKeyframeValueForIndex(ObjCRuntime.ObjCObject arg_value, nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKeyframeValueForIndex.Value, Native.Library, "setKeyframeValue:forIndex:"u8), arg_value, arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyframeValueForIndex.Value, Native.Library, "setKeyframeValue:forIndex:"u8), arg_value.Handle, arg_index);
         private static class Cache_SetKeyframeTimeForIndex { internal static nint Value; }
         public void SetKeyframeTimeForIndex(double arg_time, nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, double, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKeyframeTimeForIndex.Value, Native.Library, "setKeyframeTime:forIndex:"u8), arg_time, arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_double_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyframeTimeForIndex.Value, Native.Library, "setKeyframeTime:forIndex:"u8), arg_time, arg_index);
         private static class Cache_SetKeyframeValueTimeForIndex { internal static nint Value; }
         public void SetKeyframeValueTimeForIndex(ObjCRuntime.ObjCObject arg_value, double arg_time, nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, double, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKeyframeValueTimeForIndex.Value, Native.Library, "setKeyframeValue:time:forIndex:"u8), arg_value, arg_time, arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyframeValueTimeForIndex.Value, Native.Library, "setKeyframeValue:time:forIndex:"u8), arg_value.Handle, arg_time, arg_index);
         private static class Cache_GetKeyframeValueForIndex { internal static nint Value; }
         public ObjCRuntime.ObjCObject GetKeyframeValueForIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetKeyframeValueForIndex.Value, Native.Library, "getKeyframeValueForIndex:"u8), arg_index);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetKeyframeValueForIndex.Value, Native.Library, "getKeyframeValueForIndex:"u8), arg_index));
         private static class Cache_GetKeyframeTimeForIndex { internal static nint Value; }
         public double GetKeyframeTimeForIndex(nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, nuint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetKeyframeTimeForIndex.Value, Native.Library, "getKeyframeTimeForIndex:"u8), arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_double(Handle, ObjCRuntime.Selector(ref Cache_GetKeyframeTimeForIndex.Value, Native.Library, "getKeyframeTimeForIndex:"u8), arg_index);
         private static class Cache_SampleAtTime { internal static nint Value; }
         public ObjCRuntime.ObjCObject SampleAtTime(double arg_time) =>
-            ((delegate* unmanaged<nint, nint, double, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleAtTime.Value, Native.Library, "sampleAtTime:"u8), arg_time);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_SampleAtTime.Value, Native.Library, "sampleAtTime:"u8), arg_time));
         private static class Cache_InterpolationMode { internal static nint Value; }
         public SpriteKit.SKInterpolationMode InterpolationMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKInterpolationMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterpolationMode.Value, Native.Library, "interpolationMode"u8));
+            (SpriteKit.SKInterpolationMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_InterpolationMode.Value, Native.Library, "interpolationMode"u8));
         private static class Cache_SetInterpolationMode { internal static nint Value; }
         public void SetInterpolationMode(SpriteKit.SKInterpolationMode arg_interpolationMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKInterpolationMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInterpolationMode.Value, Native.Library, "setInterpolationMode:"u8), arg_interpolationMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetInterpolationMode.Value, Native.Library, "setInterpolationMode:"u8), (long)arg_interpolationMode);
         private static class Cache_RepeatMode { internal static nint Value; }
         public SpriteKit.SKRepeatMode RepeatMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRepeatMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RepeatMode.Value, Native.Library, "repeatMode"u8));
+            (SpriteKit.SKRepeatMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RepeatMode.Value, Native.Library, "repeatMode"u8));
         private static class Cache_SetRepeatMode { internal static nint Value; }
         public void SetRepeatMode(SpriteKit.SKRepeatMode arg_repeatMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRepeatMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRepeatMode.Value, Native.Library, "setRepeatMode:"u8), arg_repeatMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetRepeatMode.Value, Native.Library, "setRepeatMode:"u8), (long)arg_repeatMode);
     }
     public readonly partial struct SKEmitterNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1924,310 +1924,310 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_AdvanceSimulationTime { internal static nint Value; }
         public void AdvanceSimulationTime(double arg_sec) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvanceSimulationTime.Value, Native.Library, "advanceSimulationTime:"u8), arg_sec);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_AdvanceSimulationTime.Value, Native.Library, "advanceSimulationTime:"u8), arg_sec);
         private static class Cache_ResetSimulation { internal static nint Value; }
         public void ResetSimulation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetSimulation.Value, Native.Library, "resetSimulation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResetSimulation.Value, Native.Library, "resetSimulation"u8));
         private static class Cache_ValueForAttributeNamed { internal static nint Value; }
         public SpriteKit.SKAttributeValue ValueForAttributeNamed(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAttributeValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key);
+            new SpriteKit.SKAttributeValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key.Handle));
         private static class Cache_SetValueForAttributeNamed { internal static nint Value; }
         public void SetValueForAttributeNamed(SpriteKit.SKAttributeValue arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAttributeValue, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_ParticleTexture { internal static nint Value; }
         public SpriteKit.SKTexture ParticleTexture() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleTexture.Value, Native.Library, "particleTexture"u8));
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParticleTexture.Value, Native.Library, "particleTexture"u8)));
         private static class Cache_SetParticleTexture { internal static nint Value; }
         public void SetParticleTexture(SpriteKit.SKTexture arg_particleTexture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleTexture.Value, Native.Library, "setParticleTexture:"u8), arg_particleTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleTexture.Value, Native.Library, "setParticleTexture:"u8), arg_particleTexture.Handle);
         private static class Cache_ParticleBlendMode { internal static nint Value; }
         public SpriteKit.SKBlendMode ParticleBlendMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleBlendMode.Value, Native.Library, "particleBlendMode"u8));
+            (SpriteKit.SKBlendMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ParticleBlendMode.Value, Native.Library, "particleBlendMode"u8));
         private static class Cache_SetParticleBlendMode { internal static nint Value; }
         public void SetParticleBlendMode(SpriteKit.SKBlendMode arg_particleBlendMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleBlendMode.Value, Native.Library, "setParticleBlendMode:"u8), arg_particleBlendMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleBlendMode.Value, Native.Library, "setParticleBlendMode:"u8), (long)arg_particleBlendMode);
         private static class Cache_ParticleColor { internal static nint Value; }
         public AppKit.NSColor ParticleColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColor.Value, Native.Library, "particleColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParticleColor.Value, Native.Library, "particleColor"u8)));
         private static class Cache_SetParticleColor { internal static nint Value; }
         public void SetParticleColor(AppKit.NSColor arg_particleColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColor.Value, Native.Library, "setParticleColor:"u8), arg_particleColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColor.Value, Native.Library, "setParticleColor:"u8), arg_particleColor.Handle);
         private static class Cache_ParticleColorRedRange { internal static nint Value; }
         public double ParticleColorRedRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorRedRange.Value, Native.Library, "particleColorRedRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorRedRange.Value, Native.Library, "particleColorRedRange"u8));
         private static class Cache_SetParticleColorRedRange { internal static nint Value; }
         public void SetParticleColorRedRange(double arg_particleColorRedRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorRedRange.Value, Native.Library, "setParticleColorRedRange:"u8), arg_particleColorRedRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorRedRange.Value, Native.Library, "setParticleColorRedRange:"u8), arg_particleColorRedRange);
         private static class Cache_ParticleColorGreenRange { internal static nint Value; }
         public double ParticleColorGreenRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorGreenRange.Value, Native.Library, "particleColorGreenRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorGreenRange.Value, Native.Library, "particleColorGreenRange"u8));
         private static class Cache_SetParticleColorGreenRange { internal static nint Value; }
         public void SetParticleColorGreenRange(double arg_particleColorGreenRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorGreenRange.Value, Native.Library, "setParticleColorGreenRange:"u8), arg_particleColorGreenRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorGreenRange.Value, Native.Library, "setParticleColorGreenRange:"u8), arg_particleColorGreenRange);
         private static class Cache_ParticleColorBlueRange { internal static nint Value; }
         public double ParticleColorBlueRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlueRange.Value, Native.Library, "particleColorBlueRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlueRange.Value, Native.Library, "particleColorBlueRange"u8));
         private static class Cache_SetParticleColorBlueRange { internal static nint Value; }
         public void SetParticleColorBlueRange(double arg_particleColorBlueRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlueRange.Value, Native.Library, "setParticleColorBlueRange:"u8), arg_particleColorBlueRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlueRange.Value, Native.Library, "setParticleColorBlueRange:"u8), arg_particleColorBlueRange);
         private static class Cache_ParticleColorAlphaRange { internal static nint Value; }
         public double ParticleColorAlphaRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorAlphaRange.Value, Native.Library, "particleColorAlphaRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorAlphaRange.Value, Native.Library, "particleColorAlphaRange"u8));
         private static class Cache_SetParticleColorAlphaRange { internal static nint Value; }
         public void SetParticleColorAlphaRange(double arg_particleColorAlphaRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorAlphaRange.Value, Native.Library, "setParticleColorAlphaRange:"u8), arg_particleColorAlphaRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorAlphaRange.Value, Native.Library, "setParticleColorAlphaRange:"u8), arg_particleColorAlphaRange);
         private static class Cache_ParticleColorRedSpeed { internal static nint Value; }
         public double ParticleColorRedSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorRedSpeed.Value, Native.Library, "particleColorRedSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorRedSpeed.Value, Native.Library, "particleColorRedSpeed"u8));
         private static class Cache_SetParticleColorRedSpeed { internal static nint Value; }
         public void SetParticleColorRedSpeed(double arg_particleColorRedSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorRedSpeed.Value, Native.Library, "setParticleColorRedSpeed:"u8), arg_particleColorRedSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorRedSpeed.Value, Native.Library, "setParticleColorRedSpeed:"u8), arg_particleColorRedSpeed);
         private static class Cache_ParticleColorGreenSpeed { internal static nint Value; }
         public double ParticleColorGreenSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorGreenSpeed.Value, Native.Library, "particleColorGreenSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorGreenSpeed.Value, Native.Library, "particleColorGreenSpeed"u8));
         private static class Cache_SetParticleColorGreenSpeed { internal static nint Value; }
         public void SetParticleColorGreenSpeed(double arg_particleColorGreenSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorGreenSpeed.Value, Native.Library, "setParticleColorGreenSpeed:"u8), arg_particleColorGreenSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorGreenSpeed.Value, Native.Library, "setParticleColorGreenSpeed:"u8), arg_particleColorGreenSpeed);
         private static class Cache_ParticleColorBlueSpeed { internal static nint Value; }
         public double ParticleColorBlueSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlueSpeed.Value, Native.Library, "particleColorBlueSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlueSpeed.Value, Native.Library, "particleColorBlueSpeed"u8));
         private static class Cache_SetParticleColorBlueSpeed { internal static nint Value; }
         public void SetParticleColorBlueSpeed(double arg_particleColorBlueSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlueSpeed.Value, Native.Library, "setParticleColorBlueSpeed:"u8), arg_particleColorBlueSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlueSpeed.Value, Native.Library, "setParticleColorBlueSpeed:"u8), arg_particleColorBlueSpeed);
         private static class Cache_ParticleColorAlphaSpeed { internal static nint Value; }
         public double ParticleColorAlphaSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorAlphaSpeed.Value, Native.Library, "particleColorAlphaSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorAlphaSpeed.Value, Native.Library, "particleColorAlphaSpeed"u8));
         private static class Cache_SetParticleColorAlphaSpeed { internal static nint Value; }
         public void SetParticleColorAlphaSpeed(double arg_particleColorAlphaSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorAlphaSpeed.Value, Native.Library, "setParticleColorAlphaSpeed:"u8), arg_particleColorAlphaSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorAlphaSpeed.Value, Native.Library, "setParticleColorAlphaSpeed:"u8), arg_particleColorAlphaSpeed);
         private static class Cache_ParticleColorSequence { internal static nint Value; }
         public SpriteKit.SKKeyframeSequence ParticleColorSequence() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKKeyframeSequence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorSequence.Value, Native.Library, "particleColorSequence"u8));
+            new SpriteKit.SKKeyframeSequence(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorSequence.Value, Native.Library, "particleColorSequence"u8)));
         private static class Cache_SetParticleColorSequence { internal static nint Value; }
         public void SetParticleColorSequence(SpriteKit.SKKeyframeSequence arg_particleColorSequence) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKKeyframeSequence, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorSequence.Value, Native.Library, "setParticleColorSequence:"u8), arg_particleColorSequence);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorSequence.Value, Native.Library, "setParticleColorSequence:"u8), arg_particleColorSequence.Handle);
         private static class Cache_ParticleColorBlendFactor { internal static nint Value; }
         public double ParticleColorBlendFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlendFactor.Value, Native.Library, "particleColorBlendFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlendFactor.Value, Native.Library, "particleColorBlendFactor"u8));
         private static class Cache_SetParticleColorBlendFactor { internal static nint Value; }
         public void SetParticleColorBlendFactor(double arg_particleColorBlendFactor) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlendFactor.Value, Native.Library, "setParticleColorBlendFactor:"u8), arg_particleColorBlendFactor);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlendFactor.Value, Native.Library, "setParticleColorBlendFactor:"u8), arg_particleColorBlendFactor);
         private static class Cache_ParticleColorBlendFactorRange { internal static nint Value; }
         public double ParticleColorBlendFactorRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlendFactorRange.Value, Native.Library, "particleColorBlendFactorRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlendFactorRange.Value, Native.Library, "particleColorBlendFactorRange"u8));
         private static class Cache_SetParticleColorBlendFactorRange { internal static nint Value; }
         public void SetParticleColorBlendFactorRange(double arg_particleColorBlendFactorRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlendFactorRange.Value, Native.Library, "setParticleColorBlendFactorRange:"u8), arg_particleColorBlendFactorRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlendFactorRange.Value, Native.Library, "setParticleColorBlendFactorRange:"u8), arg_particleColorBlendFactorRange);
         private static class Cache_ParticleColorBlendFactorSpeed { internal static nint Value; }
         public double ParticleColorBlendFactorSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlendFactorSpeed.Value, Native.Library, "particleColorBlendFactorSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlendFactorSpeed.Value, Native.Library, "particleColorBlendFactorSpeed"u8));
         private static class Cache_SetParticleColorBlendFactorSpeed { internal static nint Value; }
         public void SetParticleColorBlendFactorSpeed(double arg_particleColorBlendFactorSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlendFactorSpeed.Value, Native.Library, "setParticleColorBlendFactorSpeed:"u8), arg_particleColorBlendFactorSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlendFactorSpeed.Value, Native.Library, "setParticleColorBlendFactorSpeed:"u8), arg_particleColorBlendFactorSpeed);
         private static class Cache_ParticleColorBlendFactorSequence { internal static nint Value; }
         public SpriteKit.SKKeyframeSequence ParticleColorBlendFactorSequence() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKKeyframeSequence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlendFactorSequence.Value, Native.Library, "particleColorBlendFactorSequence"u8));
+            new SpriteKit.SKKeyframeSequence(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParticleColorBlendFactorSequence.Value, Native.Library, "particleColorBlendFactorSequence"u8)));
         private static class Cache_SetParticleColorBlendFactorSequence { internal static nint Value; }
         public void SetParticleColorBlendFactorSequence(SpriteKit.SKKeyframeSequence arg_particleColorBlendFactorSequence) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKKeyframeSequence, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlendFactorSequence.Value, Native.Library, "setParticleColorBlendFactorSequence:"u8), arg_particleColorBlendFactorSequence);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleColorBlendFactorSequence.Value, Native.Library, "setParticleColorBlendFactorSequence:"u8), arg_particleColorBlendFactorSequence.Handle);
         private static class Cache_ParticlePosition { internal static nint Value; }
         public CoreFoundation.CGPoint ParticlePosition() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticlePosition.Value, Native.Library, "particlePosition"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ParticlePosition.Value, Native.Library, "particlePosition"u8));
         private static class Cache_SetParticlePosition { internal static nint Value; }
         public void SetParticlePosition(CoreFoundation.CGPoint arg_particlePosition) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticlePosition.Value, Native.Library, "setParticlePosition:"u8), arg_particlePosition);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticlePosition.Value, Native.Library, "setParticlePosition:"u8), arg_particlePosition);
         private static class Cache_ParticlePositionRange { internal static nint Value; }
         public CoreFoundation.CGVector ParticlePositionRange() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticlePositionRange.Value, Native.Library, "particlePositionRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector(Handle, ObjCRuntime.Selector(ref Cache_ParticlePositionRange.Value, Native.Library, "particlePositionRange"u8));
         private static class Cache_SetParticlePositionRange { internal static nint Value; }
         public void SetParticlePositionRange(CoreFoundation.CGVector arg_particlePositionRange) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGVector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticlePositionRange.Value, Native.Library, "setParticlePositionRange:"u8), arg_particlePositionRange);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGVector_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticlePositionRange.Value, Native.Library, "setParticlePositionRange:"u8), arg_particlePositionRange);
         private static class Cache_ParticleSpeed { internal static nint Value; }
         public double ParticleSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleSpeed.Value, Native.Library, "particleSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleSpeed.Value, Native.Library, "particleSpeed"u8));
         private static class Cache_SetParticleSpeed { internal static nint Value; }
         public void SetParticleSpeed(double arg_particleSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleSpeed.Value, Native.Library, "setParticleSpeed:"u8), arg_particleSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleSpeed.Value, Native.Library, "setParticleSpeed:"u8), arg_particleSpeed);
         private static class Cache_ParticleSpeedRange { internal static nint Value; }
         public double ParticleSpeedRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleSpeedRange.Value, Native.Library, "particleSpeedRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleSpeedRange.Value, Native.Library, "particleSpeedRange"u8));
         private static class Cache_SetParticleSpeedRange { internal static nint Value; }
         public void SetParticleSpeedRange(double arg_particleSpeedRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleSpeedRange.Value, Native.Library, "setParticleSpeedRange:"u8), arg_particleSpeedRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleSpeedRange.Value, Native.Library, "setParticleSpeedRange:"u8), arg_particleSpeedRange);
         private static class Cache_EmissionAngle { internal static nint Value; }
         public double EmissionAngle() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmissionAngle.Value, Native.Library, "emissionAngle"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmissionAngle.Value, Native.Library, "emissionAngle"u8));
         private static class Cache_SetEmissionAngle { internal static nint Value; }
         public void SetEmissionAngle(double arg_emissionAngle) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionAngle.Value, Native.Library, "setEmissionAngle:"u8), arg_emissionAngle);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionAngle.Value, Native.Library, "setEmissionAngle:"u8), arg_emissionAngle);
         private static class Cache_EmissionAngleRange { internal static nint Value; }
         public double EmissionAngleRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmissionAngleRange.Value, Native.Library, "emissionAngleRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmissionAngleRange.Value, Native.Library, "emissionAngleRange"u8));
         private static class Cache_SetEmissionAngleRange { internal static nint Value; }
         public void SetEmissionAngleRange(double arg_emissionAngleRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionAngleRange.Value, Native.Library, "setEmissionAngleRange:"u8), arg_emissionAngleRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionAngleRange.Value, Native.Library, "setEmissionAngleRange:"u8), arg_emissionAngleRange);
         private static class Cache_XAcceleration { internal static nint Value; }
         public double XAcceleration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XAcceleration.Value, Native.Library, "xAcceleration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_XAcceleration.Value, Native.Library, "xAcceleration"u8));
         private static class Cache_SetXAcceleration { internal static nint Value; }
         public void SetXAcceleration(double arg_xAcceleration) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetXAcceleration.Value, Native.Library, "setXAcceleration:"u8), arg_xAcceleration);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetXAcceleration.Value, Native.Library, "setXAcceleration:"u8), arg_xAcceleration);
         private static class Cache_YAcceleration { internal static nint Value; }
         public double YAcceleration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_YAcceleration.Value, Native.Library, "yAcceleration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_YAcceleration.Value, Native.Library, "yAcceleration"u8));
         private static class Cache_SetYAcceleration { internal static nint Value; }
         public void SetYAcceleration(double arg_yAcceleration) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetYAcceleration.Value, Native.Library, "setYAcceleration:"u8), arg_yAcceleration);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetYAcceleration.Value, Native.Library, "setYAcceleration:"u8), arg_yAcceleration);
         private static class Cache_ParticleBirthRate { internal static nint Value; }
         public double ParticleBirthRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleBirthRate.Value, Native.Library, "particleBirthRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleBirthRate.Value, Native.Library, "particleBirthRate"u8));
         private static class Cache_SetParticleBirthRate { internal static nint Value; }
         public void SetParticleBirthRate(double arg_particleBirthRate) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleBirthRate.Value, Native.Library, "setParticleBirthRate:"u8), arg_particleBirthRate);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleBirthRate.Value, Native.Library, "setParticleBirthRate:"u8), arg_particleBirthRate);
         private static class Cache_NumParticlesToEmit { internal static nint Value; }
         public nuint NumParticlesToEmit() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumParticlesToEmit.Value, Native.Library, "numParticlesToEmit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumParticlesToEmit.Value, Native.Library, "numParticlesToEmit"u8));
         private static class Cache_SetNumParticlesToEmit { internal static nint Value; }
         public void SetNumParticlesToEmit(nuint arg_numParticlesToEmit) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumParticlesToEmit.Value, Native.Library, "setNumParticlesToEmit:"u8), arg_numParticlesToEmit);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumParticlesToEmit.Value, Native.Library, "setNumParticlesToEmit:"u8), arg_numParticlesToEmit);
         private static class Cache_ParticleLifetime { internal static nint Value; }
         public double ParticleLifetime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleLifetime.Value, Native.Library, "particleLifetime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleLifetime.Value, Native.Library, "particleLifetime"u8));
         private static class Cache_SetParticleLifetime { internal static nint Value; }
         public void SetParticleLifetime(double arg_particleLifetime) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleLifetime.Value, Native.Library, "setParticleLifetime:"u8), arg_particleLifetime);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleLifetime.Value, Native.Library, "setParticleLifetime:"u8), arg_particleLifetime);
         private static class Cache_ParticleLifetimeRange { internal static nint Value; }
         public double ParticleLifetimeRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleLifetimeRange.Value, Native.Library, "particleLifetimeRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleLifetimeRange.Value, Native.Library, "particleLifetimeRange"u8));
         private static class Cache_SetParticleLifetimeRange { internal static nint Value; }
         public void SetParticleLifetimeRange(double arg_particleLifetimeRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleLifetimeRange.Value, Native.Library, "setParticleLifetimeRange:"u8), arg_particleLifetimeRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleLifetimeRange.Value, Native.Library, "setParticleLifetimeRange:"u8), arg_particleLifetimeRange);
         private static class Cache_ParticleRotation { internal static nint Value; }
         public double ParticleRotation() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleRotation.Value, Native.Library, "particleRotation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleRotation.Value, Native.Library, "particleRotation"u8));
         private static class Cache_SetParticleRotation { internal static nint Value; }
         public void SetParticleRotation(double arg_particleRotation) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleRotation.Value, Native.Library, "setParticleRotation:"u8), arg_particleRotation);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleRotation.Value, Native.Library, "setParticleRotation:"u8), arg_particleRotation);
         private static class Cache_ParticleRotationRange { internal static nint Value; }
         public double ParticleRotationRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleRotationRange.Value, Native.Library, "particleRotationRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleRotationRange.Value, Native.Library, "particleRotationRange"u8));
         private static class Cache_SetParticleRotationRange { internal static nint Value; }
         public void SetParticleRotationRange(double arg_particleRotationRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleRotationRange.Value, Native.Library, "setParticleRotationRange:"u8), arg_particleRotationRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleRotationRange.Value, Native.Library, "setParticleRotationRange:"u8), arg_particleRotationRange);
         private static class Cache_ParticleRotationSpeed { internal static nint Value; }
         public double ParticleRotationSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleRotationSpeed.Value, Native.Library, "particleRotationSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleRotationSpeed.Value, Native.Library, "particleRotationSpeed"u8));
         private static class Cache_SetParticleRotationSpeed { internal static nint Value; }
         public void SetParticleRotationSpeed(double arg_particleRotationSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleRotationSpeed.Value, Native.Library, "setParticleRotationSpeed:"u8), arg_particleRotationSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleRotationSpeed.Value, Native.Library, "setParticleRotationSpeed:"u8), arg_particleRotationSpeed);
         private static class Cache_ParticleSize { internal static nint Value; }
         public CoreFoundation.CGSize ParticleSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleSize.Value, Native.Library, "particleSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_ParticleSize.Value, Native.Library, "particleSize"u8));
         private static class Cache_SetParticleSize { internal static nint Value; }
         public void SetParticleSize(CoreFoundation.CGSize arg_particleSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleSize.Value, Native.Library, "setParticleSize:"u8), arg_particleSize);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleSize.Value, Native.Library, "setParticleSize:"u8), arg_particleSize);
         private static class Cache_ParticleScale { internal static nint Value; }
         public double ParticleScale() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleScale.Value, Native.Library, "particleScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleScale.Value, Native.Library, "particleScale"u8));
         private static class Cache_SetParticleScale { internal static nint Value; }
         public void SetParticleScale(double arg_particleScale) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleScale.Value, Native.Library, "setParticleScale:"u8), arg_particleScale);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleScale.Value, Native.Library, "setParticleScale:"u8), arg_particleScale);
         private static class Cache_ParticleScaleRange { internal static nint Value; }
         public double ParticleScaleRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleScaleRange.Value, Native.Library, "particleScaleRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleScaleRange.Value, Native.Library, "particleScaleRange"u8));
         private static class Cache_SetParticleScaleRange { internal static nint Value; }
         public void SetParticleScaleRange(double arg_particleScaleRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleScaleRange.Value, Native.Library, "setParticleScaleRange:"u8), arg_particleScaleRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleScaleRange.Value, Native.Library, "setParticleScaleRange:"u8), arg_particleScaleRange);
         private static class Cache_ParticleScaleSpeed { internal static nint Value; }
         public double ParticleScaleSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleScaleSpeed.Value, Native.Library, "particleScaleSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleScaleSpeed.Value, Native.Library, "particleScaleSpeed"u8));
         private static class Cache_SetParticleScaleSpeed { internal static nint Value; }
         public void SetParticleScaleSpeed(double arg_particleScaleSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleScaleSpeed.Value, Native.Library, "setParticleScaleSpeed:"u8), arg_particleScaleSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleScaleSpeed.Value, Native.Library, "setParticleScaleSpeed:"u8), arg_particleScaleSpeed);
         private static class Cache_ParticleScaleSequence { internal static nint Value; }
         public SpriteKit.SKKeyframeSequence ParticleScaleSequence() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKKeyframeSequence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleScaleSequence.Value, Native.Library, "particleScaleSequence"u8));
+            new SpriteKit.SKKeyframeSequence(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParticleScaleSequence.Value, Native.Library, "particleScaleSequence"u8)));
         private static class Cache_SetParticleScaleSequence { internal static nint Value; }
         public void SetParticleScaleSequence(SpriteKit.SKKeyframeSequence arg_particleScaleSequence) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKKeyframeSequence, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleScaleSequence.Value, Native.Library, "setParticleScaleSequence:"u8), arg_particleScaleSequence);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleScaleSequence.Value, Native.Library, "setParticleScaleSequence:"u8), arg_particleScaleSequence.Handle);
         private static class Cache_ParticleAlpha { internal static nint Value; }
         public double ParticleAlpha() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleAlpha.Value, Native.Library, "particleAlpha"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleAlpha.Value, Native.Library, "particleAlpha"u8));
         private static class Cache_SetParticleAlpha { internal static nint Value; }
         public void SetParticleAlpha(double arg_particleAlpha) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAlpha.Value, Native.Library, "setParticleAlpha:"u8), arg_particleAlpha);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAlpha.Value, Native.Library, "setParticleAlpha:"u8), arg_particleAlpha);
         private static class Cache_ParticleAlphaRange { internal static nint Value; }
         public double ParticleAlphaRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleAlphaRange.Value, Native.Library, "particleAlphaRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleAlphaRange.Value, Native.Library, "particleAlphaRange"u8));
         private static class Cache_SetParticleAlphaRange { internal static nint Value; }
         public void SetParticleAlphaRange(double arg_particleAlphaRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAlphaRange.Value, Native.Library, "setParticleAlphaRange:"u8), arg_particleAlphaRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAlphaRange.Value, Native.Library, "setParticleAlphaRange:"u8), arg_particleAlphaRange);
         private static class Cache_ParticleAlphaSpeed { internal static nint Value; }
         public double ParticleAlphaSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleAlphaSpeed.Value, Native.Library, "particleAlphaSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleAlphaSpeed.Value, Native.Library, "particleAlphaSpeed"u8));
         private static class Cache_SetParticleAlphaSpeed { internal static nint Value; }
         public void SetParticleAlphaSpeed(double arg_particleAlphaSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAlphaSpeed.Value, Native.Library, "setParticleAlphaSpeed:"u8), arg_particleAlphaSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAlphaSpeed.Value, Native.Library, "setParticleAlphaSpeed:"u8), arg_particleAlphaSpeed);
         private static class Cache_ParticleAlphaSequence { internal static nint Value; }
         public SpriteKit.SKKeyframeSequence ParticleAlphaSequence() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKKeyframeSequence>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleAlphaSequence.Value, Native.Library, "particleAlphaSequence"u8));
+            new SpriteKit.SKKeyframeSequence(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParticleAlphaSequence.Value, Native.Library, "particleAlphaSequence"u8)));
         private static class Cache_SetParticleAlphaSequence { internal static nint Value; }
         public void SetParticleAlphaSequence(SpriteKit.SKKeyframeSequence arg_particleAlphaSequence) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKKeyframeSequence, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAlphaSequence.Value, Native.Library, "setParticleAlphaSequence:"u8), arg_particleAlphaSequence);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAlphaSequence.Value, Native.Library, "setParticleAlphaSequence:"u8), arg_particleAlphaSequence.Handle);
         private static class Cache_ParticleAction { internal static nint Value; }
         public SpriteKit.SKAction ParticleAction() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleAction.Value, Native.Library, "particleAction"u8));
+            new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParticleAction.Value, Native.Library, "particleAction"u8)));
         private static class Cache_SetParticleAction { internal static nint Value; }
         public void SetParticleAction(SpriteKit.SKAction arg_particleAction) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAction.Value, Native.Library, "setParticleAction:"u8), arg_particleAction);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleAction.Value, Native.Library, "setParticleAction:"u8), arg_particleAction.Handle);
         private static class Cache_FieldBitMask { internal static nint Value; }
         public uint FieldBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FieldBitMask.Value, Native.Library, "fieldBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_FieldBitMask.Value, Native.Library, "fieldBitMask"u8));
         private static class Cache_SetFieldBitMask { internal static nint Value; }
         public void SetFieldBitMask(uint arg_fieldBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFieldBitMask.Value, Native.Library, "setFieldBitMask:"u8), arg_fieldBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFieldBitMask.Value, Native.Library, "setFieldBitMask:"u8), arg_fieldBitMask);
         private static class Cache_TargetNode { internal static nint Value; }
         public SpriteKit.SKNode TargetNode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TargetNode.Value, Native.Library, "targetNode"u8));
+            new SpriteKit.SKNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TargetNode.Value, Native.Library, "targetNode"u8)));
         private static class Cache_SetTargetNode { internal static nint Value; }
         public void SetTargetNode(SpriteKit.SKNode arg_targetNode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTargetNode.Value, Native.Library, "setTargetNode:"u8), arg_targetNode);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTargetNode.Value, Native.Library, "setTargetNode:"u8), arg_targetNode.Handle);
         private static class Cache_Shader { internal static nint Value; }
         public SpriteKit.SKShader Shader() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8));
+            new SpriteKit.SKShader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8)));
         private static class Cache_SetShader { internal static nint Value; }
         public void SetShader(SpriteKit.SKShader arg_shader) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShader.Value, Native.Library, "setShader:"u8), arg_shader);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShader.Value, Native.Library, "setShader:"u8), arg_shader.Handle);
         private static class Cache_AttributeValues { internal static nint Value; }
         public Foundation.NSDictionary AttributeValues() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8)));
         private static class Cache_SetAttributeValues { internal static nint Value; }
         public void SetAttributeValues(Foundation.NSDictionary arg_attributeValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues.Handle);
         private static class Cache_ParticleZPosition { internal static nint Value; }
         public double ParticleZPosition() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleZPosition.Value, Native.Library, "particleZPosition"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleZPosition.Value, Native.Library, "particleZPosition"u8));
         private static class Cache_SetParticleZPosition { internal static nint Value; }
         public void SetParticleZPosition(double arg_particleZPosition) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleZPosition.Value, Native.Library, "setParticleZPosition:"u8), arg_particleZPosition);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleZPosition.Value, Native.Library, "setParticleZPosition:"u8), arg_particleZPosition);
         private static class Cache_ParticleRenderOrder { internal static nint Value; }
         public SpriteKit.SKParticleRenderOrder ParticleRenderOrder() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKParticleRenderOrder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleRenderOrder.Value, Native.Library, "particleRenderOrder"u8));
+            (SpriteKit.SKParticleRenderOrder)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ParticleRenderOrder.Value, Native.Library, "particleRenderOrder"u8));
         private static class Cache_SetParticleRenderOrder { internal static nint Value; }
         public void SetParticleRenderOrder(SpriteKit.SKParticleRenderOrder arg_particleRenderOrder) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKParticleRenderOrder, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleRenderOrder.Value, Native.Library, "setParticleRenderOrder:"u8), arg_particleRenderOrder);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleRenderOrder.Value, Native.Library, "setParticleRenderOrder:"u8), (ulong)arg_particleRenderOrder);
         private static class Cache_ParticleZPositionRange { internal static nint Value; }
         public double ParticleZPositionRange() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleZPositionRange.Value, Native.Library, "particleZPositionRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleZPositionRange.Value, Native.Library, "particleZPositionRange"u8));
         private static class Cache_SetParticleZPositionRange { internal static nint Value; }
         public void SetParticleZPositionRange(double arg_particleZPositionRange) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleZPositionRange.Value, Native.Library, "setParticleZPositionRange:"u8), arg_particleZPositionRange);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleZPositionRange.Value, Native.Library, "setParticleZPositionRange:"u8), arg_particleZPositionRange);
         private static class Cache_ParticleZPositionSpeed { internal static nint Value; }
         public double ParticleZPositionSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticleZPositionSpeed.Value, Native.Library, "particleZPositionSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ParticleZPositionSpeed.Value, Native.Library, "particleZPositionSpeed"u8));
         private static class Cache_SetParticleZPositionSpeed { internal static nint Value; }
         public void SetParticleZPositionSpeed(double arg_particleZPositionSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParticleZPositionSpeed.Value, Native.Library, "setParticleZPositionSpeed:"u8), arg_particleZPositionSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetParticleZPositionSpeed.Value, Native.Library, "setParticleZPositionSpeed:"u8), arg_particleZPositionSpeed);
     }
     public readonly partial struct SKShapeNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2238,136 +2238,136 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_ShapeNodeWithPath { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithPath(void* arg_path) =>
-            ((delegate* unmanaged<nint, nint, void*, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithPath.Value, Native.Library, "shapeNodeWithPath:"u8), arg_path);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithPath.Value, Native.Library, "shapeNodeWithPath:"u8), arg_path));
         private static class Cache_ShapeNodeWithPathCentered { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithPathCentered(void* arg_path, bool arg_centered) =>
-            ((delegate* unmanaged<nint, nint, void*, bool, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithPathCentered.Value, Native.Library, "shapeNodeWithPath:centered:"u8), arg_path, arg_centered);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_ptr_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithPathCentered.Value, Native.Library, "shapeNodeWithPath:centered:"u8), arg_path, arg_centered));
         private static class Cache_ShapeNodeWithRect { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithRect.Value, Native.Library, "shapeNodeWithRect:"u8), arg_rect);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithRect.Value, Native.Library, "shapeNodeWithRect:"u8), arg_rect));
         private static class Cache_ShapeNodeWithRectOfSize { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithRectOfSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithRectOfSize.Value, Native.Library, "shapeNodeWithRectOfSize:"u8), arg_size);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithRectOfSize.Value, Native.Library, "shapeNodeWithRectOfSize:"u8), arg_size));
         private static class Cache_ShapeNodeWithRectCornerRadius { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithRectCornerRadius(CoreFoundation.CGRect arg_rect, double arg_cornerRadius) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, double, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithRectCornerRadius.Value, Native.Library, "shapeNodeWithRect:cornerRadius:"u8), arg_rect, arg_cornerRadius);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithRectCornerRadius.Value, Native.Library, "shapeNodeWithRect:cornerRadius:"u8), arg_rect, arg_cornerRadius));
         private static class Cache_ShapeNodeWithRectOfSizeCornerRadius { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithRectOfSizeCornerRadius(CoreFoundation.CGSize arg_size, double arg_cornerRadius) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, double, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithRectOfSizeCornerRadius.Value, Native.Library, "shapeNodeWithRectOfSize:cornerRadius:"u8), arg_size, arg_cornerRadius);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithRectOfSizeCornerRadius.Value, Native.Library, "shapeNodeWithRectOfSize:cornerRadius:"u8), arg_size, arg_cornerRadius));
         private static class Cache_ShapeNodeWithCircleOfRadius { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithCircleOfRadius(double arg_radius) =>
-            ((delegate* unmanaged<nint, nint, double, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithCircleOfRadius.Value, Native.Library, "shapeNodeWithCircleOfRadius:"u8), arg_radius);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithCircleOfRadius.Value, Native.Library, "shapeNodeWithCircleOfRadius:"u8), arg_radius));
         private static class Cache_ShapeNodeWithEllipseInRect { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithEllipseInRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithEllipseInRect.Value, Native.Library, "shapeNodeWithEllipseInRect:"u8), arg_rect);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithEllipseInRect.Value, Native.Library, "shapeNodeWithEllipseInRect:"u8), arg_rect));
         private static class Cache_ShapeNodeWithEllipseOfSize { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithEllipseOfSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithEllipseOfSize.Value, Native.Library, "shapeNodeWithEllipseOfSize:"u8), arg_size);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithEllipseOfSize.Value, Native.Library, "shapeNodeWithEllipseOfSize:"u8), arg_size));
         private static class Cache_ShapeNodeWithPointsCount { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithPointsCount(CoreFoundation.CGPoint* arg_points, nuint arg_numPoints) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint*, nuint, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithPointsCount.Value, Native.Library, "shapeNodeWithPoints:count:"u8), arg_points, arg_numPoints);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_ptr_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithPointsCount.Value, Native.Library, "shapeNodeWithPoints:count:"u8), arg_points, arg_numPoints));
         private static class Cache_ShapeNodeWithSplinePointsCount { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithSplinePointsCount(CoreFoundation.CGPoint* arg_points, nuint arg_numPoints) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint*, nuint, SKShapeNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithSplinePointsCount.Value, Native.Library, "shapeNodeWithSplinePoints:count:"u8), arg_points, arg_numPoints);
+            new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_ptr_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithSplinePointsCount.Value, Native.Library, "shapeNodeWithSplinePoints:count:"u8), arg_points, arg_numPoints));
         private static class Cache_ValueForAttributeNamed { internal static nint Value; }
         public SpriteKit.SKAttributeValue ValueForAttributeNamed(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAttributeValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key);
+            new SpriteKit.SKAttributeValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key.Handle));
         private static class Cache_SetValueForAttributeNamed { internal static nint Value; }
         public void SetValueForAttributeNamed(SpriteKit.SKAttributeValue arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAttributeValue, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_Path { internal static nint Value; }
         public void* Path() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
         private static class Cache_SetPath { internal static nint Value; }
         public void SetPath(void* arg_path) =>
-            ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), arg_path);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), arg_path);
         private static class Cache_StrokeColor { internal static nint Value; }
         public AppKit.NSColor StrokeColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StrokeColor.Value, Native.Library, "strokeColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StrokeColor.Value, Native.Library, "strokeColor"u8)));
         private static class Cache_SetStrokeColor { internal static nint Value; }
         public void SetStrokeColor(AppKit.NSColor arg_strokeColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeColor.Value, Native.Library, "setStrokeColor:"u8), arg_strokeColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeColor.Value, Native.Library, "setStrokeColor:"u8), arg_strokeColor.Handle);
         private static class Cache_FillColor { internal static nint Value; }
         public AppKit.NSColor FillColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FillColor.Value, Native.Library, "fillColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FillColor.Value, Native.Library, "fillColor"u8)));
         private static class Cache_SetFillColor { internal static nint Value; }
         public void SetFillColor(AppKit.NSColor arg_fillColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFillColor.Value, Native.Library, "setFillColor:"u8), arg_fillColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillColor.Value, Native.Library, "setFillColor:"u8), arg_fillColor.Handle);
         private static class Cache_BlendMode { internal static nint Value; }
         public SpriteKit.SKBlendMode BlendMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
+            (SpriteKit.SKBlendMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
         private static class Cache_SetBlendMode { internal static nint Value; }
         public void SetBlendMode(SpriteKit.SKBlendMode arg_blendMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), arg_blendMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), (long)arg_blendMode);
         private static class Cache_IsAntialiased { internal static nint Value; }
         public bool IsAntialiased() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAntialiased.Value, Native.Library, "isAntialiased"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAntialiased.Value, Native.Library, "isAntialiased"u8));
         private static class Cache_SetAntialiased { internal static nint Value; }
         public void SetAntialiased(bool arg_antialiased) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAntialiased.Value, Native.Library, "setAntialiased:"u8), arg_antialiased);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAntialiased.Value, Native.Library, "setAntialiased:"u8), arg_antialiased);
         private static class Cache_LineWidth { internal static nint Value; }
         public double LineWidth() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LineWidth.Value, Native.Library, "lineWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LineWidth.Value, Native.Library, "lineWidth"u8));
         private static class Cache_SetLineWidth { internal static nint Value; }
         public void SetLineWidth(double arg_lineWidth) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLineWidth.Value, Native.Library, "setLineWidth:"u8), arg_lineWidth);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineWidth.Value, Native.Library, "setLineWidth:"u8), arg_lineWidth);
         private static class Cache_GlowWidth { internal static nint Value; }
         public double GlowWidth() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GlowWidth.Value, Native.Library, "glowWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_GlowWidth.Value, Native.Library, "glowWidth"u8));
         private static class Cache_SetGlowWidth { internal static nint Value; }
         public void SetGlowWidth(double arg_glowWidth) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGlowWidth.Value, Native.Library, "setGlowWidth:"u8), arg_glowWidth);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetGlowWidth.Value, Native.Library, "setGlowWidth:"u8), arg_glowWidth);
         private static class Cache_LineCap { internal static nint Value; }
         public CoreGraphics.CGLineCap LineCap() =>
-            ((delegate* unmanaged<nint, nint, CoreGraphics.CGLineCap>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LineCap.Value, Native.Library, "lineCap"u8));
+            (CoreGraphics.CGLineCap)PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_LineCap.Value, Native.Library, "lineCap"u8));
         private static class Cache_SetLineCap { internal static nint Value; }
         public void SetLineCap(CoreGraphics.CGLineCap arg_lineCap) =>
-            ((delegate* unmanaged<nint, nint, CoreGraphics.CGLineCap, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLineCap.Value, Native.Library, "setLineCap:"u8), arg_lineCap);
+            PommeFrameworksDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineCap.Value, Native.Library, "setLineCap:"u8), (int)arg_lineCap);
         private static class Cache_LineJoin { internal static nint Value; }
         public CoreGraphics.CGLineJoin LineJoin() =>
-            ((delegate* unmanaged<nint, nint, CoreGraphics.CGLineJoin>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LineJoin.Value, Native.Library, "lineJoin"u8));
+            (CoreGraphics.CGLineJoin)PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_LineJoin.Value, Native.Library, "lineJoin"u8));
         private static class Cache_SetLineJoin { internal static nint Value; }
         public void SetLineJoin(CoreGraphics.CGLineJoin arg_lineJoin) =>
-            ((delegate* unmanaged<nint, nint, CoreGraphics.CGLineJoin, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLineJoin.Value, Native.Library, "setLineJoin:"u8), arg_lineJoin);
+            PommeFrameworksDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineJoin.Value, Native.Library, "setLineJoin:"u8), (int)arg_lineJoin);
         private static class Cache_MiterLimit { internal static nint Value; }
         public double MiterLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MiterLimit.Value, Native.Library, "miterLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MiterLimit.Value, Native.Library, "miterLimit"u8));
         private static class Cache_SetMiterLimit { internal static nint Value; }
         public void SetMiterLimit(double arg_miterLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMiterLimit.Value, Native.Library, "setMiterLimit:"u8), arg_miterLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetMiterLimit.Value, Native.Library, "setMiterLimit:"u8), arg_miterLimit);
         private static class Cache_LineLength { internal static nint Value; }
         public double LineLength() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LineLength.Value, Native.Library, "lineLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LineLength.Value, Native.Library, "lineLength"u8));
         private static class Cache_FillTexture { internal static nint Value; }
         public SpriteKit.SKTexture FillTexture() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FillTexture.Value, Native.Library, "fillTexture"u8));
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FillTexture.Value, Native.Library, "fillTexture"u8)));
         private static class Cache_SetFillTexture { internal static nint Value; }
         public void SetFillTexture(SpriteKit.SKTexture arg_fillTexture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFillTexture.Value, Native.Library, "setFillTexture:"u8), arg_fillTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillTexture.Value, Native.Library, "setFillTexture:"u8), arg_fillTexture.Handle);
         private static class Cache_FillShader { internal static nint Value; }
         public SpriteKit.SKShader FillShader() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FillShader.Value, Native.Library, "fillShader"u8));
+            new SpriteKit.SKShader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FillShader.Value, Native.Library, "fillShader"u8)));
         private static class Cache_SetFillShader { internal static nint Value; }
         public void SetFillShader(SpriteKit.SKShader arg_fillShader) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFillShader.Value, Native.Library, "setFillShader:"u8), arg_fillShader);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillShader.Value, Native.Library, "setFillShader:"u8), arg_fillShader.Handle);
         private static class Cache_StrokeTexture { internal static nint Value; }
         public SpriteKit.SKTexture StrokeTexture() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StrokeTexture.Value, Native.Library, "strokeTexture"u8));
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StrokeTexture.Value, Native.Library, "strokeTexture"u8)));
         private static class Cache_SetStrokeTexture { internal static nint Value; }
         public void SetStrokeTexture(SpriteKit.SKTexture arg_strokeTexture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeTexture.Value, Native.Library, "setStrokeTexture:"u8), arg_strokeTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeTexture.Value, Native.Library, "setStrokeTexture:"u8), arg_strokeTexture.Handle);
         private static class Cache_StrokeShader { internal static nint Value; }
         public SpriteKit.SKShader StrokeShader() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StrokeShader.Value, Native.Library, "strokeShader"u8));
+            new SpriteKit.SKShader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StrokeShader.Value, Native.Library, "strokeShader"u8)));
         private static class Cache_SetStrokeShader { internal static nint Value; }
         public void SetStrokeShader(SpriteKit.SKShader arg_strokeShader) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeShader.Value, Native.Library, "setStrokeShader:"u8), arg_strokeShader);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeShader.Value, Native.Library, "setStrokeShader:"u8), arg_strokeShader.Handle);
         private static class Cache_AttributeValues { internal static nint Value; }
         public Foundation.NSDictionary AttributeValues() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8)));
         private static class Cache_SetAttributeValues { internal static nint Value; }
         public void SetAttributeValues(Foundation.NSDictionary arg_attributeValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues.Handle);
     }
     public readonly partial struct SKFieldNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2378,94 +2378,94 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_DragField { internal static nint Value; }
         public static SpriteKit.SKFieldNode DragField() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DragField.Value, Native.Library, "dragField"u8));
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DragField.Value, Native.Library, "dragField"u8)));
         private static class Cache_VortexField { internal static nint Value; }
         public static SpriteKit.SKFieldNode VortexField() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VortexField.Value, Native.Library, "vortexField"u8));
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VortexField.Value, Native.Library, "vortexField"u8)));
         private static class Cache_RadialGravityField { internal static nint Value; }
         public static SpriteKit.SKFieldNode RadialGravityField() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RadialGravityField.Value, Native.Library, "radialGravityField"u8));
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RadialGravityField.Value, Native.Library, "radialGravityField"u8)));
         private static class Cache_VelocityFieldWithTexture { internal static nint Value; }
         public static SpriteKit.SKFieldNode VelocityFieldWithTexture(SpriteKit.SKTexture arg_velocityTexture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VelocityFieldWithTexture.Value, Native.Library, "velocityFieldWithTexture:"u8), arg_velocityTexture);
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VelocityFieldWithTexture.Value, Native.Library, "velocityFieldWithTexture:"u8), arg_velocityTexture.Handle));
         private static class Cache_NoiseFieldWithSmoothnessAnimationSpeed { internal static nint Value; }
         public static SpriteKit.SKFieldNode NoiseFieldWithSmoothnessAnimationSpeed(double arg_smoothness, double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NoiseFieldWithSmoothnessAnimationSpeed.Value, Native.Library, "noiseFieldWithSmoothness:animationSpeed:"u8), arg_smoothness, arg_speed);
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NoiseFieldWithSmoothnessAnimationSpeed.Value, Native.Library, "noiseFieldWithSmoothness:animationSpeed:"u8), arg_smoothness, arg_speed));
         private static class Cache_TurbulenceFieldWithSmoothnessAnimationSpeed { internal static nint Value; }
         public static SpriteKit.SKFieldNode TurbulenceFieldWithSmoothnessAnimationSpeed(double arg_smoothness, double arg_speed) =>
-            ((delegate* unmanaged<nint, nint, double, double, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TurbulenceFieldWithSmoothnessAnimationSpeed.Value, Native.Library, "turbulenceFieldWithSmoothness:animationSpeed:"u8), arg_smoothness, arg_speed);
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TurbulenceFieldWithSmoothnessAnimationSpeed.Value, Native.Library, "turbulenceFieldWithSmoothness:animationSpeed:"u8), arg_smoothness, arg_speed));
         private static class Cache_SpringField { internal static nint Value; }
         public static SpriteKit.SKFieldNode SpringField() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpringField.Value, Native.Library, "springField"u8));
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpringField.Value, Native.Library, "springField"u8)));
         private static class Cache_ElectricField { internal static nint Value; }
         public static SpriteKit.SKFieldNode ElectricField() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ElectricField.Value, Native.Library, "electricField"u8));
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ElectricField.Value, Native.Library, "electricField"u8)));
         private static class Cache_MagneticField { internal static nint Value; }
         public static SpriteKit.SKFieldNode MagneticField() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MagneticField.Value, Native.Library, "magneticField"u8));
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MagneticField.Value, Native.Library, "magneticField"u8)));
         private static class Cache_CustomFieldWithEvaluationBlock { internal static nint Value; }
         public static SpriteKit.SKFieldNode CustomFieldWithEvaluationBlock(nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, nint, SpriteKit.SKFieldNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomFieldWithEvaluationBlock.Value, Native.Library, "customFieldWithEvaluationBlock:"u8), arg_block);
+            new SpriteKit.SKFieldNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomFieldWithEvaluationBlock.Value, Native.Library, "customFieldWithEvaluationBlock:"u8), arg_block));
         private static class Cache_Region { internal static nint Value; }
         public SpriteKit.SKRegion Region() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Region.Value, Native.Library, "region"u8));
+            new SpriteKit.SKRegion(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Region.Value, Native.Library, "region"u8)));
         private static class Cache_SetRegion { internal static nint Value; }
         public void SetRegion(SpriteKit.SKRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRegion.Value, Native.Library, "setRegion:"u8), arg_region);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRegion.Value, Native.Library, "setRegion:"u8), arg_region.Handle);
         private static class Cache_Strength { internal static nint Value; }
         public float Strength() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Strength.Value, Native.Library, "strength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Strength.Value, Native.Library, "strength"u8));
         private static class Cache_SetStrength { internal static nint Value; }
         public void SetStrength(float arg_strength) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStrength.Value, Native.Library, "setStrength:"u8), arg_strength);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrength.Value, Native.Library, "setStrength:"u8), arg_strength);
         private static class Cache_Falloff { internal static nint Value; }
         public float Falloff() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Falloff.Value, Native.Library, "falloff"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Falloff.Value, Native.Library, "falloff"u8));
         private static class Cache_SetFalloff { internal static nint Value; }
         public void SetFalloff(float arg_falloff) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFalloff.Value, Native.Library, "setFalloff:"u8), arg_falloff);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFalloff.Value, Native.Library, "setFalloff:"u8), arg_falloff);
         private static class Cache_MinimumRadius { internal static nint Value; }
         public float MinimumRadius() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumRadius.Value, Native.Library, "minimumRadius"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MinimumRadius.Value, Native.Library, "minimumRadius"u8));
         private static class Cache_SetMinimumRadius { internal static nint Value; }
         public void SetMinimumRadius(float arg_minimumRadius) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumRadius.Value, Native.Library, "setMinimumRadius:"u8), arg_minimumRadius);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumRadius.Value, Native.Library, "setMinimumRadius:"u8), arg_minimumRadius);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_IsExclusive { internal static nint Value; }
         public bool IsExclusive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsExclusive.Value, Native.Library, "isExclusive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsExclusive.Value, Native.Library, "isExclusive"u8));
         private static class Cache_SetExclusive { internal static nint Value; }
         public void SetExclusive(bool arg_exclusive) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExclusive.Value, Native.Library, "setExclusive:"u8), arg_exclusive);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetExclusive.Value, Native.Library, "setExclusive:"u8), arg_exclusive);
         private static class Cache_CategoryBitMask { internal static nint Value; }
         public uint CategoryBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryBitMask.Value, Native.Library, "categoryBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_CategoryBitMask.Value, Native.Library, "categoryBitMask"u8));
         private static class Cache_SetCategoryBitMask { internal static nint Value; }
         public void SetCategoryBitMask(uint arg_categoryBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryBitMask.Value, Native.Library, "setCategoryBitMask:"u8), arg_categoryBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryBitMask.Value, Native.Library, "setCategoryBitMask:"u8), arg_categoryBitMask);
         private static class Cache_Smoothness { internal static nint Value; }
         public float Smoothness() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Smoothness.Value, Native.Library, "smoothness"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Smoothness.Value, Native.Library, "smoothness"u8));
         private static class Cache_SetSmoothness { internal static nint Value; }
         public void SetSmoothness(float arg_smoothness) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSmoothness.Value, Native.Library, "setSmoothness:"u8), arg_smoothness);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetSmoothness.Value, Native.Library, "setSmoothness:"u8), arg_smoothness);
         private static class Cache_AnimationSpeed { internal static nint Value; }
         public float AnimationSpeed() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnimationSpeed.Value, Native.Library, "animationSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_AnimationSpeed.Value, Native.Library, "animationSpeed"u8));
         private static class Cache_SetAnimationSpeed { internal static nint Value; }
         public void SetAnimationSpeed(float arg_animationSpeed) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAnimationSpeed.Value, Native.Library, "setAnimationSpeed:"u8), arg_animationSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnimationSpeed.Value, Native.Library, "setAnimationSpeed:"u8), arg_animationSpeed);
         private static class Cache_Texture { internal static nint Value; }
         public SpriteKit.SKTexture Texture() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Texture.Value, Native.Library, "texture"u8));
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Texture.Value, Native.Library, "texture"u8)));
         private static class Cache_SetTexture { internal static nint Value; }
         public void SetTexture(SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTexture.Value, Native.Library, "setTexture:"u8), arg_texture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTexture.Value, Native.Library, "setTexture:"u8), arg_texture.Handle);
     }
     public readonly partial struct SKRegion(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2478,34 +2478,34 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InfiniteRegion { internal static nint Value; }
         public static SKRegion InfiniteRegion() =>
-            ((delegate* unmanaged<nint, nint, SKRegion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InfiniteRegion.Value, Native.Library, "infiniteRegion"u8));
+            new SKRegion(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InfiniteRegion.Value, Native.Library, "infiniteRegion"u8)));
         private static class Cache_InitWithRadius { internal static nint Value; }
         public SKRegion InitWithRadius(float arg_radius) =>
-            ((delegate* unmanaged<nint, nint, float, SKRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRadius.Value, Native.Library, "initWithRadius:"u8), arg_radius);
+            new SKRegion(PommeFrameworksDispatch.msg_nint_nint_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRadius.Value, Native.Library, "initWithRadius:"u8), arg_radius));
         private static class Cache_InitWithSize { internal static nint Value; }
         public SKRegion InitWithSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SKRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSize.Value, Native.Library, "initWithSize:"u8), arg_size);
+            new SKRegion(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSize.Value, Native.Library, "initWithSize:"u8), arg_size));
         private static class Cache_InitWithPath { internal static nint Value; }
         public SKRegion InitWithPath(void* arg_path) =>
-            ((delegate* unmanaged<nint, nint, void*, SKRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPath.Value, Native.Library, "initWithPath:"u8), arg_path);
+            new SKRegion(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPath.Value, Native.Library, "initWithPath:"u8), arg_path));
         private static class Cache_InverseRegion { internal static nint Value; }
         public SKRegion InverseRegion() =>
-            ((delegate* unmanaged<nint, nint, SKRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InverseRegion.Value, Native.Library, "inverseRegion"u8));
+            new SKRegion(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InverseRegion.Value, Native.Library, "inverseRegion"u8)));
         private static class Cache_RegionByUnionWithRegion { internal static nint Value; }
         public SKRegion RegionByUnionWithRegion(SpriteKit.SKRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRegion, SKRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegionByUnionWithRegion.Value, Native.Library, "regionByUnionWithRegion:"u8), arg_region);
+            new SKRegion(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegionByUnionWithRegion.Value, Native.Library, "regionByUnionWithRegion:"u8), arg_region.Handle));
         private static class Cache_RegionByDifferenceFromRegion { internal static nint Value; }
         public SKRegion RegionByDifferenceFromRegion(SpriteKit.SKRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRegion, SKRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegionByDifferenceFromRegion.Value, Native.Library, "regionByDifferenceFromRegion:"u8), arg_region);
+            new SKRegion(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegionByDifferenceFromRegion.Value, Native.Library, "regionByDifferenceFromRegion:"u8), arg_region.Handle));
         private static class Cache_RegionByIntersectionWithRegion { internal static nint Value; }
         public SKRegion RegionByIntersectionWithRegion(SpriteKit.SKRegion arg_region) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKRegion, SKRegion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegionByIntersectionWithRegion.Value, Native.Library, "regionByIntersectionWithRegion:"u8), arg_region);
+            new SKRegion(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegionByIntersectionWithRegion.Value, Native.Library, "regionByIntersectionWithRegion:"u8), arg_region.Handle));
         private static class Cache_ContainsPoint { internal static nint Value; }
         public bool ContainsPoint(CoreFoundation.CGPoint arg_point) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsPoint.Value, Native.Library, "containsPoint:"u8), arg_point);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsPoint.Value, Native.Library, "containsPoint:"u8), arg_point);
         private static class Cache_Path { internal static nint Value; }
         public void* Path() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
     }
     public readonly partial struct SKLabelNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2516,94 +2516,94 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_LabelNodeWithText { internal static nint Value; }
         public static SKLabelNode LabelNodeWithText(Foundation.NSString arg_text) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKLabelNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LabelNodeWithText.Value, Native.Library, "labelNodeWithText:"u8), arg_text);
+            new SKLabelNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LabelNodeWithText.Value, Native.Library, "labelNodeWithText:"u8), arg_text.Handle));
         private static class Cache_LabelNodeWithAttributedText { internal static nint Value; }
         public static SKLabelNode LabelNodeWithAttributedText(Foundation.NSAttributedString arg_attributedText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, SKLabelNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LabelNodeWithAttributedText.Value, Native.Library, "labelNodeWithAttributedText:"u8), arg_attributedText);
+            new SKLabelNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LabelNodeWithAttributedText.Value, Native.Library, "labelNodeWithAttributedText:"u8), arg_attributedText.Handle));
         private static class Cache_LabelNodeWithFontNamed { internal static nint Value; }
         public static SKLabelNode LabelNodeWithFontNamed(Foundation.NSString arg_fontName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKLabelNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LabelNodeWithFontNamed.Value, Native.Library, "labelNodeWithFontNamed:"u8), arg_fontName);
+            new SKLabelNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LabelNodeWithFontNamed.Value, Native.Library, "labelNodeWithFontNamed:"u8), arg_fontName.Handle));
         private static class Cache_InitWithFontNamed { internal static nint Value; }
         public SKLabelNode InitWithFontNamed(Foundation.NSString arg_fontName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKLabelNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFontNamed.Value, Native.Library, "initWithFontNamed:"u8), arg_fontName);
+            new SKLabelNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFontNamed.Value, Native.Library, "initWithFontNamed:"u8), arg_fontName.Handle));
         private static class Cache_VerticalAlignmentMode { internal static nint Value; }
         public SpriteKit.SKLabelVerticalAlignmentMode VerticalAlignmentMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKLabelVerticalAlignmentMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerticalAlignmentMode.Value, Native.Library, "verticalAlignmentMode"u8));
+            (SpriteKit.SKLabelVerticalAlignmentMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_VerticalAlignmentMode.Value, Native.Library, "verticalAlignmentMode"u8));
         private static class Cache_SetVerticalAlignmentMode { internal static nint Value; }
         public void SetVerticalAlignmentMode(SpriteKit.SKLabelVerticalAlignmentMode arg_verticalAlignmentMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKLabelVerticalAlignmentMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVerticalAlignmentMode.Value, Native.Library, "setVerticalAlignmentMode:"u8), arg_verticalAlignmentMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetVerticalAlignmentMode.Value, Native.Library, "setVerticalAlignmentMode:"u8), (long)arg_verticalAlignmentMode);
         private static class Cache_HorizontalAlignmentMode { internal static nint Value; }
         public SpriteKit.SKLabelHorizontalAlignmentMode HorizontalAlignmentMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKLabelHorizontalAlignmentMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HorizontalAlignmentMode.Value, Native.Library, "horizontalAlignmentMode"u8));
+            (SpriteKit.SKLabelHorizontalAlignmentMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_HorizontalAlignmentMode.Value, Native.Library, "horizontalAlignmentMode"u8));
         private static class Cache_SetHorizontalAlignmentMode { internal static nint Value; }
         public void SetHorizontalAlignmentMode(SpriteKit.SKLabelHorizontalAlignmentMode arg_horizontalAlignmentMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKLabelHorizontalAlignmentMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHorizontalAlignmentMode.Value, Native.Library, "setHorizontalAlignmentMode:"u8), arg_horizontalAlignmentMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetHorizontalAlignmentMode.Value, Native.Library, "setHorizontalAlignmentMode:"u8), (long)arg_horizontalAlignmentMode);
         private static class Cache_NumberOfLines { internal static nint Value; }
         public nint NumberOfLines() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfLines.Value, Native.Library, "numberOfLines"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfLines.Value, Native.Library, "numberOfLines"u8));
         private static class Cache_SetNumberOfLines { internal static nint Value; }
         public void SetNumberOfLines(nint arg_numberOfLines) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfLines.Value, Native.Library, "setNumberOfLines:"u8), arg_numberOfLines);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfLines.Value, Native.Library, "setNumberOfLines:"u8), arg_numberOfLines);
         private static class Cache_LineBreakMode { internal static nint Value; }
         public AppKit.NSLineBreakMode LineBreakMode() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSLineBreakMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LineBreakMode.Value, Native.Library, "lineBreakMode"u8));
+            (AppKit.NSLineBreakMode)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_LineBreakMode.Value, Native.Library, "lineBreakMode"u8));
         private static class Cache_SetLineBreakMode { internal static nint Value; }
         public void SetLineBreakMode(AppKit.NSLineBreakMode arg_lineBreakMode) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSLineBreakMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLineBreakMode.Value, Native.Library, "setLineBreakMode:"u8), arg_lineBreakMode);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineBreakMode.Value, Native.Library, "setLineBreakMode:"u8), (ulong)arg_lineBreakMode);
         private static class Cache_PreferredMaxLayoutWidth { internal static nint Value; }
         public double PreferredMaxLayoutWidth() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredMaxLayoutWidth.Value, Native.Library, "preferredMaxLayoutWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PreferredMaxLayoutWidth.Value, Native.Library, "preferredMaxLayoutWidth"u8));
         private static class Cache_SetPreferredMaxLayoutWidth { internal static nint Value; }
         public void SetPreferredMaxLayoutWidth(double arg_preferredMaxLayoutWidth) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredMaxLayoutWidth.Value, Native.Library, "setPreferredMaxLayoutWidth:"u8), arg_preferredMaxLayoutWidth);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredMaxLayoutWidth.Value, Native.Library, "setPreferredMaxLayoutWidth:"u8), arg_preferredMaxLayoutWidth);
         private static class Cache_FontName { internal static nint Value; }
         public Foundation.NSString FontName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FontName.Value, Native.Library, "fontName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FontName.Value, Native.Library, "fontName"u8)));
         private static class Cache_SetFontName { internal static nint Value; }
         public void SetFontName(Foundation.NSString arg_fontName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFontName.Value, Native.Library, "setFontName:"u8), arg_fontName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFontName.Value, Native.Library, "setFontName:"u8), arg_fontName.Handle);
         private static class Cache_Text { internal static nint Value; }
         public Foundation.NSString Text() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Text.Value, Native.Library, "text"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Text.Value, Native.Library, "text"u8)));
         private static class Cache_SetText { internal static nint Value; }
         public void SetText(Foundation.NSString arg_text) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetText.Value, Native.Library, "setText:"u8), arg_text);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetText.Value, Native.Library, "setText:"u8), arg_text.Handle);
         private static class Cache_AttributedText { internal static nint Value; }
         public Foundation.NSAttributedString AttributedText() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributedText.Value, Native.Library, "attributedText"u8));
+            new Foundation.NSAttributedString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributedText.Value, Native.Library, "attributedText"u8)));
         private static class Cache_SetAttributedText { internal static nint Value; }
         public void SetAttributedText(Foundation.NSAttributedString arg_attributedText) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedText.Value, Native.Library, "setAttributedText:"u8), arg_attributedText);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributedText.Value, Native.Library, "setAttributedText:"u8), arg_attributedText.Handle);
         private static class Cache_FontSize { internal static nint Value; }
         public double FontSize() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FontSize.Value, Native.Library, "fontSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_FontSize.Value, Native.Library, "fontSize"u8));
         private static class Cache_SetFontSize { internal static nint Value; }
         public void SetFontSize(double arg_fontSize) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFontSize.Value, Native.Library, "setFontSize:"u8), arg_fontSize);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFontSize.Value, Native.Library, "setFontSize:"u8), arg_fontSize);
         private static class Cache_FontColor { internal static nint Value; }
         public AppKit.NSColor FontColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FontColor.Value, Native.Library, "fontColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FontColor.Value, Native.Library, "fontColor"u8)));
         private static class Cache_SetFontColor { internal static nint Value; }
         public void SetFontColor(AppKit.NSColor arg_fontColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFontColor.Value, Native.Library, "setFontColor:"u8), arg_fontColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFontColor.Value, Native.Library, "setFontColor:"u8), arg_fontColor.Handle);
         private static class Cache_ColorBlendFactor { internal static nint Value; }
         public double ColorBlendFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorBlendFactor.Value, Native.Library, "colorBlendFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ColorBlendFactor.Value, Native.Library, "colorBlendFactor"u8));
         private static class Cache_SetColorBlendFactor { internal static nint Value; }
         public void SetColorBlendFactor(double arg_colorBlendFactor) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorBlendFactor.Value, Native.Library, "setColorBlendFactor:"u8), arg_colorBlendFactor);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorBlendFactor.Value, Native.Library, "setColorBlendFactor:"u8), arg_colorBlendFactor);
         private static class Cache_Color { internal static nint Value; }
         public AppKit.NSColor Color() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8)));
         private static class Cache_SetColor { internal static nint Value; }
         public void SetColor(AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color.Handle);
         private static class Cache_BlendMode { internal static nint Value; }
         public SpriteKit.SKBlendMode BlendMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
+            (SpriteKit.SKBlendMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
         private static class Cache_SetBlendMode { internal static nint Value; }
         public void SetBlendMode(SpriteKit.SKBlendMode arg_blendMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), arg_blendMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), (long)arg_blendMode);
     }
     public readonly partial struct SKVideoNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2614,55 +2614,55 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_VideoNodeWithAVPlayer { internal static nint Value; }
         public static SpriteKit.SKVideoNode VideoNodeWithAVPlayer(AVFoundation.AVPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayer, SpriteKit.SKVideoNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithAVPlayer.Value, Native.Library, "videoNodeWithAVPlayer:"u8), arg_player);
+            new SpriteKit.SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithAVPlayer.Value, Native.Library, "videoNodeWithAVPlayer:"u8), arg_player.Handle));
         private static class Cache_VideoNodeWithVideoFileNamed { internal static nint Value; }
         public static SpriteKit.SKVideoNode VideoNodeWithVideoFileNamed(Foundation.NSString arg_videoFile) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKVideoNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithVideoFileNamed.Value, Native.Library, "videoNodeWithVideoFileNamed:"u8), arg_videoFile);
+            new SpriteKit.SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithVideoFileNamed.Value, Native.Library, "videoNodeWithVideoFileNamed:"u8), arg_videoFile.Handle));
         private static class Cache_VideoNodeWithFileNamed { internal static nint Value; }
         public static SpriteKit.SKVideoNode VideoNodeWithFileNamed(Foundation.NSString arg_videoFile) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKVideoNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithFileNamed.Value, Native.Library, "videoNodeWithFileNamed:"u8), arg_videoFile);
+            new SpriteKit.SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithFileNamed.Value, Native.Library, "videoNodeWithFileNamed:"u8), arg_videoFile.Handle));
         private static class Cache_VideoNodeWithVideoURL { internal static nint Value; }
         public static SpriteKit.SKVideoNode VideoNodeWithVideoURL(Foundation.NSURL arg_videoURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SpriteKit.SKVideoNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithVideoURL.Value, Native.Library, "videoNodeWithVideoURL:"u8), arg_videoURL);
+            new SpriteKit.SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithVideoURL.Value, Native.Library, "videoNodeWithVideoURL:"u8), arg_videoURL.Handle));
         private static class Cache_VideoNodeWithURL { internal static nint Value; }
         public static SpriteKit.SKVideoNode VideoNodeWithURL(Foundation.NSURL arg_videoURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SpriteKit.SKVideoNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithURL.Value, Native.Library, "videoNodeWithURL:"u8), arg_videoURL);
+            new SpriteKit.SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoNodeWithURL.Value, Native.Library, "videoNodeWithURL:"u8), arg_videoURL.Handle));
         private static class Cache_InitWithAVPlayer { internal static nint Value; }
         public SKVideoNode InitWithAVPlayer(AVFoundation.AVPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayer, SKVideoNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAVPlayer.Value, Native.Library, "initWithAVPlayer:"u8), arg_player);
+            new SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAVPlayer.Value, Native.Library, "initWithAVPlayer:"u8), arg_player.Handle));
         private static class Cache_InitWithVideoFileNamed { internal static nint Value; }
         public SKVideoNode InitWithVideoFileNamed(Foundation.NSString arg_videoFile) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKVideoNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVideoFileNamed.Value, Native.Library, "initWithVideoFileNamed:"u8), arg_videoFile);
+            new SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithVideoFileNamed.Value, Native.Library, "initWithVideoFileNamed:"u8), arg_videoFile.Handle));
         private static class Cache_InitWithFileNamed { internal static nint Value; }
         public SKVideoNode InitWithFileNamed(Foundation.NSString arg_videoFile) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKVideoNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileNamed.Value, Native.Library, "initWithFileNamed:"u8), arg_videoFile);
+            new SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileNamed.Value, Native.Library, "initWithFileNamed:"u8), arg_videoFile.Handle));
         private static class Cache_InitWithVideoURL { internal static nint Value; }
         public SKVideoNode InitWithVideoURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SKVideoNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVideoURL.Value, Native.Library, "initWithVideoURL:"u8), arg_url);
+            new SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithVideoURL.Value, Native.Library, "initWithVideoURL:"u8), arg_url.Handle));
         private static class Cache_InitWithURL { internal static nint Value; }
         public SKVideoNode InitWithURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SKVideoNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_url);
+            new SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_url.Handle));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SKVideoNode InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SKVideoNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new SKVideoNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_Play { internal static nint Value; }
         public void Play() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play"u8));
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Size { internal static nint Value; }
         public CoreFoundation.CGSize Size() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_SetSize { internal static nint Value; }
         public void SetSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSize.Value, Native.Library, "setSize:"u8), arg_size);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetSize.Value, Native.Library, "setSize:"u8), arg_size);
         private static class Cache_AnchorPoint { internal static nint Value; }
         public CoreFoundation.CGPoint AnchorPoint() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
         private static class Cache_SetAnchorPoint { internal static nint Value; }
         public void SetAnchorPoint(CoreFoundation.CGPoint arg_anchorPoint) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), arg_anchorPoint);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), arg_anchorPoint);
     }
     public readonly partial struct SKAudioNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2674,34 +2674,34 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithAVAudioNode { internal static nint Value; }
         public SKAudioNode InitWithAVAudioNode(AVFAudio.AVAudioNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, SKAudioNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAVAudioNode.Value, Native.Library, "initWithAVAudioNode:"u8), arg_node);
+            new SKAudioNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAVAudioNode.Value, Native.Library, "initWithAVAudioNode:"u8), arg_node.Handle));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SKAudioNode InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SKAudioNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new SKAudioNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_InitWithFileNamed { internal static nint Value; }
         public SKAudioNode InitWithFileNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKAudioNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileNamed.Value, Native.Library, "initWithFileNamed:"u8), arg_name);
+            new SKAudioNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileNamed.Value, Native.Library, "initWithFileNamed:"u8), arg_name.Handle));
         private static class Cache_InitWithURL { internal static nint Value; }
         public SKAudioNode InitWithURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SKAudioNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_url);
+            new SKAudioNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_url.Handle));
         private static class Cache_AvAudioNode { internal static nint Value; }
         public AVFAudio.AVAudioNode AvAudioNode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvAudioNode.Value, Native.Library, "avAudioNode"u8));
+            new AVFAudio.AVAudioNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AvAudioNode.Value, Native.Library, "avAudioNode"u8)));
         private static class Cache_SetAvAudioNode { internal static nint Value; }
         public void SetAvAudioNode(AVFAudio.AVAudioNode arg_avAudioNode) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAvAudioNode.Value, Native.Library, "setAvAudioNode:"u8), arg_avAudioNode);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAvAudioNode.Value, Native.Library, "setAvAudioNode:"u8), arg_avAudioNode.Handle);
         private static class Cache_AutoplayLooped { internal static nint Value; }
         public bool AutoplayLooped() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutoplayLooped.Value, Native.Library, "autoplayLooped"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AutoplayLooped.Value, Native.Library, "autoplayLooped"u8));
         private static class Cache_SetAutoplayLooped { internal static nint Value; }
         public void SetAutoplayLooped(bool arg_autoplayLooped) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoplayLooped.Value, Native.Library, "setAutoplayLooped:"u8), arg_autoplayLooped);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoplayLooped.Value, Native.Library, "setAutoplayLooped:"u8), arg_autoplayLooped);
         private static class Cache_IsPositional { internal static nint Value; }
         public bool IsPositional() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPositional.Value, Native.Library, "isPositional"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPositional.Value, Native.Library, "isPositional"u8));
         private static class Cache_SetPositional { internal static nint Value; }
         public void SetPositional(bool arg_positional) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPositional.Value, Native.Library, "setPositional:"u8), arg_positional);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPositional.Value, Native.Library, "setPositional:"u8), arg_positional);
     }
     public readonly partial struct SKCropNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2712,10 +2712,10 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_MaskNode { internal static nint Value; }
         public SpriteKit.SKNode MaskNode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaskNode.Value, Native.Library, "maskNode"u8));
+            new SpriteKit.SKNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaskNode.Value, Native.Library, "maskNode"u8)));
         private static class Cache_SetMaskNode { internal static nint Value; }
         public void SetMaskNode(SpriteKit.SKNode arg_maskNode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaskNode.Value, Native.Library, "setMaskNode:"u8), arg_maskNode);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaskNode.Value, Native.Library, "setMaskNode:"u8), arg_maskNode.Handle);
     }
     public readonly partial struct SKLightNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2726,40 +2726,40 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_LightColor { internal static nint Value; }
         public AppKit.NSColor LightColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LightColor.Value, Native.Library, "lightColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LightColor.Value, Native.Library, "lightColor"u8)));
         private static class Cache_SetLightColor { internal static nint Value; }
         public void SetLightColor(AppKit.NSColor arg_lightColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLightColor.Value, Native.Library, "setLightColor:"u8), arg_lightColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLightColor.Value, Native.Library, "setLightColor:"u8), arg_lightColor.Handle);
         private static class Cache_AmbientColor { internal static nint Value; }
         public AppKit.NSColor AmbientColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AmbientColor.Value, Native.Library, "ambientColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AmbientColor.Value, Native.Library, "ambientColor"u8)));
         private static class Cache_SetAmbientColor { internal static nint Value; }
         public void SetAmbientColor(AppKit.NSColor arg_ambientColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAmbientColor.Value, Native.Library, "setAmbientColor:"u8), arg_ambientColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAmbientColor.Value, Native.Library, "setAmbientColor:"u8), arg_ambientColor.Handle);
         private static class Cache_ShadowColor { internal static nint Value; }
         public AppKit.NSColor ShadowColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShadowColor.Value, Native.Library, "shadowColor"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ShadowColor.Value, Native.Library, "shadowColor"u8)));
         private static class Cache_SetShadowColor { internal static nint Value; }
         public void SetShadowColor(AppKit.NSColor arg_shadowColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShadowColor.Value, Native.Library, "setShadowColor:"u8), arg_shadowColor);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowColor.Value, Native.Library, "setShadowColor:"u8), arg_shadowColor.Handle);
         private static class Cache_Falloff { internal static nint Value; }
         public double Falloff() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Falloff.Value, Native.Library, "falloff"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Falloff.Value, Native.Library, "falloff"u8));
         private static class Cache_SetFalloff { internal static nint Value; }
         public void SetFalloff(double arg_falloff) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFalloff.Value, Native.Library, "setFalloff:"u8), arg_falloff);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFalloff.Value, Native.Library, "setFalloff:"u8), arg_falloff);
         private static class Cache_CategoryBitMask { internal static nint Value; }
         public uint CategoryBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryBitMask.Value, Native.Library, "categoryBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_CategoryBitMask.Value, Native.Library, "categoryBitMask"u8));
         private static class Cache_SetCategoryBitMask { internal static nint Value; }
         public void SetCategoryBitMask(uint arg_categoryBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryBitMask.Value, Native.Library, "setCategoryBitMask:"u8), arg_categoryBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryBitMask.Value, Native.Library, "setCategoryBitMask:"u8), arg_categoryBitMask);
     }
     public readonly partial struct SKReferenceNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2770,25 +2770,25 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
         public SKReferenceNode InitWithURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SKReferenceNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_url);
+            new SKReferenceNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_url.Handle));
         private static class Cache_InitWithFileNamed { internal static nint Value; }
         public SKReferenceNode InitWithFileNamed(Foundation.NSString arg_fileName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKReferenceNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileNamed.Value, Native.Library, "initWithFileNamed:"u8), arg_fileName);
+            new SKReferenceNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileNamed.Value, Native.Library, "initWithFileNamed:"u8), arg_fileName.Handle));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SKReferenceNode InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SKReferenceNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new SKReferenceNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_ReferenceNodeWithFileNamed { internal static nint Value; }
         public static SKReferenceNode ReferenceNodeWithFileNamed(Foundation.NSString arg_fileName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKReferenceNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReferenceNodeWithFileNamed.Value, Native.Library, "referenceNodeWithFileNamed:"u8), arg_fileName);
+            new SKReferenceNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReferenceNodeWithFileNamed.Value, Native.Library, "referenceNodeWithFileNamed:"u8), arg_fileName.Handle));
         private static class Cache_ReferenceNodeWithURL { internal static nint Value; }
         public static SKReferenceNode ReferenceNodeWithURL(Foundation.NSURL arg_referenceURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SKReferenceNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReferenceNodeWithURL.Value, Native.Library, "referenceNodeWithURL:"u8), arg_referenceURL);
+            new SKReferenceNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReferenceNodeWithURL.Value, Native.Library, "referenceNodeWithURL:"u8), arg_referenceURL.Handle));
         private static class Cache_DidLoadReferenceNode { internal static nint Value; }
         public void DidLoadReferenceNode(SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidLoadReferenceNode.Value, Native.Library, "didLoadReferenceNode:"u8), arg_node);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidLoadReferenceNode.Value, Native.Library, "didLoadReferenceNode:"u8), arg_node.Handle);
         private static class Cache_ResolveReferenceNode { internal static nint Value; }
         public void ResolveReferenceNode() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveReferenceNode.Value, Native.Library, "resolveReferenceNode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResolveReferenceNode.Value, Native.Library, "resolveReferenceNode"u8));
     }
     public readonly partial struct SK3DNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2799,58 +2799,58 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_InitWithViewportSize { internal static nint Value; }
         public SK3DNode InitWithViewportSize(CoreFoundation.CGSize arg_viewportSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SK3DNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithViewportSize.Value, Native.Library, "initWithViewportSize:"u8), arg_viewportSize);
+            new SK3DNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithViewportSize.Value, Native.Library, "initWithViewportSize:"u8), arg_viewportSize));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SK3DNode InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SK3DNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
+            new SK3DNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder.Handle));
         private static class Cache_NodeWithViewportSize { internal static nint Value; }
         public static SK3DNode NodeWithViewportSize(CoreFoundation.CGSize arg_viewportSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SK3DNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NodeWithViewportSize.Value, Native.Library, "nodeWithViewportSize:"u8), arg_viewportSize);
+            new SK3DNode(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NodeWithViewportSize.Value, Native.Library, "nodeWithViewportSize:"u8), arg_viewportSize));
         private static class Cache_HitTestOptions { internal static nint Value; }
         public Foundation.NSArray HitTestOptions(CoreFoundation.CGPoint arg_point, Foundation.NSDictionary arg_options) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, Foundation.NSDictionary, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HitTestOptions.Value, Native.Library, "hitTest:options:"u8), arg_point, arg_options);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HitTestOptions.Value, Native.Library, "hitTest:options:"u8), arg_point, arg_options.Handle));
         private static class Cache_ViewportSize { internal static nint Value; }
         public CoreFoundation.CGSize ViewportSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ViewportSize.Value, Native.Library, "viewportSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_ViewportSize.Value, Native.Library, "viewportSize"u8));
         private static class Cache_SetViewportSize { internal static nint Value; }
         public void SetViewportSize(CoreFoundation.CGSize arg_viewportSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetViewportSize.Value, Native.Library, "setViewportSize:"u8), arg_viewportSize);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetViewportSize.Value, Native.Library, "setViewportSize:"u8), arg_viewportSize);
         private static class Cache_ScnScene { internal static nint Value; }
         public SceneKit.SCNScene ScnScene() =>
-            ((delegate* unmanaged<nint, nint, SceneKit.SCNScene>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScnScene.Value, Native.Library, "scnScene"u8));
+            new SceneKit.SCNScene(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScnScene.Value, Native.Library, "scnScene"u8)));
         private static class Cache_SetScnScene { internal static nint Value; }
         public void SetScnScene(SceneKit.SCNScene arg_scnScene) =>
-            ((delegate* unmanaged<nint, nint, SceneKit.SCNScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScnScene.Value, Native.Library, "setScnScene:"u8), arg_scnScene);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScnScene.Value, Native.Library, "setScnScene:"u8), arg_scnScene.Handle);
         private static class Cache_SceneTime { internal static nint Value; }
         public double SceneTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SceneTime.Value, Native.Library, "sceneTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SceneTime.Value, Native.Library, "sceneTime"u8));
         private static class Cache_SetSceneTime { internal static nint Value; }
         public void SetSceneTime(double arg_sceneTime) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSceneTime.Value, Native.Library, "setSceneTime:"u8), arg_sceneTime);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSceneTime.Value, Native.Library, "setSceneTime:"u8), arg_sceneTime);
         private static class Cache_IsPlaying { internal static nint Value; }
         public bool IsPlaying() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
         private static class Cache_SetPlaying { internal static nint Value; }
         public void SetPlaying(bool arg_playing) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlaying.Value, Native.Library, "setPlaying:"u8), arg_playing);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlaying.Value, Native.Library, "setPlaying:"u8), arg_playing);
         private static class Cache_Loops { internal static nint Value; }
         public bool Loops() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Loops.Value, Native.Library, "loops"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Loops.Value, Native.Library, "loops"u8));
         private static class Cache_SetLoops { internal static nint Value; }
         public void SetLoops(bool arg_loops) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLoops.Value, Native.Library, "setLoops:"u8), arg_loops);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetLoops.Value, Native.Library, "setLoops:"u8), arg_loops);
         private static class Cache_PointOfView { internal static nint Value; }
         public SceneKit.SCNNode PointOfView() =>
-            ((delegate* unmanaged<nint, nint, SceneKit.SCNNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PointOfView.Value, Native.Library, "pointOfView"u8));
+            new SceneKit.SCNNode(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PointOfView.Value, Native.Library, "pointOfView"u8)));
         private static class Cache_SetPointOfView { internal static nint Value; }
         public void SetPointOfView(SceneKit.SCNNode arg_pointOfView) =>
-            ((delegate* unmanaged<nint, nint, SceneKit.SCNNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPointOfView.Value, Native.Library, "setPointOfView:"u8), arg_pointOfView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPointOfView.Value, Native.Library, "setPointOfView:"u8), arg_pointOfView.Handle);
         private static class Cache_AutoenablesDefaultLighting { internal static nint Value; }
         public bool AutoenablesDefaultLighting() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutoenablesDefaultLighting.Value, Native.Library, "autoenablesDefaultLighting"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AutoenablesDefaultLighting.Value, Native.Library, "autoenablesDefaultLighting"u8));
         private static class Cache_SetAutoenablesDefaultLighting { internal static nint Value; }
         public void SetAutoenablesDefaultLighting(bool arg_autoenablesDefaultLighting) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoenablesDefaultLighting.Value, Native.Library, "setAutoenablesDefaultLighting:"u8), arg_autoenablesDefaultLighting);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoenablesDefaultLighting.Value, Native.Library, "setAutoenablesDefaultLighting:"u8), arg_autoenablesDefaultLighting);
     }
     public readonly partial struct SKTransformNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2861,16 +2861,16 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_XRotation { internal static nint Value; }
         public double XRotation() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XRotation.Value, Native.Library, "xRotation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_XRotation.Value, Native.Library, "xRotation"u8));
         private static class Cache_SetXRotation { internal static nint Value; }
         public void SetXRotation(double arg_xRotation) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetXRotation.Value, Native.Library, "setXRotation:"u8), arg_xRotation);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetXRotation.Value, Native.Library, "setXRotation:"u8), arg_xRotation);
         private static class Cache_YRotation { internal static nint Value; }
         public double YRotation() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_YRotation.Value, Native.Library, "yRotation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_YRotation.Value, Native.Library, "yRotation"u8));
         private static class Cache_SetYRotation { internal static nint Value; }
         public void SetYRotation(double arg_yRotation) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetYRotation.Value, Native.Library, "setYRotation:"u8), arg_yRotation);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetYRotation.Value, Native.Library, "setYRotation:"u8), arg_yRotation);
     }
     public readonly partial struct SKRenderer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2881,64 +2881,64 @@ public static unsafe partial class SpriteKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RendererWithDevice { internal static nint Value; }
         public static SpriteKit.SKRenderer RendererWithDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, SpriteKit.SKRenderer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RendererWithDevice.Value, Native.Library, "rendererWithDevice:"u8), arg_device);
+            new SpriteKit.SKRenderer(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RendererWithDevice.Value, Native.Library, "rendererWithDevice:"u8), arg_device.Handle));
         private static class Cache_RenderWithViewportCommandBufferRenderPassDescriptor { internal static nint Value; }
         public void RenderWithViewportCommandBufferRenderPassDescriptor(CoreFoundation.CGRect arg_viewport, Metal.MTLCommandBufferProtocol arg_commandBuffer, Metal.MTLRenderPassDescriptor arg_renderPassDescriptor) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, Metal.MTLCommandBufferProtocol, Metal.MTLRenderPassDescriptor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderWithViewportCommandBufferRenderPassDescriptor.Value, Native.Library, "renderWithViewport:commandBuffer:renderPassDescriptor:"u8), arg_viewport, arg_commandBuffer, arg_renderPassDescriptor);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RenderWithViewportCommandBufferRenderPassDescriptor.Value, Native.Library, "renderWithViewport:commandBuffer:renderPassDescriptor:"u8), arg_viewport, arg_commandBuffer.Handle, arg_renderPassDescriptor.Handle);
         private static class Cache_RenderWithViewportRenderCommandEncoderRenderPassDescriptorCommandQueue { internal static nint Value; }
         public void RenderWithViewportRenderCommandEncoderRenderPassDescriptorCommandQueue(CoreFoundation.CGRect arg_viewport, Metal.MTLRenderCommandEncoderProtocol arg_renderCommandEncoder, Metal.MTLRenderPassDescriptor arg_renderPassDescriptor, Metal.MTLCommandQueueProtocol arg_commandQueue) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, Metal.MTLRenderCommandEncoderProtocol, Metal.MTLRenderPassDescriptor, Metal.MTLCommandQueueProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderWithViewportRenderCommandEncoderRenderPassDescriptorCommandQueue.Value, Native.Library, "renderWithViewport:renderCommandEncoder:renderPassDescriptor:commandQueue:"u8), arg_viewport, arg_renderCommandEncoder, arg_renderPassDescriptor, arg_commandQueue);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RenderWithViewportRenderCommandEncoderRenderPassDescriptorCommandQueue.Value, Native.Library, "renderWithViewport:renderCommandEncoder:renderPassDescriptor:commandQueue:"u8), arg_viewport, arg_renderCommandEncoder.Handle, arg_renderPassDescriptor.Handle, arg_commandQueue.Handle);
         private static class Cache_UpdateAtTime { internal static nint Value; }
         public void UpdateAtTime(double arg_currentTime) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateAtTime.Value, Native.Library, "updateAtTime:"u8), arg_currentTime);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateAtTime.Value, Native.Library, "updateAtTime:"u8), arg_currentTime);
         private static class Cache_Scene { internal static nint Value; }
         public SpriteKit.SKScene Scene() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scene.Value, Native.Library, "scene"u8));
+            new SpriteKit.SKScene(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Scene.Value, Native.Library, "scene"u8)));
         private static class Cache_SetScene { internal static nint Value; }
         public void SetScene(SpriteKit.SKScene arg_scene) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScene.Value, Native.Library, "setScene:"u8), arg_scene);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScene.Value, Native.Library, "setScene:"u8), arg_scene.Handle);
         private static class Cache_IgnoresSiblingOrder { internal static nint Value; }
         public bool IgnoresSiblingOrder() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IgnoresSiblingOrder.Value, Native.Library, "ignoresSiblingOrder"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IgnoresSiblingOrder.Value, Native.Library, "ignoresSiblingOrder"u8));
         private static class Cache_SetIgnoresSiblingOrder { internal static nint Value; }
         public void SetIgnoresSiblingOrder(bool arg_ignoresSiblingOrder) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIgnoresSiblingOrder.Value, Native.Library, "setIgnoresSiblingOrder:"u8), arg_ignoresSiblingOrder);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIgnoresSiblingOrder.Value, Native.Library, "setIgnoresSiblingOrder:"u8), arg_ignoresSiblingOrder);
         private static class Cache_ShouldCullNonVisibleNodes { internal static nint Value; }
         public bool ShouldCullNonVisibleNodes() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldCullNonVisibleNodes.Value, Native.Library, "shouldCullNonVisibleNodes"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldCullNonVisibleNodes.Value, Native.Library, "shouldCullNonVisibleNodes"u8));
         private static class Cache_SetShouldCullNonVisibleNodes { internal static nint Value; }
         public void SetShouldCullNonVisibleNodes(bool arg_shouldCullNonVisibleNodes) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldCullNonVisibleNodes.Value, Native.Library, "setShouldCullNonVisibleNodes:"u8), arg_shouldCullNonVisibleNodes);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldCullNonVisibleNodes.Value, Native.Library, "setShouldCullNonVisibleNodes:"u8), arg_shouldCullNonVisibleNodes);
         private static class Cache_ShowsDrawCount { internal static nint Value; }
         public bool ShowsDrawCount() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsDrawCount.Value, Native.Library, "showsDrawCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsDrawCount.Value, Native.Library, "showsDrawCount"u8));
         private static class Cache_SetShowsDrawCount { internal static nint Value; }
         public void SetShowsDrawCount(bool arg_showsDrawCount) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsDrawCount.Value, Native.Library, "setShowsDrawCount:"u8), arg_showsDrawCount);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsDrawCount.Value, Native.Library, "setShowsDrawCount:"u8), arg_showsDrawCount);
         private static class Cache_ShowsNodeCount { internal static nint Value; }
         public bool ShowsNodeCount() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsNodeCount.Value, Native.Library, "showsNodeCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsNodeCount.Value, Native.Library, "showsNodeCount"u8));
         private static class Cache_SetShowsNodeCount { internal static nint Value; }
         public void SetShowsNodeCount(bool arg_showsNodeCount) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsNodeCount.Value, Native.Library, "setShowsNodeCount:"u8), arg_showsNodeCount);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsNodeCount.Value, Native.Library, "setShowsNodeCount:"u8), arg_showsNodeCount);
         private static class Cache_ShowsQuadCount { internal static nint Value; }
         public bool ShowsQuadCount() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsQuadCount.Value, Native.Library, "showsQuadCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsQuadCount.Value, Native.Library, "showsQuadCount"u8));
         private static class Cache_SetShowsQuadCount { internal static nint Value; }
         public void SetShowsQuadCount(bool arg_showsQuadCount) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsQuadCount.Value, Native.Library, "setShowsQuadCount:"u8), arg_showsQuadCount);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsQuadCount.Value, Native.Library, "setShowsQuadCount:"u8), arg_showsQuadCount);
         private static class Cache_ShowsPhysics { internal static nint Value; }
         public bool ShowsPhysics() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsPhysics.Value, Native.Library, "showsPhysics"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsPhysics.Value, Native.Library, "showsPhysics"u8));
         private static class Cache_SetShowsPhysics { internal static nint Value; }
         public void SetShowsPhysics(bool arg_showsPhysics) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsPhysics.Value, Native.Library, "setShowsPhysics:"u8), arg_showsPhysics);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsPhysics.Value, Native.Library, "setShowsPhysics:"u8), arg_showsPhysics);
         private static class Cache_ShowsFields { internal static nint Value; }
         public bool ShowsFields() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsFields.Value, Native.Library, "showsFields"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsFields.Value, Native.Library, "showsFields"u8));
         private static class Cache_SetShowsFields { internal static nint Value; }
         public void SetShowsFields(bool arg_showsFields) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsFields.Value, Native.Library, "setShowsFields:"u8), arg_showsFields);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsFields.Value, Native.Library, "setShowsFields:"u8), arg_showsFields);
     }
     public readonly partial struct SKTileDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2951,94 +2951,94 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TileDefinitionWithTexture { internal static nint Value; }
         public static SKTileDefinition TileDefinitionWithTexture(SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SKTileDefinition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTexture.Value, Native.Library, "tileDefinitionWithTexture:"u8), arg_texture);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTexture.Value, Native.Library, "tileDefinitionWithTexture:"u8), arg_texture.Handle));
         private static class Cache_TileDefinitionWithTextureSize { internal static nint Value; }
         public static SKTileDefinition TileDefinitionWithTextureSize(SpriteKit.SKTexture arg_texture, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, CoreFoundation.CGSize, SKTileDefinition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTextureSize.Value, Native.Library, "tileDefinitionWithTexture:size:"u8), arg_texture, arg_size);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTextureSize.Value, Native.Library, "tileDefinitionWithTexture:size:"u8), arg_texture.Handle, arg_size));
         private static class Cache_TileDefinitionWithTextureNormalTextureSize { internal static nint Value; }
         public static SKTileDefinition TileDefinitionWithTextureNormalTextureSize(SpriteKit.SKTexture arg_texture, SpriteKit.SKTexture arg_normalTexture, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SpriteKit.SKTexture, CoreFoundation.CGSize, SKTileDefinition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTextureNormalTextureSize.Value, Native.Library, "tileDefinitionWithTexture:normalTexture:size:"u8), arg_texture, arg_normalTexture, arg_size);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTextureNormalTextureSize.Value, Native.Library, "tileDefinitionWithTexture:normalTexture:size:"u8), arg_texture.Handle, arg_normalTexture.Handle, arg_size));
         private static class Cache_TileDefinitionWithTexturesSizeTimePerFrame { internal static nint Value; }
         public static SKTileDefinition TileDefinitionWithTexturesSizeTimePerFrame(Foundation.NSArray arg_textures, CoreFoundation.CGSize arg_size, double arg_timePerFrame) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, CoreFoundation.CGSize, double, SKTileDefinition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTexturesSizeTimePerFrame.Value, Native.Library, "tileDefinitionWithTextures:size:timePerFrame:"u8), arg_textures, arg_size, arg_timePerFrame);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTexturesSizeTimePerFrame.Value, Native.Library, "tileDefinitionWithTextures:size:timePerFrame:"u8), arg_textures.Handle, arg_size, arg_timePerFrame));
         private static class Cache_TileDefinitionWithTexturesNormalTexturesSizeTimePerFrame { internal static nint Value; }
         public static SKTileDefinition TileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(Foundation.NSArray arg_textures, Foundation.NSArray arg_normalTextures, CoreFoundation.CGSize arg_size, double arg_timePerFrame) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, CoreFoundation.CGSize, double, SKTileDefinition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTexturesNormalTexturesSizeTimePerFrame.Value, Native.Library, "tileDefinitionWithTextures:normalTextures:size:timePerFrame:"u8), arg_textures, arg_normalTextures, arg_size, arg_timePerFrame);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGSize_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionWithTexturesNormalTexturesSizeTimePerFrame.Value, Native.Library, "tileDefinitionWithTextures:normalTextures:size:timePerFrame:"u8), arg_textures.Handle, arg_normalTextures.Handle, arg_size, arg_timePerFrame));
         private static class Cache_InitWithTexture { internal static nint Value; }
         public SKTileDefinition InitWithTexture(SpriteKit.SKTexture arg_texture) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SKTileDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTexture.Value, Native.Library, "initWithTexture:"u8), arg_texture);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTexture.Value, Native.Library, "initWithTexture:"u8), arg_texture.Handle));
         private static class Cache_InitWithTextureSize { internal static nint Value; }
         public SKTileDefinition InitWithTextureSize(SpriteKit.SKTexture arg_texture, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, CoreFoundation.CGSize, SKTileDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextureSize.Value, Native.Library, "initWithTexture:size:"u8), arg_texture, arg_size);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextureSize.Value, Native.Library, "initWithTexture:size:"u8), arg_texture.Handle, arg_size));
         private static class Cache_InitWithTextureNormalTextureSize { internal static nint Value; }
         public SKTileDefinition InitWithTextureNormalTextureSize(SpriteKit.SKTexture arg_texture, SpriteKit.SKTexture arg_normalTexture, CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTexture, SpriteKit.SKTexture, CoreFoundation.CGSize, SKTileDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextureNormalTextureSize.Value, Native.Library, "initWithTexture:normalTexture:size:"u8), arg_texture, arg_normalTexture, arg_size);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextureNormalTextureSize.Value, Native.Library, "initWithTexture:normalTexture:size:"u8), arg_texture.Handle, arg_normalTexture.Handle, arg_size));
         private static class Cache_InitWithTexturesSizeTimePerFrame { internal static nint Value; }
         public SKTileDefinition InitWithTexturesSizeTimePerFrame(Foundation.NSArray arg_textures, CoreFoundation.CGSize arg_size, double arg_timePerFrame) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, CoreFoundation.CGSize, double, SKTileDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTexturesSizeTimePerFrame.Value, Native.Library, "initWithTextures:size:timePerFrame:"u8), arg_textures, arg_size, arg_timePerFrame);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTexturesSizeTimePerFrame.Value, Native.Library, "initWithTextures:size:timePerFrame:"u8), arg_textures.Handle, arg_size, arg_timePerFrame));
         private static class Cache_InitWithTexturesNormalTexturesSizeTimePerFrame { internal static nint Value; }
         public SKTileDefinition InitWithTexturesNormalTexturesSizeTimePerFrame(Foundation.NSArray arg_textures, Foundation.NSArray arg_normalTextures, CoreFoundation.CGSize arg_size, double arg_timePerFrame) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, CoreFoundation.CGSize, double, SKTileDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTexturesNormalTexturesSizeTimePerFrame.Value, Native.Library, "initWithTextures:normalTextures:size:timePerFrame:"u8), arg_textures, arg_normalTextures, arg_size, arg_timePerFrame);
+            new SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGSize_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTexturesNormalTexturesSizeTimePerFrame.Value, Native.Library, "initWithTextures:normalTextures:size:timePerFrame:"u8), arg_textures.Handle, arg_normalTextures.Handle, arg_size, arg_timePerFrame));
         private static class Cache_Textures { internal static nint Value; }
         public Foundation.NSArray Textures() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Textures.Value, Native.Library, "textures"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Textures.Value, Native.Library, "textures"u8)));
         private static class Cache_SetTextures { internal static nint Value; }
         public void SetTextures(Foundation.NSArray arg_textures) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTextures.Value, Native.Library, "setTextures:"u8), arg_textures);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTextures.Value, Native.Library, "setTextures:"u8), arg_textures.Handle);
         private static class Cache_NormalTextures { internal static nint Value; }
         public Foundation.NSArray NormalTextures() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NormalTextures.Value, Native.Library, "normalTextures"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NormalTextures.Value, Native.Library, "normalTextures"u8)));
         private static class Cache_SetNormalTextures { internal static nint Value; }
         public void SetNormalTextures(Foundation.NSArray arg_normalTextures) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNormalTextures.Value, Native.Library, "setNormalTextures:"u8), arg_normalTextures);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNormalTextures.Value, Native.Library, "setNormalTextures:"u8), arg_normalTextures.Handle);
         private static class Cache_UserData { internal static nint Value; }
         public Foundation.NSMutableDictionary UserData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserData.Value, Native.Library, "userData"u8));
+            new Foundation.NSMutableDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserData.Value, Native.Library, "userData"u8)));
         private static class Cache_SetUserData { internal static nint Value; }
         public void SetUserData(Foundation.NSMutableDictionary arg_userData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserData.Value, Native.Library, "setUserData:"u8), arg_userData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserData.Value, Native.Library, "setUserData:"u8), arg_userData.Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name.Handle);
         private static class Cache_Size { internal static nint Value; }
         public CoreFoundation.CGSize Size() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_SetSize { internal static nint Value; }
         public void SetSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSize.Value, Native.Library, "setSize:"u8), arg_size);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetSize.Value, Native.Library, "setSize:"u8), arg_size);
         private static class Cache_TimePerFrame { internal static nint Value; }
         public double TimePerFrame() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimePerFrame.Value, Native.Library, "timePerFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimePerFrame.Value, Native.Library, "timePerFrame"u8));
         private static class Cache_SetTimePerFrame { internal static nint Value; }
         public void SetTimePerFrame(double arg_timePerFrame) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimePerFrame.Value, Native.Library, "setTimePerFrame:"u8), arg_timePerFrame);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimePerFrame.Value, Native.Library, "setTimePerFrame:"u8), arg_timePerFrame);
         private static class Cache_PlacementWeight { internal static nint Value; }
         public nuint PlacementWeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlacementWeight.Value, Native.Library, "placementWeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_PlacementWeight.Value, Native.Library, "placementWeight"u8));
         private static class Cache_SetPlacementWeight { internal static nint Value; }
         public void SetPlacementWeight(nuint arg_placementWeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlacementWeight.Value, Native.Library, "setPlacementWeight:"u8), arg_placementWeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlacementWeight.Value, Native.Library, "setPlacementWeight:"u8), arg_placementWeight);
         private static class Cache_Rotation { internal static nint Value; }
         public SpriteKit.SKTileDefinitionRotation Rotation() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileDefinitionRotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rotation.Value, Native.Library, "rotation"u8));
+            (SpriteKit.SKTileDefinitionRotation)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Rotation.Value, Native.Library, "rotation"u8));
         private static class Cache_SetRotation { internal static nint Value; }
         public void SetRotation(SpriteKit.SKTileDefinitionRotation arg_rotation) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileDefinitionRotation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRotation.Value, Native.Library, "setRotation:"u8), arg_rotation);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetRotation.Value, Native.Library, "setRotation:"u8), (ulong)arg_rotation);
         private static class Cache_FlipVertically { internal static nint Value; }
         public bool FlipVertically() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FlipVertically.Value, Native.Library, "flipVertically"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FlipVertically.Value, Native.Library, "flipVertically"u8));
         private static class Cache_SetFlipVertically { internal static nint Value; }
         public void SetFlipVertically(bool arg_flipVertically) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFlipVertically.Value, Native.Library, "setFlipVertically:"u8), arg_flipVertically);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetFlipVertically.Value, Native.Library, "setFlipVertically:"u8), arg_flipVertically);
         private static class Cache_FlipHorizontally { internal static nint Value; }
         public bool FlipHorizontally() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FlipHorizontally.Value, Native.Library, "flipHorizontally"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FlipHorizontally.Value, Native.Library, "flipHorizontally"u8));
         private static class Cache_SetFlipHorizontally { internal static nint Value; }
         public void SetFlipHorizontally(bool arg_flipHorizontally) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFlipHorizontally.Value, Native.Library, "setFlipHorizontally:"u8), arg_flipHorizontally);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetFlipHorizontally.Value, Native.Library, "setFlipHorizontally:"u8), arg_flipHorizontally);
     }
     public readonly partial struct SKTileSet(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3051,52 +3051,52 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TileSetWithTileGroups { internal static nint Value; }
         public static SKTileSet TileSetWithTileGroups(Foundation.NSArray arg_tileGroups) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SKTileSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileSetWithTileGroups.Value, Native.Library, "tileSetWithTileGroups:"u8), arg_tileGroups);
+            new SKTileSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileSetWithTileGroups.Value, Native.Library, "tileSetWithTileGroups:"u8), arg_tileGroups.Handle));
         private static class Cache_TileSetWithTileGroupsTileSetType { internal static nint Value; }
         public static SKTileSet TileSetWithTileGroupsTileSetType(Foundation.NSArray arg_tileGroups, SpriteKit.SKTileSetType arg_tileSetType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SpriteKit.SKTileSetType, SKTileSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileSetWithTileGroupsTileSetType.Value, Native.Library, "tileSetWithTileGroups:tileSetType:"u8), arg_tileGroups, arg_tileSetType);
+            new SKTileSet(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileSetWithTileGroupsTileSetType.Value, Native.Library, "tileSetWithTileGroups:tileSetType:"u8), arg_tileGroups.Handle, (ulong)arg_tileSetType));
         private static class Cache_InitWithTileGroups { internal static nint Value; }
         public SKTileSet InitWithTileGroups(Foundation.NSArray arg_tileGroups) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SKTileSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileGroups.Value, Native.Library, "initWithTileGroups:"u8), arg_tileGroups);
+            new SKTileSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileGroups.Value, Native.Library, "initWithTileGroups:"u8), arg_tileGroups.Handle));
         private static class Cache_InitWithTileGroupsTileSetType { internal static nint Value; }
         public SKTileSet InitWithTileGroupsTileSetType(Foundation.NSArray arg_tileGroups, SpriteKit.SKTileSetType arg_tileSetType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SpriteKit.SKTileSetType, SKTileSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileGroupsTileSetType.Value, Native.Library, "initWithTileGroups:tileSetType:"u8), arg_tileGroups, arg_tileSetType);
+            new SKTileSet(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileGroupsTileSetType.Value, Native.Library, "initWithTileGroups:tileSetType:"u8), arg_tileGroups.Handle, (ulong)arg_tileSetType));
         private static class Cache_TileSetNamed { internal static nint Value; }
         public static SKTileSet TileSetNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKTileSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileSetNamed.Value, Native.Library, "tileSetNamed:"u8), arg_name);
+            new SKTileSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileSetNamed.Value, Native.Library, "tileSetNamed:"u8), arg_name.Handle));
         private static class Cache_TileSetFromURL { internal static nint Value; }
         public static SKTileSet TileSetFromURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SKTileSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileSetFromURL.Value, Native.Library, "tileSetFromURL:"u8), arg_url);
+            new SKTileSet(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileSetFromURL.Value, Native.Library, "tileSetFromURL:"u8), arg_url.Handle));
         private static class Cache_TileGroups { internal static nint Value; }
         public Foundation.NSArray TileGroups() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TileGroups.Value, Native.Library, "tileGroups"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TileGroups.Value, Native.Library, "tileGroups"u8)));
         private static class Cache_SetTileGroups { internal static nint Value; }
         public void SetTileGroups(Foundation.NSArray arg_tileGroups) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTileGroups.Value, Native.Library, "setTileGroups:"u8), arg_tileGroups);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileGroups.Value, Native.Library, "setTileGroups:"u8), arg_tileGroups.Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name.Handle);
         private static class Cache_Type { internal static nint Value; }
         public SpriteKit.SKTileSetType Type() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSetType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (SpriteKit.SKTileSetType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_SetType { internal static nint Value; }
         public void SetType(SpriteKit.SKTileSetType arg_type) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSetType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), arg_type);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), (ulong)arg_type);
         private static class Cache_DefaultTileGroup { internal static nint Value; }
         public SpriteKit.SKTileGroup DefaultTileGroup() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultTileGroup.Value, Native.Library, "defaultTileGroup"u8));
+            new SpriteKit.SKTileGroup(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DefaultTileGroup.Value, Native.Library, "defaultTileGroup"u8)));
         private static class Cache_SetDefaultTileGroup { internal static nint Value; }
         public void SetDefaultTileGroup(SpriteKit.SKTileGroup arg_defaultTileGroup) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileGroup, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultTileGroup.Value, Native.Library, "setDefaultTileGroup:"u8), arg_defaultTileGroup);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultTileGroup.Value, Native.Library, "setDefaultTileGroup:"u8), arg_defaultTileGroup.Handle);
         private static class Cache_DefaultTileSize { internal static nint Value; }
         public CoreFoundation.CGSize DefaultTileSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultTileSize.Value, Native.Library, "defaultTileSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_DefaultTileSize.Value, Native.Library, "defaultTileSize"u8));
         private static class Cache_SetDefaultTileSize { internal static nint Value; }
         public void SetDefaultTileSize(CoreFoundation.CGSize arg_defaultTileSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultTileSize.Value, Native.Library, "setDefaultTileSize:"u8), arg_defaultTileSize);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultTileSize.Value, Native.Library, "setDefaultTileSize:"u8), arg_defaultTileSize);
     }
     public readonly partial struct SKTileGroup(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3109,31 +3109,31 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TileGroupWithTileDefinition { internal static nint Value; }
         public static SKTileGroup TileGroupWithTileDefinition(SpriteKit.SKTileDefinition arg_tileDefinition) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileDefinition, SKTileGroup>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileGroupWithTileDefinition.Value, Native.Library, "tileGroupWithTileDefinition:"u8), arg_tileDefinition);
+            new SKTileGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileGroupWithTileDefinition.Value, Native.Library, "tileGroupWithTileDefinition:"u8), arg_tileDefinition.Handle));
         private static class Cache_TileGroupWithRules { internal static nint Value; }
         public static SKTileGroup TileGroupWithRules(Foundation.NSArray arg_rules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SKTileGroup>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileGroupWithRules.Value, Native.Library, "tileGroupWithRules:"u8), arg_rules);
+            new SKTileGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileGroupWithRules.Value, Native.Library, "tileGroupWithRules:"u8), arg_rules.Handle));
         private static class Cache_EmptyTileGroup { internal static nint Value; }
         public static SKTileGroup EmptyTileGroup() =>
-            ((delegate* unmanaged<nint, nint, SKTileGroup>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EmptyTileGroup.Value, Native.Library, "emptyTileGroup"u8));
+            new SKTileGroup(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EmptyTileGroup.Value, Native.Library, "emptyTileGroup"u8)));
         private static class Cache_InitWithTileDefinition { internal static nint Value; }
         public SKTileGroup InitWithTileDefinition(SpriteKit.SKTileDefinition arg_tileDefinition) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileDefinition, SKTileGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileDefinition.Value, Native.Library, "initWithTileDefinition:"u8), arg_tileDefinition);
+            new SKTileGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileDefinition.Value, Native.Library, "initWithTileDefinition:"u8), arg_tileDefinition.Handle));
         private static class Cache_InitWithRules { internal static nint Value; }
         public SKTileGroup InitWithRules(Foundation.NSArray arg_rules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, SKTileGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRules.Value, Native.Library, "initWithRules:"u8), arg_rules);
+            new SKTileGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRules.Value, Native.Library, "initWithRules:"u8), arg_rules.Handle));
         private static class Cache_Rules { internal static nint Value; }
         public Foundation.NSArray Rules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rules.Value, Native.Library, "rules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Rules.Value, Native.Library, "rules"u8)));
         private static class Cache_SetRules { internal static nint Value; }
         public void SetRules(Foundation.NSArray arg_rules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRules.Value, Native.Library, "setRules:"u8), arg_rules);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRules.Value, Native.Library, "setRules:"u8), arg_rules.Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name.Handle);
     }
     public readonly partial struct SKTileGroupRule(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3146,28 +3146,28 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TileGroupRuleWithAdjacencyTileDefinitions { internal static nint Value; }
         public static SKTileGroupRule TileGroupRuleWithAdjacencyTileDefinitions(SpriteKit.SKTileAdjacencyMask arg_adjacency, Foundation.NSArray arg_tileDefinitions) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileAdjacencyMask, Foundation.NSArray, SKTileGroupRule>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileGroupRuleWithAdjacencyTileDefinitions.Value, Native.Library, "tileGroupRuleWithAdjacency:tileDefinitions:"u8), arg_adjacency, arg_tileDefinitions);
+            new SKTileGroupRule(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileGroupRuleWithAdjacencyTileDefinitions.Value, Native.Library, "tileGroupRuleWithAdjacency:tileDefinitions:"u8), (ulong)arg_adjacency, arg_tileDefinitions.Handle));
         private static class Cache_InitWithAdjacencyTileDefinitions { internal static nint Value; }
         public SKTileGroupRule InitWithAdjacencyTileDefinitions(SpriteKit.SKTileAdjacencyMask arg_adjacency, Foundation.NSArray arg_tileDefinitions) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileAdjacencyMask, Foundation.NSArray, SKTileGroupRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAdjacencyTileDefinitions.Value, Native.Library, "initWithAdjacency:tileDefinitions:"u8), arg_adjacency, arg_tileDefinitions);
+            new SKTileGroupRule(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAdjacencyTileDefinitions.Value, Native.Library, "initWithAdjacency:tileDefinitions:"u8), (ulong)arg_adjacency, arg_tileDefinitions.Handle));
         private static class Cache_Adjacency { internal static nint Value; }
         public SpriteKit.SKTileAdjacencyMask Adjacency() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileAdjacencyMask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Adjacency.Value, Native.Library, "adjacency"u8));
+            (SpriteKit.SKTileAdjacencyMask)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Adjacency.Value, Native.Library, "adjacency"u8));
         private static class Cache_SetAdjacency { internal static nint Value; }
         public void SetAdjacency(SpriteKit.SKTileAdjacencyMask arg_adjacency) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileAdjacencyMask, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdjacency.Value, Native.Library, "setAdjacency:"u8), arg_adjacency);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdjacency.Value, Native.Library, "setAdjacency:"u8), (ulong)arg_adjacency);
         private static class Cache_TileDefinitions { internal static nint Value; }
         public Foundation.NSArray TileDefinitions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TileDefinitions.Value, Native.Library, "tileDefinitions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TileDefinitions.Value, Native.Library, "tileDefinitions"u8)));
         private static class Cache_SetTileDefinitions { internal static nint Value; }
         public void SetTileDefinitions(Foundation.NSArray arg_tileDefinitions) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTileDefinitions.Value, Native.Library, "setTileDefinitions:"u8), arg_tileDefinitions);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileDefinitions.Value, Native.Library, "setTileDefinitions:"u8), arg_tileDefinitions.Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), arg_name.Handle);
     }
     public readonly partial struct SKTileMapNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3180,127 +3180,127 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TileMapNodeWithTileSetColumnsRowsTileSize { internal static nint Value; }
         public static SKTileMapNode TileMapNodeWithTileSetColumnsRowsTileSize(SpriteKit.SKTileSet arg_tileSet, nuint arg_columns, nuint arg_rows, CoreFoundation.CGSize arg_tileSize) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSet, nuint, nuint, CoreFoundation.CGSize, SKTileMapNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileMapNodeWithTileSetColumnsRowsTileSize.Value, Native.Library, "tileMapNodeWithTileSet:columns:rows:tileSize:"u8), arg_tileSet, arg_columns, arg_rows, arg_tileSize);
+            new SKTileMapNode(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileMapNodeWithTileSetColumnsRowsTileSize.Value, Native.Library, "tileMapNodeWithTileSet:columns:rows:tileSize:"u8), arg_tileSet.Handle, arg_columns, arg_rows, arg_tileSize));
         private static class Cache_TileMapNodeWithTileSetColumnsRowsTileSizeFillWithTileGroup { internal static nint Value; }
         public static SKTileMapNode TileMapNodeWithTileSetColumnsRowsTileSizeFillWithTileGroup(SpriteKit.SKTileSet arg_tileSet, nuint arg_columns, nuint arg_rows, CoreFoundation.CGSize arg_tileSize, SpriteKit.SKTileGroup arg_tileGroup) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSet, nuint, nuint, CoreFoundation.CGSize, SpriteKit.SKTileGroup, SKTileMapNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileMapNodeWithTileSetColumnsRowsTileSizeFillWithTileGroup.Value, Native.Library, "tileMapNodeWithTileSet:columns:rows:tileSize:fillWithTileGroup:"u8), arg_tileSet, arg_columns, arg_rows, arg_tileSize, arg_tileGroup);
+            new SKTileMapNode(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_CoreFoundation_CGSize_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileMapNodeWithTileSetColumnsRowsTileSizeFillWithTileGroup.Value, Native.Library, "tileMapNodeWithTileSet:columns:rows:tileSize:fillWithTileGroup:"u8), arg_tileSet.Handle, arg_columns, arg_rows, arg_tileSize, arg_tileGroup.Handle));
         private static class Cache_TileMapNodeWithTileSetColumnsRowsTileSizeTileGroupLayout { internal static nint Value; }
         public static SKTileMapNode TileMapNodeWithTileSetColumnsRowsTileSizeTileGroupLayout(SpriteKit.SKTileSet arg_tileSet, nuint arg_columns, nuint arg_rows, CoreFoundation.CGSize arg_tileSize, Foundation.NSArray arg_tileGroupLayout) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSet, nuint, nuint, CoreFoundation.CGSize, Foundation.NSArray, SKTileMapNode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileMapNodeWithTileSetColumnsRowsTileSizeTileGroupLayout.Value, Native.Library, "tileMapNodeWithTileSet:columns:rows:tileSize:tileGroupLayout:"u8), arg_tileSet, arg_columns, arg_rows, arg_tileSize, arg_tileGroupLayout);
+            new SKTileMapNode(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_CoreFoundation_CGSize_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TileMapNodeWithTileSetColumnsRowsTileSizeTileGroupLayout.Value, Native.Library, "tileMapNodeWithTileSet:columns:rows:tileSize:tileGroupLayout:"u8), arg_tileSet.Handle, arg_columns, arg_rows, arg_tileSize, arg_tileGroupLayout.Handle));
         private static class Cache_InitWithTileSetColumnsRowsTileSize { internal static nint Value; }
         public SKTileMapNode InitWithTileSetColumnsRowsTileSize(SpriteKit.SKTileSet arg_tileSet, nuint arg_columns, nuint arg_rows, CoreFoundation.CGSize arg_tileSize) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSet, nuint, nuint, CoreFoundation.CGSize, SKTileMapNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileSetColumnsRowsTileSize.Value, Native.Library, "initWithTileSet:columns:rows:tileSize:"u8), arg_tileSet, arg_columns, arg_rows, arg_tileSize);
+            new SKTileMapNode(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileSetColumnsRowsTileSize.Value, Native.Library, "initWithTileSet:columns:rows:tileSize:"u8), arg_tileSet.Handle, arg_columns, arg_rows, arg_tileSize));
         private static class Cache_InitWithTileSetColumnsRowsTileSizeFillWithTileGroup { internal static nint Value; }
         public SKTileMapNode InitWithTileSetColumnsRowsTileSizeFillWithTileGroup(SpriteKit.SKTileSet arg_tileSet, nuint arg_columns, nuint arg_rows, CoreFoundation.CGSize arg_tileSize, SpriteKit.SKTileGroup arg_tileGroup) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSet, nuint, nuint, CoreFoundation.CGSize, SpriteKit.SKTileGroup, SKTileMapNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileSetColumnsRowsTileSizeFillWithTileGroup.Value, Native.Library, "initWithTileSet:columns:rows:tileSize:fillWithTileGroup:"u8), arg_tileSet, arg_columns, arg_rows, arg_tileSize, arg_tileGroup);
+            new SKTileMapNode(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_CoreFoundation_CGSize_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileSetColumnsRowsTileSizeFillWithTileGroup.Value, Native.Library, "initWithTileSet:columns:rows:tileSize:fillWithTileGroup:"u8), arg_tileSet.Handle, arg_columns, arg_rows, arg_tileSize, arg_tileGroup.Handle));
         private static class Cache_InitWithTileSetColumnsRowsTileSizeTileGroupLayout { internal static nint Value; }
         public SKTileMapNode InitWithTileSetColumnsRowsTileSizeTileGroupLayout(SpriteKit.SKTileSet arg_tileSet, nuint arg_columns, nuint arg_rows, CoreFoundation.CGSize arg_tileSize, Foundation.NSArray arg_tileGroupLayout) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSet, nuint, nuint, CoreFoundation.CGSize, Foundation.NSArray, SKTileMapNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileSetColumnsRowsTileSizeTileGroupLayout.Value, Native.Library, "initWithTileSet:columns:rows:tileSize:tileGroupLayout:"u8), arg_tileSet, arg_columns, arg_rows, arg_tileSize, arg_tileGroupLayout);
+            new SKTileMapNode(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_CoreFoundation_CGSize_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTileSetColumnsRowsTileSizeTileGroupLayout.Value, Native.Library, "initWithTileSet:columns:rows:tileSize:tileGroupLayout:"u8), arg_tileSet.Handle, arg_columns, arg_rows, arg_tileSize, arg_tileGroupLayout.Handle));
         private static class Cache_ValueForAttributeNamed { internal static nint Value; }
         public SpriteKit.SKAttributeValue ValueForAttributeNamed(Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKAttributeValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key);
+            new SpriteKit.SKAttributeValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForAttributeNamed.Value, Native.Library, "valueForAttributeNamed:"u8), arg_key.Handle));
         private static class Cache_SetValueForAttributeNamed { internal static nint Value; }
         public void SetValueForAttributeNamed(SpriteKit.SKAttributeValue arg_value, Foundation.NSString arg_key) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKAttributeValue, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value, arg_key);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), arg_value.Handle, arg_key.Handle);
         private static class Cache_FillWithTileGroup { internal static nint Value; }
         public void FillWithTileGroup(SpriteKit.SKTileGroup arg_tileGroup) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileGroup, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FillWithTileGroup.Value, Native.Library, "fillWithTileGroup:"u8), arg_tileGroup);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FillWithTileGroup.Value, Native.Library, "fillWithTileGroup:"u8), arg_tileGroup.Handle);
         private static class Cache_TileDefinitionAtColumnRow { internal static nint Value; }
         public SpriteKit.SKTileDefinition TileDefinitionAtColumnRow(nuint arg_column, nuint arg_row) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, SpriteKit.SKTileDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionAtColumnRow.Value, Native.Library, "tileDefinitionAtColumn:row:"u8), arg_column, arg_row);
+            new SpriteKit.SKTileDefinition(PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_TileDefinitionAtColumnRow.Value, Native.Library, "tileDefinitionAtColumn:row:"u8), arg_column, arg_row));
         private static class Cache_TileGroupAtColumnRow { internal static nint Value; }
         public SpriteKit.SKTileGroup TileGroupAtColumnRow(nuint arg_column, nuint arg_row) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, SpriteKit.SKTileGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TileGroupAtColumnRow.Value, Native.Library, "tileGroupAtColumn:row:"u8), arg_column, arg_row);
+            new SpriteKit.SKTileGroup(PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_TileGroupAtColumnRow.Value, Native.Library, "tileGroupAtColumn:row:"u8), arg_column, arg_row));
         private static class Cache_SetTileGroupForColumnRow { internal static nint Value; }
         public void SetTileGroupForColumnRow(SpriteKit.SKTileGroup arg_tileGroup, nuint arg_column, nuint arg_row) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileGroup, nuint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTileGroupForColumnRow.Value, Native.Library, "setTileGroup:forColumn:row:"u8), arg_tileGroup, arg_column, arg_row);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileGroupForColumnRow.Value, Native.Library, "setTileGroup:forColumn:row:"u8), arg_tileGroup.Handle, arg_column, arg_row);
         private static class Cache_SetTileGroupAndTileDefinitionForColumnRow { internal static nint Value; }
         public void SetTileGroupAndTileDefinitionForColumnRow(SpriteKit.SKTileGroup arg_tileGroup, SpriteKit.SKTileDefinition arg_tileDefinition, nuint arg_column, nuint arg_row) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileGroup, SpriteKit.SKTileDefinition, nuint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTileGroupAndTileDefinitionForColumnRow.Value, Native.Library, "setTileGroup:andTileDefinition:forColumn:row:"u8), arg_tileGroup, arg_tileDefinition, arg_column, arg_row);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileGroupAndTileDefinitionForColumnRow.Value, Native.Library, "setTileGroup:andTileDefinition:forColumn:row:"u8), arg_tileGroup.Handle, arg_tileDefinition.Handle, arg_column, arg_row);
         private static class Cache_TileColumnIndexFromPosition { internal static nint Value; }
         public nuint TileColumnIndexFromPosition(CoreFoundation.CGPoint arg_position) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TileColumnIndexFromPosition.Value, Native.Library, "tileColumnIndexFromPosition:"u8), arg_position);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TileColumnIndexFromPosition.Value, Native.Library, "tileColumnIndexFromPosition:"u8), arg_position);
         private static class Cache_TileRowIndexFromPosition { internal static nint Value; }
         public nuint TileRowIndexFromPosition(CoreFoundation.CGPoint arg_position) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TileRowIndexFromPosition.Value, Native.Library, "tileRowIndexFromPosition:"u8), arg_position);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TileRowIndexFromPosition.Value, Native.Library, "tileRowIndexFromPosition:"u8), arg_position);
         private static class Cache_CenterOfTileAtColumnRow { internal static nint Value; }
         public CoreFoundation.CGPoint CenterOfTileAtColumnRow(nuint arg_column, nuint arg_row) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CenterOfTileAtColumnRow.Value, Native.Library, "centerOfTileAtColumn:row:"u8), arg_column, arg_row);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_CenterOfTileAtColumnRow.Value, Native.Library, "centerOfTileAtColumn:row:"u8), arg_column, arg_row);
         private static class Cache_NumberOfColumns { internal static nint Value; }
         public nuint NumberOfColumns() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColumns.Value, Native.Library, "numberOfColumns"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColumns.Value, Native.Library, "numberOfColumns"u8));
         private static class Cache_SetNumberOfColumns { internal static nint Value; }
         public void SetNumberOfColumns(nuint arg_numberOfColumns) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfColumns.Value, Native.Library, "setNumberOfColumns:"u8), arg_numberOfColumns);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfColumns.Value, Native.Library, "setNumberOfColumns:"u8), arg_numberOfColumns);
         private static class Cache_NumberOfRows { internal static nint Value; }
         public nuint NumberOfRows() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfRows.Value, Native.Library, "numberOfRows"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfRows.Value, Native.Library, "numberOfRows"u8));
         private static class Cache_SetNumberOfRows { internal static nint Value; }
         public void SetNumberOfRows(nuint arg_numberOfRows) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfRows.Value, Native.Library, "setNumberOfRows:"u8), arg_numberOfRows);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfRows.Value, Native.Library, "setNumberOfRows:"u8), arg_numberOfRows);
         private static class Cache_TileSize { internal static nint Value; }
         public CoreFoundation.CGSize TileSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TileSize.Value, Native.Library, "tileSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_TileSize.Value, Native.Library, "tileSize"u8));
         private static class Cache_SetTileSize { internal static nint Value; }
         public void SetTileSize(CoreFoundation.CGSize arg_tileSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTileSize.Value, Native.Library, "setTileSize:"u8), arg_tileSize);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileSize.Value, Native.Library, "setTileSize:"u8), arg_tileSize);
         private static class Cache_MapSize { internal static nint Value; }
         public CoreFoundation.CGSize MapSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapSize.Value, Native.Library, "mapSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_MapSize.Value, Native.Library, "mapSize"u8));
         private static class Cache_TileSet { internal static nint Value; }
         public SpriteKit.SKTileSet TileSet() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TileSet.Value, Native.Library, "tileSet"u8));
+            new SpriteKit.SKTileSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TileSet.Value, Native.Library, "tileSet"u8)));
         private static class Cache_SetTileSet { internal static nint Value; }
         public void SetTileSet(SpriteKit.SKTileSet arg_tileSet) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKTileSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTileSet.Value, Native.Library, "setTileSet:"u8), arg_tileSet);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileSet.Value, Native.Library, "setTileSet:"u8), arg_tileSet.Handle);
         private static class Cache_ColorBlendFactor { internal static nint Value; }
         public double ColorBlendFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorBlendFactor.Value, Native.Library, "colorBlendFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ColorBlendFactor.Value, Native.Library, "colorBlendFactor"u8));
         private static class Cache_SetColorBlendFactor { internal static nint Value; }
         public void SetColorBlendFactor(double arg_colorBlendFactor) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorBlendFactor.Value, Native.Library, "setColorBlendFactor:"u8), arg_colorBlendFactor);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorBlendFactor.Value, Native.Library, "setColorBlendFactor:"u8), arg_colorBlendFactor);
         private static class Cache_Color { internal static nint Value; }
         public AppKit.NSColor Color() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+            new AppKit.NSColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8)));
         private static class Cache_SetColor { internal static nint Value; }
         public void SetColor(AppKit.NSColor arg_color) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), arg_color.Handle);
         private static class Cache_BlendMode { internal static nint Value; }
         public SpriteKit.SKBlendMode BlendMode() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
+            (SpriteKit.SKBlendMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
         private static class Cache_SetBlendMode { internal static nint Value; }
         public void SetBlendMode(SpriteKit.SKBlendMode arg_blendMode) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKBlendMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), arg_blendMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), (long)arg_blendMode);
         private static class Cache_AnchorPoint { internal static nint Value; }
         public CoreFoundation.CGPoint AnchorPoint() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
         private static class Cache_SetAnchorPoint { internal static nint Value; }
         public void SetAnchorPoint(CoreFoundation.CGPoint arg_anchorPoint) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), arg_anchorPoint);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), arg_anchorPoint);
         private static class Cache_Shader { internal static nint Value; }
         public SpriteKit.SKShader Shader() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8));
+            new SpriteKit.SKShader(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Shader.Value, Native.Library, "shader"u8)));
         private static class Cache_SetShader { internal static nint Value; }
         public void SetShader(SpriteKit.SKShader arg_shader) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKShader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShader.Value, Native.Library, "setShader:"u8), arg_shader);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetShader.Value, Native.Library, "setShader:"u8), arg_shader.Handle);
         private static class Cache_AttributeValues { internal static nint Value; }
         public Foundation.NSDictionary AttributeValues() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributeValues.Value, Native.Library, "attributeValues"u8)));
         private static class Cache_SetAttributeValues { internal static nint Value; }
         public void SetAttributeValues(Foundation.NSDictionary arg_attributeValues) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributeValues.Value, Native.Library, "setAttributeValues:"u8), arg_attributeValues.Handle);
         private static class Cache_LightingBitMask { internal static nint Value; }
         public uint LightingBitMask() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LightingBitMask.Value, Native.Library, "lightingBitMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_LightingBitMask.Value, Native.Library, "lightingBitMask"u8));
         private static class Cache_SetLightingBitMask { internal static nint Value; }
         public void SetLightingBitMask(uint arg_lightingBitMask) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLightingBitMask.Value, Native.Library, "setLightingBitMask:"u8), arg_lightingBitMask);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLightingBitMask.Value, Native.Library, "setLightingBitMask:"u8), arg_lightingBitMask);
         private static class Cache_EnableAutomapping { internal static nint Value; }
         public bool EnableAutomapping() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableAutomapping.Value, Native.Library, "enableAutomapping"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnableAutomapping.Value, Native.Library, "enableAutomapping"u8));
         private static class Cache_SetEnableAutomapping { internal static nint Value; }
         public void SetEnableAutomapping(bool arg_enableAutomapping) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnableAutomapping.Value, Native.Library, "setEnableAutomapping:"u8), arg_enableAutomapping);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnableAutomapping.Value, Native.Library, "setEnableAutomapping:"u8), arg_enableAutomapping);
     }
     public readonly partial struct SKMutableTexture(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3311,16 +3311,16 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKTexture AsSKTexture => new(Handle);
         private static class Cache_InitWithSize { internal static nint Value; }
         public SKMutableTexture InitWithSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SKMutableTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSize.Value, Native.Library, "initWithSize:"u8), arg_size);
+            new SKMutableTexture(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSize.Value, Native.Library, "initWithSize:"u8), arg_size));
         private static class Cache_MutableTextureWithSize { internal static nint Value; }
         public static SKMutableTexture MutableTextureWithSize(CoreFoundation.CGSize arg_size) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, SKMutableTexture>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MutableTextureWithSize.Value, Native.Library, "mutableTextureWithSize:"u8), arg_size);
+            new SKMutableTexture(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MutableTextureWithSize.Value, Native.Library, "mutableTextureWithSize:"u8), arg_size));
         private static class Cache_InitWithSizePixelFormat { internal static nint Value; }
         public SKMutableTexture InitWithSizePixelFormat(CoreFoundation.CGSize arg_size, int arg_format) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, int, SKMutableTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSizePixelFormat.Value, Native.Library, "initWithSize:pixelFormat:"u8), arg_size, arg_format);
+            new SKMutableTexture(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_int_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSizePixelFormat.Value, Native.Library, "initWithSize:pixelFormat:"u8), arg_size, arg_format));
         private static class Cache_ModifyPixelDataWithBlock { internal static nint Value; }
         public void ModifyPixelDataWithBlock(nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModifyPixelDataWithBlock.Value, Native.Library, "modifyPixelDataWithBlock:"u8), arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ModifyPixelDataWithBlock.Value, Native.Library, "modifyPixelDataWithBlock:"u8), arg_block);
     }
     public readonly partial struct SKTextureAtlas(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3332,25 +3332,25 @@ public static unsafe partial class SpriteKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AtlasNamed { internal static nint Value; }
         public static SKTextureAtlas AtlasNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SKTextureAtlas>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AtlasNamed.Value, Native.Library, "atlasNamed:"u8), arg_name);
+            new SKTextureAtlas(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AtlasNamed.Value, Native.Library, "atlasNamed:"u8), arg_name.Handle));
         private static class Cache_AtlasWithDictionary { internal static nint Value; }
         public static SKTextureAtlas AtlasWithDictionary(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, SKTextureAtlas>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AtlasWithDictionary.Value, Native.Library, "atlasWithDictionary:"u8), arg_properties);
+            new SKTextureAtlas(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AtlasWithDictionary.Value, Native.Library, "atlasWithDictionary:"u8), arg_properties.Handle));
         private static class Cache_TextureNamed { internal static nint Value; }
         public SpriteKit.SKTexture TextureNamed(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SpriteKit.SKTexture>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureNamed.Value, Native.Library, "textureNamed:"u8), arg_name);
+            new SpriteKit.SKTexture(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureNamed.Value, Native.Library, "textureNamed:"u8), arg_name.Handle));
         private static class Cache_PreloadTextureAtlasesWithCompletionHandler { internal static nint Value; }
         public static void PreloadTextureAtlasesWithCompletionHandler(Foundation.NSArray arg_textureAtlases, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreloadTextureAtlasesWithCompletionHandler.Value, Native.Library, "preloadTextureAtlases:withCompletionHandler:"u8), arg_textureAtlases, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreloadTextureAtlasesWithCompletionHandler.Value, Native.Library, "preloadTextureAtlases:withCompletionHandler:"u8), arg_textureAtlases.Handle, arg_completionHandler);
         private static class Cache_PreloadTextureAtlasesNamedWithCompletionHandler { internal static nint Value; }
         public static void PreloadTextureAtlasesNamedWithCompletionHandler(Foundation.NSArray arg_atlasNames, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreloadTextureAtlasesNamedWithCompletionHandler.Value, Native.Library, "preloadTextureAtlasesNamed:withCompletionHandler:"u8), arg_atlasNames, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreloadTextureAtlasesNamedWithCompletionHandler.Value, Native.Library, "preloadTextureAtlasesNamed:withCompletionHandler:"u8), arg_atlasNames.Handle, arg_completionHandler);
         private static class Cache_PreloadWithCompletionHandler { internal static nint Value; }
         public void PreloadWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreloadWithCompletionHandler.Value, Native.Library, "preloadWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PreloadWithCompletionHandler.Value, Native.Library, "preloadWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_TextureNames { internal static nint Value; }
         public Foundation.NSArray TextureNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureNames.Value, Native.Library, "textureNames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TextureNames.Value, Native.Library, "textureNames"u8)));
     }
     public readonly partial struct SKPhysicsJointPin(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3361,37 +3361,37 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKPhysicsJoint AsSKPhysicsJoint => new(Handle);
         private static class Cache_JointWithBodyABodyBAnchor { internal static nint Value; }
         public static SpriteKit.SKPhysicsJointPin JointWithBodyABodyBAnchor(SpriteKit.SKPhysicsBody arg_bodyA, SpriteKit.SKPhysicsBody arg_bodyB, CoreFoundation.CGPoint arg_anchor) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody, SpriteKit.SKPhysicsBody, CoreFoundation.CGPoint, SpriteKit.SKPhysicsJointPin>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchor.Value, Native.Library, "jointWithBodyA:bodyB:anchor:"u8), arg_bodyA, arg_bodyB, arg_anchor);
+            new SpriteKit.SKPhysicsJointPin(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchor.Value, Native.Library, "jointWithBodyA:bodyB:anchor:"u8), arg_bodyA.Handle, arg_bodyB.Handle, arg_anchor));
         private static class Cache_ShouldEnableLimits { internal static nint Value; }
         public bool ShouldEnableLimits() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldEnableLimits.Value, Native.Library, "shouldEnableLimits"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldEnableLimits.Value, Native.Library, "shouldEnableLimits"u8));
         private static class Cache_SetShouldEnableLimits { internal static nint Value; }
         public void SetShouldEnableLimits(bool arg_shouldEnableLimits) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldEnableLimits.Value, Native.Library, "setShouldEnableLimits:"u8), arg_shouldEnableLimits);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldEnableLimits.Value, Native.Library, "setShouldEnableLimits:"u8), arg_shouldEnableLimits);
         private static class Cache_LowerAngleLimit { internal static nint Value; }
         public double LowerAngleLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowerAngleLimit.Value, Native.Library, "lowerAngleLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LowerAngleLimit.Value, Native.Library, "lowerAngleLimit"u8));
         private static class Cache_SetLowerAngleLimit { internal static nint Value; }
         public void SetLowerAngleLimit(double arg_lowerAngleLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLowerAngleLimit.Value, Native.Library, "setLowerAngleLimit:"u8), arg_lowerAngleLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLowerAngleLimit.Value, Native.Library, "setLowerAngleLimit:"u8), arg_lowerAngleLimit);
         private static class Cache_UpperAngleLimit { internal static nint Value; }
         public double UpperAngleLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpperAngleLimit.Value, Native.Library, "upperAngleLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UpperAngleLimit.Value, Native.Library, "upperAngleLimit"u8));
         private static class Cache_SetUpperAngleLimit { internal static nint Value; }
         public void SetUpperAngleLimit(double arg_upperAngleLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUpperAngleLimit.Value, Native.Library, "setUpperAngleLimit:"u8), arg_upperAngleLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetUpperAngleLimit.Value, Native.Library, "setUpperAngleLimit:"u8), arg_upperAngleLimit);
         private static class Cache_FrictionTorque { internal static nint Value; }
         public double FrictionTorque() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrictionTorque.Value, Native.Library, "frictionTorque"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_FrictionTorque.Value, Native.Library, "frictionTorque"u8));
         private static class Cache_SetFrictionTorque { internal static nint Value; }
         public void SetFrictionTorque(double arg_frictionTorque) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrictionTorque.Value, Native.Library, "setFrictionTorque:"u8), arg_frictionTorque);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrictionTorque.Value, Native.Library, "setFrictionTorque:"u8), arg_frictionTorque);
         private static class Cache_RotationSpeed { internal static nint Value; }
         public double RotationSpeed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RotationSpeed.Value, Native.Library, "rotationSpeed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RotationSpeed.Value, Native.Library, "rotationSpeed"u8));
         private static class Cache_SetRotationSpeed { internal static nint Value; }
         public void SetRotationSpeed(double arg_rotationSpeed) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRotationSpeed.Value, Native.Library, "setRotationSpeed:"u8), arg_rotationSpeed);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRotationSpeed.Value, Native.Library, "setRotationSpeed:"u8), arg_rotationSpeed);
     }
     public readonly partial struct SKPhysicsJointSpring(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3402,19 +3402,19 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKPhysicsJoint AsSKPhysicsJoint => new(Handle);
         private static class Cache_JointWithBodyABodyBAnchorAAnchorB { internal static nint Value; }
         public static SpriteKit.SKPhysicsJointSpring JointWithBodyABodyBAnchorAAnchorB(SpriteKit.SKPhysicsBody arg_bodyA, SpriteKit.SKPhysicsBody arg_bodyB, CoreFoundation.CGPoint arg_anchorA, CoreFoundation.CGPoint arg_anchorB) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody, SpriteKit.SKPhysicsBody, CoreFoundation.CGPoint, CoreFoundation.CGPoint, SpriteKit.SKPhysicsJointSpring>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchorAAnchorB.Value, Native.Library, "jointWithBodyA:bodyB:anchorA:anchorB:"u8), arg_bodyA, arg_bodyB, arg_anchorA, arg_anchorB);
+            new SpriteKit.SKPhysicsJointSpring(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchorAAnchorB.Value, Native.Library, "jointWithBodyA:bodyB:anchorA:anchorB:"u8), arg_bodyA.Handle, arg_bodyB.Handle, arg_anchorA, arg_anchorB));
         private static class Cache_Damping { internal static nint Value; }
         public double Damping() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Damping.Value, Native.Library, "damping"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Damping.Value, Native.Library, "damping"u8));
         private static class Cache_SetDamping { internal static nint Value; }
         public void SetDamping(double arg_damping) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDamping.Value, Native.Library, "setDamping:"u8), arg_damping);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDamping.Value, Native.Library, "setDamping:"u8), arg_damping);
         private static class Cache_Frequency { internal static nint Value; }
         public double Frequency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
         private static class Cache_SetFrequency { internal static nint Value; }
         public void SetFrequency(double arg_frequency) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrequency.Value, Native.Library, "setFrequency:"u8), arg_frequency);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrequency.Value, Native.Library, "setFrequency:"u8), arg_frequency);
     }
     public readonly partial struct SKPhysicsJointFixed(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3425,7 +3425,7 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKPhysicsJoint AsSKPhysicsJoint => new(Handle);
         private static class Cache_JointWithBodyABodyBAnchor { internal static nint Value; }
         public static SpriteKit.SKPhysicsJointFixed JointWithBodyABodyBAnchor(SpriteKit.SKPhysicsBody arg_bodyA, SpriteKit.SKPhysicsBody arg_bodyB, CoreFoundation.CGPoint arg_anchor) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody, SpriteKit.SKPhysicsBody, CoreFoundation.CGPoint, SpriteKit.SKPhysicsJointFixed>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchor.Value, Native.Library, "jointWithBodyA:bodyB:anchor:"u8), arg_bodyA, arg_bodyB, arg_anchor);
+            new SpriteKit.SKPhysicsJointFixed(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchor.Value, Native.Library, "jointWithBodyA:bodyB:anchor:"u8), arg_bodyA.Handle, arg_bodyB.Handle, arg_anchor));
     }
     public readonly partial struct SKPhysicsJointSliding(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3436,25 +3436,25 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKPhysicsJoint AsSKPhysicsJoint => new(Handle);
         private static class Cache_JointWithBodyABodyBAnchorAxis { internal static nint Value; }
         public static SpriteKit.SKPhysicsJointSliding JointWithBodyABodyBAnchorAxis(SpriteKit.SKPhysicsBody arg_bodyA, SpriteKit.SKPhysicsBody arg_bodyB, CoreFoundation.CGPoint arg_anchor, CoreFoundation.CGVector arg_axis) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody, SpriteKit.SKPhysicsBody, CoreFoundation.CGPoint, CoreFoundation.CGVector, SpriteKit.SKPhysicsJointSliding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchorAxis.Value, Native.Library, "jointWithBodyA:bodyB:anchor:axis:"u8), arg_bodyA, arg_bodyB, arg_anchor, arg_axis);
+            new SpriteKit.SKPhysicsJointSliding(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGVector_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchorAxis.Value, Native.Library, "jointWithBodyA:bodyB:anchor:axis:"u8), arg_bodyA.Handle, arg_bodyB.Handle, arg_anchor, arg_axis));
         private static class Cache_ShouldEnableLimits { internal static nint Value; }
         public bool ShouldEnableLimits() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldEnableLimits.Value, Native.Library, "shouldEnableLimits"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldEnableLimits.Value, Native.Library, "shouldEnableLimits"u8));
         private static class Cache_SetShouldEnableLimits { internal static nint Value; }
         public void SetShouldEnableLimits(bool arg_shouldEnableLimits) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldEnableLimits.Value, Native.Library, "setShouldEnableLimits:"u8), arg_shouldEnableLimits);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldEnableLimits.Value, Native.Library, "setShouldEnableLimits:"u8), arg_shouldEnableLimits);
         private static class Cache_LowerDistanceLimit { internal static nint Value; }
         public double LowerDistanceLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowerDistanceLimit.Value, Native.Library, "lowerDistanceLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LowerDistanceLimit.Value, Native.Library, "lowerDistanceLimit"u8));
         private static class Cache_SetLowerDistanceLimit { internal static nint Value; }
         public void SetLowerDistanceLimit(double arg_lowerDistanceLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLowerDistanceLimit.Value, Native.Library, "setLowerDistanceLimit:"u8), arg_lowerDistanceLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLowerDistanceLimit.Value, Native.Library, "setLowerDistanceLimit:"u8), arg_lowerDistanceLimit);
         private static class Cache_UpperDistanceLimit { internal static nint Value; }
         public double UpperDistanceLimit() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpperDistanceLimit.Value, Native.Library, "upperDistanceLimit"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_UpperDistanceLimit.Value, Native.Library, "upperDistanceLimit"u8));
         private static class Cache_SetUpperDistanceLimit { internal static nint Value; }
         public void SetUpperDistanceLimit(double arg_upperDistanceLimit) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUpperDistanceLimit.Value, Native.Library, "setUpperDistanceLimit:"u8), arg_upperDistanceLimit);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetUpperDistanceLimit.Value, Native.Library, "setUpperDistanceLimit:"u8), arg_upperDistanceLimit);
     }
     public readonly partial struct SKPhysicsJointLimit(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3465,13 +3465,13 @@ public static unsafe partial class SpriteKit
         public SpriteKit.SKPhysicsJoint AsSKPhysicsJoint => new(Handle);
         private static class Cache_JointWithBodyABodyBAnchorAAnchorB { internal static nint Value; }
         public static SpriteKit.SKPhysicsJointLimit JointWithBodyABodyBAnchorAAnchorB(SpriteKit.SKPhysicsBody arg_bodyA, SpriteKit.SKPhysicsBody arg_bodyB, CoreFoundation.CGPoint arg_anchorA, CoreFoundation.CGPoint arg_anchorB) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsBody, SpriteKit.SKPhysicsBody, CoreFoundation.CGPoint, CoreFoundation.CGPoint, SpriteKit.SKPhysicsJointLimit>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchorAAnchorB.Value, Native.Library, "jointWithBodyA:bodyB:anchorA:anchorB:"u8), arg_bodyA, arg_bodyB, arg_anchorA, arg_anchorB);
+            new SpriteKit.SKPhysicsJointLimit(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JointWithBodyABodyBAnchorAAnchorB.Value, Native.Library, "jointWithBodyA:bodyB:anchorA:anchorB:"u8), arg_bodyA.Handle, arg_bodyB.Handle, arg_anchorA, arg_anchorB));
         private static class Cache_MaxLength { internal static nint Value; }
         public double MaxLength() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxLength.Value, Native.Library, "maxLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MaxLength.Value, Native.Library, "maxLength"u8));
         private static class Cache_SetMaxLength { internal static nint Value; }
         public void SetMaxLength(double arg_maxLength) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaxLength.Value, Native.Library, "setMaxLength:"u8), arg_maxLength);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaxLength.Value, Native.Library, "setMaxLength:"u8), arg_maxLength);
     }
     public enum SKBlendMode : long
     {
@@ -3631,6 +3631,6 @@ public static unsafe partial class SpriteKit
         public AppKit.NSEvent Receiver => new(Handle);
         private static class Cache_LocationInNode { internal static nint Value; }
         public CoreFoundation.CGPoint LocationInNode(SpriteKit.SKNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNode, CoreFoundation.CGPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationInNode.Value, Native.Library, "locationInNode:"u8), arg_node);
+            PommeFrameworksDispatch.msg_nint_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_LocationInNode.Value, Native.Library, "locationInNode:"u8), arg_node.Handle);
     }
 }

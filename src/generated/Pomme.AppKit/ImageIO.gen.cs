@@ -60,178 +60,178 @@ public static unsafe partial class ImageIO
     }
     private static class Cache_CGImageMetadataGetTypeID { internal static nint Value; }
     public static ulong CGImageMetadataGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGImageMetadataGetTypeID.Value, Native.Library, "CGImageMetadataGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGImageMetadataGetTypeID.Value, Native.Library, "CGImageMetadataGetTypeID"), "CGImageMetadataGetTypeID");
     private static class Cache_CGImageMetadataCreateMutable { internal static nint Value; }
     public static void* CGImageMetadataCreateMutable() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataCreateMutable.Value, Native.Library, "CGImageMetadataCreateMutable"))();
+        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataCreateMutable.Value, Native.Library, "CGImageMetadataCreateMutable"), "CGImageMetadataCreateMutable");
     private static class Cache_CGImageMetadataCreateMutableCopy { internal static nint Value; }
     public static void* CGImageMetadataCreateMutableCopy(void* arg_metadata) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataCreateMutableCopy.Value, Native.Library, "CGImageMetadataCreateMutableCopy"))(arg_metadata);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataCreateMutableCopy.Value, Native.Library, "CGImageMetadataCreateMutableCopy"), arg_metadata, "CGImageMetadataCreateMutableCopy");
     private static class Cache_CGImageMetadataTagGetTypeID { internal static nint Value; }
     public static ulong CGImageMetadataTagGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGImageMetadataTagGetTypeID.Value, Native.Library, "CGImageMetadataTagGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGImageMetadataTagGetTypeID.Value, Native.Library, "CGImageMetadataTagGetTypeID"), "CGImageMetadataTagGetTypeID");
     private static class Cache_CGImageMetadataTagCreate { internal static nint Value; }
     public static void* CGImageMetadataTagCreate(void* arg_xmlns, void* arg_prefix, void* arg_name, ImageIO.CGImageMetadataType arg_type, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, ImageIO.CGImageMetadataType, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataTagCreate.Value, Native.Library, "CGImageMetadataTagCreate"))(arg_xmlns, arg_prefix, arg_name, arg_type, arg_value);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataTagCreate.Value, Native.Library, "CGImageMetadataTagCreate"), arg_xmlns, arg_prefix, arg_name, (int)arg_type, arg_value, "CGImageMetadataTagCreate");
     private static class Cache_CGImageMetadataTagCopyNamespace { internal static nint Value; }
     public static void* CGImageMetadataTagCopyNamespace(void* arg_tag) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyNamespace.Value, Native.Library, "CGImageMetadataTagCopyNamespace"))(arg_tag);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyNamespace.Value, Native.Library, "CGImageMetadataTagCopyNamespace"), arg_tag, "CGImageMetadataTagCopyNamespace");
     private static class Cache_CGImageMetadataTagCopyPrefix { internal static nint Value; }
     public static void* CGImageMetadataTagCopyPrefix(void* arg_tag) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyPrefix.Value, Native.Library, "CGImageMetadataTagCopyPrefix"))(arg_tag);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyPrefix.Value, Native.Library, "CGImageMetadataTagCopyPrefix"), arg_tag, "CGImageMetadataTagCopyPrefix");
     private static class Cache_CGImageMetadataTagCopyName { internal static nint Value; }
     public static void* CGImageMetadataTagCopyName(void* arg_tag) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyName.Value, Native.Library, "CGImageMetadataTagCopyName"))(arg_tag);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyName.Value, Native.Library, "CGImageMetadataTagCopyName"), arg_tag, "CGImageMetadataTagCopyName");
     private static class Cache_CGImageMetadataTagCopyValue { internal static nint Value; }
     public static void* CGImageMetadataTagCopyValue(void* arg_tag) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyValue.Value, Native.Library, "CGImageMetadataTagCopyValue"))(arg_tag);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyValue.Value, Native.Library, "CGImageMetadataTagCopyValue"), arg_tag, "CGImageMetadataTagCopyValue");
     private static class Cache_CGImageMetadataTagGetType { internal static nint Value; }
     public static ImageIO.CGImageMetadataType CGImageMetadataTagGetType(void* arg_tag) =>
-        ((delegate* unmanaged<void*, ImageIO.CGImageMetadataType>) ObjCRuntime.Export(ref Cache_CGImageMetadataTagGetType.Value, Native.Library, "CGImageMetadataTagGetType"))(arg_tag);
+        (ImageIO.CGImageMetadataType)PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGImageMetadataTagGetType.Value, Native.Library, "CGImageMetadataTagGetType"), arg_tag, "CGImageMetadataTagGetType");
     private static class Cache_CGImageMetadataTagCopyQualifiers { internal static nint Value; }
     public static void* CGImageMetadataTagCopyQualifiers(void* arg_tag) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyQualifiers.Value, Native.Library, "CGImageMetadataTagCopyQualifiers"))(arg_tag);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataTagCopyQualifiers.Value, Native.Library, "CGImageMetadataTagCopyQualifiers"), arg_tag, "CGImageMetadataTagCopyQualifiers");
     private static class Cache_CGImageMetadataCopyTags { internal static nint Value; }
     public static void* CGImageMetadataCopyTags(void* arg_metadata) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataCopyTags.Value, Native.Library, "CGImageMetadataCopyTags"))(arg_metadata);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataCopyTags.Value, Native.Library, "CGImageMetadataCopyTags"), arg_metadata, "CGImageMetadataCopyTags");
     private static class Cache_CGImageMetadataCopyTagWithPath { internal static nint Value; }
     public static void* CGImageMetadataCopyTagWithPath(void* arg_metadata, void* arg_parent, void* arg_path) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataCopyTagWithPath.Value, Native.Library, "CGImageMetadataCopyTagWithPath"))(arg_metadata, arg_parent, arg_path);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataCopyTagWithPath.Value, Native.Library, "CGImageMetadataCopyTagWithPath"), arg_metadata, arg_parent, arg_path, "CGImageMetadataCopyTagWithPath");
     private static class Cache_CGImageMetadataCopyStringValueWithPath { internal static nint Value; }
     public static void* CGImageMetadataCopyStringValueWithPath(void* arg_metadata, void* arg_parent, void* arg_path) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataCopyStringValueWithPath.Value, Native.Library, "CGImageMetadataCopyStringValueWithPath"))(arg_metadata, arg_parent, arg_path);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataCopyStringValueWithPath.Value, Native.Library, "CGImageMetadataCopyStringValueWithPath"), arg_metadata, arg_parent, arg_path, "CGImageMetadataCopyStringValueWithPath");
     private static class Cache_CGImageMetadataRegisterNamespaceForPrefix { internal static nint Value; }
     public static bool CGImageMetadataRegisterNamespaceForPrefix(void* arg_metadata, void* arg_xmlns, void* arg_prefix, void** arg_err) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, bool>) ObjCRuntime.Export(ref Cache_CGImageMetadataRegisterNamespaceForPrefix.Value, Native.Library, "CGImageMetadataRegisterNamespaceForPrefix"))(arg_metadata, arg_xmlns, arg_prefix, arg_err);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageMetadataRegisterNamespaceForPrefix.Value, Native.Library, "CGImageMetadataRegisterNamespaceForPrefix"), arg_metadata, arg_xmlns, arg_prefix, arg_err, "CGImageMetadataRegisterNamespaceForPrefix");
     private static class Cache_CGImageMetadataSetTagWithPath { internal static nint Value; }
     public static bool CGImageMetadataSetTagWithPath(void* arg_metadata, void* arg_parent, void* arg_path, void* arg_tag) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, bool>) ObjCRuntime.Export(ref Cache_CGImageMetadataSetTagWithPath.Value, Native.Library, "CGImageMetadataSetTagWithPath"))(arg_metadata, arg_parent, arg_path, arg_tag);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageMetadataSetTagWithPath.Value, Native.Library, "CGImageMetadataSetTagWithPath"), arg_metadata, arg_parent, arg_path, arg_tag, "CGImageMetadataSetTagWithPath");
     private static class Cache_CGImageMetadataSetValueWithPath { internal static nint Value; }
     public static bool CGImageMetadataSetValueWithPath(void* arg_metadata, void* arg_parent, void* arg_path, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, bool>) ObjCRuntime.Export(ref Cache_CGImageMetadataSetValueWithPath.Value, Native.Library, "CGImageMetadataSetValueWithPath"))(arg_metadata, arg_parent, arg_path, arg_value);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageMetadataSetValueWithPath.Value, Native.Library, "CGImageMetadataSetValueWithPath"), arg_metadata, arg_parent, arg_path, arg_value, "CGImageMetadataSetValueWithPath");
     private static class Cache_CGImageMetadataRemoveTagWithPath { internal static nint Value; }
     public static bool CGImageMetadataRemoveTagWithPath(void* arg_metadata, void* arg_parent, void* arg_path) =>
-        ((delegate* unmanaged<void*, void*, void*, bool>) ObjCRuntime.Export(ref Cache_CGImageMetadataRemoveTagWithPath.Value, Native.Library, "CGImageMetadataRemoveTagWithPath"))(arg_metadata, arg_parent, arg_path);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageMetadataRemoveTagWithPath.Value, Native.Library, "CGImageMetadataRemoveTagWithPath"), arg_metadata, arg_parent, arg_path, "CGImageMetadataRemoveTagWithPath");
     private static class Cache_CGImageMetadataEnumerateTagsUsingBlock { internal static nint Value; }
     public static void CGImageMetadataEnumerateTagsUsingBlock(void* arg_metadata, void* arg_rootPath, void* arg_options, nint arg_block) =>
-        ((delegate* unmanaged<void*, void*, void*, nint, void>) ObjCRuntime.Export(ref Cache_CGImageMetadataEnumerateTagsUsingBlock.Value, Native.Library, "CGImageMetadataEnumerateTagsUsingBlock"))(arg_metadata, arg_rootPath, arg_options, arg_block);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_nint_void(ObjCRuntime.Export(ref Cache_CGImageMetadataEnumerateTagsUsingBlock.Value, Native.Library, "CGImageMetadataEnumerateTagsUsingBlock"), arg_metadata, arg_rootPath, arg_options, arg_block, "CGImageMetadataEnumerateTagsUsingBlock");
     private static class Cache_CGImageMetadataCopyTagMatchingImageProperty { internal static nint Value; }
     public static void* CGImageMetadataCopyTagMatchingImageProperty(void* arg_metadata, void* arg_dictionaryName, void* arg_propertyName) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataCopyTagMatchingImageProperty.Value, Native.Library, "CGImageMetadataCopyTagMatchingImageProperty"))(arg_metadata, arg_dictionaryName, arg_propertyName);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataCopyTagMatchingImageProperty.Value, Native.Library, "CGImageMetadataCopyTagMatchingImageProperty"), arg_metadata, arg_dictionaryName, arg_propertyName, "CGImageMetadataCopyTagMatchingImageProperty");
     private static class Cache_CGImageMetadataSetValueMatchingImageProperty { internal static nint Value; }
     public static bool CGImageMetadataSetValueMatchingImageProperty(void* arg_metadata, void* arg_dictionaryName, void* arg_propertyName, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, bool>) ObjCRuntime.Export(ref Cache_CGImageMetadataSetValueMatchingImageProperty.Value, Native.Library, "CGImageMetadataSetValueMatchingImageProperty"))(arg_metadata, arg_dictionaryName, arg_propertyName, arg_value);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageMetadataSetValueMatchingImageProperty.Value, Native.Library, "CGImageMetadataSetValueMatchingImageProperty"), arg_metadata, arg_dictionaryName, arg_propertyName, arg_value, "CGImageMetadataSetValueMatchingImageProperty");
     private static class Cache_CGImageMetadataCreateXMPData { internal static nint Value; }
     public static void* CGImageMetadataCreateXMPData(void* arg_metadata, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataCreateXMPData.Value, Native.Library, "CGImageMetadataCreateXMPData"))(arg_metadata, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataCreateXMPData.Value, Native.Library, "CGImageMetadataCreateXMPData"), arg_metadata, arg_options, "CGImageMetadataCreateXMPData");
     private static class Cache_CGImageMetadataCreateFromXMPData { internal static nint Value; }
     public static void* CGImageMetadataCreateFromXMPData(void* arg_data) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageMetadataCreateFromXMPData.Value, Native.Library, "CGImageMetadataCreateFromXMPData"))(arg_data);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageMetadataCreateFromXMPData.Value, Native.Library, "CGImageMetadataCreateFromXMPData"), arg_data, "CGImageMetadataCreateFromXMPData");
     private static class Cache_CGImageSourceGetTypeID { internal static nint Value; }
     public static ulong CGImageSourceGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGImageSourceGetTypeID.Value, Native.Library, "CGImageSourceGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGImageSourceGetTypeID.Value, Native.Library, "CGImageSourceGetTypeID"), "CGImageSourceGetTypeID");
     private static class Cache_CGImageSourceCopyTypeIdentifiers { internal static nint Value; }
     public static void* CGImageSourceCopyTypeIdentifiers() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCopyTypeIdentifiers.Value, Native.Library, "CGImageSourceCopyTypeIdentifiers"))();
+        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCopyTypeIdentifiers.Value, Native.Library, "CGImageSourceCopyTypeIdentifiers"), "CGImageSourceCopyTypeIdentifiers");
     private static class Cache_CGImageSourceCreateWithDataProvider { internal static nint Value; }
     public static void* CGImageSourceCreateWithDataProvider(void* arg_provider, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCreateWithDataProvider.Value, Native.Library, "CGImageSourceCreateWithDataProvider"))(arg_provider, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCreateWithDataProvider.Value, Native.Library, "CGImageSourceCreateWithDataProvider"), arg_provider, arg_options, "CGImageSourceCreateWithDataProvider");
     private static class Cache_CGImageSourceCreateWithData { internal static nint Value; }
     public static void* CGImageSourceCreateWithData(void* arg_data, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCreateWithData.Value, Native.Library, "CGImageSourceCreateWithData"))(arg_data, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCreateWithData.Value, Native.Library, "CGImageSourceCreateWithData"), arg_data, arg_options, "CGImageSourceCreateWithData");
     private static class Cache_CGImageSourceCreateWithURL { internal static nint Value; }
     public static void* CGImageSourceCreateWithURL(void* arg_url, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCreateWithURL.Value, Native.Library, "CGImageSourceCreateWithURL"))(arg_url, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCreateWithURL.Value, Native.Library, "CGImageSourceCreateWithURL"), arg_url, arg_options, "CGImageSourceCreateWithURL");
     private static class Cache_CGImageSourceGetType { internal static nint Value; }
     public static void* CGImageSourceGetType(void* arg_isrc) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceGetType.Value, Native.Library, "CGImageSourceGetType"))(arg_isrc);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceGetType.Value, Native.Library, "CGImageSourceGetType"), arg_isrc, "CGImageSourceGetType");
     private static class Cache_CGImageSourceGetCount { internal static nint Value; }
     public static nuint CGImageSourceGetCount(void* arg_isrc) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGImageSourceGetCount.Value, Native.Library, "CGImageSourceGetCount"))(arg_isrc);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGImageSourceGetCount.Value, Native.Library, "CGImageSourceGetCount"), arg_isrc, "CGImageSourceGetCount");
     private static class Cache_CGImageSourceCopyProperties { internal static nint Value; }
     public static void* CGImageSourceCopyProperties(void* arg_isrc, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCopyProperties.Value, Native.Library, "CGImageSourceCopyProperties"))(arg_isrc, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCopyProperties.Value, Native.Library, "CGImageSourceCopyProperties"), arg_isrc, arg_options, "CGImageSourceCopyProperties");
     private static class Cache_CGImageSourceCopyPropertiesAtIndex { internal static nint Value; }
     public static void* CGImageSourceCopyPropertiesAtIndex(void* arg_isrc, nuint arg_index, void* arg_options) =>
-        ((delegate* unmanaged<void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCopyPropertiesAtIndex.Value, Native.Library, "CGImageSourceCopyPropertiesAtIndex"))(arg_isrc, arg_index, arg_options);
+        PommeAppKitDispatch.call_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCopyPropertiesAtIndex.Value, Native.Library, "CGImageSourceCopyPropertiesAtIndex"), arg_isrc, arg_index, arg_options, "CGImageSourceCopyPropertiesAtIndex");
     private static class Cache_CGImageSourceCopyMetadataAtIndex { internal static nint Value; }
     public static void* CGImageSourceCopyMetadataAtIndex(void* arg_isrc, nuint arg_index, void* arg_options) =>
-        ((delegate* unmanaged<void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCopyMetadataAtIndex.Value, Native.Library, "CGImageSourceCopyMetadataAtIndex"))(arg_isrc, arg_index, arg_options);
+        PommeAppKitDispatch.call_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCopyMetadataAtIndex.Value, Native.Library, "CGImageSourceCopyMetadataAtIndex"), arg_isrc, arg_index, arg_options, "CGImageSourceCopyMetadataAtIndex");
     private static class Cache_CGImageSourceCreateImageAtIndex { internal static nint Value; }
     public static void* CGImageSourceCreateImageAtIndex(void* arg_isrc, nuint arg_index, void* arg_options) =>
-        ((delegate* unmanaged<void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCreateImageAtIndex.Value, Native.Library, "CGImageSourceCreateImageAtIndex"))(arg_isrc, arg_index, arg_options);
+        PommeAppKitDispatch.call_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCreateImageAtIndex.Value, Native.Library, "CGImageSourceCreateImageAtIndex"), arg_isrc, arg_index, arg_options, "CGImageSourceCreateImageAtIndex");
     private static class Cache_CGImageSourceRemoveCacheAtIndex { internal static nint Value; }
     public static void CGImageSourceRemoveCacheAtIndex(void* arg_isrc, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, void>) ObjCRuntime.Export(ref Cache_CGImageSourceRemoveCacheAtIndex.Value, Native.Library, "CGImageSourceRemoveCacheAtIndex"))(arg_isrc, arg_index);
+        PommeAppKitDispatch.call_ptr_nuint_void(ObjCRuntime.Export(ref Cache_CGImageSourceRemoveCacheAtIndex.Value, Native.Library, "CGImageSourceRemoveCacheAtIndex"), arg_isrc, arg_index, "CGImageSourceRemoveCacheAtIndex");
     private static class Cache_CGImageSourceCreateThumbnailAtIndex { internal static nint Value; }
     public static void* CGImageSourceCreateThumbnailAtIndex(void* arg_isrc, nuint arg_index, void* arg_options) =>
-        ((delegate* unmanaged<void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCreateThumbnailAtIndex.Value, Native.Library, "CGImageSourceCreateThumbnailAtIndex"))(arg_isrc, arg_index, arg_options);
+        PommeAppKitDispatch.call_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCreateThumbnailAtIndex.Value, Native.Library, "CGImageSourceCreateThumbnailAtIndex"), arg_isrc, arg_index, arg_options, "CGImageSourceCreateThumbnailAtIndex");
     private static class Cache_CGImageSourceCreateIncremental { internal static nint Value; }
     public static void* CGImageSourceCreateIncremental(void* arg_options) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCreateIncremental.Value, Native.Library, "CGImageSourceCreateIncremental"))(arg_options);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCreateIncremental.Value, Native.Library, "CGImageSourceCreateIncremental"), arg_options, "CGImageSourceCreateIncremental");
     private static class Cache_CGImageSourceUpdateData { internal static nint Value; }
     public static void CGImageSourceUpdateData(void* arg_isrc, void* arg_data, bool arg_final) =>
-        ((delegate* unmanaged<void*, void*, bool, void>) ObjCRuntime.Export(ref Cache_CGImageSourceUpdateData.Value, Native.Library, "CGImageSourceUpdateData"))(arg_isrc, arg_data, arg_final);
+        PommeAppKitDispatch.call_ptr_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGImageSourceUpdateData.Value, Native.Library, "CGImageSourceUpdateData"), arg_isrc, arg_data, arg_final, "CGImageSourceUpdateData");
     private static class Cache_CGImageSourceUpdateDataProvider { internal static nint Value; }
     public static void CGImageSourceUpdateDataProvider(void* arg_isrc, void* arg_provider, bool arg_final) =>
-        ((delegate* unmanaged<void*, void*, bool, void>) ObjCRuntime.Export(ref Cache_CGImageSourceUpdateDataProvider.Value, Native.Library, "CGImageSourceUpdateDataProvider"))(arg_isrc, arg_provider, arg_final);
+        PommeAppKitDispatch.call_ptr_ptr_bool_void(ObjCRuntime.Export(ref Cache_CGImageSourceUpdateDataProvider.Value, Native.Library, "CGImageSourceUpdateDataProvider"), arg_isrc, arg_provider, arg_final, "CGImageSourceUpdateDataProvider");
     private static class Cache_CGImageSourceGetStatus { internal static nint Value; }
     public static ImageIO.CGImageSourceStatus CGImageSourceGetStatus(void* arg_isrc) =>
-        ((delegate* unmanaged<void*, ImageIO.CGImageSourceStatus>) ObjCRuntime.Export(ref Cache_CGImageSourceGetStatus.Value, Native.Library, "CGImageSourceGetStatus"))(arg_isrc);
+        (ImageIO.CGImageSourceStatus)PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGImageSourceGetStatus.Value, Native.Library, "CGImageSourceGetStatus"), arg_isrc, "CGImageSourceGetStatus");
     private static class Cache_CGImageSourceGetStatusAtIndex { internal static nint Value; }
     public static ImageIO.CGImageSourceStatus CGImageSourceGetStatusAtIndex(void* arg_isrc, nuint arg_index) =>
-        ((delegate* unmanaged<void*, nuint, ImageIO.CGImageSourceStatus>) ObjCRuntime.Export(ref Cache_CGImageSourceGetStatusAtIndex.Value, Native.Library, "CGImageSourceGetStatusAtIndex"))(arg_isrc, arg_index);
+        (ImageIO.CGImageSourceStatus)PommeAppKitDispatch.call_ptr_nuint_int(ObjCRuntime.Export(ref Cache_CGImageSourceGetStatusAtIndex.Value, Native.Library, "CGImageSourceGetStatusAtIndex"), arg_isrc, arg_index, "CGImageSourceGetStatusAtIndex");
     private static class Cache_CGImageSourceGetPrimaryImageIndex { internal static nint Value; }
     public static nuint CGImageSourceGetPrimaryImageIndex(void* arg_isrc) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGImageSourceGetPrimaryImageIndex.Value, Native.Library, "CGImageSourceGetPrimaryImageIndex"))(arg_isrc);
+        PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CGImageSourceGetPrimaryImageIndex.Value, Native.Library, "CGImageSourceGetPrimaryImageIndex"), arg_isrc, "CGImageSourceGetPrimaryImageIndex");
     private static class Cache_CGImageSourceCopyAuxiliaryDataInfoAtIndex { internal static nint Value; }
     public static void* CGImageSourceCopyAuxiliaryDataInfoAtIndex(void* arg_isrc, nuint arg_index, void* arg_auxiliaryImageDataType) =>
-        ((delegate* unmanaged<void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageSourceCopyAuxiliaryDataInfoAtIndex.Value, Native.Library, "CGImageSourceCopyAuxiliaryDataInfoAtIndex"))(arg_isrc, arg_index, arg_auxiliaryImageDataType);
+        PommeAppKitDispatch.call_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageSourceCopyAuxiliaryDataInfoAtIndex.Value, Native.Library, "CGImageSourceCopyAuxiliaryDataInfoAtIndex"), arg_isrc, arg_index, arg_auxiliaryImageDataType, "CGImageSourceCopyAuxiliaryDataInfoAtIndex");
     private static class Cache_CGImageSourceSetAllowableTypes { internal static nint Value; }
     public static int CGImageSourceSetAllowableTypes(void* arg_allowableTypes) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CGImageSourceSetAllowableTypes.Value, Native.Library, "CGImageSourceSetAllowableTypes"))(arg_allowableTypes);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CGImageSourceSetAllowableTypes.Value, Native.Library, "CGImageSourceSetAllowableTypes"), arg_allowableTypes, "CGImageSourceSetAllowableTypes");
     private static class Cache_CGImageDestinationGetTypeID { internal static nint Value; }
     public static ulong CGImageDestinationGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGImageDestinationGetTypeID.Value, Native.Library, "CGImageDestinationGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CGImageDestinationGetTypeID.Value, Native.Library, "CGImageDestinationGetTypeID"), "CGImageDestinationGetTypeID");
     private static class Cache_CGImageDestinationCopyTypeIdentifiers { internal static nint Value; }
     public static void* CGImageDestinationCopyTypeIdentifiers() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CGImageDestinationCopyTypeIdentifiers.Value, Native.Library, "CGImageDestinationCopyTypeIdentifiers"))();
+        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGImageDestinationCopyTypeIdentifiers.Value, Native.Library, "CGImageDestinationCopyTypeIdentifiers"), "CGImageDestinationCopyTypeIdentifiers");
     private static class Cache_CGImageDestinationCreateWithDataConsumer { internal static nint Value; }
     public static void* CGImageDestinationCreateWithDataConsumer(void* arg_consumer, void* arg_type, nuint arg_count, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageDestinationCreateWithDataConsumer.Value, Native.Library, "CGImageDestinationCreateWithDataConsumer"))(arg_consumer, arg_type, arg_count, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageDestinationCreateWithDataConsumer.Value, Native.Library, "CGImageDestinationCreateWithDataConsumer"), arg_consumer, arg_type, arg_count, arg_options, "CGImageDestinationCreateWithDataConsumer");
     private static class Cache_CGImageDestinationCreateWithData { internal static nint Value; }
     public static void* CGImageDestinationCreateWithData(void* arg_data, void* arg_type, nuint arg_count, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageDestinationCreateWithData.Value, Native.Library, "CGImageDestinationCreateWithData"))(arg_data, arg_type, arg_count, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageDestinationCreateWithData.Value, Native.Library, "CGImageDestinationCreateWithData"), arg_data, arg_type, arg_count, arg_options, "CGImageDestinationCreateWithData");
     private static class Cache_CGImageDestinationCreateWithURL { internal static nint Value; }
     public static void* CGImageDestinationCreateWithURL(void* arg_url, void* arg_type, nuint arg_count, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_CGImageDestinationCreateWithURL.Value, Native.Library, "CGImageDestinationCreateWithURL"))(arg_url, arg_type, arg_count, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_CGImageDestinationCreateWithURL.Value, Native.Library, "CGImageDestinationCreateWithURL"), arg_url, arg_type, arg_count, arg_options, "CGImageDestinationCreateWithURL");
     private static class Cache_CGImageDestinationSetProperties { internal static nint Value; }
     public static void CGImageDestinationSetProperties(void* arg_idst, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CGImageDestinationSetProperties.Value, Native.Library, "CGImageDestinationSetProperties"))(arg_idst, arg_properties);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGImageDestinationSetProperties.Value, Native.Library, "CGImageDestinationSetProperties"), arg_idst, arg_properties, "CGImageDestinationSetProperties");
     private static class Cache_CGImageDestinationAddImage { internal static nint Value; }
     public static void CGImageDestinationAddImage(void* arg_idst, void* arg_image, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CGImageDestinationAddImage.Value, Native.Library, "CGImageDestinationAddImage"))(arg_idst, arg_image, arg_properties);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGImageDestinationAddImage.Value, Native.Library, "CGImageDestinationAddImage"), arg_idst, arg_image, arg_properties, "CGImageDestinationAddImage");
     private static class Cache_CGImageDestinationAddImageFromSource { internal static nint Value; }
     public static void CGImageDestinationAddImageFromSource(void* arg_idst, void* arg_isrc, nuint arg_index, void* arg_properties) =>
-        ((delegate* unmanaged<void*, void*, nuint, void*, void>) ObjCRuntime.Export(ref Cache_CGImageDestinationAddImageFromSource.Value, Native.Library, "CGImageDestinationAddImageFromSource"))(arg_idst, arg_isrc, arg_index, arg_properties);
+        PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_void(ObjCRuntime.Export(ref Cache_CGImageDestinationAddImageFromSource.Value, Native.Library, "CGImageDestinationAddImageFromSource"), arg_idst, arg_isrc, arg_index, arg_properties, "CGImageDestinationAddImageFromSource");
     private static class Cache_CGImageDestinationFinalize { internal static nint Value; }
     public static bool CGImageDestinationFinalize(void* arg_idst) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CGImageDestinationFinalize.Value, Native.Library, "CGImageDestinationFinalize"))(arg_idst);
+        PommeAppKitDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageDestinationFinalize.Value, Native.Library, "CGImageDestinationFinalize"), arg_idst, "CGImageDestinationFinalize");
     private static class Cache_CGImageDestinationAddImageAndMetadata { internal static nint Value; }
     public static void CGImageDestinationAddImageAndMetadata(void* arg_idst, void* arg_image, void* arg_metadata, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CGImageDestinationAddImageAndMetadata.Value, Native.Library, "CGImageDestinationAddImageAndMetadata"))(arg_idst, arg_image, arg_metadata, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGImageDestinationAddImageAndMetadata.Value, Native.Library, "CGImageDestinationAddImageAndMetadata"), arg_idst, arg_image, arg_metadata, arg_options, "CGImageDestinationAddImageAndMetadata");
     private static class Cache_CGImageDestinationCopyImageSource { internal static nint Value; }
     public static bool CGImageDestinationCopyImageSource(void* arg_idst, void* arg_isrc, void* arg_options, void** arg_err) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, bool>) ObjCRuntime.Export(ref Cache_CGImageDestinationCopyImageSource.Value, Native.Library, "CGImageDestinationCopyImageSource"))(arg_idst, arg_isrc, arg_options, arg_err);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CGImageDestinationCopyImageSource.Value, Native.Library, "CGImageDestinationCopyImageSource"), arg_idst, arg_isrc, arg_options, arg_err, "CGImageDestinationCopyImageSource");
     private static class Cache_CGImageDestinationAddAuxiliaryDataInfo { internal static nint Value; }
     public static void CGImageDestinationAddAuxiliaryDataInfo(void* arg_idst, void* arg_auxiliaryImageDataType, void* arg_auxiliaryDataInfoDictionary) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CGImageDestinationAddAuxiliaryDataInfo.Value, Native.Library, "CGImageDestinationAddAuxiliaryDataInfo"))(arg_idst, arg_auxiliaryImageDataType, arg_auxiliaryDataInfoDictionary);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGImageDestinationAddAuxiliaryDataInfo.Value, Native.Library, "CGImageDestinationAddAuxiliaryDataInfo"), arg_idst, arg_auxiliaryImageDataType, arg_auxiliaryDataInfoDictionary, "CGImageDestinationAddAuxiliaryDataInfo");
     private static class Cache_CGAnimateImageAtURLWithBlock { internal static nint Value; }
     public static int CGAnimateImageAtURLWithBlock(void* arg_url, void* arg_options, nint arg_block) =>
-        ((delegate* unmanaged<void*, void*, nint, int>) ObjCRuntime.Export(ref Cache_CGAnimateImageAtURLWithBlock.Value, Native.Library, "CGAnimateImageAtURLWithBlock"))(arg_url, arg_options, arg_block);
+        PommeAppKitDispatch.call_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_CGAnimateImageAtURLWithBlock.Value, Native.Library, "CGAnimateImageAtURLWithBlock"), arg_url, arg_options, arg_block, "CGAnimateImageAtURLWithBlock");
     private static class Cache_CGAnimateImageDataWithBlock { internal static nint Value; }
     public static int CGAnimateImageDataWithBlock(void* arg_data, void* arg_options, nint arg_block) =>
-        ((delegate* unmanaged<void*, void*, nint, int>) ObjCRuntime.Export(ref Cache_CGAnimateImageDataWithBlock.Value, Native.Library, "CGAnimateImageDataWithBlock"))(arg_data, arg_options, arg_block);
+        PommeAppKitDispatch.call_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_CGAnimateImageDataWithBlock.Value, Native.Library, "CGAnimateImageDataWithBlock"), arg_data, arg_options, arg_block, "CGAnimateImageDataWithBlock");
     private static class Cache_kCGImageMetadataNamespaceExif { internal static nint Value; }
     public static void* kCGImageMetadataNamespaceExif => *(void**)ObjCRuntime.Export(ref Cache_kCGImageMetadataNamespaceExif.Value, Native.Library, "kCGImageMetadataNamespaceExif");
     private static class Cache_kCGImageMetadataNamespaceExifAux { internal static nint Value; }

@@ -33,36 +33,36 @@ public static unsafe partial class VideoToolbox
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported(ObjCRuntime.ObjCClass receiver) =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(receiver.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(receiver.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_FrameSupportedPixelFormats { internal static nint Value; }
         public Foundation.NSArray FrameSupportedPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8)));
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary SourcePixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8)));
         private static class Cache_DestinationPixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8)));
         private static class Cache_NextFrameCount { internal static nint Value; }
         public bool CanInvoke_NextFrameCount() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_NextFrameCount.Value, Native.Library, "nextFrameCount"u8)));
         public nint NextFrameCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextFrameCount.Value, Native.Library, "nextFrameCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextFrameCount.Value, Native.Library, "nextFrameCount"u8));
         private static class Cache_PreviousFrameCount { internal static nint Value; }
         public bool CanInvoke_PreviousFrameCount() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviousFrameCount.Value, Native.Library, "previousFrameCount"u8)));
         public nint PreviousFrameCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrameCount.Value, Native.Library, "previousFrameCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrameCount.Value, Native.Library, "previousFrameCount"u8));
         private static class Cache_MaximumDimensions { internal static nint Value; }
         public static bool CanInvoke_MaximumDimensions(ObjCRuntime.ObjCClass receiver) =>
             new ObjCRuntime.NSObjectProtocol(receiver.Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8)));
         public static CoreMedia.CMVideoDimensions MaximumDimensions(ObjCRuntime.ObjCClass receiver) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(receiver.Handle, ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMVideoDimensions(receiver.Handle, ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8));
         private static class Cache_MinimumDimensions { internal static nint Value; }
         public static bool CanInvoke_MinimumDimensions(ObjCRuntime.ObjCClass receiver) =>
             new ObjCRuntime.NSObjectProtocol(receiver.Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8)));
         public static CoreMedia.CMVideoDimensions MinimumDimensions(ObjCRuntime.ObjCClass receiver) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(receiver.Handle, ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMVideoDimensions(receiver.Handle, ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8));
     }
     public readonly partial struct VTFrameProcessorFrame(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -73,13 +73,13 @@ public static unsafe partial class VideoToolbox
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBufferPresentationTimeStamp { internal static nint Value; }
         public VTFrameProcessorFrame InitWithBufferPresentationTimeStamp(void* arg_buffer, CoreMedia.CMTime arg_presentationTimeStamp) =>
-            ((delegate* unmanaged<nint, nint, void*, CoreMedia.CMTime, VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBufferPresentationTimeStamp.Value, Native.Library, "initWithBuffer:presentationTimeStamp:"u8), arg_buffer, arg_presentationTimeStamp);
+            new VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_ptr_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBufferPresentationTimeStamp.Value, Native.Library, "initWithBuffer:presentationTimeStamp:"u8), arg_buffer, arg_presentationTimeStamp));
         private static class Cache_Buffer { internal static nint Value; }
         public void* Buffer() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Buffer.Value, Native.Library, "buffer"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Buffer.Value, Native.Library, "buffer"u8));
         private static class Cache_PresentationTimeStamp { internal static nint Value; }
         public CoreMedia.CMTime PresentationTimeStamp() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentationTimeStamp.Value, Native.Library, "presentationTimeStamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_PresentationTimeStamp.Value, Native.Library, "presentationTimeStamp"u8));
     }
     public readonly partial struct VTFrameProcessorOpticalFlow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -90,13 +90,13 @@ public static unsafe partial class VideoToolbox
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithForwardFlowBackwardFlow { internal static nint Value; }
         public VTFrameProcessorOpticalFlow InitWithForwardFlowBackwardFlow(void* arg_forwardFlow, void* arg_backwardFlow) =>
-            ((delegate* unmanaged<nint, nint, void*, void*, VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithForwardFlowBackwardFlow.Value, Native.Library, "initWithForwardFlow:backwardFlow:"u8), arg_forwardFlow, arg_backwardFlow);
+            new VTFrameProcessorOpticalFlow(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithForwardFlowBackwardFlow.Value, Native.Library, "initWithForwardFlow:backwardFlow:"u8), arg_forwardFlow, arg_backwardFlow));
         private static class Cache_ForwardFlow { internal static nint Value; }
         public void* ForwardFlow() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ForwardFlow.Value, Native.Library, "forwardFlow"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ForwardFlow.Value, Native.Library, "forwardFlow"u8));
         private static class Cache_BackwardFlow { internal static nint Value; }
         public void* BackwardFlow() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackwardFlow.Value, Native.Library, "backwardFlow"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackwardFlow.Value, Native.Library, "backwardFlow"u8));
     }
     public readonly partial struct VTFrameProcessorParametersProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -107,17 +107,17 @@ public static unsafe partial class VideoToolbox
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
         private static class Cache_DestinationFrame { internal static nint Value; }
         public bool CanInvoke_DestinationFrame() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8)));
         public VideoToolbox.VTFrameProcessorFrame DestinationFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8)));
         private static class Cache_DestinationFrames { internal static nint Value; }
         public bool CanInvoke_DestinationFrames() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8)));
         public Foundation.NSArray DestinationFrames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8)));
     }
     public readonly partial struct VTMotionBlurConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -129,43 +129,43 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTMotionBlurConfiguration InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision(nint arg_frameWidth, nint arg_frameHeight, bool arg_usePrecomputedFlow, VideoToolbox.VTMotionBlurConfigurationQualityPrioritization arg_qualityPrioritization, VideoToolbox.VTMotionBlurConfigurationRevision arg_revision) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, bool, VideoToolbox.VTMotionBlurConfigurationQualityPrioritization, VideoToolbox.VTMotionBlurConfigurationRevision, VTMotionBlurConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_usePrecomputedFlow, arg_qualityPrioritization, arg_revision);
+            new VTMotionBlurConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_usePrecomputedFlow, (long)arg_qualityPrioritization, (long)arg_revision));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
         private static class Cache_FrameHeight { internal static nint Value; }
         public nint FrameHeight() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
         private static class Cache_UsePrecomputedFlow { internal static nint Value; }
         public bool UsePrecomputedFlow() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsePrecomputedFlow.Value, Native.Library, "usePrecomputedFlow"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsePrecomputedFlow.Value, Native.Library, "usePrecomputedFlow"u8));
         private static class Cache_QualityPrioritization { internal static nint Value; }
         public VideoToolbox.VTMotionBlurConfigurationQualityPrioritization QualityPrioritization() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTMotionBlurConfigurationQualityPrioritization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QualityPrioritization.Value, Native.Library, "qualityPrioritization"u8));
+            (VideoToolbox.VTMotionBlurConfigurationQualityPrioritization)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_QualityPrioritization.Value, Native.Library, "qualityPrioritization"u8));
         private static class Cache_Revision { internal static nint Value; }
         public VideoToolbox.VTMotionBlurConfigurationRevision Revision() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTMotionBlurConfigurationRevision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
+            (VideoToolbox.VTMotionBlurConfigurationRevision)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
         private static class Cache_SupportedRevisions { internal static nint Value; }
         public static Foundation.NSIndexSet SupportedRevisions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisions.Value, Native.Library, "supportedRevisions"u8));
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisions.Value, Native.Library, "supportedRevisions"u8)));
         private static class Cache_DefaultRevision { internal static nint Value; }
         public static VideoToolbox.VTMotionBlurConfigurationRevision DefaultRevision() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTMotionBlurConfigurationRevision>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRevision.Value, Native.Library, "defaultRevision"u8));
+            (VideoToolbox.VTMotionBlurConfigurationRevision)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRevision.Value, Native.Library, "defaultRevision"u8));
         private static class Cache_FrameSupportedPixelFormats { internal static nint Value; }
         public Foundation.NSArray FrameSupportedPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8)));
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary SourcePixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8)));
         private static class Cache_DestinationPixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8)));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_ProcessorSupported { internal static nint Value; }
         public static byte ProcessorSupported() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProcessorSupported.Value, Native.Library, "processorSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProcessorSupported.Value, Native.Library, "processorSupported"u8));
     }
     public readonly partial struct VTMotionBlurParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -177,31 +177,31 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame { internal static nint Value; }
         public VTMotionBlurParameters InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_nextFrame, VideoToolbox.VTFrameProcessorFrame arg_previousFrame, VideoToolbox.VTFrameProcessorOpticalFlow arg_nextOpticalFlow, VideoToolbox.VTFrameProcessorOpticalFlow arg_previousOpticalFlow, nint arg_motionBlurStrength, VideoToolbox.VTMotionBlurParametersSubmissionMode arg_submissionMode, VideoToolbox.VTFrameProcessorFrame arg_destinationFrame) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorOpticalFlow, VideoToolbox.VTFrameProcessorOpticalFlow, nint, VideoToolbox.VTMotionBlurParametersSubmissionMode, VideoToolbox.VTFrameProcessorFrame, VTMotionBlurParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame.Value, Native.Library, "initWithSourceFrame:nextFrame:previousFrame:nextOpticalFlow:previousOpticalFlow:motionBlurStrength:submissionMode:destinationFrame:"u8), arg_sourceFrame, arg_nextFrame, arg_previousFrame, arg_nextOpticalFlow, arg_previousOpticalFlow, arg_motionBlurStrength, arg_submissionMode, arg_destinationFrame);
+            new VTMotionBlurParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame.Value, Native.Library, "initWithSourceFrame:nextFrame:previousFrame:nextOpticalFlow:previousOpticalFlow:motionBlurStrength:submissionMode:destinationFrame:"u8), arg_sourceFrame.Handle, arg_nextFrame.Handle, arg_previousFrame.Handle, arg_nextOpticalFlow.Handle, arg_previousOpticalFlow.Handle, arg_motionBlurStrength, (long)arg_submissionMode, arg_destinationFrame.Handle));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
         private static class Cache_NextFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame NextFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextFrame.Value, Native.Library, "nextFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextFrame.Value, Native.Library, "nextFrame"u8)));
         private static class Cache_PreviousFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame PreviousFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrame.Value, Native.Library, "previousFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrame.Value, Native.Library, "previousFrame"u8)));
         private static class Cache_NextOpticalFlow { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorOpticalFlow NextOpticalFlow() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextOpticalFlow.Value, Native.Library, "nextOpticalFlow"u8));
+            new VideoToolbox.VTFrameProcessorOpticalFlow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextOpticalFlow.Value, Native.Library, "nextOpticalFlow"u8)));
         private static class Cache_PreviousOpticalFlow { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorOpticalFlow PreviousOpticalFlow() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousOpticalFlow.Value, Native.Library, "previousOpticalFlow"u8));
+            new VideoToolbox.VTFrameProcessorOpticalFlow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviousOpticalFlow.Value, Native.Library, "previousOpticalFlow"u8)));
         private static class Cache_MotionBlurStrength { internal static nint Value; }
         public nint MotionBlurStrength() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionBlurStrength.Value, Native.Library, "motionBlurStrength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MotionBlurStrength.Value, Native.Library, "motionBlurStrength"u8));
         private static class Cache_SubmissionMode { internal static nint Value; }
         public VideoToolbox.VTMotionBlurParametersSubmissionMode SubmissionMode() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTMotionBlurParametersSubmissionMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmissionMode.Value, Native.Library, "submissionMode"u8));
+            (VideoToolbox.VTMotionBlurParametersSubmissionMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SubmissionMode.Value, Native.Library, "submissionMode"u8));
         private static class Cache_DestinationFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame DestinationFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8)));
     }
     public readonly partial struct VTFrameRateConversionConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -213,43 +213,43 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTFrameRateConversionConfiguration InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision(nint arg_frameWidth, nint arg_frameHeight, bool arg_usePrecomputedFlow, VideoToolbox.VTFrameRateConversionConfigurationQualityPrioritization arg_qualityPrioritization, VideoToolbox.VTFrameRateConversionConfigurationRevision arg_revision) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, bool, VideoToolbox.VTFrameRateConversionConfigurationQualityPrioritization, VideoToolbox.VTFrameRateConversionConfigurationRevision, VTFrameRateConversionConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_usePrecomputedFlow, arg_qualityPrioritization, arg_revision);
+            new VTFrameRateConversionConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_usePrecomputedFlow, (long)arg_qualityPrioritization, (long)arg_revision));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
         private static class Cache_FrameHeight { internal static nint Value; }
         public nint FrameHeight() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
         private static class Cache_UsePrecomputedFlow { internal static nint Value; }
         public bool UsePrecomputedFlow() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsePrecomputedFlow.Value, Native.Library, "usePrecomputedFlow"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsePrecomputedFlow.Value, Native.Library, "usePrecomputedFlow"u8));
         private static class Cache_QualityPrioritization { internal static nint Value; }
         public VideoToolbox.VTFrameRateConversionConfigurationQualityPrioritization QualityPrioritization() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameRateConversionConfigurationQualityPrioritization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QualityPrioritization.Value, Native.Library, "qualityPrioritization"u8));
+            (VideoToolbox.VTFrameRateConversionConfigurationQualityPrioritization)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_QualityPrioritization.Value, Native.Library, "qualityPrioritization"u8));
         private static class Cache_Revision { internal static nint Value; }
         public VideoToolbox.VTFrameRateConversionConfigurationRevision Revision() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameRateConversionConfigurationRevision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
+            (VideoToolbox.VTFrameRateConversionConfigurationRevision)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
         private static class Cache_SupportedRevisions { internal static nint Value; }
         public static Foundation.NSIndexSet SupportedRevisions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisions.Value, Native.Library, "supportedRevisions"u8));
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisions.Value, Native.Library, "supportedRevisions"u8)));
         private static class Cache_DefaultRevision { internal static nint Value; }
         public static VideoToolbox.VTFrameRateConversionConfigurationRevision DefaultRevision() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameRateConversionConfigurationRevision>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRevision.Value, Native.Library, "defaultRevision"u8));
+            (VideoToolbox.VTFrameRateConversionConfigurationRevision)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRevision.Value, Native.Library, "defaultRevision"u8));
         private static class Cache_FrameSupportedPixelFormats { internal static nint Value; }
         public Foundation.NSArray FrameSupportedPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8)));
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary SourcePixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8)));
         private static class Cache_DestinationPixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8)));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_ProcessorSupported { internal static nint Value; }
         public static byte ProcessorSupported() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProcessorSupported.Value, Native.Library, "processorSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProcessorSupported.Value, Native.Library, "processorSupported"u8));
     }
     public readonly partial struct VTFrameRateConversionParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -261,25 +261,25 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames { internal static nint Value; }
         public VTFrameRateConversionParameters InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_nextFrame, VideoToolbox.VTFrameProcessorOpticalFlow arg_opticalFlow, Foundation.NSArray arg_interpolationPhase, VideoToolbox.VTFrameRateConversionParametersSubmissionMode arg_submissionMode, Foundation.NSArray arg_destinationFrame) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorOpticalFlow, Foundation.NSArray, VideoToolbox.VTFrameRateConversionParametersSubmissionMode, Foundation.NSArray, VTFrameRateConversionParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames.Value, Native.Library, "initWithSourceFrame:nextFrame:opticalFlow:interpolationPhase:submissionMode:destinationFrames:"u8), arg_sourceFrame, arg_nextFrame, arg_opticalFlow, arg_interpolationPhase, arg_submissionMode, arg_destinationFrame);
+            new VTFrameRateConversionParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames.Value, Native.Library, "initWithSourceFrame:nextFrame:opticalFlow:interpolationPhase:submissionMode:destinationFrames:"u8), arg_sourceFrame.Handle, arg_nextFrame.Handle, arg_opticalFlow.Handle, arg_interpolationPhase.Handle, (long)arg_submissionMode, arg_destinationFrame.Handle));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
         private static class Cache_NextFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame NextFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextFrame.Value, Native.Library, "nextFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextFrame.Value, Native.Library, "nextFrame"u8)));
         private static class Cache_OpticalFlow { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorOpticalFlow OpticalFlow() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpticalFlow.Value, Native.Library, "opticalFlow"u8));
+            new VideoToolbox.VTFrameProcessorOpticalFlow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OpticalFlow.Value, Native.Library, "opticalFlow"u8)));
         private static class Cache_InterpolationPhase { internal static nint Value; }
         public Foundation.NSArray InterpolationPhase() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterpolationPhase.Value, Native.Library, "interpolationPhase"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InterpolationPhase.Value, Native.Library, "interpolationPhase"u8)));
         private static class Cache_SubmissionMode { internal static nint Value; }
         public VideoToolbox.VTFrameRateConversionParametersSubmissionMode SubmissionMode() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameRateConversionParametersSubmissionMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmissionMode.Value, Native.Library, "submissionMode"u8));
+            (VideoToolbox.VTFrameRateConversionParametersSubmissionMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SubmissionMode.Value, Native.Library, "submissionMode"u8));
         private static class Cache_DestinationFrames { internal static nint Value; }
         public Foundation.NSArray DestinationFrames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8)));
     }
     public readonly partial struct VTOpticalFlowConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -291,40 +291,40 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightQualityPrioritizationRevision { internal static nint Value; }
         public VTOpticalFlowConfiguration InitWithFrameWidthFrameHeightQualityPrioritizationRevision(nint arg_frameWidth, nint arg_frameHeight, VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization arg_qualityPrioritization, VideoToolbox.VTOpticalFlowConfigurationRevision arg_revision) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization, VideoToolbox.VTOpticalFlowConfigurationRevision, VTOpticalFlowConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_qualityPrioritization, arg_revision);
+            new VTOpticalFlowConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, (long)arg_qualityPrioritization, (long)arg_revision));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
         private static class Cache_FrameHeight { internal static nint Value; }
         public nint FrameHeight() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
         private static class Cache_QualityPrioritization { internal static nint Value; }
         public VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization QualityPrioritization() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QualityPrioritization.Value, Native.Library, "qualityPrioritization"u8));
+            (VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_QualityPrioritization.Value, Native.Library, "qualityPrioritization"u8));
         private static class Cache_Revision { internal static nint Value; }
         public VideoToolbox.VTOpticalFlowConfigurationRevision Revision() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTOpticalFlowConfigurationRevision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
+            (VideoToolbox.VTOpticalFlowConfigurationRevision)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
         private static class Cache_SupportedRevisions { internal static nint Value; }
         public static Foundation.NSIndexSet SupportedRevisions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisions.Value, Native.Library, "supportedRevisions"u8));
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisions.Value, Native.Library, "supportedRevisions"u8)));
         private static class Cache_DefaultRevision { internal static nint Value; }
         public static VideoToolbox.VTOpticalFlowConfigurationRevision DefaultRevision() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTOpticalFlowConfigurationRevision>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRevision.Value, Native.Library, "defaultRevision"u8));
+            (VideoToolbox.VTOpticalFlowConfigurationRevision)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRevision.Value, Native.Library, "defaultRevision"u8));
         private static class Cache_FrameSupportedPixelFormats { internal static nint Value; }
         public Foundation.NSArray FrameSupportedPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8)));
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary SourcePixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8)));
         private static class Cache_DestinationPixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8)));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_ProcessorSupported { internal static nint Value; }
         public static byte ProcessorSupported() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProcessorSupported.Value, Native.Library, "processorSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProcessorSupported.Value, Native.Library, "processorSupported"u8));
     }
     public readonly partial struct VTOpticalFlowParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -336,19 +336,19 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow { internal static nint Value; }
         public VTOpticalFlowParameters InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_nextFrame, VideoToolbox.VTOpticalFlowParametersSubmissionMode arg_submissionMode, VideoToolbox.VTFrameProcessorOpticalFlow arg_destinationOpticalFlow) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTOpticalFlowParametersSubmissionMode, VideoToolbox.VTFrameProcessorOpticalFlow, VTOpticalFlowParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow.Value, Native.Library, "initWithSourceFrame:nextFrame:submissionMode:destinationOpticalFlow:"u8), arg_sourceFrame, arg_nextFrame, arg_submissionMode, arg_destinationOpticalFlow);
+            new VTOpticalFlowParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow.Value, Native.Library, "initWithSourceFrame:nextFrame:submissionMode:destinationOpticalFlow:"u8), arg_sourceFrame.Handle, arg_nextFrame.Handle, (long)arg_submissionMode, arg_destinationOpticalFlow.Handle));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
         private static class Cache_NextFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame NextFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextFrame.Value, Native.Library, "nextFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextFrame.Value, Native.Library, "nextFrame"u8)));
         private static class Cache_SubmissionMode { internal static nint Value; }
         public VideoToolbox.VTOpticalFlowParametersSubmissionMode SubmissionMode() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTOpticalFlowParametersSubmissionMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmissionMode.Value, Native.Library, "submissionMode"u8));
+            (VideoToolbox.VTOpticalFlowParametersSubmissionMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SubmissionMode.Value, Native.Library, "submissionMode"u8));
         private static class Cache_DestinationOpticalFlow { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorOpticalFlow DestinationOpticalFlow() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationOpticalFlow.Value, Native.Library, "destinationOpticalFlow"u8));
+            new VideoToolbox.VTFrameProcessorOpticalFlow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationOpticalFlow.Value, Native.Library, "destinationOpticalFlow"u8)));
     }
     public readonly partial struct VTTemporalNoiseFilterConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -360,40 +360,40 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightSourcePixelFormat { internal static nint Value; }
         public VTTemporalNoiseFilterConfiguration InitWithFrameWidthFrameHeightSourcePixelFormat(nint arg_frameWidth, nint arg_frameHeight, uint arg_sourcePixelFormat) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, uint, VTTemporalNoiseFilterConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightSourcePixelFormat.Value, Native.Library, "initWithFrameWidth:frameHeight:sourcePixelFormat:"u8), arg_frameWidth, arg_frameHeight, arg_sourcePixelFormat);
+            new VTTemporalNoiseFilterConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightSourcePixelFormat.Value, Native.Library, "initWithFrameWidth:frameHeight:sourcePixelFormat:"u8), arg_frameWidth, arg_frameHeight, arg_sourcePixelFormat));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
         private static class Cache_FrameHeight { internal static nint Value; }
         public nint FrameHeight() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
         private static class Cache_FrameSupportedPixelFormats { internal static nint Value; }
         public Foundation.NSArray FrameSupportedPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8)));
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary SourcePixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8)));
         private static class Cache_DestinationPixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8)));
         private static class Cache_NextFrameCount { internal static nint Value; }
         public nint NextFrameCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextFrameCount.Value, Native.Library, "nextFrameCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextFrameCount.Value, Native.Library, "nextFrameCount"u8));
         private static class Cache_PreviousFrameCount { internal static nint Value; }
         public nint PreviousFrameCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrameCount.Value, Native.Library, "previousFrameCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrameCount.Value, Native.Library, "previousFrameCount"u8));
         private static class Cache_SupportedSourcePixelFormats { internal static nint Value; }
         public static Foundation.NSArray SupportedSourcePixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedSourcePixelFormats.Value, Native.Library, "supportedSourcePixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedSourcePixelFormats.Value, Native.Library, "supportedSourcePixelFormats"u8)));
         private static class Cache_MaximumDimensions { internal static nint Value; }
         public static CoreMedia.CMVideoDimensions MaximumDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMVideoDimensions(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8));
         private static class Cache_MinimumDimensions { internal static nint Value; }
         public static CoreMedia.CMVideoDimensions MinimumDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMVideoDimensions(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
     }
     public readonly partial struct VTTemporalNoiseFilterParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -405,31 +405,31 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity { internal static nint Value; }
         public VTTemporalNoiseFilterParameters InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, Foundation.NSArray arg_nextFrames, Foundation.NSArray arg_previousFrames, VideoToolbox.VTFrameProcessorFrame arg_destinationFrame, float arg_filterStrength, byte arg_hasDiscontinuity) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, Foundation.NSArray, Foundation.NSArray, VideoToolbox.VTFrameProcessorFrame, float, byte, VTTemporalNoiseFilterParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity.Value, Native.Library, "initWithSourceFrame:nextFrames:previousFrames:destinationFrame:filterStrength:hasDiscontinuity:"u8), arg_sourceFrame, arg_nextFrames, arg_previousFrames, arg_destinationFrame, arg_filterStrength, arg_hasDiscontinuity);
+            new VTTemporalNoiseFilterParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_float_byte_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity.Value, Native.Library, "initWithSourceFrame:nextFrames:previousFrames:destinationFrame:filterStrength:hasDiscontinuity:"u8), arg_sourceFrame.Handle, arg_nextFrames.Handle, arg_previousFrames.Handle, arg_destinationFrame.Handle, arg_filterStrength, arg_hasDiscontinuity));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
         private static class Cache_NextFrames { internal static nint Value; }
         public Foundation.NSArray NextFrames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextFrames.Value, Native.Library, "nextFrames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextFrames.Value, Native.Library, "nextFrames"u8)));
         private static class Cache_PreviousFrames { internal static nint Value; }
         public Foundation.NSArray PreviousFrames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrames.Value, Native.Library, "previousFrames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrames.Value, Native.Library, "previousFrames"u8)));
         private static class Cache_FilterStrength { internal static nint Value; }
         public float FilterStrength() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterStrength.Value, Native.Library, "filterStrength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FilterStrength.Value, Native.Library, "filterStrength"u8));
         private static class Cache_SetFilterStrength { internal static nint Value; }
         public void SetFilterStrength(float arg_filterStrength) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilterStrength.Value, Native.Library, "setFilterStrength:"u8), arg_filterStrength);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilterStrength.Value, Native.Library, "setFilterStrength:"u8), arg_filterStrength);
         private static class Cache_HasDiscontinuity { internal static nint Value; }
         public bool HasDiscontinuity() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasDiscontinuity.Value, Native.Library, "hasDiscontinuity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasDiscontinuity.Value, Native.Library, "hasDiscontinuity"u8));
         private static class Cache_SetHasDiscontinuity { internal static nint Value; }
         public void SetHasDiscontinuity(bool arg_hasDiscontinuity) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHasDiscontinuity.Value, Native.Library, "setHasDiscontinuity:"u8), arg_hasDiscontinuity);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHasDiscontinuity.Value, Native.Library, "setHasDiscontinuity:"u8), arg_hasDiscontinuity);
         private static class Cache_DestinationFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame DestinationFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8)));
     }
     public readonly partial struct VTFrameProcessor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -440,25 +440,25 @@ public static unsafe partial class VideoToolbox
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VTFrameProcessor Init() =>
-            ((delegate* unmanaged<nint, nint, VTFrameProcessor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new VTFrameProcessor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_StartSessionWithConfigurationError { internal static nint Value; }
         public bool StartSessionWithConfigurationError(VideoToolbox.VTFrameProcessorConfigurationProtocol arg_configuration, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorConfigurationProtocol, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartSessionWithConfigurationError.Value, Native.Library, "startSessionWithConfiguration:error:"u8), arg_configuration, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartSessionWithConfigurationError.Value, Native.Library, "startSessionWithConfiguration:error:"u8), arg_configuration.Handle, arg_error);
         private static class Cache_ProcessWithParametersError { internal static nint Value; }
         public bool ProcessWithParametersError(VideoToolbox.VTFrameProcessorParametersProtocol arg_parameters, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorParametersProtocol, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessWithParametersError.Value, Native.Library, "processWithParameters:error:"u8), arg_parameters, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ProcessWithParametersError.Value, Native.Library, "processWithParameters:error:"u8), arg_parameters.Handle, arg_error);
         private static class Cache_ProcessWithParametersCompletionHandler { internal static nint Value; }
         public void ProcessWithParametersCompletionHandler(VideoToolbox.VTFrameProcessorParametersProtocol arg_parameters, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorParametersProtocol, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessWithParametersCompletionHandler.Value, Native.Library, "processWithParameters:completionHandler:"u8), arg_parameters, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProcessWithParametersCompletionHandler.Value, Native.Library, "processWithParameters:completionHandler:"u8), arg_parameters.Handle, arg_completionHandler);
         private static class Cache_ProcessWithParametersFrameOutputHandler { internal static nint Value; }
         public void ProcessWithParametersFrameOutputHandler(VideoToolbox.VTFrameProcessorParametersProtocol arg_parameters, nint arg_frameOutputHandler) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorParametersProtocol, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessWithParametersFrameOutputHandler.Value, Native.Library, "processWithParameters:frameOutputHandler:"u8), arg_parameters, arg_frameOutputHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProcessWithParametersFrameOutputHandler.Value, Native.Library, "processWithParameters:frameOutputHandler:"u8), arg_parameters.Handle, arg_frameOutputHandler);
         private static class Cache_ProcessWithCommandBufferParameters { internal static nint Value; }
         public void ProcessWithCommandBufferParameters(Metal.MTLCommandBufferProtocol arg_commandBuffer, VideoToolbox.VTFrameProcessorParametersProtocol arg_parameters) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, VideoToolbox.VTFrameProcessorParametersProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessWithCommandBufferParameters.Value, Native.Library, "processWithCommandBuffer:parameters:"u8), arg_commandBuffer, arg_parameters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProcessWithCommandBufferParameters.Value, Native.Library, "processWithCommandBuffer:parameters:"u8), arg_commandBuffer.Handle, arg_parameters.Handle);
         private static class Cache_EndSession { internal static nint Value; }
         public void EndSession() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndSession.Value, Native.Library, "endSession"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndSession.Value, Native.Library, "endSession"u8));
     }
     public readonly partial struct VTSuperResolutionScalerConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -470,58 +470,58 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTSuperResolutionScalerConfiguration InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision(nint arg_frameWidth, nint arg_frameHeight, nint arg_scaleFactor, VideoToolbox.VTSuperResolutionScalerConfigurationInputType arg_inputType, bool arg_usePrecomputedFlow, VideoToolbox.VTSuperResolutionScalerConfigurationQualityPrioritization arg_qualityPrioritization, VideoToolbox.VTSuperResolutionScalerConfigurationRevision arg_revision) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, nint, VideoToolbox.VTSuperResolutionScalerConfigurationInputType, bool, VideoToolbox.VTSuperResolutionScalerConfigurationQualityPrioritization, VideoToolbox.VTSuperResolutionScalerConfigurationRevision, VTSuperResolutionScalerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:scaleFactor:inputType:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_scaleFactor, arg_inputType, arg_usePrecomputedFlow, arg_qualityPrioritization, arg_revision);
+            new VTSuperResolutionScalerConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_long_bool_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:scaleFactor:inputType:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_scaleFactor, (long)arg_inputType, arg_usePrecomputedFlow, (long)arg_qualityPrioritization, (long)arg_revision));
         private static class Cache_DownloadConfigurationModelWithCompletionHandler { internal static nint Value; }
         public void DownloadConfigurationModelWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadConfigurationModelWithCompletionHandler.Value, Native.Library, "downloadConfigurationModelWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DownloadConfigurationModelWithCompletionHandler.Value, Native.Library, "downloadConfigurationModelWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
         private static class Cache_FrameHeight { internal static nint Value; }
         public nint FrameHeight() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
         private static class Cache_InputType { internal static nint Value; }
         public VideoToolbox.VTSuperResolutionScalerConfigurationInputType InputType() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTSuperResolutionScalerConfigurationInputType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputType.Value, Native.Library, "inputType"u8));
+            (VideoToolbox.VTSuperResolutionScalerConfigurationInputType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_InputType.Value, Native.Library, "inputType"u8));
         private static class Cache_UsesPrecomputedFlow { internal static nint Value; }
         public bool UsesPrecomputedFlow() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesPrecomputedFlow.Value, Native.Library, "usesPrecomputedFlow"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesPrecomputedFlow.Value, Native.Library, "usesPrecomputedFlow"u8));
         private static class Cache_ScaleFactor { internal static nint Value; }
         public nint ScaleFactor() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScaleFactor.Value, Native.Library, "scaleFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScaleFactor.Value, Native.Library, "scaleFactor"u8));
         private static class Cache_QualityPrioritization { internal static nint Value; }
         public VideoToolbox.VTSuperResolutionScalerConfigurationQualityPrioritization QualityPrioritization() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTSuperResolutionScalerConfigurationQualityPrioritization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QualityPrioritization.Value, Native.Library, "qualityPrioritization"u8));
+            (VideoToolbox.VTSuperResolutionScalerConfigurationQualityPrioritization)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_QualityPrioritization.Value, Native.Library, "qualityPrioritization"u8));
         private static class Cache_Revision { internal static nint Value; }
         public VideoToolbox.VTSuperResolutionScalerConfigurationRevision Revision() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTSuperResolutionScalerConfigurationRevision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
+            (VideoToolbox.VTSuperResolutionScalerConfigurationRevision)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Revision.Value, Native.Library, "revision"u8));
         private static class Cache_SupportedRevisions { internal static nint Value; }
         public static Foundation.NSIndexSet SupportedRevisions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSIndexSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisions.Value, Native.Library, "supportedRevisions"u8));
+            new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedRevisions.Value, Native.Library, "supportedRevisions"u8)));
         private static class Cache_DefaultRevision { internal static nint Value; }
         public static VideoToolbox.VTSuperResolutionScalerConfigurationRevision DefaultRevision() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTSuperResolutionScalerConfigurationRevision>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRevision.Value, Native.Library, "defaultRevision"u8));
+            (VideoToolbox.VTSuperResolutionScalerConfigurationRevision)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRevision.Value, Native.Library, "defaultRevision"u8));
         private static class Cache_FrameSupportedPixelFormats { internal static nint Value; }
         public Foundation.NSArray FrameSupportedPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8)));
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary SourcePixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8)));
         private static class Cache_DestinationPixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8)));
         private static class Cache_ConfigurationModelStatus { internal static nint Value; }
         public VideoToolbox.VTSuperResolutionScalerConfigurationModelStatus ConfigurationModelStatus() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTSuperResolutionScalerConfigurationModelStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationModelStatus.Value, Native.Library, "configurationModelStatus"u8));
+            (VideoToolbox.VTSuperResolutionScalerConfigurationModelStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationModelStatus.Value, Native.Library, "configurationModelStatus"u8));
         private static class Cache_ConfigurationModelPercentageAvailable { internal static nint Value; }
         public float ConfigurationModelPercentageAvailable() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationModelPercentageAvailable.Value, Native.Library, "configurationModelPercentageAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationModelPercentageAvailable.Value, Native.Library, "configurationModelPercentageAvailable"u8));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_SupportedScaleFactors { internal static nint Value; }
         public static Foundation.NSArray SupportedScaleFactors() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedScaleFactors.Value, Native.Library, "supportedScaleFactors"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedScaleFactors.Value, Native.Library, "supportedScaleFactors"u8)));
     }
     public readonly partial struct VTSuperResolutionScalerParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -533,25 +533,25 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame { internal static nint Value; }
         public VTSuperResolutionScalerParameters InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_previousFrame, VideoToolbox.VTFrameProcessorFrame arg_previousOutputFrame, VideoToolbox.VTFrameProcessorOpticalFlow arg_opticalFlow, VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode arg_submissionMode, VideoToolbox.VTFrameProcessorFrame arg_destinationFrame) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorOpticalFlow, VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode, VideoToolbox.VTFrameProcessorFrame, VTSuperResolutionScalerParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame.Value, Native.Library, "initWithSourceFrame:previousFrame:previousOutputFrame:opticalFlow:submissionMode:destinationFrame:"u8), arg_sourceFrame, arg_previousFrame, arg_previousOutputFrame, arg_opticalFlow, arg_submissionMode, arg_destinationFrame);
+            new VTSuperResolutionScalerParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame.Value, Native.Library, "initWithSourceFrame:previousFrame:previousOutputFrame:opticalFlow:submissionMode:destinationFrame:"u8), arg_sourceFrame.Handle, arg_previousFrame.Handle, arg_previousOutputFrame.Handle, arg_opticalFlow.Handle, (long)arg_submissionMode, arg_destinationFrame.Handle));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
         private static class Cache_PreviousFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame PreviousFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrame.Value, Native.Library, "previousFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrame.Value, Native.Library, "previousFrame"u8)));
         private static class Cache_PreviousOutputFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame PreviousOutputFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousOutputFrame.Value, Native.Library, "previousOutputFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviousOutputFrame.Value, Native.Library, "previousOutputFrame"u8)));
         private static class Cache_OpticalFlow { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorOpticalFlow OpticalFlow() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpticalFlow.Value, Native.Library, "opticalFlow"u8));
+            new VideoToolbox.VTFrameProcessorOpticalFlow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OpticalFlow.Value, Native.Library, "opticalFlow"u8)));
         private static class Cache_SubmissionMode { internal static nint Value; }
         public VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode SubmissionMode() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmissionMode.Value, Native.Library, "submissionMode"u8));
+            (VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SubmissionMode.Value, Native.Library, "submissionMode"u8));
         private static class Cache_DestinationFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame DestinationFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8)));
     }
     public readonly partial struct VTLowLatencySuperResolutionScalerConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -563,37 +563,37 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightScaleFactor { internal static nint Value; }
         public VTLowLatencySuperResolutionScalerConfiguration InitWithFrameWidthFrameHeightScaleFactor(nint arg_frameWidth, nint arg_frameHeight, float arg_scaleFactor) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, float, VTLowLatencySuperResolutionScalerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightScaleFactor.Value, Native.Library, "initWithFrameWidth:frameHeight:scaleFactor:"u8), arg_frameWidth, arg_frameHeight, arg_scaleFactor);
+            new VTLowLatencySuperResolutionScalerConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightScaleFactor.Value, Native.Library, "initWithFrameWidth:frameHeight:scaleFactor:"u8), arg_frameWidth, arg_frameHeight, arg_scaleFactor));
         private static class Cache_SupportedScaleFactorsForFrameWidthFrameHeight { internal static nint Value; }
         public static Foundation.NSArray SupportedScaleFactorsForFrameWidthFrameHeight(nint arg_frameWidth, nint arg_frameHeight) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedScaleFactorsForFrameWidthFrameHeight.Value, Native.Library, "supportedScaleFactorsForFrameWidth:frameHeight:"u8), arg_frameWidth, arg_frameHeight);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedScaleFactorsForFrameWidthFrameHeight.Value, Native.Library, "supportedScaleFactorsForFrameWidth:frameHeight:"u8), arg_frameWidth, arg_frameHeight));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
         private static class Cache_FrameHeight { internal static nint Value; }
         public nint FrameHeight() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
         private static class Cache_FrameSupportedPixelFormats { internal static nint Value; }
         public Foundation.NSArray FrameSupportedPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8)));
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary SourcePixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8)));
         private static class Cache_DestinationPixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8)));
         private static class Cache_ScaleFactor { internal static nint Value; }
         public float ScaleFactor() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScaleFactor.Value, Native.Library, "scaleFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ScaleFactor.Value, Native.Library, "scaleFactor"u8));
         private static class Cache_MaximumDimensions { internal static nint Value; }
         public static CoreMedia.CMVideoDimensions MaximumDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMVideoDimensions(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8));
         private static class Cache_MinimumDimensions { internal static nint Value; }
         public static CoreMedia.CMVideoDimensions MinimumDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMVideoDimensions(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
     }
     public readonly partial struct VTLowLatencySuperResolutionScalerParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -605,13 +605,13 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameDestinationFrame { internal static nint Value; }
         public VTLowLatencySuperResolutionScalerParameters InitWithSourceFrameDestinationFrame(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_destinationFrame) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VTLowLatencySuperResolutionScalerParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameDestinationFrame.Value, Native.Library, "initWithSourceFrame:destinationFrame:"u8), arg_sourceFrame, arg_destinationFrame);
+            new VTLowLatencySuperResolutionScalerParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameDestinationFrame.Value, Native.Library, "initWithSourceFrame:destinationFrame:"u8), arg_sourceFrame.Handle, arg_destinationFrame.Handle));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
         private static class Cache_DestinationFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame DestinationFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8)));
     }
     public readonly partial struct VTLowLatencyFrameInterpolationConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -623,34 +623,34 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightNumberOfInterpolatedFrames { internal static nint Value; }
         public VTLowLatencyFrameInterpolationConfiguration InitWithFrameWidthFrameHeightNumberOfInterpolatedFrames(nint arg_frameWidth, nint arg_frameHeight, nint arg_numberOfInterpolatedFrames) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, nint, VTLowLatencyFrameInterpolationConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightNumberOfInterpolatedFrames.Value, Native.Library, "initWithFrameWidth:frameHeight:numberOfInterpolatedFrames:"u8), arg_frameWidth, arg_frameHeight, arg_numberOfInterpolatedFrames);
+            new VTLowLatencyFrameInterpolationConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightNumberOfInterpolatedFrames.Value, Native.Library, "initWithFrameWidth:frameHeight:numberOfInterpolatedFrames:"u8), arg_frameWidth, arg_frameHeight, arg_numberOfInterpolatedFrames));
         private static class Cache_InitWithFrameWidthFrameHeightSpatialScaleFactor { internal static nint Value; }
         public VTLowLatencyFrameInterpolationConfiguration InitWithFrameWidthFrameHeightSpatialScaleFactor(nint arg_frameWidth, nint arg_frameHeight, nint arg_spatialScaleFactor) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, nint, VTLowLatencyFrameInterpolationConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightSpatialScaleFactor.Value, Native.Library, "initWithFrameWidth:frameHeight:spatialScaleFactor:"u8), arg_frameWidth, arg_frameHeight, arg_spatialScaleFactor);
+            new VTLowLatencyFrameInterpolationConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightSpatialScaleFactor.Value, Native.Library, "initWithFrameWidth:frameHeight:spatialScaleFactor:"u8), arg_frameWidth, arg_frameHeight, arg_spatialScaleFactor));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
         private static class Cache_FrameHeight { internal static nint Value; }
         public nint FrameHeight() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameHeight.Value, Native.Library, "frameHeight"u8));
         private static class Cache_SpatialScaleFactor { internal static nint Value; }
         public nint SpatialScaleFactor() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpatialScaleFactor.Value, Native.Library, "spatialScaleFactor"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpatialScaleFactor.Value, Native.Library, "spatialScaleFactor"u8));
         private static class Cache_NumberOfInterpolatedFrames { internal static nint Value; }
         public nint NumberOfInterpolatedFrames() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfInterpolatedFrames.Value, Native.Library, "numberOfInterpolatedFrames"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfInterpolatedFrames.Value, Native.Library, "numberOfInterpolatedFrames"u8));
         private static class Cache_FrameSupportedPixelFormats { internal static nint Value; }
         public Foundation.NSArray FrameSupportedPixelFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FrameSupportedPixelFormats.Value, Native.Library, "frameSupportedPixelFormats"u8)));
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary SourcePixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePixelBufferAttributes.Value, Native.Library, "sourcePixelBufferAttributes"u8)));
         private static class Cache_DestinationPixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8)));
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
     }
     public readonly partial struct VTLowLatencyFrameInterpolationParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -662,19 +662,19 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames { internal static nint Value; }
         public VTLowLatencyFrameInterpolationParameters InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_previousFrame, Foundation.NSArray arg_interpolationPhase, Foundation.NSArray arg_destinationFrames) =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, Foundation.NSArray, Foundation.NSArray, VTLowLatencyFrameInterpolationParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames.Value, Native.Library, "initWithSourceFrame:previousFrame:interpolationPhase:destinationFrames:"u8), arg_sourceFrame, arg_previousFrame, arg_interpolationPhase, arg_destinationFrames);
+            new VTLowLatencyFrameInterpolationParameters(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames.Value, Native.Library, "initWithSourceFrame:previousFrame:interpolationPhase:destinationFrames:"u8), arg_sourceFrame.Handle, arg_previousFrame.Handle, arg_interpolationPhase.Handle, arg_destinationFrames.Handle));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
         private static class Cache_PreviousFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame PreviousFrame() =>
-            ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrame.Value, Native.Library, "previousFrame"u8));
+            new VideoToolbox.VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrame.Value, Native.Library, "previousFrame"u8)));
         private static class Cache_InterpolationPhase { internal static nint Value; }
         public Foundation.NSArray InterpolationPhase() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterpolationPhase.Value, Native.Library, "interpolationPhase"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InterpolationPhase.Value, Native.Library, "interpolationPhase"u8)));
         private static class Cache_DestinationFrames { internal static nint Value; }
         public Foundation.NSArray DestinationFrames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8)));
     }
     public enum VTDecodeFrameFlags : uint
     {
@@ -841,238 +841,238 @@ public static unsafe partial class VideoToolbox
     public const int kVTVideoEncoderAutoWhiteBalanceNotLockedErr = unchecked((int)-19512);
     private static class Cache_VTSessionCopySupportedPropertyDictionary { internal static nint Value; }
     public static int VTSessionCopySupportedPropertyDictionary(void* arg_session, void** arg_supportedPropertyDictionaryOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTSessionCopySupportedPropertyDictionary.Value, Native.Library, "VTSessionCopySupportedPropertyDictionary"))(arg_session, arg_supportedPropertyDictionaryOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionCopySupportedPropertyDictionary.Value, Native.Library, "VTSessionCopySupportedPropertyDictionary"), arg_session, arg_supportedPropertyDictionaryOut, "VTSessionCopySupportedPropertyDictionary");
     private static class Cache_VTSessionSetProperty { internal static nint Value; }
     public static int VTSessionSetProperty(void* arg_session, void* arg_propertyKey, void* arg_propertyValue) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_VTSessionSetProperty.Value, Native.Library, "VTSessionSetProperty"))(arg_session, arg_propertyKey, arg_propertyValue);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionSetProperty.Value, Native.Library, "VTSessionSetProperty"), arg_session, arg_propertyKey, arg_propertyValue, "VTSessionSetProperty");
     private static class Cache_VTSessionCopyProperty { internal static nint Value; }
     public static int VTSessionCopyProperty(void* arg_session, void* arg_propertyKey, void* arg_allocator, void* arg_propertyValueOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_VTSessionCopyProperty.Value, Native.Library, "VTSessionCopyProperty"))(arg_session, arg_propertyKey, arg_allocator, arg_propertyValueOut);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionCopyProperty.Value, Native.Library, "VTSessionCopyProperty"), arg_session, arg_propertyKey, arg_allocator, arg_propertyValueOut, "VTSessionCopyProperty");
     private static class Cache_VTSessionSetProperties { internal static nint Value; }
     public static int VTSessionSetProperties(void* arg_session, void* arg_propertyDictionary) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_VTSessionSetProperties.Value, Native.Library, "VTSessionSetProperties"))(arg_session, arg_propertyDictionary);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionSetProperties.Value, Native.Library, "VTSessionSetProperties"), arg_session, arg_propertyDictionary, "VTSessionSetProperties");
     private static class Cache_VTSessionCopySerializableProperties { internal static nint Value; }
     public static int VTSessionCopySerializableProperties(void* arg_session, void* arg_allocator, void** arg_dictionaryOut) =>
-        ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_VTSessionCopySerializableProperties.Value, Native.Library, "VTSessionCopySerializableProperties"))(arg_session, arg_allocator, arg_dictionaryOut);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionCopySerializableProperties.Value, Native.Library, "VTSessionCopySerializableProperties"), arg_session, arg_allocator, arg_dictionaryOut, "VTSessionCopySerializableProperties");
     private static class Cache_VTCompressionSessionCreate { internal static nint Value; }
     public static int VTCompressionSessionCreate(void* arg_allocator, int arg_width, int arg_height, uint arg_codecType, void* arg_encoderSpecification, void* arg_sourceImageBufferAttributes, void* arg_compressedDataAllocator, void* arg_outputCallback, void* arg_outputCallbackRefCon, void** arg_compressionSessionOut) =>
-        ((delegate* unmanaged<void*, int, int, uint, void*, void*, void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionCreate.Value, Native.Library, "VTCompressionSessionCreate"))(arg_allocator, arg_width, arg_height, arg_codecType, arg_encoderSpecification, arg_sourceImageBufferAttributes, arg_compressedDataAllocator, arg_outputCallback, arg_outputCallbackRefCon, arg_compressionSessionOut);
+        PommeFrameworksDispatch.call_ptr_int_int_uint_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionCreate.Value, Native.Library, "VTCompressionSessionCreate"), arg_allocator, arg_width, arg_height, arg_codecType, arg_encoderSpecification, arg_sourceImageBufferAttributes, arg_compressedDataAllocator, arg_outputCallback, arg_outputCallbackRefCon, arg_compressionSessionOut, "VTCompressionSessionCreate");
     private static class Cache_VTCompressionSessionInvalidate { internal static nint Value; }
     public static void VTCompressionSessionInvalidate(void* arg_session) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_VTCompressionSessionInvalidate.Value, Native.Library, "VTCompressionSessionInvalidate"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTCompressionSessionInvalidate.Value, Native.Library, "VTCompressionSessionInvalidate"), arg_session, "VTCompressionSessionInvalidate");
     private static class Cache_VTCompressionSessionGetTypeID { internal static nint Value; }
     public static ulong VTCompressionSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTCompressionSessionGetTypeID.Value, Native.Library, "VTCompressionSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTCompressionSessionGetTypeID.Value, Native.Library, "VTCompressionSessionGetTypeID"), "VTCompressionSessionGetTypeID");
     private static class Cache_VTCompressionSessionGetPixelBufferPool { internal static nint Value; }
     public static void* VTCompressionSessionGetPixelBufferPool(void* arg_session) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_VTCompressionSessionGetPixelBufferPool.Value, Native.Library, "VTCompressionSessionGetPixelBufferPool"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_VTCompressionSessionGetPixelBufferPool.Value, Native.Library, "VTCompressionSessionGetPixelBufferPool"), arg_session, "VTCompressionSessionGetPixelBufferPool");
     private static class Cache_VTCompressionSessionPrepareToEncodeFrames { internal static nint Value; }
     public static int VTCompressionSessionPrepareToEncodeFrames(void* arg_session) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionPrepareToEncodeFrames.Value, Native.Library, "VTCompressionSessionPrepareToEncodeFrames"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionPrepareToEncodeFrames.Value, Native.Library, "VTCompressionSessionPrepareToEncodeFrames"), arg_session, "VTCompressionSessionPrepareToEncodeFrames");
     private static class Cache_VTCompressionSessionEncodeFrame { internal static nint Value; }
     public static int VTCompressionSessionEncodeFrame(void* arg_session, void* arg_imageBuffer, CoreMedia.CMTime arg_presentationTimeStamp, CoreMedia.CMTime arg_duration, void* arg_frameProperties, void* arg_sourceFrameRefcon, VideoToolbox.VTEncodeInfoFlags* arg_infoFlagsOut) =>
-        ((delegate* unmanaged<void*, void*, CoreMedia.CMTime, CoreMedia.CMTime, void*, void*, VideoToolbox.VTEncodeInfoFlags*, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeFrame.Value, Native.Library, "VTCompressionSessionEncodeFrame"))(arg_session, arg_imageBuffer, arg_presentationTimeStamp, arg_duration, arg_frameProperties, arg_sourceFrameRefcon, arg_infoFlagsOut);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeFrame.Value, Native.Library, "VTCompressionSessionEncodeFrame"), arg_session, arg_imageBuffer, arg_presentationTimeStamp, arg_duration, arg_frameProperties, arg_sourceFrameRefcon, arg_infoFlagsOut, "VTCompressionSessionEncodeFrame");
     private static class Cache_VTCompressionSessionEncodeFrameWithOutputHandler { internal static nint Value; }
     public static int VTCompressionSessionEncodeFrameWithOutputHandler(void* arg_session, void* arg_imageBuffer, CoreMedia.CMTime arg_presentationTimeStamp, CoreMedia.CMTime arg_duration, void* arg_frameProperties, VideoToolbox.VTEncodeInfoFlags* arg_infoFlagsOut, nint arg_outputHandler) =>
-        ((delegate* unmanaged<void*, void*, CoreMedia.CMTime, CoreMedia.CMTime, void*, VideoToolbox.VTEncodeInfoFlags*, nint, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeFrameWithOutputHandler.Value, Native.Library, "VTCompressionSessionEncodeFrameWithOutputHandler"))(arg_session, arg_imageBuffer, arg_presentationTimeStamp, arg_duration, arg_frameProperties, arg_infoFlagsOut, arg_outputHandler);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeFrameWithOutputHandler.Value, Native.Library, "VTCompressionSessionEncodeFrameWithOutputHandler"), arg_session, arg_imageBuffer, arg_presentationTimeStamp, arg_duration, arg_frameProperties, arg_infoFlagsOut, arg_outputHandler, "VTCompressionSessionEncodeFrameWithOutputHandler");
     private static class Cache_VTCompressionSessionCompleteFrames { internal static nint Value; }
     public static int VTCompressionSessionCompleteFrames(void* arg_session, CoreMedia.CMTime arg_completeUntilPresentationTimeStamp) =>
-        ((delegate* unmanaged<void*, CoreMedia.CMTime, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionCompleteFrames.Value, Native.Library, "VTCompressionSessionCompleteFrames"))(arg_session, arg_completeUntilPresentationTimeStamp);
+        PommeFrameworksDispatch.call_ptr_CoreMedia_CMTime_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionCompleteFrames.Value, Native.Library, "VTCompressionSessionCompleteFrames"), arg_session, arg_completeUntilPresentationTimeStamp, "VTCompressionSessionCompleteFrames");
     private static class Cache_VTIsStereoMVHEVCEncodeSupported { internal static nint Value; }
     public static byte VTIsStereoMVHEVCEncodeSupported() =>
-        ((delegate* unmanaged<byte>) ObjCRuntime.Export(ref Cache_VTIsStereoMVHEVCEncodeSupported.Value, Native.Library, "VTIsStereoMVHEVCEncodeSupported"))();
+        PommeFrameworksDispatch.call_byte(ObjCRuntime.Export(ref Cache_VTIsStereoMVHEVCEncodeSupported.Value, Native.Library, "VTIsStereoMVHEVCEncodeSupported"), "VTIsStereoMVHEVCEncodeSupported");
     private static class Cache_VTCompressionSessionEncodeMultiImageFrame { internal static nint Value; }
     public static int VTCompressionSessionEncodeMultiImageFrame(void* arg_session, void* arg_taggedBufferGroup, CoreMedia.CMTime arg_presentationTimeStamp, CoreMedia.CMTime arg_duration, void* arg_frameProperties, void* arg_sourceFrameRefcon, VideoToolbox.VTEncodeInfoFlags* arg_infoFlagsOut) =>
-        ((delegate* unmanaged<void*, void*, CoreMedia.CMTime, CoreMedia.CMTime, void*, void*, VideoToolbox.VTEncodeInfoFlags*, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeMultiImageFrame.Value, Native.Library, "VTCompressionSessionEncodeMultiImageFrame"))(arg_session, arg_taggedBufferGroup, arg_presentationTimeStamp, arg_duration, arg_frameProperties, arg_sourceFrameRefcon, arg_infoFlagsOut);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeMultiImageFrame.Value, Native.Library, "VTCompressionSessionEncodeMultiImageFrame"), arg_session, arg_taggedBufferGroup, arg_presentationTimeStamp, arg_duration, arg_frameProperties, arg_sourceFrameRefcon, arg_infoFlagsOut, "VTCompressionSessionEncodeMultiImageFrame");
     private static class Cache_VTCompressionSessionEncodeMultiImageFrameWithOutputHandler { internal static nint Value; }
     public static int VTCompressionSessionEncodeMultiImageFrameWithOutputHandler(void* arg_session, void* arg_taggedBufferGroup, CoreMedia.CMTime arg_presentationTimeStamp, CoreMedia.CMTime arg_duration, void* arg_frameProperties, VideoToolbox.VTEncodeInfoFlags* arg_infoFlagsOut, nint arg_outputHandler) =>
-        ((delegate* unmanaged<void*, void*, CoreMedia.CMTime, CoreMedia.CMTime, void*, VideoToolbox.VTEncodeInfoFlags*, nint, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeMultiImageFrameWithOutputHandler.Value, Native.Library, "VTCompressionSessionEncodeMultiImageFrameWithOutputHandler"))(arg_session, arg_taggedBufferGroup, arg_presentationTimeStamp, arg_duration, arg_frameProperties, arg_infoFlagsOut, arg_outputHandler);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeMultiImageFrameWithOutputHandler.Value, Native.Library, "VTCompressionSessionEncodeMultiImageFrameWithOutputHandler"), arg_session, arg_taggedBufferGroup, arg_presentationTimeStamp, arg_duration, arg_frameProperties, arg_infoFlagsOut, arg_outputHandler, "VTCompressionSessionEncodeMultiImageFrameWithOutputHandler");
     private static class Cache_VTCompressionSessionBeginPass { internal static nint Value; }
     public static int VTCompressionSessionBeginPass(void* arg_session, VideoToolbox.VTCompressionSessionOptionFlags arg_beginPassFlags, uint* arg_reserved) =>
-        ((delegate* unmanaged<void*, VideoToolbox.VTCompressionSessionOptionFlags, uint*, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionBeginPass.Value, Native.Library, "VTCompressionSessionBeginPass"))(arg_session, arg_beginPassFlags, arg_reserved);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionBeginPass.Value, Native.Library, "VTCompressionSessionBeginPass"), arg_session, (uint)arg_beginPassFlags, arg_reserved, "VTCompressionSessionBeginPass");
     private static class Cache_VTCompressionSessionEndPass { internal static nint Value; }
     public static int VTCompressionSessionEndPass(void* arg_session, byte* arg_furtherPassesRequestedOut, uint* arg_reserved) =>
-        ((delegate* unmanaged<void*, byte*, uint*, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionEndPass.Value, Native.Library, "VTCompressionSessionEndPass"))(arg_session, arg_furtherPassesRequestedOut, arg_reserved);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEndPass.Value, Native.Library, "VTCompressionSessionEndPass"), arg_session, arg_furtherPassesRequestedOut, arg_reserved, "VTCompressionSessionEndPass");
     private static class Cache_VTCompressionSessionGetTimeRangesForNextPass { internal static nint Value; }
     public static int VTCompressionSessionGetTimeRangesForNextPass(void* arg_session, long* arg_timeRangeCountOut, CoreMedia.CMTimeRange** arg_timeRangeArrayOut) =>
-        ((delegate* unmanaged<void*, long*, CoreMedia.CMTimeRange**, int>) ObjCRuntime.Export(ref Cache_VTCompressionSessionGetTimeRangesForNextPass.Value, Native.Library, "VTCompressionSessionGetTimeRangesForNextPass"))(arg_session, arg_timeRangeCountOut, arg_timeRangeArrayOut);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionGetTimeRangesForNextPass.Value, Native.Library, "VTCompressionSessionGetTimeRangesForNextPass"), arg_session, arg_timeRangeCountOut, arg_timeRangeArrayOut, "VTCompressionSessionGetTimeRangesForNextPass");
     private static class Cache_VTDecompressionSessionCreate { internal static nint Value; }
     public static int VTDecompressionSessionCreate(void* arg_allocator, void* arg_videoFormatDescription, void* arg_videoDecoderSpecification, void* arg_destinationImageBufferAttributes, VideoToolbox.VTDecompressionOutputCallbackRecord* arg_outputCallback, void** arg_decompressionSessionOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, VideoToolbox.VTDecompressionOutputCallbackRecord*, void**, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionCreate.Value, Native.Library, "VTDecompressionSessionCreate"))(arg_allocator, arg_videoFormatDescription, arg_videoDecoderSpecification, arg_destinationImageBufferAttributes, arg_outputCallback, arg_decompressionSessionOut);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionCreate.Value, Native.Library, "VTDecompressionSessionCreate"), arg_allocator, arg_videoFormatDescription, arg_videoDecoderSpecification, arg_destinationImageBufferAttributes, arg_outputCallback, arg_decompressionSessionOut, "VTDecompressionSessionCreate");
     private static class Cache_VTDecompressionSessionInvalidate { internal static nint Value; }
     public static void VTDecompressionSessionInvalidate(void* arg_session) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionInvalidate.Value, Native.Library, "VTDecompressionSessionInvalidate"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTDecompressionSessionInvalidate.Value, Native.Library, "VTDecompressionSessionInvalidate"), arg_session, "VTDecompressionSessionInvalidate");
     private static class Cache_VTDecompressionSessionGetTypeID { internal static nint Value; }
     public static ulong VTDecompressionSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionGetTypeID.Value, Native.Library, "VTDecompressionSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTDecompressionSessionGetTypeID.Value, Native.Library, "VTDecompressionSessionGetTypeID"), "VTDecompressionSessionGetTypeID");
     private static class Cache_VTDecompressionSessionDecodeFrame { internal static nint Value; }
     public static int VTDecompressionSessionDecodeFrame(void* arg_session, void* arg_sampleBuffer, VideoToolbox.VTDecodeFrameFlags arg_decodeFlags, void* arg_sourceFrameRefCon, VideoToolbox.VTDecodeInfoFlags* arg_infoFlagsOut) =>
-        ((delegate* unmanaged<void*, void*, VideoToolbox.VTDecodeFrameFlags, void*, VideoToolbox.VTDecodeInfoFlags*, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrame.Value, Native.Library, "VTDecompressionSessionDecodeFrame"))(arg_session, arg_sampleBuffer, arg_decodeFlags, arg_sourceFrameRefCon, arg_infoFlagsOut);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrame.Value, Native.Library, "VTDecompressionSessionDecodeFrame"), arg_session, arg_sampleBuffer, (uint)arg_decodeFlags, arg_sourceFrameRefCon, arg_infoFlagsOut, "VTDecompressionSessionDecodeFrame");
     private static class Cache_VTDecompressionSessionDecodeFrameWithOutputHandler { internal static nint Value; }
     public static int VTDecompressionSessionDecodeFrameWithOutputHandler(void* arg_session, void* arg_sampleBuffer, VideoToolbox.VTDecodeFrameFlags arg_decodeFlags, VideoToolbox.VTDecodeInfoFlags* arg_infoFlagsOut, nint arg_outputHandler) =>
-        ((delegate* unmanaged<void*, void*, VideoToolbox.VTDecodeFrameFlags, VideoToolbox.VTDecodeInfoFlags*, nint, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOutputHandler"))(arg_session, arg_sampleBuffer, arg_decodeFlags, arg_infoFlagsOut, arg_outputHandler);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOutputHandler"), arg_session, arg_sampleBuffer, (uint)arg_decodeFlags, arg_infoFlagsOut, arg_outputHandler, "VTDecompressionSessionDecodeFrameWithOutputHandler");
     private static class Cache_VTDecompressionSessionFinishDelayedFrames { internal static nint Value; }
     public static int VTDecompressionSessionFinishDelayedFrames(void* arg_session) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionFinishDelayedFrames.Value, Native.Library, "VTDecompressionSessionFinishDelayedFrames"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionFinishDelayedFrames.Value, Native.Library, "VTDecompressionSessionFinishDelayedFrames"), arg_session, "VTDecompressionSessionFinishDelayedFrames");
     private static class Cache_VTDecompressionSessionCanAcceptFormatDescription { internal static nint Value; }
     public static byte VTDecompressionSessionCanAcceptFormatDescription(void* arg_session, void* arg_newFormatDesc) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionCanAcceptFormatDescription.Value, Native.Library, "VTDecompressionSessionCanAcceptFormatDescription"))(arg_session, arg_newFormatDesc);
+        PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_VTDecompressionSessionCanAcceptFormatDescription.Value, Native.Library, "VTDecompressionSessionCanAcceptFormatDescription"), arg_session, arg_newFormatDesc, "VTDecompressionSessionCanAcceptFormatDescription");
     private static class Cache_VTDecompressionSessionWaitForAsynchronousFrames { internal static nint Value; }
     public static int VTDecompressionSessionWaitForAsynchronousFrames(void* arg_session) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionWaitForAsynchronousFrames.Value, Native.Library, "VTDecompressionSessionWaitForAsynchronousFrames"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionWaitForAsynchronousFrames.Value, Native.Library, "VTDecompressionSessionWaitForAsynchronousFrames"), arg_session, "VTDecompressionSessionWaitForAsynchronousFrames");
     private static class Cache_VTDecompressionSessionCopyBlackPixelBuffer { internal static nint Value; }
     public static int VTDecompressionSessionCopyBlackPixelBuffer(void* arg_session, void** arg_pixelBufferOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionCopyBlackPixelBuffer.Value, Native.Library, "VTDecompressionSessionCopyBlackPixelBuffer"))(arg_session, arg_pixelBufferOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionCopyBlackPixelBuffer.Value, Native.Library, "VTDecompressionSessionCopyBlackPixelBuffer"), arg_session, arg_pixelBufferOut, "VTDecompressionSessionCopyBlackPixelBuffer");
     private static class Cache_VTIsHardwareDecodeSupported { internal static nint Value; }
     public static byte VTIsHardwareDecodeSupported(uint arg_codecType) =>
-        ((delegate* unmanaged<uint, byte>) ObjCRuntime.Export(ref Cache_VTIsHardwareDecodeSupported.Value, Native.Library, "VTIsHardwareDecodeSupported"))(arg_codecType);
+        PommeFrameworksDispatch.call_uint_byte(ObjCRuntime.Export(ref Cache_VTIsHardwareDecodeSupported.Value, Native.Library, "VTIsHardwareDecodeSupported"), arg_codecType, "VTIsHardwareDecodeSupported");
     private static class Cache_VTIsStereoMVHEVCDecodeSupported { internal static nint Value; }
     public static byte VTIsStereoMVHEVCDecodeSupported() =>
-        ((delegate* unmanaged<byte>) ObjCRuntime.Export(ref Cache_VTIsStereoMVHEVCDecodeSupported.Value, Native.Library, "VTIsStereoMVHEVCDecodeSupported"))();
+        PommeFrameworksDispatch.call_byte(ObjCRuntime.Export(ref Cache_VTIsStereoMVHEVCDecodeSupported.Value, Native.Library, "VTIsStereoMVHEVCDecodeSupported"), "VTIsStereoMVHEVCDecodeSupported");
     private static class Cache_VTDecompressionSessionSetMultiImageCallback { internal static nint Value; }
     public static int VTDecompressionSessionSetMultiImageCallback(void* arg_decompressionSession, void* arg_outputMultiImageCallback, void* arg_outputMultiImageRefcon) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionSetMultiImageCallback.Value, Native.Library, "VTDecompressionSessionSetMultiImageCallback"))(arg_decompressionSession, arg_outputMultiImageCallback, arg_outputMultiImageRefcon);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionSetMultiImageCallback.Value, Native.Library, "VTDecompressionSessionSetMultiImageCallback"), arg_decompressionSession, arg_outputMultiImageCallback, arg_outputMultiImageRefcon, "VTDecompressionSessionSetMultiImageCallback");
     private static class Cache_VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler { internal static nint Value; }
     public static int VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler(void* arg_session, void* arg_sampleBuffer, VideoToolbox.VTDecodeFrameFlags arg_decodeFlags, VideoToolbox.VTDecodeInfoFlags* arg_infoFlagsOut, nint arg_multiImageCapableOutputHandler) =>
-        ((delegate* unmanaged<void*, void*, VideoToolbox.VTDecodeFrameFlags, VideoToolbox.VTDecodeInfoFlags*, nint, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler"))(arg_session, arg_sampleBuffer, arg_decodeFlags, arg_infoFlagsOut, arg_multiImageCapableOutputHandler);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler"), arg_session, arg_sampleBuffer, (uint)arg_decodeFlags, arg_infoFlagsOut, arg_multiImageCapableOutputHandler, "VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler");
     private static class Cache_VTDecompressionSessionDecodeFrameWithOptions { internal static nint Value; }
     public static int VTDecompressionSessionDecodeFrameWithOptions(void* arg_session, void* arg_sampleBuffer, VideoToolbox.VTDecodeFrameFlags arg_decodeFlags, void* arg_frameOptions, void* arg_sourceFrameRefCon, VideoToolbox.VTDecodeInfoFlags* arg_infoFlagsOut) =>
-        ((delegate* unmanaged<void*, void*, VideoToolbox.VTDecodeFrameFlags, void*, void*, VideoToolbox.VTDecodeInfoFlags*, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOptions.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOptions"))(arg_session, arg_sampleBuffer, arg_decodeFlags, arg_frameOptions, arg_sourceFrameRefCon, arg_infoFlagsOut);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOptions.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOptions"), arg_session, arg_sampleBuffer, (uint)arg_decodeFlags, arg_frameOptions, arg_sourceFrameRefCon, arg_infoFlagsOut, "VTDecompressionSessionDecodeFrameWithOptions");
     private static class Cache_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler { internal static nint Value; }
     public static int VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler(void* arg_session, void* arg_sampleBuffer, VideoToolbox.VTDecodeFrameFlags arg_decodeFlags, void* arg_frameOptions, VideoToolbox.VTDecodeInfoFlags* arg_infoFlagsOut, nint arg_outputHandler) =>
-        ((delegate* unmanaged<void*, void*, VideoToolbox.VTDecodeFrameFlags, void*, VideoToolbox.VTDecodeInfoFlags*, nint, int>) ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler"))(arg_session, arg_sampleBuffer, arg_decodeFlags, arg_frameOptions, arg_infoFlagsOut, arg_outputHandler);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler"), arg_session, arg_sampleBuffer, (uint)arg_decodeFlags, arg_frameOptions, arg_infoFlagsOut, arg_outputHandler, "VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler");
     private static class Cache_VTFrameSiloGetTypeID { internal static nint Value; }
     public static ulong VTFrameSiloGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTFrameSiloGetTypeID.Value, Native.Library, "VTFrameSiloGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTFrameSiloGetTypeID.Value, Native.Library, "VTFrameSiloGetTypeID"), "VTFrameSiloGetTypeID");
     private static class Cache_VTFrameSiloCreate { internal static nint Value; }
     public static int VTFrameSiloCreate(void* arg_allocator, void* arg_fileURL, CoreMedia.CMTimeRange arg_timeRange, void* arg_options, void** arg_frameSiloOut) =>
-        ((delegate* unmanaged<void*, void*, CoreMedia.CMTimeRange, void*, void**, int>) ObjCRuntime.Export(ref Cache_VTFrameSiloCreate.Value, Native.Library, "VTFrameSiloCreate"))(arg_allocator, arg_fileURL, arg_timeRange, arg_options, arg_frameSiloOut);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTimeRange_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloCreate.Value, Native.Library, "VTFrameSiloCreate"), arg_allocator, arg_fileURL, arg_timeRange, arg_options, arg_frameSiloOut, "VTFrameSiloCreate");
     private static class Cache_VTFrameSiloAddSampleBuffer { internal static nint Value; }
     public static int VTFrameSiloAddSampleBuffer(void* arg_silo, void* arg_sampleBuffer) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_VTFrameSiloAddSampleBuffer.Value, Native.Library, "VTFrameSiloAddSampleBuffer"))(arg_silo, arg_sampleBuffer);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloAddSampleBuffer.Value, Native.Library, "VTFrameSiloAddSampleBuffer"), arg_silo, arg_sampleBuffer, "VTFrameSiloAddSampleBuffer");
     private static class Cache_VTFrameSiloSetTimeRangesForNextPass { internal static nint Value; }
     public static int VTFrameSiloSetTimeRangesForNextPass(void* arg_silo, long arg_timeRangeCount, CoreMedia.CMTimeRange* arg_timeRangeArray) =>
-        ((delegate* unmanaged<void*, long, CoreMedia.CMTimeRange*, int>) ObjCRuntime.Export(ref Cache_VTFrameSiloSetTimeRangesForNextPass.Value, Native.Library, "VTFrameSiloSetTimeRangesForNextPass"))(arg_silo, arg_timeRangeCount, arg_timeRangeArray);
+        PommeFrameworksDispatch.call_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloSetTimeRangesForNextPass.Value, Native.Library, "VTFrameSiloSetTimeRangesForNextPass"), arg_silo, arg_timeRangeCount, arg_timeRangeArray, "VTFrameSiloSetTimeRangesForNextPass");
     private static class Cache_VTFrameSiloGetProgressOfCurrentPass { internal static nint Value; }
     public static int VTFrameSiloGetProgressOfCurrentPass(void* arg_silo, float* arg_progressOut) =>
-        ((delegate* unmanaged<void*, float*, int>) ObjCRuntime.Export(ref Cache_VTFrameSiloGetProgressOfCurrentPass.Value, Native.Library, "VTFrameSiloGetProgressOfCurrentPass"))(arg_silo, arg_progressOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloGetProgressOfCurrentPass.Value, Native.Library, "VTFrameSiloGetProgressOfCurrentPass"), arg_silo, arg_progressOut, "VTFrameSiloGetProgressOfCurrentPass");
     private static class Cache_VTFrameSiloCallFunctionForEachSampleBuffer { internal static nint Value; }
     public static int VTFrameSiloCallFunctionForEachSampleBuffer(void* arg_silo, CoreMedia.CMTimeRange arg_timeRange, void* arg_refcon, void* arg_callback) =>
-        ((delegate* unmanaged<void*, CoreMedia.CMTimeRange, void*, void*, int>) ObjCRuntime.Export(ref Cache_VTFrameSiloCallFunctionForEachSampleBuffer.Value, Native.Library, "VTFrameSiloCallFunctionForEachSampleBuffer"))(arg_silo, arg_timeRange, arg_refcon, arg_callback);
+        PommeFrameworksDispatch.call_ptr_CoreMedia_CMTimeRange_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloCallFunctionForEachSampleBuffer.Value, Native.Library, "VTFrameSiloCallFunctionForEachSampleBuffer"), arg_silo, arg_timeRange, arg_refcon, arg_callback, "VTFrameSiloCallFunctionForEachSampleBuffer");
     private static class Cache_VTFrameSiloCallBlockForEachSampleBuffer { internal static nint Value; }
     public static int VTFrameSiloCallBlockForEachSampleBuffer(void* arg_silo, CoreMedia.CMTimeRange arg_timeRange, nint arg_handler) =>
-        ((delegate* unmanaged<void*, CoreMedia.CMTimeRange, nint, int>) ObjCRuntime.Export(ref Cache_VTFrameSiloCallBlockForEachSampleBuffer.Value, Native.Library, "VTFrameSiloCallBlockForEachSampleBuffer"))(arg_silo, arg_timeRange, arg_handler);
+        PommeFrameworksDispatch.call_ptr_CoreMedia_CMTimeRange_nint_int(ObjCRuntime.Export(ref Cache_VTFrameSiloCallBlockForEachSampleBuffer.Value, Native.Library, "VTFrameSiloCallBlockForEachSampleBuffer"), arg_silo, arg_timeRange, arg_handler, "VTFrameSiloCallBlockForEachSampleBuffer");
     private static class Cache_VTMultiPassStorageGetTypeID { internal static nint Value; }
     public static ulong VTMultiPassStorageGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTMultiPassStorageGetTypeID.Value, Native.Library, "VTMultiPassStorageGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTMultiPassStorageGetTypeID.Value, Native.Library, "VTMultiPassStorageGetTypeID"), "VTMultiPassStorageGetTypeID");
     private static class Cache_VTMultiPassStorageCreate { internal static nint Value; }
     public static int VTMultiPassStorageCreate(void* arg_allocator, void* arg_fileURL, CoreMedia.CMTimeRange arg_timeRange, void* arg_options, void** arg_multiPassStorageOut) =>
-        ((delegate* unmanaged<void*, void*, CoreMedia.CMTimeRange, void*, void**, int>) ObjCRuntime.Export(ref Cache_VTMultiPassStorageCreate.Value, Native.Library, "VTMultiPassStorageCreate"))(arg_allocator, arg_fileURL, arg_timeRange, arg_options, arg_multiPassStorageOut);
+        PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTimeRange_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTMultiPassStorageCreate.Value, Native.Library, "VTMultiPassStorageCreate"), arg_allocator, arg_fileURL, arg_timeRange, arg_options, arg_multiPassStorageOut, "VTMultiPassStorageCreate");
     private static class Cache_VTMultiPassStorageClose { internal static nint Value; }
     public static int VTMultiPassStorageClose(void* arg_multiPassStorage) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_VTMultiPassStorageClose.Value, Native.Library, "VTMultiPassStorageClose"))(arg_multiPassStorage);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTMultiPassStorageClose.Value, Native.Library, "VTMultiPassStorageClose"), arg_multiPassStorage, "VTMultiPassStorageClose");
     private static class Cache_VTCopyVideoEncoderList { internal static nint Value; }
     public static int VTCopyVideoEncoderList(void* arg_options, void** arg_listOfVideoEncodersOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTCopyVideoEncoderList.Value, Native.Library, "VTCopyVideoEncoderList"))(arg_options, arg_listOfVideoEncodersOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCopyVideoEncoderList.Value, Native.Library, "VTCopyVideoEncoderList"), arg_options, arg_listOfVideoEncodersOut, "VTCopyVideoEncoderList");
     private static class Cache_VTCopySupportedPropertyDictionaryForEncoder { internal static nint Value; }
     public static int VTCopySupportedPropertyDictionaryForEncoder(int arg_width, int arg_height, uint arg_codecType, void* arg_encoderSpecification, void** arg_encoderIDOut, void** arg_supportedPropertiesOut) =>
-        ((delegate* unmanaged<int, int, uint, void*, void**, void**, int>) ObjCRuntime.Export(ref Cache_VTCopySupportedPropertyDictionaryForEncoder.Value, Native.Library, "VTCopySupportedPropertyDictionaryForEncoder"))(arg_width, arg_height, arg_codecType, arg_encoderSpecification, arg_encoderIDOut, arg_supportedPropertiesOut);
+        PommeFrameworksDispatch.call_int_int_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCopySupportedPropertyDictionaryForEncoder.Value, Native.Library, "VTCopySupportedPropertyDictionaryForEncoder"), arg_width, arg_height, arg_codecType, arg_encoderSpecification, arg_encoderIDOut, arg_supportedPropertiesOut, "VTCopySupportedPropertyDictionaryForEncoder");
     private static class Cache_VTCreateCGImageFromCVPixelBuffer { internal static nint Value; }
     public static int VTCreateCGImageFromCVPixelBuffer(void* arg_pixelBuffer, void* arg_options, void** arg_imageOut) =>
-        ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_VTCreateCGImageFromCVPixelBuffer.Value, Native.Library, "VTCreateCGImageFromCVPixelBuffer"))(arg_pixelBuffer, arg_options, arg_imageOut);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCreateCGImageFromCVPixelBuffer.Value, Native.Library, "VTCreateCGImageFromCVPixelBuffer"), arg_pixelBuffer, arg_options, arg_imageOut, "VTCreateCGImageFromCVPixelBuffer");
     private static class Cache_VTRegisterSupplementalVideoDecoderIfAvailable { internal static nint Value; }
     public static void VTRegisterSupplementalVideoDecoderIfAvailable(uint arg_codecType) =>
-        ((delegate* unmanaged<uint, void>) ObjCRuntime.Export(ref Cache_VTRegisterSupplementalVideoDecoderIfAvailable.Value, Native.Library, "VTRegisterSupplementalVideoDecoderIfAvailable"))(arg_codecType);
+        PommeFrameworksDispatch.call_uint_void(ObjCRuntime.Export(ref Cache_VTRegisterSupplementalVideoDecoderIfAvailable.Value, Native.Library, "VTRegisterSupplementalVideoDecoderIfAvailable"), arg_codecType, "VTRegisterSupplementalVideoDecoderIfAvailable");
     private static class Cache_VTCopyVideoDecoderExtensionProperties { internal static nint Value; }
     public static int VTCopyVideoDecoderExtensionProperties(void* arg_formatDesc, void** arg_mediaExtensionPropertiesOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTCopyVideoDecoderExtensionProperties.Value, Native.Library, "VTCopyVideoDecoderExtensionProperties"))(arg_formatDesc, arg_mediaExtensionPropertiesOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCopyVideoDecoderExtensionProperties.Value, Native.Library, "VTCopyVideoDecoderExtensionProperties"), arg_formatDesc, arg_mediaExtensionPropertiesOut, "VTCopyVideoDecoderExtensionProperties");
     private static class Cache_VTCopyRAWProcessorExtensionProperties { internal static nint Value; }
     public static int VTCopyRAWProcessorExtensionProperties(void* arg_formatDesc, void** arg_mediaExtensionPropertiesOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTCopyRAWProcessorExtensionProperties.Value, Native.Library, "VTCopyRAWProcessorExtensionProperties"))(arg_formatDesc, arg_mediaExtensionPropertiesOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCopyRAWProcessorExtensionProperties.Value, Native.Library, "VTCopyRAWProcessorExtensionProperties"), arg_formatDesc, arg_mediaExtensionPropertiesOut, "VTCopyRAWProcessorExtensionProperties");
     private static class Cache_VTPixelTransferSessionCreate { internal static nint Value; }
     public static int VTPixelTransferSessionCreate(void* arg_allocator, void** arg_pixelTransferSessionOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTPixelTransferSessionCreate.Value, Native.Library, "VTPixelTransferSessionCreate"))(arg_allocator, arg_pixelTransferSessionOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTPixelTransferSessionCreate.Value, Native.Library, "VTPixelTransferSessionCreate"), arg_allocator, arg_pixelTransferSessionOut, "VTPixelTransferSessionCreate");
     private static class Cache_VTPixelTransferSessionInvalidate { internal static nint Value; }
     public static void VTPixelTransferSessionInvalidate(void* arg_session) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_VTPixelTransferSessionInvalidate.Value, Native.Library, "VTPixelTransferSessionInvalidate"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTPixelTransferSessionInvalidate.Value, Native.Library, "VTPixelTransferSessionInvalidate"), arg_session, "VTPixelTransferSessionInvalidate");
     private static class Cache_VTPixelTransferSessionGetTypeID { internal static nint Value; }
     public static ulong VTPixelTransferSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTPixelTransferSessionGetTypeID.Value, Native.Library, "VTPixelTransferSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTPixelTransferSessionGetTypeID.Value, Native.Library, "VTPixelTransferSessionGetTypeID"), "VTPixelTransferSessionGetTypeID");
     private static class Cache_VTPixelTransferSessionTransferImage { internal static nint Value; }
     public static int VTPixelTransferSessionTransferImage(void* arg_session, void* arg_sourceBuffer, void* arg_destinationBuffer) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_VTPixelTransferSessionTransferImage.Value, Native.Library, "VTPixelTransferSessionTransferImage"))(arg_session, arg_sourceBuffer, arg_destinationBuffer);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTPixelTransferSessionTransferImage.Value, Native.Library, "VTPixelTransferSessionTransferImage"), arg_session, arg_sourceBuffer, arg_destinationBuffer, "VTPixelTransferSessionTransferImage");
     private static class Cache_VTPixelRotationSessionCreate { internal static nint Value; }
     public static int VTPixelRotationSessionCreate(void* arg_allocator, void** arg_pixelRotationSessionOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTPixelRotationSessionCreate.Value, Native.Library, "VTPixelRotationSessionCreate"))(arg_allocator, arg_pixelRotationSessionOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTPixelRotationSessionCreate.Value, Native.Library, "VTPixelRotationSessionCreate"), arg_allocator, arg_pixelRotationSessionOut, "VTPixelRotationSessionCreate");
     private static class Cache_VTPixelRotationSessionInvalidate { internal static nint Value; }
     public static void VTPixelRotationSessionInvalidate(void* arg_session) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_VTPixelRotationSessionInvalidate.Value, Native.Library, "VTPixelRotationSessionInvalidate"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTPixelRotationSessionInvalidate.Value, Native.Library, "VTPixelRotationSessionInvalidate"), arg_session, "VTPixelRotationSessionInvalidate");
     private static class Cache_VTPixelRotationSessionGetTypeID { internal static nint Value; }
     public static ulong VTPixelRotationSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTPixelRotationSessionGetTypeID.Value, Native.Library, "VTPixelRotationSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTPixelRotationSessionGetTypeID.Value, Native.Library, "VTPixelRotationSessionGetTypeID"), "VTPixelRotationSessionGetTypeID");
     private static class Cache_VTPixelRotationSessionRotateImage { internal static nint Value; }
     public static int VTPixelRotationSessionRotateImage(void* arg_session, void* arg_sourceBuffer, void* arg_destinationBuffer) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_VTPixelRotationSessionRotateImage.Value, Native.Library, "VTPixelRotationSessionRotateImage"))(arg_session, arg_sourceBuffer, arg_destinationBuffer);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTPixelRotationSessionRotateImage.Value, Native.Library, "VTPixelRotationSessionRotateImage"), arg_session, arg_sourceBuffer, arg_destinationBuffer, "VTPixelRotationSessionRotateImage");
     private static class Cache_VTRAWProcessingSessionCreate { internal static nint Value; }
     public static int VTRAWProcessingSessionCreate(void* arg_allocator, void* arg_formatDescription, void* arg_outputPixelBufferAttributes, void* arg_processingSessionOptions, void** arg_processingSessionOut) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCreate.Value, Native.Library, "VTRAWProcessingSessionCreate"))(arg_allocator, arg_formatDescription, arg_outputPixelBufferAttributes, arg_processingSessionOptions, arg_processingSessionOut);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCreate.Value, Native.Library, "VTRAWProcessingSessionCreate"), arg_allocator, arg_formatDescription, arg_outputPixelBufferAttributes, arg_processingSessionOptions, arg_processingSessionOut, "VTRAWProcessingSessionCreate");
     private static class Cache_VTRAWProcessingSessionInvalidate { internal static nint Value; }
     public static void VTRAWProcessingSessionInvalidate(void* arg_session) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionInvalidate.Value, Native.Library, "VTRAWProcessingSessionInvalidate"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionInvalidate.Value, Native.Library, "VTRAWProcessingSessionInvalidate"), arg_session, "VTRAWProcessingSessionInvalidate");
     private static class Cache_VTRAWProcessingSessionGetTypeID { internal static nint Value; }
     public static ulong VTRAWProcessingSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionGetTypeID.Value, Native.Library, "VTRAWProcessingSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionGetTypeID.Value, Native.Library, "VTRAWProcessingSessionGetTypeID"), "VTRAWProcessingSessionGetTypeID");
     private static class Cache_VTRAWProcessingSessionSetParameterChangedHandler { internal static nint Value; }
     public static int VTRAWProcessingSessionSetParameterChangedHandler(void* arg_session, nint arg_parameterChangeHandler) =>
-        ((delegate* unmanaged<void*, nint, int>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetParameterChangedHandler.Value, Native.Library, "VTRAWProcessingSessionSetParameterChangedHandler"))(arg_session, arg_parameterChangeHandler);
+        PommeFrameworksDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetParameterChangedHandler.Value, Native.Library, "VTRAWProcessingSessionSetParameterChangedHandler"), arg_session, arg_parameterChangeHandler, "VTRAWProcessingSessionSetParameterChangedHandler");
     private static class Cache_VTRAWProcessingSessionSetParameterChangedHander { internal static nint Value; }
     public static int VTRAWProcessingSessionSetParameterChangedHander(void* arg_session, nint arg_parameterChangeHandler) =>
-        ((delegate* unmanaged<void*, nint, int>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetParameterChangedHander.Value, Native.Library, "VTRAWProcessingSessionSetParameterChangedHander"))(arg_session, arg_parameterChangeHandler);
+        PommeFrameworksDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetParameterChangedHander.Value, Native.Library, "VTRAWProcessingSessionSetParameterChangedHander"), arg_session, arg_parameterChangeHandler, "VTRAWProcessingSessionSetParameterChangedHander");
     private static class Cache_VTRAWProcessingSessionProcessFrame { internal static nint Value; }
     public static int VTRAWProcessingSessionProcessFrame(void* arg_session, void* arg_inputPixelBuffer, void* arg_frameOptions, nint arg_outputHandler) =>
-        ((delegate* unmanaged<void*, void*, void*, nint, int>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionProcessFrame.Value, Native.Library, "VTRAWProcessingSessionProcessFrame"))(arg_session, arg_inputPixelBuffer, arg_frameOptions, arg_outputHandler);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionProcessFrame.Value, Native.Library, "VTRAWProcessingSessionProcessFrame"), arg_session, arg_inputPixelBuffer, arg_frameOptions, arg_outputHandler, "VTRAWProcessingSessionProcessFrame");
     private static class Cache_VTRAWProcessingSessionCompleteFrames { internal static nint Value; }
     public static int VTRAWProcessingSessionCompleteFrames(void* arg_session) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCompleteFrames.Value, Native.Library, "VTRAWProcessingSessionCompleteFrames"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCompleteFrames.Value, Native.Library, "VTRAWProcessingSessionCompleteFrames"), arg_session, "VTRAWProcessingSessionCompleteFrames");
     private static class Cache_VTRAWProcessingSessionCopyProcessingParameters { internal static nint Value; }
     public static int VTRAWProcessingSessionCopyProcessingParameters(void* arg_session, void** arg_outParameterArray) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCopyProcessingParameters.Value, Native.Library, "VTRAWProcessingSessionCopyProcessingParameters"))(arg_session, arg_outParameterArray);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCopyProcessingParameters.Value, Native.Library, "VTRAWProcessingSessionCopyProcessingParameters"), arg_session, arg_outParameterArray, "VTRAWProcessingSessionCopyProcessingParameters");
     private static class Cache_VTRAWProcessingSessionSetProcessingParameters { internal static nint Value; }
     public static int VTRAWProcessingSessionSetProcessingParameters(void* arg_session, void* arg_processingParameters) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetProcessingParameters.Value, Native.Library, "VTRAWProcessingSessionSetProcessingParameters"))(arg_session, arg_processingParameters);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetProcessingParameters.Value, Native.Library, "VTRAWProcessingSessionSetProcessingParameters"), arg_session, arg_processingParameters, "VTRAWProcessingSessionSetProcessingParameters");
     private static class Cache_VTRegisterProfessionalVideoWorkflowVideoDecoders { internal static nint Value; }
     public static void VTRegisterProfessionalVideoWorkflowVideoDecoders() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_VTRegisterProfessionalVideoWorkflowVideoDecoders.Value, Native.Library, "VTRegisterProfessionalVideoWorkflowVideoDecoders"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_VTRegisterProfessionalVideoWorkflowVideoDecoders.Value, Native.Library, "VTRegisterProfessionalVideoWorkflowVideoDecoders"), "VTRegisterProfessionalVideoWorkflowVideoDecoders");
     private static class Cache_VTRegisterProfessionalVideoWorkflowVideoEncoders { internal static nint Value; }
     public static void VTRegisterProfessionalVideoWorkflowVideoEncoders() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_VTRegisterProfessionalVideoWorkflowVideoEncoders.Value, Native.Library, "VTRegisterProfessionalVideoWorkflowVideoEncoders"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_VTRegisterProfessionalVideoWorkflowVideoEncoders.Value, Native.Library, "VTRegisterProfessionalVideoWorkflowVideoEncoders"), "VTRegisterProfessionalVideoWorkflowVideoEncoders");
     private static class Cache_VTHDRPerFrameMetadataGenerationSessionGetTypeID { internal static nint Value; }
     public static ulong VTHDRPerFrameMetadataGenerationSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionGetTypeID.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionGetTypeID.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionGetTypeID"), "VTHDRPerFrameMetadataGenerationSessionGetTypeID");
     private static class Cache_VTHDRPerFrameMetadataGenerationSessionCreate { internal static nint Value; }
     public static int VTHDRPerFrameMetadataGenerationSessionCreate(void* arg_allocator, float arg_framesPerSecond, void* arg_options, void** arg_hdrPerFrameMetadataGenerationSessionOut) =>
-        ((delegate* unmanaged<void*, float, void*, void**, int>) ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionCreate.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionCreate"))(arg_allocator, arg_framesPerSecond, arg_options, arg_hdrPerFrameMetadataGenerationSessionOut);
+        PommeFrameworksDispatch.call_ptr_float_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionCreate.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionCreate"), arg_allocator, arg_framesPerSecond, arg_options, arg_hdrPerFrameMetadataGenerationSessionOut, "VTHDRPerFrameMetadataGenerationSessionCreate");
     private static class Cache_VTHDRPerFrameMetadataGenerationSessionAttachMetadata { internal static nint Value; }
     public static int VTHDRPerFrameMetadataGenerationSessionAttachMetadata(void* arg_hdrPerFrameMetadataGenerationSession, void* arg_pixelBuffer, byte arg_sceneChange) =>
-        ((delegate* unmanaged<void*, void*, byte, int>) ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionAttachMetadata.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionAttachMetadata"))(arg_hdrPerFrameMetadataGenerationSession, arg_pixelBuffer, arg_sceneChange);
+        PommeFrameworksDispatch.call_ptr_ptr_byte_int(ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionAttachMetadata.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionAttachMetadata"), arg_hdrPerFrameMetadataGenerationSession, arg_pixelBuffer, arg_sceneChange, "VTHDRPerFrameMetadataGenerationSessionAttachMetadata");
     private static class Cache_VTMotionEstimationSessionGetTypeID { internal static nint Value; }
     public static ulong VTMotionEstimationSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionGetTypeID.Value, Native.Library, "VTMotionEstimationSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionGetTypeID.Value, Native.Library, "VTMotionEstimationSessionGetTypeID"), "VTMotionEstimationSessionGetTypeID");
     private static class Cache_VTMotionEstimationSessionCreate { internal static nint Value; }
     public static int VTMotionEstimationSessionCreate(void* arg_allocator, void* arg_motionVectorProcessorSelectionOptions, uint arg_width, uint arg_height, void** arg_motionEstimationSessionOut) =>
-        ((delegate* unmanaged<void*, void*, uint, uint, void**, int>) ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCreate.Value, Native.Library, "VTMotionEstimationSessionCreate"))(arg_allocator, arg_motionVectorProcessorSelectionOptions, arg_width, arg_height, arg_motionEstimationSessionOut);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCreate.Value, Native.Library, "VTMotionEstimationSessionCreate"), arg_allocator, arg_motionVectorProcessorSelectionOptions, arg_width, arg_height, arg_motionEstimationSessionOut, "VTMotionEstimationSessionCreate");
     private static class Cache_VTMotionEstimationSessionCopySourcePixelBufferAttributes { internal static nint Value; }
     public static int VTMotionEstimationSessionCopySourcePixelBufferAttributes(void* arg_motionEstimationSession, void** arg_attributesOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCopySourcePixelBufferAttributes.Value, Native.Library, "VTMotionEstimationSessionCopySourcePixelBufferAttributes"))(arg_motionEstimationSession, arg_attributesOut);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCopySourcePixelBufferAttributes.Value, Native.Library, "VTMotionEstimationSessionCopySourcePixelBufferAttributes"), arg_motionEstimationSession, arg_attributesOut, "VTMotionEstimationSessionCopySourcePixelBufferAttributes");
     private static class Cache_VTMotionEstimationSessionInvalidate { internal static nint Value; }
     public static void VTMotionEstimationSessionInvalidate(void* arg_session) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionInvalidate.Value, Native.Library, "VTMotionEstimationSessionInvalidate"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionInvalidate.Value, Native.Library, "VTMotionEstimationSessionInvalidate"), arg_session, "VTMotionEstimationSessionInvalidate");
     private static class Cache_VTMotionEstimationSessionEstimateMotionVectors { internal static nint Value; }
     public static int VTMotionEstimationSessionEstimateMotionVectors(void* arg_session, void* arg_referenceImage, void* arg_currentImage, VideoToolbox.VTMotionEstimationFrameFlags arg_motionEstimationFrameFlags, void* arg_additionalFrameOptions, nint arg_outputHandler) =>
-        ((delegate* unmanaged<void*, void*, void*, VideoToolbox.VTMotionEstimationFrameFlags, void*, nint, int>) ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionEstimateMotionVectors.Value, Native.Library, "VTMotionEstimationSessionEstimateMotionVectors"))(arg_session, arg_referenceImage, arg_currentImage, arg_motionEstimationFrameFlags, arg_additionalFrameOptions, arg_outputHandler);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionEstimateMotionVectors.Value, Native.Library, "VTMotionEstimationSessionEstimateMotionVectors"), arg_session, arg_referenceImage, arg_currentImage, (uint)arg_motionEstimationFrameFlags, arg_additionalFrameOptions, arg_outputHandler, "VTMotionEstimationSessionEstimateMotionVectors");
     private static class Cache_VTMotionEstimationSessionCompleteFrames { internal static nint Value; }
     public static int VTMotionEstimationSessionCompleteFrames(void* arg_session) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCompleteFrames.Value, Native.Library, "VTMotionEstimationSessionCompleteFrames"))(arg_session);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCompleteFrames.Value, Native.Library, "VTMotionEstimationSessionCompleteFrames"), arg_session, "VTMotionEstimationSessionCompleteFrames");
     private static class Cache_kVTCompressionPropertyKey_NumberOfPendingFrames { internal static nint Value; }
     public static void* kVTCompressionPropertyKey_NumberOfPendingFrames => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_NumberOfPendingFrames.Value, Native.Library, "kVTCompressionPropertyKey_NumberOfPendingFrames");
     private static class Cache_kVTCompressionPropertyKey_PixelBufferPoolIsShared { internal static nint Value; }

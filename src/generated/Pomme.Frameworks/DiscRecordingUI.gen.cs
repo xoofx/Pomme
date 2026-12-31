@@ -74,37 +74,37 @@ public static unsafe partial class DiscRecordingUI
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_InitWithNibName { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithNibName(Foundation.NSString arg_nibName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNibName.Value, Native.Library, "initWithNibName:"u8), arg_nibName);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNibName.Value, Native.Library, "initWithNibName:"u8), arg_nibName.Handle));
         private static class Cache_RunSetupPanel { internal static nint Value; }
         public nint RunSetupPanel() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunSetupPanel.Value, Native.Library, "runSetupPanel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RunSetupPanel.Value, Native.Library, "runSetupPanel"u8));
         private static class Cache_BeginSetupSheetForWindowModalDelegateDidEndSelectorContextInfo { internal static nint Value; }
         public void BeginSetupSheetForWindowModalDelegateDidEndSelectorContextInfo(AppKit.NSWindow arg_owner, ObjCRuntime.ObjCObject arg_modalDelegate, ObjCRuntime.ObjCSelector arg_didEndSelector, void* arg_contextInfo) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSetupSheetForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSetupSheetForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_owner, arg_modalDelegate, arg_didEndSelector, arg_contextInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSetupSheetForWindowModalDelegateDidEndSelectorContextInfo.Value, Native.Library, "beginSetupSheetForWindow:modalDelegate:didEndSelector:contextInfo:"u8), arg_owner.Handle, arg_modalDelegate.Handle, arg_didEndSelector.Handle, arg_contextInfo);
         private static class Cache_Ok { internal static nint Value; }
         public void Ok(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ok.Value, Native.Library, "ok:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Ok.Value, Native.Library, "ok:"u8), arg_sender.Handle);
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel:"u8), arg_sender.Handle);
         private static class Cache_Eject { internal static nint Value; }
         public void Eject(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Eject.Value, Native.Library, "eject:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Eject.Value, Native.Library, "eject:"u8), arg_sender.Handle);
         private static class Cache_Open { internal static nint Value; }
         public void Open(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Open.Value, Native.Library, "open:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Open.Value, Native.Library, "open:"u8), arg_sender.Handle);
         private static class Cache_Close { internal static nint Value; }
         public void Close(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close:"u8), arg_sender.Handle);
         private static class Cache_DeviceSelectionChanged { internal static nint Value; }
         public void DeviceSelectionChanged(DiscRecording.DRDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceSelectionChanged.Value, Native.Library, "deviceSelectionChanged:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeviceSelectionChanged.Value, Native.Library, "deviceSelectionChanged:"u8), arg_device.Handle);
         private static class Cache_MediaStateChanged { internal static nint Value; }
         public bool MediaStateChanged(Foundation.NSDictionary arg_status) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaStateChanged.Value, Native.Library, "mediaStateChanged:"u8), arg_status);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MediaStateChanged.Value, Native.Library, "mediaStateChanged:"u8), arg_status.Handle);
         private static class Cache_SetupForDisplay { internal static nint Value; }
         public void SetupForDisplay() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetupForDisplay.Value, Native.Library, "setupForDisplay"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetupForDisplay.Value, Native.Library, "setupForDisplay"u8));
     }
     public readonly partial struct DRBurnSetupPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -115,37 +115,37 @@ public static unsafe partial class DiscRecordingUI
         public DiscRecordingUI.DRSetupPanel AsDRSetupPanel => new(Handle);
         private static class Cache_SetupPanel { internal static nint Value; }
         public static DiscRecordingUI.DRBurnSetupPanel SetupPanel() =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DRBurnSetupPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetupPanel.Value, Native.Library, "setupPanel"u8));
+            new DiscRecordingUI.DRBurnSetupPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetupPanel.Value, Native.Library, "setupPanel"u8)));
         private static class Cache_SetDefaultButtonTitle { internal static nint Value; }
         public void SetDefaultButtonTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultButtonTitle.Value, Native.Library, "setDefaultButtonTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultButtonTitle.Value, Native.Library, "setDefaultButtonTitle:"u8), arg_title.Handle);
         private static class Cache_SetCanSelectTestBurn { internal static nint Value; }
         public void SetCanSelectTestBurn(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCanSelectTestBurn.Value, Native.Library, "setCanSelectTestBurn:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCanSelectTestBurn.Value, Native.Library, "setCanSelectTestBurn:"u8), arg_flag);
         private static class Cache_SetCanSelectAppendableMedia { internal static nint Value; }
         public void SetCanSelectAppendableMedia(bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCanSelectAppendableMedia.Value, Native.Library, "setCanSelectAppendableMedia:"u8), arg_flag);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCanSelectAppendableMedia.Value, Native.Library, "setCanSelectAppendableMedia:"u8), arg_flag);
         private static class Cache_BurnObject { internal static nint Value; }
         public DiscRecording.DRBurn BurnObject() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRBurn>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BurnObject.Value, Native.Library, "burnObject"u8));
+            new DiscRecording.DRBurn(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BurnObject.Value, Native.Library, "burnObject"u8)));
         private static class Cache_Expand { internal static nint Value; }
         public void Expand(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Expand.Value, Native.Library, "expand:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Expand.Value, Native.Library, "expand:"u8), arg_sender.Handle);
         private static class Cache_BurnSpeed { internal static nint Value; }
         public void BurnSpeed(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BurnSpeed.Value, Native.Library, "burnSpeed:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BurnSpeed.Value, Native.Library, "burnSpeed:"u8), arg_sender.Handle);
         private static class Cache_Appendable { internal static nint Value; }
         public void Appendable(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Appendable.Value, Native.Library, "appendable:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Appendable.Value, Native.Library, "appendable:"u8), arg_sender.Handle);
         private static class Cache_CompletionAction { internal static nint Value; }
         public void CompletionAction(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompletionAction.Value, Native.Library, "completionAction:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompletionAction.Value, Native.Library, "completionAction:"u8), arg_sender.Handle);
         private static class Cache_TestBurn { internal static nint Value; }
         public void TestBurn(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TestBurn.Value, Native.Library, "testBurn:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TestBurn.Value, Native.Library, "testBurn:"u8), arg_sender.Handle);
         private static class Cache_VerifyBurn { internal static nint Value; }
         public void VerifyBurn(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerifyBurn.Value, Native.Library, "verifyBurn:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VerifyBurn.Value, Native.Library, "verifyBurn:"u8), arg_sender.Handle);
     }
     public readonly partial struct DREraseSetupPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -156,13 +156,13 @@ public static unsafe partial class DiscRecordingUI
         public DiscRecordingUI.DRSetupPanel AsDRSetupPanel => new(Handle);
         private static class Cache_SetupPanel { internal static nint Value; }
         public static DiscRecordingUI.DREraseSetupPanel SetupPanel() =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DREraseSetupPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetupPanel.Value, Native.Library, "setupPanel"u8));
+            new DiscRecordingUI.DREraseSetupPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetupPanel.Value, Native.Library, "setupPanel"u8)));
         private static class Cache_EraseObject { internal static nint Value; }
         public DiscRecording.DRErase EraseObject() =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRErase>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraseObject.Value, Native.Library, "eraseObject"u8));
+            new DiscRecording.DRErase(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EraseObject.Value, Native.Library, "eraseObject"u8)));
         private static class Cache_EraseType { internal static nint Value; }
         public void EraseType(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraseType.Value, Native.Library, "eraseType:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EraseType.Value, Native.Library, "eraseType:"u8), arg_sender.Handle);
     }
     public readonly partial struct DRBurnProgressPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -173,28 +173,28 @@ public static unsafe partial class DiscRecordingUI
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_ProgressPanel { internal static nint Value; }
         public static DiscRecordingUI.DRBurnProgressPanel ProgressPanel() =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DRBurnProgressPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProgressPanel.Value, Native.Library, "progressPanel"u8));
+            new DiscRecordingUI.DRBurnProgressPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProgressPanel.Value, Native.Library, "progressPanel"u8)));
         private static class Cache_BeginProgressSheetForBurnLayoutModalForWindow { internal static nint Value; }
         public void BeginProgressSheetForBurnLayoutModalForWindow(DiscRecording.DRBurn arg_burn, ObjCRuntime.ObjCObject arg_layout, AppKit.NSWindow arg_docWindow) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRBurn, ObjCRuntime.ObjCObject, AppKit.NSWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginProgressSheetForBurnLayoutModalForWindow.Value, Native.Library, "beginProgressSheetForBurn:layout:modalForWindow:"u8), arg_burn, arg_layout, arg_docWindow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginProgressSheetForBurnLayoutModalForWindow.Value, Native.Library, "beginProgressSheetForBurn:layout:modalForWindow:"u8), arg_burn.Handle, arg_layout.Handle, arg_docWindow.Handle);
         private static class Cache_BeginProgressPanelForBurnLayout { internal static nint Value; }
         public void BeginProgressPanelForBurnLayout(DiscRecording.DRBurn arg_burn, ObjCRuntime.ObjCObject arg_layout) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRBurn, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginProgressPanelForBurnLayout.Value, Native.Library, "beginProgressPanelForBurn:layout:"u8), arg_burn, arg_layout);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginProgressPanelForBurnLayout.Value, Native.Library, "beginProgressPanelForBurn:layout:"u8), arg_burn.Handle, arg_layout.Handle);
         private static class Cache_SetDescription { internal static nint Value; }
         public void SetDescription(Foundation.NSString arg_description) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDescription.Value, Native.Library, "setDescription:"u8), arg_description);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDescription.Value, Native.Library, "setDescription:"u8), arg_description.Handle);
         private static class Cache_Description { internal static nint Value; }
         public Foundation.NSString Description() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
         private static class Cache_SetVerboseProgressStatus { internal static nint Value; }
         public void SetVerboseProgressStatus(bool arg_verbose) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVerboseProgressStatus.Value, Native.Library, "setVerboseProgressStatus:"u8), arg_verbose);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetVerboseProgressStatus.Value, Native.Library, "setVerboseProgressStatus:"u8), arg_verbose);
         private static class Cache_VerboseProgressStatus { internal static nint Value; }
         public bool VerboseProgressStatus() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerboseProgressStatus.Value, Native.Library, "verboseProgressStatus"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_VerboseProgressStatus.Value, Native.Library, "verboseProgressStatus"u8));
         private static class Cache_StopBurn { internal static nint Value; }
         public void StopBurn(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopBurn.Value, Native.Library, "stopBurn:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopBurn.Value, Native.Library, "stopBurn:"u8), arg_sender.Handle);
     }
     public readonly partial struct DREraseProgressPanel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -205,19 +205,19 @@ public static unsafe partial class DiscRecordingUI
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_ProgressPanel { internal static nint Value; }
         public static DiscRecordingUI.DREraseProgressPanel ProgressPanel() =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DREraseProgressPanel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProgressPanel.Value, Native.Library, "progressPanel"u8));
+            new DiscRecordingUI.DREraseProgressPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProgressPanel.Value, Native.Library, "progressPanel"u8)));
         private static class Cache_BeginProgressSheetForEraseModalForWindow { internal static nint Value; }
         public void BeginProgressSheetForEraseModalForWindow(DiscRecording.DRErase arg_erase, AppKit.NSWindow arg_docWindow) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRErase, AppKit.NSWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginProgressSheetForEraseModalForWindow.Value, Native.Library, "beginProgressSheetForErase:modalForWindow:"u8), arg_erase, arg_docWindow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginProgressSheetForEraseModalForWindow.Value, Native.Library, "beginProgressSheetForErase:modalForWindow:"u8), arg_erase.Handle, arg_docWindow.Handle);
         private static class Cache_BeginProgressPanelForErase { internal static nint Value; }
         public void BeginProgressPanelForErase(DiscRecording.DRErase arg_erase) =>
-            ((delegate* unmanaged<nint, nint, DiscRecording.DRErase, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginProgressPanelForErase.Value, Native.Library, "beginProgressPanelForErase:"u8), arg_erase);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginProgressPanelForErase.Value, Native.Library, "beginProgressPanelForErase:"u8), arg_erase.Handle);
         private static class Cache_SetDescription { internal static nint Value; }
         public void SetDescription(Foundation.NSString arg_description) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDescription.Value, Native.Library, "setDescription:"u8), arg_description);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDescription.Value, Native.Library, "setDescription:"u8), arg_description.Handle);
         private static class Cache_Description { internal static nint Value; }
         public Foundation.NSString Description() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
     }
     public static NSObjectCategory AsDiscRecordingUI(this ObjCRuntime.NSObject value) => new(value.Handle);
     public readonly partial struct NSObjectCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -228,37 +228,37 @@ public static unsafe partial class DiscRecordingUI
         public ObjCRuntime.NSObject Receiver => new(Handle);
         private static class Cache_SetupPanelDeviceCouldBeTarget { internal static nint Value; }
         public bool SetupPanelDeviceCouldBeTarget(DiscRecordingUI.DRSetupPanel arg_aPanel, DiscRecording.DRDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DRSetupPanel, DiscRecording.DRDevice, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelDeviceCouldBeTarget.Value, Native.Library, "setupPanel:deviceCouldBeTarget:"u8), arg_aPanel, arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelDeviceCouldBeTarget.Value, Native.Library, "setupPanel:deviceCouldBeTarget:"u8), arg_aPanel.Handle, arg_device.Handle);
         private static class Cache_SetupPanelDetermineBestDeviceOfAOrB { internal static nint Value; }
         public DiscRecording.DRDevice SetupPanelDetermineBestDeviceOfAOrB(DiscRecordingUI.DRSetupPanel arg_aPanel, DiscRecording.DRDevice arg_deviceA, DiscRecording.DRDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DRSetupPanel, DiscRecording.DRDevice, DiscRecording.DRDevice, DiscRecording.DRDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelDetermineBestDeviceOfAOrB.Value, Native.Library, "setupPanel:determineBestDeviceOfA:orB:"u8), arg_aPanel, arg_deviceA, arg_device);
+            new DiscRecording.DRDevice(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelDetermineBestDeviceOfAOrB.Value, Native.Library, "setupPanel:determineBestDeviceOfA:orB:"u8), arg_aPanel.Handle, arg_deviceA.Handle, arg_device.Handle));
         private static class Cache_SetupPanelDeviceSelectionChanged { internal static nint Value; }
         public void SetupPanelDeviceSelectionChanged(Foundation.NSNotification arg_aNotification) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelDeviceSelectionChanged.Value, Native.Library, "setupPanelDeviceSelectionChanged:"u8), arg_aNotification);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelDeviceSelectionChanged.Value, Native.Library, "setupPanelDeviceSelectionChanged:"u8), arg_aNotification.Handle);
         private static class Cache_SetupPanelShouldHandleMediaReservations { internal static nint Value; }
         public bool SetupPanelShouldHandleMediaReservations(DiscRecordingUI.DRSetupPanel arg_aPanel) =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DRSetupPanel, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelShouldHandleMediaReservations.Value, Native.Library, "setupPanelShouldHandleMediaReservations:"u8), arg_aPanel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelShouldHandleMediaReservations.Value, Native.Library, "setupPanelShouldHandleMediaReservations:"u8), arg_aPanel.Handle);
         private static class Cache_SetupPanelDeviceContainsSuitableMediaPromptString { internal static nint Value; }
         public bool SetupPanelDeviceContainsSuitableMediaPromptString(DiscRecordingUI.DRSetupPanel arg_aPanel, DiscRecording.DRDevice arg_device, Foundation.NSString* arg_prompt) =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DRSetupPanel, DiscRecording.DRDevice, Foundation.NSString*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelDeviceContainsSuitableMediaPromptString.Value, Native.Library, "setupPanel:deviceContainsSuitableMedia:promptString:"u8), arg_aPanel, arg_device, arg_prompt);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetupPanelDeviceContainsSuitableMediaPromptString.Value, Native.Library, "setupPanel:deviceContainsSuitableMedia:promptString:"u8), arg_aPanel.Handle, arg_device.Handle, arg_prompt);
         private static class Cache_BurnProgressPanelWillBegin { internal static nint Value; }
         public void BurnProgressPanelWillBegin(Foundation.NSNotification arg_aNotification) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BurnProgressPanelWillBegin.Value, Native.Library, "burnProgressPanelWillBegin:"u8), arg_aNotification);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BurnProgressPanelWillBegin.Value, Native.Library, "burnProgressPanelWillBegin:"u8), arg_aNotification.Handle);
         private static class Cache_BurnProgressPanelDidFinish { internal static nint Value; }
         public void BurnProgressPanelDidFinish(Foundation.NSNotification arg_aNotification) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BurnProgressPanelDidFinish.Value, Native.Library, "burnProgressPanelDidFinish:"u8), arg_aNotification);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BurnProgressPanelDidFinish.Value, Native.Library, "burnProgressPanelDidFinish:"u8), arg_aNotification.Handle);
         private static class Cache_BurnProgressPanelBurnDidFinish { internal static nint Value; }
         public bool BurnProgressPanelBurnDidFinish(DiscRecordingUI.DRBurnProgressPanel arg_theBurnPanel, DiscRecording.DRBurn arg_burn) =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DRBurnProgressPanel, DiscRecording.DRBurn, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BurnProgressPanelBurnDidFinish.Value, Native.Library, "burnProgressPanel:burnDidFinish:"u8), arg_theBurnPanel, arg_burn);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_BurnProgressPanelBurnDidFinish.Value, Native.Library, "burnProgressPanel:burnDidFinish:"u8), arg_theBurnPanel.Handle, arg_burn.Handle);
         private static class Cache_EraseProgressPanelWillBegin { internal static nint Value; }
         public void EraseProgressPanelWillBegin(Foundation.NSNotification arg_aNotification) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraseProgressPanelWillBegin.Value, Native.Library, "eraseProgressPanelWillBegin:"u8), arg_aNotification);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EraseProgressPanelWillBegin.Value, Native.Library, "eraseProgressPanelWillBegin:"u8), arg_aNotification.Handle);
         private static class Cache_EraseProgressPanelDidFinish { internal static nint Value; }
         public void EraseProgressPanelDidFinish(Foundation.NSNotification arg_aNotification) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraseProgressPanelDidFinish.Value, Native.Library, "eraseProgressPanelDidFinish:"u8), arg_aNotification);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EraseProgressPanelDidFinish.Value, Native.Library, "eraseProgressPanelDidFinish:"u8), arg_aNotification.Handle);
         private static class Cache_EraseProgressPanelEraseDidFinish { internal static nint Value; }
         public bool EraseProgressPanelEraseDidFinish(DiscRecordingUI.DREraseProgressPanel arg_theErasePanel, DiscRecording.DRErase arg_erase) =>
-            ((delegate* unmanaged<nint, nint, DiscRecordingUI.DREraseProgressPanel, DiscRecording.DRErase, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraseProgressPanelEraseDidFinish.Value, Native.Library, "eraseProgressPanel:eraseDidFinish:"u8), arg_theErasePanel, arg_erase);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EraseProgressPanelEraseDidFinish.Value, Native.Library, "eraseProgressPanel:eraseDidFinish:"u8), arg_theErasePanel.Handle, arg_erase.Handle);
     }
     public const uint kDRBurnSessionOK = unchecked((uint)1);
     public const uint kDRBurnSessionCancel = unchecked((uint)0);
@@ -283,40 +283,40 @@ public static unsafe partial class DiscRecordingUI
     public const uint kEraseSessionProgressDialogDefaultOptions = unchecked((uint)0);
     private static class Cache_DRBurnSessionGetTypeID { internal static nint Value; }
     public static ulong DRBurnSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRBurnSessionGetTypeID.Value, Native.Library, "DRBurnSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRBurnSessionGetTypeID.Value, Native.Library, "DRBurnSessionGetTypeID"), "DRBurnSessionGetTypeID");
     private static class Cache_DRBurnSessionCreate { internal static nint Value; }
     public static void* DRBurnSessionCreate() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_DRBurnSessionCreate.Value, Native.Library, "DRBurnSessionCreate"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRBurnSessionCreate.Value, Native.Library, "DRBurnSessionCreate"), "DRBurnSessionCreate");
     private static class Cache_DRBurnSessionSetBurn { internal static nint Value; }
     public static void DRBurnSessionSetBurn(void* arg_burnSession, void* arg_burn) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRBurnSessionSetBurn.Value, Native.Library, "DRBurnSessionSetBurn"))(arg_burnSession, arg_burn);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRBurnSessionSetBurn.Value, Native.Library, "DRBurnSessionSetBurn"), arg_burnSession, arg_burn, "DRBurnSessionSetBurn");
     private static class Cache_DRBurnSessionGetBurn { internal static nint Value; }
     public static void* DRBurnSessionGetBurn(void* arg_burnSession) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRBurnSessionGetBurn.Value, Native.Library, "DRBurnSessionGetBurn"))(arg_burnSession);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnSessionGetBurn.Value, Native.Library, "DRBurnSessionGetBurn"), arg_burnSession, "DRBurnSessionGetBurn");
     private static class Cache_DRBurnSessionSetupDialog { internal static nint Value; }
     public static sbyte DRBurnSessionSetupDialog(void* arg_burnSession, DiscRecordingUI.DRBurnSessionSetupDialogOptions* arg_options, DiscRecordingUI.DRBurnSessionSetupCallbacks* arg_setupCallbacks) =>
-        ((delegate* unmanaged<void*, DiscRecordingUI.DRBurnSessionSetupDialogOptions*, DiscRecordingUI.DRBurnSessionSetupCallbacks*, sbyte>) ObjCRuntime.Export(ref Cache_DRBurnSessionSetupDialog.Value, Native.Library, "DRBurnSessionSetupDialog"))(arg_burnSession, arg_options, arg_setupCallbacks);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_sbyte(ObjCRuntime.Export(ref Cache_DRBurnSessionSetupDialog.Value, Native.Library, "DRBurnSessionSetupDialog"), arg_burnSession, arg_options, arg_setupCallbacks, "DRBurnSessionSetupDialog");
     private static class Cache_DRBurnSessionBeginProgressDialog { internal static nint Value; }
     public static void DRBurnSessionBeginProgressDialog(void* arg_burnSession, void* arg_layout, DiscRecordingUI.DRBurnSessionProgressDialogOptions* arg_options, DiscRecordingUI.DRBurnSessionProgressCallbacks* arg_progressCallbacks) =>
-        ((delegate* unmanaged<void*, void*, DiscRecordingUI.DRBurnSessionProgressDialogOptions*, DiscRecordingUI.DRBurnSessionProgressCallbacks*, void>) ObjCRuntime.Export(ref Cache_DRBurnSessionBeginProgressDialog.Value, Native.Library, "DRBurnSessionBeginProgressDialog"))(arg_burnSession, arg_layout, arg_options, arg_progressCallbacks);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRBurnSessionBeginProgressDialog.Value, Native.Library, "DRBurnSessionBeginProgressDialog"), arg_burnSession, arg_layout, arg_options, arg_progressCallbacks, "DRBurnSessionBeginProgressDialog");
     private static class Cache_DREraseSessionGetTypeID { internal static nint Value; }
     public static ulong DREraseSessionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DREraseSessionGetTypeID.Value, Native.Library, "DREraseSessionGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DREraseSessionGetTypeID.Value, Native.Library, "DREraseSessionGetTypeID"), "DREraseSessionGetTypeID");
     private static class Cache_DREraseSessionCreate { internal static nint Value; }
     public static void* DREraseSessionCreate() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_DREraseSessionCreate.Value, Native.Library, "DREraseSessionCreate"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DREraseSessionCreate.Value, Native.Library, "DREraseSessionCreate"), "DREraseSessionCreate");
     private static class Cache_DREraseSessionSetErase { internal static nint Value; }
     public static void DREraseSessionSetErase(void* arg_eraseSession, void* arg_erase) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DREraseSessionSetErase.Value, Native.Library, "DREraseSessionSetErase"))(arg_eraseSession, arg_erase);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DREraseSessionSetErase.Value, Native.Library, "DREraseSessionSetErase"), arg_eraseSession, arg_erase, "DREraseSessionSetErase");
     private static class Cache_DREraseSessionGetErase { internal static nint Value; }
     public static void* DREraseSessionGetErase(void* arg_eraseSession) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DREraseSessionGetErase.Value, Native.Library, "DREraseSessionGetErase"))(arg_eraseSession);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseSessionGetErase.Value, Native.Library, "DREraseSessionGetErase"), arg_eraseSession, "DREraseSessionGetErase");
     private static class Cache_DREraseSessionSetupDialog { internal static nint Value; }
     public static sbyte DREraseSessionSetupDialog(void* arg_eraseSession, DiscRecordingUI.DREraseSessionSetupDialogOptions* arg_options, DiscRecordingUI.DREraseSessionSetupCallbacks* arg_setupCallbacks) =>
-        ((delegate* unmanaged<void*, DiscRecordingUI.DREraseSessionSetupDialogOptions*, DiscRecordingUI.DREraseSessionSetupCallbacks*, sbyte>) ObjCRuntime.Export(ref Cache_DREraseSessionSetupDialog.Value, Native.Library, "DREraseSessionSetupDialog"))(arg_eraseSession, arg_options, arg_setupCallbacks);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_sbyte(ObjCRuntime.Export(ref Cache_DREraseSessionSetupDialog.Value, Native.Library, "DREraseSessionSetupDialog"), arg_eraseSession, arg_options, arg_setupCallbacks, "DREraseSessionSetupDialog");
     private static class Cache_DREraseSessionBeginProgressDialog { internal static nint Value; }
     public static void DREraseSessionBeginProgressDialog(void* arg_eraseSession, DiscRecordingUI.DREraseSessionProgressDialogOptions* arg_options, DiscRecordingUI.DREraseSessionProgressCallbacks* arg_progressCallbacks) =>
-        ((delegate* unmanaged<void*, DiscRecordingUI.DREraseSessionProgressDialogOptions*, DiscRecordingUI.DREraseSessionProgressCallbacks*, void>) ObjCRuntime.Export(ref Cache_DREraseSessionBeginProgressDialog.Value, Native.Library, "DREraseSessionBeginProgressDialog"))(arg_eraseSession, arg_options, arg_progressCallbacks);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DREraseSessionBeginProgressDialog.Value, Native.Library, "DREraseSessionBeginProgressDialog"), arg_eraseSession, arg_options, arg_progressCallbacks, "DREraseSessionBeginProgressDialog");
     private static class Cache_DRSetupPanelDeviceSelectionChangedNotification { internal static nint Value; }
     public static Foundation.NSString DRSetupPanelDeviceSelectionChangedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_DRSetupPanelDeviceSelectionChangedNotification.Value, Native.Library, "DRSetupPanelDeviceSelectionChangedNotification");
     private static class Cache_DRSetupPanelSelectedDeviceKey { internal static nint Value; }

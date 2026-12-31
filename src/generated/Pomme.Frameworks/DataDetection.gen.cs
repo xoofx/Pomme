@@ -15,7 +15,7 @@ public static unsafe partial class DataDetection
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MatchedString { internal static nint Value; }
         public Foundation.NSString MatchedString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchedString.Value, Native.Library, "matchedString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchedString.Value, Native.Library, "matchedString"u8)));
     }
     public readonly partial struct DDMatchLink(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -26,7 +26,7 @@ public static unsafe partial class DataDetection
         public DataDetection.DDMatch AsDDMatch => new(Handle);
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
     }
     public readonly partial struct DDMatchPhoneNumber(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -37,10 +37,10 @@ public static unsafe partial class DataDetection
         public DataDetection.DDMatch AsDDMatch => new(Handle);
         private static class Cache_PhoneNumber { internal static nint Value; }
         public Foundation.NSString PhoneNumber() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhoneNumber.Value, Native.Library, "phoneNumber"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PhoneNumber.Value, Native.Library, "phoneNumber"u8)));
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8)));
     }
     public readonly partial struct DDMatchEmailAddress(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -51,10 +51,10 @@ public static unsafe partial class DataDetection
         public DataDetection.DDMatch AsDDMatch => new(Handle);
         private static class Cache_EmailAddress { internal static nint Value; }
         public Foundation.NSString EmailAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmailAddress.Value, Native.Library, "emailAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmailAddress.Value, Native.Library, "emailAddress"u8)));
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8)));
     }
     public readonly partial struct DDMatchPostalAddress(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -65,19 +65,19 @@ public static unsafe partial class DataDetection
         public DataDetection.DDMatch AsDDMatch => new(Handle);
         private static class Cache_Street { internal static nint Value; }
         public Foundation.NSString Street() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Street.Value, Native.Library, "street"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Street.Value, Native.Library, "street"u8)));
         private static class Cache_City { internal static nint Value; }
         public Foundation.NSString City() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_City.Value, Native.Library, "city"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_City.Value, Native.Library, "city"u8)));
         private static class Cache_State { internal static nint Value; }
         public Foundation.NSString State() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8)));
         private static class Cache_PostalCode { internal static nint Value; }
         public Foundation.NSString PostalCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PostalCode.Value, Native.Library, "postalCode"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PostalCode.Value, Native.Library, "postalCode"u8)));
         private static class Cache_Country { internal static nint Value; }
         public Foundation.NSString Country() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Country.Value, Native.Library, "country"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Country.Value, Native.Library, "country"u8)));
     }
     public readonly partial struct DDMatchCalendarEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -88,19 +88,19 @@ public static unsafe partial class DataDetection
         public DataDetection.DDMatch AsDDMatch => new(Handle);
         private static class Cache_IsAllDay { internal static nint Value; }
         public bool IsAllDay() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAllDay.Value, Native.Library, "isAllDay"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAllDay.Value, Native.Library, "isAllDay"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_StartTimeZone { internal static nint Value; }
         public Foundation.NSTimeZone StartTimeZone() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSTimeZone>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartTimeZone.Value, Native.Library, "startTimeZone"u8));
+            new Foundation.NSTimeZone(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartTimeZone.Value, Native.Library, "startTimeZone"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_EndTimeZone { internal static nint Value; }
         public Foundation.NSTimeZone EndTimeZone() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSTimeZone>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndTimeZone.Value, Native.Library, "endTimeZone"u8));
+            new Foundation.NSTimeZone(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndTimeZone.Value, Native.Library, "endTimeZone"u8)));
     }
     public readonly partial struct DDMatchShipmentTrackingNumber(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -111,10 +111,10 @@ public static unsafe partial class DataDetection
         public DataDetection.DDMatch AsDDMatch => new(Handle);
         private static class Cache_Carrier { internal static nint Value; }
         public Foundation.NSString Carrier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Carrier.Value, Native.Library, "carrier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Carrier.Value, Native.Library, "carrier"u8)));
         private static class Cache_TrackingNumber { internal static nint Value; }
         public Foundation.NSString TrackingNumber() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrackingNumber.Value, Native.Library, "trackingNumber"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TrackingNumber.Value, Native.Library, "trackingNumber"u8)));
     }
     public readonly partial struct DDMatchFlightNumber(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -125,10 +125,10 @@ public static unsafe partial class DataDetection
         public DataDetection.DDMatch AsDDMatch => new(Handle);
         private static class Cache_Airline { internal static nint Value; }
         public Foundation.NSString Airline() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Airline.Value, Native.Library, "airline"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Airline.Value, Native.Library, "airline"u8)));
         private static class Cache_FlightNumber { internal static nint Value; }
         public Foundation.NSString FlightNumber() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FlightNumber.Value, Native.Library, "flightNumber"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FlightNumber.Value, Native.Library, "flightNumber"u8)));
     }
     public readonly partial struct DDMatchMoneyAmount(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -139,9 +139,9 @@ public static unsafe partial class DataDetection
         public DataDetection.DDMatch AsDDMatch => new(Handle);
         private static class Cache_Currency { internal static nint Value; }
         public Foundation.NSString Currency() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Currency.Value, Native.Library, "currency"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Currency.Value, Native.Library, "currency"u8)));
         private static class Cache_Amount { internal static nint Value; }
         public double Amount() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Amount.Value, Native.Library, "amount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Amount.Value, Native.Library, "amount"u8));
     }
 }

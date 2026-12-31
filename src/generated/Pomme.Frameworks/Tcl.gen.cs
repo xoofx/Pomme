@@ -885,1747 +885,1747 @@ public static unsafe partial class Tcl
     }
     private static class Cache_Tcl_IncrRefCount { internal static nint Value; }
     public static void Tcl_IncrRefCount(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_IncrRefCount.Value, Native.Library, "Tcl_IncrRefCount"))(arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_IncrRefCount.Value, Native.Library, "Tcl_IncrRefCount"), arg_objPtr, "Tcl_IncrRefCount");
     private static class Cache_Tcl_DecrRefCount { internal static nint Value; }
     public static void Tcl_DecrRefCount(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DecrRefCount.Value, Native.Library, "Tcl_DecrRefCount"))(arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DecrRefCount.Value, Native.Library, "Tcl_DecrRefCount"), arg_objPtr, "Tcl_DecrRefCount");
     private static class Cache_Tcl_IsShared { internal static nint Value; }
     public static int Tcl_IsShared(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_IsShared.Value, Native.Library, "Tcl_IsShared"))(arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_IsShared.Value, Native.Library, "Tcl_IsShared"), arg_objPtr, "Tcl_IsShared");
     private static class Cache_Tcl_InitStubs { internal static nint Value; }
     public static sbyte* Tcl_InitStubs(Tcl.Tcl_Interp* arg_interp, sbyte* arg_version, int arg_exact) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_InitStubs.Value, Native.Library, "Tcl_InitStubs"))(arg_interp, arg_version, arg_exact);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_InitStubs.Value, Native.Library, "Tcl_InitStubs"), arg_interp, arg_version, arg_exact, "Tcl_InitStubs");
     private static class Cache_TclTomMathInitializeStubs { internal static nint Value; }
     public static sbyte* TclTomMathInitializeStubs(Tcl.Tcl_Interp* arg_interp, sbyte* arg_version, int arg_epoch, int arg_revision) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int, sbyte*>) ObjCRuntime.Export(ref Cache_TclTomMathInitializeStubs.Value, Native.Library, "TclTomMathInitializeStubs"))(arg_interp, arg_version, arg_epoch, arg_revision);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_int_int_ptr(ObjCRuntime.Export(ref Cache_TclTomMathInitializeStubs.Value, Native.Library, "TclTomMathInitializeStubs"), arg_interp, arg_version, arg_epoch, arg_revision, "TclTomMathInitializeStubs");
     private static class Cache_Tcl_Main { internal static nint Value; }
     public static void Tcl_Main(int arg_argc, sbyte** arg_argv, void* arg_appInitProc) =>
-        ((delegate* unmanaged<int, sbyte**, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_Main.Value, Native.Library, "Tcl_Main"))(arg_argc, arg_argv, arg_appInitProc);
+        PommeFrameworksDispatch.call_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_Main.Value, Native.Library, "Tcl_Main"), arg_argc, arg_argv, arg_appInitProc, "Tcl_Main");
     private static class Cache_Tcl_PkgInitStubsCheck { internal static nint Value; }
     public static sbyte* Tcl_PkgInitStubsCheck(Tcl.Tcl_Interp* arg_interp, sbyte* arg_version, int arg_exact) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_PkgInitStubsCheck.Value, Native.Library, "Tcl_PkgInitStubsCheck"))(arg_interp, arg_version, arg_exact);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_PkgInitStubsCheck.Value, Native.Library, "Tcl_PkgInitStubsCheck"), arg_interp, arg_version, arg_exact, "Tcl_PkgInitStubsCheck");
     private static class Cache_Tcl_GetMemoryInfo { internal static nint Value; }
     public static void Tcl_GetMemoryInfo(Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_GetMemoryInfo.Value, Native.Library, "Tcl_GetMemoryInfo"))(arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_GetMemoryInfo.Value, Native.Library, "Tcl_GetMemoryInfo"), arg_dsPtr, "Tcl_GetMemoryInfo");
     private static class Cache_Tcl_PkgProvideEx { internal static nint Value; }
     public static int Tcl_PkgProvideEx(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, sbyte* arg_version, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_PkgProvideEx.Value, Native.Library, "Tcl_PkgProvideEx"))(arg_interp, arg_name, arg_version, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_PkgProvideEx.Value, Native.Library, "Tcl_PkgProvideEx"), arg_interp, arg_name, arg_version, arg_clientData, "Tcl_PkgProvideEx");
     private static class Cache_Tcl_PkgRequireEx { internal static nint Value; }
     public static sbyte* Tcl_PkgRequireEx(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, sbyte* arg_version, int arg_exact, void** arg_clientDataPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void**, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_PkgRequireEx.Value, Native.Library, "Tcl_PkgRequireEx"))(arg_interp, arg_name, arg_version, arg_exact, arg_clientDataPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_PkgRequireEx.Value, Native.Library, "Tcl_PkgRequireEx"), arg_interp, arg_name, arg_version, arg_exact, arg_clientDataPtr, "Tcl_PkgRequireEx");
     private static class Cache_Tcl_Alloc { internal static nint Value; }
     public static sbyte* Tcl_Alloc(uint arg_size) =>
-        ((delegate* unmanaged<uint, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_Alloc.Value, Native.Library, "Tcl_Alloc"))(arg_size);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_Tcl_Alloc.Value, Native.Library, "Tcl_Alloc"), arg_size, "Tcl_Alloc");
     private static class Cache_Tcl_Free { internal static nint Value; }
     public static void Tcl_Free(sbyte* arg_ptr) =>
-        ((delegate* unmanaged<sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_Free.Value, Native.Library, "Tcl_Free"))(arg_ptr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_Free.Value, Native.Library, "Tcl_Free"), arg_ptr, "Tcl_Free");
     private static class Cache_Tcl_Realloc { internal static nint Value; }
     public static sbyte* Tcl_Realloc(sbyte* arg_ptr, uint arg_size) =>
-        ((delegate* unmanaged<sbyte*, uint, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_Realloc.Value, Native.Library, "Tcl_Realloc"))(arg_ptr, arg_size);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_Tcl_Realloc.Value, Native.Library, "Tcl_Realloc"), arg_ptr, arg_size, "Tcl_Realloc");
     private static class Cache_Tcl_DbCkalloc { internal static nint Value; }
     public static sbyte* Tcl_DbCkalloc(uint arg_size, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<uint, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_DbCkalloc.Value, Native.Library, "Tcl_DbCkalloc"))(arg_size, arg_file, arg_line);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbCkalloc.Value, Native.Library, "Tcl_DbCkalloc"), arg_size, arg_file, arg_line, "Tcl_DbCkalloc");
     private static class Cache_Tcl_DbCkfree { internal static nint Value; }
     public static int Tcl_DbCkfree(sbyte* arg_ptr, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_DbCkfree.Value, Native.Library, "Tcl_DbCkfree"))(arg_ptr, arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_DbCkfree.Value, Native.Library, "Tcl_DbCkfree"), arg_ptr, arg_file, arg_line, "Tcl_DbCkfree");
     private static class Cache_Tcl_DbCkrealloc { internal static nint Value; }
     public static sbyte* Tcl_DbCkrealloc(sbyte* arg_ptr, uint arg_size, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<sbyte*, uint, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_DbCkrealloc.Value, Native.Library, "Tcl_DbCkrealloc"))(arg_ptr, arg_size, arg_file, arg_line);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_uint_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbCkrealloc.Value, Native.Library, "Tcl_DbCkrealloc"), arg_ptr, arg_size, arg_file, arg_line, "Tcl_DbCkrealloc");
     private static class Cache_Tcl_CreateFileHandler { internal static nint Value; }
     public static void Tcl_CreateFileHandler(int arg_fd, int arg_mask, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<int, int, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CreateFileHandler.Value, Native.Library, "Tcl_CreateFileHandler"))(arg_fd, arg_mask, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_int_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CreateFileHandler.Value, Native.Library, "Tcl_CreateFileHandler"), arg_fd, arg_mask, arg_proc, arg_clientData, "Tcl_CreateFileHandler");
     private static class Cache_Tcl_DeleteFileHandler { internal static nint Value; }
     public static void Tcl_DeleteFileHandler(int arg_fd) =>
-        ((delegate* unmanaged<int, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteFileHandler.Value, Native.Library, "Tcl_DeleteFileHandler"))(arg_fd);
+        PommeFrameworksDispatch.call_int_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteFileHandler.Value, Native.Library, "Tcl_DeleteFileHandler"), arg_fd, "Tcl_DeleteFileHandler");
     private static class Cache_Tcl_SetTimer { internal static nint Value; }
     public static void Tcl_SetTimer(Tcl.Tcl_Time* arg_timePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Time*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetTimer.Value, Native.Library, "Tcl_SetTimer"))(arg_timePtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetTimer.Value, Native.Library, "Tcl_SetTimer"), arg_timePtr, "Tcl_SetTimer");
     private static class Cache_Tcl_Sleep { internal static nint Value; }
     public static void Tcl_Sleep(int arg_ms) =>
-        ((delegate* unmanaged<int, void>) ObjCRuntime.Export(ref Cache_Tcl_Sleep.Value, Native.Library, "Tcl_Sleep"))(arg_ms);
+        PommeFrameworksDispatch.call_int_void(ObjCRuntime.Export(ref Cache_Tcl_Sleep.Value, Native.Library, "Tcl_Sleep"), arg_ms, "Tcl_Sleep");
     private static class Cache_Tcl_WaitForEvent { internal static nint Value; }
     public static int Tcl_WaitForEvent(Tcl.Tcl_Time* arg_timePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Time*, int>) ObjCRuntime.Export(ref Cache_Tcl_WaitForEvent.Value, Native.Library, "Tcl_WaitForEvent"))(arg_timePtr);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_WaitForEvent.Value, Native.Library, "Tcl_WaitForEvent"), arg_timePtr, "Tcl_WaitForEvent");
     private static class Cache_Tcl_AppendAllObjTypes { internal static nint Value; }
     public static int Tcl_AppendAllObjTypes(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_AppendAllObjTypes.Value, Native.Library, "Tcl_AppendAllObjTypes"))(arg_interp, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_AppendAllObjTypes.Value, Native.Library, "Tcl_AppendAllObjTypes"), arg_interp, arg_objPtr, "Tcl_AppendAllObjTypes");
     private static class Cache_Tcl_AppendToObj { internal static nint Value; }
     public static void Tcl_AppendToObj(void* arg_objPtr, sbyte* arg_bytes, int arg_length) =>
-        ((delegate* unmanaged<void*, sbyte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_AppendToObj.Value, Native.Library, "Tcl_AppendToObj"))(arg_objPtr, arg_bytes, arg_length);
+        PommeFrameworksDispatch.call_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_AppendToObj.Value, Native.Library, "Tcl_AppendToObj"), arg_objPtr, arg_bytes, arg_length, "Tcl_AppendToObj");
     private static class Cache_Tcl_ConcatObj { internal static nint Value; }
     public static void* Tcl_ConcatObj(int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<int, void**, void*>) ObjCRuntime.Export(ref Cache_Tcl_ConcatObj.Value, Native.Library, "Tcl_ConcatObj"))(arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ConcatObj.Value, Native.Library, "Tcl_ConcatObj"), arg_objc, arg_objv, "Tcl_ConcatObj");
     private static class Cache_Tcl_ConvertToType { internal static nint Value; }
     public static int Tcl_ConvertToType(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, Tcl.Tcl_ObjType* arg_typePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, Tcl.Tcl_ObjType*, int>) ObjCRuntime.Export(ref Cache_Tcl_ConvertToType.Value, Native.Library, "Tcl_ConvertToType"))(arg_interp, arg_objPtr, arg_typePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ConvertToType.Value, Native.Library, "Tcl_ConvertToType"), arg_interp, arg_objPtr, arg_typePtr, "Tcl_ConvertToType");
     private static class Cache_Tcl_DbDecrRefCount { internal static nint Value; }
     public static void Tcl_DbDecrRefCount(void* arg_objPtr, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<void*, sbyte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_DbDecrRefCount.Value, Native.Library, "Tcl_DbDecrRefCount"))(arg_objPtr, arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_DbDecrRefCount.Value, Native.Library, "Tcl_DbDecrRefCount"), arg_objPtr, arg_file, arg_line, "Tcl_DbDecrRefCount");
     private static class Cache_Tcl_DbIncrRefCount { internal static nint Value; }
     public static void Tcl_DbIncrRefCount(void* arg_objPtr, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<void*, sbyte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_DbIncrRefCount.Value, Native.Library, "Tcl_DbIncrRefCount"))(arg_objPtr, arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_DbIncrRefCount.Value, Native.Library, "Tcl_DbIncrRefCount"), arg_objPtr, arg_file, arg_line, "Tcl_DbIncrRefCount");
     private static class Cache_Tcl_DbIsShared { internal static nint Value; }
     public static int Tcl_DbIsShared(void* arg_objPtr, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<void*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_DbIsShared.Value, Native.Library, "Tcl_DbIsShared"))(arg_objPtr, arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_DbIsShared.Value, Native.Library, "Tcl_DbIsShared"), arg_objPtr, arg_file, arg_line, "Tcl_DbIsShared");
     private static class Cache_Tcl_DbNewBooleanObj { internal static nint Value; }
     public static void* Tcl_DbNewBooleanObj(int arg_boolValue, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<int, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewBooleanObj.Value, Native.Library, "Tcl_DbNewBooleanObj"))(arg_boolValue, arg_file, arg_line);
+        PommeFrameworksDispatch.call_int_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewBooleanObj.Value, Native.Library, "Tcl_DbNewBooleanObj"), arg_boolValue, arg_file, arg_line, "Tcl_DbNewBooleanObj");
     private static class Cache_Tcl_DbNewByteArrayObj { internal static nint Value; }
     public static void* Tcl_DbNewByteArrayObj(byte* arg_bytes, int arg_length, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<byte*, int, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewByteArrayObj.Value, Native.Library, "Tcl_DbNewByteArrayObj"))(arg_bytes, arg_length, arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_int_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewByteArrayObj.Value, Native.Library, "Tcl_DbNewByteArrayObj"), arg_bytes, arg_length, arg_file, arg_line, "Tcl_DbNewByteArrayObj");
     private static class Cache_Tcl_DbNewDoubleObj { internal static nint Value; }
     public static void* Tcl_DbNewDoubleObj(double arg_doubleValue, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<double, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewDoubleObj.Value, Native.Library, "Tcl_DbNewDoubleObj"))(arg_doubleValue, arg_file, arg_line);
+        PommeFrameworksDispatch.call_double_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewDoubleObj.Value, Native.Library, "Tcl_DbNewDoubleObj"), arg_doubleValue, arg_file, arg_line, "Tcl_DbNewDoubleObj");
     private static class Cache_Tcl_DbNewListObj { internal static nint Value; }
     public static void* Tcl_DbNewListObj(int arg_objc, void** arg_objv, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<int, void**, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewListObj.Value, Native.Library, "Tcl_DbNewListObj"))(arg_objc, arg_objv, arg_file, arg_line);
+        PommeFrameworksDispatch.call_int_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewListObj.Value, Native.Library, "Tcl_DbNewListObj"), arg_objc, arg_objv, arg_file, arg_line, "Tcl_DbNewListObj");
     private static class Cache_Tcl_DbNewLongObj { internal static nint Value; }
     public static void* Tcl_DbNewLongObj(long arg_longValue, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<long, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewLongObj.Value, Native.Library, "Tcl_DbNewLongObj"))(arg_longValue, arg_file, arg_line);
+        PommeFrameworksDispatch.call_long_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewLongObj.Value, Native.Library, "Tcl_DbNewLongObj"), arg_longValue, arg_file, arg_line, "Tcl_DbNewLongObj");
     private static class Cache_Tcl_DbNewObj { internal static nint Value; }
     public static void* Tcl_DbNewObj(sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewObj.Value, Native.Library, "Tcl_DbNewObj"))(arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewObj.Value, Native.Library, "Tcl_DbNewObj"), arg_file, arg_line, "Tcl_DbNewObj");
     private static class Cache_Tcl_DbNewStringObj { internal static nint Value; }
     public static void* Tcl_DbNewStringObj(sbyte* arg_bytes, int arg_length, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<sbyte*, int, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewStringObj.Value, Native.Library, "Tcl_DbNewStringObj"))(arg_bytes, arg_length, arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_int_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewStringObj.Value, Native.Library, "Tcl_DbNewStringObj"), arg_bytes, arg_length, arg_file, arg_line, "Tcl_DbNewStringObj");
     private static class Cache_Tcl_DuplicateObj { internal static nint Value; }
     public static void* Tcl_DuplicateObj(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_DuplicateObj.Value, Native.Library, "Tcl_DuplicateObj"))(arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_DuplicateObj.Value, Native.Library, "Tcl_DuplicateObj"), arg_objPtr, "Tcl_DuplicateObj");
     private static class Cache_TclFreeObj { internal static nint Value; }
     public static void TclFreeObj(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_TclFreeObj.Value, Native.Library, "TclFreeObj"))(arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_TclFreeObj.Value, Native.Library, "TclFreeObj"), arg_objPtr, "TclFreeObj");
     private static class Cache_Tcl_GetBoolean { internal static nint Value; }
     public static int Tcl_GetBoolean(Tcl.Tcl_Interp* arg_interp, sbyte* arg_src, int* arg_boolPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetBoolean.Value, Native.Library, "Tcl_GetBoolean"))(arg_interp, arg_src, arg_boolPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetBoolean.Value, Native.Library, "Tcl_GetBoolean"), arg_interp, arg_src, arg_boolPtr, "Tcl_GetBoolean");
     private static class Cache_Tcl_GetBooleanFromObj { internal static nint Value; }
     public static int Tcl_GetBooleanFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, int* arg_boolPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetBooleanFromObj.Value, Native.Library, "Tcl_GetBooleanFromObj"))(arg_interp, arg_objPtr, arg_boolPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetBooleanFromObj.Value, Native.Library, "Tcl_GetBooleanFromObj"), arg_interp, arg_objPtr, arg_boolPtr, "Tcl_GetBooleanFromObj");
     private static class Cache_Tcl_GetByteArrayFromObj { internal static nint Value; }
     public static byte* Tcl_GetByteArrayFromObj(void* arg_objPtr, int* arg_lengthPtr) =>
-        ((delegate* unmanaged<void*, int*, byte*>) ObjCRuntime.Export(ref Cache_Tcl_GetByteArrayFromObj.Value, Native.Library, "Tcl_GetByteArrayFromObj"))(arg_objPtr, arg_lengthPtr);
+        (byte*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetByteArrayFromObj.Value, Native.Library, "Tcl_GetByteArrayFromObj"), arg_objPtr, arg_lengthPtr, "Tcl_GetByteArrayFromObj");
     private static class Cache_Tcl_GetDouble { internal static nint Value; }
     public static int Tcl_GetDouble(Tcl.Tcl_Interp* arg_interp, sbyte* arg_src, double* arg_doublePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, double*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetDouble.Value, Native.Library, "Tcl_GetDouble"))(arg_interp, arg_src, arg_doublePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetDouble.Value, Native.Library, "Tcl_GetDouble"), arg_interp, arg_src, arg_doublePtr, "Tcl_GetDouble");
     private static class Cache_Tcl_GetDoubleFromObj { internal static nint Value; }
     public static int Tcl_GetDoubleFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, double* arg_doublePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, double*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetDoubleFromObj.Value, Native.Library, "Tcl_GetDoubleFromObj"))(arg_interp, arg_objPtr, arg_doublePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetDoubleFromObj.Value, Native.Library, "Tcl_GetDoubleFromObj"), arg_interp, arg_objPtr, arg_doublePtr, "Tcl_GetDoubleFromObj");
     private static class Cache_Tcl_GetIndexFromObj { internal static nint Value; }
     public static int Tcl_GetIndexFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, sbyte** arg_tablePtr, sbyte* arg_msg, int arg_flags, int* arg_indexPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte**, sbyte*, int, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetIndexFromObj.Value, Native.Library, "Tcl_GetIndexFromObj"))(arg_interp, arg_objPtr, arg_tablePtr, arg_msg, arg_flags, arg_indexPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetIndexFromObj.Value, Native.Library, "Tcl_GetIndexFromObj"), arg_interp, arg_objPtr, arg_tablePtr, arg_msg, arg_flags, arg_indexPtr, "Tcl_GetIndexFromObj");
     private static class Cache_Tcl_GetInt { internal static nint Value; }
     public static int Tcl_GetInt(Tcl.Tcl_Interp* arg_interp, sbyte* arg_src, int* arg_intPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetInt.Value, Native.Library, "Tcl_GetInt"))(arg_interp, arg_src, arg_intPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetInt.Value, Native.Library, "Tcl_GetInt"), arg_interp, arg_src, arg_intPtr, "Tcl_GetInt");
     private static class Cache_Tcl_GetIntFromObj { internal static nint Value; }
     public static int Tcl_GetIntFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, int* arg_intPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetIntFromObj.Value, Native.Library, "Tcl_GetIntFromObj"))(arg_interp, arg_objPtr, arg_intPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetIntFromObj.Value, Native.Library, "Tcl_GetIntFromObj"), arg_interp, arg_objPtr, arg_intPtr, "Tcl_GetIntFromObj");
     private static class Cache_Tcl_GetLongFromObj { internal static nint Value; }
     public static int Tcl_GetLongFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, long* arg_longPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, long*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetLongFromObj.Value, Native.Library, "Tcl_GetLongFromObj"))(arg_interp, arg_objPtr, arg_longPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetLongFromObj.Value, Native.Library, "Tcl_GetLongFromObj"), arg_interp, arg_objPtr, arg_longPtr, "Tcl_GetLongFromObj");
     private static class Cache_Tcl_GetObjType { internal static nint Value; }
     public static Tcl.Tcl_ObjType* Tcl_GetObjType(sbyte* arg_typeName) =>
-        ((delegate* unmanaged<sbyte*, Tcl.Tcl_ObjType*>) ObjCRuntime.Export(ref Cache_Tcl_GetObjType.Value, Native.Library, "Tcl_GetObjType"))(arg_typeName);
+        (Tcl.Tcl_ObjType*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetObjType.Value, Native.Library, "Tcl_GetObjType"), arg_typeName, "Tcl_GetObjType");
     private static class Cache_Tcl_GetStringFromObj { internal static nint Value; }
     public static sbyte* Tcl_GetStringFromObj(void* arg_objPtr, int* arg_lengthPtr) =>
-        ((delegate* unmanaged<void*, int*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetStringFromObj.Value, Native.Library, "Tcl_GetStringFromObj"))(arg_objPtr, arg_lengthPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetStringFromObj.Value, Native.Library, "Tcl_GetStringFromObj"), arg_objPtr, arg_lengthPtr, "Tcl_GetStringFromObj");
     private static class Cache_Tcl_InvalidateStringRep { internal static nint Value; }
     public static void Tcl_InvalidateStringRep(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_InvalidateStringRep.Value, Native.Library, "Tcl_InvalidateStringRep"))(arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_InvalidateStringRep.Value, Native.Library, "Tcl_InvalidateStringRep"), arg_objPtr, "Tcl_InvalidateStringRep");
     private static class Cache_Tcl_ListObjAppendList { internal static nint Value; }
     public static int Tcl_ListObjAppendList(Tcl.Tcl_Interp* arg_interp, void* arg_listPtr, void* arg_elemListPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_ListObjAppendList.Value, Native.Library, "Tcl_ListObjAppendList"))(arg_interp, arg_listPtr, arg_elemListPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ListObjAppendList.Value, Native.Library, "Tcl_ListObjAppendList"), arg_interp, arg_listPtr, arg_elemListPtr, "Tcl_ListObjAppendList");
     private static class Cache_Tcl_ListObjAppendElement { internal static nint Value; }
     public static int Tcl_ListObjAppendElement(Tcl.Tcl_Interp* arg_interp, void* arg_listPtr, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_ListObjAppendElement.Value, Native.Library, "Tcl_ListObjAppendElement"))(arg_interp, arg_listPtr, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ListObjAppendElement.Value, Native.Library, "Tcl_ListObjAppendElement"), arg_interp, arg_listPtr, arg_objPtr, "Tcl_ListObjAppendElement");
     private static class Cache_Tcl_ListObjGetElements { internal static nint Value; }
     public static int Tcl_ListObjGetElements(Tcl.Tcl_Interp* arg_interp, void* arg_listPtr, int* arg_objcPtr, void*** arg_objvPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int*, void***, int>) ObjCRuntime.Export(ref Cache_Tcl_ListObjGetElements.Value, Native.Library, "Tcl_ListObjGetElements"))(arg_interp, arg_listPtr, arg_objcPtr, arg_objvPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ListObjGetElements.Value, Native.Library, "Tcl_ListObjGetElements"), arg_interp, arg_listPtr, arg_objcPtr, arg_objvPtr, "Tcl_ListObjGetElements");
     private static class Cache_Tcl_ListObjIndex { internal static nint Value; }
     public static int Tcl_ListObjIndex(Tcl.Tcl_Interp* arg_interp, void* arg_listPtr, int arg_index, void** arg_objPtrPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_ListObjIndex.Value, Native.Library, "Tcl_ListObjIndex"))(arg_interp, arg_listPtr, arg_index, arg_objPtrPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ListObjIndex.Value, Native.Library, "Tcl_ListObjIndex"), arg_interp, arg_listPtr, arg_index, arg_objPtrPtr, "Tcl_ListObjIndex");
     private static class Cache_Tcl_ListObjLength { internal static nint Value; }
     public static int Tcl_ListObjLength(Tcl.Tcl_Interp* arg_interp, void* arg_listPtr, int* arg_lengthPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_ListObjLength.Value, Native.Library, "Tcl_ListObjLength"))(arg_interp, arg_listPtr, arg_lengthPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ListObjLength.Value, Native.Library, "Tcl_ListObjLength"), arg_interp, arg_listPtr, arg_lengthPtr, "Tcl_ListObjLength");
     private static class Cache_Tcl_ListObjReplace { internal static nint Value; }
     public static int Tcl_ListObjReplace(Tcl.Tcl_Interp* arg_interp, void* arg_listPtr, int arg_first, int arg_count, int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, int, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_ListObjReplace.Value, Native.Library, "Tcl_ListObjReplace"))(arg_interp, arg_listPtr, arg_first, arg_count, arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ListObjReplace.Value, Native.Library, "Tcl_ListObjReplace"), arg_interp, arg_listPtr, arg_first, arg_count, arg_objc, arg_objv, "Tcl_ListObjReplace");
     private static class Cache_Tcl_NewBooleanObj { internal static nint Value; }
     public static void* Tcl_NewBooleanObj(int arg_boolValue) =>
-        ((delegate* unmanaged<int, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewBooleanObj.Value, Native.Library, "Tcl_NewBooleanObj"))(arg_boolValue);
+        PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewBooleanObj.Value, Native.Library, "Tcl_NewBooleanObj"), arg_boolValue, "Tcl_NewBooleanObj");
     private static class Cache_Tcl_NewByteArrayObj { internal static nint Value; }
     public static void* Tcl_NewByteArrayObj(byte* arg_bytes, int arg_length) =>
-        ((delegate* unmanaged<byte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewByteArrayObj.Value, Native.Library, "Tcl_NewByteArrayObj"))(arg_bytes, arg_length);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewByteArrayObj.Value, Native.Library, "Tcl_NewByteArrayObj"), arg_bytes, arg_length, "Tcl_NewByteArrayObj");
     private static class Cache_Tcl_NewDoubleObj { internal static nint Value; }
     public static void* Tcl_NewDoubleObj(double arg_doubleValue) =>
-        ((delegate* unmanaged<double, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewDoubleObj.Value, Native.Library, "Tcl_NewDoubleObj"))(arg_doubleValue);
+        PommeFrameworksDispatch.call_double_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewDoubleObj.Value, Native.Library, "Tcl_NewDoubleObj"), arg_doubleValue, "Tcl_NewDoubleObj");
     private static class Cache_Tcl_NewIntObj { internal static nint Value; }
     public static void* Tcl_NewIntObj(int arg_intValue) =>
-        ((delegate* unmanaged<int, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewIntObj.Value, Native.Library, "Tcl_NewIntObj"))(arg_intValue);
+        PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewIntObj.Value, Native.Library, "Tcl_NewIntObj"), arg_intValue, "Tcl_NewIntObj");
     private static class Cache_Tcl_NewListObj { internal static nint Value; }
     public static void* Tcl_NewListObj(int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<int, void**, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewListObj.Value, Native.Library, "Tcl_NewListObj"))(arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewListObj.Value, Native.Library, "Tcl_NewListObj"), arg_objc, arg_objv, "Tcl_NewListObj");
     private static class Cache_Tcl_NewLongObj { internal static nint Value; }
     public static void* Tcl_NewLongObj(long arg_longValue) =>
-        ((delegate* unmanaged<long, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewLongObj.Value, Native.Library, "Tcl_NewLongObj"))(arg_longValue);
+        PommeFrameworksDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewLongObj.Value, Native.Library, "Tcl_NewLongObj"), arg_longValue, "Tcl_NewLongObj");
     private static class Cache_Tcl_NewObj { internal static nint Value; }
     public static void* Tcl_NewObj() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_Tcl_NewObj.Value, Native.Library, "Tcl_NewObj"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewObj.Value, Native.Library, "Tcl_NewObj"), "Tcl_NewObj");
     private static class Cache_Tcl_NewStringObj { internal static nint Value; }
     public static void* Tcl_NewStringObj(sbyte* arg_bytes, int arg_length) =>
-        ((delegate* unmanaged<sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewStringObj.Value, Native.Library, "Tcl_NewStringObj"))(arg_bytes, arg_length);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewStringObj.Value, Native.Library, "Tcl_NewStringObj"), arg_bytes, arg_length, "Tcl_NewStringObj");
     private static class Cache_Tcl_SetBooleanObj { internal static nint Value; }
     public static void Tcl_SetBooleanObj(void* arg_objPtr, int arg_boolValue) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetBooleanObj.Value, Native.Library, "Tcl_SetBooleanObj"))(arg_objPtr, arg_boolValue);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetBooleanObj.Value, Native.Library, "Tcl_SetBooleanObj"), arg_objPtr, arg_boolValue, "Tcl_SetBooleanObj");
     private static class Cache_Tcl_SetByteArrayLength { internal static nint Value; }
     public static byte* Tcl_SetByteArrayLength(void* arg_objPtr, int arg_length) =>
-        ((delegate* unmanaged<void*, int, byte*>) ObjCRuntime.Export(ref Cache_Tcl_SetByteArrayLength.Value, Native.Library, "Tcl_SetByteArrayLength"))(arg_objPtr, arg_length);
+        (byte*)PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_SetByteArrayLength.Value, Native.Library, "Tcl_SetByteArrayLength"), arg_objPtr, arg_length, "Tcl_SetByteArrayLength");
     private static class Cache_Tcl_SetByteArrayObj { internal static nint Value; }
     public static void Tcl_SetByteArrayObj(void* arg_objPtr, byte* arg_bytes, int arg_length) =>
-        ((delegate* unmanaged<void*, byte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetByteArrayObj.Value, Native.Library, "Tcl_SetByteArrayObj"))(arg_objPtr, arg_bytes, arg_length);
+        PommeFrameworksDispatch.call_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetByteArrayObj.Value, Native.Library, "Tcl_SetByteArrayObj"), arg_objPtr, arg_bytes, arg_length, "Tcl_SetByteArrayObj");
     private static class Cache_Tcl_SetDoubleObj { internal static nint Value; }
     public static void Tcl_SetDoubleObj(void* arg_objPtr, double arg_doubleValue) =>
-        ((delegate* unmanaged<void*, double, void>) ObjCRuntime.Export(ref Cache_Tcl_SetDoubleObj.Value, Native.Library, "Tcl_SetDoubleObj"))(arg_objPtr, arg_doubleValue);
+        PommeFrameworksDispatch.call_ptr_double_void(ObjCRuntime.Export(ref Cache_Tcl_SetDoubleObj.Value, Native.Library, "Tcl_SetDoubleObj"), arg_objPtr, arg_doubleValue, "Tcl_SetDoubleObj");
     private static class Cache_Tcl_SetIntObj { internal static nint Value; }
     public static void Tcl_SetIntObj(void* arg_objPtr, int arg_intValue) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetIntObj.Value, Native.Library, "Tcl_SetIntObj"))(arg_objPtr, arg_intValue);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetIntObj.Value, Native.Library, "Tcl_SetIntObj"), arg_objPtr, arg_intValue, "Tcl_SetIntObj");
     private static class Cache_Tcl_SetListObj { internal static nint Value; }
     public static void Tcl_SetListObj(void* arg_objPtr, int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<void*, int, void**, void>) ObjCRuntime.Export(ref Cache_Tcl_SetListObj.Value, Native.Library, "Tcl_SetListObj"))(arg_objPtr, arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_ptr_int_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetListObj.Value, Native.Library, "Tcl_SetListObj"), arg_objPtr, arg_objc, arg_objv, "Tcl_SetListObj");
     private static class Cache_Tcl_SetLongObj { internal static nint Value; }
     public static void Tcl_SetLongObj(void* arg_objPtr, long arg_longValue) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_Tcl_SetLongObj.Value, Native.Library, "Tcl_SetLongObj"))(arg_objPtr, arg_longValue);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_Tcl_SetLongObj.Value, Native.Library, "Tcl_SetLongObj"), arg_objPtr, arg_longValue, "Tcl_SetLongObj");
     private static class Cache_Tcl_SetObjLength { internal static nint Value; }
     public static void Tcl_SetObjLength(void* arg_objPtr, int arg_length) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetObjLength.Value, Native.Library, "Tcl_SetObjLength"))(arg_objPtr, arg_length);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetObjLength.Value, Native.Library, "Tcl_SetObjLength"), arg_objPtr, arg_length, "Tcl_SetObjLength");
     private static class Cache_Tcl_SetStringObj { internal static nint Value; }
     public static void Tcl_SetStringObj(void* arg_objPtr, sbyte* arg_bytes, int arg_length) =>
-        ((delegate* unmanaged<void*, sbyte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetStringObj.Value, Native.Library, "Tcl_SetStringObj"))(arg_objPtr, arg_bytes, arg_length);
+        PommeFrameworksDispatch.call_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetStringObj.Value, Native.Library, "Tcl_SetStringObj"), arg_objPtr, arg_bytes, arg_length, "Tcl_SetStringObj");
     private static class Cache_Tcl_AddErrorInfo { internal static nint Value; }
     public static void Tcl_AddErrorInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_message) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_AddErrorInfo.Value, Native.Library, "Tcl_AddErrorInfo"))(arg_interp, arg_message);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AddErrorInfo.Value, Native.Library, "Tcl_AddErrorInfo"), arg_interp, arg_message, "Tcl_AddErrorInfo");
     private static class Cache_Tcl_AddObjErrorInfo { internal static nint Value; }
     public static void Tcl_AddObjErrorInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_message, int arg_length) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_AddObjErrorInfo.Value, Native.Library, "Tcl_AddObjErrorInfo"))(arg_interp, arg_message, arg_length);
+        PommeFrameworksDispatch.call_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_AddObjErrorInfo.Value, Native.Library, "Tcl_AddObjErrorInfo"), arg_interp, arg_message, arg_length, "Tcl_AddObjErrorInfo");
     private static class Cache_Tcl_AllowExceptions { internal static nint Value; }
     public static void Tcl_AllowExceptions(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void>) ObjCRuntime.Export(ref Cache_Tcl_AllowExceptions.Value, Native.Library, "Tcl_AllowExceptions"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AllowExceptions.Value, Native.Library, "Tcl_AllowExceptions"), arg_interp, "Tcl_AllowExceptions");
     private static class Cache_Tcl_AppendElement { internal static nint Value; }
     public static void Tcl_AppendElement(Tcl.Tcl_Interp* arg_interp, sbyte* arg_element) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_AppendElement.Value, Native.Library, "Tcl_AppendElement"))(arg_interp, arg_element);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AppendElement.Value, Native.Library, "Tcl_AppendElement"), arg_interp, arg_element, "Tcl_AppendElement");
     private static class Cache_Tcl_AsyncCreate { internal static nint Value; }
     public static void* Tcl_AsyncCreate(void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_AsyncCreate.Value, Native.Library, "Tcl_AsyncCreate"))(arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_AsyncCreate.Value, Native.Library, "Tcl_AsyncCreate"), arg_proc, arg_clientData, "Tcl_AsyncCreate");
     private static class Cache_Tcl_AsyncDelete { internal static nint Value; }
     public static void Tcl_AsyncDelete(void* arg_async) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_AsyncDelete.Value, Native.Library, "Tcl_AsyncDelete"))(arg_async);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AsyncDelete.Value, Native.Library, "Tcl_AsyncDelete"), arg_async, "Tcl_AsyncDelete");
     private static class Cache_Tcl_AsyncInvoke { internal static nint Value; }
     public static int Tcl_AsyncInvoke(Tcl.Tcl_Interp* arg_interp, int arg_code) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_AsyncInvoke.Value, Native.Library, "Tcl_AsyncInvoke"))(arg_interp, arg_code);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_AsyncInvoke.Value, Native.Library, "Tcl_AsyncInvoke"), arg_interp, arg_code, "Tcl_AsyncInvoke");
     private static class Cache_Tcl_AsyncMark { internal static nint Value; }
     public static void Tcl_AsyncMark(void* arg_async) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_AsyncMark.Value, Native.Library, "Tcl_AsyncMark"))(arg_async);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AsyncMark.Value, Native.Library, "Tcl_AsyncMark"), arg_async, "Tcl_AsyncMark");
     private static class Cache_Tcl_AsyncReady { internal static nint Value; }
     public static int Tcl_AsyncReady() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_Tcl_AsyncReady.Value, Native.Library, "Tcl_AsyncReady"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_Tcl_AsyncReady.Value, Native.Library, "Tcl_AsyncReady"), "Tcl_AsyncReady");
     private static class Cache_Tcl_BackgroundError { internal static nint Value; }
     public static void Tcl_BackgroundError(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void>) ObjCRuntime.Export(ref Cache_Tcl_BackgroundError.Value, Native.Library, "Tcl_BackgroundError"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_BackgroundError.Value, Native.Library, "Tcl_BackgroundError"), arg_interp, "Tcl_BackgroundError");
     private static class Cache_Tcl_Backslash { internal static nint Value; }
     public static sbyte Tcl_Backslash(sbyte* arg_src, int* arg_readPtr) =>
-        ((delegate* unmanaged<sbyte*, int*, sbyte>) ObjCRuntime.Export(ref Cache_Tcl_Backslash.Value, Native.Library, "Tcl_Backslash"))(arg_src, arg_readPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_sbyte(ObjCRuntime.Export(ref Cache_Tcl_Backslash.Value, Native.Library, "Tcl_Backslash"), arg_src, arg_readPtr, "Tcl_Backslash");
     private static class Cache_Tcl_BadChannelOption { internal static nint Value; }
     public static int Tcl_BadChannelOption(Tcl.Tcl_Interp* arg_interp, sbyte* arg_optionName, sbyte* arg_optionList) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_BadChannelOption.Value, Native.Library, "Tcl_BadChannelOption"))(arg_interp, arg_optionName, arg_optionList);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_BadChannelOption.Value, Native.Library, "Tcl_BadChannelOption"), arg_interp, arg_optionName, arg_optionList, "Tcl_BadChannelOption");
     private static class Cache_Tcl_CallWhenDeleted { internal static nint Value; }
     public static void Tcl_CallWhenDeleted(Tcl.Tcl_Interp* arg_interp, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CallWhenDeleted.Value, Native.Library, "Tcl_CallWhenDeleted"))(arg_interp, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CallWhenDeleted.Value, Native.Library, "Tcl_CallWhenDeleted"), arg_interp, arg_proc, arg_clientData, "Tcl_CallWhenDeleted");
     private static class Cache_Tcl_CancelIdleCall { internal static nint Value; }
     public static void Tcl_CancelIdleCall(void* arg_idleProc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CancelIdleCall.Value, Native.Library, "Tcl_CancelIdleCall"))(arg_idleProc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CancelIdleCall.Value, Native.Library, "Tcl_CancelIdleCall"), arg_idleProc, arg_clientData, "Tcl_CancelIdleCall");
     private static class Cache_Tcl_Close { internal static nint Value; }
     public static int Tcl_Close(Tcl.Tcl_Interp* arg_interp, void* arg_chan) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_Close.Value, Native.Library, "Tcl_Close"))(arg_interp, arg_chan);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_Close.Value, Native.Library, "Tcl_Close"), arg_interp, arg_chan, "Tcl_Close");
     private static class Cache_Tcl_CommandComplete { internal static nint Value; }
     public static int Tcl_CommandComplete(sbyte* arg_cmd) =>
-        ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_CommandComplete.Value, Native.Library, "Tcl_CommandComplete"))(arg_cmd);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_CommandComplete.Value, Native.Library, "Tcl_CommandComplete"), arg_cmd, "Tcl_CommandComplete");
     private static class Cache_Tcl_Concat { internal static nint Value; }
     public static sbyte* Tcl_Concat(int arg_argc, sbyte** arg_argv) =>
-        ((delegate* unmanaged<int, sbyte**, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_Concat.Value, Native.Library, "Tcl_Concat"))(arg_argc, arg_argv);
+        (sbyte*)PommeFrameworksDispatch.call_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_Concat.Value, Native.Library, "Tcl_Concat"), arg_argc, arg_argv, "Tcl_Concat");
     private static class Cache_Tcl_ConvertElement { internal static nint Value; }
     public static int Tcl_ConvertElement(sbyte* arg_src, sbyte* arg_dst, int arg_flags) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_ConvertElement.Value, Native.Library, "Tcl_ConvertElement"))(arg_src, arg_dst, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_ConvertElement.Value, Native.Library, "Tcl_ConvertElement"), arg_src, arg_dst, arg_flags, "Tcl_ConvertElement");
     private static class Cache_Tcl_ConvertCountedElement { internal static nint Value; }
     public static int Tcl_ConvertCountedElement(sbyte* arg_src, int arg_length, sbyte* arg_dst, int arg_flags) =>
-        ((delegate* unmanaged<sbyte*, int, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_ConvertCountedElement.Value, Native.Library, "Tcl_ConvertCountedElement"))(arg_src, arg_length, arg_dst, arg_flags);
+        PommeFrameworksDispatch.call_ptr_int_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_ConvertCountedElement.Value, Native.Library, "Tcl_ConvertCountedElement"), arg_src, arg_length, arg_dst, arg_flags, "Tcl_ConvertCountedElement");
     private static class Cache_Tcl_CreateAlias { internal static nint Value; }
     public static int Tcl_CreateAlias(Tcl.Tcl_Interp* arg_slave, sbyte* arg_slaveCmd, Tcl.Tcl_Interp* arg_target, sbyte* arg_targetCmd, int arg_argc, sbyte** arg_argv) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Interp*, sbyte*, int, sbyte**, int>) ObjCRuntime.Export(ref Cache_Tcl_CreateAlias.Value, Native.Library, "Tcl_CreateAlias"))(arg_slave, arg_slaveCmd, arg_target, arg_targetCmd, arg_argc, arg_argv);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_CreateAlias.Value, Native.Library, "Tcl_CreateAlias"), arg_slave, arg_slaveCmd, arg_target, arg_targetCmd, arg_argc, arg_argv, "Tcl_CreateAlias");
     private static class Cache_Tcl_CreateAliasObj { internal static nint Value; }
     public static int Tcl_CreateAliasObj(Tcl.Tcl_Interp* arg_slave, sbyte* arg_slaveCmd, Tcl.Tcl_Interp* arg_target, sbyte* arg_targetCmd, int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Interp*, sbyte*, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_CreateAliasObj.Value, Native.Library, "Tcl_CreateAliasObj"))(arg_slave, arg_slaveCmd, arg_target, arg_targetCmd, arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_CreateAliasObj.Value, Native.Library, "Tcl_CreateAliasObj"), arg_slave, arg_slaveCmd, arg_target, arg_targetCmd, arg_objc, arg_objv, "Tcl_CreateAliasObj");
     private static class Cache_Tcl_CreateChannel { internal static nint Value; }
     public static void* Tcl_CreateChannel(Tcl.Tcl_ChannelType* arg_typePtr, sbyte* arg_chanName, void* arg_instanceData, int arg_mask) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, sbyte*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateChannel.Value, Native.Library, "Tcl_CreateChannel"))(arg_typePtr, arg_chanName, arg_instanceData, arg_mask);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateChannel.Value, Native.Library, "Tcl_CreateChannel"), arg_typePtr, arg_chanName, arg_instanceData, arg_mask, "Tcl_CreateChannel");
     private static class Cache_Tcl_CreateChannelHandler { internal static nint Value; }
     public static void Tcl_CreateChannelHandler(void* arg_chan, int arg_mask, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, int, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CreateChannelHandler.Value, Native.Library, "Tcl_CreateChannelHandler"))(arg_chan, arg_mask, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CreateChannelHandler.Value, Native.Library, "Tcl_CreateChannelHandler"), arg_chan, arg_mask, arg_proc, arg_clientData, "Tcl_CreateChannelHandler");
     private static class Cache_Tcl_CreateCloseHandler { internal static nint Value; }
     public static void Tcl_CreateCloseHandler(void* arg_chan, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CreateCloseHandler.Value, Native.Library, "Tcl_CreateCloseHandler"))(arg_chan, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CreateCloseHandler.Value, Native.Library, "Tcl_CreateCloseHandler"), arg_chan, arg_proc, arg_clientData, "Tcl_CreateCloseHandler");
     private static class Cache_Tcl_CreateCommand { internal static nint Value; }
     public static void* Tcl_CreateCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_cmdName, void* arg_proc, void* arg_clientData, void* arg_deleteProc) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateCommand.Value, Native.Library, "Tcl_CreateCommand"))(arg_interp, arg_cmdName, arg_proc, arg_clientData, arg_deleteProc);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateCommand.Value, Native.Library, "Tcl_CreateCommand"), arg_interp, arg_cmdName, arg_proc, arg_clientData, arg_deleteProc, "Tcl_CreateCommand");
     private static class Cache_Tcl_CreateEventSource { internal static nint Value; }
     public static void Tcl_CreateEventSource(void* arg_setupProc, void* arg_checkProc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CreateEventSource.Value, Native.Library, "Tcl_CreateEventSource"))(arg_setupProc, arg_checkProc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CreateEventSource.Value, Native.Library, "Tcl_CreateEventSource"), arg_setupProc, arg_checkProc, arg_clientData, "Tcl_CreateEventSource");
     private static class Cache_Tcl_CreateExitHandler { internal static nint Value; }
     public static void Tcl_CreateExitHandler(void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CreateExitHandler.Value, Native.Library, "Tcl_CreateExitHandler"))(arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CreateExitHandler.Value, Native.Library, "Tcl_CreateExitHandler"), arg_proc, arg_clientData, "Tcl_CreateExitHandler");
     private static class Cache_Tcl_CreateInterp { internal static nint Value; }
     public static Tcl.Tcl_Interp* Tcl_CreateInterp() =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*>) ObjCRuntime.Export(ref Cache_Tcl_CreateInterp.Value, Native.Library, "Tcl_CreateInterp"))();
+        (Tcl.Tcl_Interp*)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateInterp.Value, Native.Library, "Tcl_CreateInterp"), "Tcl_CreateInterp");
     private static class Cache_Tcl_CreateMathFunc { internal static nint Value; }
     public static void Tcl_CreateMathFunc(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, int arg_numArgs, Tcl.Tcl_ValueType* arg_argTypes, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_ValueType*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CreateMathFunc.Value, Native.Library, "Tcl_CreateMathFunc"))(arg_interp, arg_name, arg_numArgs, arg_argTypes, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CreateMathFunc.Value, Native.Library, "Tcl_CreateMathFunc"), arg_interp, arg_name, arg_numArgs, arg_argTypes, arg_proc, arg_clientData, "Tcl_CreateMathFunc");
     private static class Cache_Tcl_CreateObjCommand { internal static nint Value; }
     public static void* Tcl_CreateObjCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_cmdName, void* arg_proc, void* arg_clientData, void* arg_deleteProc) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateObjCommand.Value, Native.Library, "Tcl_CreateObjCommand"))(arg_interp, arg_cmdName, arg_proc, arg_clientData, arg_deleteProc);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateObjCommand.Value, Native.Library, "Tcl_CreateObjCommand"), arg_interp, arg_cmdName, arg_proc, arg_clientData, arg_deleteProc, "Tcl_CreateObjCommand");
     private static class Cache_Tcl_CreateSlave { internal static nint Value; }
     public static Tcl.Tcl_Interp* Tcl_CreateSlave(Tcl.Tcl_Interp* arg_interp, sbyte* arg_slaveName, int arg_isSafe) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Interp*>) ObjCRuntime.Export(ref Cache_Tcl_CreateSlave.Value, Native.Library, "Tcl_CreateSlave"))(arg_interp, arg_slaveName, arg_isSafe);
+        (Tcl.Tcl_Interp*)PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateSlave.Value, Native.Library, "Tcl_CreateSlave"), arg_interp, arg_slaveName, arg_isSafe, "Tcl_CreateSlave");
     private static class Cache_Tcl_CreateTimerHandler { internal static nint Value; }
     public static void* Tcl_CreateTimerHandler(int arg_milliseconds, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<int, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateTimerHandler.Value, Native.Library, "Tcl_CreateTimerHandler"))(arg_milliseconds, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_int_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateTimerHandler.Value, Native.Library, "Tcl_CreateTimerHandler"), arg_milliseconds, arg_proc, arg_clientData, "Tcl_CreateTimerHandler");
     private static class Cache_Tcl_CreateTrace { internal static nint Value; }
     public static void* Tcl_CreateTrace(Tcl.Tcl_Interp* arg_interp, int arg_level, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateTrace.Value, Native.Library, "Tcl_CreateTrace"))(arg_interp, arg_level, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateTrace.Value, Native.Library, "Tcl_CreateTrace"), arg_interp, arg_level, arg_proc, arg_clientData, "Tcl_CreateTrace");
     private static class Cache_Tcl_DeleteAssocData { internal static nint Value; }
     public static void Tcl_DeleteAssocData(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteAssocData.Value, Native.Library, "Tcl_DeleteAssocData"))(arg_interp, arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteAssocData.Value, Native.Library, "Tcl_DeleteAssocData"), arg_interp, arg_name, "Tcl_DeleteAssocData");
     private static class Cache_Tcl_DeleteChannelHandler { internal static nint Value; }
     public static void Tcl_DeleteChannelHandler(void* arg_chan, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteChannelHandler.Value, Native.Library, "Tcl_DeleteChannelHandler"))(arg_chan, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteChannelHandler.Value, Native.Library, "Tcl_DeleteChannelHandler"), arg_chan, arg_proc, arg_clientData, "Tcl_DeleteChannelHandler");
     private static class Cache_Tcl_DeleteCloseHandler { internal static nint Value; }
     public static void Tcl_DeleteCloseHandler(void* arg_chan, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteCloseHandler.Value, Native.Library, "Tcl_DeleteCloseHandler"))(arg_chan, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteCloseHandler.Value, Native.Library, "Tcl_DeleteCloseHandler"), arg_chan, arg_proc, arg_clientData, "Tcl_DeleteCloseHandler");
     private static class Cache_Tcl_DeleteCommand { internal static nint Value; }
     public static int Tcl_DeleteCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_cmdName) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_DeleteCommand.Value, Native.Library, "Tcl_DeleteCommand"))(arg_interp, arg_cmdName);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DeleteCommand.Value, Native.Library, "Tcl_DeleteCommand"), arg_interp, arg_cmdName, "Tcl_DeleteCommand");
     private static class Cache_Tcl_DeleteCommandFromToken { internal static nint Value; }
     public static int Tcl_DeleteCommandFromToken(Tcl.Tcl_Interp* arg_interp, void* arg_command) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_DeleteCommandFromToken.Value, Native.Library, "Tcl_DeleteCommandFromToken"))(arg_interp, arg_command);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DeleteCommandFromToken.Value, Native.Library, "Tcl_DeleteCommandFromToken"), arg_interp, arg_command, "Tcl_DeleteCommandFromToken");
     private static class Cache_Tcl_DeleteEvents { internal static nint Value; }
     public static void Tcl_DeleteEvents(void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteEvents.Value, Native.Library, "Tcl_DeleteEvents"))(arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteEvents.Value, Native.Library, "Tcl_DeleteEvents"), arg_proc, arg_clientData, "Tcl_DeleteEvents");
     private static class Cache_Tcl_DeleteEventSource { internal static nint Value; }
     public static void Tcl_DeleteEventSource(void* arg_setupProc, void* arg_checkProc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteEventSource.Value, Native.Library, "Tcl_DeleteEventSource"))(arg_setupProc, arg_checkProc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteEventSource.Value, Native.Library, "Tcl_DeleteEventSource"), arg_setupProc, arg_checkProc, arg_clientData, "Tcl_DeleteEventSource");
     private static class Cache_Tcl_DeleteExitHandler { internal static nint Value; }
     public static void Tcl_DeleteExitHandler(void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteExitHandler.Value, Native.Library, "Tcl_DeleteExitHandler"))(arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteExitHandler.Value, Native.Library, "Tcl_DeleteExitHandler"), arg_proc, arg_clientData, "Tcl_DeleteExitHandler");
     private static class Cache_Tcl_DeleteHashEntry { internal static nint Value; }
     public static void Tcl_DeleteHashEntry(void* arg_entryPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteHashEntry.Value, Native.Library, "Tcl_DeleteHashEntry"))(arg_entryPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteHashEntry.Value, Native.Library, "Tcl_DeleteHashEntry"), arg_entryPtr, "Tcl_DeleteHashEntry");
     private static class Cache_Tcl_DeleteHashTable { internal static nint Value; }
     public static void Tcl_DeleteHashTable(void* arg_tablePtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteHashTable.Value, Native.Library, "Tcl_DeleteHashTable"))(arg_tablePtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteHashTable.Value, Native.Library, "Tcl_DeleteHashTable"), arg_tablePtr, "Tcl_DeleteHashTable");
     private static class Cache_Tcl_DeleteInterp { internal static nint Value; }
     public static void Tcl_DeleteInterp(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteInterp.Value, Native.Library, "Tcl_DeleteInterp"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteInterp.Value, Native.Library, "Tcl_DeleteInterp"), arg_interp, "Tcl_DeleteInterp");
     private static class Cache_Tcl_DetachPids { internal static nint Value; }
     public static void Tcl_DetachPids(int arg_numPids, void** arg_pidPtr) =>
-        ((delegate* unmanaged<int, void**, void>) ObjCRuntime.Export(ref Cache_Tcl_DetachPids.Value, Native.Library, "Tcl_DetachPids"))(arg_numPids, arg_pidPtr);
+        PommeFrameworksDispatch.call_int_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DetachPids.Value, Native.Library, "Tcl_DetachPids"), arg_numPids, arg_pidPtr, "Tcl_DetachPids");
     private static class Cache_Tcl_DeleteTimerHandler { internal static nint Value; }
     public static void Tcl_DeleteTimerHandler(void* arg_token) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteTimerHandler.Value, Native.Library, "Tcl_DeleteTimerHandler"))(arg_token);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteTimerHandler.Value, Native.Library, "Tcl_DeleteTimerHandler"), arg_token, "Tcl_DeleteTimerHandler");
     private static class Cache_Tcl_DeleteTrace { internal static nint Value; }
     public static void Tcl_DeleteTrace(Tcl.Tcl_Interp* arg_interp, void* arg_trace) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteTrace.Value, Native.Library, "Tcl_DeleteTrace"))(arg_interp, arg_trace);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteTrace.Value, Native.Library, "Tcl_DeleteTrace"), arg_interp, arg_trace, "Tcl_DeleteTrace");
     private static class Cache_Tcl_DontCallWhenDeleted { internal static nint Value; }
     public static void Tcl_DontCallWhenDeleted(Tcl.Tcl_Interp* arg_interp, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DontCallWhenDeleted.Value, Native.Library, "Tcl_DontCallWhenDeleted"))(arg_interp, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DontCallWhenDeleted.Value, Native.Library, "Tcl_DontCallWhenDeleted"), arg_interp, arg_proc, arg_clientData, "Tcl_DontCallWhenDeleted");
     private static class Cache_Tcl_DoOneEvent { internal static nint Value; }
     public static int Tcl_DoOneEvent(int arg_flags) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_DoOneEvent.Value, Native.Library, "Tcl_DoOneEvent"))(arg_flags);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_DoOneEvent.Value, Native.Library, "Tcl_DoOneEvent"), arg_flags, "Tcl_DoOneEvent");
     private static class Cache_Tcl_DoWhenIdle { internal static nint Value; }
     public static void Tcl_DoWhenIdle(void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DoWhenIdle.Value, Native.Library, "Tcl_DoWhenIdle"))(arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DoWhenIdle.Value, Native.Library, "Tcl_DoWhenIdle"), arg_proc, arg_clientData, "Tcl_DoWhenIdle");
     private static class Cache_Tcl_DStringAppend { internal static nint Value; }
     public static sbyte* Tcl_DStringAppend(Tcl.Tcl_DString* arg_dsPtr, sbyte* arg_bytes, int arg_length) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_DStringAppend.Value, Native.Library, "Tcl_DStringAppend"))(arg_dsPtr, arg_bytes, arg_length);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DStringAppend.Value, Native.Library, "Tcl_DStringAppend"), arg_dsPtr, arg_bytes, arg_length, "Tcl_DStringAppend");
     private static class Cache_Tcl_DStringAppendElement { internal static nint Value; }
     public static sbyte* Tcl_DStringAppendElement(Tcl.Tcl_DString* arg_dsPtr, sbyte* arg_element) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, sbyte*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_DStringAppendElement.Value, Native.Library, "Tcl_DStringAppendElement"))(arg_dsPtr, arg_element);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_DStringAppendElement.Value, Native.Library, "Tcl_DStringAppendElement"), arg_dsPtr, arg_element, "Tcl_DStringAppendElement");
     private static class Cache_Tcl_DStringEndSublist { internal static nint Value; }
     public static void Tcl_DStringEndSublist(Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringEndSublist.Value, Native.Library, "Tcl_DStringEndSublist"))(arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DStringEndSublist.Value, Native.Library, "Tcl_DStringEndSublist"), arg_dsPtr, "Tcl_DStringEndSublist");
     private static class Cache_Tcl_DStringFree { internal static nint Value; }
     public static void Tcl_DStringFree(Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringFree.Value, Native.Library, "Tcl_DStringFree"))(arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DStringFree.Value, Native.Library, "Tcl_DStringFree"), arg_dsPtr, "Tcl_DStringFree");
     private static class Cache_Tcl_DStringGetResult { internal static nint Value; }
     public static void Tcl_DStringGetResult(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringGetResult.Value, Native.Library, "Tcl_DStringGetResult"))(arg_interp, arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DStringGetResult.Value, Native.Library, "Tcl_DStringGetResult"), arg_interp, arg_dsPtr, "Tcl_DStringGetResult");
     private static class Cache_Tcl_DStringInit { internal static nint Value; }
     public static void Tcl_DStringInit(Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringInit.Value, Native.Library, "Tcl_DStringInit"))(arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DStringInit.Value, Native.Library, "Tcl_DStringInit"), arg_dsPtr, "Tcl_DStringInit");
     private static class Cache_Tcl_DStringResult { internal static nint Value; }
     public static void Tcl_DStringResult(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringResult.Value, Native.Library, "Tcl_DStringResult"))(arg_interp, arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DStringResult.Value, Native.Library, "Tcl_DStringResult"), arg_interp, arg_dsPtr, "Tcl_DStringResult");
     private static class Cache_Tcl_DStringSetLength { internal static nint Value; }
     public static void Tcl_DStringSetLength(Tcl.Tcl_DString* arg_dsPtr, int arg_length) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringSetLength.Value, Native.Library, "Tcl_DStringSetLength"))(arg_dsPtr, arg_length);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_DStringSetLength.Value, Native.Library, "Tcl_DStringSetLength"), arg_dsPtr, arg_length, "Tcl_DStringSetLength");
     private static class Cache_Tcl_DStringStartSublist { internal static nint Value; }
     public static void Tcl_DStringStartSublist(Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringStartSublist.Value, Native.Library, "Tcl_DStringStartSublist"))(arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DStringStartSublist.Value, Native.Library, "Tcl_DStringStartSublist"), arg_dsPtr, "Tcl_DStringStartSublist");
     private static class Cache_Tcl_Eof { internal static nint Value; }
     public static int Tcl_Eof(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_Eof.Value, Native.Library, "Tcl_Eof"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_Eof.Value, Native.Library, "Tcl_Eof"), arg_chan, "Tcl_Eof");
     private static class Cache_Tcl_ErrnoId { internal static nint Value; }
     public static sbyte* Tcl_ErrnoId() =>
-        ((delegate* unmanaged<sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_ErrnoId.Value, Native.Library, "Tcl_ErrnoId"))();
+        (sbyte*)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_ErrnoId.Value, Native.Library, "Tcl_ErrnoId"), "Tcl_ErrnoId");
     private static class Cache_Tcl_ErrnoMsg { internal static nint Value; }
     public static sbyte* Tcl_ErrnoMsg(int arg_err) =>
-        ((delegate* unmanaged<int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_ErrnoMsg.Value, Native.Library, "Tcl_ErrnoMsg"))(arg_err);
+        (sbyte*)PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_ErrnoMsg.Value, Native.Library, "Tcl_ErrnoMsg"), arg_err, "Tcl_ErrnoMsg");
     private static class Cache_Tcl_Eval { internal static nint Value; }
     public static int Tcl_Eval(Tcl.Tcl_Interp* arg_interp, sbyte* arg_script) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_Eval.Value, Native.Library, "Tcl_Eval"))(arg_interp, arg_script);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_Eval.Value, Native.Library, "Tcl_Eval"), arg_interp, arg_script, "Tcl_Eval");
     private static class Cache_Tcl_EvalFile { internal static nint Value; }
     public static int Tcl_EvalFile(Tcl.Tcl_Interp* arg_interp, sbyte* arg_fileName) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_EvalFile.Value, Native.Library, "Tcl_EvalFile"))(arg_interp, arg_fileName);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_EvalFile.Value, Native.Library, "Tcl_EvalFile"), arg_interp, arg_fileName, "Tcl_EvalFile");
     private static class Cache_Tcl_EvalObj { internal static nint Value; }
     public static int Tcl_EvalObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_EvalObj.Value, Native.Library, "Tcl_EvalObj"))(arg_interp, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_EvalObj.Value, Native.Library, "Tcl_EvalObj"), arg_interp, arg_objPtr, "Tcl_EvalObj");
     private static class Cache_Tcl_EventuallyFree { internal static nint Value; }
     public static void Tcl_EventuallyFree(void* arg_clientData, void* arg_freeProc) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_EventuallyFree.Value, Native.Library, "Tcl_EventuallyFree"))(arg_clientData, arg_freeProc);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_EventuallyFree.Value, Native.Library, "Tcl_EventuallyFree"), arg_clientData, arg_freeProc, "Tcl_EventuallyFree");
     private static class Cache_Tcl_Exit { internal static nint Value; }
     public static void Tcl_Exit(int arg_status) =>
-        ((delegate* unmanaged<int, void>) ObjCRuntime.Export(ref Cache_Tcl_Exit.Value, Native.Library, "Tcl_Exit"))(arg_status);
+        PommeFrameworksDispatch.call_int_void(ObjCRuntime.Export(ref Cache_Tcl_Exit.Value, Native.Library, "Tcl_Exit"), arg_status, "Tcl_Exit");
     private static class Cache_Tcl_ExposeCommand { internal static nint Value; }
     public static int Tcl_ExposeCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_hiddenCmdToken, sbyte* arg_cmdName) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExposeCommand.Value, Native.Library, "Tcl_ExposeCommand"))(arg_interp, arg_hiddenCmdToken, arg_cmdName);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExposeCommand.Value, Native.Library, "Tcl_ExposeCommand"), arg_interp, arg_hiddenCmdToken, arg_cmdName, "Tcl_ExposeCommand");
     private static class Cache_Tcl_ExprBoolean { internal static nint Value; }
     public static int Tcl_ExprBoolean(Tcl.Tcl_Interp* arg_interp, sbyte* arg_expr, int* arg_ptr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExprBoolean.Value, Native.Library, "Tcl_ExprBoolean"))(arg_interp, arg_expr, arg_ptr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExprBoolean.Value, Native.Library, "Tcl_ExprBoolean"), arg_interp, arg_expr, arg_ptr, "Tcl_ExprBoolean");
     private static class Cache_Tcl_ExprBooleanObj { internal static nint Value; }
     public static int Tcl_ExprBooleanObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, int* arg_ptr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExprBooleanObj.Value, Native.Library, "Tcl_ExprBooleanObj"))(arg_interp, arg_objPtr, arg_ptr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExprBooleanObj.Value, Native.Library, "Tcl_ExprBooleanObj"), arg_interp, arg_objPtr, arg_ptr, "Tcl_ExprBooleanObj");
     private static class Cache_Tcl_ExprDouble { internal static nint Value; }
     public static int Tcl_ExprDouble(Tcl.Tcl_Interp* arg_interp, sbyte* arg_expr, double* arg_ptr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, double*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExprDouble.Value, Native.Library, "Tcl_ExprDouble"))(arg_interp, arg_expr, arg_ptr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExprDouble.Value, Native.Library, "Tcl_ExprDouble"), arg_interp, arg_expr, arg_ptr, "Tcl_ExprDouble");
     private static class Cache_Tcl_ExprDoubleObj { internal static nint Value; }
     public static int Tcl_ExprDoubleObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, double* arg_ptr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, double*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExprDoubleObj.Value, Native.Library, "Tcl_ExprDoubleObj"))(arg_interp, arg_objPtr, arg_ptr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExprDoubleObj.Value, Native.Library, "Tcl_ExprDoubleObj"), arg_interp, arg_objPtr, arg_ptr, "Tcl_ExprDoubleObj");
     private static class Cache_Tcl_ExprLong { internal static nint Value; }
     public static int Tcl_ExprLong(Tcl.Tcl_Interp* arg_interp, sbyte* arg_expr, long* arg_ptr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, long*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExprLong.Value, Native.Library, "Tcl_ExprLong"))(arg_interp, arg_expr, arg_ptr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExprLong.Value, Native.Library, "Tcl_ExprLong"), arg_interp, arg_expr, arg_ptr, "Tcl_ExprLong");
     private static class Cache_Tcl_ExprLongObj { internal static nint Value; }
     public static int Tcl_ExprLongObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, long* arg_ptr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, long*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExprLongObj.Value, Native.Library, "Tcl_ExprLongObj"))(arg_interp, arg_objPtr, arg_ptr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExprLongObj.Value, Native.Library, "Tcl_ExprLongObj"), arg_interp, arg_objPtr, arg_ptr, "Tcl_ExprLongObj");
     private static class Cache_Tcl_ExprObj { internal static nint Value; }
     public static int Tcl_ExprObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, void** arg_resultPtrPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_ExprObj.Value, Native.Library, "Tcl_ExprObj"))(arg_interp, arg_objPtr, arg_resultPtrPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExprObj.Value, Native.Library, "Tcl_ExprObj"), arg_interp, arg_objPtr, arg_resultPtrPtr, "Tcl_ExprObj");
     private static class Cache_Tcl_ExprString { internal static nint Value; }
     public static int Tcl_ExprString(Tcl.Tcl_Interp* arg_interp, sbyte* arg_expr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExprString.Value, Native.Library, "Tcl_ExprString"))(arg_interp, arg_expr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExprString.Value, Native.Library, "Tcl_ExprString"), arg_interp, arg_expr, "Tcl_ExprString");
     private static class Cache_Tcl_Finalize { internal static nint Value; }
     public static void Tcl_Finalize() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_Tcl_Finalize.Value, Native.Library, "Tcl_Finalize"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_Tcl_Finalize.Value, Native.Library, "Tcl_Finalize"), "Tcl_Finalize");
     private static class Cache_Tcl_FindExecutable { internal static nint Value; }
     public static void Tcl_FindExecutable(sbyte* arg_argv0) =>
-        ((delegate* unmanaged<sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_FindExecutable.Value, Native.Library, "Tcl_FindExecutable"))(arg_argv0);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_FindExecutable.Value, Native.Library, "Tcl_FindExecutable"), arg_argv0, "Tcl_FindExecutable");
     private static class Cache_Tcl_FirstHashEntry { internal static nint Value; }
     public static void* Tcl_FirstHashEntry(void* arg_tablePtr, Tcl.Tcl_HashSearch* arg_searchPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_HashSearch*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FirstHashEntry.Value, Native.Library, "Tcl_FirstHashEntry"))(arg_tablePtr, arg_searchPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FirstHashEntry.Value, Native.Library, "Tcl_FirstHashEntry"), arg_tablePtr, arg_searchPtr, "Tcl_FirstHashEntry");
     private static class Cache_Tcl_Flush { internal static nint Value; }
     public static int Tcl_Flush(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_Flush.Value, Native.Library, "Tcl_Flush"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_Flush.Value, Native.Library, "Tcl_Flush"), arg_chan, "Tcl_Flush");
     private static class Cache_Tcl_FreeResult { internal static nint Value; }
     public static void Tcl_FreeResult(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void>) ObjCRuntime.Export(ref Cache_Tcl_FreeResult.Value, Native.Library, "Tcl_FreeResult"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_FreeResult.Value, Native.Library, "Tcl_FreeResult"), arg_interp, "Tcl_FreeResult");
     private static class Cache_Tcl_GetAlias { internal static nint Value; }
     public static int Tcl_GetAlias(Tcl.Tcl_Interp* arg_interp, sbyte* arg_slaveCmd, Tcl.Tcl_Interp** arg_targetInterpPtr, sbyte** arg_targetCmdPtr, int* arg_argcPtr, sbyte*** arg_argvPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Interp**, sbyte**, int*, sbyte***, int>) ObjCRuntime.Export(ref Cache_Tcl_GetAlias.Value, Native.Library, "Tcl_GetAlias"))(arg_interp, arg_slaveCmd, arg_targetInterpPtr, arg_targetCmdPtr, arg_argcPtr, arg_argvPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetAlias.Value, Native.Library, "Tcl_GetAlias"), arg_interp, arg_slaveCmd, arg_targetInterpPtr, arg_targetCmdPtr, arg_argcPtr, arg_argvPtr, "Tcl_GetAlias");
     private static class Cache_Tcl_GetAliasObj { internal static nint Value; }
     public static int Tcl_GetAliasObj(Tcl.Tcl_Interp* arg_interp, sbyte* arg_slaveCmd, Tcl.Tcl_Interp** arg_targetInterpPtr, sbyte** arg_targetCmdPtr, int* arg_objcPtr, void*** arg_objv) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Interp**, sbyte**, int*, void***, int>) ObjCRuntime.Export(ref Cache_Tcl_GetAliasObj.Value, Native.Library, "Tcl_GetAliasObj"))(arg_interp, arg_slaveCmd, arg_targetInterpPtr, arg_targetCmdPtr, arg_objcPtr, arg_objv);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetAliasObj.Value, Native.Library, "Tcl_GetAliasObj"), arg_interp, arg_slaveCmd, arg_targetInterpPtr, arg_targetCmdPtr, arg_objcPtr, arg_objv, "Tcl_GetAliasObj");
     private static class Cache_Tcl_GetAssocData { internal static nint Value; }
     public static void* Tcl_GetAssocData(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, void** arg_procPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void**, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetAssocData.Value, Native.Library, "Tcl_GetAssocData"))(arg_interp, arg_name, arg_procPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetAssocData.Value, Native.Library, "Tcl_GetAssocData"), arg_interp, arg_name, arg_procPtr, "Tcl_GetAssocData");
     private static class Cache_Tcl_GetChannel { internal static nint Value; }
     public static void* Tcl_GetChannel(Tcl.Tcl_Interp* arg_interp, sbyte* arg_chanName, int* arg_modePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetChannel.Value, Native.Library, "Tcl_GetChannel"))(arg_interp, arg_chanName, arg_modePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetChannel.Value, Native.Library, "Tcl_GetChannel"), arg_interp, arg_chanName, arg_modePtr, "Tcl_GetChannel");
     private static class Cache_Tcl_GetChannelBufferSize { internal static nint Value; }
     public static int Tcl_GetChannelBufferSize(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelBufferSize.Value, Native.Library, "Tcl_GetChannelBufferSize"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetChannelBufferSize.Value, Native.Library, "Tcl_GetChannelBufferSize"), arg_chan, "Tcl_GetChannelBufferSize");
     private static class Cache_Tcl_GetChannelHandle { internal static nint Value; }
     public static int Tcl_GetChannelHandle(void* arg_chan, int arg_direction, void** arg_handlePtr) =>
-        ((delegate* unmanaged<void*, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelHandle.Value, Native.Library, "Tcl_GetChannelHandle"))(arg_chan, arg_direction, arg_handlePtr);
+        PommeFrameworksDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetChannelHandle.Value, Native.Library, "Tcl_GetChannelHandle"), arg_chan, arg_direction, arg_handlePtr, "Tcl_GetChannelHandle");
     private static class Cache_Tcl_GetChannelInstanceData { internal static nint Value; }
     public static void* Tcl_GetChannelInstanceData(void* arg_chan) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelInstanceData.Value, Native.Library, "Tcl_GetChannelInstanceData"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetChannelInstanceData.Value, Native.Library, "Tcl_GetChannelInstanceData"), arg_chan, "Tcl_GetChannelInstanceData");
     private static class Cache_Tcl_GetChannelMode { internal static nint Value; }
     public static int Tcl_GetChannelMode(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelMode.Value, Native.Library, "Tcl_GetChannelMode"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetChannelMode.Value, Native.Library, "Tcl_GetChannelMode"), arg_chan, "Tcl_GetChannelMode");
     private static class Cache_Tcl_GetChannelName { internal static nint Value; }
     public static sbyte* Tcl_GetChannelName(void* arg_chan) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelName.Value, Native.Library, "Tcl_GetChannelName"))(arg_chan);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetChannelName.Value, Native.Library, "Tcl_GetChannelName"), arg_chan, "Tcl_GetChannelName");
     private static class Cache_Tcl_GetChannelOption { internal static nint Value; }
     public static int Tcl_GetChannelOption(Tcl.Tcl_Interp* arg_interp, void* arg_chan, sbyte* arg_optionName, Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, Tcl.Tcl_DString*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelOption.Value, Native.Library, "Tcl_GetChannelOption"))(arg_interp, arg_chan, arg_optionName, arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetChannelOption.Value, Native.Library, "Tcl_GetChannelOption"), arg_interp, arg_chan, arg_optionName, arg_dsPtr, "Tcl_GetChannelOption");
     private static class Cache_Tcl_GetChannelType { internal static nint Value; }
     public static Tcl.Tcl_ChannelType* Tcl_GetChannelType(void* arg_chan) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_ChannelType*>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelType.Value, Native.Library, "Tcl_GetChannelType"))(arg_chan);
+        (Tcl.Tcl_ChannelType*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetChannelType.Value, Native.Library, "Tcl_GetChannelType"), arg_chan, "Tcl_GetChannelType");
     private static class Cache_Tcl_GetCommandInfo { internal static nint Value; }
     public static int Tcl_GetCommandInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_cmdName, Tcl.Tcl_CmdInfo* arg_infoPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_CmdInfo*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetCommandInfo.Value, Native.Library, "Tcl_GetCommandInfo"))(arg_interp, arg_cmdName, arg_infoPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetCommandInfo.Value, Native.Library, "Tcl_GetCommandInfo"), arg_interp, arg_cmdName, arg_infoPtr, "Tcl_GetCommandInfo");
     private static class Cache_Tcl_GetCommandName { internal static nint Value; }
     public static sbyte* Tcl_GetCommandName(Tcl.Tcl_Interp* arg_interp, void* arg_command) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetCommandName.Value, Native.Library, "Tcl_GetCommandName"))(arg_interp, arg_command);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetCommandName.Value, Native.Library, "Tcl_GetCommandName"), arg_interp, arg_command, "Tcl_GetCommandName");
     private static class Cache_Tcl_GetErrno { internal static nint Value; }
     public static int Tcl_GetErrno() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_Tcl_GetErrno.Value, Native.Library, "Tcl_GetErrno"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_Tcl_GetErrno.Value, Native.Library, "Tcl_GetErrno"), "Tcl_GetErrno");
     private static class Cache_Tcl_GetHostName { internal static nint Value; }
     public static sbyte* Tcl_GetHostName() =>
-        ((delegate* unmanaged<sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetHostName.Value, Native.Library, "Tcl_GetHostName"))();
+        (sbyte*)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetHostName.Value, Native.Library, "Tcl_GetHostName"), "Tcl_GetHostName");
     private static class Cache_Tcl_GetInterpPath { internal static nint Value; }
     public static int Tcl_GetInterpPath(Tcl.Tcl_Interp* arg_askInterp, Tcl.Tcl_Interp* arg_slaveInterp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetInterpPath.Value, Native.Library, "Tcl_GetInterpPath"))(arg_askInterp, arg_slaveInterp);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetInterpPath.Value, Native.Library, "Tcl_GetInterpPath"), arg_askInterp, arg_slaveInterp, "Tcl_GetInterpPath");
     private static class Cache_Tcl_GetMaster { internal static nint Value; }
     public static Tcl.Tcl_Interp* Tcl_GetMaster(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Interp*>) ObjCRuntime.Export(ref Cache_Tcl_GetMaster.Value, Native.Library, "Tcl_GetMaster"))(arg_interp);
+        (Tcl.Tcl_Interp*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetMaster.Value, Native.Library, "Tcl_GetMaster"), arg_interp, "Tcl_GetMaster");
     private static class Cache_Tcl_GetNameOfExecutable { internal static nint Value; }
     public static sbyte* Tcl_GetNameOfExecutable() =>
-        ((delegate* unmanaged<sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetNameOfExecutable.Value, Native.Library, "Tcl_GetNameOfExecutable"))();
+        (sbyte*)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetNameOfExecutable.Value, Native.Library, "Tcl_GetNameOfExecutable"), "Tcl_GetNameOfExecutable");
     private static class Cache_Tcl_GetObjResult { internal static nint Value; }
     public static void* Tcl_GetObjResult(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetObjResult.Value, Native.Library, "Tcl_GetObjResult"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetObjResult.Value, Native.Library, "Tcl_GetObjResult"), arg_interp, "Tcl_GetObjResult");
     private static class Cache_Tcl_GetOpenFile { internal static nint Value; }
     public static int Tcl_GetOpenFile(Tcl.Tcl_Interp* arg_interp, sbyte* arg_chanID, int arg_forWriting, int arg_checkUsage, void** arg_filePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_GetOpenFile.Value, Native.Library, "Tcl_GetOpenFile"))(arg_interp, arg_chanID, arg_forWriting, arg_checkUsage, arg_filePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetOpenFile.Value, Native.Library, "Tcl_GetOpenFile"), arg_interp, arg_chanID, arg_forWriting, arg_checkUsage, arg_filePtr, "Tcl_GetOpenFile");
     private static class Cache_Tcl_GetPathType { internal static nint Value; }
     public static Tcl.Tcl_PathType Tcl_GetPathType(sbyte* arg_path) =>
-        ((delegate* unmanaged<sbyte*, Tcl.Tcl_PathType>) ObjCRuntime.Export(ref Cache_Tcl_GetPathType.Value, Native.Library, "Tcl_GetPathType"))(arg_path);
+        (Tcl.Tcl_PathType)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_Tcl_GetPathType.Value, Native.Library, "Tcl_GetPathType"), arg_path, "Tcl_GetPathType");
     private static class Cache_Tcl_Gets { internal static nint Value; }
     public static int Tcl_Gets(void* arg_chan, Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_DString*, int>) ObjCRuntime.Export(ref Cache_Tcl_Gets.Value, Native.Library, "Tcl_Gets"))(arg_chan, arg_dsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_Gets.Value, Native.Library, "Tcl_Gets"), arg_chan, arg_dsPtr, "Tcl_Gets");
     private static class Cache_Tcl_GetsObj { internal static nint Value; }
     public static int Tcl_GetsObj(void* arg_chan, void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetsObj.Value, Native.Library, "Tcl_GetsObj"))(arg_chan, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetsObj.Value, Native.Library, "Tcl_GetsObj"), arg_chan, arg_objPtr, "Tcl_GetsObj");
     private static class Cache_Tcl_GetServiceMode { internal static nint Value; }
     public static int Tcl_GetServiceMode() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_Tcl_GetServiceMode.Value, Native.Library, "Tcl_GetServiceMode"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_Tcl_GetServiceMode.Value, Native.Library, "Tcl_GetServiceMode"), "Tcl_GetServiceMode");
     private static class Cache_Tcl_GetSlave { internal static nint Value; }
     public static Tcl.Tcl_Interp* Tcl_GetSlave(Tcl.Tcl_Interp* arg_interp, sbyte* arg_slaveName) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Interp*>) ObjCRuntime.Export(ref Cache_Tcl_GetSlave.Value, Native.Library, "Tcl_GetSlave"))(arg_interp, arg_slaveName);
+        (Tcl.Tcl_Interp*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetSlave.Value, Native.Library, "Tcl_GetSlave"), arg_interp, arg_slaveName, "Tcl_GetSlave");
     private static class Cache_Tcl_GetStdChannel { internal static nint Value; }
     public static void* Tcl_GetStdChannel(int arg_type) =>
-        ((delegate* unmanaged<int, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetStdChannel.Value, Native.Library, "Tcl_GetStdChannel"))(arg_type);
+        PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetStdChannel.Value, Native.Library, "Tcl_GetStdChannel"), arg_type, "Tcl_GetStdChannel");
     private static class Cache_Tcl_GetStringResult { internal static nint Value; }
     public static sbyte* Tcl_GetStringResult(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetStringResult.Value, Native.Library, "Tcl_GetStringResult"))(arg_interp);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetStringResult.Value, Native.Library, "Tcl_GetStringResult"), arg_interp, "Tcl_GetStringResult");
     private static class Cache_Tcl_GetVar { internal static nint Value; }
     public static sbyte* Tcl_GetVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetVar.Value, Native.Library, "Tcl_GetVar"))(arg_interp, arg_varName, arg_flags);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetVar.Value, Native.Library, "Tcl_GetVar"), arg_interp, arg_varName, arg_flags, "Tcl_GetVar");
     private static class Cache_Tcl_GetVar2 { internal static nint Value; }
     public static sbyte* Tcl_GetVar2(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetVar2.Value, Native.Library, "Tcl_GetVar2"))(arg_interp, arg_part1, arg_part2, arg_flags);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetVar2.Value, Native.Library, "Tcl_GetVar2"), arg_interp, arg_part1, arg_part2, arg_flags, "Tcl_GetVar2");
     private static class Cache_Tcl_GlobalEval { internal static nint Value; }
     public static int Tcl_GlobalEval(Tcl.Tcl_Interp* arg_interp, sbyte* arg_command) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_GlobalEval.Value, Native.Library, "Tcl_GlobalEval"))(arg_interp, arg_command);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GlobalEval.Value, Native.Library, "Tcl_GlobalEval"), arg_interp, arg_command, "Tcl_GlobalEval");
     private static class Cache_Tcl_GlobalEvalObj { internal static nint Value; }
     public static int Tcl_GlobalEvalObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_GlobalEvalObj.Value, Native.Library, "Tcl_GlobalEvalObj"))(arg_interp, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GlobalEvalObj.Value, Native.Library, "Tcl_GlobalEvalObj"), arg_interp, arg_objPtr, "Tcl_GlobalEvalObj");
     private static class Cache_Tcl_HideCommand { internal static nint Value; }
     public static int Tcl_HideCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_cmdName, sbyte* arg_hiddenCmdToken) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_HideCommand.Value, Native.Library, "Tcl_HideCommand"))(arg_interp, arg_cmdName, arg_hiddenCmdToken);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_HideCommand.Value, Native.Library, "Tcl_HideCommand"), arg_interp, arg_cmdName, arg_hiddenCmdToken, "Tcl_HideCommand");
     private static class Cache_Tcl_Init { internal static nint Value; }
     public static int Tcl_Init(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_Init.Value, Native.Library, "Tcl_Init"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_Init.Value, Native.Library, "Tcl_Init"), arg_interp, "Tcl_Init");
     private static class Cache_Tcl_InitHashTable { internal static nint Value; }
     public static void Tcl_InitHashTable(void* arg_tablePtr, int arg_keyType) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_InitHashTable.Value, Native.Library, "Tcl_InitHashTable"))(arg_tablePtr, arg_keyType);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_InitHashTable.Value, Native.Library, "Tcl_InitHashTable"), arg_tablePtr, arg_keyType, "Tcl_InitHashTable");
     private static class Cache_Tcl_InputBlocked { internal static nint Value; }
     public static int Tcl_InputBlocked(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_InputBlocked.Value, Native.Library, "Tcl_InputBlocked"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_InputBlocked.Value, Native.Library, "Tcl_InputBlocked"), arg_chan, "Tcl_InputBlocked");
     private static class Cache_Tcl_InputBuffered { internal static nint Value; }
     public static int Tcl_InputBuffered(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_InputBuffered.Value, Native.Library, "Tcl_InputBuffered"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_InputBuffered.Value, Native.Library, "Tcl_InputBuffered"), arg_chan, "Tcl_InputBuffered");
     private static class Cache_Tcl_InterpDeleted { internal static nint Value; }
     public static int Tcl_InterpDeleted(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_InterpDeleted.Value, Native.Library, "Tcl_InterpDeleted"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_InterpDeleted.Value, Native.Library, "Tcl_InterpDeleted"), arg_interp, "Tcl_InterpDeleted");
     private static class Cache_Tcl_IsSafe { internal static nint Value; }
     public static int Tcl_IsSafe(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_IsSafe.Value, Native.Library, "Tcl_IsSafe"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_IsSafe.Value, Native.Library, "Tcl_IsSafe"), arg_interp, "Tcl_IsSafe");
     private static class Cache_Tcl_JoinPath { internal static nint Value; }
     public static sbyte* Tcl_JoinPath(int arg_argc, sbyte** arg_argv, Tcl.Tcl_DString* arg_resultPtr) =>
-        ((delegate* unmanaged<int, sbyte**, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_JoinPath.Value, Native.Library, "Tcl_JoinPath"))(arg_argc, arg_argv, arg_resultPtr);
+        (sbyte*)PommeFrameworksDispatch.call_int_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_JoinPath.Value, Native.Library, "Tcl_JoinPath"), arg_argc, arg_argv, arg_resultPtr, "Tcl_JoinPath");
     private static class Cache_Tcl_LinkVar { internal static nint Value; }
     public static int Tcl_LinkVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, sbyte* arg_addr, int arg_type) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_LinkVar.Value, Native.Library, "Tcl_LinkVar"))(arg_interp, arg_varName, arg_addr, arg_type);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_LinkVar.Value, Native.Library, "Tcl_LinkVar"), arg_interp, arg_varName, arg_addr, arg_type, "Tcl_LinkVar");
     private static class Cache_Tcl_MakeFileChannel { internal static nint Value; }
     public static void* Tcl_MakeFileChannel(void* arg_handle, int arg_mode) =>
-        ((delegate* unmanaged<void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_MakeFileChannel.Value, Native.Library, "Tcl_MakeFileChannel"))(arg_handle, arg_mode);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_MakeFileChannel.Value, Native.Library, "Tcl_MakeFileChannel"), arg_handle, arg_mode, "Tcl_MakeFileChannel");
     private static class Cache_Tcl_MakeSafe { internal static nint Value; }
     public static int Tcl_MakeSafe(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_MakeSafe.Value, Native.Library, "Tcl_MakeSafe"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_MakeSafe.Value, Native.Library, "Tcl_MakeSafe"), arg_interp, "Tcl_MakeSafe");
     private static class Cache_Tcl_MakeTcpClientChannel { internal static nint Value; }
     public static void* Tcl_MakeTcpClientChannel(void* arg_tcpSocket) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_MakeTcpClientChannel.Value, Native.Library, "Tcl_MakeTcpClientChannel"))(arg_tcpSocket);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_MakeTcpClientChannel.Value, Native.Library, "Tcl_MakeTcpClientChannel"), arg_tcpSocket, "Tcl_MakeTcpClientChannel");
     private static class Cache_Tcl_Merge { internal static nint Value; }
     public static sbyte* Tcl_Merge(int arg_argc, sbyte** arg_argv) =>
-        ((delegate* unmanaged<int, sbyte**, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_Merge.Value, Native.Library, "Tcl_Merge"))(arg_argc, arg_argv);
+        (sbyte*)PommeFrameworksDispatch.call_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_Merge.Value, Native.Library, "Tcl_Merge"), arg_argc, arg_argv, "Tcl_Merge");
     private static class Cache_Tcl_NextHashEntry { internal static nint Value; }
     public static void* Tcl_NextHashEntry(Tcl.Tcl_HashSearch* arg_searchPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_HashSearch*, void*>) ObjCRuntime.Export(ref Cache_Tcl_NextHashEntry.Value, Native.Library, "Tcl_NextHashEntry"))(arg_searchPtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_NextHashEntry.Value, Native.Library, "Tcl_NextHashEntry"), arg_searchPtr, "Tcl_NextHashEntry");
     private static class Cache_Tcl_NotifyChannel { internal static nint Value; }
     public static void Tcl_NotifyChannel(void* arg_channel, int arg_mask) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_NotifyChannel.Value, Native.Library, "Tcl_NotifyChannel"))(arg_channel, arg_mask);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_NotifyChannel.Value, Native.Library, "Tcl_NotifyChannel"), arg_channel, arg_mask, "Tcl_NotifyChannel");
     private static class Cache_Tcl_ObjGetVar2 { internal static nint Value; }
     public static void* Tcl_ObjGetVar2(Tcl.Tcl_Interp* arg_interp, void* arg_part1Ptr, void* arg_part2Ptr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_ObjGetVar2.Value, Native.Library, "Tcl_ObjGetVar2"))(arg_interp, arg_part1Ptr, arg_part2Ptr, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_ObjGetVar2.Value, Native.Library, "Tcl_ObjGetVar2"), arg_interp, arg_part1Ptr, arg_part2Ptr, arg_flags, "Tcl_ObjGetVar2");
     private static class Cache_Tcl_ObjSetVar2 { internal static nint Value; }
     public static void* Tcl_ObjSetVar2(Tcl.Tcl_Interp* arg_interp, void* arg_part1Ptr, void* arg_part2Ptr, void* arg_newValuePtr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_ObjSetVar2.Value, Native.Library, "Tcl_ObjSetVar2"))(arg_interp, arg_part1Ptr, arg_part2Ptr, arg_newValuePtr, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_ObjSetVar2.Value, Native.Library, "Tcl_ObjSetVar2"), arg_interp, arg_part1Ptr, arg_part2Ptr, arg_newValuePtr, arg_flags, "Tcl_ObjSetVar2");
     private static class Cache_Tcl_OpenCommandChannel { internal static nint Value; }
     public static void* Tcl_OpenCommandChannel(Tcl.Tcl_Interp* arg_interp, int arg_argc, sbyte** arg_argv, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, sbyte**, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_OpenCommandChannel.Value, Native.Library, "Tcl_OpenCommandChannel"))(arg_interp, arg_argc, arg_argv, arg_flags);
+        PommeFrameworksDispatch.call_ptr_int_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_OpenCommandChannel.Value, Native.Library, "Tcl_OpenCommandChannel"), arg_interp, arg_argc, arg_argv, arg_flags, "Tcl_OpenCommandChannel");
     private static class Cache_Tcl_OpenFileChannel { internal static nint Value; }
     public static void* Tcl_OpenFileChannel(Tcl.Tcl_Interp* arg_interp, sbyte* arg_fileName, sbyte* arg_modeString, int arg_permissions) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_OpenFileChannel.Value, Native.Library, "Tcl_OpenFileChannel"))(arg_interp, arg_fileName, arg_modeString, arg_permissions);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_OpenFileChannel.Value, Native.Library, "Tcl_OpenFileChannel"), arg_interp, arg_fileName, arg_modeString, arg_permissions, "Tcl_OpenFileChannel");
     private static class Cache_Tcl_OpenTcpClient { internal static nint Value; }
     public static void* Tcl_OpenTcpClient(Tcl.Tcl_Interp* arg_interp, int arg_port, sbyte* arg_address, sbyte* arg_myaddr, int arg_myport, int arg_async) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, sbyte*, sbyte*, int, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_OpenTcpClient.Value, Native.Library, "Tcl_OpenTcpClient"))(arg_interp, arg_port, arg_address, arg_myaddr, arg_myport, arg_async);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_int_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_OpenTcpClient.Value, Native.Library, "Tcl_OpenTcpClient"), arg_interp, arg_port, arg_address, arg_myaddr, arg_myport, arg_async, "Tcl_OpenTcpClient");
     private static class Cache_Tcl_OpenTcpServer { internal static nint Value; }
     public static void* Tcl_OpenTcpServer(Tcl.Tcl_Interp* arg_interp, int arg_port, sbyte* arg_host, void* arg_acceptProc, void* arg_callbackData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, sbyte*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_OpenTcpServer.Value, Native.Library, "Tcl_OpenTcpServer"))(arg_interp, arg_port, arg_host, arg_acceptProc, arg_callbackData);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_OpenTcpServer.Value, Native.Library, "Tcl_OpenTcpServer"), arg_interp, arg_port, arg_host, arg_acceptProc, arg_callbackData, "Tcl_OpenTcpServer");
     private static class Cache_Tcl_Preserve { internal static nint Value; }
     public static void Tcl_Preserve(void* arg_data) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_Preserve.Value, Native.Library, "Tcl_Preserve"))(arg_data);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_Preserve.Value, Native.Library, "Tcl_Preserve"), arg_data, "Tcl_Preserve");
     private static class Cache_Tcl_PrintDouble { internal static nint Value; }
     public static void Tcl_PrintDouble(Tcl.Tcl_Interp* arg_interp, double arg_value, sbyte* arg_dst) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, double, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_PrintDouble.Value, Native.Library, "Tcl_PrintDouble"))(arg_interp, arg_value, arg_dst);
+        PommeFrameworksDispatch.call_ptr_double_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_PrintDouble.Value, Native.Library, "Tcl_PrintDouble"), arg_interp, arg_value, arg_dst, "Tcl_PrintDouble");
     private static class Cache_Tcl_PutEnv { internal static nint Value; }
     public static int Tcl_PutEnv(sbyte* arg_assignment) =>
-        ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_PutEnv.Value, Native.Library, "Tcl_PutEnv"))(arg_assignment);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_PutEnv.Value, Native.Library, "Tcl_PutEnv"), arg_assignment, "Tcl_PutEnv");
     private static class Cache_Tcl_PosixError { internal static nint Value; }
     public static sbyte* Tcl_PosixError(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_PosixError.Value, Native.Library, "Tcl_PosixError"))(arg_interp);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_PosixError.Value, Native.Library, "Tcl_PosixError"), arg_interp, "Tcl_PosixError");
     private static class Cache_Tcl_QueueEvent { internal static nint Value; }
     public static void Tcl_QueueEvent(Tcl.Tcl_Event* arg_evPtr, Tcl.Tcl_QueuePosition arg_position) =>
-        ((delegate* unmanaged<Tcl.Tcl_Event*, Tcl.Tcl_QueuePosition, void>) ObjCRuntime.Export(ref Cache_Tcl_QueueEvent.Value, Native.Library, "Tcl_QueueEvent"))(arg_evPtr, arg_position);
+        PommeFrameworksDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_Tcl_QueueEvent.Value, Native.Library, "Tcl_QueueEvent"), arg_evPtr, (uint)arg_position, "Tcl_QueueEvent");
     private static class Cache_Tcl_Read { internal static nint Value; }
     public static int Tcl_Read(void* arg_chan, sbyte* arg_bufPtr, int arg_toRead) =>
-        ((delegate* unmanaged<void*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_Read.Value, Native.Library, "Tcl_Read"))(arg_chan, arg_bufPtr, arg_toRead);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_Read.Value, Native.Library, "Tcl_Read"), arg_chan, arg_bufPtr, arg_toRead, "Tcl_Read");
     private static class Cache_Tcl_ReapDetachedProcs { internal static nint Value; }
     public static void Tcl_ReapDetachedProcs() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_Tcl_ReapDetachedProcs.Value, Native.Library, "Tcl_ReapDetachedProcs"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_Tcl_ReapDetachedProcs.Value, Native.Library, "Tcl_ReapDetachedProcs"), "Tcl_ReapDetachedProcs");
     private static class Cache_Tcl_RecordAndEval { internal static nint Value; }
     public static int Tcl_RecordAndEval(Tcl.Tcl_Interp* arg_interp, sbyte* arg_cmd, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_RecordAndEval.Value, Native.Library, "Tcl_RecordAndEval"))(arg_interp, arg_cmd, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_RecordAndEval.Value, Native.Library, "Tcl_RecordAndEval"), arg_interp, arg_cmd, arg_flags, "Tcl_RecordAndEval");
     private static class Cache_Tcl_RecordAndEvalObj { internal static nint Value; }
     public static int Tcl_RecordAndEvalObj(Tcl.Tcl_Interp* arg_interp, void* arg_cmdPtr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_RecordAndEvalObj.Value, Native.Library, "Tcl_RecordAndEvalObj"))(arg_interp, arg_cmdPtr, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_RecordAndEvalObj.Value, Native.Library, "Tcl_RecordAndEvalObj"), arg_interp, arg_cmdPtr, arg_flags, "Tcl_RecordAndEvalObj");
     private static class Cache_Tcl_RegisterChannel { internal static nint Value; }
     public static void Tcl_RegisterChannel(Tcl.Tcl_Interp* arg_interp, void* arg_chan) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_RegisterChannel.Value, Native.Library, "Tcl_RegisterChannel"))(arg_interp, arg_chan);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_RegisterChannel.Value, Native.Library, "Tcl_RegisterChannel"), arg_interp, arg_chan, "Tcl_RegisterChannel");
     private static class Cache_Tcl_RegisterObjType { internal static nint Value; }
     public static void Tcl_RegisterObjType(Tcl.Tcl_ObjType* arg_typePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ObjType*, void>) ObjCRuntime.Export(ref Cache_Tcl_RegisterObjType.Value, Native.Library, "Tcl_RegisterObjType"))(arg_typePtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_RegisterObjType.Value, Native.Library, "Tcl_RegisterObjType"), arg_typePtr, "Tcl_RegisterObjType");
     private static class Cache_Tcl_RegExpCompile { internal static nint Value; }
     public static void* Tcl_RegExpCompile(Tcl.Tcl_Interp* arg_interp, sbyte* arg_pattern) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_Tcl_RegExpCompile.Value, Native.Library, "Tcl_RegExpCompile"))(arg_interp, arg_pattern);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_RegExpCompile.Value, Native.Library, "Tcl_RegExpCompile"), arg_interp, arg_pattern, "Tcl_RegExpCompile");
     private static class Cache_Tcl_RegExpExec { internal static nint Value; }
     public static int Tcl_RegExpExec(Tcl.Tcl_Interp* arg_interp, void* arg_regexp, sbyte* arg_text, sbyte* arg_start) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_RegExpExec.Value, Native.Library, "Tcl_RegExpExec"))(arg_interp, arg_regexp, arg_text, arg_start);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_RegExpExec.Value, Native.Library, "Tcl_RegExpExec"), arg_interp, arg_regexp, arg_text, arg_start, "Tcl_RegExpExec");
     private static class Cache_Tcl_RegExpMatch { internal static nint Value; }
     public static int Tcl_RegExpMatch(Tcl.Tcl_Interp* arg_interp, sbyte* arg_text, sbyte* arg_pattern) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_RegExpMatch.Value, Native.Library, "Tcl_RegExpMatch"))(arg_interp, arg_text, arg_pattern);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_RegExpMatch.Value, Native.Library, "Tcl_RegExpMatch"), arg_interp, arg_text, arg_pattern, "Tcl_RegExpMatch");
     private static class Cache_Tcl_RegExpRange { internal static nint Value; }
     public static void Tcl_RegExpRange(void* arg_regexp, int arg_index, sbyte** arg_startPtr, sbyte** arg_endPtr) =>
-        ((delegate* unmanaged<void*, int, sbyte**, sbyte**, void>) ObjCRuntime.Export(ref Cache_Tcl_RegExpRange.Value, Native.Library, "Tcl_RegExpRange"))(arg_regexp, arg_index, arg_startPtr, arg_endPtr);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_RegExpRange.Value, Native.Library, "Tcl_RegExpRange"), arg_regexp, arg_index, arg_startPtr, arg_endPtr, "Tcl_RegExpRange");
     private static class Cache_Tcl_Release { internal static nint Value; }
     public static void Tcl_Release(void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_Release.Value, Native.Library, "Tcl_Release"))(arg_clientData);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_Release.Value, Native.Library, "Tcl_Release"), arg_clientData, "Tcl_Release");
     private static class Cache_Tcl_ResetResult { internal static nint Value; }
     public static void Tcl_ResetResult(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void>) ObjCRuntime.Export(ref Cache_Tcl_ResetResult.Value, Native.Library, "Tcl_ResetResult"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_ResetResult.Value, Native.Library, "Tcl_ResetResult"), arg_interp, "Tcl_ResetResult");
     private static class Cache_Tcl_ScanElement { internal static nint Value; }
     public static int Tcl_ScanElement(sbyte* arg_str, int* arg_flagPtr) =>
-        ((delegate* unmanaged<sbyte*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_ScanElement.Value, Native.Library, "Tcl_ScanElement"))(arg_str, arg_flagPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ScanElement.Value, Native.Library, "Tcl_ScanElement"), arg_str, arg_flagPtr, "Tcl_ScanElement");
     private static class Cache_Tcl_ScanCountedElement { internal static nint Value; }
     public static int Tcl_ScanCountedElement(sbyte* arg_str, int arg_length, int* arg_flagPtr) =>
-        ((delegate* unmanaged<sbyte*, int, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_ScanCountedElement.Value, Native.Library, "Tcl_ScanCountedElement"))(arg_str, arg_length, arg_flagPtr);
+        PommeFrameworksDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ScanCountedElement.Value, Native.Library, "Tcl_ScanCountedElement"), arg_str, arg_length, arg_flagPtr, "Tcl_ScanCountedElement");
     private static class Cache_Tcl_SeekOld { internal static nint Value; }
     public static int Tcl_SeekOld(void* arg_chan, int arg_offset, int arg_mode) =>
-        ((delegate* unmanaged<void*, int, int, int>) ObjCRuntime.Export(ref Cache_Tcl_SeekOld.Value, Native.Library, "Tcl_SeekOld"))(arg_chan, arg_offset, arg_mode);
+        PommeFrameworksDispatch.call_ptr_int_int_int(ObjCRuntime.Export(ref Cache_Tcl_SeekOld.Value, Native.Library, "Tcl_SeekOld"), arg_chan, arg_offset, arg_mode, "Tcl_SeekOld");
     private static class Cache_Tcl_ServiceAll { internal static nint Value; }
     public static int Tcl_ServiceAll() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_Tcl_ServiceAll.Value, Native.Library, "Tcl_ServiceAll"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_Tcl_ServiceAll.Value, Native.Library, "Tcl_ServiceAll"), "Tcl_ServiceAll");
     private static class Cache_Tcl_ServiceEvent { internal static nint Value; }
     public static int Tcl_ServiceEvent(int arg_flags) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_ServiceEvent.Value, Native.Library, "Tcl_ServiceEvent"))(arg_flags);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_ServiceEvent.Value, Native.Library, "Tcl_ServiceEvent"), arg_flags, "Tcl_ServiceEvent");
     private static class Cache_Tcl_SetAssocData { internal static nint Value; }
     public static void Tcl_SetAssocData(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetAssocData.Value, Native.Library, "Tcl_SetAssocData"))(arg_interp, arg_name, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetAssocData.Value, Native.Library, "Tcl_SetAssocData"), arg_interp, arg_name, arg_proc, arg_clientData, "Tcl_SetAssocData");
     private static class Cache_Tcl_SetChannelBufferSize { internal static nint Value; }
     public static void Tcl_SetChannelBufferSize(void* arg_chan, int arg_sz) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetChannelBufferSize.Value, Native.Library, "Tcl_SetChannelBufferSize"))(arg_chan, arg_sz);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetChannelBufferSize.Value, Native.Library, "Tcl_SetChannelBufferSize"), arg_chan, arg_sz, "Tcl_SetChannelBufferSize");
     private static class Cache_Tcl_SetChannelOption { internal static nint Value; }
     public static int Tcl_SetChannelOption(Tcl.Tcl_Interp* arg_interp, void* arg_chan, sbyte* arg_optionName, sbyte* arg_newValue) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetChannelOption.Value, Native.Library, "Tcl_SetChannelOption"))(arg_interp, arg_chan, arg_optionName, arg_newValue);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetChannelOption.Value, Native.Library, "Tcl_SetChannelOption"), arg_interp, arg_chan, arg_optionName, arg_newValue, "Tcl_SetChannelOption");
     private static class Cache_Tcl_SetCommandInfo { internal static nint Value; }
     public static int Tcl_SetCommandInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_cmdName, Tcl.Tcl_CmdInfo* arg_infoPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_CmdInfo*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetCommandInfo.Value, Native.Library, "Tcl_SetCommandInfo"))(arg_interp, arg_cmdName, arg_infoPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetCommandInfo.Value, Native.Library, "Tcl_SetCommandInfo"), arg_interp, arg_cmdName, arg_infoPtr, "Tcl_SetCommandInfo");
     private static class Cache_Tcl_SetErrno { internal static nint Value; }
     public static void Tcl_SetErrno(int arg_err) =>
-        ((delegate* unmanaged<int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetErrno.Value, Native.Library, "Tcl_SetErrno"))(arg_err);
+        PommeFrameworksDispatch.call_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetErrno.Value, Native.Library, "Tcl_SetErrno"), arg_err, "Tcl_SetErrno");
     private static class Cache_Tcl_SetMaxBlockTime { internal static nint Value; }
     public static void Tcl_SetMaxBlockTime(Tcl.Tcl_Time* arg_timePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Time*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetMaxBlockTime.Value, Native.Library, "Tcl_SetMaxBlockTime"))(arg_timePtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetMaxBlockTime.Value, Native.Library, "Tcl_SetMaxBlockTime"), arg_timePtr, "Tcl_SetMaxBlockTime");
     private static class Cache_Tcl_SetPanicProc { internal static nint Value; }
     public static void Tcl_SetPanicProc(void* arg_panicProc) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetPanicProc.Value, Native.Library, "Tcl_SetPanicProc"))(arg_panicProc);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetPanicProc.Value, Native.Library, "Tcl_SetPanicProc"), arg_panicProc, "Tcl_SetPanicProc");
     private static class Cache_Tcl_SetRecursionLimit { internal static nint Value; }
     public static int Tcl_SetRecursionLimit(Tcl.Tcl_Interp* arg_interp, int arg_depth) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_SetRecursionLimit.Value, Native.Library, "Tcl_SetRecursionLimit"))(arg_interp, arg_depth);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_SetRecursionLimit.Value, Native.Library, "Tcl_SetRecursionLimit"), arg_interp, arg_depth, "Tcl_SetRecursionLimit");
     private static class Cache_Tcl_SetResult { internal static nint Value; }
     public static void Tcl_SetResult(Tcl.Tcl_Interp* arg_interp, sbyte* arg_result, void* arg_freeProc) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetResult.Value, Native.Library, "Tcl_SetResult"))(arg_interp, arg_result, arg_freeProc);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetResult.Value, Native.Library, "Tcl_SetResult"), arg_interp, arg_result, arg_freeProc, "Tcl_SetResult");
     private static class Cache_Tcl_SetServiceMode { internal static nint Value; }
     public static int Tcl_SetServiceMode(int arg_mode) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_SetServiceMode.Value, Native.Library, "Tcl_SetServiceMode"))(arg_mode);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_SetServiceMode.Value, Native.Library, "Tcl_SetServiceMode"), arg_mode, "Tcl_SetServiceMode");
     private static class Cache_Tcl_SetObjErrorCode { internal static nint Value; }
     public static void Tcl_SetObjErrorCode(Tcl.Tcl_Interp* arg_interp, void* arg_errorObjPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetObjErrorCode.Value, Native.Library, "Tcl_SetObjErrorCode"))(arg_interp, arg_errorObjPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetObjErrorCode.Value, Native.Library, "Tcl_SetObjErrorCode"), arg_interp, arg_errorObjPtr, "Tcl_SetObjErrorCode");
     private static class Cache_Tcl_SetObjResult { internal static nint Value; }
     public static void Tcl_SetObjResult(Tcl.Tcl_Interp* arg_interp, void* arg_resultObjPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetObjResult.Value, Native.Library, "Tcl_SetObjResult"))(arg_interp, arg_resultObjPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetObjResult.Value, Native.Library, "Tcl_SetObjResult"), arg_interp, arg_resultObjPtr, "Tcl_SetObjResult");
     private static class Cache_Tcl_SetStdChannel { internal static nint Value; }
     public static void Tcl_SetStdChannel(void* arg_channel, int arg_type) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetStdChannel.Value, Native.Library, "Tcl_SetStdChannel"))(arg_channel, arg_type);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetStdChannel.Value, Native.Library, "Tcl_SetStdChannel"), arg_channel, arg_type, "Tcl_SetStdChannel");
     private static class Cache_Tcl_SetVar { internal static nint Value; }
     public static sbyte* Tcl_SetVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, sbyte* arg_newValue, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_SetVar.Value, Native.Library, "Tcl_SetVar"))(arg_interp, arg_varName, arg_newValue, arg_flags);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_SetVar.Value, Native.Library, "Tcl_SetVar"), arg_interp, arg_varName, arg_newValue, arg_flags, "Tcl_SetVar");
     private static class Cache_Tcl_SetVar2 { internal static nint Value; }
     public static sbyte* Tcl_SetVar2(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, sbyte* arg_newValue, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_SetVar2.Value, Native.Library, "Tcl_SetVar2"))(arg_interp, arg_part1, arg_part2, arg_newValue, arg_flags);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_SetVar2.Value, Native.Library, "Tcl_SetVar2"), arg_interp, arg_part1, arg_part2, arg_newValue, arg_flags, "Tcl_SetVar2");
     private static class Cache_Tcl_SignalId { internal static nint Value; }
     public static sbyte* Tcl_SignalId(int arg_sig) =>
-        ((delegate* unmanaged<int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_SignalId.Value, Native.Library, "Tcl_SignalId"))(arg_sig);
+        (sbyte*)PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_SignalId.Value, Native.Library, "Tcl_SignalId"), arg_sig, "Tcl_SignalId");
     private static class Cache_Tcl_SignalMsg { internal static nint Value; }
     public static sbyte* Tcl_SignalMsg(int arg_sig) =>
-        ((delegate* unmanaged<int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_SignalMsg.Value, Native.Library, "Tcl_SignalMsg"))(arg_sig);
+        (sbyte*)PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_SignalMsg.Value, Native.Library, "Tcl_SignalMsg"), arg_sig, "Tcl_SignalMsg");
     private static class Cache_Tcl_SourceRCFile { internal static nint Value; }
     public static void Tcl_SourceRCFile(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void>) ObjCRuntime.Export(ref Cache_Tcl_SourceRCFile.Value, Native.Library, "Tcl_SourceRCFile"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SourceRCFile.Value, Native.Library, "Tcl_SourceRCFile"), arg_interp, "Tcl_SourceRCFile");
     private static class Cache_Tcl_SplitList { internal static nint Value; }
     public static int Tcl_SplitList(Tcl.Tcl_Interp* arg_interp, sbyte* arg_listStr, int* arg_argcPtr, sbyte*** arg_argvPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int*, sbyte***, int>) ObjCRuntime.Export(ref Cache_Tcl_SplitList.Value, Native.Library, "Tcl_SplitList"))(arg_interp, arg_listStr, arg_argcPtr, arg_argvPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SplitList.Value, Native.Library, "Tcl_SplitList"), arg_interp, arg_listStr, arg_argcPtr, arg_argvPtr, "Tcl_SplitList");
     private static class Cache_Tcl_SplitPath { internal static nint Value; }
     public static void Tcl_SplitPath(sbyte* arg_path, int* arg_argcPtr, sbyte*** arg_argvPtr) =>
-        ((delegate* unmanaged<sbyte*, int*, sbyte***, void>) ObjCRuntime.Export(ref Cache_Tcl_SplitPath.Value, Native.Library, "Tcl_SplitPath"))(arg_path, arg_argcPtr, arg_argvPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SplitPath.Value, Native.Library, "Tcl_SplitPath"), arg_path, arg_argcPtr, arg_argvPtr, "Tcl_SplitPath");
     private static class Cache_Tcl_StaticPackage { internal static nint Value; }
     public static void Tcl_StaticPackage(Tcl.Tcl_Interp* arg_interp, sbyte* arg_pkgName, void* arg_initProc, void* arg_safeInitProc) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_StaticPackage.Value, Native.Library, "Tcl_StaticPackage"))(arg_interp, arg_pkgName, arg_initProc, arg_safeInitProc);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_StaticPackage.Value, Native.Library, "Tcl_StaticPackage"), arg_interp, arg_pkgName, arg_initProc, arg_safeInitProc, "Tcl_StaticPackage");
     private static class Cache_Tcl_StringMatch { internal static nint Value; }
     public static int Tcl_StringMatch(sbyte* arg_str, sbyte* arg_pattern) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_StringMatch.Value, Native.Library, "Tcl_StringMatch"))(arg_str, arg_pattern);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_StringMatch.Value, Native.Library, "Tcl_StringMatch"), arg_str, arg_pattern, "Tcl_StringMatch");
     private static class Cache_Tcl_TellOld { internal static nint Value; }
     public static int Tcl_TellOld(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_TellOld.Value, Native.Library, "Tcl_TellOld"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_TellOld.Value, Native.Library, "Tcl_TellOld"), arg_chan, "Tcl_TellOld");
     private static class Cache_Tcl_TraceVar { internal static nint Value; }
     public static int Tcl_TraceVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, int arg_flags, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_TraceVar.Value, Native.Library, "Tcl_TraceVar"))(arg_interp, arg_varName, arg_flags, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_TraceVar.Value, Native.Library, "Tcl_TraceVar"), arg_interp, arg_varName, arg_flags, arg_proc, arg_clientData, "Tcl_TraceVar");
     private static class Cache_Tcl_TraceVar2 { internal static nint Value; }
     public static int Tcl_TraceVar2(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, int arg_flags, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_TraceVar2.Value, Native.Library, "Tcl_TraceVar2"))(arg_interp, arg_part1, arg_part2, arg_flags, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_TraceVar2.Value, Native.Library, "Tcl_TraceVar2"), arg_interp, arg_part1, arg_part2, arg_flags, arg_proc, arg_clientData, "Tcl_TraceVar2");
     private static class Cache_Tcl_TranslateFileName { internal static nint Value; }
     public static sbyte* Tcl_TranslateFileName(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, Tcl.Tcl_DString* arg_bufferPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_TranslateFileName.Value, Native.Library, "Tcl_TranslateFileName"))(arg_interp, arg_name, arg_bufferPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_TranslateFileName.Value, Native.Library, "Tcl_TranslateFileName"), arg_interp, arg_name, arg_bufferPtr, "Tcl_TranslateFileName");
     private static class Cache_Tcl_Ungets { internal static nint Value; }
     public static int Tcl_Ungets(void* arg_chan, sbyte* arg_str, int arg_len, int arg_atHead) =>
-        ((delegate* unmanaged<void*, sbyte*, int, int, int>) ObjCRuntime.Export(ref Cache_Tcl_Ungets.Value, Native.Library, "Tcl_Ungets"))(arg_chan, arg_str, arg_len, arg_atHead);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int_int(ObjCRuntime.Export(ref Cache_Tcl_Ungets.Value, Native.Library, "Tcl_Ungets"), arg_chan, arg_str, arg_len, arg_atHead, "Tcl_Ungets");
     private static class Cache_Tcl_UnlinkVar { internal static nint Value; }
     public static void Tcl_UnlinkVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_UnlinkVar.Value, Native.Library, "Tcl_UnlinkVar"))(arg_interp, arg_varName);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_UnlinkVar.Value, Native.Library, "Tcl_UnlinkVar"), arg_interp, arg_varName, "Tcl_UnlinkVar");
     private static class Cache_Tcl_UnregisterChannel { internal static nint Value; }
     public static int Tcl_UnregisterChannel(Tcl.Tcl_Interp* arg_interp, void* arg_chan) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_UnregisterChannel.Value, Native.Library, "Tcl_UnregisterChannel"))(arg_interp, arg_chan);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UnregisterChannel.Value, Native.Library, "Tcl_UnregisterChannel"), arg_interp, arg_chan, "Tcl_UnregisterChannel");
     private static class Cache_Tcl_UnsetVar { internal static nint Value; }
     public static int Tcl_UnsetVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_UnsetVar.Value, Native.Library, "Tcl_UnsetVar"))(arg_interp, arg_varName, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_UnsetVar.Value, Native.Library, "Tcl_UnsetVar"), arg_interp, arg_varName, arg_flags, "Tcl_UnsetVar");
     private static class Cache_Tcl_UnsetVar2 { internal static nint Value; }
     public static int Tcl_UnsetVar2(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_UnsetVar2.Value, Native.Library, "Tcl_UnsetVar2"))(arg_interp, arg_part1, arg_part2, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_UnsetVar2.Value, Native.Library, "Tcl_UnsetVar2"), arg_interp, arg_part1, arg_part2, arg_flags, "Tcl_UnsetVar2");
     private static class Cache_Tcl_UntraceVar { internal static nint Value; }
     public static void Tcl_UntraceVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, int arg_flags, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_UntraceVar.Value, Native.Library, "Tcl_UntraceVar"))(arg_interp, arg_varName, arg_flags, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_UntraceVar.Value, Native.Library, "Tcl_UntraceVar"), arg_interp, arg_varName, arg_flags, arg_proc, arg_clientData, "Tcl_UntraceVar");
     private static class Cache_Tcl_UntraceVar2 { internal static nint Value; }
     public static void Tcl_UntraceVar2(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, int arg_flags, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_UntraceVar2.Value, Native.Library, "Tcl_UntraceVar2"))(arg_interp, arg_part1, arg_part2, arg_flags, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_UntraceVar2.Value, Native.Library, "Tcl_UntraceVar2"), arg_interp, arg_part1, arg_part2, arg_flags, arg_proc, arg_clientData, "Tcl_UntraceVar2");
     private static class Cache_Tcl_UpdateLinkedVar { internal static nint Value; }
     public static void Tcl_UpdateLinkedVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_UpdateLinkedVar.Value, Native.Library, "Tcl_UpdateLinkedVar"))(arg_interp, arg_varName);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_UpdateLinkedVar.Value, Native.Library, "Tcl_UpdateLinkedVar"), arg_interp, arg_varName, "Tcl_UpdateLinkedVar");
     private static class Cache_Tcl_UpVar { internal static nint Value; }
     public static int Tcl_UpVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_frameName, sbyte* arg_varName, sbyte* arg_localName, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_UpVar.Value, Native.Library, "Tcl_UpVar"))(arg_interp, arg_frameName, arg_varName, arg_localName, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_UpVar.Value, Native.Library, "Tcl_UpVar"), arg_interp, arg_frameName, arg_varName, arg_localName, arg_flags, "Tcl_UpVar");
     private static class Cache_Tcl_UpVar2 { internal static nint Value; }
     public static int Tcl_UpVar2(Tcl.Tcl_Interp* arg_interp, sbyte* arg_frameName, sbyte* arg_part1, sbyte* arg_part2, sbyte* arg_localName, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, sbyte*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_UpVar2.Value, Native.Library, "Tcl_UpVar2"))(arg_interp, arg_frameName, arg_part1, arg_part2, arg_localName, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_UpVar2.Value, Native.Library, "Tcl_UpVar2"), arg_interp, arg_frameName, arg_part1, arg_part2, arg_localName, arg_flags, "Tcl_UpVar2");
     private static class Cache_Tcl_VarTraceInfo { internal static nint Value; }
     public static void* Tcl_VarTraceInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, int arg_flags, void* arg_procPtr, void* arg_prevClientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_VarTraceInfo.Value, Native.Library, "Tcl_VarTraceInfo"))(arg_interp, arg_varName, arg_flags, arg_procPtr, arg_prevClientData);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_VarTraceInfo.Value, Native.Library, "Tcl_VarTraceInfo"), arg_interp, arg_varName, arg_flags, arg_procPtr, arg_prevClientData, "Tcl_VarTraceInfo");
     private static class Cache_Tcl_VarTraceInfo2 { internal static nint Value; }
     public static void* Tcl_VarTraceInfo2(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, int arg_flags, void* arg_procPtr, void* arg_prevClientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_VarTraceInfo2.Value, Native.Library, "Tcl_VarTraceInfo2"))(arg_interp, arg_part1, arg_part2, arg_flags, arg_procPtr, arg_prevClientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_VarTraceInfo2.Value, Native.Library, "Tcl_VarTraceInfo2"), arg_interp, arg_part1, arg_part2, arg_flags, arg_procPtr, arg_prevClientData, "Tcl_VarTraceInfo2");
     private static class Cache_Tcl_Write { internal static nint Value; }
     public static int Tcl_Write(void* arg_chan, sbyte* arg_s, int arg_slen) =>
-        ((delegate* unmanaged<void*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_Write.Value, Native.Library, "Tcl_Write"))(arg_chan, arg_s, arg_slen);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_Write.Value, Native.Library, "Tcl_Write"), arg_chan, arg_s, arg_slen, "Tcl_Write");
     private static class Cache_Tcl_WrongNumArgs { internal static nint Value; }
     public static void Tcl_WrongNumArgs(Tcl.Tcl_Interp* arg_interp, int arg_objc, void** arg_objv, sbyte* arg_message) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void**, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_WrongNumArgs.Value, Native.Library, "Tcl_WrongNumArgs"))(arg_interp, arg_objc, arg_objv, arg_message);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_WrongNumArgs.Value, Native.Library, "Tcl_WrongNumArgs"), arg_interp, arg_objc, arg_objv, arg_message, "Tcl_WrongNumArgs");
     private static class Cache_Tcl_DumpActiveMemory { internal static nint Value; }
     public static int Tcl_DumpActiveMemory(sbyte* arg_fileName) =>
-        ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_DumpActiveMemory.Value, Native.Library, "Tcl_DumpActiveMemory"))(arg_fileName);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DumpActiveMemory.Value, Native.Library, "Tcl_DumpActiveMemory"), arg_fileName, "Tcl_DumpActiveMemory");
     private static class Cache_Tcl_ValidateAllMemory { internal static nint Value; }
     public static void Tcl_ValidateAllMemory(sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<sbyte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_ValidateAllMemory.Value, Native.Library, "Tcl_ValidateAllMemory"))(arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_ValidateAllMemory.Value, Native.Library, "Tcl_ValidateAllMemory"), arg_file, arg_line, "Tcl_ValidateAllMemory");
     private static class Cache_Tcl_AppendResultVA { internal static nint Value; }
     public static void Tcl_AppendResultVA(Tcl.Tcl_Interp* arg_interp, sbyte* arg_argList) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_AppendResultVA.Value, Native.Library, "Tcl_AppendResultVA"))(arg_interp, arg_argList);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AppendResultVA.Value, Native.Library, "Tcl_AppendResultVA"), arg_interp, arg_argList, "Tcl_AppendResultVA");
     private static class Cache_Tcl_AppendStringsToObjVA { internal static nint Value; }
     public static void Tcl_AppendStringsToObjVA(void* arg_objPtr, sbyte* arg_argList) =>
-        ((delegate* unmanaged<void*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_AppendStringsToObjVA.Value, Native.Library, "Tcl_AppendStringsToObjVA"))(arg_objPtr, arg_argList);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AppendStringsToObjVA.Value, Native.Library, "Tcl_AppendStringsToObjVA"), arg_objPtr, arg_argList, "Tcl_AppendStringsToObjVA");
     private static class Cache_Tcl_HashStats { internal static nint Value; }
     public static sbyte* Tcl_HashStats(void* arg_tablePtr) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_HashStats.Value, Native.Library, "Tcl_HashStats"))(arg_tablePtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_HashStats.Value, Native.Library, "Tcl_HashStats"), arg_tablePtr, "Tcl_HashStats");
     private static class Cache_Tcl_ParseVar { internal static nint Value; }
     public static sbyte* Tcl_ParseVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, sbyte** arg_termPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte**, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_ParseVar.Value, Native.Library, "Tcl_ParseVar"))(arg_interp, arg_start, arg_termPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ParseVar.Value, Native.Library, "Tcl_ParseVar"), arg_interp, arg_start, arg_termPtr, "Tcl_ParseVar");
     private static class Cache_Tcl_PkgPresent { internal static nint Value; }
     public static sbyte* Tcl_PkgPresent(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, sbyte* arg_version, int arg_exact) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_PkgPresent.Value, Native.Library, "Tcl_PkgPresent"))(arg_interp, arg_name, arg_version, arg_exact);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_PkgPresent.Value, Native.Library, "Tcl_PkgPresent"), arg_interp, arg_name, arg_version, arg_exact, "Tcl_PkgPresent");
     private static class Cache_Tcl_PkgPresentEx { internal static nint Value; }
     public static sbyte* Tcl_PkgPresentEx(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, sbyte* arg_version, int arg_exact, void** arg_clientDataPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void**, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_PkgPresentEx.Value, Native.Library, "Tcl_PkgPresentEx"))(arg_interp, arg_name, arg_version, arg_exact, arg_clientDataPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_PkgPresentEx.Value, Native.Library, "Tcl_PkgPresentEx"), arg_interp, arg_name, arg_version, arg_exact, arg_clientDataPtr, "Tcl_PkgPresentEx");
     private static class Cache_Tcl_PkgProvide { internal static nint Value; }
     public static int Tcl_PkgProvide(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, sbyte* arg_version) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_PkgProvide.Value, Native.Library, "Tcl_PkgProvide"))(arg_interp, arg_name, arg_version);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_PkgProvide.Value, Native.Library, "Tcl_PkgProvide"), arg_interp, arg_name, arg_version, "Tcl_PkgProvide");
     private static class Cache_Tcl_PkgRequire { internal static nint Value; }
     public static sbyte* Tcl_PkgRequire(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, sbyte* arg_version, int arg_exact) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_PkgRequire.Value, Native.Library, "Tcl_PkgRequire"))(arg_interp, arg_name, arg_version, arg_exact);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_PkgRequire.Value, Native.Library, "Tcl_PkgRequire"), arg_interp, arg_name, arg_version, arg_exact, "Tcl_PkgRequire");
     private static class Cache_Tcl_SetErrorCodeVA { internal static nint Value; }
     public static void Tcl_SetErrorCodeVA(Tcl.Tcl_Interp* arg_interp, sbyte* arg_argList) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetErrorCodeVA.Value, Native.Library, "Tcl_SetErrorCodeVA"))(arg_interp, arg_argList);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetErrorCodeVA.Value, Native.Library, "Tcl_SetErrorCodeVA"), arg_interp, arg_argList, "Tcl_SetErrorCodeVA");
     private static class Cache_Tcl_VarEvalVA { internal static nint Value; }
     public static int Tcl_VarEvalVA(Tcl.Tcl_Interp* arg_interp, sbyte* arg_argList) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_VarEvalVA.Value, Native.Library, "Tcl_VarEvalVA"))(arg_interp, arg_argList);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_VarEvalVA.Value, Native.Library, "Tcl_VarEvalVA"), arg_interp, arg_argList, "Tcl_VarEvalVA");
     private static class Cache_Tcl_WaitPid { internal static nint Value; }
     public static void* Tcl_WaitPid(void* arg_pid, int* arg_statPtr, int arg_options) =>
-        ((delegate* unmanaged<void*, int*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_WaitPid.Value, Native.Library, "Tcl_WaitPid"))(arg_pid, arg_statPtr, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_WaitPid.Value, Native.Library, "Tcl_WaitPid"), arg_pid, arg_statPtr, arg_options, "Tcl_WaitPid");
     private static class Cache_Tcl_PanicVA { internal static nint Value; }
     public static void Tcl_PanicVA(sbyte* arg_format, sbyte* arg_argList) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_PanicVA.Value, Native.Library, "Tcl_PanicVA"))(arg_format, arg_argList);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_PanicVA.Value, Native.Library, "Tcl_PanicVA"), arg_format, arg_argList, "Tcl_PanicVA");
     private static class Cache_Tcl_GetVersion { internal static nint Value; }
     public static void Tcl_GetVersion(int* arg_major, int* arg_minor, int* arg_patchLevel, int* arg_type) =>
-        ((delegate* unmanaged<int*, int*, int*, int*, void>) ObjCRuntime.Export(ref Cache_Tcl_GetVersion.Value, Native.Library, "Tcl_GetVersion"))(arg_major, arg_minor, arg_patchLevel, arg_type);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_GetVersion.Value, Native.Library, "Tcl_GetVersion"), arg_major, arg_minor, arg_patchLevel, arg_type, "Tcl_GetVersion");
     private static class Cache_Tcl_InitMemory { internal static nint Value; }
     public static void Tcl_InitMemory(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void>) ObjCRuntime.Export(ref Cache_Tcl_InitMemory.Value, Native.Library, "Tcl_InitMemory"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_InitMemory.Value, Native.Library, "Tcl_InitMemory"), arg_interp, "Tcl_InitMemory");
     private static class Cache_Tcl_StackChannel { internal static nint Value; }
     public static void* Tcl_StackChannel(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_ChannelType* arg_typePtr, void* arg_instanceData, int arg_mask, void* arg_prevChan) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_ChannelType*, void*, int, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_StackChannel.Value, Native.Library, "Tcl_StackChannel"))(arg_interp, arg_typePtr, arg_instanceData, arg_mask, arg_prevChan);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_StackChannel.Value, Native.Library, "Tcl_StackChannel"), arg_interp, arg_typePtr, arg_instanceData, arg_mask, arg_prevChan, "Tcl_StackChannel");
     private static class Cache_Tcl_UnstackChannel { internal static nint Value; }
     public static int Tcl_UnstackChannel(Tcl.Tcl_Interp* arg_interp, void* arg_chan) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_UnstackChannel.Value, Native.Library, "Tcl_UnstackChannel"))(arg_interp, arg_chan);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UnstackChannel.Value, Native.Library, "Tcl_UnstackChannel"), arg_interp, arg_chan, "Tcl_UnstackChannel");
     private static class Cache_Tcl_GetStackedChannel { internal static nint Value; }
     public static void* Tcl_GetStackedChannel(void* arg_chan) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetStackedChannel.Value, Native.Library, "Tcl_GetStackedChannel"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetStackedChannel.Value, Native.Library, "Tcl_GetStackedChannel"), arg_chan, "Tcl_GetStackedChannel");
     private static class Cache_Tcl_SetMainLoop { internal static nint Value; }
     public static void Tcl_SetMainLoop(void* arg_proc) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetMainLoop.Value, Native.Library, "Tcl_SetMainLoop"))(arg_proc);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetMainLoop.Value, Native.Library, "Tcl_SetMainLoop"), arg_proc, "Tcl_SetMainLoop");
     private static class Cache_Tcl_AppendObjToObj { internal static nint Value; }
     public static void Tcl_AppendObjToObj(void* arg_objPtr, void* arg_appendObjPtr) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_AppendObjToObj.Value, Native.Library, "Tcl_AppendObjToObj"))(arg_objPtr, arg_appendObjPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AppendObjToObj.Value, Native.Library, "Tcl_AppendObjToObj"), arg_objPtr, arg_appendObjPtr, "Tcl_AppendObjToObj");
     private static class Cache_Tcl_CreateEncoding { internal static nint Value; }
     public static void* Tcl_CreateEncoding(Tcl.Tcl_EncodingType* arg_typePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_EncodingType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateEncoding.Value, Native.Library, "Tcl_CreateEncoding"))(arg_typePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateEncoding.Value, Native.Library, "Tcl_CreateEncoding"), arg_typePtr, "Tcl_CreateEncoding");
     private static class Cache_Tcl_CreateThreadExitHandler { internal static nint Value; }
     public static void Tcl_CreateThreadExitHandler(void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CreateThreadExitHandler.Value, Native.Library, "Tcl_CreateThreadExitHandler"))(arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CreateThreadExitHandler.Value, Native.Library, "Tcl_CreateThreadExitHandler"), arg_proc, arg_clientData, "Tcl_CreateThreadExitHandler");
     private static class Cache_Tcl_DeleteThreadExitHandler { internal static nint Value; }
     public static void Tcl_DeleteThreadExitHandler(void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteThreadExitHandler.Value, Native.Library, "Tcl_DeleteThreadExitHandler"))(arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteThreadExitHandler.Value, Native.Library, "Tcl_DeleteThreadExitHandler"), arg_proc, arg_clientData, "Tcl_DeleteThreadExitHandler");
     private static class Cache_Tcl_DiscardResult { internal static nint Value; }
     public static void Tcl_DiscardResult(Tcl.Tcl_SavedResult* arg_statePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_SavedResult*, void>) ObjCRuntime.Export(ref Cache_Tcl_DiscardResult.Value, Native.Library, "Tcl_DiscardResult"))(arg_statePtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DiscardResult.Value, Native.Library, "Tcl_DiscardResult"), arg_statePtr, "Tcl_DiscardResult");
     private static class Cache_Tcl_EvalEx { internal static nint Value; }
     public static int Tcl_EvalEx(Tcl.Tcl_Interp* arg_interp, sbyte* arg_script, int arg_numBytes, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int, int>) ObjCRuntime.Export(ref Cache_Tcl_EvalEx.Value, Native.Library, "Tcl_EvalEx"))(arg_interp, arg_script, arg_numBytes, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int_int(ObjCRuntime.Export(ref Cache_Tcl_EvalEx.Value, Native.Library, "Tcl_EvalEx"), arg_interp, arg_script, arg_numBytes, arg_flags, "Tcl_EvalEx");
     private static class Cache_Tcl_EvalObjv { internal static nint Value; }
     public static int Tcl_EvalObjv(Tcl.Tcl_Interp* arg_interp, int arg_objc, void** arg_objv, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void**, int, int>) ObjCRuntime.Export(ref Cache_Tcl_EvalObjv.Value, Native.Library, "Tcl_EvalObjv"))(arg_interp, arg_objc, arg_objv, arg_flags);
+        PommeFrameworksDispatch.call_ptr_int_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_EvalObjv.Value, Native.Library, "Tcl_EvalObjv"), arg_interp, arg_objc, arg_objv, arg_flags, "Tcl_EvalObjv");
     private static class Cache_Tcl_EvalObjEx { internal static nint Value; }
     public static int Tcl_EvalObjEx(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_EvalObjEx.Value, Native.Library, "Tcl_EvalObjEx"))(arg_interp, arg_objPtr, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_EvalObjEx.Value, Native.Library, "Tcl_EvalObjEx"), arg_interp, arg_objPtr, arg_flags, "Tcl_EvalObjEx");
     private static class Cache_Tcl_ExitThread { internal static nint Value; }
     public static void Tcl_ExitThread(int arg_status) =>
-        ((delegate* unmanaged<int, void>) ObjCRuntime.Export(ref Cache_Tcl_ExitThread.Value, Native.Library, "Tcl_ExitThread"))(arg_status);
+        PommeFrameworksDispatch.call_int_void(ObjCRuntime.Export(ref Cache_Tcl_ExitThread.Value, Native.Library, "Tcl_ExitThread"), arg_status, "Tcl_ExitThread");
     private static class Cache_Tcl_ExternalToUtf { internal static nint Value; }
     public static int Tcl_ExternalToUtf(Tcl.Tcl_Interp* arg_interp, void* arg_encoding, sbyte* arg_src, int arg_srcLen, int arg_flags, void** arg_statePtr, sbyte* arg_dst, int arg_dstLen, int* arg_srcReadPtr, int* arg_dstWrotePtr, int* arg_dstCharsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, int, int, void**, sbyte*, int, int*, int*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExternalToUtf.Value, Native.Library, "Tcl_ExternalToUtf"))(arg_interp, arg_encoding, arg_src, arg_srcLen, arg_flags, arg_statePtr, arg_dst, arg_dstLen, arg_srcReadPtr, arg_dstWrotePtr, arg_dstCharsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int_ptr_ptr_int_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ExternalToUtf.Value, Native.Library, "Tcl_ExternalToUtf"), arg_interp, arg_encoding, arg_src, arg_srcLen, arg_flags, arg_statePtr, arg_dst, arg_dstLen, arg_srcReadPtr, arg_dstWrotePtr, arg_dstCharsPtr, "Tcl_ExternalToUtf");
     private static class Cache_Tcl_ExternalToUtfDString { internal static nint Value; }
     public static sbyte* Tcl_ExternalToUtfDString(void* arg_encoding, sbyte* arg_src, int arg_srcLen, Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, sbyte*, int, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_ExternalToUtfDString.Value, Native.Library, "Tcl_ExternalToUtfDString"))(arg_encoding, arg_src, arg_srcLen, arg_dsPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ExternalToUtfDString.Value, Native.Library, "Tcl_ExternalToUtfDString"), arg_encoding, arg_src, arg_srcLen, arg_dsPtr, "Tcl_ExternalToUtfDString");
     private static class Cache_Tcl_FinalizeThread { internal static nint Value; }
     public static void Tcl_FinalizeThread() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_Tcl_FinalizeThread.Value, Native.Library, "Tcl_FinalizeThread"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_Tcl_FinalizeThread.Value, Native.Library, "Tcl_FinalizeThread"), "Tcl_FinalizeThread");
     private static class Cache_Tcl_FinalizeNotifier { internal static nint Value; }
     public static void Tcl_FinalizeNotifier(void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_FinalizeNotifier.Value, Native.Library, "Tcl_FinalizeNotifier"))(arg_clientData);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_FinalizeNotifier.Value, Native.Library, "Tcl_FinalizeNotifier"), arg_clientData, "Tcl_FinalizeNotifier");
     private static class Cache_Tcl_FreeEncoding { internal static nint Value; }
     public static void Tcl_FreeEncoding(void* arg_encoding) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_FreeEncoding.Value, Native.Library, "Tcl_FreeEncoding"))(arg_encoding);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_FreeEncoding.Value, Native.Library, "Tcl_FreeEncoding"), arg_encoding, "Tcl_FreeEncoding");
     private static class Cache_Tcl_GetCurrentThread { internal static nint Value; }
     public static void* Tcl_GetCurrentThread() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_Tcl_GetCurrentThread.Value, Native.Library, "Tcl_GetCurrentThread"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetCurrentThread.Value, Native.Library, "Tcl_GetCurrentThread"), "Tcl_GetCurrentThread");
     private static class Cache_Tcl_GetEncoding { internal static nint Value; }
     public static void* Tcl_GetEncoding(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetEncoding.Value, Native.Library, "Tcl_GetEncoding"))(arg_interp, arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetEncoding.Value, Native.Library, "Tcl_GetEncoding"), arg_interp, arg_name, "Tcl_GetEncoding");
     private static class Cache_Tcl_GetEncodingName { internal static nint Value; }
     public static sbyte* Tcl_GetEncodingName(void* arg_encoding) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetEncodingName.Value, Native.Library, "Tcl_GetEncodingName"))(arg_encoding);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetEncodingName.Value, Native.Library, "Tcl_GetEncodingName"), arg_encoding, "Tcl_GetEncodingName");
     private static class Cache_Tcl_GetEncodingNames { internal static nint Value; }
     public static void Tcl_GetEncodingNames(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void>) ObjCRuntime.Export(ref Cache_Tcl_GetEncodingNames.Value, Native.Library, "Tcl_GetEncodingNames"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_GetEncodingNames.Value, Native.Library, "Tcl_GetEncodingNames"), arg_interp, "Tcl_GetEncodingNames");
     private static class Cache_Tcl_GetIndexFromObjStruct { internal static nint Value; }
     public static int Tcl_GetIndexFromObjStruct(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, void* arg_tablePtr, int arg_offset, sbyte* arg_msg, int arg_flags, int* arg_indexPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int, sbyte*, int, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetIndexFromObjStruct.Value, Native.Library, "Tcl_GetIndexFromObjStruct"))(arg_interp, arg_objPtr, arg_tablePtr, arg_offset, arg_msg, arg_flags, arg_indexPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetIndexFromObjStruct.Value, Native.Library, "Tcl_GetIndexFromObjStruct"), arg_interp, arg_objPtr, arg_tablePtr, arg_offset, arg_msg, arg_flags, arg_indexPtr, "Tcl_GetIndexFromObjStruct");
     private static class Cache_Tcl_GetThreadData { internal static nint Value; }
     public static void* Tcl_GetThreadData(void** arg_keyPtr, int arg_size) =>
-        ((delegate* unmanaged<void**, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetThreadData.Value, Native.Library, "Tcl_GetThreadData"))(arg_keyPtr, arg_size);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetThreadData.Value, Native.Library, "Tcl_GetThreadData"), arg_keyPtr, arg_size, "Tcl_GetThreadData");
     private static class Cache_Tcl_GetVar2Ex { internal static nint Value; }
     public static void* Tcl_GetVar2Ex(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetVar2Ex.Value, Native.Library, "Tcl_GetVar2Ex"))(arg_interp, arg_part1, arg_part2, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetVar2Ex.Value, Native.Library, "Tcl_GetVar2Ex"), arg_interp, arg_part1, arg_part2, arg_flags, "Tcl_GetVar2Ex");
     private static class Cache_Tcl_InitNotifier { internal static nint Value; }
     public static void* Tcl_InitNotifier() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_Tcl_InitNotifier.Value, Native.Library, "Tcl_InitNotifier"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_InitNotifier.Value, Native.Library, "Tcl_InitNotifier"), "Tcl_InitNotifier");
     private static class Cache_Tcl_MutexLock { internal static nint Value; }
     public static void Tcl_MutexLock(void** arg_mutexPtr) =>
-        ((delegate* unmanaged<void**, void>) ObjCRuntime.Export(ref Cache_Tcl_MutexLock.Value, Native.Library, "Tcl_MutexLock"))(arg_mutexPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_MutexLock.Value, Native.Library, "Tcl_MutexLock"), arg_mutexPtr, "Tcl_MutexLock");
     private static class Cache_Tcl_MutexUnlock { internal static nint Value; }
     public static void Tcl_MutexUnlock(void** arg_mutexPtr) =>
-        ((delegate* unmanaged<void**, void>) ObjCRuntime.Export(ref Cache_Tcl_MutexUnlock.Value, Native.Library, "Tcl_MutexUnlock"))(arg_mutexPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_MutexUnlock.Value, Native.Library, "Tcl_MutexUnlock"), arg_mutexPtr, "Tcl_MutexUnlock");
     private static class Cache_Tcl_ConditionNotify { internal static nint Value; }
     public static void Tcl_ConditionNotify(void** arg_condPtr) =>
-        ((delegate* unmanaged<void**, void>) ObjCRuntime.Export(ref Cache_Tcl_ConditionNotify.Value, Native.Library, "Tcl_ConditionNotify"))(arg_condPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_ConditionNotify.Value, Native.Library, "Tcl_ConditionNotify"), arg_condPtr, "Tcl_ConditionNotify");
     private static class Cache_Tcl_ConditionWait { internal static nint Value; }
     public static void Tcl_ConditionWait(void** arg_condPtr, void** arg_mutexPtr, Tcl.Tcl_Time* arg_timePtr) =>
-        ((delegate* unmanaged<void**, void**, Tcl.Tcl_Time*, void>) ObjCRuntime.Export(ref Cache_Tcl_ConditionWait.Value, Native.Library, "Tcl_ConditionWait"))(arg_condPtr, arg_mutexPtr, arg_timePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_ConditionWait.Value, Native.Library, "Tcl_ConditionWait"), arg_condPtr, arg_mutexPtr, arg_timePtr, "Tcl_ConditionWait");
     private static class Cache_Tcl_NumUtfChars { internal static nint Value; }
     public static int Tcl_NumUtfChars(sbyte* arg_src, int arg_length) =>
-        ((delegate* unmanaged<sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_NumUtfChars.Value, Native.Library, "Tcl_NumUtfChars"))(arg_src, arg_length);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_NumUtfChars.Value, Native.Library, "Tcl_NumUtfChars"), arg_src, arg_length, "Tcl_NumUtfChars");
     private static class Cache_Tcl_ReadChars { internal static nint Value; }
     public static int Tcl_ReadChars(void* arg_channel, void* arg_objPtr, int arg_charsToRead, int arg_appendFlag) =>
-        ((delegate* unmanaged<void*, void*, int, int, int>) ObjCRuntime.Export(ref Cache_Tcl_ReadChars.Value, Native.Library, "Tcl_ReadChars"))(arg_channel, arg_objPtr, arg_charsToRead, arg_appendFlag);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int_int(ObjCRuntime.Export(ref Cache_Tcl_ReadChars.Value, Native.Library, "Tcl_ReadChars"), arg_channel, arg_objPtr, arg_charsToRead, arg_appendFlag, "Tcl_ReadChars");
     private static class Cache_Tcl_RestoreResult { internal static nint Value; }
     public static void Tcl_RestoreResult(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_SavedResult* arg_statePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_SavedResult*, void>) ObjCRuntime.Export(ref Cache_Tcl_RestoreResult.Value, Native.Library, "Tcl_RestoreResult"))(arg_interp, arg_statePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_RestoreResult.Value, Native.Library, "Tcl_RestoreResult"), arg_interp, arg_statePtr, "Tcl_RestoreResult");
     private static class Cache_Tcl_SaveResult { internal static nint Value; }
     public static void Tcl_SaveResult(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_SavedResult* arg_statePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_SavedResult*, void>) ObjCRuntime.Export(ref Cache_Tcl_SaveResult.Value, Native.Library, "Tcl_SaveResult"))(arg_interp, arg_statePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SaveResult.Value, Native.Library, "Tcl_SaveResult"), arg_interp, arg_statePtr, "Tcl_SaveResult");
     private static class Cache_Tcl_SetSystemEncoding { internal static nint Value; }
     public static int Tcl_SetSystemEncoding(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetSystemEncoding.Value, Native.Library, "Tcl_SetSystemEncoding"))(arg_interp, arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetSystemEncoding.Value, Native.Library, "Tcl_SetSystemEncoding"), arg_interp, arg_name, "Tcl_SetSystemEncoding");
     private static class Cache_Tcl_SetVar2Ex { internal static nint Value; }
     public static void* Tcl_SetVar2Ex(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, void* arg_newValuePtr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_SetVar2Ex.Value, Native.Library, "Tcl_SetVar2Ex"))(arg_interp, arg_part1, arg_part2, arg_newValuePtr, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_SetVar2Ex.Value, Native.Library, "Tcl_SetVar2Ex"), arg_interp, arg_part1, arg_part2, arg_newValuePtr, arg_flags, "Tcl_SetVar2Ex");
     private static class Cache_Tcl_ThreadAlert { internal static nint Value; }
     public static void Tcl_ThreadAlert(void* arg_threadId) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_ThreadAlert.Value, Native.Library, "Tcl_ThreadAlert"))(arg_threadId);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_ThreadAlert.Value, Native.Library, "Tcl_ThreadAlert"), arg_threadId, "Tcl_ThreadAlert");
     private static class Cache_Tcl_ThreadQueueEvent { internal static nint Value; }
     public static void Tcl_ThreadQueueEvent(void* arg_threadId, Tcl.Tcl_Event* arg_evPtr, Tcl.Tcl_QueuePosition arg_position) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_Event*, Tcl.Tcl_QueuePosition, void>) ObjCRuntime.Export(ref Cache_Tcl_ThreadQueueEvent.Value, Native.Library, "Tcl_ThreadQueueEvent"))(arg_threadId, arg_evPtr, arg_position);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_Tcl_ThreadQueueEvent.Value, Native.Library, "Tcl_ThreadQueueEvent"), arg_threadId, arg_evPtr, (uint)arg_position, "Tcl_ThreadQueueEvent");
     private static class Cache_Tcl_UniCharAtIndex { internal static nint Value; }
     public static ushort Tcl_UniCharAtIndex(sbyte* arg_src, int arg_index) =>
-        ((delegate* unmanaged<sbyte*, int, ushort>) ObjCRuntime.Export(ref Cache_Tcl_UniCharAtIndex.Value, Native.Library, "Tcl_UniCharAtIndex"))(arg_src, arg_index);
+        PommeFrameworksDispatch.call_ptr_int_ushort(ObjCRuntime.Export(ref Cache_Tcl_UniCharAtIndex.Value, Native.Library, "Tcl_UniCharAtIndex"), arg_src, arg_index, "Tcl_UniCharAtIndex");
     private static class Cache_Tcl_UniCharToLower { internal static nint Value; }
     public static ushort Tcl_UniCharToLower(int arg_ch) =>
-        ((delegate* unmanaged<int, ushort>) ObjCRuntime.Export(ref Cache_Tcl_UniCharToLower.Value, Native.Library, "Tcl_UniCharToLower"))(arg_ch);
+        PommeFrameworksDispatch.call_int_ushort(ObjCRuntime.Export(ref Cache_Tcl_UniCharToLower.Value, Native.Library, "Tcl_UniCharToLower"), arg_ch, "Tcl_UniCharToLower");
     private static class Cache_Tcl_UniCharToTitle { internal static nint Value; }
     public static ushort Tcl_UniCharToTitle(int arg_ch) =>
-        ((delegate* unmanaged<int, ushort>) ObjCRuntime.Export(ref Cache_Tcl_UniCharToTitle.Value, Native.Library, "Tcl_UniCharToTitle"))(arg_ch);
+        PommeFrameworksDispatch.call_int_ushort(ObjCRuntime.Export(ref Cache_Tcl_UniCharToTitle.Value, Native.Library, "Tcl_UniCharToTitle"), arg_ch, "Tcl_UniCharToTitle");
     private static class Cache_Tcl_UniCharToUpper { internal static nint Value; }
     public static ushort Tcl_UniCharToUpper(int arg_ch) =>
-        ((delegate* unmanaged<int, ushort>) ObjCRuntime.Export(ref Cache_Tcl_UniCharToUpper.Value, Native.Library, "Tcl_UniCharToUpper"))(arg_ch);
+        PommeFrameworksDispatch.call_int_ushort(ObjCRuntime.Export(ref Cache_Tcl_UniCharToUpper.Value, Native.Library, "Tcl_UniCharToUpper"), arg_ch, "Tcl_UniCharToUpper");
     private static class Cache_Tcl_UniCharToUtf { internal static nint Value; }
     public static int Tcl_UniCharToUtf(int arg_ch, sbyte* arg_buf) =>
-        ((delegate* unmanaged<int, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharToUtf.Value, Native.Library, "Tcl_UniCharToUtf"))(arg_ch, arg_buf);
+        PommeFrameworksDispatch.call_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharToUtf.Value, Native.Library, "Tcl_UniCharToUtf"), arg_ch, arg_buf, "Tcl_UniCharToUtf");
     private static class Cache_Tcl_UtfAtIndex { internal static nint Value; }
     public static sbyte* Tcl_UtfAtIndex(sbyte* arg_src, int arg_index) =>
-        ((delegate* unmanaged<sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UtfAtIndex.Value, Native.Library, "Tcl_UtfAtIndex"))(arg_src, arg_index);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_UtfAtIndex.Value, Native.Library, "Tcl_UtfAtIndex"), arg_src, arg_index, "Tcl_UtfAtIndex");
     private static class Cache_Tcl_UtfCharComplete { internal static nint Value; }
     public static int Tcl_UtfCharComplete(sbyte* arg_src, int arg_length) =>
-        ((delegate* unmanaged<sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfCharComplete.Value, Native.Library, "Tcl_UtfCharComplete"))(arg_src, arg_length);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_UtfCharComplete.Value, Native.Library, "Tcl_UtfCharComplete"), arg_src, arg_length, "Tcl_UtfCharComplete");
     private static class Cache_Tcl_UtfBackslash { internal static nint Value; }
     public static int Tcl_UtfBackslash(sbyte* arg_src, int* arg_readPtr, sbyte* arg_dst) =>
-        ((delegate* unmanaged<sbyte*, int*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfBackslash.Value, Native.Library, "Tcl_UtfBackslash"))(arg_src, arg_readPtr, arg_dst);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UtfBackslash.Value, Native.Library, "Tcl_UtfBackslash"), arg_src, arg_readPtr, arg_dst, "Tcl_UtfBackslash");
     private static class Cache_Tcl_UtfFindFirst { internal static nint Value; }
     public static sbyte* Tcl_UtfFindFirst(sbyte* arg_src, int arg_ch) =>
-        ((delegate* unmanaged<sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UtfFindFirst.Value, Native.Library, "Tcl_UtfFindFirst"))(arg_src, arg_ch);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_UtfFindFirst.Value, Native.Library, "Tcl_UtfFindFirst"), arg_src, arg_ch, "Tcl_UtfFindFirst");
     private static class Cache_Tcl_UtfFindLast { internal static nint Value; }
     public static sbyte* Tcl_UtfFindLast(sbyte* arg_src, int arg_ch) =>
-        ((delegate* unmanaged<sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UtfFindLast.Value, Native.Library, "Tcl_UtfFindLast"))(arg_src, arg_ch);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_UtfFindLast.Value, Native.Library, "Tcl_UtfFindLast"), arg_src, arg_ch, "Tcl_UtfFindLast");
     private static class Cache_Tcl_UtfNext { internal static nint Value; }
     public static sbyte* Tcl_UtfNext(sbyte* arg_src) =>
-        ((delegate* unmanaged<sbyte*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UtfNext.Value, Native.Library, "Tcl_UtfNext"))(arg_src);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_UtfNext.Value, Native.Library, "Tcl_UtfNext"), arg_src, "Tcl_UtfNext");
     private static class Cache_Tcl_UtfPrev { internal static nint Value; }
     public static sbyte* Tcl_UtfPrev(sbyte* arg_src, sbyte* arg_start) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UtfPrev.Value, Native.Library, "Tcl_UtfPrev"))(arg_src, arg_start);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_UtfPrev.Value, Native.Library, "Tcl_UtfPrev"), arg_src, arg_start, "Tcl_UtfPrev");
     private static class Cache_Tcl_UtfToExternal { internal static nint Value; }
     public static int Tcl_UtfToExternal(Tcl.Tcl_Interp* arg_interp, void* arg_encoding, sbyte* arg_src, int arg_srcLen, int arg_flags, void** arg_statePtr, sbyte* arg_dst, int arg_dstLen, int* arg_srcReadPtr, int* arg_dstWrotePtr, int* arg_dstCharsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, int, int, void**, sbyte*, int, int*, int*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfToExternal.Value, Native.Library, "Tcl_UtfToExternal"))(arg_interp, arg_encoding, arg_src, arg_srcLen, arg_flags, arg_statePtr, arg_dst, arg_dstLen, arg_srcReadPtr, arg_dstWrotePtr, arg_dstCharsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int_ptr_ptr_int_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UtfToExternal.Value, Native.Library, "Tcl_UtfToExternal"), arg_interp, arg_encoding, arg_src, arg_srcLen, arg_flags, arg_statePtr, arg_dst, arg_dstLen, arg_srcReadPtr, arg_dstWrotePtr, arg_dstCharsPtr, "Tcl_UtfToExternal");
     private static class Cache_Tcl_UtfToExternalDString { internal static nint Value; }
     public static sbyte* Tcl_UtfToExternalDString(void* arg_encoding, sbyte* arg_src, int arg_srcLen, Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, sbyte*, int, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UtfToExternalDString.Value, Native.Library, "Tcl_UtfToExternalDString"))(arg_encoding, arg_src, arg_srcLen, arg_dsPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_UtfToExternalDString.Value, Native.Library, "Tcl_UtfToExternalDString"), arg_encoding, arg_src, arg_srcLen, arg_dsPtr, "Tcl_UtfToExternalDString");
     private static class Cache_Tcl_UtfToLower { internal static nint Value; }
     public static int Tcl_UtfToLower(sbyte* arg_src) =>
-        ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfToLower.Value, Native.Library, "Tcl_UtfToLower"))(arg_src);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UtfToLower.Value, Native.Library, "Tcl_UtfToLower"), arg_src, "Tcl_UtfToLower");
     private static class Cache_Tcl_UtfToTitle { internal static nint Value; }
     public static int Tcl_UtfToTitle(sbyte* arg_src) =>
-        ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfToTitle.Value, Native.Library, "Tcl_UtfToTitle"))(arg_src);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UtfToTitle.Value, Native.Library, "Tcl_UtfToTitle"), arg_src, "Tcl_UtfToTitle");
     private static class Cache_Tcl_UtfToUniChar { internal static nint Value; }
     public static int Tcl_UtfToUniChar(sbyte* arg_src, ushort* arg_chPtr) =>
-        ((delegate* unmanaged<sbyte*, ushort*, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfToUniChar.Value, Native.Library, "Tcl_UtfToUniChar"))(arg_src, arg_chPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UtfToUniChar.Value, Native.Library, "Tcl_UtfToUniChar"), arg_src, arg_chPtr, "Tcl_UtfToUniChar");
     private static class Cache_Tcl_UtfToUpper { internal static nint Value; }
     public static int Tcl_UtfToUpper(sbyte* arg_src) =>
-        ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfToUpper.Value, Native.Library, "Tcl_UtfToUpper"))(arg_src);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UtfToUpper.Value, Native.Library, "Tcl_UtfToUpper"), arg_src, "Tcl_UtfToUpper");
     private static class Cache_Tcl_WriteChars { internal static nint Value; }
     public static int Tcl_WriteChars(void* arg_chan, sbyte* arg_src, int arg_srcLen) =>
-        ((delegate* unmanaged<void*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_WriteChars.Value, Native.Library, "Tcl_WriteChars"))(arg_chan, arg_src, arg_srcLen);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_WriteChars.Value, Native.Library, "Tcl_WriteChars"), arg_chan, arg_src, arg_srcLen, "Tcl_WriteChars");
     private static class Cache_Tcl_WriteObj { internal static nint Value; }
     public static int Tcl_WriteObj(void* arg_chan, void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_WriteObj.Value, Native.Library, "Tcl_WriteObj"))(arg_chan, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_WriteObj.Value, Native.Library, "Tcl_WriteObj"), arg_chan, arg_objPtr, "Tcl_WriteObj");
     private static class Cache_Tcl_GetString { internal static nint Value; }
     public static sbyte* Tcl_GetString(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetString.Value, Native.Library, "Tcl_GetString"))(arg_objPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetString.Value, Native.Library, "Tcl_GetString"), arg_objPtr, "Tcl_GetString");
     private static class Cache_Tcl_GetDefaultEncodingDir { internal static nint Value; }
     public static sbyte* Tcl_GetDefaultEncodingDir() =>
-        ((delegate* unmanaged<sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetDefaultEncodingDir.Value, Native.Library, "Tcl_GetDefaultEncodingDir"))();
+        (sbyte*)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetDefaultEncodingDir.Value, Native.Library, "Tcl_GetDefaultEncodingDir"), "Tcl_GetDefaultEncodingDir");
     private static class Cache_Tcl_SetDefaultEncodingDir { internal static nint Value; }
     public static void Tcl_SetDefaultEncodingDir(sbyte* arg_path) =>
-        ((delegate* unmanaged<sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetDefaultEncodingDir.Value, Native.Library, "Tcl_SetDefaultEncodingDir"))(arg_path);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetDefaultEncodingDir.Value, Native.Library, "Tcl_SetDefaultEncodingDir"), arg_path, "Tcl_SetDefaultEncodingDir");
     private static class Cache_Tcl_AlertNotifier { internal static nint Value; }
     public static void Tcl_AlertNotifier(void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_AlertNotifier.Value, Native.Library, "Tcl_AlertNotifier"))(arg_clientData);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AlertNotifier.Value, Native.Library, "Tcl_AlertNotifier"), arg_clientData, "Tcl_AlertNotifier");
     private static class Cache_Tcl_ServiceModeHook { internal static nint Value; }
     public static void Tcl_ServiceModeHook(int arg_mode) =>
-        ((delegate* unmanaged<int, void>) ObjCRuntime.Export(ref Cache_Tcl_ServiceModeHook.Value, Native.Library, "Tcl_ServiceModeHook"))(arg_mode);
+        PommeFrameworksDispatch.call_int_void(ObjCRuntime.Export(ref Cache_Tcl_ServiceModeHook.Value, Native.Library, "Tcl_ServiceModeHook"), arg_mode, "Tcl_ServiceModeHook");
     private static class Cache_Tcl_UniCharIsAlnum { internal static nint Value; }
     public static int Tcl_UniCharIsAlnum(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsAlnum.Value, Native.Library, "Tcl_UniCharIsAlnum"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsAlnum.Value, Native.Library, "Tcl_UniCharIsAlnum"), arg_ch, "Tcl_UniCharIsAlnum");
     private static class Cache_Tcl_UniCharIsAlpha { internal static nint Value; }
     public static int Tcl_UniCharIsAlpha(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsAlpha.Value, Native.Library, "Tcl_UniCharIsAlpha"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsAlpha.Value, Native.Library, "Tcl_UniCharIsAlpha"), arg_ch, "Tcl_UniCharIsAlpha");
     private static class Cache_Tcl_UniCharIsDigit { internal static nint Value; }
     public static int Tcl_UniCharIsDigit(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsDigit.Value, Native.Library, "Tcl_UniCharIsDigit"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsDigit.Value, Native.Library, "Tcl_UniCharIsDigit"), arg_ch, "Tcl_UniCharIsDigit");
     private static class Cache_Tcl_UniCharIsLower { internal static nint Value; }
     public static int Tcl_UniCharIsLower(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsLower.Value, Native.Library, "Tcl_UniCharIsLower"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsLower.Value, Native.Library, "Tcl_UniCharIsLower"), arg_ch, "Tcl_UniCharIsLower");
     private static class Cache_Tcl_UniCharIsSpace { internal static nint Value; }
     public static int Tcl_UniCharIsSpace(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsSpace.Value, Native.Library, "Tcl_UniCharIsSpace"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsSpace.Value, Native.Library, "Tcl_UniCharIsSpace"), arg_ch, "Tcl_UniCharIsSpace");
     private static class Cache_Tcl_UniCharIsUpper { internal static nint Value; }
     public static int Tcl_UniCharIsUpper(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsUpper.Value, Native.Library, "Tcl_UniCharIsUpper"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsUpper.Value, Native.Library, "Tcl_UniCharIsUpper"), arg_ch, "Tcl_UniCharIsUpper");
     private static class Cache_Tcl_UniCharIsWordChar { internal static nint Value; }
     public static int Tcl_UniCharIsWordChar(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsWordChar.Value, Native.Library, "Tcl_UniCharIsWordChar"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsWordChar.Value, Native.Library, "Tcl_UniCharIsWordChar"), arg_ch, "Tcl_UniCharIsWordChar");
     private static class Cache_Tcl_UniCharLen { internal static nint Value; }
     public static int Tcl_UniCharLen(ushort* arg_uniStr) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharLen.Value, Native.Library, "Tcl_UniCharLen"))(arg_uniStr);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharLen.Value, Native.Library, "Tcl_UniCharLen"), arg_uniStr, "Tcl_UniCharLen");
     private static class Cache_Tcl_UniCharNcmp { internal static nint Value; }
     public static int Tcl_UniCharNcmp(ushort* arg_ucs, ushort* arg_uct, ulong arg_numChars) =>
-        ((delegate* unmanaged<ushort*, ushort*, ulong, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharNcmp.Value, Native.Library, "Tcl_UniCharNcmp"))(arg_ucs, arg_uct, arg_numChars);
+        PommeFrameworksDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharNcmp.Value, Native.Library, "Tcl_UniCharNcmp"), arg_ucs, arg_uct, arg_numChars, "Tcl_UniCharNcmp");
     private static class Cache_Tcl_UniCharToUtfDString { internal static nint Value; }
     public static sbyte* Tcl_UniCharToUtfDString(ushort* arg_uniStr, int arg_uniLength, Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<ushort*, int, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UniCharToUtfDString.Value, Native.Library, "Tcl_UniCharToUtfDString"))(arg_uniStr, arg_uniLength, arg_dsPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_UniCharToUtfDString.Value, Native.Library, "Tcl_UniCharToUtfDString"), arg_uniStr, arg_uniLength, arg_dsPtr, "Tcl_UniCharToUtfDString");
     private static class Cache_Tcl_UtfToUniCharDString { internal static nint Value; }
     public static ushort* Tcl_UtfToUniCharDString(sbyte* arg_src, int arg_length, Tcl.Tcl_DString* arg_dsPtr) =>
-        ((delegate* unmanaged<sbyte*, int, Tcl.Tcl_DString*, ushort*>) ObjCRuntime.Export(ref Cache_Tcl_UtfToUniCharDString.Value, Native.Library, "Tcl_UtfToUniCharDString"))(arg_src, arg_length, arg_dsPtr);
+        (ushort*)PommeFrameworksDispatch.call_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_UtfToUniCharDString.Value, Native.Library, "Tcl_UtfToUniCharDString"), arg_src, arg_length, arg_dsPtr, "Tcl_UtfToUniCharDString");
     private static class Cache_Tcl_GetRegExpFromObj { internal static nint Value; }
     public static void* Tcl_GetRegExpFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_patObj, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetRegExpFromObj.Value, Native.Library, "Tcl_GetRegExpFromObj"))(arg_interp, arg_patObj, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetRegExpFromObj.Value, Native.Library, "Tcl_GetRegExpFromObj"), arg_interp, arg_patObj, arg_flags, "Tcl_GetRegExpFromObj");
     private static class Cache_Tcl_EvalTokens { internal static nint Value; }
     public static void* Tcl_EvalTokens(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Token* arg_tokenPtr, int arg_count) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Token*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_EvalTokens.Value, Native.Library, "Tcl_EvalTokens"))(arg_interp, arg_tokenPtr, arg_count);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_EvalTokens.Value, Native.Library, "Tcl_EvalTokens"), arg_interp, arg_tokenPtr, arg_count, "Tcl_EvalTokens");
     private static class Cache_Tcl_FreeParse { internal static nint Value; }
     public static void Tcl_FreeParse(Tcl.Tcl_Parse* arg_parsePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Parse*, void>) ObjCRuntime.Export(ref Cache_Tcl_FreeParse.Value, Native.Library, "Tcl_FreeParse"))(arg_parsePtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_FreeParse.Value, Native.Library, "Tcl_FreeParse"), arg_parsePtr, "Tcl_FreeParse");
     private static class Cache_Tcl_LogCommandInfo { internal static nint Value; }
     public static void Tcl_LogCommandInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_script, sbyte* arg_command, int arg_length) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_LogCommandInfo.Value, Native.Library, "Tcl_LogCommandInfo"))(arg_interp, arg_script, arg_command, arg_length);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_LogCommandInfo.Value, Native.Library, "Tcl_LogCommandInfo"), arg_interp, arg_script, arg_command, arg_length, "Tcl_LogCommandInfo");
     private static class Cache_Tcl_ParseBraces { internal static nint Value; }
     public static int Tcl_ParseBraces(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, Tcl.Tcl_Parse* arg_parsePtr, int arg_append, sbyte** arg_termPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Parse*, int, sbyte**, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseBraces.Value, Native.Library, "Tcl_ParseBraces"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, arg_termPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ParseBraces.Value, Native.Library, "Tcl_ParseBraces"), arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, arg_termPtr, "Tcl_ParseBraces");
     private static class Cache_Tcl_ParseCommand { internal static nint Value; }
     public static int Tcl_ParseCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, int arg_nested, Tcl.Tcl_Parse* arg_parsePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int, Tcl.Tcl_Parse*, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseCommand.Value, Native.Library, "Tcl_ParseCommand"))(arg_interp, arg_start, arg_numBytes, arg_nested, arg_parsePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ParseCommand.Value, Native.Library, "Tcl_ParseCommand"), arg_interp, arg_start, arg_numBytes, arg_nested, arg_parsePtr, "Tcl_ParseCommand");
     private static class Cache_Tcl_ParseExpr { internal static nint Value; }
     public static int Tcl_ParseExpr(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, Tcl.Tcl_Parse* arg_parsePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Parse*, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseExpr.Value, Native.Library, "Tcl_ParseExpr"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ParseExpr.Value, Native.Library, "Tcl_ParseExpr"), arg_interp, arg_start, arg_numBytes, arg_parsePtr, "Tcl_ParseExpr");
     private static class Cache_Tcl_ParseQuotedString { internal static nint Value; }
     public static int Tcl_ParseQuotedString(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, Tcl.Tcl_Parse* arg_parsePtr, int arg_append, sbyte** arg_termPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Parse*, int, sbyte**, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseQuotedString.Value, Native.Library, "Tcl_ParseQuotedString"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, arg_termPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ParseQuotedString.Value, Native.Library, "Tcl_ParseQuotedString"), arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, arg_termPtr, "Tcl_ParseQuotedString");
     private static class Cache_Tcl_ParseVarName { internal static nint Value; }
     public static int Tcl_ParseVarName(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, Tcl.Tcl_Parse* arg_parsePtr, int arg_append) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Parse*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseVarName.Value, Native.Library, "Tcl_ParseVarName"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_ParseVarName.Value, Native.Library, "Tcl_ParseVarName"), arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, "Tcl_ParseVarName");
     private static class Cache_Tcl_GetCwd { internal static nint Value; }
     public static sbyte* Tcl_GetCwd(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_DString* arg_cwdPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetCwd.Value, Native.Library, "Tcl_GetCwd"))(arg_interp, arg_cwdPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetCwd.Value, Native.Library, "Tcl_GetCwd"), arg_interp, arg_cwdPtr, "Tcl_GetCwd");
     private static class Cache_Tcl_Chdir { internal static nint Value; }
     public static int Tcl_Chdir(sbyte* arg_dirName) =>
-        ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_Chdir.Value, Native.Library, "Tcl_Chdir"))(arg_dirName);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_Chdir.Value, Native.Library, "Tcl_Chdir"), arg_dirName, "Tcl_Chdir");
     private static class Cache_Tcl_Access { internal static nint Value; }
     public static int Tcl_Access(sbyte* arg_path, int arg_mode) =>
-        ((delegate* unmanaged<sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_Access.Value, Native.Library, "Tcl_Access"))(arg_path, arg_mode);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_Access.Value, Native.Library, "Tcl_Access"), arg_path, arg_mode, "Tcl_Access");
     private static class Cache_Tcl_Stat { internal static nint Value; }
     public static int Tcl_Stat(sbyte* arg_path, void* arg_bufPtr) =>
-        ((delegate* unmanaged<sbyte*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_Stat.Value, Native.Library, "Tcl_Stat"))(arg_path, arg_bufPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_Stat.Value, Native.Library, "Tcl_Stat"), arg_path, arg_bufPtr, "Tcl_Stat");
     private static class Cache_Tcl_UtfNcmp { internal static nint Value; }
     public static int Tcl_UtfNcmp(sbyte* arg_s1, sbyte* arg_s2, ulong arg_n) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, ulong, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfNcmp.Value, Native.Library, "Tcl_UtfNcmp"))(arg_s1, arg_s2, arg_n);
+        PommeFrameworksDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_Tcl_UtfNcmp.Value, Native.Library, "Tcl_UtfNcmp"), arg_s1, arg_s2, arg_n, "Tcl_UtfNcmp");
     private static class Cache_Tcl_UtfNcasecmp { internal static nint Value; }
     public static int Tcl_UtfNcasecmp(sbyte* arg_s1, sbyte* arg_s2, ulong arg_n) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, ulong, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfNcasecmp.Value, Native.Library, "Tcl_UtfNcasecmp"))(arg_s1, arg_s2, arg_n);
+        PommeFrameworksDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_Tcl_UtfNcasecmp.Value, Native.Library, "Tcl_UtfNcasecmp"), arg_s1, arg_s2, arg_n, "Tcl_UtfNcasecmp");
     private static class Cache_Tcl_StringCaseMatch { internal static nint Value; }
     public static int Tcl_StringCaseMatch(sbyte* arg_str, sbyte* arg_pattern, int arg_nocase) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_StringCaseMatch.Value, Native.Library, "Tcl_StringCaseMatch"))(arg_str, arg_pattern, arg_nocase);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_StringCaseMatch.Value, Native.Library, "Tcl_StringCaseMatch"), arg_str, arg_pattern, arg_nocase, "Tcl_StringCaseMatch");
     private static class Cache_Tcl_UniCharIsControl { internal static nint Value; }
     public static int Tcl_UniCharIsControl(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsControl.Value, Native.Library, "Tcl_UniCharIsControl"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsControl.Value, Native.Library, "Tcl_UniCharIsControl"), arg_ch, "Tcl_UniCharIsControl");
     private static class Cache_Tcl_UniCharIsGraph { internal static nint Value; }
     public static int Tcl_UniCharIsGraph(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsGraph.Value, Native.Library, "Tcl_UniCharIsGraph"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsGraph.Value, Native.Library, "Tcl_UniCharIsGraph"), arg_ch, "Tcl_UniCharIsGraph");
     private static class Cache_Tcl_UniCharIsPrint { internal static nint Value; }
     public static int Tcl_UniCharIsPrint(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsPrint.Value, Native.Library, "Tcl_UniCharIsPrint"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsPrint.Value, Native.Library, "Tcl_UniCharIsPrint"), arg_ch, "Tcl_UniCharIsPrint");
     private static class Cache_Tcl_UniCharIsPunct { internal static nint Value; }
     public static int Tcl_UniCharIsPunct(int arg_ch) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharIsPunct.Value, Native.Library, "Tcl_UniCharIsPunct"))(arg_ch);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharIsPunct.Value, Native.Library, "Tcl_UniCharIsPunct"), arg_ch, "Tcl_UniCharIsPunct");
     private static class Cache_Tcl_RegExpExecObj { internal static nint Value; }
     public static int Tcl_RegExpExecObj(Tcl.Tcl_Interp* arg_interp, void* arg_regexp, void* arg_textObj, int arg_offset, int arg_nmatches, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int, int, int, int>) ObjCRuntime.Export(ref Cache_Tcl_RegExpExecObj.Value, Native.Library, "Tcl_RegExpExecObj"))(arg_interp, arg_regexp, arg_textObj, arg_offset, arg_nmatches, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int_int_int(ObjCRuntime.Export(ref Cache_Tcl_RegExpExecObj.Value, Native.Library, "Tcl_RegExpExecObj"), arg_interp, arg_regexp, arg_textObj, arg_offset, arg_nmatches, arg_flags, "Tcl_RegExpExecObj");
     private static class Cache_Tcl_RegExpGetInfo { internal static nint Value; }
     public static void Tcl_RegExpGetInfo(void* arg_regexp, Tcl.Tcl_RegExpInfo* arg_infoPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_RegExpInfo*, void>) ObjCRuntime.Export(ref Cache_Tcl_RegExpGetInfo.Value, Native.Library, "Tcl_RegExpGetInfo"))(arg_regexp, arg_infoPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_RegExpGetInfo.Value, Native.Library, "Tcl_RegExpGetInfo"), arg_regexp, arg_infoPtr, "Tcl_RegExpGetInfo");
     private static class Cache_Tcl_NewUnicodeObj { internal static nint Value; }
     public static void* Tcl_NewUnicodeObj(ushort* arg_unicode, int arg_numChars) =>
-        ((delegate* unmanaged<ushort*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewUnicodeObj.Value, Native.Library, "Tcl_NewUnicodeObj"))(arg_unicode, arg_numChars);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewUnicodeObj.Value, Native.Library, "Tcl_NewUnicodeObj"), arg_unicode, arg_numChars, "Tcl_NewUnicodeObj");
     private static class Cache_Tcl_SetUnicodeObj { internal static nint Value; }
     public static void Tcl_SetUnicodeObj(void* arg_objPtr, ushort* arg_unicode, int arg_numChars) =>
-        ((delegate* unmanaged<void*, ushort*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_SetUnicodeObj.Value, Native.Library, "Tcl_SetUnicodeObj"))(arg_objPtr, arg_unicode, arg_numChars);
+        PommeFrameworksDispatch.call_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_SetUnicodeObj.Value, Native.Library, "Tcl_SetUnicodeObj"), arg_objPtr, arg_unicode, arg_numChars, "Tcl_SetUnicodeObj");
     private static class Cache_Tcl_GetCharLength { internal static nint Value; }
     public static int Tcl_GetCharLength(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetCharLength.Value, Native.Library, "Tcl_GetCharLength"))(arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetCharLength.Value, Native.Library, "Tcl_GetCharLength"), arg_objPtr, "Tcl_GetCharLength");
     private static class Cache_Tcl_GetUniChar { internal static nint Value; }
     public static ushort Tcl_GetUniChar(void* arg_objPtr, int arg_index) =>
-        ((delegate* unmanaged<void*, int, ushort>) ObjCRuntime.Export(ref Cache_Tcl_GetUniChar.Value, Native.Library, "Tcl_GetUniChar"))(arg_objPtr, arg_index);
+        PommeFrameworksDispatch.call_ptr_int_ushort(ObjCRuntime.Export(ref Cache_Tcl_GetUniChar.Value, Native.Library, "Tcl_GetUniChar"), arg_objPtr, arg_index, "Tcl_GetUniChar");
     private static class Cache_Tcl_GetUnicode { internal static nint Value; }
     public static ushort* Tcl_GetUnicode(void* arg_objPtr) =>
-        ((delegate* unmanaged<void*, ushort*>) ObjCRuntime.Export(ref Cache_Tcl_GetUnicode.Value, Native.Library, "Tcl_GetUnicode"))(arg_objPtr);
+        (ushort*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetUnicode.Value, Native.Library, "Tcl_GetUnicode"), arg_objPtr, "Tcl_GetUnicode");
     private static class Cache_Tcl_GetRange { internal static nint Value; }
     public static void* Tcl_GetRange(void* arg_objPtr, int arg_first, int arg_last) =>
-        ((delegate* unmanaged<void*, int, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetRange.Value, Native.Library, "Tcl_GetRange"))(arg_objPtr, arg_first, arg_last);
+        PommeFrameworksDispatch.call_ptr_int_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetRange.Value, Native.Library, "Tcl_GetRange"), arg_objPtr, arg_first, arg_last, "Tcl_GetRange");
     private static class Cache_Tcl_AppendUnicodeToObj { internal static nint Value; }
     public static void Tcl_AppendUnicodeToObj(void* arg_objPtr, ushort* arg_unicode, int arg_length) =>
-        ((delegate* unmanaged<void*, ushort*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_AppendUnicodeToObj.Value, Native.Library, "Tcl_AppendUnicodeToObj"))(arg_objPtr, arg_unicode, arg_length);
+        PommeFrameworksDispatch.call_ptr_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_AppendUnicodeToObj.Value, Native.Library, "Tcl_AppendUnicodeToObj"), arg_objPtr, arg_unicode, arg_length, "Tcl_AppendUnicodeToObj");
     private static class Cache_Tcl_RegExpMatchObj { internal static nint Value; }
     public static int Tcl_RegExpMatchObj(Tcl.Tcl_Interp* arg_interp, void* arg_textObj, void* arg_patternObj) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_RegExpMatchObj.Value, Native.Library, "Tcl_RegExpMatchObj"))(arg_interp, arg_textObj, arg_patternObj);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_RegExpMatchObj.Value, Native.Library, "Tcl_RegExpMatchObj"), arg_interp, arg_textObj, arg_patternObj, "Tcl_RegExpMatchObj");
     private static class Cache_Tcl_SetNotifier { internal static nint Value; }
     public static void Tcl_SetNotifier(Tcl.Tcl_NotifierProcs* arg_notifierProcPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_NotifierProcs*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetNotifier.Value, Native.Library, "Tcl_SetNotifier"))(arg_notifierProcPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetNotifier.Value, Native.Library, "Tcl_SetNotifier"), arg_notifierProcPtr, "Tcl_SetNotifier");
     private static class Cache_Tcl_GetAllocMutex { internal static nint Value; }
     public static void** Tcl_GetAllocMutex() =>
-        ((delegate* unmanaged<void**>) ObjCRuntime.Export(ref Cache_Tcl_GetAllocMutex.Value, Native.Library, "Tcl_GetAllocMutex"))();
+        (void**)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetAllocMutex.Value, Native.Library, "Tcl_GetAllocMutex"), "Tcl_GetAllocMutex");
     private static class Cache_Tcl_GetChannelNames { internal static nint Value; }
     public static int Tcl_GetChannelNames(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelNames.Value, Native.Library, "Tcl_GetChannelNames"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetChannelNames.Value, Native.Library, "Tcl_GetChannelNames"), arg_interp, "Tcl_GetChannelNames");
     private static class Cache_Tcl_GetChannelNamesEx { internal static nint Value; }
     public static int Tcl_GetChannelNamesEx(Tcl.Tcl_Interp* arg_interp, sbyte* arg_pattern) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelNamesEx.Value, Native.Library, "Tcl_GetChannelNamesEx"))(arg_interp, arg_pattern);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetChannelNamesEx.Value, Native.Library, "Tcl_GetChannelNamesEx"), arg_interp, arg_pattern, "Tcl_GetChannelNamesEx");
     private static class Cache_Tcl_ProcObjCmd { internal static nint Value; }
     public static int Tcl_ProcObjCmd(void* arg_clientData, Tcl.Tcl_Interp* arg_interp, int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_Interp*, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_ProcObjCmd.Value, Native.Library, "Tcl_ProcObjCmd"))(arg_clientData, arg_interp, arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ProcObjCmd.Value, Native.Library, "Tcl_ProcObjCmd"), arg_clientData, arg_interp, arg_objc, arg_objv, "Tcl_ProcObjCmd");
     private static class Cache_Tcl_ConditionFinalize { internal static nint Value; }
     public static void Tcl_ConditionFinalize(void** arg_condPtr) =>
-        ((delegate* unmanaged<void**, void>) ObjCRuntime.Export(ref Cache_Tcl_ConditionFinalize.Value, Native.Library, "Tcl_ConditionFinalize"))(arg_condPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_ConditionFinalize.Value, Native.Library, "Tcl_ConditionFinalize"), arg_condPtr, "Tcl_ConditionFinalize");
     private static class Cache_Tcl_MutexFinalize { internal static nint Value; }
     public static void Tcl_MutexFinalize(void** arg_mutex) =>
-        ((delegate* unmanaged<void**, void>) ObjCRuntime.Export(ref Cache_Tcl_MutexFinalize.Value, Native.Library, "Tcl_MutexFinalize"))(arg_mutex);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_MutexFinalize.Value, Native.Library, "Tcl_MutexFinalize"), arg_mutex, "Tcl_MutexFinalize");
     private static class Cache_Tcl_ReadRaw { internal static nint Value; }
     public static int Tcl_ReadRaw(void* arg_chan, sbyte* arg_dst, int arg_bytesToRead) =>
-        ((delegate* unmanaged<void*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_ReadRaw.Value, Native.Library, "Tcl_ReadRaw"))(arg_chan, arg_dst, arg_bytesToRead);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_ReadRaw.Value, Native.Library, "Tcl_ReadRaw"), arg_chan, arg_dst, arg_bytesToRead, "Tcl_ReadRaw");
     private static class Cache_Tcl_WriteRaw { internal static nint Value; }
     public static int Tcl_WriteRaw(void* arg_chan, sbyte* arg_src, int arg_srcLen) =>
-        ((delegate* unmanaged<void*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_WriteRaw.Value, Native.Library, "Tcl_WriteRaw"))(arg_chan, arg_src, arg_srcLen);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_WriteRaw.Value, Native.Library, "Tcl_WriteRaw"), arg_chan, arg_src, arg_srcLen, "Tcl_WriteRaw");
     private static class Cache_Tcl_GetTopChannel { internal static nint Value; }
     public static void* Tcl_GetTopChannel(void* arg_chan) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetTopChannel.Value, Native.Library, "Tcl_GetTopChannel"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetTopChannel.Value, Native.Library, "Tcl_GetTopChannel"), arg_chan, "Tcl_GetTopChannel");
     private static class Cache_Tcl_ChannelBuffered { internal static nint Value; }
     public static int Tcl_ChannelBuffered(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_ChannelBuffered.Value, Native.Library, "Tcl_ChannelBuffered"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ChannelBuffered.Value, Native.Library, "Tcl_ChannelBuffered"), arg_chan, "Tcl_ChannelBuffered");
     private static class Cache_Tcl_ChannelName { internal static nint Value; }
     public static sbyte* Tcl_ChannelName(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelName.Value, Native.Library, "Tcl_ChannelName"))(arg_chanTypePtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelName.Value, Native.Library, "Tcl_ChannelName"), arg_chanTypePtr, "Tcl_ChannelName");
     private static class Cache_Tcl_ChannelVersion { internal static nint Value; }
     public static void* Tcl_ChannelVersion(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelVersion.Value, Native.Library, "Tcl_ChannelVersion"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelVersion.Value, Native.Library, "Tcl_ChannelVersion"), arg_chanTypePtr, "Tcl_ChannelVersion");
     private static class Cache_Tcl_ChannelBlockModeProc { internal static nint Value; }
     public static void* Tcl_ChannelBlockModeProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelBlockModeProc.Value, Native.Library, "Tcl_ChannelBlockModeProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelBlockModeProc.Value, Native.Library, "Tcl_ChannelBlockModeProc"), arg_chanTypePtr, "Tcl_ChannelBlockModeProc");
     private static class Cache_Tcl_ChannelCloseProc { internal static nint Value; }
     public static void* Tcl_ChannelCloseProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelCloseProc.Value, Native.Library, "Tcl_ChannelCloseProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelCloseProc.Value, Native.Library, "Tcl_ChannelCloseProc"), arg_chanTypePtr, "Tcl_ChannelCloseProc");
     private static class Cache_Tcl_ChannelClose2Proc { internal static nint Value; }
     public static void* Tcl_ChannelClose2Proc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelClose2Proc.Value, Native.Library, "Tcl_ChannelClose2Proc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelClose2Proc.Value, Native.Library, "Tcl_ChannelClose2Proc"), arg_chanTypePtr, "Tcl_ChannelClose2Proc");
     private static class Cache_Tcl_ChannelInputProc { internal static nint Value; }
     public static void* Tcl_ChannelInputProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelInputProc.Value, Native.Library, "Tcl_ChannelInputProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelInputProc.Value, Native.Library, "Tcl_ChannelInputProc"), arg_chanTypePtr, "Tcl_ChannelInputProc");
     private static class Cache_Tcl_ChannelOutputProc { internal static nint Value; }
     public static void* Tcl_ChannelOutputProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelOutputProc.Value, Native.Library, "Tcl_ChannelOutputProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelOutputProc.Value, Native.Library, "Tcl_ChannelOutputProc"), arg_chanTypePtr, "Tcl_ChannelOutputProc");
     private static class Cache_Tcl_ChannelSeekProc { internal static nint Value; }
     public static void* Tcl_ChannelSeekProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelSeekProc.Value, Native.Library, "Tcl_ChannelSeekProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelSeekProc.Value, Native.Library, "Tcl_ChannelSeekProc"), arg_chanTypePtr, "Tcl_ChannelSeekProc");
     private static class Cache_Tcl_ChannelSetOptionProc { internal static nint Value; }
     public static void* Tcl_ChannelSetOptionProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelSetOptionProc.Value, Native.Library, "Tcl_ChannelSetOptionProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelSetOptionProc.Value, Native.Library, "Tcl_ChannelSetOptionProc"), arg_chanTypePtr, "Tcl_ChannelSetOptionProc");
     private static class Cache_Tcl_ChannelGetOptionProc { internal static nint Value; }
     public static void* Tcl_ChannelGetOptionProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelGetOptionProc.Value, Native.Library, "Tcl_ChannelGetOptionProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelGetOptionProc.Value, Native.Library, "Tcl_ChannelGetOptionProc"), arg_chanTypePtr, "Tcl_ChannelGetOptionProc");
     private static class Cache_Tcl_ChannelWatchProc { internal static nint Value; }
     public static void* Tcl_ChannelWatchProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelWatchProc.Value, Native.Library, "Tcl_ChannelWatchProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelWatchProc.Value, Native.Library, "Tcl_ChannelWatchProc"), arg_chanTypePtr, "Tcl_ChannelWatchProc");
     private static class Cache_Tcl_ChannelGetHandleProc { internal static nint Value; }
     public static void* Tcl_ChannelGetHandleProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelGetHandleProc.Value, Native.Library, "Tcl_ChannelGetHandleProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelGetHandleProc.Value, Native.Library, "Tcl_ChannelGetHandleProc"), arg_chanTypePtr, "Tcl_ChannelGetHandleProc");
     private static class Cache_Tcl_ChannelFlushProc { internal static nint Value; }
     public static void* Tcl_ChannelFlushProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelFlushProc.Value, Native.Library, "Tcl_ChannelFlushProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelFlushProc.Value, Native.Library, "Tcl_ChannelFlushProc"), arg_chanTypePtr, "Tcl_ChannelFlushProc");
     private static class Cache_Tcl_ChannelHandlerProc { internal static nint Value; }
     public static void* Tcl_ChannelHandlerProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelHandlerProc.Value, Native.Library, "Tcl_ChannelHandlerProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelHandlerProc.Value, Native.Library, "Tcl_ChannelHandlerProc"), arg_chanTypePtr, "Tcl_ChannelHandlerProc");
     private static class Cache_Tcl_JoinThread { internal static nint Value; }
     public static int Tcl_JoinThread(void* arg_threadId, int* arg_result) =>
-        ((delegate* unmanaged<void*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_JoinThread.Value, Native.Library, "Tcl_JoinThread"))(arg_threadId, arg_result);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_JoinThread.Value, Native.Library, "Tcl_JoinThread"), arg_threadId, arg_result, "Tcl_JoinThread");
     private static class Cache_Tcl_IsChannelShared { internal static nint Value; }
     public static int Tcl_IsChannelShared(void* arg_channel) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_IsChannelShared.Value, Native.Library, "Tcl_IsChannelShared"))(arg_channel);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_IsChannelShared.Value, Native.Library, "Tcl_IsChannelShared"), arg_channel, "Tcl_IsChannelShared");
     private static class Cache_Tcl_IsChannelRegistered { internal static nint Value; }
     public static int Tcl_IsChannelRegistered(Tcl.Tcl_Interp* arg_interp, void* arg_channel) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_IsChannelRegistered.Value, Native.Library, "Tcl_IsChannelRegistered"))(arg_interp, arg_channel);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_IsChannelRegistered.Value, Native.Library, "Tcl_IsChannelRegistered"), arg_interp, arg_channel, "Tcl_IsChannelRegistered");
     private static class Cache_Tcl_CutChannel { internal static nint Value; }
     public static void Tcl_CutChannel(void* arg_channel) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_CutChannel.Value, Native.Library, "Tcl_CutChannel"))(arg_channel);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_CutChannel.Value, Native.Library, "Tcl_CutChannel"), arg_channel, "Tcl_CutChannel");
     private static class Cache_Tcl_SpliceChannel { internal static nint Value; }
     public static void Tcl_SpliceChannel(void* arg_channel) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SpliceChannel.Value, Native.Library, "Tcl_SpliceChannel"))(arg_channel);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SpliceChannel.Value, Native.Library, "Tcl_SpliceChannel"), arg_channel, "Tcl_SpliceChannel");
     private static class Cache_Tcl_ClearChannelHandlers { internal static nint Value; }
     public static void Tcl_ClearChannelHandlers(void* arg_channel) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_ClearChannelHandlers.Value, Native.Library, "Tcl_ClearChannelHandlers"))(arg_channel);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_ClearChannelHandlers.Value, Native.Library, "Tcl_ClearChannelHandlers"), arg_channel, "Tcl_ClearChannelHandlers");
     private static class Cache_Tcl_IsChannelExisting { internal static nint Value; }
     public static int Tcl_IsChannelExisting(sbyte* arg_channelName) =>
-        ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_IsChannelExisting.Value, Native.Library, "Tcl_IsChannelExisting"))(arg_channelName);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_IsChannelExisting.Value, Native.Library, "Tcl_IsChannelExisting"), arg_channelName, "Tcl_IsChannelExisting");
     private static class Cache_Tcl_UniCharNcasecmp { internal static nint Value; }
     public static int Tcl_UniCharNcasecmp(ushort* arg_ucs, ushort* arg_uct, ulong arg_numChars) =>
-        ((delegate* unmanaged<ushort*, ushort*, ulong, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharNcasecmp.Value, Native.Library, "Tcl_UniCharNcasecmp"))(arg_ucs, arg_uct, arg_numChars);
+        PommeFrameworksDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharNcasecmp.Value, Native.Library, "Tcl_UniCharNcasecmp"), arg_ucs, arg_uct, arg_numChars, "Tcl_UniCharNcasecmp");
     private static class Cache_Tcl_UniCharCaseMatch { internal static nint Value; }
     public static int Tcl_UniCharCaseMatch(ushort* arg_uniStr, ushort* arg_uniPattern, int arg_nocase) =>
-        ((delegate* unmanaged<ushort*, ushort*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharCaseMatch.Value, Native.Library, "Tcl_UniCharCaseMatch"))(arg_uniStr, arg_uniPattern, arg_nocase);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_UniCharCaseMatch.Value, Native.Library, "Tcl_UniCharCaseMatch"), arg_uniStr, arg_uniPattern, arg_nocase, "Tcl_UniCharCaseMatch");
     private static class Cache_Tcl_FindHashEntry { internal static nint Value; }
     public static void* Tcl_FindHashEntry(void* arg_tablePtr, sbyte* arg_key) =>
-        ((delegate* unmanaged<void*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FindHashEntry.Value, Native.Library, "Tcl_FindHashEntry"))(arg_tablePtr, arg_key);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FindHashEntry.Value, Native.Library, "Tcl_FindHashEntry"), arg_tablePtr, arg_key, "Tcl_FindHashEntry");
     private static class Cache_Tcl_CreateHashEntry { internal static nint Value; }
     public static void* Tcl_CreateHashEntry(void* arg_tablePtr, sbyte* arg_key, int* arg_newPtr) =>
-        ((delegate* unmanaged<void*, sbyte*, int*, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateHashEntry.Value, Native.Library, "Tcl_CreateHashEntry"))(arg_tablePtr, arg_key, arg_newPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateHashEntry.Value, Native.Library, "Tcl_CreateHashEntry"), arg_tablePtr, arg_key, arg_newPtr, "Tcl_CreateHashEntry");
     private static class Cache_Tcl_InitCustomHashTable { internal static nint Value; }
     public static void Tcl_InitCustomHashTable(void* arg_tablePtr, int arg_keyType, Tcl.Tcl_HashKeyType* arg_typePtr) =>
-        ((delegate* unmanaged<void*, int, Tcl.Tcl_HashKeyType*, void>) ObjCRuntime.Export(ref Cache_Tcl_InitCustomHashTable.Value, Native.Library, "Tcl_InitCustomHashTable"))(arg_tablePtr, arg_keyType, arg_typePtr);
+        PommeFrameworksDispatch.call_ptr_int_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_InitCustomHashTable.Value, Native.Library, "Tcl_InitCustomHashTable"), arg_tablePtr, arg_keyType, arg_typePtr, "Tcl_InitCustomHashTable");
     private static class Cache_Tcl_InitObjHashTable { internal static nint Value; }
     public static void Tcl_InitObjHashTable(void* arg_tablePtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_InitObjHashTable.Value, Native.Library, "Tcl_InitObjHashTable"))(arg_tablePtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_InitObjHashTable.Value, Native.Library, "Tcl_InitObjHashTable"), arg_tablePtr, "Tcl_InitObjHashTable");
     private static class Cache_Tcl_CommandTraceInfo { internal static nint Value; }
     public static void* Tcl_CommandTraceInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, int arg_flags, void* arg_procPtr, void* arg_prevClientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_CommandTraceInfo.Value, Native.Library, "Tcl_CommandTraceInfo"))(arg_interp, arg_varName, arg_flags, arg_procPtr, arg_prevClientData);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CommandTraceInfo.Value, Native.Library, "Tcl_CommandTraceInfo"), arg_interp, arg_varName, arg_flags, arg_procPtr, arg_prevClientData, "Tcl_CommandTraceInfo");
     private static class Cache_Tcl_TraceCommand { internal static nint Value; }
     public static int Tcl_TraceCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, int arg_flags, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_TraceCommand.Value, Native.Library, "Tcl_TraceCommand"))(arg_interp, arg_varName, arg_flags, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_TraceCommand.Value, Native.Library, "Tcl_TraceCommand"), arg_interp, arg_varName, arg_flags, arg_proc, arg_clientData, "Tcl_TraceCommand");
     private static class Cache_Tcl_UntraceCommand { internal static nint Value; }
     public static void Tcl_UntraceCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, int arg_flags, void* arg_proc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_UntraceCommand.Value, Native.Library, "Tcl_UntraceCommand"))(arg_interp, arg_varName, arg_flags, arg_proc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_UntraceCommand.Value, Native.Library, "Tcl_UntraceCommand"), arg_interp, arg_varName, arg_flags, arg_proc, arg_clientData, "Tcl_UntraceCommand");
     private static class Cache_Tcl_AttemptAlloc { internal static nint Value; }
     public static sbyte* Tcl_AttemptAlloc(uint arg_size) =>
-        ((delegate* unmanaged<uint, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_AttemptAlloc.Value, Native.Library, "Tcl_AttemptAlloc"))(arg_size);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_Tcl_AttemptAlloc.Value, Native.Library, "Tcl_AttemptAlloc"), arg_size, "Tcl_AttemptAlloc");
     private static class Cache_Tcl_AttemptDbCkalloc { internal static nint Value; }
     public static sbyte* Tcl_AttemptDbCkalloc(uint arg_size, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<uint, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_AttemptDbCkalloc.Value, Native.Library, "Tcl_AttemptDbCkalloc"))(arg_size, arg_file, arg_line);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_AttemptDbCkalloc.Value, Native.Library, "Tcl_AttemptDbCkalloc"), arg_size, arg_file, arg_line, "Tcl_AttemptDbCkalloc");
     private static class Cache_Tcl_AttemptRealloc { internal static nint Value; }
     public static sbyte* Tcl_AttemptRealloc(sbyte* arg_ptr, uint arg_size) =>
-        ((delegate* unmanaged<sbyte*, uint, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_AttemptRealloc.Value, Native.Library, "Tcl_AttemptRealloc"))(arg_ptr, arg_size);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_Tcl_AttemptRealloc.Value, Native.Library, "Tcl_AttemptRealloc"), arg_ptr, arg_size, "Tcl_AttemptRealloc");
     private static class Cache_Tcl_AttemptDbCkrealloc { internal static nint Value; }
     public static sbyte* Tcl_AttemptDbCkrealloc(sbyte* arg_ptr, uint arg_size, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<sbyte*, uint, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_AttemptDbCkrealloc.Value, Native.Library, "Tcl_AttemptDbCkrealloc"))(arg_ptr, arg_size, arg_file, arg_line);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_uint_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_AttemptDbCkrealloc.Value, Native.Library, "Tcl_AttemptDbCkrealloc"), arg_ptr, arg_size, arg_file, arg_line, "Tcl_AttemptDbCkrealloc");
     private static class Cache_Tcl_AttemptSetObjLength { internal static nint Value; }
     public static int Tcl_AttemptSetObjLength(void* arg_objPtr, int arg_length) =>
-        ((delegate* unmanaged<void*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_AttemptSetObjLength.Value, Native.Library, "Tcl_AttemptSetObjLength"))(arg_objPtr, arg_length);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_AttemptSetObjLength.Value, Native.Library, "Tcl_AttemptSetObjLength"), arg_objPtr, arg_length, "Tcl_AttemptSetObjLength");
     private static class Cache_Tcl_GetChannelThread { internal static nint Value; }
     public static void* Tcl_GetChannelThread(void* arg_channel) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelThread.Value, Native.Library, "Tcl_GetChannelThread"))(arg_channel);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetChannelThread.Value, Native.Library, "Tcl_GetChannelThread"), arg_channel, "Tcl_GetChannelThread");
     private static class Cache_Tcl_GetUnicodeFromObj { internal static nint Value; }
     public static ushort* Tcl_GetUnicodeFromObj(void* arg_objPtr, int* arg_lengthPtr) =>
-        ((delegate* unmanaged<void*, int*, ushort*>) ObjCRuntime.Export(ref Cache_Tcl_GetUnicodeFromObj.Value, Native.Library, "Tcl_GetUnicodeFromObj"))(arg_objPtr, arg_lengthPtr);
+        (ushort*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetUnicodeFromObj.Value, Native.Library, "Tcl_GetUnicodeFromObj"), arg_objPtr, arg_lengthPtr, "Tcl_GetUnicodeFromObj");
     private static class Cache_Tcl_GetMathFuncInfo { internal static nint Value; }
     public static int Tcl_GetMathFuncInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, int* arg_numArgsPtr, Tcl.Tcl_ValueType** arg_argTypesPtr, void** arg_procPtr, void** arg_clientDataPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int*, Tcl.Tcl_ValueType**, void**, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_GetMathFuncInfo.Value, Native.Library, "Tcl_GetMathFuncInfo"))(arg_interp, arg_name, arg_numArgsPtr, arg_argTypesPtr, arg_procPtr, arg_clientDataPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetMathFuncInfo.Value, Native.Library, "Tcl_GetMathFuncInfo"), arg_interp, arg_name, arg_numArgsPtr, arg_argTypesPtr, arg_procPtr, arg_clientDataPtr, "Tcl_GetMathFuncInfo");
     private static class Cache_Tcl_ListMathFuncs { internal static nint Value; }
     public static void* Tcl_ListMathFuncs(Tcl.Tcl_Interp* arg_interp, sbyte* arg_pattern) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ListMathFuncs.Value, Native.Library, "Tcl_ListMathFuncs"))(arg_interp, arg_pattern);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ListMathFuncs.Value, Native.Library, "Tcl_ListMathFuncs"), arg_interp, arg_pattern, "Tcl_ListMathFuncs");
     private static class Cache_Tcl_SubstObj { internal static nint Value; }
     public static void* Tcl_SubstObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_SubstObj.Value, Native.Library, "Tcl_SubstObj"))(arg_interp, arg_objPtr, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_SubstObj.Value, Native.Library, "Tcl_SubstObj"), arg_interp, arg_objPtr, arg_flags, "Tcl_SubstObj");
     private static class Cache_Tcl_DetachChannel { internal static nint Value; }
     public static int Tcl_DetachChannel(Tcl.Tcl_Interp* arg_interp, void* arg_channel) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_DetachChannel.Value, Native.Library, "Tcl_DetachChannel"))(arg_interp, arg_channel);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DetachChannel.Value, Native.Library, "Tcl_DetachChannel"), arg_interp, arg_channel, "Tcl_DetachChannel");
     private static class Cache_Tcl_IsStandardChannel { internal static nint Value; }
     public static int Tcl_IsStandardChannel(void* arg_channel) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_IsStandardChannel.Value, Native.Library, "Tcl_IsStandardChannel"))(arg_channel);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_IsStandardChannel.Value, Native.Library, "Tcl_IsStandardChannel"), arg_channel, "Tcl_IsStandardChannel");
     private static class Cache_Tcl_FSCopyFile { internal static nint Value; }
     public static int Tcl_FSCopyFile(void* arg_srcPathPtr, void* arg_destPathPtr) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSCopyFile.Value, Native.Library, "Tcl_FSCopyFile"))(arg_srcPathPtr, arg_destPathPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSCopyFile.Value, Native.Library, "Tcl_FSCopyFile"), arg_srcPathPtr, arg_destPathPtr, "Tcl_FSCopyFile");
     private static class Cache_Tcl_FSCopyDirectory { internal static nint Value; }
     public static int Tcl_FSCopyDirectory(void* arg_srcPathPtr, void* arg_destPathPtr, void** arg_errorPtr) =>
-        ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_FSCopyDirectory.Value, Native.Library, "Tcl_FSCopyDirectory"))(arg_srcPathPtr, arg_destPathPtr, arg_errorPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSCopyDirectory.Value, Native.Library, "Tcl_FSCopyDirectory"), arg_srcPathPtr, arg_destPathPtr, arg_errorPtr, "Tcl_FSCopyDirectory");
     private static class Cache_Tcl_FSCreateDirectory { internal static nint Value; }
     public static int Tcl_FSCreateDirectory(void* arg_pathPtr) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSCreateDirectory.Value, Native.Library, "Tcl_FSCreateDirectory"))(arg_pathPtr);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSCreateDirectory.Value, Native.Library, "Tcl_FSCreateDirectory"), arg_pathPtr, "Tcl_FSCreateDirectory");
     private static class Cache_Tcl_FSDeleteFile { internal static nint Value; }
     public static int Tcl_FSDeleteFile(void* arg_pathPtr) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSDeleteFile.Value, Native.Library, "Tcl_FSDeleteFile"))(arg_pathPtr);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSDeleteFile.Value, Native.Library, "Tcl_FSDeleteFile"), arg_pathPtr, "Tcl_FSDeleteFile");
     private static class Cache_Tcl_FSLoadFile { internal static nint Value; }
     public static int Tcl_FSLoadFile(Tcl.Tcl_Interp* arg_interp, void* arg_pathPtr, sbyte* arg_sym1, sbyte* arg_sym2, void** arg_proc1Ptr, void** arg_proc2Ptr, void** arg_handlePtr, void** arg_unloadProcPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, sbyte*, void**, void**, void**, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_FSLoadFile.Value, Native.Library, "Tcl_FSLoadFile"))(arg_interp, arg_pathPtr, arg_sym1, arg_sym2, arg_proc1Ptr, arg_proc2Ptr, arg_handlePtr, arg_unloadProcPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSLoadFile.Value, Native.Library, "Tcl_FSLoadFile"), arg_interp, arg_pathPtr, arg_sym1, arg_sym2, arg_proc1Ptr, arg_proc2Ptr, arg_handlePtr, arg_unloadProcPtr, "Tcl_FSLoadFile");
     private static class Cache_Tcl_FSMatchInDirectory { internal static nint Value; }
     public static int Tcl_FSMatchInDirectory(Tcl.Tcl_Interp* arg_interp, void* arg_result, void* arg_pathPtr, sbyte* arg_pattern, Tcl.Tcl_GlobTypeData* arg_types) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, sbyte*, Tcl.Tcl_GlobTypeData*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSMatchInDirectory.Value, Native.Library, "Tcl_FSMatchInDirectory"))(arg_interp, arg_result, arg_pathPtr, arg_pattern, arg_types);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSMatchInDirectory.Value, Native.Library, "Tcl_FSMatchInDirectory"), arg_interp, arg_result, arg_pathPtr, arg_pattern, arg_types, "Tcl_FSMatchInDirectory");
     private static class Cache_Tcl_FSLink { internal static nint Value; }
     public static void* Tcl_FSLink(void* arg_pathPtr, void* arg_toPtr, int arg_linkAction) =>
-        ((delegate* unmanaged<void*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSLink.Value, Native.Library, "Tcl_FSLink"))(arg_pathPtr, arg_toPtr, arg_linkAction);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSLink.Value, Native.Library, "Tcl_FSLink"), arg_pathPtr, arg_toPtr, arg_linkAction, "Tcl_FSLink");
     private static class Cache_Tcl_FSRemoveDirectory { internal static nint Value; }
     public static int Tcl_FSRemoveDirectory(void* arg_pathPtr, int arg_recursive, void** arg_errorPtr) =>
-        ((delegate* unmanaged<void*, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_FSRemoveDirectory.Value, Native.Library, "Tcl_FSRemoveDirectory"))(arg_pathPtr, arg_recursive, arg_errorPtr);
+        PommeFrameworksDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSRemoveDirectory.Value, Native.Library, "Tcl_FSRemoveDirectory"), arg_pathPtr, arg_recursive, arg_errorPtr, "Tcl_FSRemoveDirectory");
     private static class Cache_Tcl_FSRenameFile { internal static nint Value; }
     public static int Tcl_FSRenameFile(void* arg_srcPathPtr, void* arg_destPathPtr) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSRenameFile.Value, Native.Library, "Tcl_FSRenameFile"))(arg_srcPathPtr, arg_destPathPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSRenameFile.Value, Native.Library, "Tcl_FSRenameFile"), arg_srcPathPtr, arg_destPathPtr, "Tcl_FSRenameFile");
     private static class Cache_Tcl_FSLstat { internal static nint Value; }
     public static int Tcl_FSLstat(void* arg_pathPtr, void* arg_buf) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSLstat.Value, Native.Library, "Tcl_FSLstat"))(arg_pathPtr, arg_buf);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSLstat.Value, Native.Library, "Tcl_FSLstat"), arg_pathPtr, arg_buf, "Tcl_FSLstat");
     private static class Cache_Tcl_FSUtime { internal static nint Value; }
     public static int Tcl_FSUtime(void* arg_pathPtr, void* arg_tval) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSUtime.Value, Native.Library, "Tcl_FSUtime"))(arg_pathPtr, arg_tval);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSUtime.Value, Native.Library, "Tcl_FSUtime"), arg_pathPtr, arg_tval, "Tcl_FSUtime");
     private static class Cache_Tcl_FSFileAttrsGet { internal static nint Value; }
     public static int Tcl_FSFileAttrsGet(Tcl.Tcl_Interp* arg_interp, int arg_index, void* arg_pathPtr, void** arg_objPtrRef) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void*, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_FSFileAttrsGet.Value, Native.Library, "Tcl_FSFileAttrsGet"))(arg_interp, arg_index, arg_pathPtr, arg_objPtrRef);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSFileAttrsGet.Value, Native.Library, "Tcl_FSFileAttrsGet"), arg_interp, arg_index, arg_pathPtr, arg_objPtrRef, "Tcl_FSFileAttrsGet");
     private static class Cache_Tcl_FSFileAttrsSet { internal static nint Value; }
     public static int Tcl_FSFileAttrsSet(Tcl.Tcl_Interp* arg_interp, int arg_index, void* arg_pathPtr, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSFileAttrsSet.Value, Native.Library, "Tcl_FSFileAttrsSet"))(arg_interp, arg_index, arg_pathPtr, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSFileAttrsSet.Value, Native.Library, "Tcl_FSFileAttrsSet"), arg_interp, arg_index, arg_pathPtr, arg_objPtr, "Tcl_FSFileAttrsSet");
     private static class Cache_Tcl_FSFileAttrStrings { internal static nint Value; }
     public static sbyte** Tcl_FSFileAttrStrings(void* arg_pathPtr, void** arg_objPtrRef) =>
-        ((delegate* unmanaged<void*, void**, sbyte**>) ObjCRuntime.Export(ref Cache_Tcl_FSFileAttrStrings.Value, Native.Library, "Tcl_FSFileAttrStrings"))(arg_pathPtr, arg_objPtrRef);
+        (sbyte**)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSFileAttrStrings.Value, Native.Library, "Tcl_FSFileAttrStrings"), arg_pathPtr, arg_objPtrRef, "Tcl_FSFileAttrStrings");
     private static class Cache_Tcl_FSStat { internal static nint Value; }
     public static int Tcl_FSStat(void* arg_pathPtr, void* arg_buf) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSStat.Value, Native.Library, "Tcl_FSStat"))(arg_pathPtr, arg_buf);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSStat.Value, Native.Library, "Tcl_FSStat"), arg_pathPtr, arg_buf, "Tcl_FSStat");
     private static class Cache_Tcl_FSAccess { internal static nint Value; }
     public static int Tcl_FSAccess(void* arg_pathPtr, int arg_mode) =>
-        ((delegate* unmanaged<void*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_FSAccess.Value, Native.Library, "Tcl_FSAccess"))(arg_pathPtr, arg_mode);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_FSAccess.Value, Native.Library, "Tcl_FSAccess"), arg_pathPtr, arg_mode, "Tcl_FSAccess");
     private static class Cache_Tcl_FSOpenFileChannel { internal static nint Value; }
     public static void* Tcl_FSOpenFileChannel(Tcl.Tcl_Interp* arg_interp, void* arg_pathPtr, sbyte* arg_modeString, int arg_permissions) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSOpenFileChannel.Value, Native.Library, "Tcl_FSOpenFileChannel"))(arg_interp, arg_pathPtr, arg_modeString, arg_permissions);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSOpenFileChannel.Value, Native.Library, "Tcl_FSOpenFileChannel"), arg_interp, arg_pathPtr, arg_modeString, arg_permissions, "Tcl_FSOpenFileChannel");
     private static class Cache_Tcl_FSGetCwd { internal static nint Value; }
     public static void* Tcl_FSGetCwd(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSGetCwd.Value, Native.Library, "Tcl_FSGetCwd"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSGetCwd.Value, Native.Library, "Tcl_FSGetCwd"), arg_interp, "Tcl_FSGetCwd");
     private static class Cache_Tcl_FSChdir { internal static nint Value; }
     public static int Tcl_FSChdir(void* arg_pathPtr) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSChdir.Value, Native.Library, "Tcl_FSChdir"))(arg_pathPtr);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSChdir.Value, Native.Library, "Tcl_FSChdir"), arg_pathPtr, "Tcl_FSChdir");
     private static class Cache_Tcl_FSConvertToPathType { internal static nint Value; }
     public static int Tcl_FSConvertToPathType(Tcl.Tcl_Interp* arg_interp, void* arg_pathPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSConvertToPathType.Value, Native.Library, "Tcl_FSConvertToPathType"))(arg_interp, arg_pathPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSConvertToPathType.Value, Native.Library, "Tcl_FSConvertToPathType"), arg_interp, arg_pathPtr, "Tcl_FSConvertToPathType");
     private static class Cache_Tcl_FSJoinPath { internal static nint Value; }
     public static void* Tcl_FSJoinPath(void* arg_listObj, int arg_elements) =>
-        ((delegate* unmanaged<void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSJoinPath.Value, Native.Library, "Tcl_FSJoinPath"))(arg_listObj, arg_elements);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSJoinPath.Value, Native.Library, "Tcl_FSJoinPath"), arg_listObj, arg_elements, "Tcl_FSJoinPath");
     private static class Cache_Tcl_FSSplitPath { internal static nint Value; }
     public static void* Tcl_FSSplitPath(void* arg_pathPtr, int* arg_lenPtr) =>
-        ((delegate* unmanaged<void*, int*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSSplitPath.Value, Native.Library, "Tcl_FSSplitPath"))(arg_pathPtr, arg_lenPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSSplitPath.Value, Native.Library, "Tcl_FSSplitPath"), arg_pathPtr, arg_lenPtr, "Tcl_FSSplitPath");
     private static class Cache_Tcl_FSEqualPaths { internal static nint Value; }
     public static int Tcl_FSEqualPaths(void* arg_firstPtr, void* arg_secondPtr) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSEqualPaths.Value, Native.Library, "Tcl_FSEqualPaths"))(arg_firstPtr, arg_secondPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSEqualPaths.Value, Native.Library, "Tcl_FSEqualPaths"), arg_firstPtr, arg_secondPtr, "Tcl_FSEqualPaths");
     private static class Cache_Tcl_FSGetNormalizedPath { internal static nint Value; }
     public static void* Tcl_FSGetNormalizedPath(Tcl.Tcl_Interp* arg_interp, void* arg_pathPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSGetNormalizedPath.Value, Native.Library, "Tcl_FSGetNormalizedPath"))(arg_interp, arg_pathPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSGetNormalizedPath.Value, Native.Library, "Tcl_FSGetNormalizedPath"), arg_interp, arg_pathPtr, "Tcl_FSGetNormalizedPath");
     private static class Cache_Tcl_FSJoinToPath { internal static nint Value; }
     public static void* Tcl_FSJoinToPath(void* arg_pathPtr, int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<void*, int, void**, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSJoinToPath.Value, Native.Library, "Tcl_FSJoinToPath"))(arg_pathPtr, arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSJoinToPath.Value, Native.Library, "Tcl_FSJoinToPath"), arg_pathPtr, arg_objc, arg_objv, "Tcl_FSJoinToPath");
     private static class Cache_Tcl_FSGetInternalRep { internal static nint Value; }
     public static void* Tcl_FSGetInternalRep(void* arg_pathPtr, Tcl.Tcl_Filesystem* arg_fsPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_Filesystem*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSGetInternalRep.Value, Native.Library, "Tcl_FSGetInternalRep"))(arg_pathPtr, arg_fsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSGetInternalRep.Value, Native.Library, "Tcl_FSGetInternalRep"), arg_pathPtr, arg_fsPtr, "Tcl_FSGetInternalRep");
     private static class Cache_Tcl_FSGetTranslatedPath { internal static nint Value; }
     public static void* Tcl_FSGetTranslatedPath(Tcl.Tcl_Interp* arg_interp, void* arg_pathPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSGetTranslatedPath.Value, Native.Library, "Tcl_FSGetTranslatedPath"))(arg_interp, arg_pathPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSGetTranslatedPath.Value, Native.Library, "Tcl_FSGetTranslatedPath"), arg_interp, arg_pathPtr, "Tcl_FSGetTranslatedPath");
     private static class Cache_Tcl_FSEvalFile { internal static nint Value; }
     public static int Tcl_FSEvalFile(Tcl.Tcl_Interp* arg_interp, void* arg_fileName) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSEvalFile.Value, Native.Library, "Tcl_FSEvalFile"))(arg_interp, arg_fileName);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSEvalFile.Value, Native.Library, "Tcl_FSEvalFile"), arg_interp, arg_fileName, "Tcl_FSEvalFile");
     private static class Cache_Tcl_FSNewNativePath { internal static nint Value; }
     public static void* Tcl_FSNewNativePath(Tcl.Tcl_Filesystem* arg_fromFilesystem, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Filesystem*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSNewNativePath.Value, Native.Library, "Tcl_FSNewNativePath"))(arg_fromFilesystem, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSNewNativePath.Value, Native.Library, "Tcl_FSNewNativePath"), arg_fromFilesystem, arg_clientData, "Tcl_FSNewNativePath");
     private static class Cache_Tcl_FSGetNativePath { internal static nint Value; }
     public static sbyte* Tcl_FSGetNativePath(void* arg_pathPtr) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_FSGetNativePath.Value, Native.Library, "Tcl_FSGetNativePath"))(arg_pathPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSGetNativePath.Value, Native.Library, "Tcl_FSGetNativePath"), arg_pathPtr, "Tcl_FSGetNativePath");
     private static class Cache_Tcl_FSFileSystemInfo { internal static nint Value; }
     public static void* Tcl_FSFileSystemInfo(void* arg_pathPtr) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSFileSystemInfo.Value, Native.Library, "Tcl_FSFileSystemInfo"))(arg_pathPtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSFileSystemInfo.Value, Native.Library, "Tcl_FSFileSystemInfo"), arg_pathPtr, "Tcl_FSFileSystemInfo");
     private static class Cache_Tcl_FSPathSeparator { internal static nint Value; }
     public static void* Tcl_FSPathSeparator(void* arg_pathPtr) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSPathSeparator.Value, Native.Library, "Tcl_FSPathSeparator"))(arg_pathPtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSPathSeparator.Value, Native.Library, "Tcl_FSPathSeparator"), arg_pathPtr, "Tcl_FSPathSeparator");
     private static class Cache_Tcl_FSListVolumes { internal static nint Value; }
     public static void* Tcl_FSListVolumes() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_Tcl_FSListVolumes.Value, Native.Library, "Tcl_FSListVolumes"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSListVolumes.Value, Native.Library, "Tcl_FSListVolumes"), "Tcl_FSListVolumes");
     private static class Cache_Tcl_FSRegister { internal static nint Value; }
     public static int Tcl_FSRegister(void* arg_clientData, Tcl.Tcl_Filesystem* arg_fsPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_Filesystem*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSRegister.Value, Native.Library, "Tcl_FSRegister"))(arg_clientData, arg_fsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSRegister.Value, Native.Library, "Tcl_FSRegister"), arg_clientData, arg_fsPtr, "Tcl_FSRegister");
     private static class Cache_Tcl_FSUnregister { internal static nint Value; }
     public static int Tcl_FSUnregister(Tcl.Tcl_Filesystem* arg_fsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Filesystem*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSUnregister.Value, Native.Library, "Tcl_FSUnregister"))(arg_fsPtr);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSUnregister.Value, Native.Library, "Tcl_FSUnregister"), arg_fsPtr, "Tcl_FSUnregister");
     private static class Cache_Tcl_FSData { internal static nint Value; }
     public static void* Tcl_FSData(Tcl.Tcl_Filesystem* arg_fsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Filesystem*, void*>) ObjCRuntime.Export(ref Cache_Tcl_FSData.Value, Native.Library, "Tcl_FSData"))(arg_fsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSData.Value, Native.Library, "Tcl_FSData"), arg_fsPtr, "Tcl_FSData");
     private static class Cache_Tcl_FSGetTranslatedStringPath { internal static nint Value; }
     public static sbyte* Tcl_FSGetTranslatedStringPath(Tcl.Tcl_Interp* arg_interp, void* arg_pathPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_FSGetTranslatedStringPath.Value, Native.Library, "Tcl_FSGetTranslatedStringPath"))(arg_interp, arg_pathPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSGetTranslatedStringPath.Value, Native.Library, "Tcl_FSGetTranslatedStringPath"), arg_interp, arg_pathPtr, "Tcl_FSGetTranslatedStringPath");
     private static class Cache_Tcl_FSGetFileSystemForPath { internal static nint Value; }
     public static Tcl.Tcl_Filesystem* Tcl_FSGetFileSystemForPath(void* arg_pathPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_Filesystem*>) ObjCRuntime.Export(ref Cache_Tcl_FSGetFileSystemForPath.Value, Native.Library, "Tcl_FSGetFileSystemForPath"))(arg_pathPtr);
+        (Tcl.Tcl_Filesystem*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_FSGetFileSystemForPath.Value, Native.Library, "Tcl_FSGetFileSystemForPath"), arg_pathPtr, "Tcl_FSGetFileSystemForPath");
     private static class Cache_Tcl_FSGetPathType { internal static nint Value; }
     public static Tcl.Tcl_PathType Tcl_FSGetPathType(void* arg_pathPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_PathType>) ObjCRuntime.Export(ref Cache_Tcl_FSGetPathType.Value, Native.Library, "Tcl_FSGetPathType"))(arg_pathPtr);
+        (Tcl.Tcl_PathType)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_Tcl_FSGetPathType.Value, Native.Library, "Tcl_FSGetPathType"), arg_pathPtr, "Tcl_FSGetPathType");
     private static class Cache_Tcl_OutputBuffered { internal static nint Value; }
     public static int Tcl_OutputBuffered(void* arg_chan) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_OutputBuffered.Value, Native.Library, "Tcl_OutputBuffered"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_OutputBuffered.Value, Native.Library, "Tcl_OutputBuffered"), arg_chan, "Tcl_OutputBuffered");
     private static class Cache_Tcl_FSMountsChanged { internal static nint Value; }
     public static void Tcl_FSMountsChanged(Tcl.Tcl_Filesystem* arg_fsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Filesystem*, void>) ObjCRuntime.Export(ref Cache_Tcl_FSMountsChanged.Value, Native.Library, "Tcl_FSMountsChanged"))(arg_fsPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_FSMountsChanged.Value, Native.Library, "Tcl_FSMountsChanged"), arg_fsPtr, "Tcl_FSMountsChanged");
     private static class Cache_Tcl_EvalTokensStandard { internal static nint Value; }
     public static int Tcl_EvalTokensStandard(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Token* arg_tokenPtr, int arg_count) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Token*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_EvalTokensStandard.Value, Native.Library, "Tcl_EvalTokensStandard"))(arg_interp, arg_tokenPtr, arg_count);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_EvalTokensStandard.Value, Native.Library, "Tcl_EvalTokensStandard"), arg_interp, arg_tokenPtr, arg_count, "Tcl_EvalTokensStandard");
     private static class Cache_Tcl_GetTime { internal static nint Value; }
     public static void Tcl_GetTime(Tcl.Tcl_Time* arg_timeBuf) =>
-        ((delegate* unmanaged<Tcl.Tcl_Time*, void>) ObjCRuntime.Export(ref Cache_Tcl_GetTime.Value, Native.Library, "Tcl_GetTime"))(arg_timeBuf);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_GetTime.Value, Native.Library, "Tcl_GetTime"), arg_timeBuf, "Tcl_GetTime");
     private static class Cache_Tcl_CreateObjTrace { internal static nint Value; }
     public static void* Tcl_CreateObjTrace(Tcl.Tcl_Interp* arg_interp, int arg_level, int arg_flags, void* arg_objProc, void* arg_clientData, void* arg_delProc) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, int, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateObjTrace.Value, Native.Library, "Tcl_CreateObjTrace"))(arg_interp, arg_level, arg_flags, arg_objProc, arg_clientData, arg_delProc);
+        PommeFrameworksDispatch.call_ptr_int_int_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateObjTrace.Value, Native.Library, "Tcl_CreateObjTrace"), arg_interp, arg_level, arg_flags, arg_objProc, arg_clientData, arg_delProc, "Tcl_CreateObjTrace");
     private static class Cache_Tcl_GetCommandInfoFromToken { internal static nint Value; }
     public static int Tcl_GetCommandInfoFromToken(void* arg_token, Tcl.Tcl_CmdInfo* arg_infoPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_CmdInfo*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetCommandInfoFromToken.Value, Native.Library, "Tcl_GetCommandInfoFromToken"))(arg_token, arg_infoPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetCommandInfoFromToken.Value, Native.Library, "Tcl_GetCommandInfoFromToken"), arg_token, arg_infoPtr, "Tcl_GetCommandInfoFromToken");
     private static class Cache_Tcl_SetCommandInfoFromToken { internal static nint Value; }
     public static int Tcl_SetCommandInfoFromToken(void* arg_token, Tcl.Tcl_CmdInfo* arg_infoPtr) =>
-        ((delegate* unmanaged<void*, Tcl.Tcl_CmdInfo*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetCommandInfoFromToken.Value, Native.Library, "Tcl_SetCommandInfoFromToken"))(arg_token, arg_infoPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetCommandInfoFromToken.Value, Native.Library, "Tcl_SetCommandInfoFromToken"), arg_token, arg_infoPtr, "Tcl_SetCommandInfoFromToken");
     private static class Cache_Tcl_DbNewWideIntObj { internal static nint Value; }
     public static void* Tcl_DbNewWideIntObj(long arg_wideValue, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<long, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewWideIntObj.Value, Native.Library, "Tcl_DbNewWideIntObj"))(arg_wideValue, arg_file, arg_line);
+        PommeFrameworksDispatch.call_long_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewWideIntObj.Value, Native.Library, "Tcl_DbNewWideIntObj"), arg_wideValue, arg_file, arg_line, "Tcl_DbNewWideIntObj");
     private static class Cache_Tcl_GetWideIntFromObj { internal static nint Value; }
     public static int Tcl_GetWideIntFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, long* arg_widePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, long*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetWideIntFromObj.Value, Native.Library, "Tcl_GetWideIntFromObj"))(arg_interp, arg_objPtr, arg_widePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetWideIntFromObj.Value, Native.Library, "Tcl_GetWideIntFromObj"), arg_interp, arg_objPtr, arg_widePtr, "Tcl_GetWideIntFromObj");
     private static class Cache_Tcl_NewWideIntObj { internal static nint Value; }
     public static void* Tcl_NewWideIntObj(long arg_wideValue) =>
-        ((delegate* unmanaged<long, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewWideIntObj.Value, Native.Library, "Tcl_NewWideIntObj"))(arg_wideValue);
+        PommeFrameworksDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewWideIntObj.Value, Native.Library, "Tcl_NewWideIntObj"), arg_wideValue, "Tcl_NewWideIntObj");
     private static class Cache_Tcl_SetWideIntObj { internal static nint Value; }
     public static void Tcl_SetWideIntObj(void* arg_objPtr, long arg_wideValue) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_Tcl_SetWideIntObj.Value, Native.Library, "Tcl_SetWideIntObj"))(arg_objPtr, arg_wideValue);
+        PommeFrameworksDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_Tcl_SetWideIntObj.Value, Native.Library, "Tcl_SetWideIntObj"), arg_objPtr, arg_wideValue, "Tcl_SetWideIntObj");
     private static class Cache_Tcl_AllocStatBuf { internal static nint Value; }
     public static void* Tcl_AllocStatBuf() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_Tcl_AllocStatBuf.Value, Native.Library, "Tcl_AllocStatBuf"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_AllocStatBuf.Value, Native.Library, "Tcl_AllocStatBuf"), "Tcl_AllocStatBuf");
     private static class Cache_Tcl_Seek { internal static nint Value; }
     public static long Tcl_Seek(void* arg_chan, long arg_offset, int arg_mode) =>
-        ((delegate* unmanaged<void*, long, int, long>) ObjCRuntime.Export(ref Cache_Tcl_Seek.Value, Native.Library, "Tcl_Seek"))(arg_chan, arg_offset, arg_mode);
+        PommeFrameworksDispatch.call_ptr_long_int_long(ObjCRuntime.Export(ref Cache_Tcl_Seek.Value, Native.Library, "Tcl_Seek"), arg_chan, arg_offset, arg_mode, "Tcl_Seek");
     private static class Cache_Tcl_Tell { internal static nint Value; }
     public static long Tcl_Tell(void* arg_chan) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_Tcl_Tell.Value, Native.Library, "Tcl_Tell"))(arg_chan);
+        PommeFrameworksDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_Tcl_Tell.Value, Native.Library, "Tcl_Tell"), arg_chan, "Tcl_Tell");
     private static class Cache_Tcl_ChannelWideSeekProc { internal static nint Value; }
     public static void* Tcl_ChannelWideSeekProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelWideSeekProc.Value, Native.Library, "Tcl_ChannelWideSeekProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelWideSeekProc.Value, Native.Library, "Tcl_ChannelWideSeekProc"), arg_chanTypePtr, "Tcl_ChannelWideSeekProc");
     private static class Cache_Tcl_DictObjPut { internal static nint Value; }
     public static int Tcl_DictObjPut(Tcl.Tcl_Interp* arg_interp, void* arg_dictPtr, void* arg_keyPtr, void* arg_valuePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_DictObjPut.Value, Native.Library, "Tcl_DictObjPut"))(arg_interp, arg_dictPtr, arg_keyPtr, arg_valuePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DictObjPut.Value, Native.Library, "Tcl_DictObjPut"), arg_interp, arg_dictPtr, arg_keyPtr, arg_valuePtr, "Tcl_DictObjPut");
     private static class Cache_Tcl_DictObjGet { internal static nint Value; }
     public static int Tcl_DictObjGet(Tcl.Tcl_Interp* arg_interp, void* arg_dictPtr, void* arg_keyPtr, void** arg_valuePtrPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_DictObjGet.Value, Native.Library, "Tcl_DictObjGet"))(arg_interp, arg_dictPtr, arg_keyPtr, arg_valuePtrPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DictObjGet.Value, Native.Library, "Tcl_DictObjGet"), arg_interp, arg_dictPtr, arg_keyPtr, arg_valuePtrPtr, "Tcl_DictObjGet");
     private static class Cache_Tcl_DictObjRemove { internal static nint Value; }
     public static int Tcl_DictObjRemove(Tcl.Tcl_Interp* arg_interp, void* arg_dictPtr, void* arg_keyPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_DictObjRemove.Value, Native.Library, "Tcl_DictObjRemove"))(arg_interp, arg_dictPtr, arg_keyPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DictObjRemove.Value, Native.Library, "Tcl_DictObjRemove"), arg_interp, arg_dictPtr, arg_keyPtr, "Tcl_DictObjRemove");
     private static class Cache_Tcl_DictObjSize { internal static nint Value; }
     public static int Tcl_DictObjSize(Tcl.Tcl_Interp* arg_interp, void* arg_dictPtr, int* arg_sizePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_DictObjSize.Value, Native.Library, "Tcl_DictObjSize"))(arg_interp, arg_dictPtr, arg_sizePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DictObjSize.Value, Native.Library, "Tcl_DictObjSize"), arg_interp, arg_dictPtr, arg_sizePtr, "Tcl_DictObjSize");
     private static class Cache_Tcl_DictObjFirst { internal static nint Value; }
     public static int Tcl_DictObjFirst(Tcl.Tcl_Interp* arg_interp, void* arg_dictPtr, Tcl.Tcl_DictSearch* arg_searchPtr, void** arg_keyPtrPtr, void** arg_valuePtrPtr, int* arg_donePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, Tcl.Tcl_DictSearch*, void**, void**, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_DictObjFirst.Value, Native.Library, "Tcl_DictObjFirst"))(arg_interp, arg_dictPtr, arg_searchPtr, arg_keyPtrPtr, arg_valuePtrPtr, arg_donePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DictObjFirst.Value, Native.Library, "Tcl_DictObjFirst"), arg_interp, arg_dictPtr, arg_searchPtr, arg_keyPtrPtr, arg_valuePtrPtr, arg_donePtr, "Tcl_DictObjFirst");
     private static class Cache_Tcl_DictObjNext { internal static nint Value; }
     public static void Tcl_DictObjNext(Tcl.Tcl_DictSearch* arg_searchPtr, void** arg_keyPtrPtr, void** arg_valuePtrPtr, int* arg_donePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_DictSearch*, void**, void**, int*, void>) ObjCRuntime.Export(ref Cache_Tcl_DictObjNext.Value, Native.Library, "Tcl_DictObjNext"))(arg_searchPtr, arg_keyPtrPtr, arg_valuePtrPtr, arg_donePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DictObjNext.Value, Native.Library, "Tcl_DictObjNext"), arg_searchPtr, arg_keyPtrPtr, arg_valuePtrPtr, arg_donePtr, "Tcl_DictObjNext");
     private static class Cache_Tcl_DictObjDone { internal static nint Value; }
     public static void Tcl_DictObjDone(Tcl.Tcl_DictSearch* arg_searchPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_DictSearch*, void>) ObjCRuntime.Export(ref Cache_Tcl_DictObjDone.Value, Native.Library, "Tcl_DictObjDone"))(arg_searchPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DictObjDone.Value, Native.Library, "Tcl_DictObjDone"), arg_searchPtr, "Tcl_DictObjDone");
     private static class Cache_Tcl_DictObjPutKeyList { internal static nint Value; }
     public static int Tcl_DictObjPutKeyList(Tcl.Tcl_Interp* arg_interp, void* arg_dictPtr, int arg_keyc, void** arg_keyv, void* arg_valuePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, void**, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_DictObjPutKeyList.Value, Native.Library, "Tcl_DictObjPutKeyList"))(arg_interp, arg_dictPtr, arg_keyc, arg_keyv, arg_valuePtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DictObjPutKeyList.Value, Native.Library, "Tcl_DictObjPutKeyList"), arg_interp, arg_dictPtr, arg_keyc, arg_keyv, arg_valuePtr, "Tcl_DictObjPutKeyList");
     private static class Cache_Tcl_DictObjRemoveKeyList { internal static nint Value; }
     public static int Tcl_DictObjRemoveKeyList(Tcl.Tcl_Interp* arg_interp, void* arg_dictPtr, int arg_keyc, void** arg_keyv) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_DictObjRemoveKeyList.Value, Native.Library, "Tcl_DictObjRemoveKeyList"))(arg_interp, arg_dictPtr, arg_keyc, arg_keyv);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_DictObjRemoveKeyList.Value, Native.Library, "Tcl_DictObjRemoveKeyList"), arg_interp, arg_dictPtr, arg_keyc, arg_keyv, "Tcl_DictObjRemoveKeyList");
     private static class Cache_Tcl_NewDictObj { internal static nint Value; }
     public static void* Tcl_NewDictObj() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_Tcl_NewDictObj.Value, Native.Library, "Tcl_NewDictObj"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewDictObj.Value, Native.Library, "Tcl_NewDictObj"), "Tcl_NewDictObj");
     private static class Cache_Tcl_DbNewDictObj { internal static nint Value; }
     public static void* Tcl_DbNewDictObj(sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewDictObj.Value, Native.Library, "Tcl_DbNewDictObj"))(arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewDictObj.Value, Native.Library, "Tcl_DbNewDictObj"), arg_file, arg_line, "Tcl_DbNewDictObj");
     private static class Cache_Tcl_RegisterConfig { internal static nint Value; }
     public static void Tcl_RegisterConfig(Tcl.Tcl_Interp* arg_interp, sbyte* arg_pkgName, Tcl.Tcl_Config* arg_configuration, sbyte* arg_valEncoding) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Config*, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_RegisterConfig.Value, Native.Library, "Tcl_RegisterConfig"))(arg_interp, arg_pkgName, arg_configuration, arg_valEncoding);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_RegisterConfig.Value, Native.Library, "Tcl_RegisterConfig"), arg_interp, arg_pkgName, arg_configuration, arg_valEncoding, "Tcl_RegisterConfig");
     private static class Cache_Tcl_CreateNamespace { internal static nint Value; }
     public static Tcl.Tcl_Namespace* Tcl_CreateNamespace(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, void* arg_clientData, void* arg_deleteProc) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*, void*, Tcl.Tcl_Namespace*>) ObjCRuntime.Export(ref Cache_Tcl_CreateNamespace.Value, Native.Library, "Tcl_CreateNamespace"))(arg_interp, arg_name, arg_clientData, arg_deleteProc);
+        (Tcl.Tcl_Namespace*)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateNamespace.Value, Native.Library, "Tcl_CreateNamespace"), arg_interp, arg_name, arg_clientData, arg_deleteProc, "Tcl_CreateNamespace");
     private static class Cache_Tcl_DeleteNamespace { internal static nint Value; }
     public static void Tcl_DeleteNamespace(Tcl.Tcl_Namespace* arg_nsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Namespace*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteNamespace.Value, Native.Library, "Tcl_DeleteNamespace"))(arg_nsPtr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DeleteNamespace.Value, Native.Library, "Tcl_DeleteNamespace"), arg_nsPtr, "Tcl_DeleteNamespace");
     private static class Cache_Tcl_AppendExportList { internal static nint Value; }
     public static int Tcl_AppendExportList(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Namespace* arg_nsPtr, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Namespace*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_AppendExportList.Value, Native.Library, "Tcl_AppendExportList"))(arg_interp, arg_nsPtr, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_AppendExportList.Value, Native.Library, "Tcl_AppendExportList"), arg_interp, arg_nsPtr, arg_objPtr, "Tcl_AppendExportList");
     private static class Cache_Tcl_Export { internal static nint Value; }
     public static int Tcl_Export(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Namespace* arg_nsPtr, sbyte* arg_pattern, int arg_resetListFirst) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Namespace*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_Export.Value, Native.Library, "Tcl_Export"))(arg_interp, arg_nsPtr, arg_pattern, arg_resetListFirst);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_Export.Value, Native.Library, "Tcl_Export"), arg_interp, arg_nsPtr, arg_pattern, arg_resetListFirst, "Tcl_Export");
     private static class Cache_Tcl_Import { internal static nint Value; }
     public static int Tcl_Import(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Namespace* arg_nsPtr, sbyte* arg_pattern, int arg_allowOverwrite) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Namespace*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_Import.Value, Native.Library, "Tcl_Import"))(arg_interp, arg_nsPtr, arg_pattern, arg_allowOverwrite);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_Import.Value, Native.Library, "Tcl_Import"), arg_interp, arg_nsPtr, arg_pattern, arg_allowOverwrite, "Tcl_Import");
     private static class Cache_Tcl_ForgetImport { internal static nint Value; }
     public static int Tcl_ForgetImport(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Namespace* arg_nsPtr, sbyte* arg_pattern) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Namespace*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_ForgetImport.Value, Native.Library, "Tcl_ForgetImport"))(arg_interp, arg_nsPtr, arg_pattern);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_ForgetImport.Value, Native.Library, "Tcl_ForgetImport"), arg_interp, arg_nsPtr, arg_pattern, "Tcl_ForgetImport");
     private static class Cache_Tcl_GetCurrentNamespace { internal static nint Value; }
     public static Tcl.Tcl_Namespace* Tcl_GetCurrentNamespace(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Namespace*>) ObjCRuntime.Export(ref Cache_Tcl_GetCurrentNamespace.Value, Native.Library, "Tcl_GetCurrentNamespace"))(arg_interp);
+        (Tcl.Tcl_Namespace*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetCurrentNamespace.Value, Native.Library, "Tcl_GetCurrentNamespace"), arg_interp, "Tcl_GetCurrentNamespace");
     private static class Cache_Tcl_GetGlobalNamespace { internal static nint Value; }
     public static Tcl.Tcl_Namespace* Tcl_GetGlobalNamespace(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Namespace*>) ObjCRuntime.Export(ref Cache_Tcl_GetGlobalNamespace.Value, Native.Library, "Tcl_GetGlobalNamespace"))(arg_interp);
+        (Tcl.Tcl_Namespace*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetGlobalNamespace.Value, Native.Library, "Tcl_GetGlobalNamespace"), arg_interp, "Tcl_GetGlobalNamespace");
     private static class Cache_Tcl_FindNamespace { internal static nint Value; }
     public static Tcl.Tcl_Namespace* Tcl_FindNamespace(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, Tcl.Tcl_Namespace* arg_contextNsPtr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Namespace*, int, Tcl.Tcl_Namespace*>) ObjCRuntime.Export(ref Cache_Tcl_FindNamespace.Value, Native.Library, "Tcl_FindNamespace"))(arg_interp, arg_name, arg_contextNsPtr, arg_flags);
+        (Tcl.Tcl_Namespace*)PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_FindNamespace.Value, Native.Library, "Tcl_FindNamespace"), arg_interp, arg_name, arg_contextNsPtr, arg_flags, "Tcl_FindNamespace");
     private static class Cache_Tcl_FindCommand { internal static nint Value; }
     public static void* Tcl_FindCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, Tcl.Tcl_Namespace* arg_contextNsPtr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Namespace*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_FindCommand.Value, Native.Library, "Tcl_FindCommand"))(arg_interp, arg_name, arg_contextNsPtr, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_FindCommand.Value, Native.Library, "Tcl_FindCommand"), arg_interp, arg_name, arg_contextNsPtr, arg_flags, "Tcl_FindCommand");
     private static class Cache_Tcl_GetCommandFromObj { internal static nint Value; }
     public static void* Tcl_GetCommandFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetCommandFromObj.Value, Native.Library, "Tcl_GetCommandFromObj"))(arg_interp, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetCommandFromObj.Value, Native.Library, "Tcl_GetCommandFromObj"), arg_interp, arg_objPtr, "Tcl_GetCommandFromObj");
     private static class Cache_Tcl_GetCommandFullName { internal static nint Value; }
     public static void Tcl_GetCommandFullName(Tcl.Tcl_Interp* arg_interp, void* arg_command, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_GetCommandFullName.Value, Native.Library, "Tcl_GetCommandFullName"))(arg_interp, arg_command, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_GetCommandFullName.Value, Native.Library, "Tcl_GetCommandFullName"), arg_interp, arg_command, arg_objPtr, "Tcl_GetCommandFullName");
     private static class Cache_Tcl_FSEvalFileEx { internal static nint Value; }
     public static int Tcl_FSEvalFileEx(Tcl.Tcl_Interp* arg_interp, void* arg_fileName, sbyte* arg_encodingName) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_FSEvalFileEx.Value, Native.Library, "Tcl_FSEvalFileEx"))(arg_interp, arg_fileName, arg_encodingName);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_FSEvalFileEx.Value, Native.Library, "Tcl_FSEvalFileEx"), arg_interp, arg_fileName, arg_encodingName, "Tcl_FSEvalFileEx");
     private static class Cache_Tcl_SetExitProc { internal static nint Value; }
     public static void* Tcl_SetExitProc(void* arg_proc) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_SetExitProc.Value, Native.Library, "Tcl_SetExitProc"))(arg_proc);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_SetExitProc.Value, Native.Library, "Tcl_SetExitProc"), arg_proc, "Tcl_SetExitProc");
     private static class Cache_Tcl_LimitAddHandler { internal static nint Value; }
     public static void Tcl_LimitAddHandler(Tcl.Tcl_Interp* arg_interp, int arg_type, void* arg_handlerProc, void* arg_clientData, void* arg_deleteProc) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_LimitAddHandler.Value, Native.Library, "Tcl_LimitAddHandler"))(arg_interp, arg_type, arg_handlerProc, arg_clientData, arg_deleteProc);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_LimitAddHandler.Value, Native.Library, "Tcl_LimitAddHandler"), arg_interp, arg_type, arg_handlerProc, arg_clientData, arg_deleteProc, "Tcl_LimitAddHandler");
     private static class Cache_Tcl_LimitRemoveHandler { internal static nint Value; }
     public static void Tcl_LimitRemoveHandler(Tcl.Tcl_Interp* arg_interp, int arg_type, void* arg_handlerProc, void* arg_clientData) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_LimitRemoveHandler.Value, Native.Library, "Tcl_LimitRemoveHandler"))(arg_interp, arg_type, arg_handlerProc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_LimitRemoveHandler.Value, Native.Library, "Tcl_LimitRemoveHandler"), arg_interp, arg_type, arg_handlerProc, arg_clientData, "Tcl_LimitRemoveHandler");
     private static class Cache_Tcl_LimitReady { internal static nint Value; }
     public static int Tcl_LimitReady(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_LimitReady.Value, Native.Library, "Tcl_LimitReady"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_LimitReady.Value, Native.Library, "Tcl_LimitReady"), arg_interp, "Tcl_LimitReady");
     private static class Cache_Tcl_LimitCheck { internal static nint Value; }
     public static int Tcl_LimitCheck(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_LimitCheck.Value, Native.Library, "Tcl_LimitCheck"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_LimitCheck.Value, Native.Library, "Tcl_LimitCheck"), arg_interp, "Tcl_LimitCheck");
     private static class Cache_Tcl_LimitExceeded { internal static nint Value; }
     public static int Tcl_LimitExceeded(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_LimitExceeded.Value, Native.Library, "Tcl_LimitExceeded"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_LimitExceeded.Value, Native.Library, "Tcl_LimitExceeded"), arg_interp, "Tcl_LimitExceeded");
     private static class Cache_Tcl_LimitSetCommands { internal static nint Value; }
     public static void Tcl_LimitSetCommands(Tcl.Tcl_Interp* arg_interp, int arg_commandLimit) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_LimitSetCommands.Value, Native.Library, "Tcl_LimitSetCommands"))(arg_interp, arg_commandLimit);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_LimitSetCommands.Value, Native.Library, "Tcl_LimitSetCommands"), arg_interp, arg_commandLimit, "Tcl_LimitSetCommands");
     private static class Cache_Tcl_LimitSetTime { internal static nint Value; }
     public static void Tcl_LimitSetTime(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Time* arg_timeLimitPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Time*, void>) ObjCRuntime.Export(ref Cache_Tcl_LimitSetTime.Value, Native.Library, "Tcl_LimitSetTime"))(arg_interp, arg_timeLimitPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_LimitSetTime.Value, Native.Library, "Tcl_LimitSetTime"), arg_interp, arg_timeLimitPtr, "Tcl_LimitSetTime");
     private static class Cache_Tcl_LimitSetGranularity { internal static nint Value; }
     public static void Tcl_LimitSetGranularity(Tcl.Tcl_Interp* arg_interp, int arg_type, int arg_granularity) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, int, void>) ObjCRuntime.Export(ref Cache_Tcl_LimitSetGranularity.Value, Native.Library, "Tcl_LimitSetGranularity"))(arg_interp, arg_type, arg_granularity);
+        PommeFrameworksDispatch.call_ptr_int_int_void(ObjCRuntime.Export(ref Cache_Tcl_LimitSetGranularity.Value, Native.Library, "Tcl_LimitSetGranularity"), arg_interp, arg_type, arg_granularity, "Tcl_LimitSetGranularity");
     private static class Cache_Tcl_LimitTypeEnabled { internal static nint Value; }
     public static int Tcl_LimitTypeEnabled(Tcl.Tcl_Interp* arg_interp, int arg_type) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_LimitTypeEnabled.Value, Native.Library, "Tcl_LimitTypeEnabled"))(arg_interp, arg_type);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_LimitTypeEnabled.Value, Native.Library, "Tcl_LimitTypeEnabled"), arg_interp, arg_type, "Tcl_LimitTypeEnabled");
     private static class Cache_Tcl_LimitTypeExceeded { internal static nint Value; }
     public static int Tcl_LimitTypeExceeded(Tcl.Tcl_Interp* arg_interp, int arg_type) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_LimitTypeExceeded.Value, Native.Library, "Tcl_LimitTypeExceeded"))(arg_interp, arg_type);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_LimitTypeExceeded.Value, Native.Library, "Tcl_LimitTypeExceeded"), arg_interp, arg_type, "Tcl_LimitTypeExceeded");
     private static class Cache_Tcl_LimitTypeSet { internal static nint Value; }
     public static void Tcl_LimitTypeSet(Tcl.Tcl_Interp* arg_interp, int arg_type) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_LimitTypeSet.Value, Native.Library, "Tcl_LimitTypeSet"))(arg_interp, arg_type);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_LimitTypeSet.Value, Native.Library, "Tcl_LimitTypeSet"), arg_interp, arg_type, "Tcl_LimitTypeSet");
     private static class Cache_Tcl_LimitTypeReset { internal static nint Value; }
     public static void Tcl_LimitTypeReset(Tcl.Tcl_Interp* arg_interp, int arg_type) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_LimitTypeReset.Value, Native.Library, "Tcl_LimitTypeReset"))(arg_interp, arg_type);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_Tcl_LimitTypeReset.Value, Native.Library, "Tcl_LimitTypeReset"), arg_interp, arg_type, "Tcl_LimitTypeReset");
     private static class Cache_Tcl_LimitGetCommands { internal static nint Value; }
     public static int Tcl_LimitGetCommands(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_LimitGetCommands.Value, Native.Library, "Tcl_LimitGetCommands"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_LimitGetCommands.Value, Native.Library, "Tcl_LimitGetCommands"), arg_interp, "Tcl_LimitGetCommands");
     private static class Cache_Tcl_LimitGetTime { internal static nint Value; }
     public static void Tcl_LimitGetTime(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Time* arg_timeLimitPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Time*, void>) ObjCRuntime.Export(ref Cache_Tcl_LimitGetTime.Value, Native.Library, "Tcl_LimitGetTime"))(arg_interp, arg_timeLimitPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_LimitGetTime.Value, Native.Library, "Tcl_LimitGetTime"), arg_interp, arg_timeLimitPtr, "Tcl_LimitGetTime");
     private static class Cache_Tcl_LimitGetGranularity { internal static nint Value; }
     public static int Tcl_LimitGetGranularity(Tcl.Tcl_Interp* arg_interp, int arg_type) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_LimitGetGranularity.Value, Native.Library, "Tcl_LimitGetGranularity"))(arg_interp, arg_type);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_LimitGetGranularity.Value, Native.Library, "Tcl_LimitGetGranularity"), arg_interp, arg_type, "Tcl_LimitGetGranularity");
     private static class Cache_Tcl_SaveInterpState { internal static nint Value; }
     public static void* Tcl_SaveInterpState(Tcl.Tcl_Interp* arg_interp, int arg_status) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_SaveInterpState.Value, Native.Library, "Tcl_SaveInterpState"))(arg_interp, arg_status);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_SaveInterpState.Value, Native.Library, "Tcl_SaveInterpState"), arg_interp, arg_status, "Tcl_SaveInterpState");
     private static class Cache_Tcl_RestoreInterpState { internal static nint Value; }
     public static int Tcl_RestoreInterpState(Tcl.Tcl_Interp* arg_interp, void* arg_state) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_RestoreInterpState.Value, Native.Library, "Tcl_RestoreInterpState"))(arg_interp, arg_state);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_RestoreInterpState.Value, Native.Library, "Tcl_RestoreInterpState"), arg_interp, arg_state, "Tcl_RestoreInterpState");
     private static class Cache_Tcl_DiscardInterpState { internal static nint Value; }
     public static void Tcl_DiscardInterpState(void* arg_state) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DiscardInterpState.Value, Native.Library, "Tcl_DiscardInterpState"))(arg_state);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DiscardInterpState.Value, Native.Library, "Tcl_DiscardInterpState"), arg_state, "Tcl_DiscardInterpState");
     private static class Cache_Tcl_SetReturnOptions { internal static nint Value; }
     public static int Tcl_SetReturnOptions(Tcl.Tcl_Interp* arg_interp, void* arg_options) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetReturnOptions.Value, Native.Library, "Tcl_SetReturnOptions"))(arg_interp, arg_options);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetReturnOptions.Value, Native.Library, "Tcl_SetReturnOptions"), arg_interp, arg_options, "Tcl_SetReturnOptions");
     private static class Cache_Tcl_GetReturnOptions { internal static nint Value; }
     public static void* Tcl_GetReturnOptions(Tcl.Tcl_Interp* arg_interp, int arg_result) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetReturnOptions.Value, Native.Library, "Tcl_GetReturnOptions"))(arg_interp, arg_result);
+        PommeFrameworksDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetReturnOptions.Value, Native.Library, "Tcl_GetReturnOptions"), arg_interp, arg_result, "Tcl_GetReturnOptions");
     private static class Cache_Tcl_IsEnsemble { internal static nint Value; }
     public static int Tcl_IsEnsemble(void* arg_token) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_IsEnsemble.Value, Native.Library, "Tcl_IsEnsemble"))(arg_token);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_IsEnsemble.Value, Native.Library, "Tcl_IsEnsemble"), arg_token, "Tcl_IsEnsemble");
     private static class Cache_Tcl_CreateEnsemble { internal static nint Value; }
     public static void* Tcl_CreateEnsemble(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, Tcl.Tcl_Namespace* arg_namespacePtr, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_Namespace*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_CreateEnsemble.Value, Native.Library, "Tcl_CreateEnsemble"))(arg_interp, arg_name, arg_namespacePtr, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_CreateEnsemble.Value, Native.Library, "Tcl_CreateEnsemble"), arg_interp, arg_name, arg_namespacePtr, arg_flags, "Tcl_CreateEnsemble");
     private static class Cache_Tcl_FindEnsemble { internal static nint Value; }
     public static void* Tcl_FindEnsemble(Tcl.Tcl_Interp* arg_interp, void* arg_cmdNameObj, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_FindEnsemble.Value, Native.Library, "Tcl_FindEnsemble"))(arg_interp, arg_cmdNameObj, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_FindEnsemble.Value, Native.Library, "Tcl_FindEnsemble"), arg_interp, arg_cmdNameObj, arg_flags, "Tcl_FindEnsemble");
     private static class Cache_Tcl_SetEnsembleSubcommandList { internal static nint Value; }
     public static int Tcl_SetEnsembleSubcommandList(Tcl.Tcl_Interp* arg_interp, void* arg_token, void* arg_subcmdList) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetEnsembleSubcommandList.Value, Native.Library, "Tcl_SetEnsembleSubcommandList"))(arg_interp, arg_token, arg_subcmdList);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetEnsembleSubcommandList.Value, Native.Library, "Tcl_SetEnsembleSubcommandList"), arg_interp, arg_token, arg_subcmdList, "Tcl_SetEnsembleSubcommandList");
     private static class Cache_Tcl_SetEnsembleMappingDict { internal static nint Value; }
     public static int Tcl_SetEnsembleMappingDict(Tcl.Tcl_Interp* arg_interp, void* arg_token, void* arg_mapDict) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetEnsembleMappingDict.Value, Native.Library, "Tcl_SetEnsembleMappingDict"))(arg_interp, arg_token, arg_mapDict);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetEnsembleMappingDict.Value, Native.Library, "Tcl_SetEnsembleMappingDict"), arg_interp, arg_token, arg_mapDict, "Tcl_SetEnsembleMappingDict");
     private static class Cache_Tcl_SetEnsembleUnknownHandler { internal static nint Value; }
     public static int Tcl_SetEnsembleUnknownHandler(Tcl.Tcl_Interp* arg_interp, void* arg_token, void* arg_unknownList) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetEnsembleUnknownHandler.Value, Native.Library, "Tcl_SetEnsembleUnknownHandler"))(arg_interp, arg_token, arg_unknownList);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetEnsembleUnknownHandler.Value, Native.Library, "Tcl_SetEnsembleUnknownHandler"), arg_interp, arg_token, arg_unknownList, "Tcl_SetEnsembleUnknownHandler");
     private static class Cache_Tcl_SetEnsembleFlags { internal static nint Value; }
     public static int Tcl_SetEnsembleFlags(Tcl.Tcl_Interp* arg_interp, void* arg_token, int arg_flags) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_SetEnsembleFlags.Value, Native.Library, "Tcl_SetEnsembleFlags"))(arg_interp, arg_token, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_Tcl_SetEnsembleFlags.Value, Native.Library, "Tcl_SetEnsembleFlags"), arg_interp, arg_token, arg_flags, "Tcl_SetEnsembleFlags");
     private static class Cache_Tcl_GetEnsembleSubcommandList { internal static nint Value; }
     public static int Tcl_GetEnsembleSubcommandList(Tcl.Tcl_Interp* arg_interp, void* arg_token, void** arg_subcmdListPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleSubcommandList.Value, Native.Library, "Tcl_GetEnsembleSubcommandList"))(arg_interp, arg_token, arg_subcmdListPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleSubcommandList.Value, Native.Library, "Tcl_GetEnsembleSubcommandList"), arg_interp, arg_token, arg_subcmdListPtr, "Tcl_GetEnsembleSubcommandList");
     private static class Cache_Tcl_GetEnsembleMappingDict { internal static nint Value; }
     public static int Tcl_GetEnsembleMappingDict(Tcl.Tcl_Interp* arg_interp, void* arg_token, void** arg_mapDictPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleMappingDict.Value, Native.Library, "Tcl_GetEnsembleMappingDict"))(arg_interp, arg_token, arg_mapDictPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleMappingDict.Value, Native.Library, "Tcl_GetEnsembleMappingDict"), arg_interp, arg_token, arg_mapDictPtr, "Tcl_GetEnsembleMappingDict");
     private static class Cache_Tcl_GetEnsembleUnknownHandler { internal static nint Value; }
     public static int Tcl_GetEnsembleUnknownHandler(Tcl.Tcl_Interp* arg_interp, void* arg_token, void** arg_unknownListPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleUnknownHandler.Value, Native.Library, "Tcl_GetEnsembleUnknownHandler"))(arg_interp, arg_token, arg_unknownListPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleUnknownHandler.Value, Native.Library, "Tcl_GetEnsembleUnknownHandler"), arg_interp, arg_token, arg_unknownListPtr, "Tcl_GetEnsembleUnknownHandler");
     private static class Cache_Tcl_GetEnsembleFlags { internal static nint Value; }
     public static int Tcl_GetEnsembleFlags(Tcl.Tcl_Interp* arg_interp, void* arg_token, int* arg_flagsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleFlags.Value, Native.Library, "Tcl_GetEnsembleFlags"))(arg_interp, arg_token, arg_flagsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleFlags.Value, Native.Library, "Tcl_GetEnsembleFlags"), arg_interp, arg_token, arg_flagsPtr, "Tcl_GetEnsembleFlags");
     private static class Cache_Tcl_GetEnsembleNamespace { internal static nint Value; }
     public static int Tcl_GetEnsembleNamespace(Tcl.Tcl_Interp* arg_interp, void* arg_token, Tcl.Tcl_Namespace** arg_namespacePtrPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, Tcl.Tcl_Namespace**, int>) ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleNamespace.Value, Native.Library, "Tcl_GetEnsembleNamespace"))(arg_interp, arg_token, arg_namespacePtrPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetEnsembleNamespace.Value, Native.Library, "Tcl_GetEnsembleNamespace"), arg_interp, arg_token, arg_namespacePtrPtr, "Tcl_GetEnsembleNamespace");
     private static class Cache_Tcl_SetTimeProc { internal static nint Value; }
     public static void Tcl_SetTimeProc(void* arg_getProc, void* arg_scaleProc, void* arg_clientData) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetTimeProc.Value, Native.Library, "Tcl_SetTimeProc"))(arg_getProc, arg_scaleProc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetTimeProc.Value, Native.Library, "Tcl_SetTimeProc"), arg_getProc, arg_scaleProc, arg_clientData, "Tcl_SetTimeProc");
     private static class Cache_Tcl_QueryTimeProc { internal static nint Value; }
     public static void Tcl_QueryTimeProc(void** arg_getProc, void** arg_scaleProc, void** arg_clientData) =>
-        ((delegate* unmanaged<void**, void**, void**, void>) ObjCRuntime.Export(ref Cache_Tcl_QueryTimeProc.Value, Native.Library, "Tcl_QueryTimeProc"))(arg_getProc, arg_scaleProc, arg_clientData);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_QueryTimeProc.Value, Native.Library, "Tcl_QueryTimeProc"), arg_getProc, arg_scaleProc, arg_clientData, "Tcl_QueryTimeProc");
     private static class Cache_Tcl_ChannelThreadActionProc { internal static nint Value; }
     public static void* Tcl_ChannelThreadActionProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelThreadActionProc.Value, Native.Library, "Tcl_ChannelThreadActionProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelThreadActionProc.Value, Native.Library, "Tcl_ChannelThreadActionProc"), arg_chanTypePtr, "Tcl_ChannelThreadActionProc");
     private static class Cache_Tcl_NewBignumObj { internal static nint Value; }
     public static void* Tcl_NewBignumObj(void* arg_value) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_Tcl_NewBignumObj.Value, Native.Library, "Tcl_NewBignumObj"))(arg_value);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_NewBignumObj.Value, Native.Library, "Tcl_NewBignumObj"), arg_value, "Tcl_NewBignumObj");
     private static class Cache_Tcl_DbNewBignumObj { internal static nint Value; }
     public static void* Tcl_DbNewBignumObj(void* arg_value, sbyte* arg_file, int arg_line) =>
-        ((delegate* unmanaged<void*, sbyte*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_DbNewBignumObj.Value, Native.Library, "Tcl_DbNewBignumObj"))(arg_value, arg_file, arg_line);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_DbNewBignumObj.Value, Native.Library, "Tcl_DbNewBignumObj"), arg_value, arg_file, arg_line, "Tcl_DbNewBignumObj");
     private static class Cache_Tcl_SetBignumObj { internal static nint Value; }
     public static void Tcl_SetBignumObj(void* arg_obj, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetBignumObj.Value, Native.Library, "Tcl_SetBignumObj"))(arg_obj, arg_value);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetBignumObj.Value, Native.Library, "Tcl_SetBignumObj"), arg_obj, arg_value, "Tcl_SetBignumObj");
     private static class Cache_Tcl_GetBignumFromObj { internal static nint Value; }
     public static int Tcl_GetBignumFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_obj, void* arg_value) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetBignumFromObj.Value, Native.Library, "Tcl_GetBignumFromObj"))(arg_interp, arg_obj, arg_value);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetBignumFromObj.Value, Native.Library, "Tcl_GetBignumFromObj"), arg_interp, arg_obj, arg_value, "Tcl_GetBignumFromObj");
     private static class Cache_Tcl_TakeBignumFromObj { internal static nint Value; }
     public static int Tcl_TakeBignumFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_obj, void* arg_value) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_TakeBignumFromObj.Value, Native.Library, "Tcl_TakeBignumFromObj"))(arg_interp, arg_obj, arg_value);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_TakeBignumFromObj.Value, Native.Library, "Tcl_TakeBignumFromObj"), arg_interp, arg_obj, arg_value, "Tcl_TakeBignumFromObj");
     private static class Cache_Tcl_TruncateChannel { internal static nint Value; }
     public static int Tcl_TruncateChannel(void* arg_chan, long arg_length) =>
-        ((delegate* unmanaged<void*, long, int>) ObjCRuntime.Export(ref Cache_Tcl_TruncateChannel.Value, Native.Library, "Tcl_TruncateChannel"))(arg_chan, arg_length);
+        PommeFrameworksDispatch.call_ptr_long_int(ObjCRuntime.Export(ref Cache_Tcl_TruncateChannel.Value, Native.Library, "Tcl_TruncateChannel"), arg_chan, arg_length, "Tcl_TruncateChannel");
     private static class Cache_Tcl_ChannelTruncateProc { internal static nint Value; }
     public static void* Tcl_ChannelTruncateProc(Tcl.Tcl_ChannelType* arg_chanTypePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_ChannelType*, void*>) ObjCRuntime.Export(ref Cache_Tcl_ChannelTruncateProc.Value, Native.Library, "Tcl_ChannelTruncateProc"))(arg_chanTypePtr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_ChannelTruncateProc.Value, Native.Library, "Tcl_ChannelTruncateProc"), arg_chanTypePtr, "Tcl_ChannelTruncateProc");
     private static class Cache_Tcl_SetChannelErrorInterp { internal static nint Value; }
     public static void Tcl_SetChannelErrorInterp(Tcl.Tcl_Interp* arg_interp, void* arg_msg) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetChannelErrorInterp.Value, Native.Library, "Tcl_SetChannelErrorInterp"))(arg_interp, arg_msg);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetChannelErrorInterp.Value, Native.Library, "Tcl_SetChannelErrorInterp"), arg_interp, arg_msg, "Tcl_SetChannelErrorInterp");
     private static class Cache_Tcl_GetChannelErrorInterp { internal static nint Value; }
     public static void Tcl_GetChannelErrorInterp(Tcl.Tcl_Interp* arg_interp, void** arg_msg) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void**, void>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelErrorInterp.Value, Native.Library, "Tcl_GetChannelErrorInterp"))(arg_interp, arg_msg);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_GetChannelErrorInterp.Value, Native.Library, "Tcl_GetChannelErrorInterp"), arg_interp, arg_msg, "Tcl_GetChannelErrorInterp");
     private static class Cache_Tcl_SetChannelError { internal static nint Value; }
     public static void Tcl_SetChannelError(void* arg_chan, void* arg_msg) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SetChannelError.Value, Native.Library, "Tcl_SetChannelError"))(arg_chan, arg_msg);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_SetChannelError.Value, Native.Library, "Tcl_SetChannelError"), arg_chan, arg_msg, "Tcl_SetChannelError");
     private static class Cache_Tcl_GetChannelError { internal static nint Value; }
     public static void Tcl_GetChannelError(void* arg_chan, void** arg_msg) =>
-        ((delegate* unmanaged<void*, void**, void>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelError.Value, Native.Library, "Tcl_GetChannelError"))(arg_chan, arg_msg);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_GetChannelError.Value, Native.Library, "Tcl_GetChannelError"), arg_chan, arg_msg, "Tcl_GetChannelError");
     private static class Cache_Tcl_InitBignumFromDouble { internal static nint Value; }
     public static int Tcl_InitBignumFromDouble(Tcl.Tcl_Interp* arg_interp, double arg_initval, void* arg_toInit) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, double, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_InitBignumFromDouble.Value, Native.Library, "Tcl_InitBignumFromDouble"))(arg_interp, arg_initval, arg_toInit);
+        PommeFrameworksDispatch.call_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_InitBignumFromDouble.Value, Native.Library, "Tcl_InitBignumFromDouble"), arg_interp, arg_initval, arg_toInit, "Tcl_InitBignumFromDouble");
     private static class Cache_Tcl_GetNamespaceUnknownHandler { internal static nint Value; }
     public static void* Tcl_GetNamespaceUnknownHandler(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Namespace* arg_nsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Namespace*, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetNamespaceUnknownHandler.Value, Native.Library, "Tcl_GetNamespaceUnknownHandler"))(arg_interp, arg_nsPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetNamespaceUnknownHandler.Value, Native.Library, "Tcl_GetNamespaceUnknownHandler"), arg_interp, arg_nsPtr, "Tcl_GetNamespaceUnknownHandler");
     private static class Cache_Tcl_SetNamespaceUnknownHandler { internal static nint Value; }
     public static int Tcl_SetNamespaceUnknownHandler(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Namespace* arg_nsPtr, void* arg_handlerPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Namespace*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetNamespaceUnknownHandler.Value, Native.Library, "Tcl_SetNamespaceUnknownHandler"))(arg_interp, arg_nsPtr, arg_handlerPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetNamespaceUnknownHandler.Value, Native.Library, "Tcl_SetNamespaceUnknownHandler"), arg_interp, arg_nsPtr, arg_handlerPtr, "Tcl_SetNamespaceUnknownHandler");
     private static class Cache_Tcl_GetEncodingFromObj { internal static nint Value; }
     public static int Tcl_GetEncodingFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, void** arg_encodingPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_GetEncodingFromObj.Value, Native.Library, "Tcl_GetEncodingFromObj"))(arg_interp, arg_objPtr, arg_encodingPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_GetEncodingFromObj.Value, Native.Library, "Tcl_GetEncodingFromObj"), arg_interp, arg_objPtr, arg_encodingPtr, "Tcl_GetEncodingFromObj");
     private static class Cache_Tcl_GetEncodingSearchPath { internal static nint Value; }
     public static void* Tcl_GetEncodingSearchPath() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_Tcl_GetEncodingSearchPath.Value, Native.Library, "Tcl_GetEncodingSearchPath"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetEncodingSearchPath.Value, Native.Library, "Tcl_GetEncodingSearchPath"), "Tcl_GetEncodingSearchPath");
     private static class Cache_Tcl_SetEncodingSearchPath { internal static nint Value; }
     public static int Tcl_SetEncodingSearchPath(void* arg_searchPath) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetEncodingSearchPath.Value, Native.Library, "Tcl_SetEncodingSearchPath"))(arg_searchPath);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_SetEncodingSearchPath.Value, Native.Library, "Tcl_SetEncodingSearchPath"), arg_searchPath, "Tcl_SetEncodingSearchPath");
     private static class Cache_Tcl_GetEncodingNameFromEnvironment { internal static nint Value; }
     public static sbyte* Tcl_GetEncodingNameFromEnvironment(Tcl.Tcl_DString* arg_bufPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetEncodingNameFromEnvironment.Value, Native.Library, "Tcl_GetEncodingNameFromEnvironment"))(arg_bufPtr);
+        (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_GetEncodingNameFromEnvironment.Value, Native.Library, "Tcl_GetEncodingNameFromEnvironment"), arg_bufPtr, "Tcl_GetEncodingNameFromEnvironment");
     private static class Cache_Tcl_PkgRequireProc { internal static nint Value; }
     public static int Tcl_PkgRequireProc(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, int arg_objc, void** arg_objv, void** arg_clientDataPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void**, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_PkgRequireProc.Value, Native.Library, "Tcl_PkgRequireProc"))(arg_interp, arg_name, arg_objc, arg_objv, arg_clientDataPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_PkgRequireProc.Value, Native.Library, "Tcl_PkgRequireProc"), arg_interp, arg_name, arg_objc, arg_objv, arg_clientDataPtr, "Tcl_PkgRequireProc");
     private static class Cache_Tcl_AppendObjToErrorInfo { internal static nint Value; }
     public static void Tcl_AppendObjToErrorInfo(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_AppendObjToErrorInfo.Value, Native.Library, "Tcl_AppendObjToErrorInfo"))(arg_interp, arg_objPtr);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AppendObjToErrorInfo.Value, Native.Library, "Tcl_AppendObjToErrorInfo"), arg_interp, arg_objPtr, "Tcl_AppendObjToErrorInfo");
     private static class Cache_Tcl_AppendLimitedToObj { internal static nint Value; }
     public static void Tcl_AppendLimitedToObj(void* arg_objPtr, sbyte* arg_bytes, int arg_length, int arg_limit, sbyte* arg_ellipsis) =>
-        ((delegate* unmanaged<void*, sbyte*, int, int, sbyte*, void>) ObjCRuntime.Export(ref Cache_Tcl_AppendLimitedToObj.Value, Native.Library, "Tcl_AppendLimitedToObj"))(arg_objPtr, arg_bytes, arg_length, arg_limit, arg_ellipsis);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_AppendLimitedToObj.Value, Native.Library, "Tcl_AppendLimitedToObj"), arg_objPtr, arg_bytes, arg_length, arg_limit, arg_ellipsis, "Tcl_AppendLimitedToObj");
     private static class Cache_Tcl_Format { internal static nint Value; }
     public static void* Tcl_Format(Tcl.Tcl_Interp* arg_interp, sbyte* arg_format, int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void**, void*>) ObjCRuntime.Export(ref Cache_Tcl_Format.Value, Native.Library, "Tcl_Format"))(arg_interp, arg_format, arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_Tcl_Format.Value, Native.Library, "Tcl_Format"), arg_interp, arg_format, arg_objc, arg_objv, "Tcl_Format");
     private static class Cache_Tcl_AppendFormatToObj { internal static nint Value; }
     public static int Tcl_AppendFormatToObj(Tcl.Tcl_Interp* arg_interp, void* arg_objPtr, sbyte* arg_format, int arg_objc, void** arg_objv) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, int, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_AppendFormatToObj.Value, Native.Library, "Tcl_AppendFormatToObj"))(arg_interp, arg_objPtr, arg_format, arg_objc, arg_objv);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_AppendFormatToObj.Value, Native.Library, "Tcl_AppendFormatToObj"), arg_interp, arg_objPtr, arg_format, arg_objc, arg_objv, "Tcl_AppendFormatToObj");
     private static class Cache_Tcl_MacOSXOpenBundleResources { internal static nint Value; }
     public static int Tcl_MacOSXOpenBundleResources(Tcl.Tcl_Interp* arg_interp, sbyte* arg_bundleName, int arg_hasResourceFile, int arg_maxPathLen, sbyte* arg_libraryPath) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_MacOSXOpenBundleResources.Value, Native.Library, "Tcl_MacOSXOpenBundleResources"))(arg_interp, arg_bundleName, arg_hasResourceFile, arg_maxPathLen, arg_libraryPath);
+        PommeFrameworksDispatch.call_ptr_ptr_int_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_MacOSXOpenBundleResources.Value, Native.Library, "Tcl_MacOSXOpenBundleResources"), arg_interp, arg_bundleName, arg_hasResourceFile, arg_maxPathLen, arg_libraryPath, "Tcl_MacOSXOpenBundleResources");
     private static class Cache_Tcl_MacOSXOpenVersionedBundleResources { internal static nint Value; }
     public static int Tcl_MacOSXOpenVersionedBundleResources(Tcl.Tcl_Interp* arg_interp, sbyte* arg_bundleName, sbyte* arg_bundleVersion, int arg_hasResourceFile, int arg_maxPathLen, sbyte* arg_libraryPath) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, int, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_MacOSXOpenVersionedBundleResources.Value, Native.Library, "Tcl_MacOSXOpenVersionedBundleResources"))(arg_interp, arg_bundleName, arg_bundleVersion, arg_hasResourceFile, arg_maxPathLen, arg_libraryPath);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_MacOSXOpenVersionedBundleResources.Value, Native.Library, "Tcl_MacOSXOpenVersionedBundleResources"), arg_interp, arg_bundleName, arg_bundleVersion, arg_hasResourceFile, arg_maxPathLen, arg_libraryPath, "Tcl_MacOSXOpenVersionedBundleResources");
     private static class Cache_Tcl_AppInit { internal static nint Value; }
     public static int Tcl_AppInit(Tcl.Tcl_Interp* arg_interp) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_AppInit.Value, Native.Library, "Tcl_AppInit"))(arg_interp);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_AppInit.Value, Native.Library, "Tcl_AppInit"), arg_interp, "Tcl_AppInit");
     private static class Cache_tclStubsPtr { internal static nint Value; }
     public static Tcl.TclStubs* tclStubsPtr => *(Tcl.TclStubs**)ObjCRuntime.Export(ref Cache_tclStubsPtr.Value, Native.Library, "tclStubsPtr");
     private static class Cache_tclPlatStubsPtr { internal static nint Value; }

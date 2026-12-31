@@ -15,6 +15,6 @@ public static unsafe partial class AppleScriptObjC
         public Foundation.NSBundle Receiver => new(Handle);
         private static class Cache_LoadAppleScriptObjectiveCScripts { internal static nint Value; }
         public void LoadAppleScriptObjectiveCScripts() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadAppleScriptObjectiveCScripts.Value, Native.Library, "loadAppleScriptObjectiveCScripts"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadAppleScriptObjectiveCScripts.Value, Native.Library, "loadAppleScriptObjectiveCScripts"u8));
     }
 }

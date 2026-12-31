@@ -814,7 +814,7 @@ public static unsafe partial class CoreText
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CTAdaptiveImageProviding"u8);
         private static class Cache_ImageForProposedSizeScaleFactorImageOffsetImageSize { internal static nint Value; }
         public void* ImageForProposedSizeScaleFactorImageOffsetImageSize(CoreFoundation.CGSize arg_proposedSize, double arg_scaleFactor, CoreFoundation.CGPoint* arg_outImageOffset, CoreFoundation.CGSize* arg_outImageSize) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, double, CoreFoundation.CGPoint*, CoreFoundation.CGSize*, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageForProposedSizeScaleFactorImageOffsetImageSize.Value, Native.Library, "imageForProposedSize:scaleFactor:imageOffset:imageSize:"u8), arg_proposedSize, arg_scaleFactor, arg_outImageOffset, arg_outImageSize);
+            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_double_ptr_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageForProposedSizeScaleFactorImageOffsetImageSize.Value, Native.Library, "imageForProposedSize:scaleFactor:imageOffset:imageSize:"u8), arg_proposedSize, arg_scaleFactor, arg_outImageOffset, arg_outImageSize);
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct CTParagraphStyleSetting
@@ -1949,607 +1949,607 @@ public static unsafe partial class CoreText
     public const uint kCTWritingDirectionOverride = unchecked((uint)2);
     private static class Cache_CTFontDescriptorGetTypeID { internal static nint Value; }
     public static ulong CTFontDescriptorGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTFontDescriptorGetTypeID.Value, Native.Library, "CTFontDescriptorGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTFontDescriptorGetTypeID.Value, Native.Library, "CTFontDescriptorGetTypeID"), "CTFontDescriptorGetTypeID");
     private static class Cache_CTFontDescriptorCreateWithNameAndSize { internal static nint Value; }
     public static void* CTFontDescriptorCreateWithNameAndSize(void* arg_name, double arg_size) =>
-        ((delegate* unmanaged<void*, double, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateWithNameAndSize.Value, Native.Library, "CTFontDescriptorCreateWithNameAndSize"))(arg_name, arg_size);
+        PommeAppKitDispatch.call_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateWithNameAndSize.Value, Native.Library, "CTFontDescriptorCreateWithNameAndSize"), arg_name, arg_size, "CTFontDescriptorCreateWithNameAndSize");
     private static class Cache_CTFontDescriptorCreateWithAttributes { internal static nint Value; }
     public static void* CTFontDescriptorCreateWithAttributes(void* arg_attributes) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateWithAttributes.Value, Native.Library, "CTFontDescriptorCreateWithAttributes"))(arg_attributes);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateWithAttributes.Value, Native.Library, "CTFontDescriptorCreateWithAttributes"), arg_attributes, "CTFontDescriptorCreateWithAttributes");
     private static class Cache_CTFontDescriptorCreateCopyWithAttributes { internal static nint Value; }
     public static void* CTFontDescriptorCreateCopyWithAttributes(void* arg_original, void* arg_attributes) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithAttributes.Value, Native.Library, "CTFontDescriptorCreateCopyWithAttributes"))(arg_original, arg_attributes);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithAttributes.Value, Native.Library, "CTFontDescriptorCreateCopyWithAttributes"), arg_original, arg_attributes, "CTFontDescriptorCreateCopyWithAttributes");
     private static class Cache_CTFontDescriptorCreateCopyWithFamily { internal static nint Value; }
     public static void* CTFontDescriptorCreateCopyWithFamily(void* arg_original, void* arg_family) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithFamily.Value, Native.Library, "CTFontDescriptorCreateCopyWithFamily"))(arg_original, arg_family);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithFamily.Value, Native.Library, "CTFontDescriptorCreateCopyWithFamily"), arg_original, arg_family, "CTFontDescriptorCreateCopyWithFamily");
     private static class Cache_CTFontDescriptorCreateCopyWithSymbolicTraits { internal static nint Value; }
     public static void* CTFontDescriptorCreateCopyWithSymbolicTraits(void* arg_original, CoreText.CTFontSymbolicTraits arg_symTraitValue, CoreText.CTFontSymbolicTraits arg_symTraitMask) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontSymbolicTraits, CoreText.CTFontSymbolicTraits, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithSymbolicTraits.Value, Native.Library, "CTFontDescriptorCreateCopyWithSymbolicTraits"))(arg_original, arg_symTraitValue, arg_symTraitMask);
+        PommeAppKitDispatch.call_ptr_uint_uint_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithSymbolicTraits.Value, Native.Library, "CTFontDescriptorCreateCopyWithSymbolicTraits"), arg_original, (uint)arg_symTraitValue, (uint)arg_symTraitMask, "CTFontDescriptorCreateCopyWithSymbolicTraits");
     private static class Cache_CTFontDescriptorCreateCopyWithVariation { internal static nint Value; }
     public static void* CTFontDescriptorCreateCopyWithVariation(void* arg_original, void* arg_variationIdentifier, double arg_variationValue) =>
-        ((delegate* unmanaged<void*, void*, double, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithVariation.Value, Native.Library, "CTFontDescriptorCreateCopyWithVariation"))(arg_original, arg_variationIdentifier, arg_variationValue);
+        PommeAppKitDispatch.call_ptr_ptr_double_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithVariation.Value, Native.Library, "CTFontDescriptorCreateCopyWithVariation"), arg_original, arg_variationIdentifier, arg_variationValue, "CTFontDescriptorCreateCopyWithVariation");
     private static class Cache_CTFontDescriptorCreateCopyWithFeature { internal static nint Value; }
     public static void* CTFontDescriptorCreateCopyWithFeature(void* arg_original, void* arg_featureTypeIdentifier, void* arg_featureSelectorIdentifier) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithFeature.Value, Native.Library, "CTFontDescriptorCreateCopyWithFeature"))(arg_original, arg_featureTypeIdentifier, arg_featureSelectorIdentifier);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateCopyWithFeature.Value, Native.Library, "CTFontDescriptorCreateCopyWithFeature"), arg_original, arg_featureTypeIdentifier, arg_featureSelectorIdentifier, "CTFontDescriptorCreateCopyWithFeature");
     private static class Cache_CTFontDescriptorCreateMatchingFontDescriptors { internal static nint Value; }
     public static void* CTFontDescriptorCreateMatchingFontDescriptors(void* arg_descriptor, void* arg_mandatoryAttributes) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateMatchingFontDescriptors.Value, Native.Library, "CTFontDescriptorCreateMatchingFontDescriptors"))(arg_descriptor, arg_mandatoryAttributes);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateMatchingFontDescriptors.Value, Native.Library, "CTFontDescriptorCreateMatchingFontDescriptors"), arg_descriptor, arg_mandatoryAttributes, "CTFontDescriptorCreateMatchingFontDescriptors");
     private static class Cache_CTFontDescriptorCreateMatchingFontDescriptor { internal static nint Value; }
     public static void* CTFontDescriptorCreateMatchingFontDescriptor(void* arg_descriptor, void* arg_mandatoryAttributes) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateMatchingFontDescriptor.Value, Native.Library, "CTFontDescriptorCreateMatchingFontDescriptor"))(arg_descriptor, arg_mandatoryAttributes);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCreateMatchingFontDescriptor.Value, Native.Library, "CTFontDescriptorCreateMatchingFontDescriptor"), arg_descriptor, arg_mandatoryAttributes, "CTFontDescriptorCreateMatchingFontDescriptor");
     private static class Cache_CTFontDescriptorMatchFontDescriptorsWithProgressHandler { internal static nint Value; }
     public static bool CTFontDescriptorMatchFontDescriptorsWithProgressHandler(void* arg_descriptors, void* arg_mandatoryAttributes, nint arg_progressBlock) =>
-        ((delegate* unmanaged<void*, void*, nint, bool>) ObjCRuntime.Export(ref Cache_CTFontDescriptorMatchFontDescriptorsWithProgressHandler.Value, Native.Library, "CTFontDescriptorMatchFontDescriptorsWithProgressHandler"))(arg_descriptors, arg_mandatoryAttributes, arg_progressBlock);
+        PommeAppKitDispatch.call_ptr_ptr_nint_bool(ObjCRuntime.Export(ref Cache_CTFontDescriptorMatchFontDescriptorsWithProgressHandler.Value, Native.Library, "CTFontDescriptorMatchFontDescriptorsWithProgressHandler"), arg_descriptors, arg_mandatoryAttributes, arg_progressBlock, "CTFontDescriptorMatchFontDescriptorsWithProgressHandler");
     private static class Cache_CTFontDescriptorCopyAttributes { internal static nint Value; }
     public static void* CTFontDescriptorCopyAttributes(void* arg_descriptor) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCopyAttributes.Value, Native.Library, "CTFontDescriptorCopyAttributes"))(arg_descriptor);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCopyAttributes.Value, Native.Library, "CTFontDescriptorCopyAttributes"), arg_descriptor, "CTFontDescriptorCopyAttributes");
     private static class Cache_CTFontDescriptorCopyAttribute { internal static nint Value; }
     public static void* CTFontDescriptorCopyAttribute(void* arg_descriptor, void* arg_attribute) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCopyAttribute.Value, Native.Library, "CTFontDescriptorCopyAttribute"))(arg_descriptor, arg_attribute);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCopyAttribute.Value, Native.Library, "CTFontDescriptorCopyAttribute"), arg_descriptor, arg_attribute, "CTFontDescriptorCopyAttribute");
     private static class Cache_CTFontDescriptorCopyLocalizedAttribute { internal static nint Value; }
     public static void* CTFontDescriptorCopyLocalizedAttribute(void* arg_descriptor, void* arg_attribute, void** arg_language) =>
-        ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CTFontDescriptorCopyLocalizedAttribute.Value, Native.Library, "CTFontDescriptorCopyLocalizedAttribute"))(arg_descriptor, arg_attribute, arg_language);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontDescriptorCopyLocalizedAttribute.Value, Native.Library, "CTFontDescriptorCopyLocalizedAttribute"), arg_descriptor, arg_attribute, arg_language, "CTFontDescriptorCopyLocalizedAttribute");
     private static class Cache_CTFontGetTypeID { internal static nint Value; }
     public static ulong CTFontGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTFontGetTypeID.Value, Native.Library, "CTFontGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTFontGetTypeID.Value, Native.Library, "CTFontGetTypeID"), "CTFontGetTypeID");
     private static class Cache_CTFontCreateWithName { internal static nint Value; }
     public static void* CTFontCreateWithName(void* arg_name, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CGAffineTransform*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateWithName.Value, Native.Library, "CTFontCreateWithName"))(arg_name, arg_size, arg_matrix);
+        PommeAppKitDispatch.call_ptr_double_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateWithName.Value, Native.Library, "CTFontCreateWithName"), arg_name, arg_size, arg_matrix, "CTFontCreateWithName");
     private static class Cache_CTFontCreateWithFontDescriptor { internal static nint Value; }
     public static void* CTFontCreateWithFontDescriptor(void* arg_descriptor, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CGAffineTransform*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateWithFontDescriptor.Value, Native.Library, "CTFontCreateWithFontDescriptor"))(arg_descriptor, arg_size, arg_matrix);
+        PommeAppKitDispatch.call_ptr_double_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateWithFontDescriptor.Value, Native.Library, "CTFontCreateWithFontDescriptor"), arg_descriptor, arg_size, arg_matrix, "CTFontCreateWithFontDescriptor");
     private static class Cache_CTFontCreateWithNameAndOptions { internal static nint Value; }
     public static void* CTFontCreateWithNameAndOptions(void* arg_name, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix, CoreText.CTFontOptions arg_options) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CGAffineTransform*, CoreText.CTFontOptions, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateWithNameAndOptions.Value, Native.Library, "CTFontCreateWithNameAndOptions"))(arg_name, arg_size, arg_matrix, arg_options);
+        PommeAppKitDispatch.call_ptr_double_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateWithNameAndOptions.Value, Native.Library, "CTFontCreateWithNameAndOptions"), arg_name, arg_size, arg_matrix, (ulong)arg_options, "CTFontCreateWithNameAndOptions");
     private static class Cache_CTFontCreateWithFontDescriptorAndOptions { internal static nint Value; }
     public static void* CTFontCreateWithFontDescriptorAndOptions(void* arg_descriptor, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix, CoreText.CTFontOptions arg_options) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CGAffineTransform*, CoreText.CTFontOptions, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateWithFontDescriptorAndOptions.Value, Native.Library, "CTFontCreateWithFontDescriptorAndOptions"))(arg_descriptor, arg_size, arg_matrix, arg_options);
+        PommeAppKitDispatch.call_ptr_double_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateWithFontDescriptorAndOptions.Value, Native.Library, "CTFontCreateWithFontDescriptorAndOptions"), arg_descriptor, arg_size, arg_matrix, (ulong)arg_options, "CTFontCreateWithFontDescriptorAndOptions");
     private static class Cache_CTFontCreateUIFontForLanguage { internal static nint Value; }
     public static void* CTFontCreateUIFontForLanguage(CoreText.CTFontUIFontType arg_uiType, double arg_size, void* arg_language) =>
-        ((delegate* unmanaged<CoreText.CTFontUIFontType, double, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateUIFontForLanguage.Value, Native.Library, "CTFontCreateUIFontForLanguage"))(arg_uiType, arg_size, arg_language);
+        PommeAppKitDispatch.call_uint_double_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateUIFontForLanguage.Value, Native.Library, "CTFontCreateUIFontForLanguage"), (uint)arg_uiType, arg_size, arg_language, "CTFontCreateUIFontForLanguage");
     private static class Cache_CTFontGetUIFontType { internal static nint Value; }
     public static CoreText.CTFontUIFontType CTFontGetUIFontType(void* arg_font) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontUIFontType>) ObjCRuntime.Export(ref Cache_CTFontGetUIFontType.Value, Native.Library, "CTFontGetUIFontType"))(arg_font);
+        (CoreText.CTFontUIFontType)PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CTFontGetUIFontType.Value, Native.Library, "CTFontGetUIFontType"), arg_font, "CTFontGetUIFontType");
     private static class Cache_CTFontCreateCopyWithAttributes { internal static nint Value; }
     public static void* CTFontCreateCopyWithAttributes(void* arg_font, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix, void* arg_attributes) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CGAffineTransform*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateCopyWithAttributes.Value, Native.Library, "CTFontCreateCopyWithAttributes"))(arg_font, arg_size, arg_matrix, arg_attributes);
+        PommeAppKitDispatch.call_ptr_double_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateCopyWithAttributes.Value, Native.Library, "CTFontCreateCopyWithAttributes"), arg_font, arg_size, arg_matrix, arg_attributes, "CTFontCreateCopyWithAttributes");
     private static class Cache_CTFontCreateCopyWithSymbolicTraits { internal static nint Value; }
     public static void* CTFontCreateCopyWithSymbolicTraits(void* arg_font, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix, CoreText.CTFontSymbolicTraits arg_symTraitValue, CoreText.CTFontSymbolicTraits arg_symTraitMask) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CGAffineTransform*, CoreText.CTFontSymbolicTraits, CoreText.CTFontSymbolicTraits, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateCopyWithSymbolicTraits.Value, Native.Library, "CTFontCreateCopyWithSymbolicTraits"))(arg_font, arg_size, arg_matrix, arg_symTraitValue, arg_symTraitMask);
+        PommeAppKitDispatch.call_ptr_double_ptr_uint_uint_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateCopyWithSymbolicTraits.Value, Native.Library, "CTFontCreateCopyWithSymbolicTraits"), arg_font, arg_size, arg_matrix, (uint)arg_symTraitValue, (uint)arg_symTraitMask, "CTFontCreateCopyWithSymbolicTraits");
     private static class Cache_CTFontCreateCopyWithFamily { internal static nint Value; }
     public static void* CTFontCreateCopyWithFamily(void* arg_font, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix, void* arg_family) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CGAffineTransform*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateCopyWithFamily.Value, Native.Library, "CTFontCreateCopyWithFamily"))(arg_font, arg_size, arg_matrix, arg_family);
+        PommeAppKitDispatch.call_ptr_double_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateCopyWithFamily.Value, Native.Library, "CTFontCreateCopyWithFamily"), arg_font, arg_size, arg_matrix, arg_family, "CTFontCreateCopyWithFamily");
     private static class Cache_CTFontCreateForString { internal static nint Value; }
     public static void* CTFontCreateForString(void* arg_currentFont, void* arg_string, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateForString.Value, Native.Library, "CTFontCreateForString"))(arg_currentFont, arg_string, arg_range);
+        PommeAppKitDispatch.call_ptr_ptr_CoreFoundation_CFRange_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateForString.Value, Native.Library, "CTFontCreateForString"), arg_currentFont, arg_string, arg_range, "CTFontCreateForString");
     private static class Cache_CTFontCreateForStringWithLanguage { internal static nint Value; }
     public static void* CTFontCreateForStringWithLanguage(void* arg_currentFont, void* arg_string, CoreFoundation.CFRange arg_range, void* arg_language) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateForStringWithLanguage.Value, Native.Library, "CTFontCreateForStringWithLanguage"))(arg_currentFont, arg_string, arg_range, arg_language);
+        PommeAppKitDispatch.call_ptr_ptr_CoreFoundation_CFRange_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateForStringWithLanguage.Value, Native.Library, "CTFontCreateForStringWithLanguage"), arg_currentFont, arg_string, arg_range, arg_language, "CTFontCreateForStringWithLanguage");
     private static class Cache_CTFontCopyFontDescriptor { internal static nint Value; }
     public static void* CTFontCopyFontDescriptor(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyFontDescriptor.Value, Native.Library, "CTFontCopyFontDescriptor"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyFontDescriptor.Value, Native.Library, "CTFontCopyFontDescriptor"), arg_font, "CTFontCopyFontDescriptor");
     private static class Cache_CTFontCopyAttribute { internal static nint Value; }
     public static void* CTFontCopyAttribute(void* arg_font, void* arg_attribute) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyAttribute.Value, Native.Library, "CTFontCopyAttribute"))(arg_font, arg_attribute);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyAttribute.Value, Native.Library, "CTFontCopyAttribute"), arg_font, arg_attribute, "CTFontCopyAttribute");
     private static class Cache_CTFontGetSize { internal static nint Value; }
     public static double CTFontGetSize(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetSize.Value, Native.Library, "CTFontGetSize"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetSize.Value, Native.Library, "CTFontGetSize"), arg_font, "CTFontGetSize");
     private static class Cache_CTFontGetMatrix { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CTFontGetMatrix(void* arg_font) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CTFontGetMatrix.Value, Native.Library, "CTFontGetMatrix"))(arg_font);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CTFontGetMatrix.Value, Native.Library, "CTFontGetMatrix"), arg_font, "CTFontGetMatrix");
     private static class Cache_CTFontGetSymbolicTraits { internal static nint Value; }
     public static CoreText.CTFontSymbolicTraits CTFontGetSymbolicTraits(void* arg_font) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontSymbolicTraits>) ObjCRuntime.Export(ref Cache_CTFontGetSymbolicTraits.Value, Native.Library, "CTFontGetSymbolicTraits"))(arg_font);
+        (CoreText.CTFontSymbolicTraits)PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CTFontGetSymbolicTraits.Value, Native.Library, "CTFontGetSymbolicTraits"), arg_font, "CTFontGetSymbolicTraits");
     private static class Cache_CTFontCopyTraits { internal static nint Value; }
     public static void* CTFontCopyTraits(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyTraits.Value, Native.Library, "CTFontCopyTraits"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyTraits.Value, Native.Library, "CTFontCopyTraits"), arg_font, "CTFontCopyTraits");
     private static class Cache_CTFontCopyDefaultCascadeListForLanguages { internal static nint Value; }
     public static void* CTFontCopyDefaultCascadeListForLanguages(void* arg_font, void* arg_languagePrefList) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyDefaultCascadeListForLanguages.Value, Native.Library, "CTFontCopyDefaultCascadeListForLanguages"))(arg_font, arg_languagePrefList);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyDefaultCascadeListForLanguages.Value, Native.Library, "CTFontCopyDefaultCascadeListForLanguages"), arg_font, arg_languagePrefList, "CTFontCopyDefaultCascadeListForLanguages");
     private static class Cache_CTFontCopyPostScriptName { internal static nint Value; }
     public static void* CTFontCopyPostScriptName(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyPostScriptName.Value, Native.Library, "CTFontCopyPostScriptName"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyPostScriptName.Value, Native.Library, "CTFontCopyPostScriptName"), arg_font, "CTFontCopyPostScriptName");
     private static class Cache_CTFontCopyFamilyName { internal static nint Value; }
     public static void* CTFontCopyFamilyName(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyFamilyName.Value, Native.Library, "CTFontCopyFamilyName"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyFamilyName.Value, Native.Library, "CTFontCopyFamilyName"), arg_font, "CTFontCopyFamilyName");
     private static class Cache_CTFontCopyFullName { internal static nint Value; }
     public static void* CTFontCopyFullName(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyFullName.Value, Native.Library, "CTFontCopyFullName"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyFullName.Value, Native.Library, "CTFontCopyFullName"), arg_font, "CTFontCopyFullName");
     private static class Cache_CTFontCopyDisplayName { internal static nint Value; }
     public static void* CTFontCopyDisplayName(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyDisplayName.Value, Native.Library, "CTFontCopyDisplayName"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyDisplayName.Value, Native.Library, "CTFontCopyDisplayName"), arg_font, "CTFontCopyDisplayName");
     private static class Cache_CTFontCopyName { internal static nint Value; }
     public static void* CTFontCopyName(void* arg_font, void* arg_nameKey) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyName.Value, Native.Library, "CTFontCopyName"))(arg_font, arg_nameKey);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyName.Value, Native.Library, "CTFontCopyName"), arg_font, arg_nameKey, "CTFontCopyName");
     private static class Cache_CTFontCopyLocalizedName { internal static nint Value; }
     public static void* CTFontCopyLocalizedName(void* arg_font, void* arg_nameKey, void** arg_actualLanguage) =>
-        ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyLocalizedName.Value, Native.Library, "CTFontCopyLocalizedName"))(arg_font, arg_nameKey, arg_actualLanguage);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyLocalizedName.Value, Native.Library, "CTFontCopyLocalizedName"), arg_font, arg_nameKey, arg_actualLanguage, "CTFontCopyLocalizedName");
     private static class Cache_CTFontCopyCharacterSet { internal static nint Value; }
     public static void* CTFontCopyCharacterSet(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyCharacterSet.Value, Native.Library, "CTFontCopyCharacterSet"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyCharacterSet.Value, Native.Library, "CTFontCopyCharacterSet"), arg_font, "CTFontCopyCharacterSet");
     private static class Cache_CTFontGetStringEncoding { internal static nint Value; }
     public static uint CTFontGetStringEncoding(void* arg_font) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CTFontGetStringEncoding.Value, Native.Library, "CTFontGetStringEncoding"))(arg_font);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CTFontGetStringEncoding.Value, Native.Library, "CTFontGetStringEncoding"), arg_font, "CTFontGetStringEncoding");
     private static class Cache_CTFontCopySupportedLanguages { internal static nint Value; }
     public static void* CTFontCopySupportedLanguages(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopySupportedLanguages.Value, Native.Library, "CTFontCopySupportedLanguages"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopySupportedLanguages.Value, Native.Library, "CTFontCopySupportedLanguages"), arg_font, "CTFontCopySupportedLanguages");
     private static class Cache_CTFontGetGlyphsForCharacters { internal static nint Value; }
     public static bool CTFontGetGlyphsForCharacters(void* arg_font, ushort* arg_characters, ushort* arg_glyphs, long arg_count) =>
-        ((delegate* unmanaged<void*, ushort*, ushort*, long, bool>) ObjCRuntime.Export(ref Cache_CTFontGetGlyphsForCharacters.Value, Native.Library, "CTFontGetGlyphsForCharacters"))(arg_font, arg_characters, arg_glyphs, arg_count);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_long_bool(ObjCRuntime.Export(ref Cache_CTFontGetGlyphsForCharacters.Value, Native.Library, "CTFontGetGlyphsForCharacters"), arg_font, arg_characters, arg_glyphs, arg_count, "CTFontGetGlyphsForCharacters");
     private static class Cache_CTFontGetAscent { internal static nint Value; }
     public static double CTFontGetAscent(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetAscent.Value, Native.Library, "CTFontGetAscent"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetAscent.Value, Native.Library, "CTFontGetAscent"), arg_font, "CTFontGetAscent");
     private static class Cache_CTFontGetDescent { internal static nint Value; }
     public static double CTFontGetDescent(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetDescent.Value, Native.Library, "CTFontGetDescent"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetDescent.Value, Native.Library, "CTFontGetDescent"), arg_font, "CTFontGetDescent");
     private static class Cache_CTFontGetLeading { internal static nint Value; }
     public static double CTFontGetLeading(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetLeading.Value, Native.Library, "CTFontGetLeading"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetLeading.Value, Native.Library, "CTFontGetLeading"), arg_font, "CTFontGetLeading");
     private static class Cache_CTFontGetUnitsPerEm { internal static nint Value; }
     public static uint CTFontGetUnitsPerEm(void* arg_font) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_CTFontGetUnitsPerEm.Value, Native.Library, "CTFontGetUnitsPerEm"))(arg_font);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CTFontGetUnitsPerEm.Value, Native.Library, "CTFontGetUnitsPerEm"), arg_font, "CTFontGetUnitsPerEm");
     private static class Cache_CTFontGetGlyphCount { internal static nint Value; }
     public static long CTFontGetGlyphCount(void* arg_font) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CTFontGetGlyphCount.Value, Native.Library, "CTFontGetGlyphCount"))(arg_font);
+        PommeAppKitDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CTFontGetGlyphCount.Value, Native.Library, "CTFontGetGlyphCount"), arg_font, "CTFontGetGlyphCount");
     private static class Cache_CTFontGetBoundingBox { internal static nint Value; }
     public static CoreFoundation.CGRect CTFontGetBoundingBox(void* arg_font) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CTFontGetBoundingBox.Value, Native.Library, "CTFontGetBoundingBox"))(arg_font);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CTFontGetBoundingBox.Value, Native.Library, "CTFontGetBoundingBox"), arg_font, "CTFontGetBoundingBox");
     private static class Cache_CTFontGetUnderlinePosition { internal static nint Value; }
     public static double CTFontGetUnderlinePosition(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetUnderlinePosition.Value, Native.Library, "CTFontGetUnderlinePosition"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetUnderlinePosition.Value, Native.Library, "CTFontGetUnderlinePosition"), arg_font, "CTFontGetUnderlinePosition");
     private static class Cache_CTFontGetUnderlineThickness { internal static nint Value; }
     public static double CTFontGetUnderlineThickness(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetUnderlineThickness.Value, Native.Library, "CTFontGetUnderlineThickness"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetUnderlineThickness.Value, Native.Library, "CTFontGetUnderlineThickness"), arg_font, "CTFontGetUnderlineThickness");
     private static class Cache_CTFontGetSlantAngle { internal static nint Value; }
     public static double CTFontGetSlantAngle(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetSlantAngle.Value, Native.Library, "CTFontGetSlantAngle"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetSlantAngle.Value, Native.Library, "CTFontGetSlantAngle"), arg_font, "CTFontGetSlantAngle");
     private static class Cache_CTFontGetCapHeight { internal static nint Value; }
     public static double CTFontGetCapHeight(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetCapHeight.Value, Native.Library, "CTFontGetCapHeight"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetCapHeight.Value, Native.Library, "CTFontGetCapHeight"), arg_font, "CTFontGetCapHeight");
     private static class Cache_CTFontGetXHeight { internal static nint Value; }
     public static double CTFontGetXHeight(void* arg_font) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTFontGetXHeight.Value, Native.Library, "CTFontGetXHeight"))(arg_font);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTFontGetXHeight.Value, Native.Library, "CTFontGetXHeight"), arg_font, "CTFontGetXHeight");
     private static class Cache_CTFontGetGlyphWithName { internal static nint Value; }
     public static ushort CTFontGetGlyphWithName(void* arg_font, void* arg_glyphName) =>
-        ((delegate* unmanaged<void*, void*, ushort>) ObjCRuntime.Export(ref Cache_CTFontGetGlyphWithName.Value, Native.Library, "CTFontGetGlyphWithName"))(arg_font, arg_glyphName);
+        PommeAppKitDispatch.call_ptr_ptr_ushort(ObjCRuntime.Export(ref Cache_CTFontGetGlyphWithName.Value, Native.Library, "CTFontGetGlyphWithName"), arg_font, arg_glyphName, "CTFontGetGlyphWithName");
     private static class Cache_CTFontCopyNameForGlyph { internal static nint Value; }
     public static void* CTFontCopyNameForGlyph(void* arg_font, ushort arg_glyph) =>
-        ((delegate* unmanaged<void*, ushort, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyNameForGlyph.Value, Native.Library, "CTFontCopyNameForGlyph"))(arg_font, arg_glyph);
+        PommeAppKitDispatch.call_ptr_ushort_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyNameForGlyph.Value, Native.Library, "CTFontCopyNameForGlyph"), arg_font, arg_glyph, "CTFontCopyNameForGlyph");
     private static class Cache_CTFontGetBoundingRectsForGlyphs { internal static nint Value; }
     public static CoreFoundation.CGRect CTFontGetBoundingRectsForGlyphs(void* arg_font, CoreText.CTFontOrientation arg_orientation, ushort* arg_glyphs, CoreFoundation.CGRect* arg_boundingRects, long arg_count) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontOrientation, ushort*, CoreFoundation.CGRect*, long, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CTFontGetBoundingRectsForGlyphs.Value, Native.Library, "CTFontGetBoundingRectsForGlyphs"))(arg_font, arg_orientation, arg_glyphs, arg_boundingRects, arg_count);
+        PommeAppKitDispatch.call_ptr_uint_ptr_ptr_long_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CTFontGetBoundingRectsForGlyphs.Value, Native.Library, "CTFontGetBoundingRectsForGlyphs"), arg_font, (uint)arg_orientation, arg_glyphs, arg_boundingRects, arg_count, "CTFontGetBoundingRectsForGlyphs");
     private static class Cache_CTFontGetOpticalBoundsForGlyphs { internal static nint Value; }
     public static CoreFoundation.CGRect CTFontGetOpticalBoundsForGlyphs(void* arg_font, ushort* arg_glyphs, CoreFoundation.CGRect* arg_boundingRects, long arg_count, ulong arg_options) =>
-        ((delegate* unmanaged<void*, ushort*, CoreFoundation.CGRect*, long, ulong, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CTFontGetOpticalBoundsForGlyphs.Value, Native.Library, "CTFontGetOpticalBoundsForGlyphs"))(arg_font, arg_glyphs, arg_boundingRects, arg_count, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_long_ulong_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CTFontGetOpticalBoundsForGlyphs.Value, Native.Library, "CTFontGetOpticalBoundsForGlyphs"), arg_font, arg_glyphs, arg_boundingRects, arg_count, arg_options, "CTFontGetOpticalBoundsForGlyphs");
     private static class Cache_CTFontGetAdvancesForGlyphs { internal static nint Value; }
     public static double CTFontGetAdvancesForGlyphs(void* arg_font, CoreText.CTFontOrientation arg_orientation, ushort* arg_glyphs, CoreFoundation.CGSize* arg_advances, long arg_count) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontOrientation, ushort*, CoreFoundation.CGSize*, long, double>) ObjCRuntime.Export(ref Cache_CTFontGetAdvancesForGlyphs.Value, Native.Library, "CTFontGetAdvancesForGlyphs"))(arg_font, arg_orientation, arg_glyphs, arg_advances, arg_count);
+        PommeAppKitDispatch.call_ptr_uint_ptr_ptr_long_double(ObjCRuntime.Export(ref Cache_CTFontGetAdvancesForGlyphs.Value, Native.Library, "CTFontGetAdvancesForGlyphs"), arg_font, (uint)arg_orientation, arg_glyphs, arg_advances, arg_count, "CTFontGetAdvancesForGlyphs");
     private static class Cache_CTFontGetVerticalTranslationsForGlyphs { internal static nint Value; }
     public static void CTFontGetVerticalTranslationsForGlyphs(void* arg_font, ushort* arg_glyphs, CoreFoundation.CGSize* arg_translations, long arg_count) =>
-        ((delegate* unmanaged<void*, ushort*, CoreFoundation.CGSize*, long, void>) ObjCRuntime.Export(ref Cache_CTFontGetVerticalTranslationsForGlyphs.Value, Native.Library, "CTFontGetVerticalTranslationsForGlyphs"))(arg_font, arg_glyphs, arg_translations, arg_count);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_long_void(ObjCRuntime.Export(ref Cache_CTFontGetVerticalTranslationsForGlyphs.Value, Native.Library, "CTFontGetVerticalTranslationsForGlyphs"), arg_font, arg_glyphs, arg_translations, arg_count, "CTFontGetVerticalTranslationsForGlyphs");
     private static class Cache_CTFontCreatePathForGlyph { internal static nint Value; }
     public static void* CTFontCreatePathForGlyph(void* arg_font, ushort arg_glyph, CoreFoundation.CGAffineTransform* arg_matrix) =>
-        ((delegate* unmanaged<void*, ushort, CoreFoundation.CGAffineTransform*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreatePathForGlyph.Value, Native.Library, "CTFontCreatePathForGlyph"))(arg_font, arg_glyph, arg_matrix);
+        PommeAppKitDispatch.call_ptr_ushort_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreatePathForGlyph.Value, Native.Library, "CTFontCreatePathForGlyph"), arg_font, arg_glyph, arg_matrix, "CTFontCreatePathForGlyph");
     private static class Cache_CTFontCopyVariationAxes { internal static nint Value; }
     public static void* CTFontCopyVariationAxes(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyVariationAxes.Value, Native.Library, "CTFontCopyVariationAxes"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyVariationAxes.Value, Native.Library, "CTFontCopyVariationAxes"), arg_font, "CTFontCopyVariationAxes");
     private static class Cache_CTFontCopyVariation { internal static nint Value; }
     public static void* CTFontCopyVariation(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyVariation.Value, Native.Library, "CTFontCopyVariation"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyVariation.Value, Native.Library, "CTFontCopyVariation"), arg_font, "CTFontCopyVariation");
     private static class Cache_CTFontCopyFeatures { internal static nint Value; }
     public static void* CTFontCopyFeatures(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyFeatures.Value, Native.Library, "CTFontCopyFeatures"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyFeatures.Value, Native.Library, "CTFontCopyFeatures"), arg_font, "CTFontCopyFeatures");
     private static class Cache_CTFontCopyFeatureSettings { internal static nint Value; }
     public static void* CTFontCopyFeatureSettings(void* arg_font) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyFeatureSettings.Value, Native.Library, "CTFontCopyFeatureSettings"))(arg_font);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyFeatureSettings.Value, Native.Library, "CTFontCopyFeatureSettings"), arg_font, "CTFontCopyFeatureSettings");
     private static class Cache_CTFontCopyGraphicsFont { internal static nint Value; }
     public static void* CTFontCopyGraphicsFont(void* arg_font, void** arg_attributes) =>
-        ((delegate* unmanaged<void*, void**, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyGraphicsFont.Value, Native.Library, "CTFontCopyGraphicsFont"))(arg_font, arg_attributes);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyGraphicsFont.Value, Native.Library, "CTFontCopyGraphicsFont"), arg_font, arg_attributes, "CTFontCopyGraphicsFont");
     private static class Cache_CTFontCreateWithGraphicsFont { internal static nint Value; }
     public static void* CTFontCreateWithGraphicsFont(void* arg_graphicsFont, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix, void* arg_attributes) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CGAffineTransform*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateWithGraphicsFont.Value, Native.Library, "CTFontCreateWithGraphicsFont"))(arg_graphicsFont, arg_size, arg_matrix, arg_attributes);
+        PommeAppKitDispatch.call_ptr_double_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateWithGraphicsFont.Value, Native.Library, "CTFontCreateWithGraphicsFont"), arg_graphicsFont, arg_size, arg_matrix, arg_attributes, "CTFontCreateWithGraphicsFont");
     private static class Cache_CTFontGetPlatformFont { internal static nint Value; }
     public static uint CTFontGetPlatformFont(void* arg_font, void** arg_attributes) =>
-        ((delegate* unmanaged<void*, void**, uint>) ObjCRuntime.Export(ref Cache_CTFontGetPlatformFont.Value, Native.Library, "CTFontGetPlatformFont"))(arg_font, arg_attributes);
+        PommeAppKitDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CTFontGetPlatformFont.Value, Native.Library, "CTFontGetPlatformFont"), arg_font, arg_attributes, "CTFontGetPlatformFont");
     private static class Cache_CTFontCreateWithPlatformFont { internal static nint Value; }
     public static void* CTFontCreateWithPlatformFont(uint arg_platformFont, double arg_size, CoreFoundation.CGAffineTransform* arg_matrix, void* arg_attributes) =>
-        ((delegate* unmanaged<uint, double, CoreFoundation.CGAffineTransform*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateWithPlatformFont.Value, Native.Library, "CTFontCreateWithPlatformFont"))(arg_platformFont, arg_size, arg_matrix, arg_attributes);
+        PommeAppKitDispatch.call_uint_double_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateWithPlatformFont.Value, Native.Library, "CTFontCreateWithPlatformFont"), arg_platformFont, arg_size, arg_matrix, arg_attributes, "CTFontCreateWithPlatformFont");
     private static class Cache_CTFontCreateWithQuickdrawInstance { internal static nint Value; }
     public static void* CTFontCreateWithQuickdrawInstance(byte* arg_name, short arg_identifier, byte arg_style, double arg_size) =>
-        ((delegate* unmanaged<byte*, short, byte, double, void*>) ObjCRuntime.Export(ref Cache_CTFontCreateWithQuickdrawInstance.Value, Native.Library, "CTFontCreateWithQuickdrawInstance"))(arg_name, arg_identifier, arg_style, arg_size);
+        PommeAppKitDispatch.call_ptr_short_byte_double_ptr(ObjCRuntime.Export(ref Cache_CTFontCreateWithQuickdrawInstance.Value, Native.Library, "CTFontCreateWithQuickdrawInstance"), arg_name, arg_identifier, arg_style, arg_size, "CTFontCreateWithQuickdrawInstance");
     private static class Cache_CTFontCopyAvailableTables { internal static nint Value; }
     public static void* CTFontCopyAvailableTables(void* arg_font, CoreText.CTFontTableOptions arg_options) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontTableOptions, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyAvailableTables.Value, Native.Library, "CTFontCopyAvailableTables"))(arg_font, arg_options);
+        PommeAppKitDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyAvailableTables.Value, Native.Library, "CTFontCopyAvailableTables"), arg_font, (uint)arg_options, "CTFontCopyAvailableTables");
     private static class Cache_CTFontHasTable { internal static nint Value; }
     public static bool CTFontHasTable(void* arg_font, uint arg_tag) =>
-        ((delegate* unmanaged<void*, uint, bool>) ObjCRuntime.Export(ref Cache_CTFontHasTable.Value, Native.Library, "CTFontHasTable"))(arg_font, arg_tag);
+        PommeAppKitDispatch.call_ptr_uint_bool(ObjCRuntime.Export(ref Cache_CTFontHasTable.Value, Native.Library, "CTFontHasTable"), arg_font, arg_tag, "CTFontHasTable");
     private static class Cache_CTFontCopyTable { internal static nint Value; }
     public static void* CTFontCopyTable(void* arg_font, uint arg_table, CoreText.CTFontTableOptions arg_options) =>
-        ((delegate* unmanaged<void*, uint, CoreText.CTFontTableOptions, void*>) ObjCRuntime.Export(ref Cache_CTFontCopyTable.Value, Native.Library, "CTFontCopyTable"))(arg_font, arg_table, arg_options);
+        PommeAppKitDispatch.call_ptr_uint_uint_ptr(ObjCRuntime.Export(ref Cache_CTFontCopyTable.Value, Native.Library, "CTFontCopyTable"), arg_font, arg_table, (uint)arg_options, "CTFontCopyTable");
     private static class Cache_CTFontDrawGlyphs { internal static nint Value; }
     public static void CTFontDrawGlyphs(void* arg_font, ushort* arg_glyphs, CoreFoundation.CGPoint* arg_positions, nuint arg_count, void* arg_context) =>
-        ((delegate* unmanaged<void*, ushort*, CoreFoundation.CGPoint*, nuint, void*, void>) ObjCRuntime.Export(ref Cache_CTFontDrawGlyphs.Value, Native.Library, "CTFontDrawGlyphs"))(arg_font, arg_glyphs, arg_positions, arg_count, arg_context);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_nuint_ptr_void(ObjCRuntime.Export(ref Cache_CTFontDrawGlyphs.Value, Native.Library, "CTFontDrawGlyphs"), arg_font, arg_glyphs, arg_positions, arg_count, arg_context, "CTFontDrawGlyphs");
     private static class Cache_CTFontGetLigatureCaretPositions { internal static nint Value; }
     public static long CTFontGetLigatureCaretPositions(void* arg_font, ushort arg_glyph, double* arg_positions, long arg_maxPositions) =>
-        ((delegate* unmanaged<void*, ushort, double*, long, long>) ObjCRuntime.Export(ref Cache_CTFontGetLigatureCaretPositions.Value, Native.Library, "CTFontGetLigatureCaretPositions"))(arg_font, arg_glyph, arg_positions, arg_maxPositions);
+        PommeAppKitDispatch.call_ptr_ushort_ptr_long_long(ObjCRuntime.Export(ref Cache_CTFontGetLigatureCaretPositions.Value, Native.Library, "CTFontGetLigatureCaretPositions"), arg_font, arg_glyph, arg_positions, arg_maxPositions, "CTFontGetLigatureCaretPositions");
     private static class Cache_CTFontGetTypographicBoundsForAdaptiveImageProvider { internal static nint Value; }
     public static CoreFoundation.CGRect CTFontGetTypographicBoundsForAdaptiveImageProvider(void* arg_font, CoreText.CTAdaptiveImageProvidingProtocol arg_provider) =>
-        ((delegate* unmanaged<void*, CoreText.CTAdaptiveImageProvidingProtocol, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CTFontGetTypographicBoundsForAdaptiveImageProvider.Value, Native.Library, "CTFontGetTypographicBoundsForAdaptiveImageProvider"))(arg_font, arg_provider);
+        PommeAppKitDispatch.call_ptr_nint_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CTFontGetTypographicBoundsForAdaptiveImageProvider.Value, Native.Library, "CTFontGetTypographicBoundsForAdaptiveImageProvider"), arg_font, arg_provider.Handle, "CTFontGetTypographicBoundsForAdaptiveImageProvider");
     private static class Cache_CTFontDrawImageFromAdaptiveImageProviderAtPoint { internal static nint Value; }
     public static void CTFontDrawImageFromAdaptiveImageProviderAtPoint(void* arg_font, CoreText.CTAdaptiveImageProvidingProtocol arg_provider, CoreFoundation.CGPoint arg_point, void* arg_context) =>
-        ((delegate* unmanaged<void*, CoreText.CTAdaptiveImageProvidingProtocol, CoreFoundation.CGPoint, void*, void>) ObjCRuntime.Export(ref Cache_CTFontDrawImageFromAdaptiveImageProviderAtPoint.Value, Native.Library, "CTFontDrawImageFromAdaptiveImageProviderAtPoint"))(arg_font, arg_provider, arg_point, arg_context);
+        PommeAppKitDispatch.call_ptr_nint_CoreFoundation_CGPoint_ptr_void(ObjCRuntime.Export(ref Cache_CTFontDrawImageFromAdaptiveImageProviderAtPoint.Value, Native.Library, "CTFontDrawImageFromAdaptiveImageProviderAtPoint"), arg_font, arg_provider.Handle, arg_point, arg_context, "CTFontDrawImageFromAdaptiveImageProviderAtPoint");
     private static class Cache_CTFontCollectionGetTypeID { internal static nint Value; }
     public static ulong CTFontCollectionGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTFontCollectionGetTypeID.Value, Native.Library, "CTFontCollectionGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTFontCollectionGetTypeID.Value, Native.Library, "CTFontCollectionGetTypeID"), "CTFontCollectionGetTypeID");
     private static class Cache_CTFontCollectionCreateFromAvailableFonts { internal static nint Value; }
     public static void* CTFontCollectionCreateFromAvailableFonts(void* arg_options) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCreateFromAvailableFonts.Value, Native.Library, "CTFontCollectionCreateFromAvailableFonts"))(arg_options);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCreateFromAvailableFonts.Value, Native.Library, "CTFontCollectionCreateFromAvailableFonts"), arg_options, "CTFontCollectionCreateFromAvailableFonts");
     private static class Cache_CTFontCollectionCreateWithFontDescriptors { internal static nint Value; }
     public static void* CTFontCollectionCreateWithFontDescriptors(void* arg_queryDescriptors, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCreateWithFontDescriptors.Value, Native.Library, "CTFontCollectionCreateWithFontDescriptors"))(arg_queryDescriptors, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCreateWithFontDescriptors.Value, Native.Library, "CTFontCollectionCreateWithFontDescriptors"), arg_queryDescriptors, arg_options, "CTFontCollectionCreateWithFontDescriptors");
     private static class Cache_CTFontCollectionCreateCopyWithFontDescriptors { internal static nint Value; }
     public static void* CTFontCollectionCreateCopyWithFontDescriptors(void* arg_original, void* arg_queryDescriptors, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCreateCopyWithFontDescriptors.Value, Native.Library, "CTFontCollectionCreateCopyWithFontDescriptors"))(arg_original, arg_queryDescriptors, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCreateCopyWithFontDescriptors.Value, Native.Library, "CTFontCollectionCreateCopyWithFontDescriptors"), arg_original, arg_queryDescriptors, arg_options, "CTFontCollectionCreateCopyWithFontDescriptors");
     private static class Cache_CTFontCollectionCreateMutableCopy { internal static nint Value; }
     public static void* CTFontCollectionCreateMutableCopy(void* arg_original) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMutableCopy.Value, Native.Library, "CTFontCollectionCreateMutableCopy"))(arg_original);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMutableCopy.Value, Native.Library, "CTFontCollectionCreateMutableCopy"), arg_original, "CTFontCollectionCreateMutableCopy");
     private static class Cache_CTFontCollectionCopyQueryDescriptors { internal static nint Value; }
     public static void* CTFontCollectionCopyQueryDescriptors(void* arg_collection) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCopyQueryDescriptors.Value, Native.Library, "CTFontCollectionCopyQueryDescriptors"))(arg_collection);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCopyQueryDescriptors.Value, Native.Library, "CTFontCollectionCopyQueryDescriptors"), arg_collection, "CTFontCollectionCopyQueryDescriptors");
     private static class Cache_CTFontCollectionSetQueryDescriptors { internal static nint Value; }
     public static void CTFontCollectionSetQueryDescriptors(void* arg_collection, void* arg_descriptors) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CTFontCollectionSetQueryDescriptors.Value, Native.Library, "CTFontCollectionSetQueryDescriptors"))(arg_collection, arg_descriptors);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CTFontCollectionSetQueryDescriptors.Value, Native.Library, "CTFontCollectionSetQueryDescriptors"), arg_collection, arg_descriptors, "CTFontCollectionSetQueryDescriptors");
     private static class Cache_CTFontCollectionCopyExclusionDescriptors { internal static nint Value; }
     public static void* CTFontCollectionCopyExclusionDescriptors(void* arg_collection) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCopyExclusionDescriptors.Value, Native.Library, "CTFontCollectionCopyExclusionDescriptors"))(arg_collection);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCopyExclusionDescriptors.Value, Native.Library, "CTFontCollectionCopyExclusionDescriptors"), arg_collection, "CTFontCollectionCopyExclusionDescriptors");
     private static class Cache_CTFontCollectionSetExclusionDescriptors { internal static nint Value; }
     public static void CTFontCollectionSetExclusionDescriptors(void* arg_collection, void* arg_descriptors) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CTFontCollectionSetExclusionDescriptors.Value, Native.Library, "CTFontCollectionSetExclusionDescriptors"))(arg_collection, arg_descriptors);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CTFontCollectionSetExclusionDescriptors.Value, Native.Library, "CTFontCollectionSetExclusionDescriptors"), arg_collection, arg_descriptors, "CTFontCollectionSetExclusionDescriptors");
     private static class Cache_CTFontCollectionCreateMatchingFontDescriptors { internal static nint Value; }
     public static void* CTFontCollectionCreateMatchingFontDescriptors(void* arg_collection) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMatchingFontDescriptors.Value, Native.Library, "CTFontCollectionCreateMatchingFontDescriptors"))(arg_collection);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMatchingFontDescriptors.Value, Native.Library, "CTFontCollectionCreateMatchingFontDescriptors"), arg_collection, "CTFontCollectionCreateMatchingFontDescriptors");
     private static class Cache_CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback { internal static nint Value; }
     public static void* CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(void* arg_collection, void* arg_sortCallback, void* arg_refCon) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback.Value, Native.Library, "CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback"))(arg_collection, arg_sortCallback, arg_refCon);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback.Value, Native.Library, "CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback"), arg_collection, arg_sortCallback, arg_refCon, "CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback");
     private static class Cache_CTFontCollectionCreateMatchingFontDescriptorsWithOptions { internal static nint Value; }
     public static void* CTFontCollectionCreateMatchingFontDescriptorsWithOptions(void* arg_collection, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMatchingFontDescriptorsWithOptions.Value, Native.Library, "CTFontCollectionCreateMatchingFontDescriptorsWithOptions"))(arg_collection, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMatchingFontDescriptorsWithOptions.Value, Native.Library, "CTFontCollectionCreateMatchingFontDescriptorsWithOptions"), arg_collection, arg_options, "CTFontCollectionCreateMatchingFontDescriptorsWithOptions");
     private static class Cache_CTFontCollectionCreateMatchingFontDescriptorsForFamily { internal static nint Value; }
     public static void* CTFontCollectionCreateMatchingFontDescriptorsForFamily(void* arg_collection, void* arg_familyName, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMatchingFontDescriptorsForFamily.Value, Native.Library, "CTFontCollectionCreateMatchingFontDescriptorsForFamily"))(arg_collection, arg_familyName, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCreateMatchingFontDescriptorsForFamily.Value, Native.Library, "CTFontCollectionCreateMatchingFontDescriptorsForFamily"), arg_collection, arg_familyName, arg_options, "CTFontCollectionCreateMatchingFontDescriptorsForFamily");
     private static class Cache_CTFontCollectionCopyFontAttribute { internal static nint Value; }
     public static void* CTFontCollectionCopyFontAttribute(void* arg_collection, void* arg_attributeName, CoreText.CTFontCollectionCopyOptions arg_options) =>
-        ((delegate* unmanaged<void*, void*, CoreText.CTFontCollectionCopyOptions, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCopyFontAttribute.Value, Native.Library, "CTFontCollectionCopyFontAttribute"))(arg_collection, arg_attributeName, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCopyFontAttribute.Value, Native.Library, "CTFontCollectionCopyFontAttribute"), arg_collection, arg_attributeName, (uint)arg_options, "CTFontCollectionCopyFontAttribute");
     private static class Cache_CTFontCollectionCopyFontAttributes { internal static nint Value; }
     public static void* CTFontCollectionCopyFontAttributes(void* arg_collection, void* arg_attributeNames, CoreText.CTFontCollectionCopyOptions arg_options) =>
-        ((delegate* unmanaged<void*, void*, CoreText.CTFontCollectionCopyOptions, void*>) ObjCRuntime.Export(ref Cache_CTFontCollectionCopyFontAttributes.Value, Native.Library, "CTFontCollectionCopyFontAttributes"))(arg_collection, arg_attributeNames, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CTFontCollectionCopyFontAttributes.Value, Native.Library, "CTFontCollectionCopyFontAttributes"), arg_collection, arg_attributeNames, (uint)arg_options, "CTFontCollectionCopyFontAttributes");
     private static class Cache_CTFontManagerCopyAvailablePostScriptNames { internal static nint Value; }
     public static void* CTFontManagerCopyAvailablePostScriptNames() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CTFontManagerCopyAvailablePostScriptNames.Value, Native.Library, "CTFontManagerCopyAvailablePostScriptNames"))();
+        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CTFontManagerCopyAvailablePostScriptNames.Value, Native.Library, "CTFontManagerCopyAvailablePostScriptNames"), "CTFontManagerCopyAvailablePostScriptNames");
     private static class Cache_CTFontManagerCopyAvailableFontFamilyNames { internal static nint Value; }
     public static void* CTFontManagerCopyAvailableFontFamilyNames() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CTFontManagerCopyAvailableFontFamilyNames.Value, Native.Library, "CTFontManagerCopyAvailableFontFamilyNames"))();
+        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CTFontManagerCopyAvailableFontFamilyNames.Value, Native.Library, "CTFontManagerCopyAvailableFontFamilyNames"), "CTFontManagerCopyAvailableFontFamilyNames");
     private static class Cache_CTFontManagerCopyAvailableFontURLs { internal static nint Value; }
     public static void* CTFontManagerCopyAvailableFontURLs() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CTFontManagerCopyAvailableFontURLs.Value, Native.Library, "CTFontManagerCopyAvailableFontURLs"))();
+        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CTFontManagerCopyAvailableFontURLs.Value, Native.Library, "CTFontManagerCopyAvailableFontURLs"), "CTFontManagerCopyAvailableFontURLs");
     private static class Cache_CTFontManagerCompareFontFamilyNames { internal static nint Value; }
     public static CoreFoundation.CFComparisonResult CTFontManagerCompareFontFamilyNames(void* arg_family1, void* arg_family2, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFComparisonResult>) ObjCRuntime.Export(ref Cache_CTFontManagerCompareFontFamilyNames.Value, Native.Library, "CTFontManagerCompareFontFamilyNames"))(arg_family1, arg_family2, arg_context);
+        (CoreFoundation.CFComparisonResult)PommeAppKitDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CTFontManagerCompareFontFamilyNames.Value, Native.Library, "CTFontManagerCompareFontFamilyNames"), arg_family1, arg_family2, arg_context, "CTFontManagerCompareFontFamilyNames");
     private static class Cache_CTFontManagerCreateFontDescriptorsFromURL { internal static nint Value; }
     public static void* CTFontManagerCreateFontDescriptorsFromURL(void* arg_fileURL) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontManagerCreateFontDescriptorsFromURL.Value, Native.Library, "CTFontManagerCreateFontDescriptorsFromURL"))(arg_fileURL);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontManagerCreateFontDescriptorsFromURL.Value, Native.Library, "CTFontManagerCreateFontDescriptorsFromURL"), arg_fileURL, "CTFontManagerCreateFontDescriptorsFromURL");
     private static class Cache_CTFontManagerCreateFontDescriptorFromData { internal static nint Value; }
     public static void* CTFontManagerCreateFontDescriptorFromData(void* arg_data) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontManagerCreateFontDescriptorFromData.Value, Native.Library, "CTFontManagerCreateFontDescriptorFromData"))(arg_data);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontManagerCreateFontDescriptorFromData.Value, Native.Library, "CTFontManagerCreateFontDescriptorFromData"), arg_data, "CTFontManagerCreateFontDescriptorFromData");
     private static class Cache_CTFontManagerCreateFontDescriptorsFromData { internal static nint Value; }
     public static void* CTFontManagerCreateFontDescriptorsFromData(void* arg_data) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFontManagerCreateFontDescriptorsFromData.Value, Native.Library, "CTFontManagerCreateFontDescriptorsFromData"))(arg_data);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFontManagerCreateFontDescriptorsFromData.Value, Native.Library, "CTFontManagerCreateFontDescriptorsFromData"), arg_data, "CTFontManagerCreateFontDescriptorsFromData");
     private static class Cache_CTFontManagerRegisterFontsForURL { internal static nint Value; }
     public static bool CTFontManagerRegisterFontsForURL(void* arg_fontURL, CoreText.CTFontManagerScope arg_scope, void** arg_error) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, void**, bool>) ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontsForURL.Value, Native.Library, "CTFontManagerRegisterFontsForURL"))(arg_fontURL, arg_scope, arg_error);
+        PommeAppKitDispatch.call_ptr_uint_ptr_bool(ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontsForURL.Value, Native.Library, "CTFontManagerRegisterFontsForURL"), arg_fontURL, (uint)arg_scope, arg_error, "CTFontManagerRegisterFontsForURL");
     private static class Cache_CTFontManagerUnregisterFontsForURL { internal static nint Value; }
     public static bool CTFontManagerUnregisterFontsForURL(void* arg_fontURL, CoreText.CTFontManagerScope arg_scope, void** arg_error) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, void**, bool>) ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontsForURL.Value, Native.Library, "CTFontManagerUnregisterFontsForURL"))(arg_fontURL, arg_scope, arg_error);
+        PommeAppKitDispatch.call_ptr_uint_ptr_bool(ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontsForURL.Value, Native.Library, "CTFontManagerUnregisterFontsForURL"), arg_fontURL, (uint)arg_scope, arg_error, "CTFontManagerUnregisterFontsForURL");
     private static class Cache_CTFontManagerRegisterGraphicsFont { internal static nint Value; }
     public static bool CTFontManagerRegisterGraphicsFont(void* arg_font, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, bool>) ObjCRuntime.Export(ref Cache_CTFontManagerRegisterGraphicsFont.Value, Native.Library, "CTFontManagerRegisterGraphicsFont"))(arg_font, arg_error);
+        PommeAppKitDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CTFontManagerRegisterGraphicsFont.Value, Native.Library, "CTFontManagerRegisterGraphicsFont"), arg_font, arg_error, "CTFontManagerRegisterGraphicsFont");
     private static class Cache_CTFontManagerUnregisterGraphicsFont { internal static nint Value; }
     public static bool CTFontManagerUnregisterGraphicsFont(void* arg_font, void** arg_error) =>
-        ((delegate* unmanaged<void*, void**, bool>) ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterGraphicsFont.Value, Native.Library, "CTFontManagerUnregisterGraphicsFont"))(arg_font, arg_error);
+        PommeAppKitDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterGraphicsFont.Value, Native.Library, "CTFontManagerUnregisterGraphicsFont"), arg_font, arg_error, "CTFontManagerUnregisterGraphicsFont");
     private static class Cache_CTFontManagerRegisterFontsForURLs { internal static nint Value; }
     public static bool CTFontManagerRegisterFontsForURLs(void* arg_fontURLs, CoreText.CTFontManagerScope arg_scope, void** arg_errors) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, void**, bool>) ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontsForURLs.Value, Native.Library, "CTFontManagerRegisterFontsForURLs"))(arg_fontURLs, arg_scope, arg_errors);
+        PommeAppKitDispatch.call_ptr_uint_ptr_bool(ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontsForURLs.Value, Native.Library, "CTFontManagerRegisterFontsForURLs"), arg_fontURLs, (uint)arg_scope, arg_errors, "CTFontManagerRegisterFontsForURLs");
     private static class Cache_CTFontManagerUnregisterFontsForURLs { internal static nint Value; }
     public static bool CTFontManagerUnregisterFontsForURLs(void* arg_fontURLs, CoreText.CTFontManagerScope arg_scope, void** arg_errors) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, void**, bool>) ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontsForURLs.Value, Native.Library, "CTFontManagerUnregisterFontsForURLs"))(arg_fontURLs, arg_scope, arg_errors);
+        PommeAppKitDispatch.call_ptr_uint_ptr_bool(ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontsForURLs.Value, Native.Library, "CTFontManagerUnregisterFontsForURLs"), arg_fontURLs, (uint)arg_scope, arg_errors, "CTFontManagerUnregisterFontsForURLs");
     private static class Cache_CTFontManagerRegisterFontURLs { internal static nint Value; }
     public static void CTFontManagerRegisterFontURLs(void* arg_fontURLs, CoreText.CTFontManagerScope arg_scope, bool arg_enabled, nint arg_registrationHandler) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, bool, nint, void>) ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontURLs.Value, Native.Library, "CTFontManagerRegisterFontURLs"))(arg_fontURLs, arg_scope, arg_enabled, arg_registrationHandler);
+        PommeAppKitDispatch.call_ptr_uint_bool_nint_void(ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontURLs.Value, Native.Library, "CTFontManagerRegisterFontURLs"), arg_fontURLs, (uint)arg_scope, arg_enabled, arg_registrationHandler, "CTFontManagerRegisterFontURLs");
     private static class Cache_CTFontManagerUnregisterFontURLs { internal static nint Value; }
     public static void CTFontManagerUnregisterFontURLs(void* arg_fontURLs, CoreText.CTFontManagerScope arg_scope, nint arg_registrationHandler) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, nint, void>) ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontURLs.Value, Native.Library, "CTFontManagerUnregisterFontURLs"))(arg_fontURLs, arg_scope, arg_registrationHandler);
+        PommeAppKitDispatch.call_ptr_uint_nint_void(ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontURLs.Value, Native.Library, "CTFontManagerUnregisterFontURLs"), arg_fontURLs, (uint)arg_scope, arg_registrationHandler, "CTFontManagerUnregisterFontURLs");
     private static class Cache_CTFontManagerRegisterFontDescriptors { internal static nint Value; }
     public static void CTFontManagerRegisterFontDescriptors(void* arg_fontDescriptors, CoreText.CTFontManagerScope arg_scope, bool arg_enabled, nint arg_registrationHandler) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, bool, nint, void>) ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontDescriptors.Value, Native.Library, "CTFontManagerRegisterFontDescriptors"))(arg_fontDescriptors, arg_scope, arg_enabled, arg_registrationHandler);
+        PommeAppKitDispatch.call_ptr_uint_bool_nint_void(ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontDescriptors.Value, Native.Library, "CTFontManagerRegisterFontDescriptors"), arg_fontDescriptors, (uint)arg_scope, arg_enabled, arg_registrationHandler, "CTFontManagerRegisterFontDescriptors");
     private static class Cache_CTFontManagerUnregisterFontDescriptors { internal static nint Value; }
     public static void CTFontManagerUnregisterFontDescriptors(void* arg_fontDescriptors, CoreText.CTFontManagerScope arg_scope, nint arg_registrationHandler) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, nint, void>) ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontDescriptors.Value, Native.Library, "CTFontManagerUnregisterFontDescriptors"))(arg_fontDescriptors, arg_scope, arg_registrationHandler);
+        PommeAppKitDispatch.call_ptr_uint_nint_void(ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontDescriptors.Value, Native.Library, "CTFontManagerUnregisterFontDescriptors"), arg_fontDescriptors, (uint)arg_scope, arg_registrationHandler, "CTFontManagerUnregisterFontDescriptors");
     private static class Cache_CTFontManagerEnableFontDescriptors { internal static nint Value; }
     public static void CTFontManagerEnableFontDescriptors(void* arg_descriptors, bool arg_enable) =>
-        ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CTFontManagerEnableFontDescriptors.Value, Native.Library, "CTFontManagerEnableFontDescriptors"))(arg_descriptors, arg_enable);
+        PommeAppKitDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_CTFontManagerEnableFontDescriptors.Value, Native.Library, "CTFontManagerEnableFontDescriptors"), arg_descriptors, arg_enable, "CTFontManagerEnableFontDescriptors");
     private static class Cache_CTFontManagerGetScopeForURL { internal static nint Value; }
     public static CoreText.CTFontManagerScope CTFontManagerGetScopeForURL(void* arg_fontURL) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerScope>) ObjCRuntime.Export(ref Cache_CTFontManagerGetScopeForURL.Value, Native.Library, "CTFontManagerGetScopeForURL"))(arg_fontURL);
+        (CoreText.CTFontManagerScope)PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CTFontManagerGetScopeForURL.Value, Native.Library, "CTFontManagerGetScopeForURL"), arg_fontURL, "CTFontManagerGetScopeForURL");
     private static class Cache_CTFontManagerIsSupportedFont { internal static nint Value; }
     public static bool CTFontManagerIsSupportedFont(void* arg_fontURL) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CTFontManagerIsSupportedFont.Value, Native.Library, "CTFontManagerIsSupportedFont"))(arg_fontURL);
+        PommeAppKitDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_CTFontManagerIsSupportedFont.Value, Native.Library, "CTFontManagerIsSupportedFont"), arg_fontURL, "CTFontManagerIsSupportedFont");
     private static class Cache_CTFontManagerCreateFontRequestRunLoopSource { internal static nint Value; }
     public static void* CTFontManagerCreateFontRequestRunLoopSource(long arg_sourceOrder, nint arg_createMatchesCallback) =>
-        ((delegate* unmanaged<long, nint, void*>) ObjCRuntime.Export(ref Cache_CTFontManagerCreateFontRequestRunLoopSource.Value, Native.Library, "CTFontManagerCreateFontRequestRunLoopSource"))(arg_sourceOrder, arg_createMatchesCallback);
+        PommeAppKitDispatch.call_long_nint_ptr(ObjCRuntime.Export(ref Cache_CTFontManagerCreateFontRequestRunLoopSource.Value, Native.Library, "CTFontManagerCreateFontRequestRunLoopSource"), arg_sourceOrder, arg_createMatchesCallback, "CTFontManagerCreateFontRequestRunLoopSource");
     private static class Cache_CTFontManagerSetAutoActivationSetting { internal static nint Value; }
     public static void CTFontManagerSetAutoActivationSetting(void* arg_bundleIdentifier, CoreText.CTFontManagerAutoActivationSetting arg_setting) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerAutoActivationSetting, void>) ObjCRuntime.Export(ref Cache_CTFontManagerSetAutoActivationSetting.Value, Native.Library, "CTFontManagerSetAutoActivationSetting"))(arg_bundleIdentifier, arg_setting);
+        PommeAppKitDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_CTFontManagerSetAutoActivationSetting.Value, Native.Library, "CTFontManagerSetAutoActivationSetting"), arg_bundleIdentifier, (uint)arg_setting, "CTFontManagerSetAutoActivationSetting");
     private static class Cache_CTFontManagerGetAutoActivationSetting { internal static nint Value; }
     public static CoreText.CTFontManagerAutoActivationSetting CTFontManagerGetAutoActivationSetting(void* arg_bundleIdentifier) =>
-        ((delegate* unmanaged<void*, CoreText.CTFontManagerAutoActivationSetting>) ObjCRuntime.Export(ref Cache_CTFontManagerGetAutoActivationSetting.Value, Native.Library, "CTFontManagerGetAutoActivationSetting"))(arg_bundleIdentifier);
+        (CoreText.CTFontManagerAutoActivationSetting)PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CTFontManagerGetAutoActivationSetting.Value, Native.Library, "CTFontManagerGetAutoActivationSetting"), arg_bundleIdentifier, "CTFontManagerGetAutoActivationSetting");
     private static class Cache_CTFrameGetTypeID { internal static nint Value; }
     public static ulong CTFrameGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTFrameGetTypeID.Value, Native.Library, "CTFrameGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTFrameGetTypeID.Value, Native.Library, "CTFrameGetTypeID"), "CTFrameGetTypeID");
     private static class Cache_CTFrameGetStringRange { internal static nint Value; }
     public static CoreFoundation.CFRange CTFrameGetStringRange(void* arg_frame) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CTFrameGetStringRange.Value, Native.Library, "CTFrameGetStringRange"))(arg_frame);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CTFrameGetStringRange.Value, Native.Library, "CTFrameGetStringRange"), arg_frame, "CTFrameGetStringRange");
     private static class Cache_CTFrameGetVisibleStringRange { internal static nint Value; }
     public static CoreFoundation.CFRange CTFrameGetVisibleStringRange(void* arg_frame) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CTFrameGetVisibleStringRange.Value, Native.Library, "CTFrameGetVisibleStringRange"))(arg_frame);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CTFrameGetVisibleStringRange.Value, Native.Library, "CTFrameGetVisibleStringRange"), arg_frame, "CTFrameGetVisibleStringRange");
     private static class Cache_CTFrameGetPath { internal static nint Value; }
     public static void* CTFrameGetPath(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFrameGetPath.Value, Native.Library, "CTFrameGetPath"))(arg_frame);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFrameGetPath.Value, Native.Library, "CTFrameGetPath"), arg_frame, "CTFrameGetPath");
     private static class Cache_CTFrameGetFrameAttributes { internal static nint Value; }
     public static void* CTFrameGetFrameAttributes(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFrameGetFrameAttributes.Value, Native.Library, "CTFrameGetFrameAttributes"))(arg_frame);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFrameGetFrameAttributes.Value, Native.Library, "CTFrameGetFrameAttributes"), arg_frame, "CTFrameGetFrameAttributes");
     private static class Cache_CTFrameGetLines { internal static nint Value; }
     public static void* CTFrameGetLines(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFrameGetLines.Value, Native.Library, "CTFrameGetLines"))(arg_frame);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFrameGetLines.Value, Native.Library, "CTFrameGetLines"), arg_frame, "CTFrameGetLines");
     private static class Cache_CTFrameGetLineOrigins { internal static nint Value; }
     public static void CTFrameGetLineOrigins(void* arg_frame, CoreFoundation.CFRange arg_range, CoreFoundation.CGPoint* arg_origins) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, CoreFoundation.CGPoint*, void>) ObjCRuntime.Export(ref Cache_CTFrameGetLineOrigins.Value, Native.Library, "CTFrameGetLineOrigins"))(arg_frame, arg_range, arg_origins);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CTFrameGetLineOrigins.Value, Native.Library, "CTFrameGetLineOrigins"), arg_frame, arg_range, arg_origins, "CTFrameGetLineOrigins");
     private static class Cache_CTFrameDraw { internal static nint Value; }
     public static void CTFrameDraw(void* arg_frame, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CTFrameDraw.Value, Native.Library, "CTFrameDraw"))(arg_frame, arg_context);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CTFrameDraw.Value, Native.Library, "CTFrameDraw"), arg_frame, arg_context, "CTFrameDraw");
     private static class Cache_CTLineGetTypeID { internal static nint Value; }
     public static ulong CTLineGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTLineGetTypeID.Value, Native.Library, "CTLineGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTLineGetTypeID.Value, Native.Library, "CTLineGetTypeID"), "CTLineGetTypeID");
     private static class Cache_CTLineCreateWithAttributedString { internal static nint Value; }
     public static void* CTLineCreateWithAttributedString(void* arg_attrString) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTLineCreateWithAttributedString.Value, Native.Library, "CTLineCreateWithAttributedString"))(arg_attrString);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTLineCreateWithAttributedString.Value, Native.Library, "CTLineCreateWithAttributedString"), arg_attrString, "CTLineCreateWithAttributedString");
     private static class Cache_CTLineCreateTruncatedLine { internal static nint Value; }
     public static void* CTLineCreateTruncatedLine(void* arg_line, double arg_width, CoreText.CTLineTruncationType arg_truncationType, void* arg_truncationToken) =>
-        ((delegate* unmanaged<void*, double, CoreText.CTLineTruncationType, void*, void*>) ObjCRuntime.Export(ref Cache_CTLineCreateTruncatedLine.Value, Native.Library, "CTLineCreateTruncatedLine"))(arg_line, arg_width, arg_truncationType, arg_truncationToken);
+        PommeAppKitDispatch.call_ptr_double_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_CTLineCreateTruncatedLine.Value, Native.Library, "CTLineCreateTruncatedLine"), arg_line, arg_width, (uint)arg_truncationType, arg_truncationToken, "CTLineCreateTruncatedLine");
     private static class Cache_CTLineCreateJustifiedLine { internal static nint Value; }
     public static void* CTLineCreateJustifiedLine(void* arg_line, double arg_justificationFactor, double arg_justificationWidth) =>
-        ((delegate* unmanaged<void*, double, double, void*>) ObjCRuntime.Export(ref Cache_CTLineCreateJustifiedLine.Value, Native.Library, "CTLineCreateJustifiedLine"))(arg_line, arg_justificationFactor, arg_justificationWidth);
+        PommeAppKitDispatch.call_ptr_double_double_ptr(ObjCRuntime.Export(ref Cache_CTLineCreateJustifiedLine.Value, Native.Library, "CTLineCreateJustifiedLine"), arg_line, arg_justificationFactor, arg_justificationWidth, "CTLineCreateJustifiedLine");
     private static class Cache_CTLineGetGlyphCount { internal static nint Value; }
     public static long CTLineGetGlyphCount(void* arg_line) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CTLineGetGlyphCount.Value, Native.Library, "CTLineGetGlyphCount"))(arg_line);
+        PommeAppKitDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CTLineGetGlyphCount.Value, Native.Library, "CTLineGetGlyphCount"), arg_line, "CTLineGetGlyphCount");
     private static class Cache_CTLineGetGlyphRuns { internal static nint Value; }
     public static void* CTLineGetGlyphRuns(void* arg_line) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTLineGetGlyphRuns.Value, Native.Library, "CTLineGetGlyphRuns"))(arg_line);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTLineGetGlyphRuns.Value, Native.Library, "CTLineGetGlyphRuns"), arg_line, "CTLineGetGlyphRuns");
     private static class Cache_CTLineGetStringRange { internal static nint Value; }
     public static CoreFoundation.CFRange CTLineGetStringRange(void* arg_line) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CTLineGetStringRange.Value, Native.Library, "CTLineGetStringRange"))(arg_line);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CTLineGetStringRange.Value, Native.Library, "CTLineGetStringRange"), arg_line, "CTLineGetStringRange");
     private static class Cache_CTLineGetPenOffsetForFlush { internal static nint Value; }
     public static double CTLineGetPenOffsetForFlush(void* arg_line, double arg_flushFactor, double arg_flushWidth) =>
-        ((delegate* unmanaged<void*, double, double, double>) ObjCRuntime.Export(ref Cache_CTLineGetPenOffsetForFlush.Value, Native.Library, "CTLineGetPenOffsetForFlush"))(arg_line, arg_flushFactor, arg_flushWidth);
+        PommeAppKitDispatch.call_ptr_double_double_double(ObjCRuntime.Export(ref Cache_CTLineGetPenOffsetForFlush.Value, Native.Library, "CTLineGetPenOffsetForFlush"), arg_line, arg_flushFactor, arg_flushWidth, "CTLineGetPenOffsetForFlush");
     private static class Cache_CTLineDraw { internal static nint Value; }
     public static void CTLineDraw(void* arg_line, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CTLineDraw.Value, Native.Library, "CTLineDraw"))(arg_line, arg_context);
+        PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CTLineDraw.Value, Native.Library, "CTLineDraw"), arg_line, arg_context, "CTLineDraw");
     private static class Cache_CTLineGetTypographicBounds { internal static nint Value; }
     public static double CTLineGetTypographicBounds(void* arg_line, double* arg_ascent, double* arg_descent, double* arg_leading) =>
-        ((delegate* unmanaged<void*, double*, double*, double*, double>) ObjCRuntime.Export(ref Cache_CTLineGetTypographicBounds.Value, Native.Library, "CTLineGetTypographicBounds"))(arg_line, arg_ascent, arg_descent, arg_leading);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_double(ObjCRuntime.Export(ref Cache_CTLineGetTypographicBounds.Value, Native.Library, "CTLineGetTypographicBounds"), arg_line, arg_ascent, arg_descent, arg_leading, "CTLineGetTypographicBounds");
     private static class Cache_CTLineGetBoundsWithOptions { internal static nint Value; }
     public static CoreFoundation.CGRect CTLineGetBoundsWithOptions(void* arg_line, CoreText.CTLineBoundsOptions arg_options) =>
-        ((delegate* unmanaged<void*, CoreText.CTLineBoundsOptions, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CTLineGetBoundsWithOptions.Value, Native.Library, "CTLineGetBoundsWithOptions"))(arg_line, arg_options);
+        PommeAppKitDispatch.call_ptr_ulong_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CTLineGetBoundsWithOptions.Value, Native.Library, "CTLineGetBoundsWithOptions"), arg_line, (ulong)arg_options, "CTLineGetBoundsWithOptions");
     private static class Cache_CTLineGetTrailingWhitespaceWidth { internal static nint Value; }
     public static double CTLineGetTrailingWhitespaceWidth(void* arg_line) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTLineGetTrailingWhitespaceWidth.Value, Native.Library, "CTLineGetTrailingWhitespaceWidth"))(arg_line);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTLineGetTrailingWhitespaceWidth.Value, Native.Library, "CTLineGetTrailingWhitespaceWidth"), arg_line, "CTLineGetTrailingWhitespaceWidth");
     private static class Cache_CTLineGetImageBounds { internal static nint Value; }
     public static CoreFoundation.CGRect CTLineGetImageBounds(void* arg_line, void* arg_context) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CTLineGetImageBounds.Value, Native.Library, "CTLineGetImageBounds"))(arg_line, arg_context);
+        PommeAppKitDispatch.call_ptr_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CTLineGetImageBounds.Value, Native.Library, "CTLineGetImageBounds"), arg_line, arg_context, "CTLineGetImageBounds");
     private static class Cache_CTLineGetStringIndexForPosition { internal static nint Value; }
     public static long CTLineGetStringIndexForPosition(void* arg_line, CoreFoundation.CGPoint arg_position) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint, long>) ObjCRuntime.Export(ref Cache_CTLineGetStringIndexForPosition.Value, Native.Library, "CTLineGetStringIndexForPosition"))(arg_line, arg_position);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CGPoint_long(ObjCRuntime.Export(ref Cache_CTLineGetStringIndexForPosition.Value, Native.Library, "CTLineGetStringIndexForPosition"), arg_line, arg_position, "CTLineGetStringIndexForPosition");
     private static class Cache_CTLineGetOffsetForStringIndex { internal static nint Value; }
     public static double CTLineGetOffsetForStringIndex(void* arg_line, long arg_charIndex, double* arg_secondaryOffset) =>
-        ((delegate* unmanaged<void*, long, double*, double>) ObjCRuntime.Export(ref Cache_CTLineGetOffsetForStringIndex.Value, Native.Library, "CTLineGetOffsetForStringIndex"))(arg_line, arg_charIndex, arg_secondaryOffset);
+        PommeAppKitDispatch.call_ptr_long_ptr_double(ObjCRuntime.Export(ref Cache_CTLineGetOffsetForStringIndex.Value, Native.Library, "CTLineGetOffsetForStringIndex"), arg_line, arg_charIndex, arg_secondaryOffset, "CTLineGetOffsetForStringIndex");
     private static class Cache_CTLineEnumerateCaretOffsets { internal static nint Value; }
     public static void CTLineEnumerateCaretOffsets(void* arg_line, nint arg_block) =>
-        ((delegate* unmanaged<void*, nint, void>) ObjCRuntime.Export(ref Cache_CTLineEnumerateCaretOffsets.Value, Native.Library, "CTLineEnumerateCaretOffsets"))(arg_line, arg_block);
+        PommeAppKitDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_CTLineEnumerateCaretOffsets.Value, Native.Library, "CTLineEnumerateCaretOffsets"), arg_line, arg_block, "CTLineEnumerateCaretOffsets");
     private static class Cache_CTTypesetterGetTypeID { internal static nint Value; }
     public static ulong CTTypesetterGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTTypesetterGetTypeID.Value, Native.Library, "CTTypesetterGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTTypesetterGetTypeID.Value, Native.Library, "CTTypesetterGetTypeID"), "CTTypesetterGetTypeID");
     private static class Cache_CTTypesetterCreateWithAttributedString { internal static nint Value; }
     public static void* CTTypesetterCreateWithAttributedString(void* arg_string) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTTypesetterCreateWithAttributedString.Value, Native.Library, "CTTypesetterCreateWithAttributedString"))(arg_string);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTTypesetterCreateWithAttributedString.Value, Native.Library, "CTTypesetterCreateWithAttributedString"), arg_string, "CTTypesetterCreateWithAttributedString");
     private static class Cache_CTTypesetterCreateWithAttributedStringAndOptions { internal static nint Value; }
     public static void* CTTypesetterCreateWithAttributedStringAndOptions(void* arg_string, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTTypesetterCreateWithAttributedStringAndOptions.Value, Native.Library, "CTTypesetterCreateWithAttributedStringAndOptions"))(arg_string, arg_options);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTTypesetterCreateWithAttributedStringAndOptions.Value, Native.Library, "CTTypesetterCreateWithAttributedStringAndOptions"), arg_string, arg_options, "CTTypesetterCreateWithAttributedStringAndOptions");
     private static class Cache_CTTypesetterCreateLineWithOffset { internal static nint Value; }
     public static void* CTTypesetterCreateLineWithOffset(void* arg_typesetter, CoreFoundation.CFRange arg_stringRange, double arg_offset) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, double, void*>) ObjCRuntime.Export(ref Cache_CTTypesetterCreateLineWithOffset.Value, Native.Library, "CTTypesetterCreateLineWithOffset"))(arg_typesetter, arg_stringRange, arg_offset);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_double_ptr(ObjCRuntime.Export(ref Cache_CTTypesetterCreateLineWithOffset.Value, Native.Library, "CTTypesetterCreateLineWithOffset"), arg_typesetter, arg_stringRange, arg_offset, "CTTypesetterCreateLineWithOffset");
     private static class Cache_CTTypesetterCreateLine { internal static nint Value; }
     public static void* CTTypesetterCreateLine(void* arg_typesetter, CoreFoundation.CFRange arg_stringRange) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*>) ObjCRuntime.Export(ref Cache_CTTypesetterCreateLine.Value, Native.Library, "CTTypesetterCreateLine"))(arg_typesetter, arg_stringRange);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr(ObjCRuntime.Export(ref Cache_CTTypesetterCreateLine.Value, Native.Library, "CTTypesetterCreateLine"), arg_typesetter, arg_stringRange, "CTTypesetterCreateLine");
     private static class Cache_CTTypesetterSuggestLineBreakWithOffset { internal static nint Value; }
     public static long CTTypesetterSuggestLineBreakWithOffset(void* arg_typesetter, long arg_startIndex, double arg_width, double arg_offset) =>
-        ((delegate* unmanaged<void*, long, double, double, long>) ObjCRuntime.Export(ref Cache_CTTypesetterSuggestLineBreakWithOffset.Value, Native.Library, "CTTypesetterSuggestLineBreakWithOffset"))(arg_typesetter, arg_startIndex, arg_width, arg_offset);
+        PommeAppKitDispatch.call_ptr_long_double_double_long(ObjCRuntime.Export(ref Cache_CTTypesetterSuggestLineBreakWithOffset.Value, Native.Library, "CTTypesetterSuggestLineBreakWithOffset"), arg_typesetter, arg_startIndex, arg_width, arg_offset, "CTTypesetterSuggestLineBreakWithOffset");
     private static class Cache_CTTypesetterSuggestLineBreak { internal static nint Value; }
     public static long CTTypesetterSuggestLineBreak(void* arg_typesetter, long arg_startIndex, double arg_width) =>
-        ((delegate* unmanaged<void*, long, double, long>) ObjCRuntime.Export(ref Cache_CTTypesetterSuggestLineBreak.Value, Native.Library, "CTTypesetterSuggestLineBreak"))(arg_typesetter, arg_startIndex, arg_width);
+        PommeAppKitDispatch.call_ptr_long_double_long(ObjCRuntime.Export(ref Cache_CTTypesetterSuggestLineBreak.Value, Native.Library, "CTTypesetterSuggestLineBreak"), arg_typesetter, arg_startIndex, arg_width, "CTTypesetterSuggestLineBreak");
     private static class Cache_CTTypesetterSuggestClusterBreakWithOffset { internal static nint Value; }
     public static long CTTypesetterSuggestClusterBreakWithOffset(void* arg_typesetter, long arg_startIndex, double arg_width, double arg_offset) =>
-        ((delegate* unmanaged<void*, long, double, double, long>) ObjCRuntime.Export(ref Cache_CTTypesetterSuggestClusterBreakWithOffset.Value, Native.Library, "CTTypesetterSuggestClusterBreakWithOffset"))(arg_typesetter, arg_startIndex, arg_width, arg_offset);
+        PommeAppKitDispatch.call_ptr_long_double_double_long(ObjCRuntime.Export(ref Cache_CTTypesetterSuggestClusterBreakWithOffset.Value, Native.Library, "CTTypesetterSuggestClusterBreakWithOffset"), arg_typesetter, arg_startIndex, arg_width, arg_offset, "CTTypesetterSuggestClusterBreakWithOffset");
     private static class Cache_CTTypesetterSuggestClusterBreak { internal static nint Value; }
     public static long CTTypesetterSuggestClusterBreak(void* arg_typesetter, long arg_startIndex, double arg_width) =>
-        ((delegate* unmanaged<void*, long, double, long>) ObjCRuntime.Export(ref Cache_CTTypesetterSuggestClusterBreak.Value, Native.Library, "CTTypesetterSuggestClusterBreak"))(arg_typesetter, arg_startIndex, arg_width);
+        PommeAppKitDispatch.call_ptr_long_double_long(ObjCRuntime.Export(ref Cache_CTTypesetterSuggestClusterBreak.Value, Native.Library, "CTTypesetterSuggestClusterBreak"), arg_typesetter, arg_startIndex, arg_width, "CTTypesetterSuggestClusterBreak");
     private static class Cache_CTFramesetterGetTypeID { internal static nint Value; }
     public static ulong CTFramesetterGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTFramesetterGetTypeID.Value, Native.Library, "CTFramesetterGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTFramesetterGetTypeID.Value, Native.Library, "CTFramesetterGetTypeID"), "CTFramesetterGetTypeID");
     private static class Cache_CTFramesetterCreateWithTypesetter { internal static nint Value; }
     public static void* CTFramesetterCreateWithTypesetter(void* arg_typesetter) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFramesetterCreateWithTypesetter.Value, Native.Library, "CTFramesetterCreateWithTypesetter"))(arg_typesetter);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFramesetterCreateWithTypesetter.Value, Native.Library, "CTFramesetterCreateWithTypesetter"), arg_typesetter, "CTFramesetterCreateWithTypesetter");
     private static class Cache_CTFramesetterCreateWithAttributedString { internal static nint Value; }
     public static void* CTFramesetterCreateWithAttributedString(void* arg_attrString) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFramesetterCreateWithAttributedString.Value, Native.Library, "CTFramesetterCreateWithAttributedString"))(arg_attrString);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFramesetterCreateWithAttributedString.Value, Native.Library, "CTFramesetterCreateWithAttributedString"), arg_attrString, "CTFramesetterCreateWithAttributedString");
     private static class Cache_CTFramesetterCreateFrame { internal static nint Value; }
     public static void* CTFramesetterCreateFrame(void* arg_framesetter, CoreFoundation.CFRange arg_stringRange, void* arg_path, void* arg_frameAttributes) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTFramesetterCreateFrame.Value, Native.Library, "CTFramesetterCreateFrame"))(arg_framesetter, arg_stringRange, arg_path, arg_frameAttributes);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFramesetterCreateFrame.Value, Native.Library, "CTFramesetterCreateFrame"), arg_framesetter, arg_stringRange, arg_path, arg_frameAttributes, "CTFramesetterCreateFrame");
     private static class Cache_CTFramesetterGetTypesetter { internal static nint Value; }
     public static void* CTFramesetterGetTypesetter(void* arg_framesetter) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTFramesetterGetTypesetter.Value, Native.Library, "CTFramesetterGetTypesetter"))(arg_framesetter);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTFramesetterGetTypesetter.Value, Native.Library, "CTFramesetterGetTypesetter"), arg_framesetter, "CTFramesetterGetTypesetter");
     private static class Cache_CTFramesetterSuggestFrameSizeWithConstraints { internal static nint Value; }
     public static CoreFoundation.CGSize CTFramesetterSuggestFrameSizeWithConstraints(void* arg_framesetter, CoreFoundation.CFRange arg_stringRange, void* arg_frameAttributes, CoreFoundation.CGSize arg_constraints, CoreFoundation.CFRange* arg_fitRange) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, void*, CoreFoundation.CGSize, CoreFoundation.CFRange*, CoreFoundation.CGSize>) ObjCRuntime.Export(ref Cache_CTFramesetterSuggestFrameSizeWithConstraints.Value, Native.Library, "CTFramesetterSuggestFrameSizeWithConstraints"))(arg_framesetter, arg_stringRange, arg_frameAttributes, arg_constraints, arg_fitRange);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_CoreFoundation_CGSize_ptr_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CTFramesetterSuggestFrameSizeWithConstraints.Value, Native.Library, "CTFramesetterSuggestFrameSizeWithConstraints"), arg_framesetter, arg_stringRange, arg_frameAttributes, arg_constraints, arg_fitRange, "CTFramesetterSuggestFrameSizeWithConstraints");
     private static class Cache_CTGlyphInfoGetTypeID { internal static nint Value; }
     public static ulong CTGlyphInfoGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTGlyphInfoGetTypeID.Value, Native.Library, "CTGlyphInfoGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTGlyphInfoGetTypeID.Value, Native.Library, "CTGlyphInfoGetTypeID"), "CTGlyphInfoGetTypeID");
     private static class Cache_CTGlyphInfoCreateWithGlyphName { internal static nint Value; }
     public static void* CTGlyphInfoCreateWithGlyphName(void* arg_glyphName, void* arg_font, void* arg_baseString) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTGlyphInfoCreateWithGlyphName.Value, Native.Library, "CTGlyphInfoCreateWithGlyphName"))(arg_glyphName, arg_font, arg_baseString);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTGlyphInfoCreateWithGlyphName.Value, Native.Library, "CTGlyphInfoCreateWithGlyphName"), arg_glyphName, arg_font, arg_baseString, "CTGlyphInfoCreateWithGlyphName");
     private static class Cache_CTGlyphInfoCreateWithGlyph { internal static nint Value; }
     public static void* CTGlyphInfoCreateWithGlyph(ushort arg_glyph, void* arg_font, void* arg_baseString) =>
-        ((delegate* unmanaged<ushort, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTGlyphInfoCreateWithGlyph.Value, Native.Library, "CTGlyphInfoCreateWithGlyph"))(arg_glyph, arg_font, arg_baseString);
+        PommeAppKitDispatch.call_ushort_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTGlyphInfoCreateWithGlyph.Value, Native.Library, "CTGlyphInfoCreateWithGlyph"), arg_glyph, arg_font, arg_baseString, "CTGlyphInfoCreateWithGlyph");
     private static class Cache_CTGlyphInfoCreateWithCharacterIdentifier { internal static nint Value; }
     public static void* CTGlyphInfoCreateWithCharacterIdentifier(ushort arg_cid, CoreText.CTCharacterCollection arg_collection, void* arg_baseString) =>
-        ((delegate* unmanaged<ushort, CoreText.CTCharacterCollection, void*, void*>) ObjCRuntime.Export(ref Cache_CTGlyphInfoCreateWithCharacterIdentifier.Value, Native.Library, "CTGlyphInfoCreateWithCharacterIdentifier"))(arg_cid, arg_collection, arg_baseString);
+        PommeAppKitDispatch.call_ushort_ushort_ptr_ptr(ObjCRuntime.Export(ref Cache_CTGlyphInfoCreateWithCharacterIdentifier.Value, Native.Library, "CTGlyphInfoCreateWithCharacterIdentifier"), arg_cid, (ushort)arg_collection, arg_baseString, "CTGlyphInfoCreateWithCharacterIdentifier");
     private static class Cache_CTGlyphInfoGetGlyphName { internal static nint Value; }
     public static void* CTGlyphInfoGetGlyphName(void* arg_glyphInfo) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTGlyphInfoGetGlyphName.Value, Native.Library, "CTGlyphInfoGetGlyphName"))(arg_glyphInfo);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTGlyphInfoGetGlyphName.Value, Native.Library, "CTGlyphInfoGetGlyphName"), arg_glyphInfo, "CTGlyphInfoGetGlyphName");
     private static class Cache_CTGlyphInfoGetGlyph { internal static nint Value; }
     public static ushort CTGlyphInfoGetGlyph(void* arg_glyphInfo) =>
-        ((delegate* unmanaged<void*, ushort>) ObjCRuntime.Export(ref Cache_CTGlyphInfoGetGlyph.Value, Native.Library, "CTGlyphInfoGetGlyph"))(arg_glyphInfo);
+        PommeAppKitDispatch.call_ptr_ushort(ObjCRuntime.Export(ref Cache_CTGlyphInfoGetGlyph.Value, Native.Library, "CTGlyphInfoGetGlyph"), arg_glyphInfo, "CTGlyphInfoGetGlyph");
     private static class Cache_CTGlyphInfoGetCharacterIdentifier { internal static nint Value; }
     public static ushort CTGlyphInfoGetCharacterIdentifier(void* arg_glyphInfo) =>
-        ((delegate* unmanaged<void*, ushort>) ObjCRuntime.Export(ref Cache_CTGlyphInfoGetCharacterIdentifier.Value, Native.Library, "CTGlyphInfoGetCharacterIdentifier"))(arg_glyphInfo);
+        PommeAppKitDispatch.call_ptr_ushort(ObjCRuntime.Export(ref Cache_CTGlyphInfoGetCharacterIdentifier.Value, Native.Library, "CTGlyphInfoGetCharacterIdentifier"), arg_glyphInfo, "CTGlyphInfoGetCharacterIdentifier");
     private static class Cache_CTGlyphInfoGetCharacterCollection { internal static nint Value; }
     public static CoreText.CTCharacterCollection CTGlyphInfoGetCharacterCollection(void* arg_glyphInfo) =>
-        ((delegate* unmanaged<void*, CoreText.CTCharacterCollection>) ObjCRuntime.Export(ref Cache_CTGlyphInfoGetCharacterCollection.Value, Native.Library, "CTGlyphInfoGetCharacterCollection"))(arg_glyphInfo);
+        (CoreText.CTCharacterCollection)PommeAppKitDispatch.call_ptr_ushort(ObjCRuntime.Export(ref Cache_CTGlyphInfoGetCharacterCollection.Value, Native.Library, "CTGlyphInfoGetCharacterCollection"), arg_glyphInfo, "CTGlyphInfoGetCharacterCollection");
     private static class Cache_CTParagraphStyleGetTypeID { internal static nint Value; }
     public static ulong CTParagraphStyleGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTParagraphStyleGetTypeID.Value, Native.Library, "CTParagraphStyleGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTParagraphStyleGetTypeID.Value, Native.Library, "CTParagraphStyleGetTypeID"), "CTParagraphStyleGetTypeID");
     private static class Cache_CTParagraphStyleCreate { internal static nint Value; }
     public static void* CTParagraphStyleCreate(CoreText.CTParagraphStyleSetting* arg_settings, nuint arg_settingCount) =>
-        ((delegate* unmanaged<CoreText.CTParagraphStyleSetting*, nuint, void*>) ObjCRuntime.Export(ref Cache_CTParagraphStyleCreate.Value, Native.Library, "CTParagraphStyleCreate"))(arg_settings, arg_settingCount);
+        PommeAppKitDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_CTParagraphStyleCreate.Value, Native.Library, "CTParagraphStyleCreate"), arg_settings, arg_settingCount, "CTParagraphStyleCreate");
     private static class Cache_CTParagraphStyleCreateCopy { internal static nint Value; }
     public static void* CTParagraphStyleCreateCopy(void* arg_paragraphStyle) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTParagraphStyleCreateCopy.Value, Native.Library, "CTParagraphStyleCreateCopy"))(arg_paragraphStyle);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTParagraphStyleCreateCopy.Value, Native.Library, "CTParagraphStyleCreateCopy"), arg_paragraphStyle, "CTParagraphStyleCreateCopy");
     private static class Cache_CTParagraphStyleGetValueForSpecifier { internal static nint Value; }
     public static bool CTParagraphStyleGetValueForSpecifier(void* arg_paragraphStyle, CoreText.CTParagraphStyleSpecifier arg_spec, nuint arg_valueBufferSize, void* arg_valueBuffer) =>
-        ((delegate* unmanaged<void*, CoreText.CTParagraphStyleSpecifier, nuint, void*, bool>) ObjCRuntime.Export(ref Cache_CTParagraphStyleGetValueForSpecifier.Value, Native.Library, "CTParagraphStyleGetValueForSpecifier"))(arg_paragraphStyle, arg_spec, arg_valueBufferSize, arg_valueBuffer);
+        PommeAppKitDispatch.call_ptr_uint_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_CTParagraphStyleGetValueForSpecifier.Value, Native.Library, "CTParagraphStyleGetValueForSpecifier"), arg_paragraphStyle, (uint)arg_spec, arg_valueBufferSize, arg_valueBuffer, "CTParagraphStyleGetValueForSpecifier");
     private static class Cache_CTRubyAnnotationGetTypeID { internal static nint Value; }
     public static ulong CTRubyAnnotationGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetTypeID.Value, Native.Library, "CTRubyAnnotationGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetTypeID.Value, Native.Library, "CTRubyAnnotationGetTypeID"), "CTRubyAnnotationGetTypeID");
     private static class Cache_CTRubyAnnotationCreate { internal static nint Value; }
     public static void* CTRubyAnnotationCreate(CoreText.CTRubyAlignment arg_alignment, CoreText.CTRubyOverhang arg_overhang, double arg_sizeFactor, void** arg_text) =>
-        ((delegate* unmanaged<CoreText.CTRubyAlignment, CoreText.CTRubyOverhang, double, void**, void*>) ObjCRuntime.Export(ref Cache_CTRubyAnnotationCreate.Value, Native.Library, "CTRubyAnnotationCreate"))(arg_alignment, arg_overhang, arg_sizeFactor, arg_text);
+        PommeAppKitDispatch.call_byte_byte_double_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRubyAnnotationCreate.Value, Native.Library, "CTRubyAnnotationCreate"), (byte)arg_alignment, (byte)arg_overhang, arg_sizeFactor, arg_text, "CTRubyAnnotationCreate");
     private static class Cache_CTRubyAnnotationCreateWithAttributes { internal static nint Value; }
     public static void* CTRubyAnnotationCreateWithAttributes(CoreText.CTRubyAlignment arg_alignment, CoreText.CTRubyOverhang arg_overhang, CoreText.CTRubyPosition arg_position, void* arg_string, void* arg_attributes) =>
-        ((delegate* unmanaged<CoreText.CTRubyAlignment, CoreText.CTRubyOverhang, CoreText.CTRubyPosition, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CTRubyAnnotationCreateWithAttributes.Value, Native.Library, "CTRubyAnnotationCreateWithAttributes"))(arg_alignment, arg_overhang, arg_position, arg_string, arg_attributes);
+        PommeAppKitDispatch.call_byte_byte_byte_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRubyAnnotationCreateWithAttributes.Value, Native.Library, "CTRubyAnnotationCreateWithAttributes"), (byte)arg_alignment, (byte)arg_overhang, (byte)arg_position, arg_string, arg_attributes, "CTRubyAnnotationCreateWithAttributes");
     private static class Cache_CTRubyAnnotationCreateCopy { internal static nint Value; }
     public static void* CTRubyAnnotationCreateCopy(void* arg_rubyAnnotation) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTRubyAnnotationCreateCopy.Value, Native.Library, "CTRubyAnnotationCreateCopy"))(arg_rubyAnnotation);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRubyAnnotationCreateCopy.Value, Native.Library, "CTRubyAnnotationCreateCopy"), arg_rubyAnnotation, "CTRubyAnnotationCreateCopy");
     private static class Cache_CTRubyAnnotationGetAlignment { internal static nint Value; }
     public static CoreText.CTRubyAlignment CTRubyAnnotationGetAlignment(void* arg_rubyAnnotation) =>
-        ((delegate* unmanaged<void*, CoreText.CTRubyAlignment>) ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetAlignment.Value, Native.Library, "CTRubyAnnotationGetAlignment"))(arg_rubyAnnotation);
+        (CoreText.CTRubyAlignment)PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetAlignment.Value, Native.Library, "CTRubyAnnotationGetAlignment"), arg_rubyAnnotation, "CTRubyAnnotationGetAlignment");
     private static class Cache_CTRubyAnnotationGetOverhang { internal static nint Value; }
     public static CoreText.CTRubyOverhang CTRubyAnnotationGetOverhang(void* arg_rubyAnnotation) =>
-        ((delegate* unmanaged<void*, CoreText.CTRubyOverhang>) ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetOverhang.Value, Native.Library, "CTRubyAnnotationGetOverhang"))(arg_rubyAnnotation);
+        (CoreText.CTRubyOverhang)PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetOverhang.Value, Native.Library, "CTRubyAnnotationGetOverhang"), arg_rubyAnnotation, "CTRubyAnnotationGetOverhang");
     private static class Cache_CTRubyAnnotationGetSizeFactor { internal static nint Value; }
     public static double CTRubyAnnotationGetSizeFactor(void* arg_rubyAnnotation) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetSizeFactor.Value, Native.Library, "CTRubyAnnotationGetSizeFactor"))(arg_rubyAnnotation);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetSizeFactor.Value, Native.Library, "CTRubyAnnotationGetSizeFactor"), arg_rubyAnnotation, "CTRubyAnnotationGetSizeFactor");
     private static class Cache_CTRubyAnnotationGetTextForPosition { internal static nint Value; }
     public static void* CTRubyAnnotationGetTextForPosition(void* arg_rubyAnnotation, CoreText.CTRubyPosition arg_position) =>
-        ((delegate* unmanaged<void*, CoreText.CTRubyPosition, void*>) ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetTextForPosition.Value, Native.Library, "CTRubyAnnotationGetTextForPosition"))(arg_rubyAnnotation, arg_position);
+        PommeAppKitDispatch.call_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_CTRubyAnnotationGetTextForPosition.Value, Native.Library, "CTRubyAnnotationGetTextForPosition"), arg_rubyAnnotation, (byte)arg_position, "CTRubyAnnotationGetTextForPosition");
     private static class Cache_CTRunGetTypeID { internal static nint Value; }
     public static ulong CTRunGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTRunGetTypeID.Value, Native.Library, "CTRunGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTRunGetTypeID.Value, Native.Library, "CTRunGetTypeID"), "CTRunGetTypeID");
     private static class Cache_CTRunGetGlyphCount { internal static nint Value; }
     public static long CTRunGetGlyphCount(void* arg_run) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CTRunGetGlyphCount.Value, Native.Library, "CTRunGetGlyphCount"))(arg_run);
+        PommeAppKitDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CTRunGetGlyphCount.Value, Native.Library, "CTRunGetGlyphCount"), arg_run, "CTRunGetGlyphCount");
     private static class Cache_CTRunGetAttributes { internal static nint Value; }
     public static void* CTRunGetAttributes(void* arg_run) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTRunGetAttributes.Value, Native.Library, "CTRunGetAttributes"))(arg_run);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRunGetAttributes.Value, Native.Library, "CTRunGetAttributes"), arg_run, "CTRunGetAttributes");
     private static class Cache_CTRunGetStatus { internal static nint Value; }
     public static CoreText.CTRunStatus CTRunGetStatus(void* arg_run) =>
-        ((delegate* unmanaged<void*, CoreText.CTRunStatus>) ObjCRuntime.Export(ref Cache_CTRunGetStatus.Value, Native.Library, "CTRunGetStatus"))(arg_run);
+        (CoreText.CTRunStatus)PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CTRunGetStatus.Value, Native.Library, "CTRunGetStatus"), arg_run, "CTRunGetStatus");
     private static class Cache_CTRunGetGlyphsPtr { internal static nint Value; }
     public static ushort* CTRunGetGlyphsPtr(void* arg_run) =>
-        ((delegate* unmanaged<void*, ushort*>) ObjCRuntime.Export(ref Cache_CTRunGetGlyphsPtr.Value, Native.Library, "CTRunGetGlyphsPtr"))(arg_run);
+        (ushort*)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRunGetGlyphsPtr.Value, Native.Library, "CTRunGetGlyphsPtr"), arg_run, "CTRunGetGlyphsPtr");
     private static class Cache_CTRunGetGlyphs { internal static nint Value; }
     public static void CTRunGetGlyphs(void* arg_run, CoreFoundation.CFRange arg_range, ushort* arg_buffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, ushort*, void>) ObjCRuntime.Export(ref Cache_CTRunGetGlyphs.Value, Native.Library, "CTRunGetGlyphs"))(arg_run, arg_range, arg_buffer);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CTRunGetGlyphs.Value, Native.Library, "CTRunGetGlyphs"), arg_run, arg_range, arg_buffer, "CTRunGetGlyphs");
     private static class Cache_CTRunGetPositionsPtr { internal static nint Value; }
     public static CoreFoundation.CGPoint* CTRunGetPositionsPtr(void* arg_run) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGPoint*>) ObjCRuntime.Export(ref Cache_CTRunGetPositionsPtr.Value, Native.Library, "CTRunGetPositionsPtr"))(arg_run);
+        (CoreFoundation.CGPoint*)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRunGetPositionsPtr.Value, Native.Library, "CTRunGetPositionsPtr"), arg_run, "CTRunGetPositionsPtr");
     private static class Cache_CTRunGetPositions { internal static nint Value; }
     public static void CTRunGetPositions(void* arg_run, CoreFoundation.CFRange arg_range, CoreFoundation.CGPoint* arg_buffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, CoreFoundation.CGPoint*, void>) ObjCRuntime.Export(ref Cache_CTRunGetPositions.Value, Native.Library, "CTRunGetPositions"))(arg_run, arg_range, arg_buffer);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CTRunGetPositions.Value, Native.Library, "CTRunGetPositions"), arg_run, arg_range, arg_buffer, "CTRunGetPositions");
     private static class Cache_CTRunGetAdvancesPtr { internal static nint Value; }
     public static CoreFoundation.CGSize* CTRunGetAdvancesPtr(void* arg_run) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGSize*>) ObjCRuntime.Export(ref Cache_CTRunGetAdvancesPtr.Value, Native.Library, "CTRunGetAdvancesPtr"))(arg_run);
+        (CoreFoundation.CGSize*)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRunGetAdvancesPtr.Value, Native.Library, "CTRunGetAdvancesPtr"), arg_run, "CTRunGetAdvancesPtr");
     private static class Cache_CTRunGetAdvances { internal static nint Value; }
     public static void CTRunGetAdvances(void* arg_run, CoreFoundation.CFRange arg_range, CoreFoundation.CGSize* arg_buffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, CoreFoundation.CGSize*, void>) ObjCRuntime.Export(ref Cache_CTRunGetAdvances.Value, Native.Library, "CTRunGetAdvances"))(arg_run, arg_range, arg_buffer);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CTRunGetAdvances.Value, Native.Library, "CTRunGetAdvances"), arg_run, arg_range, arg_buffer, "CTRunGetAdvances");
     private static class Cache_CTRunGetStringIndicesPtr { internal static nint Value; }
     public static long* CTRunGetStringIndicesPtr(void* arg_run) =>
-        ((delegate* unmanaged<void*, long*>) ObjCRuntime.Export(ref Cache_CTRunGetStringIndicesPtr.Value, Native.Library, "CTRunGetStringIndicesPtr"))(arg_run);
+        (long*)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRunGetStringIndicesPtr.Value, Native.Library, "CTRunGetStringIndicesPtr"), arg_run, "CTRunGetStringIndicesPtr");
     private static class Cache_CTRunGetStringIndices { internal static nint Value; }
     public static void CTRunGetStringIndices(void* arg_run, CoreFoundation.CFRange arg_range, long* arg_buffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, long*, void>) ObjCRuntime.Export(ref Cache_CTRunGetStringIndices.Value, Native.Library, "CTRunGetStringIndices"))(arg_run, arg_range, arg_buffer);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_void(ObjCRuntime.Export(ref Cache_CTRunGetStringIndices.Value, Native.Library, "CTRunGetStringIndices"), arg_run, arg_range, arg_buffer, "CTRunGetStringIndices");
     private static class Cache_CTRunGetStringRange { internal static nint Value; }
     public static CoreFoundation.CFRange CTRunGetStringRange(void* arg_run) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange>) ObjCRuntime.Export(ref Cache_CTRunGetStringRange.Value, Native.Library, "CTRunGetStringRange"))(arg_run);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_CTRunGetStringRange.Value, Native.Library, "CTRunGetStringRange"), arg_run, "CTRunGetStringRange");
     private static class Cache_CTRunGetTypographicBounds { internal static nint Value; }
     public static double CTRunGetTypographicBounds(void* arg_run, CoreFoundation.CFRange arg_range, double* arg_ascent, double* arg_descent, double* arg_leading) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, double*, double*, double*, double>) ObjCRuntime.Export(ref Cache_CTRunGetTypographicBounds.Value, Native.Library, "CTRunGetTypographicBounds"))(arg_run, arg_range, arg_ascent, arg_descent, arg_leading);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_ptr_double(ObjCRuntime.Export(ref Cache_CTRunGetTypographicBounds.Value, Native.Library, "CTRunGetTypographicBounds"), arg_run, arg_range, arg_ascent, arg_descent, arg_leading, "CTRunGetTypographicBounds");
     private static class Cache_CTRunGetImageBounds { internal static nint Value; }
     public static CoreFoundation.CGRect CTRunGetImageBounds(void* arg_run, void* arg_context, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, CoreFoundation.CGRect>) ObjCRuntime.Export(ref Cache_CTRunGetImageBounds.Value, Native.Library, "CTRunGetImageBounds"))(arg_run, arg_context, arg_range);
+        PommeAppKitDispatch.call_ptr_ptr_CoreFoundation_CFRange_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CTRunGetImageBounds.Value, Native.Library, "CTRunGetImageBounds"), arg_run, arg_context, arg_range, "CTRunGetImageBounds");
     private static class Cache_CTRunGetTextMatrix { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CTRunGetTextMatrix(void* arg_run) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CGAffineTransform>) ObjCRuntime.Export(ref Cache_CTRunGetTextMatrix.Value, Native.Library, "CTRunGetTextMatrix"))(arg_run);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CTRunGetTextMatrix.Value, Native.Library, "CTRunGetTextMatrix"), arg_run, "CTRunGetTextMatrix");
     private static class Cache_CTRunGetBaseAdvancesAndOrigins { internal static nint Value; }
     public static void CTRunGetBaseAdvancesAndOrigins(void* arg_runRef, CoreFoundation.CFRange arg_range, CoreFoundation.CGSize* arg_advancesBuffer, CoreFoundation.CGPoint* arg_originsBuffer) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFRange, CoreFoundation.CGSize*, CoreFoundation.CGPoint*, void>) ObjCRuntime.Export(ref Cache_CTRunGetBaseAdvancesAndOrigins.Value, Native.Library, "CTRunGetBaseAdvancesAndOrigins"))(arg_runRef, arg_range, arg_advancesBuffer, arg_originsBuffer);
+        PommeAppKitDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CTRunGetBaseAdvancesAndOrigins.Value, Native.Library, "CTRunGetBaseAdvancesAndOrigins"), arg_runRef, arg_range, arg_advancesBuffer, arg_originsBuffer, "CTRunGetBaseAdvancesAndOrigins");
     private static class Cache_CTRunDraw { internal static nint Value; }
     public static void CTRunDraw(void* arg_run, void* arg_context, CoreFoundation.CFRange arg_range) =>
-        ((delegate* unmanaged<void*, void*, CoreFoundation.CFRange, void>) ObjCRuntime.Export(ref Cache_CTRunDraw.Value, Native.Library, "CTRunDraw"))(arg_run, arg_context, arg_range);
+        PommeAppKitDispatch.call_ptr_ptr_CoreFoundation_CFRange_void(ObjCRuntime.Export(ref Cache_CTRunDraw.Value, Native.Library, "CTRunDraw"), arg_run, arg_context, arg_range, "CTRunDraw");
     private static class Cache_CTRunDelegateGetTypeID { internal static nint Value; }
     public static ulong CTRunDelegateGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTRunDelegateGetTypeID.Value, Native.Library, "CTRunDelegateGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTRunDelegateGetTypeID.Value, Native.Library, "CTRunDelegateGetTypeID"), "CTRunDelegateGetTypeID");
     private static class Cache_CTRunDelegateCreate { internal static nint Value; }
     public static void* CTRunDelegateCreate(CoreText.CTRunDelegateCallbacks* arg_callbacks, void* arg_refCon) =>
-        ((delegate* unmanaged<CoreText.CTRunDelegateCallbacks*, void*, void*>) ObjCRuntime.Export(ref Cache_CTRunDelegateCreate.Value, Native.Library, "CTRunDelegateCreate"))(arg_callbacks, arg_refCon);
+        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRunDelegateCreate.Value, Native.Library, "CTRunDelegateCreate"), arg_callbacks, arg_refCon, "CTRunDelegateCreate");
     private static class Cache_CTRunDelegateGetRefCon { internal static nint Value; }
     public static void* CTRunDelegateGetRefCon(void* arg_runDelegate) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTRunDelegateGetRefCon.Value, Native.Library, "CTRunDelegateGetRefCon"))(arg_runDelegate);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTRunDelegateGetRefCon.Value, Native.Library, "CTRunDelegateGetRefCon"), arg_runDelegate, "CTRunDelegateGetRefCon");
     private static class Cache_CTTextTabGetTypeID { internal static nint Value; }
     public static ulong CTTextTabGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTTextTabGetTypeID.Value, Native.Library, "CTTextTabGetTypeID"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CTTextTabGetTypeID.Value, Native.Library, "CTTextTabGetTypeID"), "CTTextTabGetTypeID");
     private static class Cache_CTTextTabCreate { internal static nint Value; }
     public static void* CTTextTabCreate(CoreText.CTTextAlignment arg_alignment, double arg_location, void* arg_options) =>
-        ((delegate* unmanaged<CoreText.CTTextAlignment, double, void*, void*>) ObjCRuntime.Export(ref Cache_CTTextTabCreate.Value, Native.Library, "CTTextTabCreate"))(arg_alignment, arg_location, arg_options);
+        PommeAppKitDispatch.call_byte_double_ptr_ptr(ObjCRuntime.Export(ref Cache_CTTextTabCreate.Value, Native.Library, "CTTextTabCreate"), (byte)arg_alignment, arg_location, arg_options, "CTTextTabCreate");
     private static class Cache_CTTextTabGetAlignment { internal static nint Value; }
     public static CoreText.CTTextAlignment CTTextTabGetAlignment(void* arg_tab) =>
-        ((delegate* unmanaged<void*, CoreText.CTTextAlignment>) ObjCRuntime.Export(ref Cache_CTTextTabGetAlignment.Value, Native.Library, "CTTextTabGetAlignment"))(arg_tab);
+        (CoreText.CTTextAlignment)PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CTTextTabGetAlignment.Value, Native.Library, "CTTextTabGetAlignment"), arg_tab, "CTTextTabGetAlignment");
     private static class Cache_CTTextTabGetLocation { internal static nint Value; }
     public static double CTTextTabGetLocation(void* arg_tab) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_CTTextTabGetLocation.Value, Native.Library, "CTTextTabGetLocation"))(arg_tab);
+        PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CTTextTabGetLocation.Value, Native.Library, "CTTextTabGetLocation"), arg_tab, "CTTextTabGetLocation");
     private static class Cache_CTTextTabGetOptions { internal static nint Value; }
     public static void* CTTextTabGetOptions(void* arg_tab) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CTTextTabGetOptions.Value, Native.Library, "CTTextTabGetOptions"))(arg_tab);
+        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CTTextTabGetOptions.Value, Native.Library, "CTTextTabGetOptions"), arg_tab, "CTTextTabGetOptions");
     private static class Cache_CTGetCoreTextVersion { internal static nint Value; }
     public static uint CTGetCoreTextVersion() =>
-        ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_CTGetCoreTextVersion.Value, Native.Library, "CTGetCoreTextVersion"))();
+        PommeAppKitDispatch.call_uint(ObjCRuntime.Export(ref Cache_CTGetCoreTextVersion.Value, Native.Library, "CTGetCoreTextVersion"), "CTGetCoreTextVersion");
     private static class Cache_kCTFontSymbolicTrait { internal static nint Value; }
     public static void* kCTFontSymbolicTrait => *(void**)ObjCRuntime.Export(ref Cache_kCTFontSymbolicTrait.Value, Native.Library, "kCTFontSymbolicTrait");
     private static class Cache_kCTFontWeightTrait { internal static nint Value; }

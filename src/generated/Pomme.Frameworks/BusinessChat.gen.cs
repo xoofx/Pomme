@@ -15,7 +15,7 @@ public static unsafe partial class BusinessChat
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_OpenTranscriptIntentParameters { internal static nint Value; }
         public static void OpenTranscriptIntentParameters(Foundation.NSString arg_businessIdentifier, Foundation.NSDictionary arg_intentParameters) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenTranscriptIntentParameters.Value, Native.Library, "openTranscript:intentParameters:"u8), arg_businessIdentifier, arg_intentParameters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenTranscriptIntentParameters.Value, Native.Library, "openTranscript:intentParameters:"u8), arg_businessIdentifier.Handle, arg_intentParameters.Handle);
     }
     public readonly partial struct BCChatButton(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -26,10 +26,10 @@ public static unsafe partial class BusinessChat
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_InitWithStyle { internal static nint Value; }
         public BCChatButton InitWithStyle(BusinessChat.BCChatButtonStyle arg_style) =>
-            ((delegate* unmanaged<nint, nint, BusinessChat.BCChatButtonStyle, BCChatButton>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithStyle.Value, Native.Library, "initWithStyle:"u8), arg_style);
+            new BCChatButton(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithStyle.Value, Native.Library, "initWithStyle:"u8), (long)arg_style));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public BCChatButton InitWithCoder(Foundation.NSCoder arg_coder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, BCChatButton>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_coder);
+            new BCChatButton(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_coder.Handle));
     }
     public enum BCChatButtonStyle : long
     {

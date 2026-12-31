@@ -16,10 +16,10 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
         private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
     }
     public readonly partial struct MXCPUMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -30,10 +30,10 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_CumulativeCPUTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeCPUTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCPUTime.Value, Native.Library, "cumulativeCPUTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCPUTime.Value, Native.Library, "cumulativeCPUTime"u8)));
         private static class Cache_CumulativeCPUInstructions { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeCPUInstructions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCPUInstructions.Value, Native.Library, "cumulativeCPUInstructions"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCPUInstructions.Value, Native.Library, "cumulativeCPUInstructions"u8)));
     }
     public readonly partial struct MXGPUMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -44,7 +44,7 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_CumulativeGPUTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeGPUTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeGPUTime.Value, Native.Library, "cumulativeGPUTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeGPUTime.Value, Native.Library, "cumulativeGPUTime"u8)));
     }
     public readonly partial struct MXUnitSignalBars(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -55,7 +55,7 @@ public static unsafe partial class MetricKit
         public Foundation.NSDimension AsNSDimension => new(Handle);
         private static class Cache_Bars { internal static nint Value; }
         public static MetricKit.MXUnitSignalBars Bars() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXUnitSignalBars>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Bars.Value, Native.Library, "bars"u8));
+            new MetricKit.MXUnitSignalBars(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Bars.Value, Native.Library, "bars"u8)));
     }
     public readonly partial struct MXUnitAveragePixelLuminance(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -66,7 +66,7 @@ public static unsafe partial class MetricKit
         public Foundation.NSDimension AsNSDimension => new(Handle);
         private static class Cache_Apl { internal static nint Value; }
         public static MetricKit.MXUnitAveragePixelLuminance Apl() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXUnitAveragePixelLuminance>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Apl.Value, Native.Library, "apl"u8));
+            new MetricKit.MXUnitAveragePixelLuminance(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Apl.Value, Native.Library, "apl"u8)));
     }
     public readonly partial struct MXHistogramBucket(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -78,13 +78,13 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BucketStart { internal static nint Value; }
         public Foundation.NSMeasurement BucketStart() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BucketStart.Value, Native.Library, "bucketStart"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BucketStart.Value, Native.Library, "bucketStart"u8)));
         private static class Cache_BucketEnd { internal static nint Value; }
         public Foundation.NSMeasurement BucketEnd() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BucketEnd.Value, Native.Library, "bucketEnd"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BucketEnd.Value, Native.Library, "bucketEnd"u8)));
         private static class Cache_BucketCount { internal static nint Value; }
         public nuint BucketCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BucketCount.Value, Native.Library, "bucketCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_BucketCount.Value, Native.Library, "bucketCount"u8));
     }
     public readonly partial struct MXHistogram(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -96,10 +96,10 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TotalBucketCount { internal static nint Value; }
         public nuint TotalBucketCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalBucketCount.Value, Native.Library, "totalBucketCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TotalBucketCount.Value, Native.Library, "totalBucketCount"u8));
         private static class Cache_BucketEnumerator { internal static nint Value; }
         public Foundation.NSEnumerator BucketEnumerator() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSEnumerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BucketEnumerator.Value, Native.Library, "bucketEnumerator"u8));
+            new Foundation.NSEnumerator(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BucketEnumerator.Value, Native.Library, "bucketEnumerator"u8)));
     }
     public readonly partial struct MXCellularConditionMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -110,7 +110,7 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_HistogrammedCellularConditionTime { internal static nint Value; }
         public MetricKit.MXHistogram HistogrammedCellularConditionTime() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXHistogram>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedCellularConditionTime.Value, Native.Library, "histogrammedCellularConditionTime"u8));
+            new MetricKit.MXHistogram(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedCellularConditionTime.Value, Native.Library, "histogrammedCellularConditionTime"u8)));
     }
     public readonly partial struct MXMetaData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -122,37 +122,37 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
         private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
         private static class Cache_RegionFormat { internal static nint Value; }
         public Foundation.NSString RegionFormat() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegionFormat.Value, Native.Library, "regionFormat"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegionFormat.Value, Native.Library, "regionFormat"u8)));
         private static class Cache_OsVersion { internal static nint Value; }
         public Foundation.NSString OsVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OsVersion.Value, Native.Library, "osVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OsVersion.Value, Native.Library, "osVersion"u8)));
         private static class Cache_DeviceType { internal static nint Value; }
         public Foundation.NSString DeviceType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceType.Value, Native.Library, "deviceType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceType.Value, Native.Library, "deviceType"u8)));
         private static class Cache_ApplicationBuildVersion { internal static nint Value; }
         public Foundation.NSString ApplicationBuildVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationBuildVersion.Value, Native.Library, "applicationBuildVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationBuildVersion.Value, Native.Library, "applicationBuildVersion"u8)));
         private static class Cache_PlatformArchitecture { internal static nint Value; }
         public Foundation.NSString PlatformArchitecture() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlatformArchitecture.Value, Native.Library, "platformArchitecture"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlatformArchitecture.Value, Native.Library, "platformArchitecture"u8)));
         private static class Cache_LowPowerModeEnabled { internal static nint Value; }
         public bool LowPowerModeEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowPowerModeEnabled.Value, Native.Library, "lowPowerModeEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_LowPowerModeEnabled.Value, Native.Library, "lowPowerModeEnabled"u8));
         private static class Cache_IsTestFlightApp { internal static nint Value; }
         public bool IsTestFlightApp() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsTestFlightApp.Value, Native.Library, "isTestFlightApp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsTestFlightApp.Value, Native.Library, "isTestFlightApp"u8));
         private static class Cache_Pid { internal static nint Value; }
         public int Pid() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pid.Value, Native.Library, "pid"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_Pid.Value, Native.Library, "pid"u8));
         private static class Cache_BundleIdentifier { internal static nint Value; }
         public Foundation.NSString BundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8)));
     }
     public readonly partial struct MXAppRunTimeMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -163,16 +163,16 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_CumulativeForegroundTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeForegroundTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeForegroundTime.Value, Native.Library, "cumulativeForegroundTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeForegroundTime.Value, Native.Library, "cumulativeForegroundTime"u8)));
         private static class Cache_CumulativeBackgroundTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeBackgroundTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBackgroundTime.Value, Native.Library, "cumulativeBackgroundTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBackgroundTime.Value, Native.Library, "cumulativeBackgroundTime"u8)));
         private static class Cache_CumulativeBackgroundAudioTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeBackgroundAudioTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBackgroundAudioTime.Value, Native.Library, "cumulativeBackgroundAudioTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBackgroundAudioTime.Value, Native.Library, "cumulativeBackgroundAudioTime"u8)));
         private static class Cache_CumulativeBackgroundLocationTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeBackgroundLocationTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBackgroundLocationTime.Value, Native.Library, "cumulativeBackgroundLocationTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBackgroundLocationTime.Value, Native.Library, "cumulativeBackgroundLocationTime"u8)));
     }
     public readonly partial struct MXLocationActivityMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -183,22 +183,22 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_CumulativeBestAccuracyTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeBestAccuracyTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBestAccuracyTime.Value, Native.Library, "cumulativeBestAccuracyTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBestAccuracyTime.Value, Native.Library, "cumulativeBestAccuracyTime"u8)));
         private static class Cache_CumulativeBestAccuracyForNavigationTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeBestAccuracyForNavigationTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBestAccuracyForNavigationTime.Value, Native.Library, "cumulativeBestAccuracyForNavigationTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBestAccuracyForNavigationTime.Value, Native.Library, "cumulativeBestAccuracyForNavigationTime"u8)));
         private static class Cache_CumulativeNearestTenMetersAccuracyTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeNearestTenMetersAccuracyTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeNearestTenMetersAccuracyTime.Value, Native.Library, "cumulativeNearestTenMetersAccuracyTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeNearestTenMetersAccuracyTime.Value, Native.Library, "cumulativeNearestTenMetersAccuracyTime"u8)));
         private static class Cache_CumulativeHundredMetersAccuracyTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeHundredMetersAccuracyTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeHundredMetersAccuracyTime.Value, Native.Library, "cumulativeHundredMetersAccuracyTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeHundredMetersAccuracyTime.Value, Native.Library, "cumulativeHundredMetersAccuracyTime"u8)));
         private static class Cache_CumulativeKilometerAccuracyTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeKilometerAccuracyTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeKilometerAccuracyTime.Value, Native.Library, "cumulativeKilometerAccuracyTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeKilometerAccuracyTime.Value, Native.Library, "cumulativeKilometerAccuracyTime"u8)));
         private static class Cache_CumulativeThreeKilometersAccuracyTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeThreeKilometersAccuracyTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeThreeKilometersAccuracyTime.Value, Native.Library, "cumulativeThreeKilometersAccuracyTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeThreeKilometersAccuracyTime.Value, Native.Library, "cumulativeThreeKilometersAccuracyTime"u8)));
     }
     public readonly partial struct MXNetworkTransferMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -209,16 +209,16 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_CumulativeWifiUpload { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeWifiUpload() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeWifiUpload.Value, Native.Library, "cumulativeWifiUpload"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeWifiUpload.Value, Native.Library, "cumulativeWifiUpload"u8)));
         private static class Cache_CumulativeWifiDownload { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeWifiDownload() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeWifiDownload.Value, Native.Library, "cumulativeWifiDownload"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeWifiDownload.Value, Native.Library, "cumulativeWifiDownload"u8)));
         private static class Cache_CumulativeCellularUpload { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeCellularUpload() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCellularUpload.Value, Native.Library, "cumulativeCellularUpload"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCellularUpload.Value, Native.Library, "cumulativeCellularUpload"u8)));
         private static class Cache_CumulativeCellularDownload { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeCellularDownload() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCellularDownload.Value, Native.Library, "cumulativeCellularDownload"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCellularDownload.Value, Native.Library, "cumulativeCellularDownload"u8)));
     }
     public readonly partial struct MXAppLaunchMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -229,16 +229,16 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_HistogrammedTimeToFirstDraw { internal static nint Value; }
         public MetricKit.MXHistogram HistogrammedTimeToFirstDraw() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXHistogram>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedTimeToFirstDraw.Value, Native.Library, "histogrammedTimeToFirstDraw"u8));
+            new MetricKit.MXHistogram(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedTimeToFirstDraw.Value, Native.Library, "histogrammedTimeToFirstDraw"u8)));
         private static class Cache_HistogrammedApplicationResumeTime { internal static nint Value; }
         public MetricKit.MXHistogram HistogrammedApplicationResumeTime() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXHistogram>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedApplicationResumeTime.Value, Native.Library, "histogrammedApplicationResumeTime"u8));
+            new MetricKit.MXHistogram(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedApplicationResumeTime.Value, Native.Library, "histogrammedApplicationResumeTime"u8)));
         private static class Cache_HistogrammedOptimizedTimeToFirstDraw { internal static nint Value; }
         public MetricKit.MXHistogram HistogrammedOptimizedTimeToFirstDraw() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXHistogram>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedOptimizedTimeToFirstDraw.Value, Native.Library, "histogrammedOptimizedTimeToFirstDraw"u8));
+            new MetricKit.MXHistogram(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedOptimizedTimeToFirstDraw.Value, Native.Library, "histogrammedOptimizedTimeToFirstDraw"u8)));
         private static class Cache_HistogrammedExtendedLaunch { internal static nint Value; }
         public MetricKit.MXHistogram HistogrammedExtendedLaunch() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXHistogram>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedExtendedLaunch.Value, Native.Library, "histogrammedExtendedLaunch"u8));
+            new MetricKit.MXHistogram(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedExtendedLaunch.Value, Native.Library, "histogrammedExtendedLaunch"u8)));
     }
     public readonly partial struct MXAppResponsivenessMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -249,7 +249,7 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_HistogrammedApplicationHangTime { internal static nint Value; }
         public MetricKit.MXHistogram HistogrammedApplicationHangTime() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXHistogram>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedApplicationHangTime.Value, Native.Library, "histogrammedApplicationHangTime"u8));
+            new MetricKit.MXHistogram(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedApplicationHangTime.Value, Native.Library, "histogrammedApplicationHangTime"u8)));
     }
     public readonly partial struct MXDiskIOMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -260,7 +260,7 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_CumulativeLogicalWrites { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeLogicalWrites() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeLogicalWrites.Value, Native.Library, "cumulativeLogicalWrites"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeLogicalWrites.Value, Native.Library, "cumulativeLogicalWrites"u8)));
     }
     public readonly partial struct MXAverage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -272,13 +272,13 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AverageMeasurement { internal static nint Value; }
         public Foundation.NSMeasurement AverageMeasurement() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AverageMeasurement.Value, Native.Library, "averageMeasurement"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AverageMeasurement.Value, Native.Library, "averageMeasurement"u8)));
         private static class Cache_SampleCount { internal static nint Value; }
         public nint SampleCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleCount.Value, Native.Library, "sampleCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SampleCount.Value, Native.Library, "sampleCount"u8));
         private static class Cache_StandardDeviation { internal static nint Value; }
         public double StandardDeviation() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StandardDeviation.Value, Native.Library, "standardDeviation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_StandardDeviation.Value, Native.Library, "standardDeviation"u8));
     }
     public readonly partial struct MXMemoryMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -289,10 +289,10 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_PeakMemoryUsage { internal static nint Value; }
         public Foundation.NSMeasurement PeakMemoryUsage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeakMemoryUsage.Value, Native.Library, "peakMemoryUsage"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PeakMemoryUsage.Value, Native.Library, "peakMemoryUsage"u8)));
         private static class Cache_AverageSuspendedMemory { internal static nint Value; }
         public MetricKit.MXAverage AverageSuspendedMemory() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXAverage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AverageSuspendedMemory.Value, Native.Library, "averageSuspendedMemory"u8));
+            new MetricKit.MXAverage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AverageSuspendedMemory.Value, Native.Library, "averageSuspendedMemory"u8)));
     }
     public readonly partial struct MXDisplayMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -303,7 +303,7 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_AveragePixelLuminance { internal static nint Value; }
         public MetricKit.MXAverage AveragePixelLuminance() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXAverage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AveragePixelLuminance.Value, Native.Library, "averagePixelLuminance"u8));
+            new MetricKit.MXAverage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AveragePixelLuminance.Value, Native.Library, "averagePixelLuminance"u8)));
     }
     public readonly partial struct MXAnimationMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -314,10 +314,10 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_ScrollHitchTimeRatio { internal static nint Value; }
         public Foundation.NSMeasurement ScrollHitchTimeRatio() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScrollHitchTimeRatio.Value, Native.Library, "scrollHitchTimeRatio"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScrollHitchTimeRatio.Value, Native.Library, "scrollHitchTimeRatio"u8)));
         private static class Cache_HitchTimeRatio { internal static nint Value; }
         public Foundation.NSMeasurement HitchTimeRatio() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HitchTimeRatio.Value, Native.Library, "hitchTimeRatio"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HitchTimeRatio.Value, Native.Library, "hitchTimeRatio"u8)));
     }
     public readonly partial struct MXForegroundExitData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -329,22 +329,22 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CumulativeNormalAppExitCount { internal static nint Value; }
         public nuint CumulativeNormalAppExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeNormalAppExitCount.Value, Native.Library, "cumulativeNormalAppExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeNormalAppExitCount.Value, Native.Library, "cumulativeNormalAppExitCount"u8));
         private static class Cache_CumulativeMemoryResourceLimitExitCount { internal static nint Value; }
         public nuint CumulativeMemoryResourceLimitExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeMemoryResourceLimitExitCount.Value, Native.Library, "cumulativeMemoryResourceLimitExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeMemoryResourceLimitExitCount.Value, Native.Library, "cumulativeMemoryResourceLimitExitCount"u8));
         private static class Cache_CumulativeBadAccessExitCount { internal static nint Value; }
         public nuint CumulativeBadAccessExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBadAccessExitCount.Value, Native.Library, "cumulativeBadAccessExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBadAccessExitCount.Value, Native.Library, "cumulativeBadAccessExitCount"u8));
         private static class Cache_CumulativeAbnormalExitCount { internal static nint Value; }
         public nuint CumulativeAbnormalExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeAbnormalExitCount.Value, Native.Library, "cumulativeAbnormalExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeAbnormalExitCount.Value, Native.Library, "cumulativeAbnormalExitCount"u8));
         private static class Cache_CumulativeIllegalInstructionExitCount { internal static nint Value; }
         public nuint CumulativeIllegalInstructionExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeIllegalInstructionExitCount.Value, Native.Library, "cumulativeIllegalInstructionExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeIllegalInstructionExitCount.Value, Native.Library, "cumulativeIllegalInstructionExitCount"u8));
         private static class Cache_CumulativeAppWatchdogExitCount { internal static nint Value; }
         public nuint CumulativeAppWatchdogExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeAppWatchdogExitCount.Value, Native.Library, "cumulativeAppWatchdogExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeAppWatchdogExitCount.Value, Native.Library, "cumulativeAppWatchdogExitCount"u8));
     }
     public readonly partial struct MXBackgroundExitData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -356,34 +356,34 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CumulativeNormalAppExitCount { internal static nint Value; }
         public nuint CumulativeNormalAppExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeNormalAppExitCount.Value, Native.Library, "cumulativeNormalAppExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeNormalAppExitCount.Value, Native.Library, "cumulativeNormalAppExitCount"u8));
         private static class Cache_CumulativeMemoryResourceLimitExitCount { internal static nint Value; }
         public nuint CumulativeMemoryResourceLimitExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeMemoryResourceLimitExitCount.Value, Native.Library, "cumulativeMemoryResourceLimitExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeMemoryResourceLimitExitCount.Value, Native.Library, "cumulativeMemoryResourceLimitExitCount"u8));
         private static class Cache_CumulativeCPUResourceLimitExitCount { internal static nint Value; }
         public nuint CumulativeCPUResourceLimitExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCPUResourceLimitExitCount.Value, Native.Library, "cumulativeCPUResourceLimitExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCPUResourceLimitExitCount.Value, Native.Library, "cumulativeCPUResourceLimitExitCount"u8));
         private static class Cache_CumulativeMemoryPressureExitCount { internal static nint Value; }
         public nuint CumulativeMemoryPressureExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeMemoryPressureExitCount.Value, Native.Library, "cumulativeMemoryPressureExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeMemoryPressureExitCount.Value, Native.Library, "cumulativeMemoryPressureExitCount"u8));
         private static class Cache_CumulativeBadAccessExitCount { internal static nint Value; }
         public nuint CumulativeBadAccessExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBadAccessExitCount.Value, Native.Library, "cumulativeBadAccessExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBadAccessExitCount.Value, Native.Library, "cumulativeBadAccessExitCount"u8));
         private static class Cache_CumulativeAbnormalExitCount { internal static nint Value; }
         public nuint CumulativeAbnormalExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeAbnormalExitCount.Value, Native.Library, "cumulativeAbnormalExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeAbnormalExitCount.Value, Native.Library, "cumulativeAbnormalExitCount"u8));
         private static class Cache_CumulativeIllegalInstructionExitCount { internal static nint Value; }
         public nuint CumulativeIllegalInstructionExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeIllegalInstructionExitCount.Value, Native.Library, "cumulativeIllegalInstructionExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeIllegalInstructionExitCount.Value, Native.Library, "cumulativeIllegalInstructionExitCount"u8));
         private static class Cache_CumulativeAppWatchdogExitCount { internal static nint Value; }
         public nuint CumulativeAppWatchdogExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeAppWatchdogExitCount.Value, Native.Library, "cumulativeAppWatchdogExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeAppWatchdogExitCount.Value, Native.Library, "cumulativeAppWatchdogExitCount"u8));
         private static class Cache_CumulativeSuspendedWithLockedFileExitCount { internal static nint Value; }
         public nuint CumulativeSuspendedWithLockedFileExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeSuspendedWithLockedFileExitCount.Value, Native.Library, "cumulativeSuspendedWithLockedFileExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeSuspendedWithLockedFileExitCount.Value, Native.Library, "cumulativeSuspendedWithLockedFileExitCount"u8));
         private static class Cache_CumulativeBackgroundTaskAssertionTimeoutExitCount { internal static nint Value; }
         public nuint CumulativeBackgroundTaskAssertionTimeoutExitCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBackgroundTaskAssertionTimeoutExitCount.Value, Native.Library, "cumulativeBackgroundTaskAssertionTimeoutExitCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeBackgroundTaskAssertionTimeoutExitCount.Value, Native.Library, "cumulativeBackgroundTaskAssertionTimeoutExitCount"u8));
     }
     public readonly partial struct MXAppExitMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -394,10 +394,10 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_ForegroundExitData { internal static nint Value; }
         public MetricKit.MXForegroundExitData ForegroundExitData() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXForegroundExitData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ForegroundExitData.Value, Native.Library, "foregroundExitData"u8));
+            new MetricKit.MXForegroundExitData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ForegroundExitData.Value, Native.Library, "foregroundExitData"u8)));
         private static class Cache_BackgroundExitData { internal static nint Value; }
         public MetricKit.MXBackgroundExitData BackgroundExitData() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXBackgroundExitData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundExitData.Value, Native.Library, "backgroundExitData"u8));
+            new MetricKit.MXBackgroundExitData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundExitData.Value, Native.Library, "backgroundExitData"u8)));
     }
     public readonly partial struct MXDiskSpaceUsageMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -408,28 +408,28 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_TotalBinaryFileSize { internal static nint Value; }
         public Foundation.NSMeasurement TotalBinaryFileSize() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalBinaryFileSize.Value, Native.Library, "totalBinaryFileSize"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalBinaryFileSize.Value, Native.Library, "totalBinaryFileSize"u8)));
         private static class Cache_TotalBinaryFileCount { internal static nint Value; }
         public nint TotalBinaryFileCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalBinaryFileCount.Value, Native.Library, "totalBinaryFileCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalBinaryFileCount.Value, Native.Library, "totalBinaryFileCount"u8));
         private static class Cache_TotalDataFileSize { internal static nint Value; }
         public Foundation.NSMeasurement TotalDataFileSize() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalDataFileSize.Value, Native.Library, "totalDataFileSize"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalDataFileSize.Value, Native.Library, "totalDataFileSize"u8)));
         private static class Cache_TotalDataFileCount { internal static nint Value; }
         public nint TotalDataFileCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalDataFileCount.Value, Native.Library, "totalDataFileCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalDataFileCount.Value, Native.Library, "totalDataFileCount"u8));
         private static class Cache_TotalCacheFolderSize { internal static nint Value; }
         public Foundation.NSMeasurement TotalCacheFolderSize() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalCacheFolderSize.Value, Native.Library, "totalCacheFolderSize"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalCacheFolderSize.Value, Native.Library, "totalCacheFolderSize"u8)));
         private static class Cache_TotalCloneSize { internal static nint Value; }
         public Foundation.NSMeasurement TotalCloneSize() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalCloneSize.Value, Native.Library, "totalCloneSize"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalCloneSize.Value, Native.Library, "totalCloneSize"u8)));
         private static class Cache_TotalDiskSpaceUsedSize { internal static nint Value; }
         public Foundation.NSMeasurement TotalDiskSpaceUsedSize() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalDiskSpaceUsedSize.Value, Native.Library, "totalDiskSpaceUsedSize"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalDiskSpaceUsedSize.Value, Native.Library, "totalDiskSpaceUsedSize"u8)));
         private static class Cache_TotalDiskSpaceCapacity { internal static nint Value; }
         public Foundation.NSMeasurement TotalDiskSpaceCapacity() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalDiskSpaceCapacity.Value, Native.Library, "totalDiskSpaceCapacity"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalDiskSpaceCapacity.Value, Native.Library, "totalDiskSpaceCapacity"u8)));
     }
     public readonly partial struct MXSignpostIntervalData(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -441,19 +441,19 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_HistogrammedSignpostDuration { internal static nint Value; }
         public MetricKit.MXHistogram HistogrammedSignpostDuration() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXHistogram>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedSignpostDuration.Value, Native.Library, "histogrammedSignpostDuration"u8));
+            new MetricKit.MXHistogram(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HistogrammedSignpostDuration.Value, Native.Library, "histogrammedSignpostDuration"u8)));
         private static class Cache_CumulativeCPUTime { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeCPUTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCPUTime.Value, Native.Library, "cumulativeCPUTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeCPUTime.Value, Native.Library, "cumulativeCPUTime"u8)));
         private static class Cache_AverageMemory { internal static nint Value; }
         public MetricKit.MXAverage AverageMemory() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXAverage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AverageMemory.Value, Native.Library, "averageMemory"u8));
+            new MetricKit.MXAverage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AverageMemory.Value, Native.Library, "averageMemory"u8)));
         private static class Cache_CumulativeLogicalWrites { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeLogicalWrites() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeLogicalWrites.Value, Native.Library, "cumulativeLogicalWrites"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeLogicalWrites.Value, Native.Library, "cumulativeLogicalWrites"u8)));
         private static class Cache_CumulativeHitchTimeRatio { internal static nint Value; }
         public Foundation.NSMeasurement CumulativeHitchTimeRatio() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CumulativeHitchTimeRatio.Value, Native.Library, "cumulativeHitchTimeRatio"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CumulativeHitchTimeRatio.Value, Native.Library, "cumulativeHitchTimeRatio"u8)));
     }
     public readonly partial struct MXSignpostMetric(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -464,16 +464,16 @@ public static unsafe partial class MetricKit
         public MetricKit.MXMetric AsMXMetric => new(Handle);
         private static class Cache_SignpostName { internal static nint Value; }
         public Foundation.NSString SignpostName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignpostName.Value, Native.Library, "signpostName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SignpostName.Value, Native.Library, "signpostName"u8)));
         private static class Cache_SignpostCategory { internal static nint Value; }
         public Foundation.NSString SignpostCategory() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignpostCategory.Value, Native.Library, "signpostCategory"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SignpostCategory.Value, Native.Library, "signpostCategory"u8)));
         private static class Cache_SignpostIntervalData { internal static nint Value; }
         public MetricKit.MXSignpostIntervalData SignpostIntervalData() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXSignpostIntervalData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignpostIntervalData.Value, Native.Library, "signpostIntervalData"u8));
+            new MetricKit.MXSignpostIntervalData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SignpostIntervalData.Value, Native.Library, "signpostIntervalData"u8)));
         private static class Cache_TotalCount { internal static nint Value; }
         public nuint TotalCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalCount.Value, Native.Library, "totalCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TotalCount.Value, Native.Library, "totalCount"u8));
     }
     public readonly partial struct MXMetricPayload(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -485,70 +485,70 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
         private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
         private static class Cache_LatestApplicationVersion { internal static nint Value; }
         public Foundation.NSString LatestApplicationVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LatestApplicationVersion.Value, Native.Library, "latestApplicationVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LatestApplicationVersion.Value, Native.Library, "latestApplicationVersion"u8)));
         private static class Cache_IncludesMultipleApplicationVersions { internal static nint Value; }
         public bool IncludesMultipleApplicationVersions() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncludesMultipleApplicationVersions.Value, Native.Library, "includesMultipleApplicationVersions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IncludesMultipleApplicationVersions.Value, Native.Library, "includesMultipleApplicationVersions"u8));
         private static class Cache_TimeStampBegin { internal static nint Value; }
         public Foundation.NSDate TimeStampBegin() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeStampBegin.Value, Native.Library, "timeStampBegin"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeStampBegin.Value, Native.Library, "timeStampBegin"u8)));
         private static class Cache_TimeStampEnd { internal static nint Value; }
         public Foundation.NSDate TimeStampEnd() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeStampEnd.Value, Native.Library, "timeStampEnd"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeStampEnd.Value, Native.Library, "timeStampEnd"u8)));
         private static class Cache_CpuMetrics { internal static nint Value; }
         public MetricKit.MXCPUMetric CpuMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXCPUMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CpuMetrics.Value, Native.Library, "cpuMetrics"u8));
+            new MetricKit.MXCPUMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CpuMetrics.Value, Native.Library, "cpuMetrics"u8)));
         private static class Cache_GpuMetrics { internal static nint Value; }
         public MetricKit.MXGPUMetric GpuMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXGPUMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GpuMetrics.Value, Native.Library, "gpuMetrics"u8));
+            new MetricKit.MXGPUMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GpuMetrics.Value, Native.Library, "gpuMetrics"u8)));
         private static class Cache_CellularConditionMetrics { internal static nint Value; }
         public MetricKit.MXCellularConditionMetric CellularConditionMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXCellularConditionMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CellularConditionMetrics.Value, Native.Library, "cellularConditionMetrics"u8));
+            new MetricKit.MXCellularConditionMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CellularConditionMetrics.Value, Native.Library, "cellularConditionMetrics"u8)));
         private static class Cache_ApplicationTimeMetrics { internal static nint Value; }
         public MetricKit.MXAppRunTimeMetric ApplicationTimeMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXAppRunTimeMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationTimeMetrics.Value, Native.Library, "applicationTimeMetrics"u8));
+            new MetricKit.MXAppRunTimeMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationTimeMetrics.Value, Native.Library, "applicationTimeMetrics"u8)));
         private static class Cache_LocationActivityMetrics { internal static nint Value; }
         public MetricKit.MXLocationActivityMetric LocationActivityMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXLocationActivityMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationActivityMetrics.Value, Native.Library, "locationActivityMetrics"u8));
+            new MetricKit.MXLocationActivityMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocationActivityMetrics.Value, Native.Library, "locationActivityMetrics"u8)));
         private static class Cache_NetworkTransferMetrics { internal static nint Value; }
         public MetricKit.MXNetworkTransferMetric NetworkTransferMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXNetworkTransferMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkTransferMetrics.Value, Native.Library, "networkTransferMetrics"u8));
+            new MetricKit.MXNetworkTransferMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkTransferMetrics.Value, Native.Library, "networkTransferMetrics"u8)));
         private static class Cache_ApplicationLaunchMetrics { internal static nint Value; }
         public MetricKit.MXAppLaunchMetric ApplicationLaunchMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXAppLaunchMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationLaunchMetrics.Value, Native.Library, "applicationLaunchMetrics"u8));
+            new MetricKit.MXAppLaunchMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationLaunchMetrics.Value, Native.Library, "applicationLaunchMetrics"u8)));
         private static class Cache_ApplicationResponsivenessMetrics { internal static nint Value; }
         public MetricKit.MXAppResponsivenessMetric ApplicationResponsivenessMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXAppResponsivenessMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationResponsivenessMetrics.Value, Native.Library, "applicationResponsivenessMetrics"u8));
+            new MetricKit.MXAppResponsivenessMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationResponsivenessMetrics.Value, Native.Library, "applicationResponsivenessMetrics"u8)));
         private static class Cache_DiskIOMetrics { internal static nint Value; }
         public MetricKit.MXDiskIOMetric DiskIOMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXDiskIOMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiskIOMetrics.Value, Native.Library, "diskIOMetrics"u8));
+            new MetricKit.MXDiskIOMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiskIOMetrics.Value, Native.Library, "diskIOMetrics"u8)));
         private static class Cache_MemoryMetrics { internal static nint Value; }
         public MetricKit.MXMemoryMetric MemoryMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXMemoryMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MemoryMetrics.Value, Native.Library, "memoryMetrics"u8));
+            new MetricKit.MXMemoryMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MemoryMetrics.Value, Native.Library, "memoryMetrics"u8)));
         private static class Cache_DisplayMetrics { internal static nint Value; }
         public MetricKit.MXDisplayMetric DisplayMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXDisplayMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayMetrics.Value, Native.Library, "displayMetrics"u8));
+            new MetricKit.MXDisplayMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayMetrics.Value, Native.Library, "displayMetrics"u8)));
         private static class Cache_AnimationMetrics { internal static nint Value; }
         public MetricKit.MXAnimationMetric AnimationMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXAnimationMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnimationMetrics.Value, Native.Library, "animationMetrics"u8));
+            new MetricKit.MXAnimationMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AnimationMetrics.Value, Native.Library, "animationMetrics"u8)));
         private static class Cache_ApplicationExitMetrics { internal static nint Value; }
         public MetricKit.MXAppExitMetric ApplicationExitMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXAppExitMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationExitMetrics.Value, Native.Library, "applicationExitMetrics"u8));
+            new MetricKit.MXAppExitMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationExitMetrics.Value, Native.Library, "applicationExitMetrics"u8)));
         private static class Cache_DiskSpaceUsageMetrics { internal static nint Value; }
         public MetricKit.MXDiskSpaceUsageMetric DiskSpaceUsageMetrics() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXDiskSpaceUsageMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiskSpaceUsageMetrics.Value, Native.Library, "diskSpaceUsageMetrics"u8));
+            new MetricKit.MXDiskSpaceUsageMetric(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiskSpaceUsageMetrics.Value, Native.Library, "diskSpaceUsageMetrics"u8)));
         private static class Cache_SignpostMetrics { internal static nint Value; }
         public Foundation.NSArray SignpostMetrics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignpostMetrics.Value, Native.Library, "signpostMetrics"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SignpostMetrics.Value, Native.Library, "signpostMetrics"u8)));
         private static class Cache_MetaData { internal static nint Value; }
         public MetricKit.MXMetaData MetaData() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXMetaData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MetaData.Value, Native.Library, "metaData"u8));
+            new MetricKit.MXMetaData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MetaData.Value, Native.Library, "metaData"u8)));
     }
     public readonly partial struct MXSignpostRecord(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -560,31 +560,31 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
         private static class Cache_DictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary DictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
         private static class Cache_Subsystem { internal static nint Value; }
         public Foundation.NSString Subsystem() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subsystem.Value, Native.Library, "subsystem"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subsystem.Value, Native.Library, "subsystem"u8)));
         private static class Cache_Category { internal static nint Value; }
         public Foundation.NSString Category() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_BeginTimeStamp { internal static nint Value; }
         public Foundation.NSDate BeginTimeStamp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginTimeStamp.Value, Native.Library, "beginTimeStamp"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BeginTimeStamp.Value, Native.Library, "beginTimeStamp"u8)));
         private static class Cache_EndTimeStamp { internal static nint Value; }
         public Foundation.NSDate EndTimeStamp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndTimeStamp.Value, Native.Library, "endTimeStamp"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndTimeStamp.Value, Native.Library, "endTimeStamp"u8)));
         private static class Cache_Duration { internal static nint Value; }
         public Foundation.NSMeasurement Duration() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8)));
         private static class Cache_IsInterval { internal static nint Value; }
         public bool IsInterval() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInterval.Value, Native.Library, "isInterval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsInterval.Value, Native.Library, "isInterval"u8));
     }
     public readonly partial struct MXDiagnostic(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -596,19 +596,19 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
         private static class Cache_DictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary DictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
         private static class Cache_MetaData { internal static nint Value; }
         public MetricKit.MXMetaData MetaData() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXMetaData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MetaData.Value, Native.Library, "metaData"u8));
+            new MetricKit.MXMetaData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MetaData.Value, Native.Library, "metaData"u8)));
         private static class Cache_ApplicationVersion { internal static nint Value; }
         public Foundation.NSString ApplicationVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationVersion.Value, Native.Library, "applicationVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationVersion.Value, Native.Library, "applicationVersion"u8)));
         private static class Cache_SignpostData { internal static nint Value; }
         public Foundation.NSArray SignpostData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignpostData.Value, Native.Library, "signpostData"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SignpostData.Value, Native.Library, "signpostData"u8)));
     }
     public readonly partial struct MXCallStackTree(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -620,7 +620,7 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
     }
     public readonly partial struct MXCPUExceptionDiagnostic(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -631,13 +631,13 @@ public static unsafe partial class MetricKit
         public MetricKit.MXDiagnostic AsMXDiagnostic => new(Handle);
         private static class Cache_CallStackTree { internal static nint Value; }
         public MetricKit.MXCallStackTree CallStackTree() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXCallStackTree>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8));
+            new MetricKit.MXCallStackTree(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8)));
         private static class Cache_TotalCPUTime { internal static nint Value; }
         public Foundation.NSMeasurement TotalCPUTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalCPUTime.Value, Native.Library, "totalCPUTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalCPUTime.Value, Native.Library, "totalCPUTime"u8)));
         private static class Cache_TotalSampledTime { internal static nint Value; }
         public Foundation.NSMeasurement TotalSampledTime() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalSampledTime.Value, Native.Library, "totalSampledTime"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalSampledTime.Value, Native.Library, "totalSampledTime"u8)));
     }
     public readonly partial struct MXDiskWriteExceptionDiagnostic(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -648,10 +648,10 @@ public static unsafe partial class MetricKit
         public MetricKit.MXDiagnostic AsMXDiagnostic => new(Handle);
         private static class Cache_CallStackTree { internal static nint Value; }
         public MetricKit.MXCallStackTree CallStackTree() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXCallStackTree>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8));
+            new MetricKit.MXCallStackTree(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8)));
         private static class Cache_TotalWritesCaused { internal static nint Value; }
         public Foundation.NSMeasurement TotalWritesCaused() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalWritesCaused.Value, Native.Library, "totalWritesCaused"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalWritesCaused.Value, Native.Library, "totalWritesCaused"u8)));
     }
     public readonly partial struct MXHangDiagnostic(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -662,10 +662,10 @@ public static unsafe partial class MetricKit
         public MetricKit.MXDiagnostic AsMXDiagnostic => new(Handle);
         private static class Cache_CallStackTree { internal static nint Value; }
         public MetricKit.MXCallStackTree CallStackTree() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXCallStackTree>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8));
+            new MetricKit.MXCallStackTree(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8)));
         private static class Cache_HangDuration { internal static nint Value; }
         public Foundation.NSMeasurement HangDuration() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HangDuration.Value, Native.Library, "hangDuration"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HangDuration.Value, Native.Library, "hangDuration"u8)));
     }
     public readonly partial struct MXAppLaunchDiagnostic(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -676,10 +676,10 @@ public static unsafe partial class MetricKit
         public MetricKit.MXDiagnostic AsMXDiagnostic => new(Handle);
         private static class Cache_CallStackTree { internal static nint Value; }
         public MetricKit.MXCallStackTree CallStackTree() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXCallStackTree>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8));
+            new MetricKit.MXCallStackTree(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8)));
         private static class Cache_LaunchDuration { internal static nint Value; }
         public Foundation.NSMeasurement LaunchDuration() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LaunchDuration.Value, Native.Library, "launchDuration"u8));
+            new Foundation.NSMeasurement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LaunchDuration.Value, Native.Library, "launchDuration"u8)));
     }
     public readonly partial struct MXCrashDiagnosticObjectiveCExceptionReason(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -691,28 +691,28 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
         private static class Cache_DictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary DictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
         private static class Cache_ComposedMessage { internal static nint Value; }
         public Foundation.NSString ComposedMessage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComposedMessage.Value, Native.Library, "composedMessage"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ComposedMessage.Value, Native.Library, "composedMessage"u8)));
         private static class Cache_FormatString { internal static nint Value; }
         public Foundation.NSString FormatString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FormatString.Value, Native.Library, "formatString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FormatString.Value, Native.Library, "formatString"u8)));
         private static class Cache_Arguments { internal static nint Value; }
         public Foundation.NSArray Arguments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Arguments.Value, Native.Library, "arguments"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Arguments.Value, Native.Library, "arguments"u8)));
         private static class Cache_ExceptionType { internal static nint Value; }
         public Foundation.NSString ExceptionType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionType.Value, Native.Library, "exceptionType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExceptionType.Value, Native.Library, "exceptionType"u8)));
         private static class Cache_ClassName { internal static nint Value; }
         public Foundation.NSString ClassName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClassName.Value, Native.Library, "className"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClassName.Value, Native.Library, "className"u8)));
         private static class Cache_ExceptionName { internal static nint Value; }
         public Foundation.NSString ExceptionName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionName.Value, Native.Library, "exceptionName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExceptionName.Value, Native.Library, "exceptionName"u8)));
     }
     public readonly partial struct MXCrashDiagnostic(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -723,25 +723,25 @@ public static unsafe partial class MetricKit
         public MetricKit.MXDiagnostic AsMXDiagnostic => new(Handle);
         private static class Cache_CallStackTree { internal static nint Value; }
         public MetricKit.MXCallStackTree CallStackTree() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXCallStackTree>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8));
+            new MetricKit.MXCallStackTree(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallStackTree.Value, Native.Library, "callStackTree"u8)));
         private static class Cache_TerminationReason { internal static nint Value; }
         public Foundation.NSString TerminationReason() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TerminationReason.Value, Native.Library, "terminationReason"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TerminationReason.Value, Native.Library, "terminationReason"u8)));
         private static class Cache_VirtualMemoryRegionInfo { internal static nint Value; }
         public Foundation.NSString VirtualMemoryRegionInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualMemoryRegionInfo.Value, Native.Library, "virtualMemoryRegionInfo"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VirtualMemoryRegionInfo.Value, Native.Library, "virtualMemoryRegionInfo"u8)));
         private static class Cache_ExceptionType { internal static nint Value; }
         public Foundation.NSNumber ExceptionType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionType.Value, Native.Library, "exceptionType"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExceptionType.Value, Native.Library, "exceptionType"u8)));
         private static class Cache_ExceptionCode { internal static nint Value; }
         public Foundation.NSNumber ExceptionCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionCode.Value, Native.Library, "exceptionCode"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExceptionCode.Value, Native.Library, "exceptionCode"u8)));
         private static class Cache_Signal { internal static nint Value; }
         public Foundation.NSNumber Signal() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Signal.Value, Native.Library, "signal"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Signal.Value, Native.Library, "signal"u8)));
         private static class Cache_ExceptionReason { internal static nint Value; }
         public MetricKit.MXCrashDiagnosticObjectiveCExceptionReason ExceptionReason() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXCrashDiagnosticObjectiveCExceptionReason>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionReason.Value, Native.Library, "exceptionReason"u8));
+            new MetricKit.MXCrashDiagnosticObjectiveCExceptionReason(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExceptionReason.Value, Native.Library, "exceptionReason"u8)));
     }
     public readonly partial struct MXDiagnosticPayload(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -753,28 +753,28 @@ public static unsafe partial class MetricKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
         private static class Cache_DictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary DictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
         private static class Cache_CpuExceptionDiagnostics { internal static nint Value; }
         public Foundation.NSArray CpuExceptionDiagnostics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CpuExceptionDiagnostics.Value, Native.Library, "cpuExceptionDiagnostics"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CpuExceptionDiagnostics.Value, Native.Library, "cpuExceptionDiagnostics"u8)));
         private static class Cache_DiskWriteExceptionDiagnostics { internal static nint Value; }
         public Foundation.NSArray DiskWriteExceptionDiagnostics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiskWriteExceptionDiagnostics.Value, Native.Library, "diskWriteExceptionDiagnostics"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiskWriteExceptionDiagnostics.Value, Native.Library, "diskWriteExceptionDiagnostics"u8)));
         private static class Cache_HangDiagnostics { internal static nint Value; }
         public Foundation.NSArray HangDiagnostics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HangDiagnostics.Value, Native.Library, "hangDiagnostics"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HangDiagnostics.Value, Native.Library, "hangDiagnostics"u8)));
         private static class Cache_CrashDiagnostics { internal static nint Value; }
         public Foundation.NSArray CrashDiagnostics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CrashDiagnostics.Value, Native.Library, "crashDiagnostics"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CrashDiagnostics.Value, Native.Library, "crashDiagnostics"u8)));
         private static class Cache_TimeStampBegin { internal static nint Value; }
         public Foundation.NSDate TimeStampBegin() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeStampBegin.Value, Native.Library, "timeStampBegin"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeStampBegin.Value, Native.Library, "timeStampBegin"u8)));
         private static class Cache_TimeStampEnd { internal static nint Value; }
         public Foundation.NSDate TimeStampEnd() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeStampEnd.Value, Native.Library, "timeStampEnd"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeStampEnd.Value, Native.Library, "timeStampEnd"u8)));
     }
     public readonly partial struct MXMetricManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -785,28 +785,28 @@ public static unsafe partial class MetricKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MakeLogHandleWithCategory { internal static nint Value; }
         public static ObjCRuntime.NSObject MakeLogHandleWithCategory(Foundation.NSString arg_category) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MakeLogHandleWithCategory.Value, Native.Library, "makeLogHandleWithCategory:"u8), arg_category);
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MakeLogHandleWithCategory.Value, Native.Library, "makeLogHandleWithCategory:"u8), arg_category.Handle));
         private static class Cache_AddSubscriber { internal static nint Value; }
         public void AddSubscriber(MetricKit.MXMetricManagerSubscriberProtocol arg_subscriber) =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXMetricManagerSubscriberProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddSubscriber.Value, Native.Library, "addSubscriber:"u8), arg_subscriber);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSubscriber.Value, Native.Library, "addSubscriber:"u8), arg_subscriber.Handle);
         private static class Cache_RemoveSubscriber { internal static nint Value; }
         public void RemoveSubscriber(MetricKit.MXMetricManagerSubscriberProtocol arg_subscriber) =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXMetricManagerSubscriberProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveSubscriber.Value, Native.Library, "removeSubscriber:"u8), arg_subscriber);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveSubscriber.Value, Native.Library, "removeSubscriber:"u8), arg_subscriber.Handle);
         private static class Cache_ExtendLaunchMeasurementForTaskIDError { internal static nint Value; }
         public static bool ExtendLaunchMeasurementForTaskIDError(Foundation.NSString arg_taskID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExtendLaunchMeasurementForTaskIDError.Value, Native.Library, "extendLaunchMeasurementForTaskID:error:"u8), arg_taskID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExtendLaunchMeasurementForTaskIDError.Value, Native.Library, "extendLaunchMeasurementForTaskID:error:"u8), arg_taskID.Handle, arg_error);
         private static class Cache_FinishExtendedLaunchMeasurementForTaskIDError { internal static nint Value; }
         public static bool FinishExtendedLaunchMeasurementForTaskIDError(Foundation.NSString arg_taskID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FinishExtendedLaunchMeasurementForTaskIDError.Value, Native.Library, "finishExtendedLaunchMeasurementForTaskID:error:"u8), arg_taskID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FinishExtendedLaunchMeasurementForTaskIDError.Value, Native.Library, "finishExtendedLaunchMeasurementForTaskID:error:"u8), arg_taskID.Handle, arg_error);
         private static class Cache_PastPayloads { internal static nint Value; }
         public Foundation.NSArray PastPayloads() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PastPayloads.Value, Native.Library, "pastPayloads"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PastPayloads.Value, Native.Library, "pastPayloads"u8)));
         private static class Cache_PastDiagnosticPayloads { internal static nint Value; }
         public Foundation.NSArray PastDiagnosticPayloads() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PastDiagnosticPayloads.Value, Native.Library, "pastDiagnosticPayloads"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PastDiagnosticPayloads.Value, Native.Library, "pastDiagnosticPayloads"u8)));
         private static class Cache_SharedManager { internal static nint Value; }
         public static MetricKit.MXMetricManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, MetricKit.MXMetricManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new MetricKit.MXMetricManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
     }
     public readonly partial struct MXMetricManagerSubscriberProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -819,12 +819,12 @@ public static unsafe partial class MetricKit
         public bool CanInvoke_DidReceiveMetricPayloads() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidReceiveMetricPayloads.Value, Native.Library, "didReceiveMetricPayloads:"u8)));
         public void DidReceiveMetricPayloads(Foundation.NSArray arg_payloads) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveMetricPayloads.Value, Native.Library, "didReceiveMetricPayloads:"u8), arg_payloads);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveMetricPayloads.Value, Native.Library, "didReceiveMetricPayloads:"u8), arg_payloads.Handle);
         private static class Cache_DidReceiveDiagnosticPayloads { internal static nint Value; }
         public bool CanInvoke_DidReceiveDiagnosticPayloads() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidReceiveDiagnosticPayloads.Value, Native.Library, "didReceiveDiagnosticPayloads:"u8)));
         public void DidReceiveDiagnosticPayloads(Foundation.NSArray arg_payloads) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveDiagnosticPayloads.Value, Native.Library, "didReceiveDiagnosticPayloads:"u8), arg_payloads);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveDiagnosticPayloads.Value, Native.Library, "didReceiveDiagnosticPayloads:"u8), arg_payloads.Handle);
     }
     public enum MXErrorCode : long
     {

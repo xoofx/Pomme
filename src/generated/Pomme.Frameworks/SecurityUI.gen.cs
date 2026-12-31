@@ -15,33 +15,33 @@ public static unsafe partial class SecurityUI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTrust { internal static nint Value; }
         public SFCertificatePresentation InitWithTrust(void* arg_trust) =>
-            ((delegate* unmanaged<nint, nint, void*, SFCertificatePresentation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTrust.Value, Native.Library, "initWithTrust:"u8), arg_trust);
+            new SFCertificatePresentation(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTrust.Value, Native.Library, "initWithTrust:"u8), arg_trust));
         private static class Cache_PresentSheetInWindowDismissHandler { internal static nint Value; }
         public void PresentSheetInWindowDismissHandler(AppKit.NSWindow arg_window, nint arg_dismissHandler) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentSheetInWindowDismissHandler.Value, Native.Library, "presentSheetInWindow:dismissHandler:"u8), arg_window, arg_dismissHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PresentSheetInWindowDismissHandler.Value, Native.Library, "presentSheetInWindow:dismissHandler:"u8), arg_window.Handle, arg_dismissHandler);
         private static class Cache_DismissSheet { internal static nint Value; }
         public void DismissSheet() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DismissSheet.Value, Native.Library, "dismissSheet"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DismissSheet.Value, Native.Library, "dismissSheet"u8));
         private static class Cache_Trust { internal static nint Value; }
         public void* Trust() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Trust.Value, Native.Library, "trust"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Trust.Value, Native.Library, "trust"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SetTitle { internal static nint Value; }
         public void SetTitle(Foundation.NSString arg_title) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), arg_title.Handle);
         private static class Cache_Message { internal static nint Value; }
         public Foundation.NSString Message() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8)));
         private static class Cache_SetMessage { internal static nint Value; }
         public void SetMessage(Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMessage.Value, Native.Library, "setMessage:"u8), arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMessage.Value, Native.Library, "setMessage:"u8), arg_message.Handle);
         private static class Cache_HelpURL { internal static nint Value; }
         public Foundation.NSURL HelpURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HelpURL.Value, Native.Library, "helpURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HelpURL.Value, Native.Library, "helpURL"u8)));
         private static class Cache_SetHelpURL { internal static nint Value; }
         public void SetHelpURL(Foundation.NSURL arg_helpURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHelpURL.Value, Native.Library, "setHelpURL:"u8), arg_helpURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHelpURL.Value, Native.Library, "setHelpURL:"u8), arg_helpURL.Handle);
     }
 }

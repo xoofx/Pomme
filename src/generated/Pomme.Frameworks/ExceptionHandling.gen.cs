@@ -15,25 +15,25 @@ public static unsafe partial class ExceptionHandling
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultExceptionHandler { internal static nint Value; }
         public static ExceptionHandling.NSExceptionHandler DefaultExceptionHandler() =>
-            ((delegate* unmanaged<nint, nint, ExceptionHandling.NSExceptionHandler>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultExceptionHandler.Value, Native.Library, "defaultExceptionHandler"u8));
+            new ExceptionHandling.NSExceptionHandler(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultExceptionHandler.Value, Native.Library, "defaultExceptionHandler"u8)));
         private static class Cache_SetExceptionHandlingMask { internal static nint Value; }
         public void SetExceptionHandlingMask(nuint arg_aMask) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExceptionHandlingMask.Value, Native.Library, "setExceptionHandlingMask:"u8), arg_aMask);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExceptionHandlingMask.Value, Native.Library, "setExceptionHandlingMask:"u8), arg_aMask);
         private static class Cache_ExceptionHandlingMask { internal static nint Value; }
         public nuint ExceptionHandlingMask() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHandlingMask.Value, Native.Library, "exceptionHandlingMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHandlingMask.Value, Native.Library, "exceptionHandlingMask"u8));
         private static class Cache_SetExceptionHangingMask { internal static nint Value; }
         public void SetExceptionHangingMask(nuint arg_aMask) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExceptionHangingMask.Value, Native.Library, "setExceptionHangingMask:"u8), arg_aMask);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExceptionHangingMask.Value, Native.Library, "setExceptionHangingMask:"u8), arg_aMask);
         private static class Cache_ExceptionHangingMask { internal static nint Value; }
         public nuint ExceptionHangingMask() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHangingMask.Value, Native.Library, "exceptionHangingMask"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHangingMask.Value, Native.Library, "exceptionHangingMask"u8));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.ObjCObject arg_anObject) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_anObject);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_anObject.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.ObjCObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
     }
     public static NSObjectCategory AsExceptionHandling(this ObjCRuntime.NSObject value) => new(value.Handle);
     public readonly partial struct NSObjectCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -44,10 +44,10 @@ public static unsafe partial class ExceptionHandling
         public ObjCRuntime.NSObject Receiver => new(Handle);
         private static class Cache_ExceptionHandlerShouldLogExceptionMask { internal static nint Value; }
         public bool ExceptionHandlerShouldLogExceptionMask(ExceptionHandling.NSExceptionHandler arg_sender, Foundation.NSException arg_exception, nuint arg_aMask) =>
-            ((delegate* unmanaged<nint, nint, ExceptionHandling.NSExceptionHandler, Foundation.NSException, nuint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHandlerShouldLogExceptionMask.Value, Native.Library, "exceptionHandler:shouldLogException:mask:"u8), arg_sender, arg_exception, arg_aMask);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHandlerShouldLogExceptionMask.Value, Native.Library, "exceptionHandler:shouldLogException:mask:"u8), arg_sender.Handle, arg_exception.Handle, arg_aMask);
         private static class Cache_ExceptionHandlerShouldHandleExceptionMask { internal static nint Value; }
         public bool ExceptionHandlerShouldHandleExceptionMask(ExceptionHandling.NSExceptionHandler arg_sender, Foundation.NSException arg_exception, nuint arg_aMask) =>
-            ((delegate* unmanaged<nint, nint, ExceptionHandling.NSExceptionHandler, Foundation.NSException, nuint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHandlerShouldHandleExceptionMask.Value, Native.Library, "exceptionHandler:shouldHandleException:mask:"u8), arg_sender, arg_exception, arg_aMask);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHandlerShouldHandleExceptionMask.Value, Native.Library, "exceptionHandler:shouldHandleException:mask:"u8), arg_sender.Handle, arg_exception.Handle, arg_aMask);
     }
     public const uint NSLogUncaughtExceptionMask = unchecked((uint)1);
     public const uint NSHandleUncaughtExceptionMask = unchecked((uint)2);
@@ -66,7 +66,7 @@ public static unsafe partial class ExceptionHandling
     public const uint NSHangOnOtherExceptionMask = unchecked((uint)16);
     private static class Cache_NSExceptionHandlerResume { internal static nint Value; }
     public static void NSExceptionHandlerResume() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_NSExceptionHandlerResume.Value, Native.Library, "NSExceptionHandlerResume"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_NSExceptionHandlerResume.Value, Native.Library, "NSExceptionHandlerResume"), "NSExceptionHandlerResume");
     private static class Cache_NSUncaughtSystemExceptionException { internal static nint Value; }
     public static Foundation.NSString NSUncaughtSystemExceptionException => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSUncaughtSystemExceptionException.Value, Native.Library, "NSUncaughtSystemExceptionException");
     private static class Cache_NSUncaughtRuntimeErrorException { internal static nint Value; }

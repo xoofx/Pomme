@@ -37,13 +37,13 @@ public static unsafe partial class AVFAudio
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_Format { internal static nint Value; }
         public AVFAudio.AVAudioFormat Format() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8)));
         private static class Cache_AudioBufferList { internal static nint Value; }
         public CoreAudioTypes.AudioBufferList* AudioBufferList() =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioBufferList*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioBufferList.Value, Native.Library, "audioBufferList"u8));
+            (CoreAudioTypes.AudioBufferList*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AudioBufferList.Value, Native.Library, "audioBufferList"u8));
         private static class Cache_MutableAudioBufferList { internal static nint Value; }
         public CoreAudioTypes.AudioBufferList* MutableAudioBufferList() =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioBufferList*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MutableAudioBufferList.Value, Native.Library, "mutableAudioBufferList"u8));
+            (CoreAudioTypes.AudioBufferList*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MutableAudioBufferList.Value, Native.Library, "mutableAudioBufferList"u8));
     }
     public readonly partial struct AVAudioFormat(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -55,64 +55,64 @@ public static unsafe partial class AVFAudio
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithStreamDescription { internal static nint Value; }
         public AVAudioFormat InitWithStreamDescription(CoreAudioTypes.AudioStreamBasicDescription* arg_asbd) =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioStreamBasicDescription*, AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithStreamDescription.Value, Native.Library, "initWithStreamDescription:"u8), arg_asbd);
+            new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithStreamDescription.Value, Native.Library, "initWithStreamDescription:"u8), arg_asbd));
         private static class Cache_InitWithStreamDescriptionChannelLayout { internal static nint Value; }
         public AVAudioFormat InitWithStreamDescriptionChannelLayout(CoreAudioTypes.AudioStreamBasicDescription* arg_asbd, AVFAudio.AVAudioChannelLayout arg_layout) =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioStreamBasicDescription*, AVFAudio.AVAudioChannelLayout, AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithStreamDescriptionChannelLayout.Value, Native.Library, "initWithStreamDescription:channelLayout:"u8), arg_asbd, arg_layout);
+            new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithStreamDescriptionChannelLayout.Value, Native.Library, "initWithStreamDescription:channelLayout:"u8), arg_asbd, arg_layout.Handle));
         private static class Cache_InitStandardFormatWithSampleRateChannels { internal static nint Value; }
         public AVAudioFormat InitStandardFormatWithSampleRateChannels(double arg_sampleRate, uint arg_channels) =>
-            ((delegate* unmanaged<nint, nint, double, uint, AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitStandardFormatWithSampleRateChannels.Value, Native.Library, "initStandardFormatWithSampleRate:channels:"u8), arg_sampleRate, arg_channels);
+            new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_double_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitStandardFormatWithSampleRateChannels.Value, Native.Library, "initStandardFormatWithSampleRate:channels:"u8), arg_sampleRate, arg_channels));
         private static class Cache_InitStandardFormatWithSampleRateChannelLayout { internal static nint Value; }
         public AVAudioFormat InitStandardFormatWithSampleRateChannelLayout(double arg_sampleRate, AVFAudio.AVAudioChannelLayout arg_layout) =>
-            ((delegate* unmanaged<nint, nint, double, AVFAudio.AVAudioChannelLayout, AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitStandardFormatWithSampleRateChannelLayout.Value, Native.Library, "initStandardFormatWithSampleRate:channelLayout:"u8), arg_sampleRate, arg_layout);
+            new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitStandardFormatWithSampleRateChannelLayout.Value, Native.Library, "initStandardFormatWithSampleRate:channelLayout:"u8), arg_sampleRate, arg_layout.Handle));
         private static class Cache_InitWithCommonFormatSampleRateChannelsInterleaved { internal static nint Value; }
         public AVAudioFormat InitWithCommonFormatSampleRateChannelsInterleaved(AVFAudio.AVAudioCommonFormat arg_format, double arg_sampleRate, uint arg_channels, bool arg_interleaved) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioCommonFormat, double, uint, bool, AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommonFormatSampleRateChannelsInterleaved.Value, Native.Library, "initWithCommonFormat:sampleRate:channels:interleaved:"u8), arg_format, arg_sampleRate, arg_channels, arg_interleaved);
+            new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_ulong_double_uint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommonFormatSampleRateChannelsInterleaved.Value, Native.Library, "initWithCommonFormat:sampleRate:channels:interleaved:"u8), (ulong)arg_format, arg_sampleRate, arg_channels, arg_interleaved));
         private static class Cache_InitWithCommonFormatSampleRateInterleavedChannelLayout { internal static nint Value; }
         public AVAudioFormat InitWithCommonFormatSampleRateInterleavedChannelLayout(AVFAudio.AVAudioCommonFormat arg_format, double arg_sampleRate, bool arg_interleaved, AVFAudio.AVAudioChannelLayout arg_layout) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioCommonFormat, double, bool, AVFAudio.AVAudioChannelLayout, AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommonFormatSampleRateInterleavedChannelLayout.Value, Native.Library, "initWithCommonFormat:sampleRate:interleaved:channelLayout:"u8), arg_format, arg_sampleRate, arg_interleaved, arg_layout);
+            new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_ulong_double_bool_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommonFormatSampleRateInterleavedChannelLayout.Value, Native.Library, "initWithCommonFormat:sampleRate:interleaved:channelLayout:"u8), (ulong)arg_format, arg_sampleRate, arg_interleaved, arg_layout.Handle));
         private static class Cache_InitWithSettings { internal static nint Value; }
         public AVAudioFormat InitWithSettings(Foundation.NSDictionary arg_settings) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSettings.Value, Native.Library, "initWithSettings:"u8), arg_settings);
+            new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSettings.Value, Native.Library, "initWithSettings:"u8), arg_settings.Handle));
         private static class Cache_InitWithCMAudioFormatDescription { internal static nint Value; }
         public AVAudioFormat InitWithCMAudioFormatDescription(void* arg_formatDescription) =>
-            ((delegate* unmanaged<nint, nint, void*, AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCMAudioFormatDescription.Value, Native.Library, "initWithCMAudioFormatDescription:"u8), arg_formatDescription);
+            new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCMAudioFormatDescription.Value, Native.Library, "initWithCMAudioFormatDescription:"u8), arg_formatDescription));
         private static class Cache_IsEqual { internal static nint Value; }
         public bool IsEqual(ObjCRuntime.ObjCObject arg_object) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_object);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_object.Handle);
         private static class Cache_IsStandard { internal static nint Value; }
         public bool IsStandard() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStandard.Value, Native.Library, "isStandard"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsStandard.Value, Native.Library, "isStandard"u8));
         private static class Cache_CommonFormat { internal static nint Value; }
         public AVFAudio.AVAudioCommonFormat CommonFormat() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioCommonFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommonFormat.Value, Native.Library, "commonFormat"u8));
+            (AVFAudio.AVAudioCommonFormat)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_CommonFormat.Value, Native.Library, "commonFormat"u8));
         private static class Cache_ChannelCount { internal static nint Value; }
         public uint ChannelCount() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelCount.Value, Native.Library, "channelCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ChannelCount.Value, Native.Library, "channelCount"u8));
         private static class Cache_SampleRate { internal static nint Value; }
         public double SampleRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleRate.Value, Native.Library, "sampleRate"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SampleRate.Value, Native.Library, "sampleRate"u8));
         private static class Cache_IsInterleaved { internal static nint Value; }
         public bool IsInterleaved() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInterleaved.Value, Native.Library, "isInterleaved"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsInterleaved.Value, Native.Library, "isInterleaved"u8));
         private static class Cache_StreamDescription { internal static nint Value; }
         public CoreAudioTypes.AudioStreamBasicDescription* StreamDescription() =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioStreamBasicDescription*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamDescription.Value, Native.Library, "streamDescription"u8));
+            (CoreAudioTypes.AudioStreamBasicDescription*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_StreamDescription.Value, Native.Library, "streamDescription"u8));
         private static class Cache_ChannelLayout { internal static nint Value; }
         public AVFAudio.AVAudioChannelLayout ChannelLayout() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelLayout.Value, Native.Library, "channelLayout"u8));
+            new AVFAudio.AVAudioChannelLayout(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChannelLayout.Value, Native.Library, "channelLayout"u8)));
         private static class Cache_MagicCookie { internal static nint Value; }
         public Foundation.NSData MagicCookie() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MagicCookie.Value, Native.Library, "magicCookie"u8));
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MagicCookie.Value, Native.Library, "magicCookie"u8)));
         private static class Cache_SetMagicCookie { internal static nint Value; }
         public void SetMagicCookie(Foundation.NSData arg_magicCookie) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMagicCookie.Value, Native.Library, "setMagicCookie:"u8), arg_magicCookie);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMagicCookie.Value, Native.Library, "setMagicCookie:"u8), arg_magicCookie.Handle);
         private static class Cache_Settings { internal static nint Value; }
         public Foundation.NSDictionary Settings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8)));
         private static class Cache_FormatDescription { internal static nint Value; }
         public void* FormatDescription() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FormatDescription.Value, Native.Library, "formatDescription"u8));
+            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FormatDescription.Value, Native.Library, "formatDescription"u8));
     }
     public readonly partial struct AVAudioChannelLayout(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -124,28 +124,28 @@ public static unsafe partial class AVFAudio
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithLayoutTag { internal static nint Value; }
         public AVAudioChannelLayout InitWithLayoutTag(uint arg_layoutTag) =>
-            ((delegate* unmanaged<nint, nint, uint, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayoutTag.Value, Native.Library, "initWithLayoutTag:"u8), arg_layoutTag);
+            new AVAudioChannelLayout(PommeAppKitDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayoutTag.Value, Native.Library, "initWithLayoutTag:"u8), arg_layoutTag));
         private static class Cache_InitWithLayout { internal static nint Value; }
         public AVAudioChannelLayout InitWithLayout(CoreAudioTypes.AudioChannelLayout* arg_layout) =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioChannelLayout*, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayout.Value, Native.Library, "initWithLayout:"u8), arg_layout);
+            new AVAudioChannelLayout(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayout.Value, Native.Library, "initWithLayout:"u8), arg_layout));
         private static class Cache_IsEqual { internal static nint Value; }
         public bool IsEqual(ObjCRuntime.ObjCObject arg_object) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_object);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_object.Handle);
         private static class Cache_LayoutWithLayoutTag { internal static nint Value; }
         public static AVAudioChannelLayout LayoutWithLayoutTag(uint arg_layoutTag) =>
-            ((delegate* unmanaged<nint, nint, uint, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutWithLayoutTag.Value, Native.Library, "layoutWithLayoutTag:"u8), arg_layoutTag);
+            new AVAudioChannelLayout(PommeAppKitDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutWithLayoutTag.Value, Native.Library, "layoutWithLayoutTag:"u8), arg_layoutTag));
         private static class Cache_LayoutWithLayout { internal static nint Value; }
         public static AVAudioChannelLayout LayoutWithLayout(CoreAudioTypes.AudioChannelLayout* arg_layout) =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioChannelLayout*, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutWithLayout.Value, Native.Library, "layoutWithLayout:"u8), arg_layout);
+            new AVAudioChannelLayout(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutWithLayout.Value, Native.Library, "layoutWithLayout:"u8), arg_layout));
         private static class Cache_LayoutTag { internal static nint Value; }
         public uint LayoutTag() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayoutTag.Value, Native.Library, "layoutTag"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_LayoutTag.Value, Native.Library, "layoutTag"u8));
         private static class Cache_Layout { internal static nint Value; }
         public CoreAudioTypes.AudioChannelLayout* Layout() =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioChannelLayout*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Layout.Value, Native.Library, "layout"u8));
+            (CoreAudioTypes.AudioChannelLayout*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Layout.Value, Native.Library, "layout"u8));
         private static class Cache_ChannelCount { internal static nint Value; }
         public uint ChannelCount() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelCount.Value, Native.Library, "channelCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ChannelCount.Value, Native.Library, "channelCount"u8));
     }
     public readonly partial struct AVAudioPCMBuffer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -156,31 +156,31 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioBuffer AsAVAudioBuffer => new(Handle);
         private static class Cache_InitWithPCMFormatFrameCapacity { internal static nint Value; }
         public AVAudioPCMBuffer InitWithPCMFormatFrameCapacity(AVFAudio.AVAudioFormat arg_format, uint arg_frameCapacity) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, uint, AVAudioPCMBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPCMFormatFrameCapacity.Value, Native.Library, "initWithPCMFormat:frameCapacity:"u8), arg_format, arg_frameCapacity);
+            new AVAudioPCMBuffer(PommeAppKitDispatch.msg_nint_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPCMFormatFrameCapacity.Value, Native.Library, "initWithPCMFormat:frameCapacity:"u8), arg_format.Handle, arg_frameCapacity));
         private static class Cache_InitWithPCMFormatBufferListNoCopyDeallocator { internal static nint Value; }
         public AVAudioPCMBuffer InitWithPCMFormatBufferListNoCopyDeallocator(AVFAudio.AVAudioFormat arg_format, CoreAudioTypes.AudioBufferList* arg_bufferList, nint arg_deallocator) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, CoreAudioTypes.AudioBufferList*, nint, AVAudioPCMBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPCMFormatBufferListNoCopyDeallocator.Value, Native.Library, "initWithPCMFormat:bufferListNoCopy:deallocator:"u8), arg_format, arg_bufferList, arg_deallocator);
+            new AVAudioPCMBuffer(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPCMFormatBufferListNoCopyDeallocator.Value, Native.Library, "initWithPCMFormat:bufferListNoCopy:deallocator:"u8), arg_format.Handle, arg_bufferList, arg_deallocator));
         private static class Cache_FrameCapacity { internal static nint Value; }
         public uint FrameCapacity() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameCapacity.Value, Native.Library, "frameCapacity"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_FrameCapacity.Value, Native.Library, "frameCapacity"u8));
         private static class Cache_FrameLength { internal static nint Value; }
         public uint FrameLength() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameLength.Value, Native.Library, "frameLength"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_FrameLength.Value, Native.Library, "frameLength"u8));
         private static class Cache_SetFrameLength { internal static nint Value; }
         public void SetFrameLength(uint arg_frameLength) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrameLength.Value, Native.Library, "setFrameLength:"u8), arg_frameLength);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrameLength.Value, Native.Library, "setFrameLength:"u8), arg_frameLength);
         private static class Cache_Stride { internal static nint Value; }
         public nuint Stride() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stride.Value, Native.Library, "stride"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Stride.Value, Native.Library, "stride"u8));
         private static class Cache_FloatChannelData { internal static nint Value; }
         public float** FloatChannelData() =>
-            ((delegate* unmanaged<nint, nint, float**>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FloatChannelData.Value, Native.Library, "floatChannelData"u8));
+            (float**)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FloatChannelData.Value, Native.Library, "floatChannelData"u8));
         private static class Cache_Int16ChannelData { internal static nint Value; }
         public short** Int16ChannelData() =>
-            ((delegate* unmanaged<nint, nint, short**>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Int16ChannelData.Value, Native.Library, "int16ChannelData"u8));
+            (short**)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Int16ChannelData.Value, Native.Library, "int16ChannelData"u8));
         private static class Cache_Int32ChannelData { internal static nint Value; }
         public int** Int32ChannelData() =>
-            ((delegate* unmanaged<nint, nint, int**>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Int32ChannelData.Value, Native.Library, "int32ChannelData"u8));
+            (int**)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Int32ChannelData.Value, Native.Library, "int32ChannelData"u8));
     }
     public readonly partial struct AVAudioCompressedBuffer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -191,40 +191,40 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioBuffer AsAVAudioBuffer => new(Handle);
         private static class Cache_InitWithFormatPacketCapacityMaximumPacketSize { internal static nint Value; }
         public AVAudioCompressedBuffer InitWithFormatPacketCapacityMaximumPacketSize(AVFAudio.AVAudioFormat arg_format, uint arg_packetCapacity, nint arg_maximumPacketSize) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, uint, nint, AVAudioCompressedBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormatPacketCapacityMaximumPacketSize.Value, Native.Library, "initWithFormat:packetCapacity:maximumPacketSize:"u8), arg_format, arg_packetCapacity, arg_maximumPacketSize);
+            new AVAudioCompressedBuffer(PommeAppKitDispatch.msg_nint_nint_nint_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormatPacketCapacityMaximumPacketSize.Value, Native.Library, "initWithFormat:packetCapacity:maximumPacketSize:"u8), arg_format.Handle, arg_packetCapacity, arg_maximumPacketSize));
         private static class Cache_InitWithFormatPacketCapacity { internal static nint Value; }
         public AVAudioCompressedBuffer InitWithFormatPacketCapacity(AVFAudio.AVAudioFormat arg_format, uint arg_packetCapacity) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, uint, AVAudioCompressedBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormatPacketCapacity.Value, Native.Library, "initWithFormat:packetCapacity:"u8), arg_format, arg_packetCapacity);
+            new AVAudioCompressedBuffer(PommeAppKitDispatch.msg_nint_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormatPacketCapacity.Value, Native.Library, "initWithFormat:packetCapacity:"u8), arg_format.Handle, arg_packetCapacity));
         private static class Cache_PacketCapacity { internal static nint Value; }
         public uint PacketCapacity() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PacketCapacity.Value, Native.Library, "packetCapacity"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PacketCapacity.Value, Native.Library, "packetCapacity"u8));
         private static class Cache_PacketCount { internal static nint Value; }
         public uint PacketCount() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PacketCount.Value, Native.Library, "packetCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PacketCount.Value, Native.Library, "packetCount"u8));
         private static class Cache_SetPacketCount { internal static nint Value; }
         public void SetPacketCount(uint arg_packetCount) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPacketCount.Value, Native.Library, "setPacketCount:"u8), arg_packetCount);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPacketCount.Value, Native.Library, "setPacketCount:"u8), arg_packetCount);
         private static class Cache_MaximumPacketSize { internal static nint Value; }
         public nint MaximumPacketSize() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumPacketSize.Value, Native.Library, "maximumPacketSize"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumPacketSize.Value, Native.Library, "maximumPacketSize"u8));
         private static class Cache_Data { internal static nint Value; }
         public void* Data() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
         private static class Cache_ByteCapacity { internal static nint Value; }
         public uint ByteCapacity() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ByteCapacity.Value, Native.Library, "byteCapacity"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ByteCapacity.Value, Native.Library, "byteCapacity"u8));
         private static class Cache_ByteLength { internal static nint Value; }
         public uint ByteLength() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ByteLength.Value, Native.Library, "byteLength"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ByteLength.Value, Native.Library, "byteLength"u8));
         private static class Cache_SetByteLength { internal static nint Value; }
         public void SetByteLength(uint arg_byteLength) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetByteLength.Value, Native.Library, "setByteLength:"u8), arg_byteLength);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetByteLength.Value, Native.Library, "setByteLength:"u8), arg_byteLength);
         private static class Cache_PacketDescriptions { internal static nint Value; }
         public CoreAudioTypes.AudioStreamPacketDescription* PacketDescriptions() =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioStreamPacketDescription*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PacketDescriptions.Value, Native.Library, "packetDescriptions"u8));
+            (CoreAudioTypes.AudioStreamPacketDescription*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PacketDescriptions.Value, Native.Library, "packetDescriptions"u8));
         private static class Cache_PacketDependencies { internal static nint Value; }
         public CoreAudioTypes.AudioStreamPacketDependencyDescription* PacketDependencies() =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioStreamPacketDependencyDescription*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PacketDependencies.Value, Native.Library, "packetDependencies"u8));
+            (CoreAudioTypes.AudioStreamPacketDependencyDescription*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PacketDependencies.Value, Native.Library, "packetDependencies"u8));
     }
     public readonly partial struct AVAudioTime(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -235,55 +235,55 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithAudioTimeStampSampleRate { internal static nint Value; }
         public AVAudioTime InitWithAudioTimeStampSampleRate(CoreAudioTypes.AudioTimeStamp* arg_ts, double arg_sampleRate) =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioTimeStamp*, double, AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioTimeStampSampleRate.Value, Native.Library, "initWithAudioTimeStamp:sampleRate:"u8), arg_ts, arg_sampleRate);
+            new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_ptr_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioTimeStampSampleRate.Value, Native.Library, "initWithAudioTimeStamp:sampleRate:"u8), arg_ts, arg_sampleRate));
         private static class Cache_InitWithHostTime { internal static nint Value; }
         public AVAudioTime InitWithHostTime(ulong arg_hostTime) =>
-            ((delegate* unmanaged<nint, nint, ulong, AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHostTime.Value, Native.Library, "initWithHostTime:"u8), arg_hostTime);
+            new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHostTime.Value, Native.Library, "initWithHostTime:"u8), arg_hostTime));
         private static class Cache_InitWithSampleTimeAtRate { internal static nint Value; }
         public AVAudioTime InitWithSampleTimeAtRate(long arg_sampleTime, double arg_sampleRate) =>
-            ((delegate* unmanaged<nint, nint, long, double, AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTimeAtRate.Value, Native.Library, "initWithSampleTime:atRate:"u8), arg_sampleTime, arg_sampleRate);
+            new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_long_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleTimeAtRate.Value, Native.Library, "initWithSampleTime:atRate:"u8), arg_sampleTime, arg_sampleRate));
         private static class Cache_InitWithHostTimeSampleTimeAtRate { internal static nint Value; }
         public AVAudioTime InitWithHostTimeSampleTimeAtRate(ulong arg_hostTime, long arg_sampleTime, double arg_sampleRate) =>
-            ((delegate* unmanaged<nint, nint, ulong, long, double, AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHostTimeSampleTimeAtRate.Value, Native.Library, "initWithHostTime:sampleTime:atRate:"u8), arg_hostTime, arg_sampleTime, arg_sampleRate);
+            new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_ulong_long_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHostTimeSampleTimeAtRate.Value, Native.Library, "initWithHostTime:sampleTime:atRate:"u8), arg_hostTime, arg_sampleTime, arg_sampleRate));
         private static class Cache_TimeWithAudioTimeStampSampleRate { internal static nint Value; }
         public static AVAudioTime TimeWithAudioTimeStampSampleRate(CoreAudioTypes.AudioTimeStamp* arg_ts, double arg_sampleRate) =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioTimeStamp*, double, AVAudioTime>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeWithAudioTimeStampSampleRate.Value, Native.Library, "timeWithAudioTimeStamp:sampleRate:"u8), arg_ts, arg_sampleRate);
+            new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_ptr_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeWithAudioTimeStampSampleRate.Value, Native.Library, "timeWithAudioTimeStamp:sampleRate:"u8), arg_ts, arg_sampleRate));
         private static class Cache_TimeWithHostTime { internal static nint Value; }
         public static AVAudioTime TimeWithHostTime(ulong arg_hostTime) =>
-            ((delegate* unmanaged<nint, nint, ulong, AVAudioTime>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeWithHostTime.Value, Native.Library, "timeWithHostTime:"u8), arg_hostTime);
+            new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeWithHostTime.Value, Native.Library, "timeWithHostTime:"u8), arg_hostTime));
         private static class Cache_TimeWithSampleTimeAtRate { internal static nint Value; }
         public static AVAudioTime TimeWithSampleTimeAtRate(long arg_sampleTime, double arg_sampleRate) =>
-            ((delegate* unmanaged<nint, nint, long, double, AVAudioTime>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeWithSampleTimeAtRate.Value, Native.Library, "timeWithSampleTime:atRate:"u8), arg_sampleTime, arg_sampleRate);
+            new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_long_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeWithSampleTimeAtRate.Value, Native.Library, "timeWithSampleTime:atRate:"u8), arg_sampleTime, arg_sampleRate));
         private static class Cache_TimeWithHostTimeSampleTimeAtRate { internal static nint Value; }
         public static AVAudioTime TimeWithHostTimeSampleTimeAtRate(ulong arg_hostTime, long arg_sampleTime, double arg_sampleRate) =>
-            ((delegate* unmanaged<nint, nint, ulong, long, double, AVAudioTime>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeWithHostTimeSampleTimeAtRate.Value, Native.Library, "timeWithHostTime:sampleTime:atRate:"u8), arg_hostTime, arg_sampleTime, arg_sampleRate);
+            new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_ulong_long_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TimeWithHostTimeSampleTimeAtRate.Value, Native.Library, "timeWithHostTime:sampleTime:atRate:"u8), arg_hostTime, arg_sampleTime, arg_sampleRate));
         private static class Cache_HostTimeForSeconds { internal static nint Value; }
         public static ulong HostTimeForSeconds(double arg_seconds) =>
-            ((delegate* unmanaged<nint, nint, double, ulong>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostTimeForSeconds.Value, Native.Library, "hostTimeForSeconds:"u8), arg_seconds);
+            PommeAppKitDispatch.msg_nint_nint_double_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostTimeForSeconds.Value, Native.Library, "hostTimeForSeconds:"u8), arg_seconds);
         private static class Cache_SecondsForHostTime { internal static nint Value; }
         public static double SecondsForHostTime(ulong arg_hostTime) =>
-            ((delegate* unmanaged<nint, nint, ulong, double>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SecondsForHostTime.Value, Native.Library, "secondsForHostTime:"u8), arg_hostTime);
+            PommeAppKitDispatch.msg_nint_nint_ulong_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SecondsForHostTime.Value, Native.Library, "secondsForHostTime:"u8), arg_hostTime);
         private static class Cache_ExtrapolateTimeFromAnchor { internal static nint Value; }
         public AVFAudio.AVAudioTime ExtrapolateTimeFromAnchor(AVFAudio.AVAudioTime arg_anchorTime) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioTime, AVFAudio.AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtrapolateTimeFromAnchor.Value, Native.Library, "extrapolateTimeFromAnchor:"u8), arg_anchorTime);
+            new AVFAudio.AVAudioTime(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExtrapolateTimeFromAnchor.Value, Native.Library, "extrapolateTimeFromAnchor:"u8), arg_anchorTime.Handle));
         private static class Cache_IsHostTimeValid { internal static nint Value; }
         public bool IsHostTimeValid() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHostTimeValid.Value, Native.Library, "isHostTimeValid"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHostTimeValid.Value, Native.Library, "isHostTimeValid"u8));
         private static class Cache_HostTime { internal static nint Value; }
         public ulong HostTime() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostTime.Value, Native.Library, "hostTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_HostTime.Value, Native.Library, "hostTime"u8));
         private static class Cache_IsSampleTimeValid { internal static nint Value; }
         public bool IsSampleTimeValid() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSampleTimeValid.Value, Native.Library, "isSampleTimeValid"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSampleTimeValid.Value, Native.Library, "isSampleTimeValid"u8));
         private static class Cache_SampleTime { internal static nint Value; }
         public long SampleTime() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleTime.Value, Native.Library, "sampleTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SampleTime.Value, Native.Library, "sampleTime"u8));
         private static class Cache_SampleRate { internal static nint Value; }
         public double SampleRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleRate.Value, Native.Library, "sampleRate"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SampleRate.Value, Native.Library, "sampleRate"u8));
         private static class Cache_AudioTimeStamp { internal static nint Value; }
         public CoreAudioTypes.AudioTimeStamp AudioTimeStamp() =>
-            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioTimeStamp>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioTimeStamp.Value, Native.Library, "audioTimeStamp"u8));
+            PommeAppKitDispatch.msg_nint_nint_CoreAudioTypes_AudioTimeStamp(Handle, ObjCRuntime.Selector(ref Cache_AudioTimeStamp.Value, Native.Library, "audioTimeStamp"u8));
     }
     public readonly partial struct AVAudioConnectionPoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -294,13 +294,13 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithNodeBus { internal static nint Value; }
         public AVAudioConnectionPoint InitWithNodeBus(AVFAudio.AVAudioNode arg_node, nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, nuint, AVAudioConnectionPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNodeBus.Value, Native.Library, "initWithNode:bus:"u8), arg_node, arg_bus);
+            new AVAudioConnectionPoint(PommeAppKitDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNodeBus.Value, Native.Library, "initWithNode:bus:"u8), arg_node.Handle, arg_bus));
         private static class Cache_Node { internal static nint Value; }
         public AVFAudio.AVAudioNode Node() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Node.Value, Native.Library, "node"u8));
+            new AVFAudio.AVAudioNode(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Node.Value, Native.Library, "node"u8)));
         private static class Cache_Bus { internal static nint Value; }
         public nuint Bus() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bus.Value, Native.Library, "bus"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Bus.Value, Native.Library, "bus"u8));
     }
     public readonly partial struct AVAudioNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -311,46 +311,46 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
         private static class Cache_InputFormatForBus { internal static nint Value; }
         public AVFAudio.AVAudioFormat InputFormatForBus(nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, nuint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputFormatForBus.Value, Native.Library, "inputFormatForBus:"u8), arg_bus);
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputFormatForBus.Value, Native.Library, "inputFormatForBus:"u8), arg_bus));
         private static class Cache_OutputFormatForBus { internal static nint Value; }
         public AVFAudio.AVAudioFormat OutputFormatForBus(nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, nuint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputFormatForBus.Value, Native.Library, "outputFormatForBus:"u8), arg_bus);
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputFormatForBus.Value, Native.Library, "outputFormatForBus:"u8), arg_bus));
         private static class Cache_NameForInputBus { internal static nint Value; }
         public Foundation.NSString NameForInputBus(nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NameForInputBus.Value, Native.Library, "nameForInputBus:"u8), arg_bus);
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_NameForInputBus.Value, Native.Library, "nameForInputBus:"u8), arg_bus));
         private static class Cache_NameForOutputBus { internal static nint Value; }
         public Foundation.NSString NameForOutputBus(nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NameForOutputBus.Value, Native.Library, "nameForOutputBus:"u8), arg_bus);
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_NameForOutputBus.Value, Native.Library, "nameForOutputBus:"u8), arg_bus));
         private static class Cache_InstallTapOnBusBufferSizeFormatBlock { internal static nint Value; }
         public void InstallTapOnBusBufferSizeFormatBlock(nuint arg_bus, uint arg_bufferSize, AVFAudio.AVAudioFormat arg_format, nint arg_tapBlock) =>
-            ((delegate* unmanaged<nint, nint, nuint, uint, AVFAudio.AVAudioFormat, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstallTapOnBusBufferSizeFormatBlock.Value, Native.Library, "installTapOnBus:bufferSize:format:block:"u8), arg_bus, arg_bufferSize, arg_format, arg_tapBlock);
+            PommeAppKitDispatch.msg_nint_nint_nuint_uint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstallTapOnBusBufferSizeFormatBlock.Value, Native.Library, "installTapOnBus:bufferSize:format:block:"u8), arg_bus, arg_bufferSize, arg_format.Handle, arg_tapBlock);
         private static class Cache_RemoveTapOnBus { internal static nint Value; }
         public void RemoveTapOnBus(nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveTapOnBus.Value, Native.Library, "removeTapOnBus:"u8), arg_bus);
+            PommeAppKitDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveTapOnBus.Value, Native.Library, "removeTapOnBus:"u8), arg_bus);
         private static class Cache_Engine { internal static nint Value; }
         public AVFAudio.AVAudioEngine Engine() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEngine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Engine.Value, Native.Library, "engine"u8));
+            new AVFAudio.AVAudioEngine(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Engine.Value, Native.Library, "engine"u8)));
         private static class Cache_NumberOfInputs { internal static nint Value; }
         public nuint NumberOfInputs() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfInputs.Value, Native.Library, "numberOfInputs"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfInputs.Value, Native.Library, "numberOfInputs"u8));
         private static class Cache_NumberOfOutputs { internal static nint Value; }
         public nuint NumberOfOutputs() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfOutputs.Value, Native.Library, "numberOfOutputs"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfOutputs.Value, Native.Library, "numberOfOutputs"u8));
         private static class Cache_LastRenderTime { internal static nint Value; }
         public AVFAudio.AVAudioTime LastRenderTime() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastRenderTime.Value, Native.Library, "lastRenderTime"u8));
+            new AVFAudio.AVAudioTime(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastRenderTime.Value, Native.Library, "lastRenderTime"u8)));
         private static class Cache_AUAudioUnit { internal static nint Value; }
         public AudioToolbox.AUAudioUnit AUAudioUnit() =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AUAudioUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AUAudioUnit.Value, Native.Library, "AUAudioUnit"u8));
+            new AudioToolbox.AUAudioUnit(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AUAudioUnit.Value, Native.Library, "AUAudioUnit"u8)));
         private static class Cache_Latency { internal static nint Value; }
         public double Latency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Latency.Value, Native.Library, "latency"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Latency.Value, Native.Library, "latency"u8));
         private static class Cache_OutputPresentationLatency { internal static nint Value; }
         public double OutputPresentationLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputPresentationLatency.Value, Native.Library, "outputPresentationLatency"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_OutputPresentationLatency.Value, Native.Library, "outputPresentationLatency"u8));
     }
     public readonly partial struct AVAudioEngine(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -361,133 +361,133 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public AVAudioEngine Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioEngine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new AVAudioEngine(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_AttachNode { internal static nint Value; }
         public void AttachNode(AVFAudio.AVAudioNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachNode.Value, Native.Library, "attachNode:"u8), arg_node);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AttachNode.Value, Native.Library, "attachNode:"u8), arg_node.Handle);
         private static class Cache_DetachNode { internal static nint Value; }
         public void DetachNode(AVFAudio.AVAudioNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetachNode.Value, Native.Library, "detachNode:"u8), arg_node);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DetachNode.Value, Native.Library, "detachNode:"u8), arg_node.Handle);
         private static class Cache_ConnectToFromBusToBusFormat { internal static nint Value; }
         public void ConnectToFromBusToBusFormat(AVFAudio.AVAudioNode arg_node1, AVFAudio.AVAudioNode arg_node2, nuint arg_bus1, nuint arg_bus2, AVFAudio.AVAudioFormat arg_format) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, AVFAudio.AVAudioNode, nuint, nuint, AVFAudio.AVAudioFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectToFromBusToBusFormat.Value, Native.Library, "connect:to:fromBus:toBus:format:"u8), arg_node1, arg_node2, arg_bus1, arg_bus2, arg_format);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nuint_nuint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectToFromBusToBusFormat.Value, Native.Library, "connect:to:fromBus:toBus:format:"u8), arg_node1.Handle, arg_node2.Handle, arg_bus1, arg_bus2, arg_format.Handle);
         private static class Cache_ConnectToFormat { internal static nint Value; }
         public void ConnectToFormat(AVFAudio.AVAudioNode arg_node1, AVFAudio.AVAudioNode arg_node2, AVFAudio.AVAudioFormat arg_format) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, AVFAudio.AVAudioNode, AVFAudio.AVAudioFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectToFormat.Value, Native.Library, "connect:to:format:"u8), arg_node1, arg_node2, arg_format);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectToFormat.Value, Native.Library, "connect:to:format:"u8), arg_node1.Handle, arg_node2.Handle, arg_format.Handle);
         private static class Cache_ConnectToConnectionPointsFromBusFormat { internal static nint Value; }
         public void ConnectToConnectionPointsFromBusFormat(AVFAudio.AVAudioNode arg_sourceNode, Foundation.NSArray arg_destNodes, nuint arg_sourceBus, AVFAudio.AVAudioFormat arg_format) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, Foundation.NSArray, nuint, AVFAudio.AVAudioFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectToConnectionPointsFromBusFormat.Value, Native.Library, "connect:toConnectionPoints:fromBus:format:"u8), arg_sourceNode, arg_destNodes, arg_sourceBus, arg_format);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nuint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectToConnectionPointsFromBusFormat.Value, Native.Library, "connect:toConnectionPoints:fromBus:format:"u8), arg_sourceNode.Handle, arg_destNodes.Handle, arg_sourceBus, arg_format.Handle);
         private static class Cache_DisconnectNodeInputBus { internal static nint Value; }
         public void DisconnectNodeInputBus(AVFAudio.AVAudioNode arg_node, nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectNodeInputBus.Value, Native.Library, "disconnectNodeInput:bus:"u8), arg_node, arg_bus);
+            PommeAppKitDispatch.msg_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectNodeInputBus.Value, Native.Library, "disconnectNodeInput:bus:"u8), arg_node.Handle, arg_bus);
         private static class Cache_DisconnectNodeInput { internal static nint Value; }
         public void DisconnectNodeInput(AVFAudio.AVAudioNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectNodeInput.Value, Native.Library, "disconnectNodeInput:"u8), arg_node);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectNodeInput.Value, Native.Library, "disconnectNodeInput:"u8), arg_node.Handle);
         private static class Cache_DisconnectNodeOutputBus { internal static nint Value; }
         public void DisconnectNodeOutputBus(AVFAudio.AVAudioNode arg_node, nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectNodeOutputBus.Value, Native.Library, "disconnectNodeOutput:bus:"u8), arg_node, arg_bus);
+            PommeAppKitDispatch.msg_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectNodeOutputBus.Value, Native.Library, "disconnectNodeOutput:bus:"u8), arg_node.Handle, arg_bus);
         private static class Cache_DisconnectNodeOutput { internal static nint Value; }
         public void DisconnectNodeOutput(AVFAudio.AVAudioNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectNodeOutput.Value, Native.Library, "disconnectNodeOutput:"u8), arg_node);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectNodeOutput.Value, Native.Library, "disconnectNodeOutput:"u8), arg_node.Handle);
         private static class Cache_Prepare { internal static nint Value; }
         public void Prepare() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Prepare.Value, Native.Library, "prepare"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Prepare.Value, Native.Library, "prepare"u8));
         private static class Cache_StartAndReturnError { internal static nint Value; }
         public bool StartAndReturnError(Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAndReturnError.Value, Native.Library, "startAndReturnError:"u8), arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartAndReturnError.Value, Native.Library, "startAndReturnError:"u8), arg_outError);
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_InputConnectionPointForNodeInputBus { internal static nint Value; }
         public AVFAudio.AVAudioConnectionPoint InputConnectionPointForNodeInputBus(AVFAudio.AVAudioNode arg_node, nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, nuint, AVFAudio.AVAudioConnectionPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputConnectionPointForNodeInputBus.Value, Native.Library, "inputConnectionPointForNode:inputBus:"u8), arg_node, arg_bus);
+            new AVFAudio.AVAudioConnectionPoint(PommeAppKitDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputConnectionPointForNodeInputBus.Value, Native.Library, "inputConnectionPointForNode:inputBus:"u8), arg_node.Handle, arg_bus));
         private static class Cache_OutputConnectionPointsForNodeOutputBus { internal static nint Value; }
         public Foundation.NSArray OutputConnectionPointsForNodeOutputBus(AVFAudio.AVAudioNode arg_node, nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, nuint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputConnectionPointsForNodeOutputBus.Value, Native.Library, "outputConnectionPointsForNode:outputBus:"u8), arg_node, arg_bus);
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputConnectionPointsForNodeOutputBus.Value, Native.Library, "outputConnectionPointsForNode:outputBus:"u8), arg_node.Handle, arg_bus));
         private static class Cache_EnableManualRenderingModeFormatMaximumFrameCountError { internal static nint Value; }
         public bool EnableManualRenderingModeFormatMaximumFrameCountError(AVFAudio.AVAudioEngineManualRenderingMode arg_mode, AVFAudio.AVAudioFormat arg_pcmFormat, uint arg_maximumFrameCount, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEngineManualRenderingMode, AVFAudio.AVAudioFormat, uint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableManualRenderingModeFormatMaximumFrameCountError.Value, Native.Library, "enableManualRenderingMode:format:maximumFrameCount:error:"u8), arg_mode, arg_pcmFormat, arg_maximumFrameCount, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_long_nint_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnableManualRenderingModeFormatMaximumFrameCountError.Value, Native.Library, "enableManualRenderingMode:format:maximumFrameCount:error:"u8), (long)arg_mode, arg_pcmFormat.Handle, arg_maximumFrameCount, arg_outError);
         private static class Cache_DisableManualRenderingMode { internal static nint Value; }
         public void DisableManualRenderingMode() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableManualRenderingMode.Value, Native.Library, "disableManualRenderingMode"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisableManualRenderingMode.Value, Native.Library, "disableManualRenderingMode"u8));
         private static class Cache_RenderOfflineToBufferError { internal static nint Value; }
         public AVFAudio.AVAudioEngineManualRenderingStatus RenderOfflineToBufferError(uint arg_numberOfFrames, AVFAudio.AVAudioPCMBuffer arg_buffer, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, uint, AVFAudio.AVAudioPCMBuffer, Foundation.NSError*, AVFAudio.AVAudioEngineManualRenderingStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderOfflineToBufferError.Value, Native.Library, "renderOffline:toBuffer:error:"u8), arg_numberOfFrames, arg_buffer, arg_outError);
+            (AVFAudio.AVAudioEngineManualRenderingStatus)PommeAppKitDispatch.msg_nint_nint_uint_nint_ptr_long(Handle, ObjCRuntime.Selector(ref Cache_RenderOfflineToBufferError.Value, Native.Library, "renderOffline:toBuffer:error:"u8), arg_numberOfFrames, arg_buffer.Handle, arg_outError);
         private static class Cache_ConnectMIDIToFormatBlock { internal static nint Value; }
         public void ConnectMIDIToFormatBlock(AVFAudio.AVAudioNode arg_sourceNode, AVFAudio.AVAudioNode arg_destinationNode, AVFAudio.AVAudioFormat arg_format, nint arg_tapBlock) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, AVFAudio.AVAudioNode, AVFAudio.AVAudioFormat, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectMIDIToFormatBlock.Value, Native.Library, "connectMIDI:to:format:block:"u8), arg_sourceNode, arg_destinationNode, arg_format, arg_tapBlock);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectMIDIToFormatBlock.Value, Native.Library, "connectMIDI:to:format:block:"u8), arg_sourceNode.Handle, arg_destinationNode.Handle, arg_format.Handle, arg_tapBlock);
         private static class Cache_ConnectMIDIToFormatEventListBlock { internal static nint Value; }
         public void ConnectMIDIToFormatEventListBlock(AVFAudio.AVAudioNode arg_sourceNode, AVFAudio.AVAudioNode arg_destinationNode, AVFAudio.AVAudioFormat arg_format, nint arg_tapBlock) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, AVFAudio.AVAudioNode, AVFAudio.AVAudioFormat, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectMIDIToFormatEventListBlock.Value, Native.Library, "connectMIDI:to:format:eventListBlock:"u8), arg_sourceNode, arg_destinationNode, arg_format, arg_tapBlock);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectMIDIToFormatEventListBlock.Value, Native.Library, "connectMIDI:to:format:eventListBlock:"u8), arg_sourceNode.Handle, arg_destinationNode.Handle, arg_format.Handle, arg_tapBlock);
         private static class Cache_ConnectMIDIToNodesFormatBlock { internal static nint Value; }
         public void ConnectMIDIToNodesFormatBlock(AVFAudio.AVAudioNode arg_sourceNode, Foundation.NSArray arg_destinationNodes, AVFAudio.AVAudioFormat arg_format, nint arg_tapBlock) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, Foundation.NSArray, AVFAudio.AVAudioFormat, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectMIDIToNodesFormatBlock.Value, Native.Library, "connectMIDI:toNodes:format:block:"u8), arg_sourceNode, arg_destinationNodes, arg_format, arg_tapBlock);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectMIDIToNodesFormatBlock.Value, Native.Library, "connectMIDI:toNodes:format:block:"u8), arg_sourceNode.Handle, arg_destinationNodes.Handle, arg_format.Handle, arg_tapBlock);
         private static class Cache_ConnectMIDIToNodesFormatEventListBlock { internal static nint Value; }
         public void ConnectMIDIToNodesFormatEventListBlock(AVFAudio.AVAudioNode arg_sourceNode, Foundation.NSArray arg_destinationNodes, AVFAudio.AVAudioFormat arg_format, nint arg_tapBlock) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, Foundation.NSArray, AVFAudio.AVAudioFormat, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectMIDIToNodesFormatEventListBlock.Value, Native.Library, "connectMIDI:toNodes:format:eventListBlock:"u8), arg_sourceNode, arg_destinationNodes, arg_format, arg_tapBlock);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectMIDIToNodesFormatEventListBlock.Value, Native.Library, "connectMIDI:toNodes:format:eventListBlock:"u8), arg_sourceNode.Handle, arg_destinationNodes.Handle, arg_format.Handle, arg_tapBlock);
         private static class Cache_DisconnectMIDIFrom { internal static nint Value; }
         public void DisconnectMIDIFrom(AVFAudio.AVAudioNode arg_sourceNode, AVFAudio.AVAudioNode arg_destinationNode) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, AVFAudio.AVAudioNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectMIDIFrom.Value, Native.Library, "disconnectMIDI:from:"u8), arg_sourceNode, arg_destinationNode);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectMIDIFrom.Value, Native.Library, "disconnectMIDI:from:"u8), arg_sourceNode.Handle, arg_destinationNode.Handle);
         private static class Cache_DisconnectMIDIFromNodes { internal static nint Value; }
         public void DisconnectMIDIFromNodes(AVFAudio.AVAudioNode arg_sourceNode, Foundation.NSArray arg_destinationNodes) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectMIDIFromNodes.Value, Native.Library, "disconnectMIDI:fromNodes:"u8), arg_sourceNode, arg_destinationNodes);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectMIDIFromNodes.Value, Native.Library, "disconnectMIDI:fromNodes:"u8), arg_sourceNode.Handle, arg_destinationNodes.Handle);
         private static class Cache_DisconnectMIDIInput { internal static nint Value; }
         public void DisconnectMIDIInput(AVFAudio.AVAudioNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectMIDIInput.Value, Native.Library, "disconnectMIDIInput:"u8), arg_node);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectMIDIInput.Value, Native.Library, "disconnectMIDIInput:"u8), arg_node.Handle);
         private static class Cache_DisconnectMIDIOutput { internal static nint Value; }
         public void DisconnectMIDIOutput(AVFAudio.AVAudioNode arg_node) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectMIDIOutput.Value, Native.Library, "disconnectMIDIOutput:"u8), arg_node);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectMIDIOutput.Value, Native.Library, "disconnectMIDIOutput:"u8), arg_node.Handle);
         private static class Cache_MusicSequence { internal static nint Value; }
         public void* MusicSequence() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MusicSequence.Value, Native.Library, "musicSequence"u8));
+            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MusicSequence.Value, Native.Library, "musicSequence"u8));
         private static class Cache_SetMusicSequence { internal static nint Value; }
         public void SetMusicSequence(void* arg_musicSequence) =>
-            ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMusicSequence.Value, Native.Library, "setMusicSequence:"u8), arg_musicSequence);
+            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetMusicSequence.Value, Native.Library, "setMusicSequence:"u8), arg_musicSequence);
         private static class Cache_OutputNode { internal static nint Value; }
         public AVFAudio.AVAudioOutputNode OutputNode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioOutputNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputNode.Value, Native.Library, "outputNode"u8));
+            new AVFAudio.AVAudioOutputNode(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputNode.Value, Native.Library, "outputNode"u8)));
         private static class Cache_InputNode { internal static nint Value; }
         public AVFAudio.AVAudioInputNode InputNode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioInputNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputNode.Value, Native.Library, "inputNode"u8));
+            new AVFAudio.AVAudioInputNode(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputNode.Value, Native.Library, "inputNode"u8)));
         private static class Cache_MainMixerNode { internal static nint Value; }
         public AVFAudio.AVAudioMixerNode MainMixerNode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioMixerNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MainMixerNode.Value, Native.Library, "mainMixerNode"u8));
+            new AVFAudio.AVAudioMixerNode(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MainMixerNode.Value, Native.Library, "mainMixerNode"u8)));
         private static class Cache_IsRunning { internal static nint Value; }
         public bool IsRunning() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRunning.Value, Native.Library, "isRunning"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRunning.Value, Native.Library, "isRunning"u8));
         private static class Cache_IsAutoShutdownEnabled { internal static nint Value; }
         public bool IsAutoShutdownEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoShutdownEnabled.Value, Native.Library, "isAutoShutdownEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAutoShutdownEnabled.Value, Native.Library, "isAutoShutdownEnabled"u8));
         private static class Cache_SetAutoShutdownEnabled { internal static nint Value; }
         public void SetAutoShutdownEnabled(bool arg_autoShutdownEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoShutdownEnabled.Value, Native.Library, "setAutoShutdownEnabled:"u8), arg_autoShutdownEnabled);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoShutdownEnabled.Value, Native.Library, "setAutoShutdownEnabled:"u8), arg_autoShutdownEnabled);
         private static class Cache_AttachedNodes { internal static nint Value; }
         public Foundation.NSSet AttachedNodes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachedNodes.Value, Native.Library, "attachedNodes"u8));
+            new Foundation.NSSet(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttachedNodes.Value, Native.Library, "attachedNodes"u8)));
         private static class Cache_ManualRenderingBlock { internal static nint Value; }
         public nint ManualRenderingBlock() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingBlock.Value, Native.Library, "manualRenderingBlock"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingBlock.Value, Native.Library, "manualRenderingBlock"u8));
         private static class Cache_IsInManualRenderingMode { internal static nint Value; }
         public bool IsInManualRenderingMode() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInManualRenderingMode.Value, Native.Library, "isInManualRenderingMode"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsInManualRenderingMode.Value, Native.Library, "isInManualRenderingMode"u8));
         private static class Cache_ManualRenderingMode { internal static nint Value; }
         public AVFAudio.AVAudioEngineManualRenderingMode ManualRenderingMode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEngineManualRenderingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingMode.Value, Native.Library, "manualRenderingMode"u8));
+            (AVFAudio.AVAudioEngineManualRenderingMode)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingMode.Value, Native.Library, "manualRenderingMode"u8));
         private static class Cache_ManualRenderingFormat { internal static nint Value; }
         public AVFAudio.AVAudioFormat ManualRenderingFormat() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingFormat.Value, Native.Library, "manualRenderingFormat"u8));
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingFormat.Value, Native.Library, "manualRenderingFormat"u8)));
         private static class Cache_ManualRenderingMaximumFrameCount { internal static nint Value; }
         public uint ManualRenderingMaximumFrameCount() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingMaximumFrameCount.Value, Native.Library, "manualRenderingMaximumFrameCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingMaximumFrameCount.Value, Native.Library, "manualRenderingMaximumFrameCount"u8));
         private static class Cache_ManualRenderingSampleTime { internal static nint Value; }
         public long ManualRenderingSampleTime() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingSampleTime.Value, Native.Library, "manualRenderingSampleTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ManualRenderingSampleTime.Value, Native.Library, "manualRenderingSampleTime"u8));
     }
     public readonly partial struct AVAudioOutputNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -506,16 +506,16 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         private static class Cache_SetVoiceProcessingEnabledError { internal static nint Value; }
         public bool SetVoiceProcessingEnabledError(bool arg_enabled, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingEnabledError.Value, Native.Library, "setVoiceProcessingEnabled:error:"u8), arg_enabled, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingEnabledError.Value, Native.Library, "setVoiceProcessingEnabled:error:"u8), arg_enabled, arg_outError);
         private static class Cache_PresentationLatency { internal static nint Value; }
         public double PresentationLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentationLatency.Value, Native.Library, "presentationLatency"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PresentationLatency.Value, Native.Library, "presentationLatency"u8));
         private static class Cache_AudioUnit { internal static nint Value; }
         public CoreServices.ComponentInstanceRecord* AudioUnit() =>
-            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
+            (CoreServices.ComponentInstanceRecord*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
         private static class Cache_IsVoiceProcessingEnabled { internal static nint Value; }
         public bool IsVoiceProcessingEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingEnabled.Value, Native.Library, "isVoiceProcessingEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingEnabled.Value, Native.Library, "isVoiceProcessingEnabled"u8));
     }
     public readonly partial struct AVAudioInputNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -527,34 +527,34 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_SetManualRenderingInputPCMFormatInputBlock { internal static nint Value; }
         public bool SetManualRenderingInputPCMFormatInputBlock(AVFAudio.AVAudioFormat arg_format, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetManualRenderingInputPCMFormatInputBlock.Value, Native.Library, "setManualRenderingInputPCMFormat:inputBlock:"u8), arg_format, arg_block);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SetManualRenderingInputPCMFormatInputBlock.Value, Native.Library, "setManualRenderingInputPCMFormat:inputBlock:"u8), arg_format.Handle, arg_block);
         private static class Cache_SetMutedSpeechActivityEventListener { internal static nint Value; }
         public bool SetMutedSpeechActivityEventListener(nint arg_listenerBlock) =>
-            ((delegate* unmanaged<nint, nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMutedSpeechActivityEventListener.Value, Native.Library, "setMutedSpeechActivityEventListener:"u8), arg_listenerBlock);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SetMutedSpeechActivityEventListener.Value, Native.Library, "setMutedSpeechActivityEventListener:"u8), arg_listenerBlock);
         private static class Cache_IsVoiceProcessingBypassed { internal static nint Value; }
         public bool IsVoiceProcessingBypassed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingBypassed.Value, Native.Library, "isVoiceProcessingBypassed"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingBypassed.Value, Native.Library, "isVoiceProcessingBypassed"u8));
         private static class Cache_SetVoiceProcessingBypassed { internal static nint Value; }
         public void SetVoiceProcessingBypassed(bool arg_voiceProcessingBypassed) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingBypassed.Value, Native.Library, "setVoiceProcessingBypassed:"u8), arg_voiceProcessingBypassed);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingBypassed.Value, Native.Library, "setVoiceProcessingBypassed:"u8), arg_voiceProcessingBypassed);
         private static class Cache_IsVoiceProcessingAGCEnabled { internal static nint Value; }
         public bool IsVoiceProcessingAGCEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingAGCEnabled.Value, Native.Library, "isVoiceProcessingAGCEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingAGCEnabled.Value, Native.Library, "isVoiceProcessingAGCEnabled"u8));
         private static class Cache_SetVoiceProcessingAGCEnabled { internal static nint Value; }
         public void SetVoiceProcessingAGCEnabled(bool arg_voiceProcessingAGCEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingAGCEnabled.Value, Native.Library, "setVoiceProcessingAGCEnabled:"u8), arg_voiceProcessingAGCEnabled);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingAGCEnabled.Value, Native.Library, "setVoiceProcessingAGCEnabled:"u8), arg_voiceProcessingAGCEnabled);
         private static class Cache_IsVoiceProcessingInputMuted { internal static nint Value; }
         public bool IsVoiceProcessingInputMuted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingInputMuted.Value, Native.Library, "isVoiceProcessingInputMuted"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingInputMuted.Value, Native.Library, "isVoiceProcessingInputMuted"u8));
         private static class Cache_SetVoiceProcessingInputMuted { internal static nint Value; }
         public void SetVoiceProcessingInputMuted(bool arg_voiceProcessingInputMuted) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingInputMuted.Value, Native.Library, "setVoiceProcessingInputMuted:"u8), arg_voiceProcessingInputMuted);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingInputMuted.Value, Native.Library, "setVoiceProcessingInputMuted:"u8), arg_voiceProcessingInputMuted);
         private static class Cache_VoiceProcessingOtherAudioDuckingConfiguration { internal static nint Value; }
         public AVFAudio.AVAudioVoiceProcessingOtherAudioDuckingConfiguration VoiceProcessingOtherAudioDuckingConfiguration() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioVoiceProcessingOtherAudioDuckingConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceProcessingOtherAudioDuckingConfiguration.Value, Native.Library, "voiceProcessingOtherAudioDuckingConfiguration"u8));
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudioVoiceProcessingOtherAudioDuckingConfiguration(Handle, ObjCRuntime.Selector(ref Cache_VoiceProcessingOtherAudioDuckingConfiguration.Value, Native.Library, "voiceProcessingOtherAudioDuckingConfiguration"u8));
         private static class Cache_SetVoiceProcessingOtherAudioDuckingConfiguration { internal static nint Value; }
         public void SetVoiceProcessingOtherAudioDuckingConfiguration(AVFAudio.AVAudioVoiceProcessingOtherAudioDuckingConfiguration arg_voiceProcessingOtherAudioDuckingConfiguration) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioVoiceProcessingOtherAudioDuckingConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingOtherAudioDuckingConfiguration.Value, Native.Library, "setVoiceProcessingOtherAudioDuckingConfiguration:"u8), arg_voiceProcessingOtherAudioDuckingConfiguration);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudioVoiceProcessingOtherAudioDuckingConfiguration_void(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceProcessingOtherAudioDuckingConfiguration.Value, Native.Library, "setVoiceProcessingOtherAudioDuckingConfiguration:"u8), arg_voiceProcessingOtherAudioDuckingConfiguration);
     }
     public readonly partial struct AVAudioMixingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -566,13 +566,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudio3DMixingProtocol AsAVAudio3DMixingProtocol => new(Handle);
         private static class Cache_DestinationForMixerBus { internal static nint Value; }
         public AVFAudio.AVAudioMixingDestination DestinationForMixerBus(AVFAudio.AVAudioNode arg_mixer, nuint arg_bus) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, nuint, AVFAudio.AVAudioMixingDestination>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationForMixerBus.Value, Native.Library, "destinationForMixer:bus:"u8), arg_mixer, arg_bus);
+            new AVFAudio.AVAudioMixingDestination(PommeAppKitDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationForMixerBus.Value, Native.Library, "destinationForMixer:bus:"u8), arg_mixer.Handle, arg_bus));
         private static class Cache_Volume { internal static nint Value; }
         public float Volume() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Volume.Value, Native.Library, "volume"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Volume.Value, Native.Library, "volume"u8));
         private static class Cache_SetVolume { internal static nint Value; }
         public void SetVolume(float arg_volume) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVolume.Value, Native.Library, "setVolume:"u8), arg_volume);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetVolume.Value, Native.Library, "setVolume:"u8), arg_volume);
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct AVAudioVoiceProcessingOtherAudioDuckingConfiguration
@@ -590,16 +590,16 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public AVAudioMixerNode Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioMixerNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new AVAudioMixerNode(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_OutputVolume { internal static nint Value; }
         public float OutputVolume() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputVolume.Value, Native.Library, "outputVolume"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_OutputVolume.Value, Native.Library, "outputVolume"u8));
         private static class Cache_SetOutputVolume { internal static nint Value; }
         public void SetOutputVolume(float arg_outputVolume) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputVolume.Value, Native.Library, "setOutputVolume:"u8), arg_outputVolume);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputVolume.Value, Native.Library, "setOutputVolume:"u8), arg_outputVolume);
         private static class Cache_NextAvailableInputBus { internal static nint Value; }
         public nuint NextAvailableInputBus() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextAvailableInputBus.Value, Native.Library, "nextAvailableInputBus"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NextAvailableInputBus.Value, Native.Library, "nextAvailableInputBus"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct AVAudioConverterPrimeInfo
@@ -616,118 +616,118 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitFromFormatToFormat { internal static nint Value; }
         public AVAudioConverter InitFromFormatToFormat(AVFAudio.AVAudioFormat arg_fromFormat, AVFAudio.AVAudioFormat arg_toFormat) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, AVFAudio.AVAudioFormat, AVAudioConverter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitFromFormatToFormat.Value, Native.Library, "initFromFormat:toFormat:"u8), arg_fromFormat, arg_toFormat);
+            new AVAudioConverter(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitFromFormatToFormat.Value, Native.Library, "initFromFormat:toFormat:"u8), arg_fromFormat.Handle, arg_toFormat.Handle));
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
         private static class Cache_ConvertToBufferFromBufferError { internal static nint Value; }
         public bool ConvertToBufferFromBufferError(AVFAudio.AVAudioPCMBuffer arg_outputBuffer, AVFAudio.AVAudioPCMBuffer arg_inputBuffer, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioPCMBuffer, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertToBufferFromBufferError.Value, Native.Library, "convertToBuffer:fromBuffer:error:"u8), arg_outputBuffer, arg_inputBuffer, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ConvertToBufferFromBufferError.Value, Native.Library, "convertToBuffer:fromBuffer:error:"u8), arg_outputBuffer.Handle, arg_inputBuffer.Handle, arg_outError);
         private static class Cache_ConvertToBufferErrorWithInputFromBlock { internal static nint Value; }
         public AVFAudio.AVAudioConverterOutputStatus ConvertToBufferErrorWithInputFromBlock(AVFAudio.AVAudioBuffer arg_outputBuffer, Foundation.NSError* arg_outError, nint arg_inputBlock) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioBuffer, Foundation.NSError*, nint, AVFAudio.AVAudioConverterOutputStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertToBufferErrorWithInputFromBlock.Value, Native.Library, "convertToBuffer:error:withInputFromBlock:"u8), arg_outputBuffer, arg_outError, arg_inputBlock);
+            (AVFAudio.AVAudioConverterOutputStatus)PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ConvertToBufferErrorWithInputFromBlock.Value, Native.Library, "convertToBuffer:error:withInputFromBlock:"u8), arg_outputBuffer.Handle, arg_outError, arg_inputBlock);
         private static class Cache_InputFormat { internal static nint Value; }
         public AVFAudio.AVAudioFormat InputFormat() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputFormat.Value, Native.Library, "inputFormat"u8));
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputFormat.Value, Native.Library, "inputFormat"u8)));
         private static class Cache_OutputFormat { internal static nint Value; }
         public AVFAudio.AVAudioFormat OutputFormat() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputFormat.Value, Native.Library, "outputFormat"u8));
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputFormat.Value, Native.Library, "outputFormat"u8)));
         private static class Cache_ChannelMap { internal static nint Value; }
         public Foundation.NSArray ChannelMap() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelMap.Value, Native.Library, "channelMap"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChannelMap.Value, Native.Library, "channelMap"u8)));
         private static class Cache_SetChannelMap { internal static nint Value; }
         public void SetChannelMap(Foundation.NSArray arg_channelMap) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetChannelMap.Value, Native.Library, "setChannelMap:"u8), arg_channelMap);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetChannelMap.Value, Native.Library, "setChannelMap:"u8), arg_channelMap.Handle);
         private static class Cache_MagicCookie { internal static nint Value; }
         public Foundation.NSData MagicCookie() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MagicCookie.Value, Native.Library, "magicCookie"u8));
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MagicCookie.Value, Native.Library, "magicCookie"u8)));
         private static class Cache_SetMagicCookie { internal static nint Value; }
         public void SetMagicCookie(Foundation.NSData arg_magicCookie) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMagicCookie.Value, Native.Library, "setMagicCookie:"u8), arg_magicCookie);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMagicCookie.Value, Native.Library, "setMagicCookie:"u8), arg_magicCookie.Handle);
         private static class Cache_Downmix { internal static nint Value; }
         public bool Downmix() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Downmix.Value, Native.Library, "downmix"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Downmix.Value, Native.Library, "downmix"u8));
         private static class Cache_SetDownmix { internal static nint Value; }
         public void SetDownmix(bool arg_downmix) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDownmix.Value, Native.Library, "setDownmix:"u8), arg_downmix);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDownmix.Value, Native.Library, "setDownmix:"u8), arg_downmix);
         private static class Cache_Dither { internal static nint Value; }
         public bool Dither() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dither.Value, Native.Library, "dither"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Dither.Value, Native.Library, "dither"u8));
         private static class Cache_SetDither { internal static nint Value; }
         public void SetDither(bool arg_dither) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDither.Value, Native.Library, "setDither:"u8), arg_dither);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDither.Value, Native.Library, "setDither:"u8), arg_dither);
         private static class Cache_SampleRateConverterQuality { internal static nint Value; }
         public nint SampleRateConverterQuality() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleRateConverterQuality.Value, Native.Library, "sampleRateConverterQuality"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SampleRateConverterQuality.Value, Native.Library, "sampleRateConverterQuality"u8));
         private static class Cache_SetSampleRateConverterQuality { internal static nint Value; }
         public void SetSampleRateConverterQuality(nint arg_sampleRateConverterQuality) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSampleRateConverterQuality.Value, Native.Library, "setSampleRateConverterQuality:"u8), arg_sampleRateConverterQuality);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSampleRateConverterQuality.Value, Native.Library, "setSampleRateConverterQuality:"u8), arg_sampleRateConverterQuality);
         private static class Cache_SampleRateConverterAlgorithm { internal static nint Value; }
         public Foundation.NSString SampleRateConverterAlgorithm() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleRateConverterAlgorithm.Value, Native.Library, "sampleRateConverterAlgorithm"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SampleRateConverterAlgorithm.Value, Native.Library, "sampleRateConverterAlgorithm"u8)));
         private static class Cache_SetSampleRateConverterAlgorithm { internal static nint Value; }
         public void SetSampleRateConverterAlgorithm(Foundation.NSString arg_sampleRateConverterAlgorithm) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSampleRateConverterAlgorithm.Value, Native.Library, "setSampleRateConverterAlgorithm:"u8), arg_sampleRateConverterAlgorithm);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSampleRateConverterAlgorithm.Value, Native.Library, "setSampleRateConverterAlgorithm:"u8), arg_sampleRateConverterAlgorithm.Handle);
         private static class Cache_PrimeMethod { internal static nint Value; }
         public AVFAudio.AVAudioConverterPrimeMethod PrimeMethod() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioConverterPrimeMethod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimeMethod.Value, Native.Library, "primeMethod"u8));
+            (AVFAudio.AVAudioConverterPrimeMethod)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PrimeMethod.Value, Native.Library, "primeMethod"u8));
         private static class Cache_SetPrimeMethod { internal static nint Value; }
         public void SetPrimeMethod(AVFAudio.AVAudioConverterPrimeMethod arg_primeMethod) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioConverterPrimeMethod, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrimeMethod.Value, Native.Library, "setPrimeMethod:"u8), arg_primeMethod);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetPrimeMethod.Value, Native.Library, "setPrimeMethod:"u8), (long)arg_primeMethod);
         private static class Cache_PrimeInfo { internal static nint Value; }
         public AVFAudio.AVAudioConverterPrimeInfo PrimeInfo() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioConverterPrimeInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimeInfo.Value, Native.Library, "primeInfo"u8));
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudioConverterPrimeInfo(Handle, ObjCRuntime.Selector(ref Cache_PrimeInfo.Value, Native.Library, "primeInfo"u8));
         private static class Cache_SetPrimeInfo { internal static nint Value; }
         public void SetPrimeInfo(AVFAudio.AVAudioConverterPrimeInfo arg_primeInfo) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioConverterPrimeInfo, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrimeInfo.Value, Native.Library, "setPrimeInfo:"u8), arg_primeInfo);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudioConverterPrimeInfo_void(Handle, ObjCRuntime.Selector(ref Cache_SetPrimeInfo.Value, Native.Library, "setPrimeInfo:"u8), arg_primeInfo);
         private static class Cache_AudioSyncPacketFrequency { internal static nint Value; }
         public nint AudioSyncPacketFrequency() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioSyncPacketFrequency.Value, Native.Library, "audioSyncPacketFrequency"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AudioSyncPacketFrequency.Value, Native.Library, "audioSyncPacketFrequency"u8));
         private static class Cache_SetAudioSyncPacketFrequency { internal static nint Value; }
         public void SetAudioSyncPacketFrequency(nint arg_audioSyncPacketFrequency) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAudioSyncPacketFrequency.Value, Native.Library, "setAudioSyncPacketFrequency:"u8), arg_audioSyncPacketFrequency);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAudioSyncPacketFrequency.Value, Native.Library, "setAudioSyncPacketFrequency:"u8), arg_audioSyncPacketFrequency);
         private static class Cache_ContentSource { internal static nint Value; }
         public AVFAudio.AVAudioContentSource ContentSource() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioContentSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentSource.Value, Native.Library, "contentSource"u8));
+            (AVFAudio.AVAudioContentSource)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ContentSource.Value, Native.Library, "contentSource"u8));
         private static class Cache_SetContentSource { internal static nint Value; }
         public void SetContentSource(AVFAudio.AVAudioContentSource arg_contentSource) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioContentSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContentSource.Value, Native.Library, "setContentSource:"u8), arg_contentSource);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentSource.Value, Native.Library, "setContentSource:"u8), (long)arg_contentSource);
         private static class Cache_DynamicRangeControlConfiguration { internal static nint Value; }
         public AVFAudio.AVAudioDynamicRangeControlConfiguration DynamicRangeControlConfiguration() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioDynamicRangeControlConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DynamicRangeControlConfiguration.Value, Native.Library, "dynamicRangeControlConfiguration"u8));
+            (AVFAudio.AVAudioDynamicRangeControlConfiguration)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DynamicRangeControlConfiguration.Value, Native.Library, "dynamicRangeControlConfiguration"u8));
         private static class Cache_SetDynamicRangeControlConfiguration { internal static nint Value; }
         public void SetDynamicRangeControlConfiguration(AVFAudio.AVAudioDynamicRangeControlConfiguration arg_dynamicRangeControlConfiguration) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioDynamicRangeControlConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDynamicRangeControlConfiguration.Value, Native.Library, "setDynamicRangeControlConfiguration:"u8), arg_dynamicRangeControlConfiguration);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetDynamicRangeControlConfiguration.Value, Native.Library, "setDynamicRangeControlConfiguration:"u8), (long)arg_dynamicRangeControlConfiguration);
         private static class Cache_BitRate { internal static nint Value; }
         public nint BitRate() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BitRate.Value, Native.Library, "bitRate"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BitRate.Value, Native.Library, "bitRate"u8));
         private static class Cache_SetBitRate { internal static nint Value; }
         public void SetBitRate(nint arg_bitRate) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBitRate.Value, Native.Library, "setBitRate:"u8), arg_bitRate);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBitRate.Value, Native.Library, "setBitRate:"u8), arg_bitRate);
         private static class Cache_BitRateStrategy { internal static nint Value; }
         public Foundation.NSString BitRateStrategy() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BitRateStrategy.Value, Native.Library, "bitRateStrategy"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BitRateStrategy.Value, Native.Library, "bitRateStrategy"u8)));
         private static class Cache_SetBitRateStrategy { internal static nint Value; }
         public void SetBitRateStrategy(Foundation.NSString arg_bitRateStrategy) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBitRateStrategy.Value, Native.Library, "setBitRateStrategy:"u8), arg_bitRateStrategy);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBitRateStrategy.Value, Native.Library, "setBitRateStrategy:"u8), arg_bitRateStrategy.Handle);
         private static class Cache_MaximumOutputPacketSize { internal static nint Value; }
         public nint MaximumOutputPacketSize() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumOutputPacketSize.Value, Native.Library, "maximumOutputPacketSize"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumOutputPacketSize.Value, Native.Library, "maximumOutputPacketSize"u8));
         private static class Cache_AvailableEncodeBitRates { internal static nint Value; }
         public Foundation.NSArray AvailableEncodeBitRates() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableEncodeBitRates.Value, Native.Library, "availableEncodeBitRates"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AvailableEncodeBitRates.Value, Native.Library, "availableEncodeBitRates"u8)));
         private static class Cache_ApplicableEncodeBitRates { internal static nint Value; }
         public Foundation.NSArray ApplicableEncodeBitRates() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicableEncodeBitRates.Value, Native.Library, "applicableEncodeBitRates"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicableEncodeBitRates.Value, Native.Library, "applicableEncodeBitRates"u8)));
         private static class Cache_AvailableEncodeSampleRates { internal static nint Value; }
         public Foundation.NSArray AvailableEncodeSampleRates() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableEncodeSampleRates.Value, Native.Library, "availableEncodeSampleRates"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AvailableEncodeSampleRates.Value, Native.Library, "availableEncodeSampleRates"u8)));
         private static class Cache_ApplicableEncodeSampleRates { internal static nint Value; }
         public Foundation.NSArray ApplicableEncodeSampleRates() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicableEncodeSampleRates.Value, Native.Library, "applicableEncodeSampleRates"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicableEncodeSampleRates.Value, Native.Library, "applicableEncodeSampleRates"u8)));
         private static class Cache_AvailableEncodeChannelLayoutTags { internal static nint Value; }
         public Foundation.NSArray AvailableEncodeChannelLayoutTags() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableEncodeChannelLayoutTags.Value, Native.Library, "availableEncodeChannelLayoutTags"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AvailableEncodeChannelLayoutTags.Value, Native.Library, "availableEncodeChannelLayoutTags"u8)));
     }
     public readonly partial struct AVAudioStereoMixingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -738,10 +738,10 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Pan { internal static nint Value; }
         public float Pan() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pan.Value, Native.Library, "pan"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Pan.Value, Native.Library, "pan"u8));
         private static class Cache_SetPan { internal static nint Value; }
         public void SetPan(float arg_pan) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPan.Value, Native.Library, "setPan:"u8), arg_pan);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPan.Value, Native.Library, "setPan:"u8), arg_pan);
     }
     public readonly partial struct AVAudio3DMixingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -752,52 +752,52 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RenderingAlgorithm { internal static nint Value; }
         public AVFAudio.AVAudio3DMixingRenderingAlgorithm RenderingAlgorithm() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DMixingRenderingAlgorithm>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderingAlgorithm.Value, Native.Library, "renderingAlgorithm"u8));
+            (AVFAudio.AVAudio3DMixingRenderingAlgorithm)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RenderingAlgorithm.Value, Native.Library, "renderingAlgorithm"u8));
         private static class Cache_SetRenderingAlgorithm { internal static nint Value; }
         public void SetRenderingAlgorithm(AVFAudio.AVAudio3DMixingRenderingAlgorithm arg_renderingAlgorithm) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DMixingRenderingAlgorithm, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRenderingAlgorithm.Value, Native.Library, "setRenderingAlgorithm:"u8), arg_renderingAlgorithm);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetRenderingAlgorithm.Value, Native.Library, "setRenderingAlgorithm:"u8), (long)arg_renderingAlgorithm);
         private static class Cache_SourceMode { internal static nint Value; }
         public AVFAudio.AVAudio3DMixingSourceMode SourceMode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DMixingSourceMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceMode.Value, Native.Library, "sourceMode"u8));
+            (AVFAudio.AVAudio3DMixingSourceMode)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SourceMode.Value, Native.Library, "sourceMode"u8));
         private static class Cache_SetSourceMode { internal static nint Value; }
         public void SetSourceMode(AVFAudio.AVAudio3DMixingSourceMode arg_sourceMode) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DMixingSourceMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSourceMode.Value, Native.Library, "setSourceMode:"u8), arg_sourceMode);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetSourceMode.Value, Native.Library, "setSourceMode:"u8), (long)arg_sourceMode);
         private static class Cache_PointSourceInHeadMode { internal static nint Value; }
         public AVFAudio.AVAudio3DMixingPointSourceInHeadMode PointSourceInHeadMode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DMixingPointSourceInHeadMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PointSourceInHeadMode.Value, Native.Library, "pointSourceInHeadMode"u8));
+            (AVFAudio.AVAudio3DMixingPointSourceInHeadMode)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PointSourceInHeadMode.Value, Native.Library, "pointSourceInHeadMode"u8));
         private static class Cache_SetPointSourceInHeadMode { internal static nint Value; }
         public void SetPointSourceInHeadMode(AVFAudio.AVAudio3DMixingPointSourceInHeadMode arg_pointSourceInHeadMode) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DMixingPointSourceInHeadMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPointSourceInHeadMode.Value, Native.Library, "setPointSourceInHeadMode:"u8), arg_pointSourceInHeadMode);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetPointSourceInHeadMode.Value, Native.Library, "setPointSourceInHeadMode:"u8), (long)arg_pointSourceInHeadMode);
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(float arg_rate) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
         private static class Cache_ReverbBlend { internal static nint Value; }
         public float ReverbBlend() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReverbBlend.Value, Native.Library, "reverbBlend"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ReverbBlend.Value, Native.Library, "reverbBlend"u8));
         private static class Cache_SetReverbBlend { internal static nint Value; }
         public void SetReverbBlend(float arg_reverbBlend) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReverbBlend.Value, Native.Library, "setReverbBlend:"u8), arg_reverbBlend);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetReverbBlend.Value, Native.Library, "setReverbBlend:"u8), arg_reverbBlend);
         private static class Cache_Obstruction { internal static nint Value; }
         public float Obstruction() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Obstruction.Value, Native.Library, "obstruction"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Obstruction.Value, Native.Library, "obstruction"u8));
         private static class Cache_SetObstruction { internal static nint Value; }
         public void SetObstruction(float arg_obstruction) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetObstruction.Value, Native.Library, "setObstruction:"u8), arg_obstruction);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetObstruction.Value, Native.Library, "setObstruction:"u8), arg_obstruction);
         private static class Cache_Occlusion { internal static nint Value; }
         public float Occlusion() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Occlusion.Value, Native.Library, "occlusion"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Occlusion.Value, Native.Library, "occlusion"u8));
         private static class Cache_SetOcclusion { internal static nint Value; }
         public void SetOcclusion(float arg_occlusion) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOcclusion.Value, Native.Library, "setOcclusion:"u8), arg_occlusion);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetOcclusion.Value, Native.Library, "setOcclusion:"u8), arg_occlusion);
         private static class Cache_Position { internal static nint Value; }
         public AVFAudio.AVAudio3DPoint Position() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudio3DPoint(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
         private static class Cache_SetPosition { internal static nint Value; }
         public void SetPosition(AVFAudio.AVAudio3DPoint arg_position) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), arg_position);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudio3DPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), arg_position);
     }
     public readonly partial struct AVAudioMixingDestination(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -809,7 +809,7 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_ConnectionPoint { internal static nint Value; }
         public AVFAudio.AVAudioConnectionPoint ConnectionPoint() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioConnectionPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectionPoint.Value, Native.Library, "connectionPoint"u8));
+            new AVFAudio.AVAudioConnectionPoint(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConnectionPoint.Value, Native.Library, "connectionPoint"u8)));
     }
     public readonly partial struct AVAudioUnit(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -820,28 +820,28 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         private static class Cache_InstantiateWithComponentDescriptionOptionsCompletionHandler { internal static nint Value; }
         public static void InstantiateWithComponentDescriptionOptionsCompletionHandler(AudioToolbox.AudioComponentDescription arg_audioComponentDescription, AudioToolbox.AudioComponentInstantiationOptions arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription, AudioToolbox.AudioComponentInstantiationOptions, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstantiateWithComponentDescriptionOptionsCompletionHandler.Value, Native.Library, "instantiateWithComponentDescription:options:completionHandler:"u8), arg_audioComponentDescription, arg_options, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_AudioToolbox_AudioComponentDescription_uint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstantiateWithComponentDescriptionOptionsCompletionHandler.Value, Native.Library, "instantiateWithComponentDescription:options:completionHandler:"u8), arg_audioComponentDescription, (uint)arg_options, arg_completionHandler);
         private static class Cache_LoadAudioUnitPresetAtURLError { internal static nint Value; }
         public bool LoadAudioUnitPresetAtURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadAudioUnitPresetAtURLError.Value, Native.Library, "loadAudioUnitPresetAtURL:error:"u8), arg_url, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadAudioUnitPresetAtURLError.Value, Native.Library, "loadAudioUnitPresetAtURL:error:"u8), arg_url.Handle, arg_outError);
         private static class Cache_AudioComponentDescription { internal static nint Value; }
         public AudioToolbox.AudioComponentDescription AudioComponentDescription() =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioComponentDescription.Value, Native.Library, "audioComponentDescription"u8));
+            PommeAppKitDispatch.msg_nint_nint_AudioToolbox_AudioComponentDescription(Handle, ObjCRuntime.Selector(ref Cache_AudioComponentDescription.Value, Native.Library, "audioComponentDescription"u8));
         private static class Cache_AudioUnit { internal static nint Value; }
         public CoreServices.ComponentInstanceRecord* AudioUnit() =>
-            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
+            (CoreServices.ComponentInstanceRecord*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
         private static class Cache_AUAudioUnit { internal static nint Value; }
         public AudioToolbox.AUAudioUnit AUAudioUnit() =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AUAudioUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AUAudioUnit.Value, Native.Library, "AUAudioUnit"u8));
+            new AudioToolbox.AUAudioUnit(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AUAudioUnit.Value, Native.Library, "AUAudioUnit"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_ManufacturerName { internal static nint Value; }
         public Foundation.NSString ManufacturerName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerName.Value, Native.Library, "manufacturerName"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerName.Value, Native.Library, "manufacturerName"u8)));
         private static class Cache_Version { internal static nint Value; }
         public nuint Version() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
     }
     public readonly partial struct AVAudioUnitEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -852,13 +852,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnit AsAVAudioUnit => new(Handle);
         private static class Cache_InitWithAudioComponentDescription { internal static nint Value; }
         public AVAudioUnitEffect InitWithAudioComponentDescription(AudioToolbox.AudioComponentDescription arg_audioComponentDescription) =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription, AVAudioUnitEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioComponentDescription.Value, Native.Library, "initWithAudioComponentDescription:"u8), arg_audioComponentDescription);
+            new AVAudioUnitEffect(PommeAppKitDispatch.msg_nint_nint_AudioToolbox_AudioComponentDescription_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioComponentDescription.Value, Native.Library, "initWithAudioComponentDescription:"u8), arg_audioComponentDescription));
         private static class Cache_Bypass { internal static nint Value; }
         public bool Bypass() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bypass.Value, Native.Library, "bypass"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Bypass.Value, Native.Library, "bypass"u8));
         private static class Cache_SetBypass { internal static nint Value; }
         public void SetBypass(bool arg_bypass) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBypass.Value, Native.Library, "setBypass:"u8), arg_bypass);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetBypass.Value, Native.Library, "setBypass:"u8), arg_bypass);
     }
     public readonly partial struct AVAudioUnitReverb(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -869,13 +869,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnitEffect AsAVAudioUnitEffect => new(Handle);
         private static class Cache_LoadFactoryPreset { internal static nint Value; }
         public void LoadFactoryPreset(AVFAudio.AVAudioUnitReverbPreset arg_preset) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnitReverbPreset, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFactoryPreset.Value, Native.Library, "loadFactoryPreset:"u8), arg_preset);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFactoryPreset.Value, Native.Library, "loadFactoryPreset:"u8), (long)arg_preset);
         private static class Cache_WetDryMix { internal static nint Value; }
         public float WetDryMix() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WetDryMix.Value, Native.Library, "wetDryMix"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_WetDryMix.Value, Native.Library, "wetDryMix"u8));
         private static class Cache_SetWetDryMix { internal static nint Value; }
         public void SetWetDryMix(float arg_wetDryMix) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWetDryMix.Value, Native.Library, "setWetDryMix:"u8), arg_wetDryMix);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetWetDryMix.Value, Native.Library, "setWetDryMix:"u8), arg_wetDryMix);
     }
     public readonly partial struct AVAudioUnitEQFilterParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -886,34 +886,34 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FilterType { internal static nint Value; }
         public AVFAudio.AVAudioUnitEQFilterType FilterType() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnitEQFilterType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterType.Value, Native.Library, "filterType"u8));
+            (AVFAudio.AVAudioUnitEQFilterType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_FilterType.Value, Native.Library, "filterType"u8));
         private static class Cache_SetFilterType { internal static nint Value; }
         public void SetFilterType(AVFAudio.AVAudioUnitEQFilterType arg_filterType) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnitEQFilterType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilterType.Value, Native.Library, "setFilterType:"u8), arg_filterType);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilterType.Value, Native.Library, "setFilterType:"u8), (long)arg_filterType);
         private static class Cache_Frequency { internal static nint Value; }
         public float Frequency() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
         private static class Cache_SetFrequency { internal static nint Value; }
         public void SetFrequency(float arg_frequency) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrequency.Value, Native.Library, "setFrequency:"u8), arg_frequency);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrequency.Value, Native.Library, "setFrequency:"u8), arg_frequency);
         private static class Cache_Bandwidth { internal static nint Value; }
         public float Bandwidth() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bandwidth.Value, Native.Library, "bandwidth"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Bandwidth.Value, Native.Library, "bandwidth"u8));
         private static class Cache_SetBandwidth { internal static nint Value; }
         public void SetBandwidth(float arg_bandwidth) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBandwidth.Value, Native.Library, "setBandwidth:"u8), arg_bandwidth);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBandwidth.Value, Native.Library, "setBandwidth:"u8), arg_bandwidth);
         private static class Cache_Gain { internal static nint Value; }
         public float Gain() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Gain.Value, Native.Library, "gain"u8));
         private static class Cache_SetGain { internal static nint Value; }
         public void SetGain(float arg_gain) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetGain.Value, Native.Library, "setGain:"u8), arg_gain);
         private static class Cache_Bypass { internal static nint Value; }
         public bool Bypass() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bypass.Value, Native.Library, "bypass"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Bypass.Value, Native.Library, "bypass"u8));
         private static class Cache_SetBypass { internal static nint Value; }
         public void SetBypass(bool arg_bypass) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBypass.Value, Native.Library, "setBypass:"u8), arg_bypass);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetBypass.Value, Native.Library, "setBypass:"u8), arg_bypass);
     }
     public readonly partial struct AVAudioUnitEQ(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -924,16 +924,16 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnitEffect AsAVAudioUnitEffect => new(Handle);
         private static class Cache_InitWithNumberOfBands { internal static nint Value; }
         public AVAudioUnitEQ InitWithNumberOfBands(nuint arg_numberOfBands) =>
-            ((delegate* unmanaged<nint, nint, nuint, AVAudioUnitEQ>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNumberOfBands.Value, Native.Library, "initWithNumberOfBands:"u8), arg_numberOfBands);
+            new AVAudioUnitEQ(PommeAppKitDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNumberOfBands.Value, Native.Library, "initWithNumberOfBands:"u8), arg_numberOfBands));
         private static class Cache_Bands { internal static nint Value; }
         public Foundation.NSArray Bands() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bands.Value, Native.Library, "bands"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Bands.Value, Native.Library, "bands"u8)));
         private static class Cache_GlobalGain { internal static nint Value; }
         public float GlobalGain() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GlobalGain.Value, Native.Library, "globalGain"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_GlobalGain.Value, Native.Library, "globalGain"u8));
         private static class Cache_SetGlobalGain { internal static nint Value; }
         public void SetGlobalGain(float arg_globalGain) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGlobalGain.Value, Native.Library, "setGlobalGain:"u8), arg_globalGain);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetGlobalGain.Value, Native.Library, "setGlobalGain:"u8), arg_globalGain);
     }
     public readonly partial struct AVAudioEnvironmentDistanceAttenuationParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -944,28 +944,28 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DistanceAttenuationModel { internal static nint Value; }
         public AVFAudio.AVAudioEnvironmentDistanceAttenuationModel DistanceAttenuationModel() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEnvironmentDistanceAttenuationModel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceAttenuationModel.Value, Native.Library, "distanceAttenuationModel"u8));
+            (AVFAudio.AVAudioEnvironmentDistanceAttenuationModel)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DistanceAttenuationModel.Value, Native.Library, "distanceAttenuationModel"u8));
         private static class Cache_SetDistanceAttenuationModel { internal static nint Value; }
         public void SetDistanceAttenuationModel(AVFAudio.AVAudioEnvironmentDistanceAttenuationModel arg_distanceAttenuationModel) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEnvironmentDistanceAttenuationModel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDistanceAttenuationModel.Value, Native.Library, "setDistanceAttenuationModel:"u8), arg_distanceAttenuationModel);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetDistanceAttenuationModel.Value, Native.Library, "setDistanceAttenuationModel:"u8), (long)arg_distanceAttenuationModel);
         private static class Cache_ReferenceDistance { internal static nint Value; }
         public float ReferenceDistance() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReferenceDistance.Value, Native.Library, "referenceDistance"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ReferenceDistance.Value, Native.Library, "referenceDistance"u8));
         private static class Cache_SetReferenceDistance { internal static nint Value; }
         public void SetReferenceDistance(float arg_referenceDistance) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReferenceDistance.Value, Native.Library, "setReferenceDistance:"u8), arg_referenceDistance);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetReferenceDistance.Value, Native.Library, "setReferenceDistance:"u8), arg_referenceDistance);
         private static class Cache_MaximumDistance { internal static nint Value; }
         public float MaximumDistance() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumDistance.Value, Native.Library, "maximumDistance"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MaximumDistance.Value, Native.Library, "maximumDistance"u8));
         private static class Cache_SetMaximumDistance { internal static nint Value; }
         public void SetMaximumDistance(float arg_maximumDistance) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumDistance.Value, Native.Library, "setMaximumDistance:"u8), arg_maximumDistance);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumDistance.Value, Native.Library, "setMaximumDistance:"u8), arg_maximumDistance);
         private static class Cache_RolloffFactor { internal static nint Value; }
         public float RolloffFactor() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RolloffFactor.Value, Native.Library, "rolloffFactor"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RolloffFactor.Value, Native.Library, "rolloffFactor"u8));
         private static class Cache_SetRolloffFactor { internal static nint Value; }
         public void SetRolloffFactor(float arg_rolloffFactor) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRolloffFactor.Value, Native.Library, "setRolloffFactor:"u8), arg_rolloffFactor);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRolloffFactor.Value, Native.Library, "setRolloffFactor:"u8), arg_rolloffFactor);
     }
     public readonly partial struct AVAudioEnvironmentReverbParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -976,22 +976,22 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadFactoryReverbPreset { internal static nint Value; }
         public void LoadFactoryReverbPreset(AVFAudio.AVAudioUnitReverbPreset arg_preset) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnitReverbPreset, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFactoryReverbPreset.Value, Native.Library, "loadFactoryReverbPreset:"u8), arg_preset);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFactoryReverbPreset.Value, Native.Library, "loadFactoryReverbPreset:"u8), (long)arg_preset);
         private static class Cache_Enable { internal static nint Value; }
         public bool Enable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Enable.Value, Native.Library, "enable"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Enable.Value, Native.Library, "enable"u8));
         private static class Cache_SetEnable { internal static nint Value; }
         public void SetEnable(bool arg_enable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnable.Value, Native.Library, "setEnable:"u8), arg_enable);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnable.Value, Native.Library, "setEnable:"u8), arg_enable);
         private static class Cache_Level { internal static nint Value; }
         public float Level() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
         private static class Cache_SetLevel { internal static nint Value; }
         public void SetLevel(float arg_level) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLevel.Value, Native.Library, "setLevel:"u8), arg_level);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLevel.Value, Native.Library, "setLevel:"u8), arg_level);
         private static class Cache_FilterParameters { internal static nint Value; }
         public AVFAudio.AVAudioUnitEQFilterParameters FilterParameters() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnitEQFilterParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterParameters.Value, Native.Library, "filterParameters"u8));
+            new AVFAudio.AVAudioUnitEQFilterParameters(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterParameters.Value, Native.Library, "filterParameters"u8)));
     }
     public readonly partial struct AVAudioEnvironmentNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1003,55 +1003,55 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public AVAudioEnvironmentNode Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioEnvironmentNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new AVAudioEnvironmentNode(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_OutputType { internal static nint Value; }
         public AVFAudio.AVAudioEnvironmentOutputType OutputType() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEnvironmentOutputType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputType.Value, Native.Library, "outputType"u8));
+            (AVFAudio.AVAudioEnvironmentOutputType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_OutputType.Value, Native.Library, "outputType"u8));
         private static class Cache_SetOutputType { internal static nint Value; }
         public void SetOutputType(AVFAudio.AVAudioEnvironmentOutputType arg_outputType) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEnvironmentOutputType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputType.Value, Native.Library, "setOutputType:"u8), arg_outputType);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputType.Value, Native.Library, "setOutputType:"u8), (long)arg_outputType);
         private static class Cache_OutputVolume { internal static nint Value; }
         public float OutputVolume() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputVolume.Value, Native.Library, "outputVolume"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_OutputVolume.Value, Native.Library, "outputVolume"u8));
         private static class Cache_SetOutputVolume { internal static nint Value; }
         public void SetOutputVolume(float arg_outputVolume) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputVolume.Value, Native.Library, "setOutputVolume:"u8), arg_outputVolume);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputVolume.Value, Native.Library, "setOutputVolume:"u8), arg_outputVolume);
         private static class Cache_NextAvailableInputBus { internal static nint Value; }
         public nuint NextAvailableInputBus() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextAvailableInputBus.Value, Native.Library, "nextAvailableInputBus"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NextAvailableInputBus.Value, Native.Library, "nextAvailableInputBus"u8));
         private static class Cache_ListenerPosition { internal static nint Value; }
         public AVFAudio.AVAudio3DPoint ListenerPosition() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerPosition.Value, Native.Library, "listenerPosition"u8));
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudio3DPoint(Handle, ObjCRuntime.Selector(ref Cache_ListenerPosition.Value, Native.Library, "listenerPosition"u8));
         private static class Cache_SetListenerPosition { internal static nint Value; }
         public void SetListenerPosition(AVFAudio.AVAudio3DPoint arg_listenerPosition) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerPosition.Value, Native.Library, "setListenerPosition:"u8), arg_listenerPosition);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudio3DPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerPosition.Value, Native.Library, "setListenerPosition:"u8), arg_listenerPosition);
         private static class Cache_ListenerVectorOrientation { internal static nint Value; }
         public AVFAudio.AVAudio3DVectorOrientation ListenerVectorOrientation() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DVectorOrientation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerVectorOrientation.Value, Native.Library, "listenerVectorOrientation"u8));
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudio3DVectorOrientation(Handle, ObjCRuntime.Selector(ref Cache_ListenerVectorOrientation.Value, Native.Library, "listenerVectorOrientation"u8));
         private static class Cache_SetListenerVectorOrientation { internal static nint Value; }
         public void SetListenerVectorOrientation(AVFAudio.AVAudio3DVectorOrientation arg_listenerVectorOrientation) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DVectorOrientation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerVectorOrientation.Value, Native.Library, "setListenerVectorOrientation:"u8), arg_listenerVectorOrientation);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudio3DVectorOrientation_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerVectorOrientation.Value, Native.Library, "setListenerVectorOrientation:"u8), arg_listenerVectorOrientation);
         private static class Cache_ListenerAngularOrientation { internal static nint Value; }
         public AVFAudio.AVAudio3DAngularOrientation ListenerAngularOrientation() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DAngularOrientation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerAngularOrientation.Value, Native.Library, "listenerAngularOrientation"u8));
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudio3DAngularOrientation(Handle, ObjCRuntime.Selector(ref Cache_ListenerAngularOrientation.Value, Native.Library, "listenerAngularOrientation"u8));
         private static class Cache_SetListenerAngularOrientation { internal static nint Value; }
         public void SetListenerAngularOrientation(AVFAudio.AVAudio3DAngularOrientation arg_listenerAngularOrientation) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudio3DAngularOrientation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerAngularOrientation.Value, Native.Library, "setListenerAngularOrientation:"u8), arg_listenerAngularOrientation);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVAudio3DAngularOrientation_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerAngularOrientation.Value, Native.Library, "setListenerAngularOrientation:"u8), arg_listenerAngularOrientation);
         private static class Cache_DistanceAttenuationParameters { internal static nint Value; }
         public AVFAudio.AVAudioEnvironmentDistanceAttenuationParameters DistanceAttenuationParameters() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEnvironmentDistanceAttenuationParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceAttenuationParameters.Value, Native.Library, "distanceAttenuationParameters"u8));
+            new AVFAudio.AVAudioEnvironmentDistanceAttenuationParameters(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DistanceAttenuationParameters.Value, Native.Library, "distanceAttenuationParameters"u8)));
         private static class Cache_ReverbParameters { internal static nint Value; }
         public AVFAudio.AVAudioEnvironmentReverbParameters ReverbParameters() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEnvironmentReverbParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReverbParameters.Value, Native.Library, "reverbParameters"u8));
+            new AVFAudio.AVAudioEnvironmentReverbParameters(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReverbParameters.Value, Native.Library, "reverbParameters"u8)));
         private static class Cache_ApplicableRenderingAlgorithms { internal static nint Value; }
         public Foundation.NSArray ApplicableRenderingAlgorithms() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicableRenderingAlgorithms.Value, Native.Library, "applicableRenderingAlgorithms"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicableRenderingAlgorithms.Value, Native.Library, "applicableRenderingAlgorithms"u8)));
         private static class Cache_IsListenerHeadTrackingEnabled { internal static nint Value; }
         public bool IsListenerHeadTrackingEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsListenerHeadTrackingEnabled.Value, Native.Library, "isListenerHeadTrackingEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsListenerHeadTrackingEnabled.Value, Native.Library, "isListenerHeadTrackingEnabled"u8));
         private static class Cache_SetListenerHeadTrackingEnabled { internal static nint Value; }
         public void SetListenerHeadTrackingEnabled(bool arg_listenerHeadTrackingEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetListenerHeadTrackingEnabled.Value, Native.Library, "setListenerHeadTrackingEnabled:"u8), arg_listenerHeadTrackingEnabled);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetListenerHeadTrackingEnabled.Value, Native.Library, "setListenerHeadTrackingEnabled:"u8), arg_listenerHeadTrackingEnabled);
     }
     public readonly partial struct AVAudioFile(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1062,52 +1062,52 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public AVAudioFile Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioFile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new AVAudioFile(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitForReadingError { internal static nint Value; }
         public AVAudioFile InitForReadingError(Foundation.NSURL arg_fileURL, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, AVAudioFile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitForReadingError.Value, Native.Library, "initForReading:error:"u8), arg_fileURL, arg_outError);
+            new AVAudioFile(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitForReadingError.Value, Native.Library, "initForReading:error:"u8), arg_fileURL.Handle, arg_outError));
         private static class Cache_InitForReadingCommonFormatInterleavedError { internal static nint Value; }
         public AVAudioFile InitForReadingCommonFormatInterleavedError(Foundation.NSURL arg_fileURL, AVFAudio.AVAudioCommonFormat arg_format, bool arg_interleaved, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, AVFAudio.AVAudioCommonFormat, bool, Foundation.NSError*, AVAudioFile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitForReadingCommonFormatInterleavedError.Value, Native.Library, "initForReading:commonFormat:interleaved:error:"u8), arg_fileURL, arg_format, arg_interleaved, arg_outError);
+            new AVAudioFile(PommeAppKitDispatch.msg_nint_nint_nint_ulong_bool_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitForReadingCommonFormatInterleavedError.Value, Native.Library, "initForReading:commonFormat:interleaved:error:"u8), arg_fileURL.Handle, (ulong)arg_format, arg_interleaved, arg_outError));
         private static class Cache_InitForWritingSettingsError { internal static nint Value; }
         public AVAudioFile InitForWritingSettingsError(Foundation.NSURL arg_fileURL, Foundation.NSDictionary arg_settings, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, Foundation.NSError*, AVAudioFile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitForWritingSettingsError.Value, Native.Library, "initForWriting:settings:error:"u8), arg_fileURL, arg_settings, arg_outError);
+            new AVAudioFile(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitForWritingSettingsError.Value, Native.Library, "initForWriting:settings:error:"u8), arg_fileURL.Handle, arg_settings.Handle, arg_outError));
         private static class Cache_InitForWritingSettingsCommonFormatInterleavedError { internal static nint Value; }
         public AVAudioFile InitForWritingSettingsCommonFormatInterleavedError(Foundation.NSURL arg_fileURL, Foundation.NSDictionary arg_settings, AVFAudio.AVAudioCommonFormat arg_format, bool arg_interleaved, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, AVFAudio.AVAudioCommonFormat, bool, Foundation.NSError*, AVAudioFile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitForWritingSettingsCommonFormatInterleavedError.Value, Native.Library, "initForWriting:settings:commonFormat:interleaved:error:"u8), arg_fileURL, arg_settings, arg_format, arg_interleaved, arg_outError);
+            new AVAudioFile(PommeAppKitDispatch.msg_nint_nint_nint_nint_ulong_bool_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitForWritingSettingsCommonFormatInterleavedError.Value, Native.Library, "initForWriting:settings:commonFormat:interleaved:error:"u8), arg_fileURL.Handle, arg_settings.Handle, (ulong)arg_format, arg_interleaved, arg_outError));
         private static class Cache_Close { internal static nint Value; }
         public void Close() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
         private static class Cache_ReadIntoBufferError { internal static nint Value; }
         public bool ReadIntoBufferError(AVFAudio.AVAudioPCMBuffer arg_buffer, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadIntoBufferError.Value, Native.Library, "readIntoBuffer:error:"u8), arg_buffer, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ReadIntoBufferError.Value, Native.Library, "readIntoBuffer:error:"u8), arg_buffer.Handle, arg_outError);
         private static class Cache_ReadIntoBufferFrameCountError { internal static nint Value; }
         public bool ReadIntoBufferFrameCountError(AVFAudio.AVAudioPCMBuffer arg_buffer, uint arg_frames, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, uint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadIntoBufferFrameCountError.Value, Native.Library, "readIntoBuffer:frameCount:error:"u8), arg_buffer, arg_frames, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ReadIntoBufferFrameCountError.Value, Native.Library, "readIntoBuffer:frameCount:error:"u8), arg_buffer.Handle, arg_frames, arg_outError);
         private static class Cache_WriteFromBufferError { internal static nint Value; }
         public bool WriteFromBufferError(AVFAudio.AVAudioPCMBuffer arg_buffer, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteFromBufferError.Value, Native.Library, "writeFromBuffer:error:"u8), arg_buffer, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteFromBufferError.Value, Native.Library, "writeFromBuffer:error:"u8), arg_buffer.Handle, arg_outError);
         private static class Cache_IsOpen { internal static nint Value; }
         public bool IsOpen() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOpen.Value, Native.Library, "isOpen"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsOpen.Value, Native.Library, "isOpen"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_FileFormat { internal static nint Value; }
         public AVFAudio.AVAudioFormat FileFormat() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileFormat.Value, Native.Library, "fileFormat"u8));
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FileFormat.Value, Native.Library, "fileFormat"u8)));
         private static class Cache_ProcessingFormat { internal static nint Value; }
         public AVFAudio.AVAudioFormat ProcessingFormat() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessingFormat.Value, Native.Library, "processingFormat"u8));
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProcessingFormat.Value, Native.Library, "processingFormat"u8)));
         private static class Cache_Length { internal static nint Value; }
         public long Length() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Length.Value, Native.Library, "length"u8));
+            PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Length.Value, Native.Library, "length"u8));
         private static class Cache_FramePosition { internal static nint Value; }
         public long FramePosition() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FramePosition.Value, Native.Library, "framePosition"u8));
+            PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_FramePosition.Value, Native.Library, "framePosition"u8));
         private static class Cache_SetFramePosition { internal static nint Value; }
         public void SetFramePosition(long arg_framePosition) =>
-            ((delegate* unmanaged<nint, nint, long, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFramePosition.Value, Native.Library, "setFramePosition:"u8), arg_framePosition);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetFramePosition.Value, Native.Library, "setFramePosition:"u8), arg_framePosition);
     }
     public readonly partial struct AVAudioSessionChannelDescription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1134,10 +1134,10 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsSupported { internal static nint Value; }
         public bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
     }
     public readonly partial struct AVAudioSessionPortExtensionBluetoothMicrophone(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1148,10 +1148,10 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_HighQualityRecording { internal static nint Value; }
         public AVFAudio.AVAudioSessionCapability HighQualityRecording() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionCapability>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HighQualityRecording.Value, Native.Library, "highQualityRecording"u8));
+            new AVFAudio.AVAudioSessionCapability(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HighQualityRecording.Value, Native.Library, "highQualityRecording"u8)));
         private static class Cache_FarFieldCapture { internal static nint Value; }
         public AVFAudio.AVAudioSessionCapability FarFieldCapture() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionCapability>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FarFieldCapture.Value, Native.Library, "farFieldCapture"u8));
+            new AVFAudio.AVAudioSessionCapability(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FarFieldCapture.Value, Native.Library, "farFieldCapture"u8)));
     }
     public readonly partial struct AVAudioSessionPortDescription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1188,22 +1188,22 @@ public static unsafe partial class AVFAudio
         public bool CanInvoke_BeginInterruption() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BeginInterruption.Value, Native.Library, "beginInterruption"u8)));
         public void BeginInterruption() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginInterruption.Value, Native.Library, "beginInterruption"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginInterruption.Value, Native.Library, "beginInterruption"u8));
         private static class Cache_EndInterruptionWithFlags { internal static nint Value; }
         public bool CanInvoke_EndInterruptionWithFlags() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EndInterruptionWithFlags.Value, Native.Library, "endInterruptionWithFlags:"u8)));
         public void EndInterruptionWithFlags(nuint arg_flags) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndInterruptionWithFlags.Value, Native.Library, "endInterruptionWithFlags:"u8), arg_flags);
+            PommeAppKitDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_EndInterruptionWithFlags.Value, Native.Library, "endInterruptionWithFlags:"u8), arg_flags);
         private static class Cache_EndInterruption { internal static nint Value; }
         public bool CanInvoke_EndInterruption() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EndInterruption.Value, Native.Library, "endInterruption"u8)));
         public void EndInterruption() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndInterruption.Value, Native.Library, "endInterruption"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndInterruption.Value, Native.Library, "endInterruption"u8));
         private static class Cache_InputIsAvailableChanged { internal static nint Value; }
         public bool CanInvoke_InputIsAvailableChanged() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_InputIsAvailableChanged.Value, Native.Library, "inputIsAvailableChanged:"u8)));
         public void InputIsAvailableChanged(bool arg_isInputAvailable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputIsAvailableChanged.Value, Native.Library, "inputIsAvailableChanged:"u8), arg_isInputAvailable);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_InputIsAvailableChanged.Value, Native.Library, "inputIsAvailableChanged:"u8), arg_isInputAvailable);
     }
     public readonly partial struct AVAudioPlayer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1214,121 +1214,121 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithContentsOfURLError { internal static nint Value; }
         public AVAudioPlayer InitWithContentsOfURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, AVAudioPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_url, arg_outError);
+            new AVAudioPlayer(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_url.Handle, arg_outError));
         private static class Cache_InitWithDataError { internal static nint Value; }
         public AVAudioPlayer InitWithDataError(Foundation.NSData arg_data, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, AVAudioPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataError.Value, Native.Library, "initWithData:error:"u8), arg_data, arg_outError);
+            new AVAudioPlayer(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataError.Value, Native.Library, "initWithData:error:"u8), arg_data.Handle, arg_outError));
         private static class Cache_InitWithContentsOfURLFileTypeHintError { internal static nint Value; }
         public AVAudioPlayer InitWithContentsOfURLFileTypeHintError(Foundation.NSURL arg_url, Foundation.NSString arg_utiString, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, Foundation.NSError*, AVAudioPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLFileTypeHintError.Value, Native.Library, "initWithContentsOfURL:fileTypeHint:error:"u8), arg_url, arg_utiString, arg_outError);
+            new AVAudioPlayer(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLFileTypeHintError.Value, Native.Library, "initWithContentsOfURL:fileTypeHint:error:"u8), arg_url.Handle, arg_utiString.Handle, arg_outError));
         private static class Cache_InitWithDataFileTypeHintError { internal static nint Value; }
         public AVAudioPlayer InitWithDataFileTypeHintError(Foundation.NSData arg_data, Foundation.NSString arg_utiString, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, Foundation.NSError*, AVAudioPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataFileTypeHintError.Value, Native.Library, "initWithData:fileTypeHint:error:"u8), arg_data, arg_utiString, arg_outError);
+            new AVAudioPlayer(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataFileTypeHintError.Value, Native.Library, "initWithData:fileTypeHint:error:"u8), arg_data.Handle, arg_utiString.Handle, arg_outError));
         private static class Cache_PrepareToPlay { internal static nint Value; }
         public bool PrepareToPlay() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPlay.Value, Native.Library, "prepareToPlay"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPlay.Value, Native.Library, "prepareToPlay"u8));
         private static class Cache_Play { internal static nint Value; }
         public bool Play() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play"u8));
         private static class Cache_PlayAtTime { internal static nint Value; }
         public bool PlayAtTime(double arg_time) =>
-            ((delegate* unmanaged<nint, nint, double, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayAtTime.Value, Native.Library, "playAtTime:"u8), arg_time);
+            PommeAppKitDispatch.msg_nint_nint_double_bool(Handle, ObjCRuntime.Selector(ref Cache_PlayAtTime.Value, Native.Library, "playAtTime:"u8), arg_time);
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_SetVolumeFadeDuration { internal static nint Value; }
         public void SetVolumeFadeDuration(float arg_volume, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVolumeFadeDuration.Value, Native.Library, "setVolume:fadeDuration:"u8), arg_volume, arg_duration);
+            PommeAppKitDispatch.msg_nint_nint_float_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetVolumeFadeDuration.Value, Native.Library, "setVolume:fadeDuration:"u8), arg_volume, arg_duration);
         private static class Cache_UpdateMeters { internal static nint Value; }
         public void UpdateMeters() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateMeters.Value, Native.Library, "updateMeters"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateMeters.Value, Native.Library, "updateMeters"u8));
         private static class Cache_PeakPowerForChannel { internal static nint Value; }
         public float PeakPowerForChannel(nuint arg_channelNumber) =>
-            ((delegate* unmanaged<nint, nint, nuint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeakPowerForChannel.Value, Native.Library, "peakPowerForChannel:"u8), arg_channelNumber);
+            PommeAppKitDispatch.msg_nint_nint_nuint_float(Handle, ObjCRuntime.Selector(ref Cache_PeakPowerForChannel.Value, Native.Library, "peakPowerForChannel:"u8), arg_channelNumber);
         private static class Cache_AveragePowerForChannel { internal static nint Value; }
         public float AveragePowerForChannel(nuint arg_channelNumber) =>
-            ((delegate* unmanaged<nint, nint, nuint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AveragePowerForChannel.Value, Native.Library, "averagePowerForChannel:"u8), arg_channelNumber);
+            PommeAppKitDispatch.msg_nint_nint_nuint_float(Handle, ObjCRuntime.Selector(ref Cache_AveragePowerForChannel.Value, Native.Library, "averagePowerForChannel:"u8), arg_channelNumber);
         private static class Cache_IsPlaying { internal static nint Value; }
         public bool IsPlaying() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
         private static class Cache_NumberOfChannels { internal static nint Value; }
         public nuint NumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfChannels.Value, Native.Library, "numberOfChannels"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfChannels.Value, Native.Library, "numberOfChannels"u8));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_CurrentDevice { internal static nint Value; }
         public Foundation.NSString CurrentDevice() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentDevice.Value, Native.Library, "currentDevice"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentDevice.Value, Native.Library, "currentDevice"u8)));
         private static class Cache_SetCurrentDevice { internal static nint Value; }
         public void SetCurrentDevice(Foundation.NSString arg_currentDevice) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentDevice.Value, Native.Library, "setCurrentDevice:"u8), arg_currentDevice);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentDevice.Value, Native.Library, "setCurrentDevice:"u8), arg_currentDevice.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public AVFAudio.AVAudioPlayerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPlayerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new AVFAudio.AVAudioPlayerDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(AVFAudio.AVAudioPlayerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPlayerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
         private static class Cache_Pan { internal static nint Value; }
         public float Pan() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pan.Value, Native.Library, "pan"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Pan.Value, Native.Library, "pan"u8));
         private static class Cache_SetPan { internal static nint Value; }
         public void SetPan(float arg_pan) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPan.Value, Native.Library, "setPan:"u8), arg_pan);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPan.Value, Native.Library, "setPan:"u8), arg_pan);
         private static class Cache_Volume { internal static nint Value; }
         public float Volume() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Volume.Value, Native.Library, "volume"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Volume.Value, Native.Library, "volume"u8));
         private static class Cache_SetVolume { internal static nint Value; }
         public void SetVolume(float arg_volume) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVolume.Value, Native.Library, "setVolume:"u8), arg_volume);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetVolume.Value, Native.Library, "setVolume:"u8), arg_volume);
         private static class Cache_EnableRate { internal static nint Value; }
         public bool EnableRate() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableRate.Value, Native.Library, "enableRate"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnableRate.Value, Native.Library, "enableRate"u8));
         private static class Cache_SetEnableRate { internal static nint Value; }
         public void SetEnableRate(bool arg_enableRate) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnableRate.Value, Native.Library, "setEnableRate:"u8), arg_enableRate);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnableRate.Value, Native.Library, "setEnableRate:"u8), arg_enableRate);
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(float arg_rate) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
         private static class Cache_CurrentTime { internal static nint Value; }
         public double CurrentTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentTime.Value, Native.Library, "currentTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CurrentTime.Value, Native.Library, "currentTime"u8));
         private static class Cache_SetCurrentTime { internal static nint Value; }
         public void SetCurrentTime(double arg_currentTime) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentTime.Value, Native.Library, "setCurrentTime:"u8), arg_currentTime);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentTime.Value, Native.Library, "setCurrentTime:"u8), arg_currentTime);
         private static class Cache_DeviceCurrentTime { internal static nint Value; }
         public double DeviceCurrentTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceCurrentTime.Value, Native.Library, "deviceCurrentTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DeviceCurrentTime.Value, Native.Library, "deviceCurrentTime"u8));
         private static class Cache_NumberOfLoops { internal static nint Value; }
         public nint NumberOfLoops() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfLoops.Value, Native.Library, "numberOfLoops"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfLoops.Value, Native.Library, "numberOfLoops"u8));
         private static class Cache_SetNumberOfLoops { internal static nint Value; }
         public void SetNumberOfLoops(nint arg_numberOfLoops) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfLoops.Value, Native.Library, "setNumberOfLoops:"u8), arg_numberOfLoops);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfLoops.Value, Native.Library, "setNumberOfLoops:"u8), arg_numberOfLoops);
         private static class Cache_Settings { internal static nint Value; }
         public Foundation.NSDictionary Settings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8)));
         private static class Cache_Format { internal static nint Value; }
         public AVFAudio.AVAudioFormat Format() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8)));
         private static class Cache_IsMeteringEnabled { internal static nint Value; }
         public bool IsMeteringEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMeteringEnabled.Value, Native.Library, "isMeteringEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMeteringEnabled.Value, Native.Library, "isMeteringEnabled"u8));
         private static class Cache_SetMeteringEnabled { internal static nint Value; }
         public void SetMeteringEnabled(bool arg_meteringEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMeteringEnabled.Value, Native.Library, "setMeteringEnabled:"u8), arg_meteringEnabled);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMeteringEnabled.Value, Native.Library, "setMeteringEnabled:"u8), arg_meteringEnabled);
     }
     public readonly partial struct AVAudioPlayerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1341,12 +1341,12 @@ public static unsafe partial class AVFAudio
         public bool CanInvoke_AudioPlayerDidFinishPlayingSuccessfully() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AudioPlayerDidFinishPlayingSuccessfully.Value, Native.Library, "audioPlayerDidFinishPlaying:successfully:"u8)));
         public void AudioPlayerDidFinishPlayingSuccessfully(AVFAudio.AVAudioPlayer arg_player, bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPlayer, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioPlayerDidFinishPlayingSuccessfully.Value, Native.Library, "audioPlayerDidFinishPlaying:successfully:"u8), arg_player, arg_flag);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_AudioPlayerDidFinishPlayingSuccessfully.Value, Native.Library, "audioPlayerDidFinishPlaying:successfully:"u8), arg_player.Handle, arg_flag);
         private static class Cache_AudioPlayerDecodeErrorDidOccurError { internal static nint Value; }
         public bool CanInvoke_AudioPlayerDecodeErrorDidOccurError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AudioPlayerDecodeErrorDidOccurError.Value, Native.Library, "audioPlayerDecodeErrorDidOccur:error:"u8)));
         public void AudioPlayerDecodeErrorDidOccurError(AVFAudio.AVAudioPlayer arg_player, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPlayer, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioPlayerDecodeErrorDidOccurError.Value, Native.Library, "audioPlayerDecodeErrorDidOccur:error:"u8), arg_player, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AudioPlayerDecodeErrorDidOccurError.Value, Native.Library, "audioPlayerDecodeErrorDidOccur:error:"u8), arg_player.Handle, arg_error.Handle);
     }
     public readonly partial struct AVAudioPlayerNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1358,55 +1358,55 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public AVAudioPlayerNode Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioPlayerNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new AVAudioPlayerNode(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_ScheduleBufferCompletionHandler { internal static nint Value; }
         public void ScheduleBufferCompletionHandler(AVFAudio.AVAudioPCMBuffer arg_buffer, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferCompletionHandler.Value, Native.Library, "scheduleBuffer:completionHandler:"u8), arg_buffer, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferCompletionHandler.Value, Native.Library, "scheduleBuffer:completionHandler:"u8), arg_buffer.Handle, arg_completionHandler);
         private static class Cache_ScheduleBufferCompletionCallbackTypeCompletionHandler { internal static nint Value; }
         public void ScheduleBufferCompletionCallbackTypeCompletionHandler(AVFAudio.AVAudioPCMBuffer arg_buffer, AVFAudio.AVAudioPlayerNodeCompletionCallbackType arg_callbackType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioPlayerNodeCompletionCallbackType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleBuffer:completionCallbackType:completionHandler:"u8), arg_buffer, arg_callbackType, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleBuffer:completionCallbackType:completionHandler:"u8), arg_buffer.Handle, (long)arg_callbackType, arg_completionHandler);
         private static class Cache_ScheduleBufferAtTimeOptionsCompletionHandler { internal static nint Value; }
         public void ScheduleBufferAtTimeOptionsCompletionHandler(AVFAudio.AVAudioPCMBuffer arg_buffer, AVFAudio.AVAudioTime arg_when, AVFAudio.AVAudioPlayerNodeBufferOptions arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioTime, AVFAudio.AVAudioPlayerNodeBufferOptions, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferAtTimeOptionsCompletionHandler.Value, Native.Library, "scheduleBuffer:atTime:options:completionHandler:"u8), arg_buffer, arg_when, arg_options, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_ulong_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferAtTimeOptionsCompletionHandler.Value, Native.Library, "scheduleBuffer:atTime:options:completionHandler:"u8), arg_buffer.Handle, arg_when.Handle, (ulong)arg_options, arg_completionHandler);
         private static class Cache_ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler { internal static nint Value; }
         public void ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler(AVFAudio.AVAudioPCMBuffer arg_buffer, AVFAudio.AVAudioTime arg_when, AVFAudio.AVAudioPlayerNodeBufferOptions arg_options, AVFAudio.AVAudioPlayerNodeCompletionCallbackType arg_callbackType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioTime, AVFAudio.AVAudioPlayerNodeBufferOptions, AVFAudio.AVAudioPlayerNodeCompletionCallbackType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleBuffer:atTime:options:completionCallbackType:completionHandler:"u8), arg_buffer, arg_when, arg_options, arg_callbackType, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_ulong_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleBuffer:atTime:options:completionCallbackType:completionHandler:"u8), arg_buffer.Handle, arg_when.Handle, (ulong)arg_options, (long)arg_callbackType, arg_completionHandler);
         private static class Cache_ScheduleFileAtTimeCompletionHandler { internal static nint Value; }
         public void ScheduleFileAtTimeCompletionHandler(AVFAudio.AVAudioFile arg_file, AVFAudio.AVAudioTime arg_when, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFile, AVFAudio.AVAudioTime, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleFileAtTimeCompletionHandler.Value, Native.Library, "scheduleFile:atTime:completionHandler:"u8), arg_file, arg_when, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleFileAtTimeCompletionHandler.Value, Native.Library, "scheduleFile:atTime:completionHandler:"u8), arg_file.Handle, arg_when.Handle, arg_completionHandler);
         private static class Cache_ScheduleFileAtTimeCompletionCallbackTypeCompletionHandler { internal static nint Value; }
         public void ScheduleFileAtTimeCompletionCallbackTypeCompletionHandler(AVFAudio.AVAudioFile arg_file, AVFAudio.AVAudioTime arg_when, AVFAudio.AVAudioPlayerNodeCompletionCallbackType arg_callbackType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFile, AVFAudio.AVAudioTime, AVFAudio.AVAudioPlayerNodeCompletionCallbackType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleFileAtTimeCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleFile:atTime:completionCallbackType:completionHandler:"u8), arg_file, arg_when, arg_callbackType, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleFileAtTimeCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleFile:atTime:completionCallbackType:completionHandler:"u8), arg_file.Handle, arg_when.Handle, (long)arg_callbackType, arg_completionHandler);
         private static class Cache_ScheduleSegmentStartingFrameFrameCountAtTimeCompletionHandler { internal static nint Value; }
         public void ScheduleSegmentStartingFrameFrameCountAtTimeCompletionHandler(AVFAudio.AVAudioFile arg_file, long arg_startFrame, uint arg_numberFrames, AVFAudio.AVAudioTime arg_when, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFile, long, uint, AVFAudio.AVAudioTime, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleSegmentStartingFrameFrameCountAtTimeCompletionHandler.Value, Native.Library, "scheduleSegment:startingFrame:frameCount:atTime:completionHandler:"u8), arg_file, arg_startFrame, arg_numberFrames, arg_when, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_long_uint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleSegmentStartingFrameFrameCountAtTimeCompletionHandler.Value, Native.Library, "scheduleSegment:startingFrame:frameCount:atTime:completionHandler:"u8), arg_file.Handle, arg_startFrame, arg_numberFrames, arg_when.Handle, arg_completionHandler);
         private static class Cache_ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackTypeCompletionHandler { internal static nint Value; }
         public void ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackTypeCompletionHandler(AVFAudio.AVAudioFile arg_file, long arg_startFrame, uint arg_numberFrames, AVFAudio.AVAudioTime arg_when, AVFAudio.AVAudioPlayerNodeCompletionCallbackType arg_callbackType, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFile, long, uint, AVFAudio.AVAudioTime, AVFAudio.AVAudioPlayerNodeCompletionCallbackType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleSegment:startingFrame:frameCount:atTime:completionCallbackType:completionHandler:"u8), arg_file, arg_startFrame, arg_numberFrames, arg_when, arg_callbackType, arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_long_uint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackTypeCompletionHandler.Value, Native.Library, "scheduleSegment:startingFrame:frameCount:atTime:completionCallbackType:completionHandler:"u8), arg_file.Handle, arg_startFrame, arg_numberFrames, arg_when.Handle, (long)arg_callbackType, arg_completionHandler);
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_PrepareWithFrameCount { internal static nint Value; }
         public void PrepareWithFrameCount(uint arg_frameCount) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareWithFrameCount.Value, Native.Library, "prepareWithFrameCount:"u8), arg_frameCount);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareWithFrameCount.Value, Native.Library, "prepareWithFrameCount:"u8), arg_frameCount);
         private static class Cache_Play { internal static nint Value; }
         public void Play() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play"u8));
         private static class Cache_PlayAtTime { internal static nint Value; }
         public void PlayAtTime(AVFAudio.AVAudioTime arg_when) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayAtTime.Value, Native.Library, "playAtTime:"u8), arg_when);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayAtTime.Value, Native.Library, "playAtTime:"u8), arg_when.Handle);
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_NodeTimeForPlayerTime { internal static nint Value; }
         public AVFAudio.AVAudioTime NodeTimeForPlayerTime(AVFAudio.AVAudioTime arg_playerTime) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioTime, AVFAudio.AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NodeTimeForPlayerTime.Value, Native.Library, "nodeTimeForPlayerTime:"u8), arg_playerTime);
+            new AVFAudio.AVAudioTime(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NodeTimeForPlayerTime.Value, Native.Library, "nodeTimeForPlayerTime:"u8), arg_playerTime.Handle));
         private static class Cache_PlayerTimeForNodeTime { internal static nint Value; }
         public AVFAudio.AVAudioTime PlayerTimeForNodeTime(AVFAudio.AVAudioTime arg_nodeTime) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioTime, AVFAudio.AVAudioTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerTimeForNodeTime.Value, Native.Library, "playerTimeForNodeTime:"u8), arg_nodeTime);
+            new AVFAudio.AVAudioTime(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerTimeForNodeTime.Value, Native.Library, "playerTimeForNodeTime:"u8), arg_nodeTime.Handle));
         private static class Cache_IsPlaying { internal static nint Value; }
         public bool IsPlaying() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
     }
     public readonly partial struct AVAudioRecorder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1417,73 +1417,73 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURLSettingsError { internal static nint Value; }
         public AVAudioRecorder InitWithURLSettingsError(Foundation.NSURL arg_url, Foundation.NSDictionary arg_settings, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, Foundation.NSError*, AVAudioRecorder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLSettingsError.Value, Native.Library, "initWithURL:settings:error:"u8), arg_url, arg_settings, arg_outError);
+            new AVAudioRecorder(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLSettingsError.Value, Native.Library, "initWithURL:settings:error:"u8), arg_url.Handle, arg_settings.Handle, arg_outError));
         private static class Cache_InitWithURLFormatError { internal static nint Value; }
         public AVAudioRecorder InitWithURLFormatError(Foundation.NSURL arg_url, AVFAudio.AVAudioFormat arg_format, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, AVFAudio.AVAudioFormat, Foundation.NSError*, AVAudioRecorder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLFormatError.Value, Native.Library, "initWithURL:format:error:"u8), arg_url, arg_format, arg_outError);
+            new AVAudioRecorder(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLFormatError.Value, Native.Library, "initWithURL:format:error:"u8), arg_url.Handle, arg_format.Handle, arg_outError));
         private static class Cache_PrepareToRecord { internal static nint Value; }
         public bool PrepareToRecord() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToRecord.Value, Native.Library, "prepareToRecord"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PrepareToRecord.Value, Native.Library, "prepareToRecord"u8));
         private static class Cache_Record { internal static nint Value; }
         public bool Record() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Record.Value, Native.Library, "record"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Record.Value, Native.Library, "record"u8));
         private static class Cache_RecordAtTime { internal static nint Value; }
         public bool RecordAtTime(double arg_time) =>
-            ((delegate* unmanaged<nint, nint, double, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordAtTime.Value, Native.Library, "recordAtTime:"u8), arg_time);
+            PommeAppKitDispatch.msg_nint_nint_double_bool(Handle, ObjCRuntime.Selector(ref Cache_RecordAtTime.Value, Native.Library, "recordAtTime:"u8), arg_time);
         private static class Cache_RecordForDuration { internal static nint Value; }
         public bool RecordForDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordForDuration.Value, Native.Library, "recordForDuration:"u8), arg_duration);
+            PommeAppKitDispatch.msg_nint_nint_double_bool(Handle, ObjCRuntime.Selector(ref Cache_RecordForDuration.Value, Native.Library, "recordForDuration:"u8), arg_duration);
         private static class Cache_RecordAtTimeForDuration { internal static nint Value; }
         public bool RecordAtTimeForDuration(double arg_time, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, double, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordAtTimeForDuration.Value, Native.Library, "recordAtTime:forDuration:"u8), arg_time, arg_duration);
+            PommeAppKitDispatch.msg_nint_nint_double_double_bool(Handle, ObjCRuntime.Selector(ref Cache_RecordAtTimeForDuration.Value, Native.Library, "recordAtTime:forDuration:"u8), arg_time, arg_duration);
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_DeleteRecording { internal static nint Value; }
         public bool DeleteRecording() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteRecording.Value, Native.Library, "deleteRecording"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DeleteRecording.Value, Native.Library, "deleteRecording"u8));
         private static class Cache_UpdateMeters { internal static nint Value; }
         public void UpdateMeters() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateMeters.Value, Native.Library, "updateMeters"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateMeters.Value, Native.Library, "updateMeters"u8));
         private static class Cache_PeakPowerForChannel { internal static nint Value; }
         public float PeakPowerForChannel(nuint arg_channelNumber) =>
-            ((delegate* unmanaged<nint, nint, nuint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeakPowerForChannel.Value, Native.Library, "peakPowerForChannel:"u8), arg_channelNumber);
+            PommeAppKitDispatch.msg_nint_nint_nuint_float(Handle, ObjCRuntime.Selector(ref Cache_PeakPowerForChannel.Value, Native.Library, "peakPowerForChannel:"u8), arg_channelNumber);
         private static class Cache_AveragePowerForChannel { internal static nint Value; }
         public float AveragePowerForChannel(nuint arg_channelNumber) =>
-            ((delegate* unmanaged<nint, nint, nuint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AveragePowerForChannel.Value, Native.Library, "averagePowerForChannel:"u8), arg_channelNumber);
+            PommeAppKitDispatch.msg_nint_nint_nuint_float(Handle, ObjCRuntime.Selector(ref Cache_AveragePowerForChannel.Value, Native.Library, "averagePowerForChannel:"u8), arg_channelNumber);
         private static class Cache_IsRecording { internal static nint Value; }
         public bool IsRecording() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRecording.Value, Native.Library, "isRecording"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRecording.Value, Native.Library, "isRecording"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_Settings { internal static nint Value; }
         public Foundation.NSDictionary Settings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8)));
         private static class Cache_Format { internal static nint Value; }
         public AVFAudio.AVAudioFormat Format() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
+            new AVFAudio.AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8)));
         private static class Cache_Delegate { internal static nint Value; }
         public AVFAudio.AVAudioRecorderDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRecorderDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new AVFAudio.AVAudioRecorderDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(AVFAudio.AVAudioRecorderDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRecorderDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_CurrentTime { internal static nint Value; }
         public double CurrentTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentTime.Value, Native.Library, "currentTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CurrentTime.Value, Native.Library, "currentTime"u8));
         private static class Cache_DeviceCurrentTime { internal static nint Value; }
         public double DeviceCurrentTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceCurrentTime.Value, Native.Library, "deviceCurrentTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DeviceCurrentTime.Value, Native.Library, "deviceCurrentTime"u8));
         private static class Cache_IsMeteringEnabled { internal static nint Value; }
         public bool IsMeteringEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMeteringEnabled.Value, Native.Library, "isMeteringEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMeteringEnabled.Value, Native.Library, "isMeteringEnabled"u8));
         private static class Cache_SetMeteringEnabled { internal static nint Value; }
         public void SetMeteringEnabled(bool arg_meteringEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMeteringEnabled.Value, Native.Library, "setMeteringEnabled:"u8), arg_meteringEnabled);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMeteringEnabled.Value, Native.Library, "setMeteringEnabled:"u8), arg_meteringEnabled);
     }
     public readonly partial struct AVAudioRecorderDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1496,12 +1496,12 @@ public static unsafe partial class AVFAudio
         public bool CanInvoke_AudioRecorderDidFinishRecordingSuccessfully() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AudioRecorderDidFinishRecordingSuccessfully.Value, Native.Library, "audioRecorderDidFinishRecording:successfully:"u8)));
         public void AudioRecorderDidFinishRecordingSuccessfully(AVFAudio.AVAudioRecorder arg_recorder, bool arg_flag) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRecorder, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioRecorderDidFinishRecordingSuccessfully.Value, Native.Library, "audioRecorderDidFinishRecording:successfully:"u8), arg_recorder, arg_flag);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_AudioRecorderDidFinishRecordingSuccessfully.Value, Native.Library, "audioRecorderDidFinishRecording:successfully:"u8), arg_recorder.Handle, arg_flag);
         private static class Cache_AudioRecorderEncodeErrorDidOccurError { internal static nint Value; }
         public bool CanInvoke_AudioRecorderEncodeErrorDidOccurError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AudioRecorderEncodeErrorDidOccurError.Value, Native.Library, "audioRecorderEncodeErrorDidOccur:error:"u8)));
         public void AudioRecorderEncodeErrorDidOccurError(AVFAudio.AVAudioRecorder arg_recorder, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRecorder, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioRecorderEncodeErrorDidOccurError.Value, Native.Library, "audioRecorderEncodeErrorDidOccur:error:"u8), arg_recorder, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AudioRecorderEncodeErrorDidOccurError.Value, Native.Library, "audioRecorderEncodeErrorDidOccur:error:"u8), arg_recorder.Handle, arg_error.Handle);
     }
     public readonly partial struct AVAudioRoutingArbiter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1512,13 +1512,13 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BeginArbitrationWithCategoryCompletionHandler { internal static nint Value; }
         public void BeginArbitrationWithCategoryCompletionHandler(AVFAudio.AVAudioRoutingArbitrationCategory arg_category, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRoutingArbitrationCategory, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginArbitrationWithCategoryCompletionHandler.Value, Native.Library, "beginArbitrationWithCategory:completionHandler:"u8), arg_category, arg_handler);
+            PommeAppKitDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginArbitrationWithCategoryCompletionHandler.Value, Native.Library, "beginArbitrationWithCategory:completionHandler:"u8), (long)arg_category, arg_handler);
         private static class Cache_LeaveArbitration { internal static nint Value; }
         public void LeaveArbitration() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaveArbitration.Value, Native.Library, "leaveArbitration"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LeaveArbitration.Value, Native.Library, "leaveArbitration"u8));
         private static class Cache_SharedRoutingArbiter { internal static nint Value; }
         public static AVFAudio.AVAudioRoutingArbiter SharedRoutingArbiter() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRoutingArbiter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedRoutingArbiter.Value, Native.Library, "sharedRoutingArbiter"u8));
+            new AVFAudio.AVAudioRoutingArbiter(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedRoutingArbiter.Value, Native.Library, "sharedRoutingArbiter"u8)));
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct _AVBeatRange
@@ -1535,85 +1535,85 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public AVAudioSequencer Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioSequencer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new AVAudioSequencer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithAudioEngine { internal static nint Value; }
         public AVAudioSequencer InitWithAudioEngine(AVFAudio.AVAudioEngine arg_engine) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEngine, AVAudioSequencer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioEngine.Value, Native.Library, "initWithAudioEngine:"u8), arg_engine);
+            new AVAudioSequencer(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioEngine.Value, Native.Library, "initWithAudioEngine:"u8), arg_engine.Handle));
         private static class Cache_LoadFromURLOptionsError { internal static nint Value; }
         public bool LoadFromURLOptionsError(Foundation.NSURL arg_fileURL, AVFAudio.AVMusicSequenceLoadOptions arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, AVFAudio.AVMusicSequenceLoadOptions, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFromURLOptionsError.Value, Native.Library, "loadFromURL:options:error:"u8), arg_fileURL, arg_options, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadFromURLOptionsError.Value, Native.Library, "loadFromURL:options:error:"u8), arg_fileURL.Handle, (ulong)arg_options, arg_outError);
         private static class Cache_LoadFromDataOptionsError { internal static nint Value; }
         public bool LoadFromDataOptionsError(Foundation.NSData arg_data, AVFAudio.AVMusicSequenceLoadOptions arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, AVFAudio.AVMusicSequenceLoadOptions, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFromDataOptionsError.Value, Native.Library, "loadFromData:options:error:"u8), arg_data, arg_options, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadFromDataOptionsError.Value, Native.Library, "loadFromData:options:error:"u8), arg_data.Handle, (ulong)arg_options, arg_outError);
         private static class Cache_WriteToURLSMPTEResolutionReplaceExistingError { internal static nint Value; }
         public bool WriteToURLSMPTEResolutionReplaceExistingError(Foundation.NSURL arg_fileURL, nint arg_resolution, bool arg_replace, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLSMPTEResolutionReplaceExistingError.Value, Native.Library, "writeToURL:SMPTEResolution:replaceExisting:error:"u8), arg_fileURL, arg_resolution, arg_replace, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLSMPTEResolutionReplaceExistingError.Value, Native.Library, "writeToURL:SMPTEResolution:replaceExisting:error:"u8), arg_fileURL.Handle, arg_resolution, arg_replace, arg_outError);
         private static class Cache_DataWithSMPTEResolutionError { internal static nint Value; }
         public Foundation.NSData DataWithSMPTEResolutionError(nint arg_SMPTEResolution, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, nint, Foundation.NSError*, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataWithSMPTEResolutionError.Value, Native.Library, "dataWithSMPTEResolution:error:"u8), arg_SMPTEResolution, arg_outError);
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_DataWithSMPTEResolutionError.Value, Native.Library, "dataWithSMPTEResolution:error:"u8), arg_SMPTEResolution, arg_outError));
         private static class Cache_SecondsForBeats { internal static nint Value; }
         public double SecondsForBeats(double arg_beats) =>
-            ((delegate* unmanaged<nint, nint, double, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondsForBeats.Value, Native.Library, "secondsForBeats:"u8), arg_beats);
+            PommeAppKitDispatch.msg_nint_nint_double_double(Handle, ObjCRuntime.Selector(ref Cache_SecondsForBeats.Value, Native.Library, "secondsForBeats:"u8), arg_beats);
         private static class Cache_BeatsForSeconds { internal static nint Value; }
         public double BeatsForSeconds(double arg_seconds) =>
-            ((delegate* unmanaged<nint, nint, double, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeatsForSeconds.Value, Native.Library, "beatsForSeconds:"u8), arg_seconds);
+            PommeAppKitDispatch.msg_nint_nint_double_double(Handle, ObjCRuntime.Selector(ref Cache_BeatsForSeconds.Value, Native.Library, "beatsForSeconds:"u8), arg_seconds);
         private static class Cache_ReverseEvents { internal static nint Value; }
         public void ReverseEvents() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReverseEvents.Value, Native.Library, "reverseEvents"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReverseEvents.Value, Native.Library, "reverseEvents"u8));
         private static class Cache_CreateAndAppendTrack { internal static nint Value; }
         public AVFAudio.AVMusicTrack CreateAndAppendTrack() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVMusicTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateAndAppendTrack.Value, Native.Library, "createAndAppendTrack"u8));
+            new AVFAudio.AVMusicTrack(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateAndAppendTrack.Value, Native.Library, "createAndAppendTrack"u8)));
         private static class Cache_RemoveTrack { internal static nint Value; }
         public bool RemoveTrack(AVFAudio.AVMusicTrack arg_track) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVMusicTrack, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveTrack.Value, Native.Library, "removeTrack:"u8), arg_track);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveTrack.Value, Native.Library, "removeTrack:"u8), arg_track.Handle);
         private static class Cache_SetUserCallback { internal static nint Value; }
         public void SetUserCallback(nint arg_userCallback) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserCallback.Value, Native.Library, "setUserCallback:"u8), arg_userCallback);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserCallback.Value, Native.Library, "setUserCallback:"u8), arg_userCallback);
         private static class Cache_Tracks { internal static nint Value; }
         public Foundation.NSArray Tracks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tracks.Value, Native.Library, "tracks"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Tracks.Value, Native.Library, "tracks"u8)));
         private static class Cache_TempoTrack { internal static nint Value; }
         public AVFAudio.AVMusicTrack TempoTrack() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVMusicTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TempoTrack.Value, Native.Library, "tempoTrack"u8));
+            new AVFAudio.AVMusicTrack(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TempoTrack.Value, Native.Library, "tempoTrack"u8)));
         private static class Cache_UserInfo { internal static nint Value; }
         public Foundation.NSDictionary UserInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8)));
         private static class Cache_HostTimeForBeatsError { internal static nint Value; }
         public ulong HostTimeForBeatsError(double arg_inBeats, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSError*, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostTimeForBeatsError.Value, Native.Library, "hostTimeForBeats:error:"u8), arg_inBeats, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_double_ptr_ulong(Handle, ObjCRuntime.Selector(ref Cache_HostTimeForBeatsError.Value, Native.Library, "hostTimeForBeats:error:"u8), arg_inBeats, arg_outError);
         private static class Cache_BeatsForHostTimeError { internal static nint Value; }
         public double BeatsForHostTimeError(ulong arg_inHostTime, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, ulong, Foundation.NSError*, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeatsForHostTimeError.Value, Native.Library, "beatsForHostTime:error:"u8), arg_inHostTime, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_ulong_ptr_double(Handle, ObjCRuntime.Selector(ref Cache_BeatsForHostTimeError.Value, Native.Library, "beatsForHostTime:error:"u8), arg_inHostTime, arg_outError);
         private static class Cache_PrepareToPlay { internal static nint Value; }
         public void PrepareToPlay() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPlay.Value, Native.Library, "prepareToPlay"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPlay.Value, Native.Library, "prepareToPlay"u8));
         private static class Cache_StartAndReturnError { internal static nint Value; }
         public bool StartAndReturnError(Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAndReturnError.Value, Native.Library, "startAndReturnError:"u8), arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartAndReturnError.Value, Native.Library, "startAndReturnError:"u8), arg_outError);
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_CurrentPositionInSeconds { internal static nint Value; }
         public double CurrentPositionInSeconds() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentPositionInSeconds.Value, Native.Library, "currentPositionInSeconds"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CurrentPositionInSeconds.Value, Native.Library, "currentPositionInSeconds"u8));
         private static class Cache_SetCurrentPositionInSeconds { internal static nint Value; }
         public void SetCurrentPositionInSeconds(double arg_currentPositionInSeconds) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentPositionInSeconds.Value, Native.Library, "setCurrentPositionInSeconds:"u8), arg_currentPositionInSeconds);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentPositionInSeconds.Value, Native.Library, "setCurrentPositionInSeconds:"u8), arg_currentPositionInSeconds);
         private static class Cache_CurrentPositionInBeats { internal static nint Value; }
         public double CurrentPositionInBeats() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentPositionInBeats.Value, Native.Library, "currentPositionInBeats"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CurrentPositionInBeats.Value, Native.Library, "currentPositionInBeats"u8));
         private static class Cache_SetCurrentPositionInBeats { internal static nint Value; }
         public void SetCurrentPositionInBeats(double arg_currentPositionInBeats) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentPositionInBeats.Value, Native.Library, "setCurrentPositionInBeats:"u8), arg_currentPositionInBeats);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentPositionInBeats.Value, Native.Library, "setCurrentPositionInBeats:"u8), arg_currentPositionInBeats);
         private static class Cache_IsPlaying { internal static nint Value; }
         public bool IsPlaying() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(float arg_rate) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
     }
     public readonly partial struct AVMusicTrack(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1624,94 +1624,94 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DestinationAudioUnit { internal static nint Value; }
         public AVFAudio.AVAudioUnit DestinationAudioUnit() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationAudioUnit.Value, Native.Library, "destinationAudioUnit"u8));
+            new AVFAudio.AVAudioUnit(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationAudioUnit.Value, Native.Library, "destinationAudioUnit"u8)));
         private static class Cache_SetDestinationAudioUnit { internal static nint Value; }
         public void SetDestinationAudioUnit(AVFAudio.AVAudioUnit arg_destinationAudioUnit) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnit, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationAudioUnit.Value, Native.Library, "setDestinationAudioUnit:"u8), arg_destinationAudioUnit);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationAudioUnit.Value, Native.Library, "setDestinationAudioUnit:"u8), arg_destinationAudioUnit.Handle);
         private static class Cache_DestinationMIDIEndpoint { internal static nint Value; }
         public uint DestinationMIDIEndpoint() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationMIDIEndpoint.Value, Native.Library, "destinationMIDIEndpoint"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_DestinationMIDIEndpoint.Value, Native.Library, "destinationMIDIEndpoint"u8));
         private static class Cache_SetDestinationMIDIEndpoint { internal static nint Value; }
         public void SetDestinationMIDIEndpoint(uint arg_destinationMIDIEndpoint) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationMIDIEndpoint.Value, Native.Library, "setDestinationMIDIEndpoint:"u8), arg_destinationMIDIEndpoint);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationMIDIEndpoint.Value, Native.Library, "setDestinationMIDIEndpoint:"u8), arg_destinationMIDIEndpoint);
         private static class Cache_LoopRange { internal static nint Value; }
         public AVFAudio._AVBeatRange LoopRange() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio._AVBeatRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoopRange.Value, Native.Library, "loopRange"u8));
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange(Handle, ObjCRuntime.Selector(ref Cache_LoopRange.Value, Native.Library, "loopRange"u8));
         private static class Cache_SetLoopRange { internal static nint Value; }
         public void SetLoopRange(AVFAudio._AVBeatRange arg_loopRange) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio._AVBeatRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLoopRange.Value, Native.Library, "setLoopRange:"u8), arg_loopRange);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetLoopRange.Value, Native.Library, "setLoopRange:"u8), arg_loopRange);
         private static class Cache_IsLoopingEnabled { internal static nint Value; }
         public bool IsLoopingEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLoopingEnabled.Value, Native.Library, "isLoopingEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLoopingEnabled.Value, Native.Library, "isLoopingEnabled"u8));
         private static class Cache_SetLoopingEnabled { internal static nint Value; }
         public void SetLoopingEnabled(bool arg_loopingEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLoopingEnabled.Value, Native.Library, "setLoopingEnabled:"u8), arg_loopingEnabled);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetLoopingEnabled.Value, Native.Library, "setLoopingEnabled:"u8), arg_loopingEnabled);
         private static class Cache_NumberOfLoops { internal static nint Value; }
         public nint NumberOfLoops() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfLoops.Value, Native.Library, "numberOfLoops"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfLoops.Value, Native.Library, "numberOfLoops"u8));
         private static class Cache_SetNumberOfLoops { internal static nint Value; }
         public void SetNumberOfLoops(nint arg_numberOfLoops) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfLoops.Value, Native.Library, "setNumberOfLoops:"u8), arg_numberOfLoops);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNumberOfLoops.Value, Native.Library, "setNumberOfLoops:"u8), arg_numberOfLoops);
         private static class Cache_OffsetTime { internal static nint Value; }
         public double OffsetTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OffsetTime.Value, Native.Library, "offsetTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_OffsetTime.Value, Native.Library, "offsetTime"u8));
         private static class Cache_SetOffsetTime { internal static nint Value; }
         public void SetOffsetTime(double arg_offsetTime) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOffsetTime.Value, Native.Library, "setOffsetTime:"u8), arg_offsetTime);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetOffsetTime.Value, Native.Library, "setOffsetTime:"u8), arg_offsetTime);
         private static class Cache_IsMuted { internal static nint Value; }
         public bool IsMuted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMuted.Value, Native.Library, "isMuted"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMuted.Value, Native.Library, "isMuted"u8));
         private static class Cache_SetMuted { internal static nint Value; }
         public void SetMuted(bool arg_muted) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMuted.Value, Native.Library, "setMuted:"u8), arg_muted);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMuted.Value, Native.Library, "setMuted:"u8), arg_muted);
         private static class Cache_IsSoloed { internal static nint Value; }
         public bool IsSoloed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSoloed.Value, Native.Library, "isSoloed"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSoloed.Value, Native.Library, "isSoloed"u8));
         private static class Cache_SetSoloed { internal static nint Value; }
         public void SetSoloed(bool arg_soloed) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSoloed.Value, Native.Library, "setSoloed:"u8), arg_soloed);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSoloed.Value, Native.Library, "setSoloed:"u8), arg_soloed);
         private static class Cache_LengthInBeats { internal static nint Value; }
         public double LengthInBeats() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LengthInBeats.Value, Native.Library, "lengthInBeats"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LengthInBeats.Value, Native.Library, "lengthInBeats"u8));
         private static class Cache_SetLengthInBeats { internal static nint Value; }
         public void SetLengthInBeats(double arg_lengthInBeats) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLengthInBeats.Value, Native.Library, "setLengthInBeats:"u8), arg_lengthInBeats);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLengthInBeats.Value, Native.Library, "setLengthInBeats:"u8), arg_lengthInBeats);
         private static class Cache_LengthInSeconds { internal static nint Value; }
         public double LengthInSeconds() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LengthInSeconds.Value, Native.Library, "lengthInSeconds"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LengthInSeconds.Value, Native.Library, "lengthInSeconds"u8));
         private static class Cache_SetLengthInSeconds { internal static nint Value; }
         public void SetLengthInSeconds(double arg_lengthInSeconds) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLengthInSeconds.Value, Native.Library, "setLengthInSeconds:"u8), arg_lengthInSeconds);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLengthInSeconds.Value, Native.Library, "setLengthInSeconds:"u8), arg_lengthInSeconds);
         private static class Cache_TimeResolution { internal static nint Value; }
         public nuint TimeResolution() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeResolution.Value, Native.Library, "timeResolution"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TimeResolution.Value, Native.Library, "timeResolution"u8));
         private static class Cache_AddEventAtBeat { internal static nint Value; }
         public void AddEventAtBeat(AVFAudio.AVMusicEvent arg_event, double arg_beat) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVMusicEvent, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddEventAtBeat.Value, Native.Library, "addEvent:atBeat:"u8), arg_event, arg_beat);
+            PommeAppKitDispatch.msg_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_AddEventAtBeat.Value, Native.Library, "addEvent:atBeat:"u8), arg_event.Handle, arg_beat);
         private static class Cache_MoveEventsInRangeByAmount { internal static nint Value; }
         public void MoveEventsInRangeByAmount(AVFAudio._AVBeatRange arg_range, double arg_beatAmount) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio._AVBeatRange, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MoveEventsInRangeByAmount.Value, Native.Library, "moveEventsInRange:byAmount:"u8), arg_range, arg_beatAmount);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_double_void(Handle, ObjCRuntime.Selector(ref Cache_MoveEventsInRangeByAmount.Value, Native.Library, "moveEventsInRange:byAmount:"u8), arg_range, arg_beatAmount);
         private static class Cache_ClearEventsInRange { internal static nint Value; }
         public void ClearEventsInRange(AVFAudio._AVBeatRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio._AVBeatRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClearEventsInRange.Value, Native.Library, "clearEventsInRange:"u8), arg_range);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_ClearEventsInRange.Value, Native.Library, "clearEventsInRange:"u8), arg_range);
         private static class Cache_CutEventsInRange { internal static nint Value; }
         public void CutEventsInRange(AVFAudio._AVBeatRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio._AVBeatRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CutEventsInRange.Value, Native.Library, "cutEventsInRange:"u8), arg_range);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_CutEventsInRange.Value, Native.Library, "cutEventsInRange:"u8), arg_range);
         private static class Cache_CopyEventsInRangeFromTrackInsertAtBeat { internal static nint Value; }
         public void CopyEventsInRangeFromTrackInsertAtBeat(AVFAudio._AVBeatRange arg_range, AVFAudio.AVMusicTrack arg_sourceTrack, double arg_insertStartBeat) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio._AVBeatRange, AVFAudio.AVMusicTrack, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyEventsInRangeFromTrackInsertAtBeat.Value, Native.Library, "copyEventsInRange:fromTrack:insertAtBeat:"u8), arg_range, arg_sourceTrack, arg_insertStartBeat);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_CopyEventsInRangeFromTrackInsertAtBeat.Value, Native.Library, "copyEventsInRange:fromTrack:insertAtBeat:"u8), arg_range, arg_sourceTrack.Handle, arg_insertStartBeat);
         private static class Cache_CopyAndMergeEventsInRangeFromTrackMergeAtBeat { internal static nint Value; }
         public void CopyAndMergeEventsInRangeFromTrackMergeAtBeat(AVFAudio._AVBeatRange arg_range, AVFAudio.AVMusicTrack arg_sourceTrack, double arg_mergeStartBeat) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio._AVBeatRange, AVFAudio.AVMusicTrack, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyAndMergeEventsInRangeFromTrackMergeAtBeat.Value, Native.Library, "copyAndMergeEventsInRange:fromTrack:mergeAtBeat:"u8), arg_range, arg_sourceTrack, arg_mergeStartBeat);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_CopyAndMergeEventsInRangeFromTrackMergeAtBeat.Value, Native.Library, "copyAndMergeEventsInRange:fromTrack:mergeAtBeat:"u8), arg_range, arg_sourceTrack.Handle, arg_mergeStartBeat);
         private static class Cache_EnumerateEventsInRangeUsingBlock { internal static nint Value; }
         public void EnumerateEventsInRangeUsingBlock(AVFAudio._AVBeatRange arg_range, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio._AVBeatRange, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateEventsInRangeUsingBlock.Value, Native.Library, "enumerateEventsInRange:usingBlock:"u8), arg_range, arg_block);
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateEventsInRangeUsingBlock.Value, Native.Library, "enumerateEventsInRange:usingBlock:"u8), arg_range, arg_block);
         private static class Cache_UsesAutomatedParameters { internal static nint Value; }
         public bool UsesAutomatedParameters() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesAutomatedParameters.Value, Native.Library, "usesAutomatedParameters"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesAutomatedParameters.Value, Native.Library, "usesAutomatedParameters"u8));
         private static class Cache_SetUsesAutomatedParameters { internal static nint Value; }
         public void SetUsesAutomatedParameters(bool arg_usesAutomatedParameters) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsesAutomatedParameters.Value, Native.Library, "setUsesAutomatedParameters:"u8), arg_usesAutomatedParameters);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsesAutomatedParameters.Value, Native.Library, "setUsesAutomatedParameters:"u8), arg_usesAutomatedParameters);
     }
     public readonly partial struct AVMusicEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1730,7 +1730,7 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         private static class Cache_InitWithReceiverBlock { internal static nint Value; }
         public AVAudioSinkNode InitWithReceiverBlock(nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, nint, AVAudioSinkNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithReceiverBlock.Value, Native.Library, "initWithReceiverBlock:"u8), arg_block);
+            new AVAudioSinkNode(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithReceiverBlock.Value, Native.Library, "initWithReceiverBlock:"u8), arg_block));
     }
     public readonly partial struct AVAudioSourceNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1742,10 +1742,10 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_InitWithRenderBlock { internal static nint Value; }
         public AVAudioSourceNode InitWithRenderBlock(nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, nint, AVAudioSourceNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRenderBlock.Value, Native.Library, "initWithRenderBlock:"u8), arg_block);
+            new AVAudioSourceNode(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRenderBlock.Value, Native.Library, "initWithRenderBlock:"u8), arg_block));
         private static class Cache_InitWithFormatRenderBlock { internal static nint Value; }
         public AVAudioSourceNode InitWithFormatRenderBlock(AVFAudio.AVAudioFormat arg_format, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, nint, AVAudioSourceNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormatRenderBlock.Value, Native.Library, "initWithFormat:renderBlock:"u8), arg_format, arg_block);
+            new AVAudioSourceNode(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormatRenderBlock.Value, Native.Library, "initWithFormat:renderBlock:"u8), arg_format.Handle, arg_block));
     }
     public readonly partial struct AVAudioUnitComponent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1756,70 +1756,70 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SupportsNumberInputChannelsOutputChannels { internal static nint Value; }
         public bool SupportsNumberInputChannelsOutputChannels(nint arg_numInputChannels, nint arg_numOutputChannels) =>
-            ((delegate* unmanaged<nint, nint, nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsNumberInputChannelsOutputChannels.Value, Native.Library, "supportsNumberInputChannels:outputChannels:"u8), arg_numInputChannels, arg_numOutputChannels);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsNumberInputChannelsOutputChannels.Value, Native.Library, "supportsNumberInputChannels:outputChannels:"u8), arg_numInputChannels, arg_numOutputChannels);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_TypeName { internal static nint Value; }
         public Foundation.NSString TypeName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TypeName.Value, Native.Library, "typeName"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TypeName.Value, Native.Library, "typeName"u8)));
         private static class Cache_LocalizedTypeName { internal static nint Value; }
         public Foundation.NSString LocalizedTypeName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedTypeName.Value, Native.Library, "localizedTypeName"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedTypeName.Value, Native.Library, "localizedTypeName"u8)));
         private static class Cache_ManufacturerName { internal static nint Value; }
         public Foundation.NSString ManufacturerName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerName.Value, Native.Library, "manufacturerName"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerName.Value, Native.Library, "manufacturerName"u8)));
         private static class Cache_Version { internal static nint Value; }
         public nuint Version() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
         private static class Cache_VersionString { internal static nint Value; }
         public Foundation.NSString VersionString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VersionString.Value, Native.Library, "versionString"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VersionString.Value, Native.Library, "versionString"u8)));
         private static class Cache_ComponentURL { internal static nint Value; }
         public Foundation.NSURL ComponentURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentURL.Value, Native.Library, "componentURL"u8));
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ComponentURL.Value, Native.Library, "componentURL"u8)));
         private static class Cache_AvailableArchitectures { internal static nint Value; }
         public Foundation.NSArray AvailableArchitectures() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableArchitectures.Value, Native.Library, "availableArchitectures"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AvailableArchitectures.Value, Native.Library, "availableArchitectures"u8)));
         private static class Cache_IsSandboxSafe { internal static nint Value; }
         public bool IsSandboxSafe() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSandboxSafe.Value, Native.Library, "isSandboxSafe"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSandboxSafe.Value, Native.Library, "isSandboxSafe"u8));
         private static class Cache_HasMIDIInput { internal static nint Value; }
         public bool HasMIDIInput() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasMIDIInput.Value, Native.Library, "hasMIDIInput"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasMIDIInput.Value, Native.Library, "hasMIDIInput"u8));
         private static class Cache_HasMIDIOutput { internal static nint Value; }
         public bool HasMIDIOutput() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasMIDIOutput.Value, Native.Library, "hasMIDIOutput"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasMIDIOutput.Value, Native.Library, "hasMIDIOutput"u8));
         private static class Cache_AudioComponent { internal static nint Value; }
         public void* AudioComponent() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioComponent.Value, Native.Library, "audioComponent"u8));
+            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AudioComponent.Value, Native.Library, "audioComponent"u8));
         private static class Cache_UserTagNames { internal static nint Value; }
         public Foundation.NSArray UserTagNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserTagNames.Value, Native.Library, "userTagNames"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserTagNames.Value, Native.Library, "userTagNames"u8)));
         private static class Cache_SetUserTagNames { internal static nint Value; }
         public void SetUserTagNames(Foundation.NSArray arg_userTagNames) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserTagNames.Value, Native.Library, "setUserTagNames:"u8), arg_userTagNames);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUserTagNames.Value, Native.Library, "setUserTagNames:"u8), arg_userTagNames.Handle);
         private static class Cache_AllTagNames { internal static nint Value; }
         public Foundation.NSArray AllTagNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllTagNames.Value, Native.Library, "allTagNames"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllTagNames.Value, Native.Library, "allTagNames"u8)));
         private static class Cache_AudioComponentDescription { internal static nint Value; }
         public AudioToolbox.AudioComponentDescription AudioComponentDescription() =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioComponentDescription.Value, Native.Library, "audioComponentDescription"u8));
+            PommeAppKitDispatch.msg_nint_nint_AudioToolbox_AudioComponentDescription(Handle, ObjCRuntime.Selector(ref Cache_AudioComponentDescription.Value, Native.Library, "audioComponentDescription"u8));
         private static class Cache_IconURL { internal static nint Value; }
         public Foundation.NSURL IconURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IconURL.Value, Native.Library, "iconURL"u8));
+            new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IconURL.Value, Native.Library, "iconURL"u8)));
         private static class Cache_Icon { internal static nint Value; }
         public AppKit.NSImage Icon() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Icon.Value, Native.Library, "icon"u8));
+            new AppKit.NSImage(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Icon.Value, Native.Library, "icon"u8)));
         private static class Cache_PassesAUVal { internal static nint Value; }
         public bool PassesAUVal() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PassesAUVal.Value, Native.Library, "passesAUVal"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PassesAUVal.Value, Native.Library, "passesAUVal"u8));
         private static class Cache_HasCustomView { internal static nint Value; }
         public bool HasCustomView() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasCustomView.Value, Native.Library, "hasCustomView"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasCustomView.Value, Native.Library, "hasCustomView"u8));
         private static class Cache_ConfigurationDictionary { internal static nint Value; }
         public Foundation.NSDictionary ConfigurationDictionary() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDictionary.Value, Native.Library, "configurationDictionary"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDictionary.Value, Native.Library, "configurationDictionary"u8)));
     }
     public readonly partial struct AVAudioUnitComponentManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1830,22 +1830,22 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedAudioUnitComponentManager { internal static nint Value; }
         public static AVAudioUnitComponentManager SharedAudioUnitComponentManager() =>
-            ((delegate* unmanaged<nint, nint, AVAudioUnitComponentManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedAudioUnitComponentManager.Value, Native.Library, "sharedAudioUnitComponentManager"u8));
+            new AVAudioUnitComponentManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedAudioUnitComponentManager.Value, Native.Library, "sharedAudioUnitComponentManager"u8)));
         private static class Cache_ComponentsMatchingPredicate { internal static nint Value; }
         public Foundation.NSArray ComponentsMatchingPredicate(Foundation.NSPredicate arg_predicate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentsMatchingPredicate.Value, Native.Library, "componentsMatchingPredicate:"u8), arg_predicate);
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ComponentsMatchingPredicate.Value, Native.Library, "componentsMatchingPredicate:"u8), arg_predicate.Handle));
         private static class Cache_ComponentsPassingTest { internal static nint Value; }
         public Foundation.NSArray ComponentsPassingTest(nint arg_testHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentsPassingTest.Value, Native.Library, "componentsPassingTest:"u8), arg_testHandler);
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ComponentsPassingTest.Value, Native.Library, "componentsPassingTest:"u8), arg_testHandler));
         private static class Cache_ComponentsMatchingDescription { internal static nint Value; }
         public Foundation.NSArray ComponentsMatchingDescription(AudioToolbox.AudioComponentDescription arg_desc) =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentsMatchingDescription.Value, Native.Library, "componentsMatchingDescription:"u8), arg_desc);
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_AudioToolbox_AudioComponentDescription_nint(Handle, ObjCRuntime.Selector(ref Cache_ComponentsMatchingDescription.Value, Native.Library, "componentsMatchingDescription:"u8), arg_desc));
         private static class Cache_TagNames { internal static nint Value; }
         public Foundation.NSArray TagNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TagNames.Value, Native.Library, "tagNames"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TagNames.Value, Native.Library, "tagNames"u8)));
         private static class Cache_StandardLocalizedTagNames { internal static nint Value; }
         public Foundation.NSArray StandardLocalizedTagNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StandardLocalizedTagNames.Value, Native.Library, "standardLocalizedTagNames"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StandardLocalizedTagNames.Value, Native.Library, "standardLocalizedTagNames"u8)));
     }
     public readonly partial struct AVAudioUnitDelay(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1856,28 +1856,28 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnitEffect AsAVAudioUnitEffect => new(Handle);
         private static class Cache_DelayTime { internal static nint Value; }
         public double DelayTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DelayTime.Value, Native.Library, "delayTime"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DelayTime.Value, Native.Library, "delayTime"u8));
         private static class Cache_SetDelayTime { internal static nint Value; }
         public void SetDelayTime(double arg_delayTime) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelayTime.Value, Native.Library, "setDelayTime:"u8), arg_delayTime);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelayTime.Value, Native.Library, "setDelayTime:"u8), arg_delayTime);
         private static class Cache_Feedback { internal static nint Value; }
         public float Feedback() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Feedback.Value, Native.Library, "feedback"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Feedback.Value, Native.Library, "feedback"u8));
         private static class Cache_SetFeedback { internal static nint Value; }
         public void SetFeedback(float arg_feedback) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFeedback.Value, Native.Library, "setFeedback:"u8), arg_feedback);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFeedback.Value, Native.Library, "setFeedback:"u8), arg_feedback);
         private static class Cache_LowPassCutoff { internal static nint Value; }
         public float LowPassCutoff() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LowPassCutoff.Value, Native.Library, "lowPassCutoff"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_LowPassCutoff.Value, Native.Library, "lowPassCutoff"u8));
         private static class Cache_SetLowPassCutoff { internal static nint Value; }
         public void SetLowPassCutoff(float arg_lowPassCutoff) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLowPassCutoff.Value, Native.Library, "setLowPassCutoff:"u8), arg_lowPassCutoff);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLowPassCutoff.Value, Native.Library, "setLowPassCutoff:"u8), arg_lowPassCutoff);
         private static class Cache_WetDryMix { internal static nint Value; }
         public float WetDryMix() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WetDryMix.Value, Native.Library, "wetDryMix"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_WetDryMix.Value, Native.Library, "wetDryMix"u8));
         private static class Cache_SetWetDryMix { internal static nint Value; }
         public void SetWetDryMix(float arg_wetDryMix) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWetDryMix.Value, Native.Library, "setWetDryMix:"u8), arg_wetDryMix);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetWetDryMix.Value, Native.Library, "setWetDryMix:"u8), arg_wetDryMix);
     }
     public readonly partial struct AVAudioUnitDistortion(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1888,19 +1888,19 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnitEffect AsAVAudioUnitEffect => new(Handle);
         private static class Cache_LoadFactoryPreset { internal static nint Value; }
         public void LoadFactoryPreset(AVFAudio.AVAudioUnitDistortionPreset arg_preset) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnitDistortionPreset, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFactoryPreset.Value, Native.Library, "loadFactoryPreset:"u8), arg_preset);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFactoryPreset.Value, Native.Library, "loadFactoryPreset:"u8), (long)arg_preset);
         private static class Cache_PreGain { internal static nint Value; }
         public float PreGain() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreGain.Value, Native.Library, "preGain"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PreGain.Value, Native.Library, "preGain"u8));
         private static class Cache_SetPreGain { internal static nint Value; }
         public void SetPreGain(float arg_preGain) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreGain.Value, Native.Library, "setPreGain:"u8), arg_preGain);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreGain.Value, Native.Library, "setPreGain:"u8), arg_preGain);
         private static class Cache_WetDryMix { internal static nint Value; }
         public float WetDryMix() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WetDryMix.Value, Native.Library, "wetDryMix"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_WetDryMix.Value, Native.Library, "wetDryMix"u8));
         private static class Cache_SetWetDryMix { internal static nint Value; }
         public void SetWetDryMix(float arg_wetDryMix) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWetDryMix.Value, Native.Library, "setWetDryMix:"u8), arg_wetDryMix);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetWetDryMix.Value, Native.Library, "setWetDryMix:"u8), arg_wetDryMix);
     }
     public readonly partial struct AVAudioUnitGenerator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1912,13 +1912,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_InitWithAudioComponentDescription { internal static nint Value; }
         public AVAudioUnitGenerator InitWithAudioComponentDescription(AudioToolbox.AudioComponentDescription arg_audioComponentDescription) =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription, AVAudioUnitGenerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioComponentDescription.Value, Native.Library, "initWithAudioComponentDescription:"u8), arg_audioComponentDescription);
+            new AVAudioUnitGenerator(PommeAppKitDispatch.msg_nint_nint_AudioToolbox_AudioComponentDescription_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioComponentDescription.Value, Native.Library, "initWithAudioComponentDescription:"u8), arg_audioComponentDescription));
         private static class Cache_Bypass { internal static nint Value; }
         public bool Bypass() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bypass.Value, Native.Library, "bypass"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Bypass.Value, Native.Library, "bypass"u8));
         private static class Cache_SetBypass { internal static nint Value; }
         public void SetBypass(bool arg_bypass) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBypass.Value, Native.Library, "setBypass:"u8), arg_bypass);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetBypass.Value, Native.Library, "setBypass:"u8), arg_bypass);
     }
     public readonly partial struct AVAudioUnitMIDIInstrument(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1930,43 +1930,43 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_InitWithAudioComponentDescription { internal static nint Value; }
         public AVAudioUnitMIDIInstrument InitWithAudioComponentDescription(AudioToolbox.AudioComponentDescription arg_description) =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription, AVAudioUnitMIDIInstrument>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioComponentDescription.Value, Native.Library, "initWithAudioComponentDescription:"u8), arg_description);
+            new AVAudioUnitMIDIInstrument(PommeAppKitDispatch.msg_nint_nint_AudioToolbox_AudioComponentDescription_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioComponentDescription.Value, Native.Library, "initWithAudioComponentDescription:"u8), arg_description));
         private static class Cache_StartNoteWithVelocityOnChannel { internal static nint Value; }
         public void StartNoteWithVelocityOnChannel(byte arg_note, byte arg_velocity, byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartNoteWithVelocityOnChannel.Value, Native.Library, "startNote:withVelocity:onChannel:"u8), arg_note, arg_velocity, arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_StartNoteWithVelocityOnChannel.Value, Native.Library, "startNote:withVelocity:onChannel:"u8), arg_note, arg_velocity, arg_channel);
         private static class Cache_StopNoteOnChannel { internal static nint Value; }
         public void StopNoteOnChannel(byte arg_note, byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopNoteOnChannel.Value, Native.Library, "stopNote:onChannel:"u8), arg_note, arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_StopNoteOnChannel.Value, Native.Library, "stopNote:onChannel:"u8), arg_note, arg_channel);
         private static class Cache_SendControllerWithValueOnChannel { internal static nint Value; }
         public void SendControllerWithValueOnChannel(byte arg_controller, byte arg_value, byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendControllerWithValueOnChannel.Value, Native.Library, "sendController:withValue:onChannel:"u8), arg_controller, arg_value, arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SendControllerWithValueOnChannel.Value, Native.Library, "sendController:withValue:onChannel:"u8), arg_controller, arg_value, arg_channel);
         private static class Cache_SendPitchBendOnChannel { internal static nint Value; }
         public void SendPitchBendOnChannel(ushort arg_pitchbend, byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, ushort, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendPitchBendOnChannel.Value, Native.Library, "sendPitchBend:onChannel:"u8), arg_pitchbend, arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_ushort_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SendPitchBendOnChannel.Value, Native.Library, "sendPitchBend:onChannel:"u8), arg_pitchbend, arg_channel);
         private static class Cache_SendPressureOnChannel { internal static nint Value; }
         public void SendPressureOnChannel(byte arg_pressure, byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendPressureOnChannel.Value, Native.Library, "sendPressure:onChannel:"u8), arg_pressure, arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SendPressureOnChannel.Value, Native.Library, "sendPressure:onChannel:"u8), arg_pressure, arg_channel);
         private static class Cache_SendPressureForKeyWithValueOnChannel { internal static nint Value; }
         public void SendPressureForKeyWithValueOnChannel(byte arg_key, byte arg_value, byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendPressureForKeyWithValueOnChannel.Value, Native.Library, "sendPressureForKey:withValue:onChannel:"u8), arg_key, arg_value, arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SendPressureForKeyWithValueOnChannel.Value, Native.Library, "sendPressureForKey:withValue:onChannel:"u8), arg_key, arg_value, arg_channel);
         private static class Cache_SendProgramChangeOnChannel { internal static nint Value; }
         public void SendProgramChangeOnChannel(byte arg_program, byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendProgramChangeOnChannel.Value, Native.Library, "sendProgramChange:onChannel:"u8), arg_program, arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SendProgramChangeOnChannel.Value, Native.Library, "sendProgramChange:onChannel:"u8), arg_program, arg_channel);
         private static class Cache_SendProgramChangeBankMSBBankLSBOnChannel { internal static nint Value; }
         public void SendProgramChangeBankMSBBankLSBOnChannel(byte arg_program, byte arg_bankMSB, byte arg_bankLSB, byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendProgramChangeBankMSBBankLSBOnChannel.Value, Native.Library, "sendProgramChange:bankMSB:bankLSB:onChannel:"u8), arg_program, arg_bankMSB, arg_bankLSB, arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SendProgramChangeBankMSBBankLSBOnChannel.Value, Native.Library, "sendProgramChange:bankMSB:bankLSB:onChannel:"u8), arg_program, arg_bankMSB, arg_bankLSB, arg_channel);
         private static class Cache_SendMIDIEventData1Data2 { internal static nint Value; }
         public void SendMIDIEventData1Data2(byte arg_midiStatus, byte arg_data1, byte arg_data2) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMIDIEventData1Data2.Value, Native.Library, "sendMIDIEvent:data1:data2:"u8), arg_midiStatus, arg_data1, arg_data2);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SendMIDIEventData1Data2.Value, Native.Library, "sendMIDIEvent:data1:data2:"u8), arg_midiStatus, arg_data1, arg_data2);
         private static class Cache_SendMIDIEventData1 { internal static nint Value; }
         public void SendMIDIEventData1(byte arg_midiStatus, byte arg_data1) =>
-            ((delegate* unmanaged<nint, nint, byte, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMIDIEventData1.Value, Native.Library, "sendMIDIEvent:data1:"u8), arg_midiStatus, arg_data1);
+            PommeAppKitDispatch.msg_nint_nint_byte_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SendMIDIEventData1.Value, Native.Library, "sendMIDIEvent:data1:"u8), arg_midiStatus, arg_data1);
         private static class Cache_SendMIDISysExEvent { internal static nint Value; }
         public void SendMIDISysExEvent(Foundation.NSData arg_midiData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMIDISysExEvent.Value, Native.Library, "sendMIDISysExEvent:"u8), arg_midiData);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SendMIDISysExEvent.Value, Native.Library, "sendMIDISysExEvent:"u8), arg_midiData.Handle);
         private static class Cache_SendMIDIEventList { internal static nint Value; }
         public void SendMIDIEventList(CoreMIDI.MIDIEventList* arg_eventList) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIEventList*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMIDIEventList.Value, Native.Library, "sendMIDIEventList:"u8), arg_eventList);
+            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SendMIDIEventList.Value, Native.Library, "sendMIDIEventList:"u8), arg_eventList);
     }
     public readonly partial struct AVAudioUnitSampler(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1977,37 +1977,37 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnitMIDIInstrument AsAVAudioUnitMIDIInstrument => new(Handle);
         private static class Cache_LoadSoundBankInstrumentAtURLProgramBankMSBBankLSBError { internal static nint Value; }
         public bool LoadSoundBankInstrumentAtURLProgramBankMSBBankLSBError(Foundation.NSURL arg_bankURL, byte arg_program, byte arg_bankMSB, byte arg_bankLSB, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, byte, byte, byte, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadSoundBankInstrumentAtURLProgramBankMSBBankLSBError.Value, Native.Library, "loadSoundBankInstrumentAtURL:program:bankMSB:bankLSB:error:"u8), arg_bankURL, arg_program, arg_bankMSB, arg_bankLSB, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_byte_byte_byte_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadSoundBankInstrumentAtURLProgramBankMSBBankLSBError.Value, Native.Library, "loadSoundBankInstrumentAtURL:program:bankMSB:bankLSB:error:"u8), arg_bankURL.Handle, arg_program, arg_bankMSB, arg_bankLSB, arg_outError);
         private static class Cache_LoadInstrumentAtURLError { internal static nint Value; }
         public bool LoadInstrumentAtURLError(Foundation.NSURL arg_instrumentURL, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadInstrumentAtURLError.Value, Native.Library, "loadInstrumentAtURL:error:"u8), arg_instrumentURL, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadInstrumentAtURLError.Value, Native.Library, "loadInstrumentAtURL:error:"u8), arg_instrumentURL.Handle, arg_outError);
         private static class Cache_LoadAudioFilesAtURLsError { internal static nint Value; }
         public bool LoadAudioFilesAtURLsError(Foundation.NSArray arg_audioFiles, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadAudioFilesAtURLsError.Value, Native.Library, "loadAudioFilesAtURLs:error:"u8), arg_audioFiles, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_LoadAudioFilesAtURLsError.Value, Native.Library, "loadAudioFilesAtURLs:error:"u8), arg_audioFiles.Handle, arg_outError);
         private static class Cache_StereoPan { internal static nint Value; }
         public float StereoPan() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StereoPan.Value, Native.Library, "stereoPan"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_StereoPan.Value, Native.Library, "stereoPan"u8));
         private static class Cache_SetStereoPan { internal static nint Value; }
         public void SetStereoPan(float arg_stereoPan) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStereoPan.Value, Native.Library, "setStereoPan:"u8), arg_stereoPan);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetStereoPan.Value, Native.Library, "setStereoPan:"u8), arg_stereoPan);
         private static class Cache_OverallGain { internal static nint Value; }
         public float OverallGain() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OverallGain.Value, Native.Library, "overallGain"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_OverallGain.Value, Native.Library, "overallGain"u8));
         private static class Cache_SetOverallGain { internal static nint Value; }
         public void SetOverallGain(float arg_overallGain) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOverallGain.Value, Native.Library, "setOverallGain:"u8), arg_overallGain);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetOverallGain.Value, Native.Library, "setOverallGain:"u8), arg_overallGain);
         private static class Cache_MasterGain { internal static nint Value; }
         public float MasterGain() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MasterGain.Value, Native.Library, "masterGain"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MasterGain.Value, Native.Library, "masterGain"u8));
         private static class Cache_SetMasterGain { internal static nint Value; }
         public void SetMasterGain(float arg_masterGain) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMasterGain.Value, Native.Library, "setMasterGain:"u8), arg_masterGain);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMasterGain.Value, Native.Library, "setMasterGain:"u8), arg_masterGain);
         private static class Cache_GlobalTuning { internal static nint Value; }
         public float GlobalTuning() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GlobalTuning.Value, Native.Library, "globalTuning"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_GlobalTuning.Value, Native.Library, "globalTuning"u8));
         private static class Cache_SetGlobalTuning { internal static nint Value; }
         public void SetGlobalTuning(float arg_globalTuning) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGlobalTuning.Value, Native.Library, "setGlobalTuning:"u8), arg_globalTuning);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetGlobalTuning.Value, Native.Library, "setGlobalTuning:"u8), arg_globalTuning);
     }
     public readonly partial struct AVAudioUnitTimeEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2018,13 +2018,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnit AsAVAudioUnit => new(Handle);
         private static class Cache_InitWithAudioComponentDescription { internal static nint Value; }
         public AVAudioUnitTimeEffect InitWithAudioComponentDescription(AudioToolbox.AudioComponentDescription arg_audioComponentDescription) =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription, AVAudioUnitTimeEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioComponentDescription.Value, Native.Library, "initWithAudioComponentDescription:"u8), arg_audioComponentDescription);
+            new AVAudioUnitTimeEffect(PommeAppKitDispatch.msg_nint_nint_AudioToolbox_AudioComponentDescription_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioComponentDescription.Value, Native.Library, "initWithAudioComponentDescription:"u8), arg_audioComponentDescription));
         private static class Cache_Bypass { internal static nint Value; }
         public bool Bypass() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bypass.Value, Native.Library, "bypass"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Bypass.Value, Native.Library, "bypass"u8));
         private static class Cache_SetBypass { internal static nint Value; }
         public void SetBypass(bool arg_bypass) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBypass.Value, Native.Library, "setBypass:"u8), arg_bypass);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetBypass.Value, Native.Library, "setBypass:"u8), arg_bypass);
     }
     public readonly partial struct AVAudioUnitTimePitch(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2035,22 +2035,22 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnitTimeEffect AsAVAudioUnitTimeEffect => new(Handle);
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(float arg_rate) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
         private static class Cache_Pitch { internal static nint Value; }
         public float Pitch() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pitch.Value, Native.Library, "pitch"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Pitch.Value, Native.Library, "pitch"u8));
         private static class Cache_SetPitch { internal static nint Value; }
         public void SetPitch(float arg_pitch) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPitch.Value, Native.Library, "setPitch:"u8), arg_pitch);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPitch.Value, Native.Library, "setPitch:"u8), arg_pitch);
         private static class Cache_Overlap { internal static nint Value; }
         public float Overlap() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Overlap.Value, Native.Library, "overlap"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Overlap.Value, Native.Library, "overlap"u8));
         private static class Cache_SetOverlap { internal static nint Value; }
         public void SetOverlap(float arg_overlap) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOverlap.Value, Native.Library, "setOverlap:"u8), arg_overlap);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetOverlap.Value, Native.Library, "setOverlap:"u8), arg_overlap);
     }
     public readonly partial struct AVAudioUnitVarispeed(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2061,10 +2061,10 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioUnitTimeEffect AsAVAudioUnitTimeEffect => new(Handle);
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(float arg_rate) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
     }
     public readonly partial struct AVMIDIPlayer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2075,37 +2075,37 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithContentsOfURLSoundBankURLError { internal static nint Value; }
         public AVMIDIPlayer InitWithContentsOfURLSoundBankURLError(Foundation.NSURL arg_inURL, Foundation.NSURL arg_bankURL, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURL, Foundation.NSError*, AVMIDIPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLSoundBankURLError.Value, Native.Library, "initWithContentsOfURL:soundBankURL:error:"u8), arg_inURL, arg_bankURL, arg_outError);
+            new AVMIDIPlayer(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLSoundBankURLError.Value, Native.Library, "initWithContentsOfURL:soundBankURL:error:"u8), arg_inURL.Handle, arg_bankURL.Handle, arg_outError));
         private static class Cache_InitWithDataSoundBankURLError { internal static nint Value; }
         public AVMIDIPlayer InitWithDataSoundBankURLError(Foundation.NSData arg_data, Foundation.NSURL arg_bankURL, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSURL, Foundation.NSError*, AVMIDIPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataSoundBankURLError.Value, Native.Library, "initWithData:soundBankURL:error:"u8), arg_data, arg_bankURL, arg_outError);
+            new AVMIDIPlayer(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataSoundBankURLError.Value, Native.Library, "initWithData:soundBankURL:error:"u8), arg_data.Handle, arg_bankURL.Handle, arg_outError));
         private static class Cache_PrepareToPlay { internal static nint Value; }
         public void PrepareToPlay() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPlay.Value, Native.Library, "prepareToPlay"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareToPlay.Value, Native.Library, "prepareToPlay"u8));
         private static class Cache_Play { internal static nint Value; }
         public void Play(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play:"u8), arg_completionHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Play.Value, Native.Library, "play:"u8), arg_completionHandler);
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_IsPlaying { internal static nint Value; }
         public bool IsPlaying() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPlaying.Value, Native.Library, "isPlaying"u8));
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(float arg_rate) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
         private static class Cache_CurrentPosition { internal static nint Value; }
         public double CurrentPosition() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentPosition.Value, Native.Library, "currentPosition"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CurrentPosition.Value, Native.Library, "currentPosition"u8));
         private static class Cache_SetCurrentPosition { internal static nint Value; }
         public void SetCurrentPosition(double arg_currentPosition) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentPosition.Value, Native.Library, "setCurrentPosition:"u8), arg_currentPosition);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetCurrentPosition.Value, Native.Library, "setCurrentPosition:"u8), arg_currentPosition);
     }
     public readonly partial struct AVMIDINoteEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2116,31 +2116,31 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithChannelKeyVelocityDuration { internal static nint Value; }
         public AVMIDINoteEvent InitWithChannelKeyVelocityDuration(uint arg_channel, uint arg_keyNum, uint arg_velocity, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, uint, uint, uint, double, AVMIDINoteEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelKeyVelocityDuration.Value, Native.Library, "initWithChannel:key:velocity:duration:"u8), arg_channel, arg_keyNum, arg_velocity, arg_duration);
+            new AVMIDINoteEvent(PommeAppKitDispatch.msg_nint_nint_uint_uint_uint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelKeyVelocityDuration.Value, Native.Library, "initWithChannel:key:velocity:duration:"u8), arg_channel, arg_keyNum, arg_velocity, arg_duration));
         private static class Cache_Channel { internal static nint Value; }
         public uint Channel() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Channel.Value, Native.Library, "channel"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Channel.Value, Native.Library, "channel"u8));
         private static class Cache_SetChannel { internal static nint Value; }
         public void SetChannel(uint arg_channel) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetChannel.Value, Native.Library, "setChannel:"u8), arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetChannel.Value, Native.Library, "setChannel:"u8), arg_channel);
         private static class Cache_Key { internal static nint Value; }
         public uint Key() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Key.Value, Native.Library, "key"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Key.Value, Native.Library, "key"u8));
         private static class Cache_SetKey { internal static nint Value; }
         public void SetKey(uint arg_key) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKey.Value, Native.Library, "setKey:"u8), arg_key);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKey.Value, Native.Library, "setKey:"u8), arg_key);
         private static class Cache_Velocity { internal static nint Value; }
         public uint Velocity() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
         private static class Cache_SetVelocity { internal static nint Value; }
         public void SetVelocity(uint arg_velocity) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), arg_velocity);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), arg_velocity);
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_SetDuration { internal static nint Value; }
         public void SetDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDuration.Value, Native.Library, "setDuration:"u8), arg_duration);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDuration.Value, Native.Library, "setDuration:"u8), arg_duration);
     }
     public readonly partial struct AVMIDIChannelEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2151,10 +2151,10 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_Channel { internal static nint Value; }
         public uint Channel() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Channel.Value, Native.Library, "channel"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Channel.Value, Native.Library, "channel"u8));
         private static class Cache_SetChannel { internal static nint Value; }
         public void SetChannel(uint arg_channel) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetChannel.Value, Native.Library, "setChannel:"u8), arg_channel);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetChannel.Value, Native.Library, "setChannel:"u8), arg_channel);
     }
     public readonly partial struct AVMIDIControlChangeEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2165,13 +2165,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelMessageTypeValue { internal static nint Value; }
         public AVMIDIControlChangeEvent InitWithChannelMessageTypeValue(uint arg_channel, AVFAudio.AVMIDIControlChangeMessageType arg_messageType, uint arg_value) =>
-            ((delegate* unmanaged<nint, nint, uint, AVFAudio.AVMIDIControlChangeMessageType, uint, AVMIDIControlChangeEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelMessageTypeValue.Value, Native.Library, "initWithChannel:messageType:value:"u8), arg_channel, arg_messageType, arg_value);
+            new AVMIDIControlChangeEvent(PommeAppKitDispatch.msg_nint_nint_uint_long_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelMessageTypeValue.Value, Native.Library, "initWithChannel:messageType:value:"u8), arg_channel, (long)arg_messageType, arg_value));
         private static class Cache_MessageType { internal static nint Value; }
         public AVFAudio.AVMIDIControlChangeMessageType MessageType() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVMIDIControlChangeMessageType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));
+            (AVFAudio.AVMIDIControlChangeMessageType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));
         private static class Cache_Value { internal static nint Value; }
         public uint Value() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
     }
     public readonly partial struct AVMIDIPolyPressureEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2182,19 +2182,19 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelKeyPressure { internal static nint Value; }
         public AVMIDIPolyPressureEvent InitWithChannelKeyPressure(uint arg_channel, uint arg_key, uint arg_pressure) =>
-            ((delegate* unmanaged<nint, nint, uint, uint, uint, AVMIDIPolyPressureEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelKeyPressure.Value, Native.Library, "initWithChannel:key:pressure:"u8), arg_channel, arg_key, arg_pressure);
+            new AVMIDIPolyPressureEvent(PommeAppKitDispatch.msg_nint_nint_uint_uint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelKeyPressure.Value, Native.Library, "initWithChannel:key:pressure:"u8), arg_channel, arg_key, arg_pressure));
         private static class Cache_Key { internal static nint Value; }
         public uint Key() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Key.Value, Native.Library, "key"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Key.Value, Native.Library, "key"u8));
         private static class Cache_SetKey { internal static nint Value; }
         public void SetKey(uint arg_key) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKey.Value, Native.Library, "setKey:"u8), arg_key);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKey.Value, Native.Library, "setKey:"u8), arg_key);
         private static class Cache_Pressure { internal static nint Value; }
         public uint Pressure() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8));
         private static class Cache_SetPressure { internal static nint Value; }
         public void SetPressure(uint arg_pressure) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPressure.Value, Native.Library, "setPressure:"u8), arg_pressure);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPressure.Value, Native.Library, "setPressure:"u8), arg_pressure);
     }
     public readonly partial struct AVMIDIProgramChangeEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2205,13 +2205,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelProgramNumber { internal static nint Value; }
         public AVMIDIProgramChangeEvent InitWithChannelProgramNumber(uint arg_channel, uint arg_programNumber) =>
-            ((delegate* unmanaged<nint, nint, uint, uint, AVMIDIProgramChangeEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelProgramNumber.Value, Native.Library, "initWithChannel:programNumber:"u8), arg_channel, arg_programNumber);
+            new AVMIDIProgramChangeEvent(PommeAppKitDispatch.msg_nint_nint_uint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelProgramNumber.Value, Native.Library, "initWithChannel:programNumber:"u8), arg_channel, arg_programNumber));
         private static class Cache_ProgramNumber { internal static nint Value; }
         public uint ProgramNumber() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProgramNumber.Value, Native.Library, "programNumber"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ProgramNumber.Value, Native.Library, "programNumber"u8));
         private static class Cache_SetProgramNumber { internal static nint Value; }
         public void SetProgramNumber(uint arg_programNumber) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProgramNumber.Value, Native.Library, "setProgramNumber:"u8), arg_programNumber);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProgramNumber.Value, Native.Library, "setProgramNumber:"u8), arg_programNumber);
     }
     public readonly partial struct AVMIDIChannelPressureEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2222,13 +2222,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelPressure { internal static nint Value; }
         public AVMIDIChannelPressureEvent InitWithChannelPressure(uint arg_channel, uint arg_pressure) =>
-            ((delegate* unmanaged<nint, nint, uint, uint, AVMIDIChannelPressureEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelPressure.Value, Native.Library, "initWithChannel:pressure:"u8), arg_channel, arg_pressure);
+            new AVMIDIChannelPressureEvent(PommeAppKitDispatch.msg_nint_nint_uint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelPressure.Value, Native.Library, "initWithChannel:pressure:"u8), arg_channel, arg_pressure));
         private static class Cache_Pressure { internal static nint Value; }
         public uint Pressure() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Pressure.Value, Native.Library, "pressure"u8));
         private static class Cache_SetPressure { internal static nint Value; }
         public void SetPressure(uint arg_pressure) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPressure.Value, Native.Library, "setPressure:"u8), arg_pressure);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPressure.Value, Native.Library, "setPressure:"u8), arg_pressure);
     }
     public readonly partial struct AVMIDIPitchBendEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2239,13 +2239,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelValue { internal static nint Value; }
         public AVMIDIPitchBendEvent InitWithChannelValue(uint arg_channel, uint arg_value) =>
-            ((delegate* unmanaged<nint, nint, uint, uint, AVMIDIPitchBendEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelValue.Value, Native.Library, "initWithChannel:value:"u8), arg_channel, arg_value);
+            new AVMIDIPitchBendEvent(PommeAppKitDispatch.msg_nint_nint_uint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelValue.Value, Native.Library, "initWithChannel:value:"u8), arg_channel, arg_value));
         private static class Cache_Value { internal static nint Value; }
         public uint Value() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(uint arg_value) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
     }
     public readonly partial struct AVMIDISysexEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2256,10 +2256,10 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithData { internal static nint Value; }
         public AVMIDISysexEvent InitWithData(Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, AVMIDISysexEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithData.Value, Native.Library, "initWithData:"u8), arg_data);
+            new AVMIDISysexEvent(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithData.Value, Native.Library, "initWithData:"u8), arg_data.Handle));
         private static class Cache_SizeInBytes { internal static nint Value; }
         public uint SizeInBytes() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SizeInBytes.Value, Native.Library, "sizeInBytes"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_SizeInBytes.Value, Native.Library, "sizeInBytes"u8));
     }
     public readonly partial struct AVMIDIMetaEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2270,10 +2270,10 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithTypeData { internal static nint Value; }
         public AVMIDIMetaEvent InitWithTypeData(AVFAudio.AVMIDIMetaEventType arg_type, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVMIDIMetaEventType, Foundation.NSData, AVMIDIMetaEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeData.Value, Native.Library, "initWithType:data:"u8), arg_type, arg_data);
+            new AVMIDIMetaEvent(PommeAppKitDispatch.msg_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeData.Value, Native.Library, "initWithType:data:"u8), (long)arg_type, arg_data.Handle));
         private static class Cache_Type { internal static nint Value; }
         public AVFAudio.AVMIDIMetaEventType Type() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVMIDIMetaEventType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (AVFAudio.AVMIDIMetaEventType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
     }
     public readonly partial struct AVMusicUserEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2284,10 +2284,10 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithData { internal static nint Value; }
         public AVMusicUserEvent InitWithData(Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, AVMusicUserEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithData.Value, Native.Library, "initWithData:"u8), arg_data);
+            new AVMusicUserEvent(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithData.Value, Native.Library, "initWithData:"u8), arg_data.Handle));
         private static class Cache_SizeInBytes { internal static nint Value; }
         public uint SizeInBytes() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SizeInBytes.Value, Native.Library, "sizeInBytes"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_SizeInBytes.Value, Native.Library, "sizeInBytes"u8));
     }
     public readonly partial struct AVExtendedNoteOnEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2298,40 +2298,40 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithMIDINoteVelocityGroupIDDuration { internal static nint Value; }
         public AVExtendedNoteOnEvent InitWithMIDINoteVelocityGroupIDDuration(float arg_midiNote, float arg_velocity, uint arg_groupID, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, float, uint, double, AVExtendedNoteOnEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMIDINoteVelocityGroupIDDuration.Value, Native.Library, "initWithMIDINote:velocity:groupID:duration:"u8), arg_midiNote, arg_velocity, arg_groupID, arg_duration);
+            new AVExtendedNoteOnEvent(PommeAppKitDispatch.msg_nint_nint_float_float_uint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMIDINoteVelocityGroupIDDuration.Value, Native.Library, "initWithMIDINote:velocity:groupID:duration:"u8), arg_midiNote, arg_velocity, arg_groupID, arg_duration));
         private static class Cache_InitWithMIDINoteVelocityInstrumentIDGroupIDDuration { internal static nint Value; }
         public AVExtendedNoteOnEvent InitWithMIDINoteVelocityInstrumentIDGroupIDDuration(float arg_midiNote, float arg_velocity, uint arg_instrumentID, uint arg_groupID, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, float, float, uint, uint, double, AVExtendedNoteOnEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMIDINoteVelocityInstrumentIDGroupIDDuration.Value, Native.Library, "initWithMIDINote:velocity:instrumentID:groupID:duration:"u8), arg_midiNote, arg_velocity, arg_instrumentID, arg_groupID, arg_duration);
+            new AVExtendedNoteOnEvent(PommeAppKitDispatch.msg_nint_nint_float_float_uint_uint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMIDINoteVelocityInstrumentIDGroupIDDuration.Value, Native.Library, "initWithMIDINote:velocity:instrumentID:groupID:duration:"u8), arg_midiNote, arg_velocity, arg_instrumentID, arg_groupID, arg_duration));
         private static class Cache_MidiNote { internal static nint Value; }
         public float MidiNote() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MidiNote.Value, Native.Library, "midiNote"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MidiNote.Value, Native.Library, "midiNote"u8));
         private static class Cache_SetMidiNote { internal static nint Value; }
         public void SetMidiNote(float arg_midiNote) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMidiNote.Value, Native.Library, "setMidiNote:"u8), arg_midiNote);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMidiNote.Value, Native.Library, "setMidiNote:"u8), arg_midiNote);
         private static class Cache_Velocity { internal static nint Value; }
         public float Velocity() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
         private static class Cache_SetVelocity { internal static nint Value; }
         public void SetVelocity(float arg_velocity) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), arg_velocity);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), arg_velocity);
         private static class Cache_InstrumentID { internal static nint Value; }
         public uint InstrumentID() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstrumentID.Value, Native.Library, "instrumentID"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_InstrumentID.Value, Native.Library, "instrumentID"u8));
         private static class Cache_SetInstrumentID { internal static nint Value; }
         public void SetInstrumentID(uint arg_instrumentID) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInstrumentID.Value, Native.Library, "setInstrumentID:"u8), arg_instrumentID);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstrumentID.Value, Native.Library, "setInstrumentID:"u8), arg_instrumentID);
         private static class Cache_GroupID { internal static nint Value; }
         public uint GroupID() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GroupID.Value, Native.Library, "groupID"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_GroupID.Value, Native.Library, "groupID"u8));
         private static class Cache_SetGroupID { internal static nint Value; }
         public void SetGroupID(uint arg_groupID) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGroupID.Value, Native.Library, "setGroupID:"u8), arg_groupID);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGroupID.Value, Native.Library, "setGroupID:"u8), arg_groupID);
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_SetDuration { internal static nint Value; }
         public void SetDuration(double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDuration.Value, Native.Library, "setDuration:"u8), arg_duration);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDuration.Value, Native.Library, "setDuration:"u8), arg_duration);
     }
     public readonly partial struct AVParameterEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2342,31 +2342,31 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithParameterIDScopeElementValue { internal static nint Value; }
         public AVParameterEvent InitWithParameterIDScopeElementValue(uint arg_parameterID, uint arg_scope, uint arg_element, float arg_value) =>
-            ((delegate* unmanaged<nint, nint, uint, uint, uint, float, AVParameterEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithParameterIDScopeElementValue.Value, Native.Library, "initWithParameterID:scope:element:value:"u8), arg_parameterID, arg_scope, arg_element, arg_value);
+            new AVParameterEvent(PommeAppKitDispatch.msg_nint_nint_uint_uint_uint_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithParameterIDScopeElementValue.Value, Native.Library, "initWithParameterID:scope:element:value:"u8), arg_parameterID, arg_scope, arg_element, arg_value));
         private static class Cache_ParameterID { internal static nint Value; }
         public uint ParameterID() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParameterID.Value, Native.Library, "parameterID"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ParameterID.Value, Native.Library, "parameterID"u8));
         private static class Cache_SetParameterID { internal static nint Value; }
         public void SetParameterID(uint arg_parameterID) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParameterID.Value, Native.Library, "setParameterID:"u8), arg_parameterID);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParameterID.Value, Native.Library, "setParameterID:"u8), arg_parameterID);
         private static class Cache_Scope { internal static nint Value; }
         public uint Scope() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scope.Value, Native.Library, "scope"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Scope.Value, Native.Library, "scope"u8));
         private static class Cache_SetScope { internal static nint Value; }
         public void SetScope(uint arg_scope) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScope.Value, Native.Library, "setScope:"u8), arg_scope);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScope.Value, Native.Library, "setScope:"u8), arg_scope);
         private static class Cache_Element { internal static nint Value; }
         public uint Element() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Element.Value, Native.Library, "element"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Element.Value, Native.Library, "element"u8));
         private static class Cache_SetElement { internal static nint Value; }
         public void SetElement(uint arg_element) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetElement.Value, Native.Library, "setElement:"u8), arg_element);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetElement.Value, Native.Library, "setElement:"u8), arg_element);
         private static class Cache_Value { internal static nint Value; }
         public float Value() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(float arg_value) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
     }
     public readonly partial struct AVAUPresetEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2377,22 +2377,22 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithScopeElementDictionary { internal static nint Value; }
         public AVAUPresetEvent InitWithScopeElementDictionary(uint arg_scope, uint arg_element, Foundation.NSDictionary arg_presetDictionary) =>
-            ((delegate* unmanaged<nint, nint, uint, uint, Foundation.NSDictionary, AVAUPresetEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithScopeElementDictionary.Value, Native.Library, "initWithScope:element:dictionary:"u8), arg_scope, arg_element, arg_presetDictionary);
+            new AVAUPresetEvent(PommeAppKitDispatch.msg_nint_nint_uint_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithScopeElementDictionary.Value, Native.Library, "initWithScope:element:dictionary:"u8), arg_scope, arg_element, arg_presetDictionary.Handle));
         private static class Cache_Scope { internal static nint Value; }
         public uint Scope() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scope.Value, Native.Library, "scope"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Scope.Value, Native.Library, "scope"u8));
         private static class Cache_SetScope { internal static nint Value; }
         public void SetScope(uint arg_scope) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScope.Value, Native.Library, "setScope:"u8), arg_scope);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScope.Value, Native.Library, "setScope:"u8), arg_scope);
         private static class Cache_Element { internal static nint Value; }
         public uint Element() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Element.Value, Native.Library, "element"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Element.Value, Native.Library, "element"u8));
         private static class Cache_SetElement { internal static nint Value; }
         public void SetElement(uint arg_element) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetElement.Value, Native.Library, "setElement:"u8), arg_element);
+            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetElement.Value, Native.Library, "setElement:"u8), arg_element);
         private static class Cache_PresetDictionary { internal static nint Value; }
         public Foundation.NSDictionary PresetDictionary() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresetDictionary.Value, Native.Library, "presetDictionary"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PresetDictionary.Value, Native.Library, "presetDictionary"u8)));
     }
     public readonly partial struct AVExtendedTempoEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2403,13 +2403,13 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithTempo { internal static nint Value; }
         public AVExtendedTempoEvent InitWithTempo(double arg_tempo) =>
-            ((delegate* unmanaged<nint, nint, double, AVExtendedTempoEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTempo.Value, Native.Library, "initWithTempo:"u8), arg_tempo);
+            new AVExtendedTempoEvent(PommeAppKitDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTempo.Value, Native.Library, "initWithTempo:"u8), arg_tempo));
         private static class Cache_Tempo { internal static nint Value; }
         public double Tempo() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tempo.Value, Native.Library, "tempo"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Tempo.Value, Native.Library, "tempo"u8));
         private static class Cache_SetTempo { internal static nint Value; }
         public void SetTempo(double arg_tempo) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTempo.Value, Native.Library, "setTempo:"u8), arg_tempo);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetTempo.Value, Native.Library, "setTempo:"u8), arg_tempo);
     }
     public readonly partial struct AVSpeechSynthesisMarker(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2422,52 +2422,52 @@ public static unsafe partial class AVFAudio
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithMarkerTypeForTextRangeAtByteSampleOffset { internal static nint Value; }
         public AVSpeechSynthesisMarker InitWithMarkerTypeForTextRangeAtByteSampleOffset(AVFAudio.AVSpeechSynthesisMarkerMark arg_type, Foundation.NSRange arg_range, nuint arg_byteSampleOffset) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisMarkerMark, Foundation.NSRange, nuint, AVSpeechSynthesisMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMarkerTypeForTextRangeAtByteSampleOffset.Value, Native.Library, "initWithMarkerType:forTextRange:atByteSampleOffset:"u8), arg_type, arg_range, arg_byteSampleOffset);
+            new AVSpeechSynthesisMarker(PommeAppKitDispatch.msg_nint_nint_long_Foundation_NSRange_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMarkerTypeForTextRangeAtByteSampleOffset.Value, Native.Library, "initWithMarkerType:forTextRange:atByteSampleOffset:"u8), (long)arg_type, arg_range, arg_byteSampleOffset));
         private static class Cache_InitWithWordRangeAtByteSampleOffset { internal static nint Value; }
         public AVSpeechSynthesisMarker InitWithWordRangeAtByteSampleOffset(Foundation.NSRange arg_range, nint arg_byteSampleOffset) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, nint, AVSpeechSynthesisMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithWordRangeAtByteSampleOffset.Value, Native.Library, "initWithWordRange:atByteSampleOffset:"u8), arg_range, arg_byteSampleOffset);
+            new AVSpeechSynthesisMarker(PommeAppKitDispatch.msg_nint_nint_Foundation_NSRange_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithWordRangeAtByteSampleOffset.Value, Native.Library, "initWithWordRange:atByteSampleOffset:"u8), arg_range, arg_byteSampleOffset));
         private static class Cache_InitWithSentenceRangeAtByteSampleOffset { internal static nint Value; }
         public AVSpeechSynthesisMarker InitWithSentenceRangeAtByteSampleOffset(Foundation.NSRange arg_range, nint arg_byteSampleOffset) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, nint, AVSpeechSynthesisMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSentenceRangeAtByteSampleOffset.Value, Native.Library, "initWithSentenceRange:atByteSampleOffset:"u8), arg_range, arg_byteSampleOffset);
+            new AVSpeechSynthesisMarker(PommeAppKitDispatch.msg_nint_nint_Foundation_NSRange_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSentenceRangeAtByteSampleOffset.Value, Native.Library, "initWithSentenceRange:atByteSampleOffset:"u8), arg_range, arg_byteSampleOffset));
         private static class Cache_InitWithParagraphRangeAtByteSampleOffset { internal static nint Value; }
         public AVSpeechSynthesisMarker InitWithParagraphRangeAtByteSampleOffset(Foundation.NSRange arg_range, nint arg_byteSampleOffset) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, nint, AVSpeechSynthesisMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithParagraphRangeAtByteSampleOffset.Value, Native.Library, "initWithParagraphRange:atByteSampleOffset:"u8), arg_range, arg_byteSampleOffset);
+            new AVSpeechSynthesisMarker(PommeAppKitDispatch.msg_nint_nint_Foundation_NSRange_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithParagraphRangeAtByteSampleOffset.Value, Native.Library, "initWithParagraphRange:atByteSampleOffset:"u8), arg_range, arg_byteSampleOffset));
         private static class Cache_InitWithPhonemeStringAtByteSampleOffset { internal static nint Value; }
         public AVSpeechSynthesisMarker InitWithPhonemeStringAtByteSampleOffset(Foundation.NSString arg_phoneme, nint arg_byteSampleOffset) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, AVSpeechSynthesisMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPhonemeStringAtByteSampleOffset.Value, Native.Library, "initWithPhonemeString:atByteSampleOffset:"u8), arg_phoneme, arg_byteSampleOffset);
+            new AVSpeechSynthesisMarker(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPhonemeStringAtByteSampleOffset.Value, Native.Library, "initWithPhonemeString:atByteSampleOffset:"u8), arg_phoneme.Handle, arg_byteSampleOffset));
         private static class Cache_InitWithBookmarkNameAtByteSampleOffset { internal static nint Value; }
         public AVSpeechSynthesisMarker InitWithBookmarkNameAtByteSampleOffset(Foundation.NSString arg_mark, nint arg_byteSampleOffset) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, AVSpeechSynthesisMarker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBookmarkNameAtByteSampleOffset.Value, Native.Library, "initWithBookmarkName:atByteSampleOffset:"u8), arg_mark, arg_byteSampleOffset);
+            new AVSpeechSynthesisMarker(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBookmarkNameAtByteSampleOffset.Value, Native.Library, "initWithBookmarkName:atByteSampleOffset:"u8), arg_mark.Handle, arg_byteSampleOffset));
         private static class Cache_Mark { internal static nint Value; }
         public AVFAudio.AVSpeechSynthesisMarkerMark Mark() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisMarkerMark>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mark.Value, Native.Library, "mark"u8));
+            (AVFAudio.AVSpeechSynthesisMarkerMark)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Mark.Value, Native.Library, "mark"u8));
         private static class Cache_SetMark { internal static nint Value; }
         public void SetMark(AVFAudio.AVSpeechSynthesisMarkerMark arg_mark) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisMarkerMark, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMark.Value, Native.Library, "setMark:"u8), arg_mark);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMark.Value, Native.Library, "setMark:"u8), (long)arg_mark);
         private static class Cache_ByteSampleOffset { internal static nint Value; }
         public nuint ByteSampleOffset() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ByteSampleOffset.Value, Native.Library, "byteSampleOffset"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ByteSampleOffset.Value, Native.Library, "byteSampleOffset"u8));
         private static class Cache_SetByteSampleOffset { internal static nint Value; }
         public void SetByteSampleOffset(nuint arg_byteSampleOffset) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetByteSampleOffset.Value, Native.Library, "setByteSampleOffset:"u8), arg_byteSampleOffset);
+            PommeAppKitDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetByteSampleOffset.Value, Native.Library, "setByteSampleOffset:"u8), arg_byteSampleOffset);
         private static class Cache_TextRange { internal static nint Value; }
         public Foundation.NSRange TextRange() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextRange.Value, Native.Library, "textRange"u8));
+            PommeAppKitDispatch.msg_nint_nint_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_TextRange.Value, Native.Library, "textRange"u8));
         private static class Cache_SetTextRange { internal static nint Value; }
         public void SetTextRange(Foundation.NSRange arg_textRange) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTextRange.Value, Native.Library, "setTextRange:"u8), arg_textRange);
+            PommeAppKitDispatch.msg_nint_nint_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetTextRange.Value, Native.Library, "setTextRange:"u8), arg_textRange);
         private static class Cache_BookmarkName { internal static nint Value; }
         public Foundation.NSString BookmarkName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BookmarkName.Value, Native.Library, "bookmarkName"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BookmarkName.Value, Native.Library, "bookmarkName"u8)));
         private static class Cache_SetBookmarkName { internal static nint Value; }
         public void SetBookmarkName(Foundation.NSString arg_bookmarkName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBookmarkName.Value, Native.Library, "setBookmarkName:"u8), arg_bookmarkName);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBookmarkName.Value, Native.Library, "setBookmarkName:"u8), arg_bookmarkName.Handle);
         private static class Cache_Phoneme { internal static nint Value; }
         public Foundation.NSString Phoneme() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Phoneme.Value, Native.Library, "phoneme"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Phoneme.Value, Native.Library, "phoneme"u8)));
         private static class Cache_SetPhoneme { internal static nint Value; }
         public void SetPhoneme(Foundation.NSString arg_phoneme) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPhoneme.Value, Native.Library, "setPhoneme:"u8), arg_phoneme);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPhoneme.Value, Native.Library, "setPhoneme:"u8), arg_phoneme.Handle);
     }
     public readonly partial struct AVSpeechSynthesisVoice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2479,37 +2479,37 @@ public static unsafe partial class AVFAudio
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SpeechVoices { internal static nint Value; }
         public static Foundation.NSArray SpeechVoices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeechVoices.Value, Native.Library, "speechVoices"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeechVoices.Value, Native.Library, "speechVoices"u8)));
         private static class Cache_CurrentLanguageCode { internal static nint Value; }
         public static Foundation.NSString CurrentLanguageCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentLanguageCode.Value, Native.Library, "currentLanguageCode"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentLanguageCode.Value, Native.Library, "currentLanguageCode"u8)));
         private static class Cache_VoiceWithLanguage { internal static nint Value; }
         public static AVFAudio.AVSpeechSynthesisVoice VoiceWithLanguage(Foundation.NSString arg_languageCode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFAudio.AVSpeechSynthesisVoice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VoiceWithLanguage.Value, Native.Library, "voiceWithLanguage:"u8), arg_languageCode);
+            new AVFAudio.AVSpeechSynthesisVoice(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VoiceWithLanguage.Value, Native.Library, "voiceWithLanguage:"u8), arg_languageCode.Handle));
         private static class Cache_VoiceWithIdentifier { internal static nint Value; }
         public static AVFAudio.AVSpeechSynthesisVoice VoiceWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFAudio.AVSpeechSynthesisVoice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VoiceWithIdentifier.Value, Native.Library, "voiceWithIdentifier:"u8), arg_identifier);
+            new AVFAudio.AVSpeechSynthesisVoice(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VoiceWithIdentifier.Value, Native.Library, "voiceWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_Language { internal static nint Value; }
         public Foundation.NSString Language() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Quality { internal static nint Value; }
         public AVFAudio.AVSpeechSynthesisVoiceQuality Quality() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisVoiceQuality>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Quality.Value, Native.Library, "quality"u8));
+            (AVFAudio.AVSpeechSynthesisVoiceQuality)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Quality.Value, Native.Library, "quality"u8));
         private static class Cache_Gender { internal static nint Value; }
         public AVFAudio.AVSpeechSynthesisVoiceGender Gender() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisVoiceGender>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gender.Value, Native.Library, "gender"u8));
+            (AVFAudio.AVSpeechSynthesisVoiceGender)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Gender.Value, Native.Library, "gender"u8));
         private static class Cache_AudioFileSettings { internal static nint Value; }
         public Foundation.NSDictionary AudioFileSettings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioFileSettings.Value, Native.Library, "audioFileSettings"u8));
+            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AudioFileSettings.Value, Native.Library, "audioFileSettings"u8)));
         private static class Cache_VoiceTraits { internal static nint Value; }
         public AVFAudio.AVSpeechSynthesisVoiceTraits VoiceTraits() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisVoiceTraits>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceTraits.Value, Native.Library, "voiceTraits"u8));
+            (AVFAudio.AVSpeechSynthesisVoiceTraits)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_VoiceTraits.Value, Native.Library, "voiceTraits"u8));
     }
     public readonly partial struct AVSpeechUtterance(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2522,70 +2522,70 @@ public static unsafe partial class AVFAudio
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SpeechUtteranceWithString { internal static nint Value; }
         public static AVSpeechUtterance SpeechUtteranceWithString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVSpeechUtterance>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeechUtteranceWithString.Value, Native.Library, "speechUtteranceWithString:"u8), arg_string);
+            new AVSpeechUtterance(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeechUtteranceWithString.Value, Native.Library, "speechUtteranceWithString:"u8), arg_string.Handle));
         private static class Cache_SpeechUtteranceWithAttributedString { internal static nint Value; }
         public static AVSpeechUtterance SpeechUtteranceWithAttributedString(Foundation.NSAttributedString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, AVSpeechUtterance>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeechUtteranceWithAttributedString.Value, Native.Library, "speechUtteranceWithAttributedString:"u8), arg_string);
+            new AVSpeechUtterance(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeechUtteranceWithAttributedString.Value, Native.Library, "speechUtteranceWithAttributedString:"u8), arg_string.Handle));
         private static class Cache_SpeechUtteranceWithSSMLRepresentation { internal static nint Value; }
         public static AVSpeechUtterance SpeechUtteranceWithSSMLRepresentation(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVSpeechUtterance>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeechUtteranceWithSSMLRepresentation.Value, Native.Library, "speechUtteranceWithSSMLRepresentation:"u8), arg_string);
+            new AVSpeechUtterance(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SpeechUtteranceWithSSMLRepresentation.Value, Native.Library, "speechUtteranceWithSSMLRepresentation:"u8), arg_string.Handle));
         private static class Cache_InitWithString { internal static nint Value; }
         public AVSpeechUtterance InitWithString(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVSpeechUtterance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithString.Value, Native.Library, "initWithString:"u8), arg_string);
+            new AVSpeechUtterance(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithString.Value, Native.Library, "initWithString:"u8), arg_string.Handle));
         private static class Cache_InitWithAttributedString { internal static nint Value; }
         public AVSpeechUtterance InitWithAttributedString(Foundation.NSAttributedString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, AVSpeechUtterance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedString.Value, Native.Library, "initWithAttributedString:"u8), arg_string);
+            new AVSpeechUtterance(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedString.Value, Native.Library, "initWithAttributedString:"u8), arg_string.Handle));
         private static class Cache_InitWithSSMLRepresentation { internal static nint Value; }
         public AVSpeechUtterance InitWithSSMLRepresentation(Foundation.NSString arg_string) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVSpeechUtterance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSMLRepresentation.Value, Native.Library, "initWithSSMLRepresentation:"u8), arg_string);
+            new AVSpeechUtterance(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSMLRepresentation.Value, Native.Library, "initWithSSMLRepresentation:"u8), arg_string.Handle));
         private static class Cache_Voice { internal static nint Value; }
         public AVFAudio.AVSpeechSynthesisVoice Voice() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisVoice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Voice.Value, Native.Library, "voice"u8));
+            new AVFAudio.AVSpeechSynthesisVoice(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Voice.Value, Native.Library, "voice"u8)));
         private static class Cache_SetVoice { internal static nint Value; }
         public void SetVoice(AVFAudio.AVSpeechSynthesisVoice arg_voice) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisVoice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVoice.Value, Native.Library, "setVoice:"u8), arg_voice);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVoice.Value, Native.Library, "setVoice:"u8), arg_voice.Handle);
         private static class Cache_SpeechString { internal static nint Value; }
         public Foundation.NSString SpeechString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechString.Value, Native.Library, "speechString"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpeechString.Value, Native.Library, "speechString"u8)));
         private static class Cache_AttributedSpeechString { internal static nint Value; }
         public Foundation.NSAttributedString AttributedSpeechString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttributedSpeechString.Value, Native.Library, "attributedSpeechString"u8));
+            new Foundation.NSAttributedString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AttributedSpeechString.Value, Native.Library, "attributedSpeechString"u8)));
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
         private static class Cache_SetRate { internal static nint Value; }
         public void SetRate(float arg_rate) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRate.Value, Native.Library, "setRate:"u8), arg_rate);
         private static class Cache_PitchMultiplier { internal static nint Value; }
         public float PitchMultiplier() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PitchMultiplier.Value, Native.Library, "pitchMultiplier"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PitchMultiplier.Value, Native.Library, "pitchMultiplier"u8));
         private static class Cache_SetPitchMultiplier { internal static nint Value; }
         public void SetPitchMultiplier(float arg_pitchMultiplier) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPitchMultiplier.Value, Native.Library, "setPitchMultiplier:"u8), arg_pitchMultiplier);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPitchMultiplier.Value, Native.Library, "setPitchMultiplier:"u8), arg_pitchMultiplier);
         private static class Cache_Volume { internal static nint Value; }
         public float Volume() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Volume.Value, Native.Library, "volume"u8));
+            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Volume.Value, Native.Library, "volume"u8));
         private static class Cache_SetVolume { internal static nint Value; }
         public void SetVolume(float arg_volume) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVolume.Value, Native.Library, "setVolume:"u8), arg_volume);
+            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetVolume.Value, Native.Library, "setVolume:"u8), arg_volume);
         private static class Cache_PrefersAssistiveTechnologySettings { internal static nint Value; }
         public bool PrefersAssistiveTechnologySettings() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrefersAssistiveTechnologySettings.Value, Native.Library, "prefersAssistiveTechnologySettings"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PrefersAssistiveTechnologySettings.Value, Native.Library, "prefersAssistiveTechnologySettings"u8));
         private static class Cache_SetPrefersAssistiveTechnologySettings { internal static nint Value; }
         public void SetPrefersAssistiveTechnologySettings(bool arg_prefersAssistiveTechnologySettings) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrefersAssistiveTechnologySettings.Value, Native.Library, "setPrefersAssistiveTechnologySettings:"u8), arg_prefersAssistiveTechnologySettings);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPrefersAssistiveTechnologySettings.Value, Native.Library, "setPrefersAssistiveTechnologySettings:"u8), arg_prefersAssistiveTechnologySettings);
         private static class Cache_PreUtteranceDelay { internal static nint Value; }
         public double PreUtteranceDelay() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreUtteranceDelay.Value, Native.Library, "preUtteranceDelay"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PreUtteranceDelay.Value, Native.Library, "preUtteranceDelay"u8));
         private static class Cache_SetPreUtteranceDelay { internal static nint Value; }
         public void SetPreUtteranceDelay(double arg_preUtteranceDelay) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreUtteranceDelay.Value, Native.Library, "setPreUtteranceDelay:"u8), arg_preUtteranceDelay);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreUtteranceDelay.Value, Native.Library, "setPreUtteranceDelay:"u8), arg_preUtteranceDelay);
         private static class Cache_PostUtteranceDelay { internal static nint Value; }
         public double PostUtteranceDelay() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PostUtteranceDelay.Value, Native.Library, "postUtteranceDelay"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PostUtteranceDelay.Value, Native.Library, "postUtteranceDelay"u8));
         private static class Cache_SetPostUtteranceDelay { internal static nint Value; }
         public void SetPostUtteranceDelay(double arg_postUtteranceDelay) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPostUtteranceDelay.Value, Native.Library, "setPostUtteranceDelay:"u8), arg_postUtteranceDelay);
+            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetPostUtteranceDelay.Value, Native.Library, "setPostUtteranceDelay:"u8), arg_postUtteranceDelay);
     }
     public readonly partial struct AVSpeechSynthesizer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2596,40 +2596,40 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SpeakUtterance { internal static nint Value; }
         public void SpeakUtterance(AVFAudio.AVSpeechUtterance arg_utterance) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeakUtterance.Value, Native.Library, "speakUtterance:"u8), arg_utterance);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeakUtterance.Value, Native.Library, "speakUtterance:"u8), arg_utterance.Handle);
         private static class Cache_WriteUtteranceToBufferCallback { internal static nint Value; }
         public void WriteUtteranceToBufferCallback(AVFAudio.AVSpeechUtterance arg_utterance, nint arg_bufferCallback) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechUtterance, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteUtteranceToBufferCallback.Value, Native.Library, "writeUtterance:toBufferCallback:"u8), arg_utterance, arg_bufferCallback);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteUtteranceToBufferCallback.Value, Native.Library, "writeUtterance:toBufferCallback:"u8), arg_utterance.Handle, arg_bufferCallback);
         private static class Cache_WriteUtteranceToBufferCallbackToMarkerCallback { internal static nint Value; }
         public void WriteUtteranceToBufferCallbackToMarkerCallback(AVFAudio.AVSpeechUtterance arg_utterance, nint arg_bufferCallback, nint arg_markerCallback) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechUtterance, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteUtteranceToBufferCallbackToMarkerCallback.Value, Native.Library, "writeUtterance:toBufferCallback:toMarkerCallback:"u8), arg_utterance, arg_bufferCallback, arg_markerCallback);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteUtteranceToBufferCallbackToMarkerCallback.Value, Native.Library, "writeUtterance:toBufferCallback:toMarkerCallback:"u8), arg_utterance.Handle, arg_bufferCallback, arg_markerCallback);
         private static class Cache_StopSpeakingAtBoundary { internal static nint Value; }
         public bool StopSpeakingAtBoundary(AVFAudio.AVSpeechBoundary arg_boundary) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechBoundary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopSpeakingAtBoundary.Value, Native.Library, "stopSpeakingAtBoundary:"u8), arg_boundary);
+            PommeAppKitDispatch.msg_nint_nint_long_bool(Handle, ObjCRuntime.Selector(ref Cache_StopSpeakingAtBoundary.Value, Native.Library, "stopSpeakingAtBoundary:"u8), (long)arg_boundary);
         private static class Cache_PauseSpeakingAtBoundary { internal static nint Value; }
         public bool PauseSpeakingAtBoundary(AVFAudio.AVSpeechBoundary arg_boundary) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechBoundary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PauseSpeakingAtBoundary.Value, Native.Library, "pauseSpeakingAtBoundary:"u8), arg_boundary);
+            PommeAppKitDispatch.msg_nint_nint_long_bool(Handle, ObjCRuntime.Selector(ref Cache_PauseSpeakingAtBoundary.Value, Native.Library, "pauseSpeakingAtBoundary:"u8), (long)arg_boundary);
         private static class Cache_ContinueSpeaking { internal static nint Value; }
         public bool ContinueSpeaking() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContinueSpeaking.Value, Native.Library, "continueSpeaking"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContinueSpeaking.Value, Native.Library, "continueSpeaking"u8));
         private static class Cache_RequestPersonalVoiceAuthorizationWithCompletionHandler { internal static nint Value; }
         public static void RequestPersonalVoiceAuthorizationWithCompletionHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestPersonalVoiceAuthorizationWithCompletionHandler.Value, Native.Library, "requestPersonalVoiceAuthorizationWithCompletionHandler:"u8), arg_handler);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestPersonalVoiceAuthorizationWithCompletionHandler.Value, Native.Library, "requestPersonalVoiceAuthorizationWithCompletionHandler:"u8), arg_handler);
         private static class Cache_Delegate { internal static nint Value; }
         public AVFAudio.AVSpeechSynthesizerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new AVFAudio.AVSpeechSynthesizerDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(AVFAudio.AVSpeechSynthesizerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_IsSpeaking { internal static nint Value; }
         public bool IsSpeaking() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSpeaking.Value, Native.Library, "isSpeaking"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSpeaking.Value, Native.Library, "isSpeaking"u8));
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
         private static class Cache_PersonalVoiceAuthorizationStatus { internal static nint Value; }
         public static AVFAudio.AVSpeechSynthesisPersonalVoiceAuthorizationStatus PersonalVoiceAuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisPersonalVoiceAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PersonalVoiceAuthorizationStatus.Value, Native.Library, "personalVoiceAuthorizationStatus"u8));
+            (AVFAudio.AVSpeechSynthesisPersonalVoiceAuthorizationStatus)PommeAppKitDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PersonalVoiceAuthorizationStatus.Value, Native.Library, "personalVoiceAuthorizationStatus"u8));
     }
     public readonly partial struct AVSpeechSynthesizerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2642,37 +2642,37 @@ public static unsafe partial class AVFAudio
         public bool CanInvoke_SpeechSynthesizerDidStartSpeechUtterance() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidStartSpeechUtterance.Value, Native.Library, "speechSynthesizer:didStartSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidStartSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidStartSpeechUtterance.Value, Native.Library, "speechSynthesizer:didStartSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidStartSpeechUtterance.Value, Native.Library, "speechSynthesizer:didStartSpeechUtterance:"u8), arg_synthesizer.Handle, arg_utterance.Handle);
         private static class Cache_SpeechSynthesizerDidFinishSpeechUtterance { internal static nint Value; }
         public bool CanInvoke_SpeechSynthesizerDidFinishSpeechUtterance() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidFinishSpeechUtterance.Value, Native.Library, "speechSynthesizer:didFinishSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidFinishSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidFinishSpeechUtterance.Value, Native.Library, "speechSynthesizer:didFinishSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidFinishSpeechUtterance.Value, Native.Library, "speechSynthesizer:didFinishSpeechUtterance:"u8), arg_synthesizer.Handle, arg_utterance.Handle);
         private static class Cache_SpeechSynthesizerDidPauseSpeechUtterance { internal static nint Value; }
         public bool CanInvoke_SpeechSynthesizerDidPauseSpeechUtterance() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidPauseSpeechUtterance.Value, Native.Library, "speechSynthesizer:didPauseSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidPauseSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidPauseSpeechUtterance.Value, Native.Library, "speechSynthesizer:didPauseSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidPauseSpeechUtterance.Value, Native.Library, "speechSynthesizer:didPauseSpeechUtterance:"u8), arg_synthesizer.Handle, arg_utterance.Handle);
         private static class Cache_SpeechSynthesizerDidContinueSpeechUtterance { internal static nint Value; }
         public bool CanInvoke_SpeechSynthesizerDidContinueSpeechUtterance() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidContinueSpeechUtterance.Value, Native.Library, "speechSynthesizer:didContinueSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidContinueSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidContinueSpeechUtterance.Value, Native.Library, "speechSynthesizer:didContinueSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidContinueSpeechUtterance.Value, Native.Library, "speechSynthesizer:didContinueSpeechUtterance:"u8), arg_synthesizer.Handle, arg_utterance.Handle);
         private static class Cache_SpeechSynthesizerDidCancelSpeechUtterance { internal static nint Value; }
         public bool CanInvoke_SpeechSynthesizerDidCancelSpeechUtterance() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidCancelSpeechUtterance.Value, Native.Library, "speechSynthesizer:didCancelSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidCancelSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidCancelSpeechUtterance.Value, Native.Library, "speechSynthesizer:didCancelSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidCancelSpeechUtterance.Value, Native.Library, "speechSynthesizer:didCancelSpeechUtterance:"u8), arg_synthesizer.Handle, arg_utterance.Handle);
         private static class Cache_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance { internal static nint Value; }
         public bool CanInvoke_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance.Value, Native.Library, "speechSynthesizer:willSpeakRangeOfSpeechString:utterance:"u8)));
         public void SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, Foundation.NSRange arg_characterRange, AVFAudio.AVSpeechUtterance arg_utterance) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, Foundation.NSRange, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance.Value, Native.Library, "speechSynthesizer:willSpeakRangeOfSpeechString:utterance:"u8), arg_synthesizer, arg_characterRange, arg_utterance);
+            PommeAppKitDispatch.msg_nint_nint_nint_Foundation_NSRange_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance.Value, Native.Library, "speechSynthesizer:willSpeakRangeOfSpeechString:utterance:"u8), arg_synthesizer.Handle, arg_characterRange, arg_utterance.Handle);
         private static class Cache_SpeechSynthesizerWillSpeakMarkerUtterance { internal static nint Value; }
         public bool CanInvoke_SpeechSynthesizerWillSpeakMarkerUtterance() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakMarkerUtterance.Value, Native.Library, "speechSynthesizer:willSpeakMarker:utterance:"u8)));
         public void SpeechSynthesizerWillSpeakMarkerUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechSynthesisMarker arg_marker, AVFAudio.AVSpeechUtterance arg_utterance) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechSynthesisMarker, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakMarkerUtterance.Value, Native.Library, "speechSynthesizer:willSpeakMarker:utterance:"u8), arg_synthesizer, arg_marker, arg_utterance);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakMarkerUtterance.Value, Native.Library, "speechSynthesizer:willSpeakMarker:utterance:"u8), arg_synthesizer.Handle, arg_marker.Handle, arg_utterance.Handle);
     }
     public readonly partial struct AVSpeechSynthesisProviderVoice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2685,46 +2685,46 @@ public static unsafe partial class AVFAudio
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameIdentifierPrimaryLanguagesSupportedLanguages { internal static nint Value; }
         public AVSpeechSynthesisProviderVoice InitWithNameIdentifierPrimaryLanguagesSupportedLanguages(Foundation.NSString arg_name, Foundation.NSString arg_identifier, Foundation.NSArray arg_primaryLanguages, Foundation.NSArray arg_supportedLanguages) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSArray, Foundation.NSArray, AVSpeechSynthesisProviderVoice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameIdentifierPrimaryLanguagesSupportedLanguages.Value, Native.Library, "initWithName:identifier:primaryLanguages:supportedLanguages:"u8), arg_name, arg_identifier, arg_primaryLanguages, arg_supportedLanguages);
+            new AVSpeechSynthesisProviderVoice(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameIdentifierPrimaryLanguagesSupportedLanguages.Value, Native.Library, "initWithName:identifier:primaryLanguages:supportedLanguages:"u8), arg_name.Handle, arg_identifier.Handle, arg_primaryLanguages.Handle, arg_supportedLanguages.Handle));
         private static class Cache_UpdateSpeechVoices { internal static nint Value; }
         public static void UpdateSpeechVoices() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UpdateSpeechVoices.Value, Native.Library, "updateSpeechVoices"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UpdateSpeechVoices.Value, Native.Library, "updateSpeechVoices"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_PrimaryLanguages { internal static nint Value; }
         public Foundation.NSArray PrimaryLanguages() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryLanguages.Value, Native.Library, "primaryLanguages"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PrimaryLanguages.Value, Native.Library, "primaryLanguages"u8)));
         private static class Cache_SupportedLanguages { internal static nint Value; }
         public Foundation.NSArray SupportedLanguages() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedLanguages.Value, Native.Library, "supportedLanguages"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SupportedLanguages.Value, Native.Library, "supportedLanguages"u8)));
         private static class Cache_VoiceSize { internal static nint Value; }
         public long VoiceSize() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceSize.Value, Native.Library, "voiceSize"u8));
+            PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_VoiceSize.Value, Native.Library, "voiceSize"u8));
         private static class Cache_SetVoiceSize { internal static nint Value; }
         public void SetVoiceSize(long arg_voiceSize) =>
-            ((delegate* unmanaged<nint, nint, long, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceSize.Value, Native.Library, "setVoiceSize:"u8), arg_voiceSize);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetVoiceSize.Value, Native.Library, "setVoiceSize:"u8), arg_voiceSize);
         private static class Cache_Version { internal static nint Value; }
         public Foundation.NSString Version() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8)));
         private static class Cache_SetVersion { internal static nint Value; }
         public void SetVersion(Foundation.NSString arg_version) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVersion.Value, Native.Library, "setVersion:"u8), arg_version);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVersion.Value, Native.Library, "setVersion:"u8), arg_version.Handle);
         private static class Cache_Gender { internal static nint Value; }
         public AVFAudio.AVSpeechSynthesisVoiceGender Gender() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisVoiceGender>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Gender.Value, Native.Library, "gender"u8));
+            (AVFAudio.AVSpeechSynthesisVoiceGender)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Gender.Value, Native.Library, "gender"u8));
         private static class Cache_SetGender { internal static nint Value; }
         public void SetGender(AVFAudio.AVSpeechSynthesisVoiceGender arg_gender) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisVoiceGender, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGender.Value, Native.Library, "setGender:"u8), arg_gender);
+            PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetGender.Value, Native.Library, "setGender:"u8), (long)arg_gender);
         private static class Cache_Age { internal static nint Value; }
         public nint Age() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Age.Value, Native.Library, "age"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Age.Value, Native.Library, "age"u8));
         private static class Cache_SetAge { internal static nint Value; }
         public void SetAge(nint arg_age) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAge.Value, Native.Library, "setAge:"u8), arg_age);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAge.Value, Native.Library, "setAge:"u8), arg_age);
     }
     public readonly partial struct AVSpeechSynthesisProviderRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2737,13 +2737,13 @@ public static unsafe partial class AVFAudio
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSSMLRepresentationVoice { internal static nint Value; }
         public AVSpeechSynthesisProviderRequest InitWithSSMLRepresentationVoice(Foundation.NSString arg_text, AVFAudio.AVSpeechSynthesisProviderVoice arg_voice) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFAudio.AVSpeechSynthesisProviderVoice, AVSpeechSynthesisProviderRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSMLRepresentationVoice.Value, Native.Library, "initWithSSMLRepresentation:voice:"u8), arg_text, arg_voice);
+            new AVSpeechSynthesisProviderRequest(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSMLRepresentationVoice.Value, Native.Library, "initWithSSMLRepresentation:voice:"u8), arg_text.Handle, arg_voice.Handle));
         private static class Cache_SsmlRepresentation { internal static nint Value; }
         public Foundation.NSString SsmlRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SsmlRepresentation.Value, Native.Library, "ssmlRepresentation"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SsmlRepresentation.Value, Native.Library, "ssmlRepresentation"u8)));
         private static class Cache_Voice { internal static nint Value; }
         public AVFAudio.AVSpeechSynthesisProviderVoice Voice() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisProviderVoice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Voice.Value, Native.Library, "voice"u8));
+            new AVFAudio.AVSpeechSynthesisProviderVoice(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Voice.Value, Native.Library, "voice"u8)));
     }
     public readonly partial struct AVSpeechSynthesisProviderAudioUnit(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2754,22 +2754,22 @@ public static unsafe partial class AVFAudio
         public AudioToolbox.AUAudioUnit AsAUAudioUnit => new(Handle);
         private static class Cache_SynthesizeSpeechRequest { internal static nint Value; }
         public void SynthesizeSpeechRequest(AVFAudio.AVSpeechSynthesisProviderRequest arg_speechRequest) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisProviderRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SynthesizeSpeechRequest.Value, Native.Library, "synthesizeSpeechRequest:"u8), arg_speechRequest);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SynthesizeSpeechRequest.Value, Native.Library, "synthesizeSpeechRequest:"u8), arg_speechRequest.Handle);
         private static class Cache_CancelSpeechRequest { internal static nint Value; }
         public void CancelSpeechRequest() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelSpeechRequest.Value, Native.Library, "cancelSpeechRequest"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelSpeechRequest.Value, Native.Library, "cancelSpeechRequest"u8));
         private static class Cache_SpeechVoices { internal static nint Value; }
         public Foundation.NSArray SpeechVoices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechVoices.Value, Native.Library, "speechVoices"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpeechVoices.Value, Native.Library, "speechVoices"u8)));
         private static class Cache_SetSpeechVoices { internal static nint Value; }
         public void SetSpeechVoices(Foundation.NSArray arg_speechVoices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpeechVoices.Value, Native.Library, "setSpeechVoices:"u8), arg_speechVoices);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpeechVoices.Value, Native.Library, "setSpeechVoices:"u8), arg_speechVoices.Handle);
         private static class Cache_SpeechSynthesisOutputMetadataBlock { internal static nint Value; }
         public nint SpeechSynthesisOutputMetadataBlock() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesisOutputMetadataBlock.Value, Native.Library, "speechSynthesisOutputMetadataBlock"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesisOutputMetadataBlock.Value, Native.Library, "speechSynthesisOutputMetadataBlock"u8));
         private static class Cache_SetSpeechSynthesisOutputMetadataBlock { internal static nint Value; }
         public void SetSpeechSynthesisOutputMetadataBlock(nint arg_speechSynthesisOutputMetadataBlock) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpeechSynthesisOutputMetadataBlock.Value, Native.Library, "setSpeechSynthesisOutputMetadataBlock:"u8), arg_speechSynthesisOutputMetadataBlock);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpeechSynthesisOutputMetadataBlock.Value, Native.Library, "setSpeechSynthesisOutputMetadataBlock:"u8), arg_speechSynthesisOutputMetadataBlock);
     }
     public readonly partial struct AVAudioApplication(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2780,22 +2780,22 @@ public static unsafe partial class AVFAudio
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetInputMutedError { internal static nint Value; }
         public bool SetInputMutedError(bool arg_muted, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputMutedError.Value, Native.Library, "setInputMuted:error:"u8), arg_muted, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetInputMutedError.Value, Native.Library, "setInputMuted:error:"u8), arg_muted, arg_outError);
         private static class Cache_SetInputMuteStateChangeHandlerError { internal static nint Value; }
         public bool SetInputMuteStateChangeHandlerError(nint arg_inputMuteHandler, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputMuteStateChangeHandlerError.Value, Native.Library, "setInputMuteStateChangeHandler:error:"u8), arg_inputMuteHandler, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetInputMuteStateChangeHandlerError.Value, Native.Library, "setInputMuteStateChangeHandler:error:"u8), arg_inputMuteHandler, arg_outError);
         private static class Cache_RequestRecordPermissionWithCompletionHandler { internal static nint Value; }
         public static void RequestRecordPermissionWithCompletionHandler(nint arg_response) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestRecordPermissionWithCompletionHandler.Value, Native.Library, "requestRecordPermissionWithCompletionHandler:"u8), arg_response);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestRecordPermissionWithCompletionHandler.Value, Native.Library, "requestRecordPermissionWithCompletionHandler:"u8), arg_response);
         private static class Cache_SharedInstance { internal static nint Value; }
         public static AVFAudio.AVAudioApplication SharedInstance() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioApplication>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8));
+            new AVFAudio.AVAudioApplication(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8)));
         private static class Cache_IsInputMuted { internal static nint Value; }
         public bool IsInputMuted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInputMuted.Value, Native.Library, "isInputMuted"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsInputMuted.Value, Native.Library, "isInputMuted"u8));
         private static class Cache_RecordPermission { internal static nint Value; }
         public AVFAudio.AVAudioApplicationRecordPermission RecordPermission() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioApplicationRecordPermission>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordPermission.Value, Native.Library, "recordPermission"u8));
+            (AVFAudio.AVAudioApplicationRecordPermission)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RecordPermission.Value, Native.Library, "recordPermission"u8));
     }
     public enum AVAudioCommonFormat : ulong
     {

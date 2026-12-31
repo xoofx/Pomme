@@ -180,295 +180,295 @@ public static unsafe partial class CFNetwork
     public const uint kSOCKS5NoAcceptableMethod = unchecked((uint)255);
     private static class Cache_CFHostGetTypeID { internal static nint Value; }
     public static ulong CFHostGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFHostGetTypeID.Value, Native.Library, "CFHostGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFHostGetTypeID.Value, Native.Library, "CFHostGetTypeID"), "CFHostGetTypeID");
     private static class Cache_CFHostCreateWithName { internal static nint Value; }
     public static void* CFHostCreateWithName(void* arg_allocator, void* arg_hostname) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFHostCreateWithName.Value, Native.Library, "CFHostCreateWithName"))(arg_allocator, arg_hostname);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHostCreateWithName.Value, Native.Library, "CFHostCreateWithName"), arg_allocator, arg_hostname, "CFHostCreateWithName");
     private static class Cache_CFHostCreateWithAddress { internal static nint Value; }
     public static void* CFHostCreateWithAddress(void* arg_allocator, void* arg_addr) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFHostCreateWithAddress.Value, Native.Library, "CFHostCreateWithAddress"))(arg_allocator, arg_addr);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHostCreateWithAddress.Value, Native.Library, "CFHostCreateWithAddress"), arg_allocator, arg_addr, "CFHostCreateWithAddress");
     private static class Cache_CFHostCreateCopy { internal static nint Value; }
     public static void* CFHostCreateCopy(void* arg_alloc, void* arg_host) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFHostCreateCopy.Value, Native.Library, "CFHostCreateCopy"))(arg_alloc, arg_host);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHostCreateCopy.Value, Native.Library, "CFHostCreateCopy"), arg_alloc, arg_host, "CFHostCreateCopy");
     private static class Cache_CFHostStartInfoResolution { internal static nint Value; }
     public static byte CFHostStartInfoResolution(void* arg_theHost, CFNetwork.CFHostInfoType arg_info, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, CFNetwork.CFHostInfoType, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFHostStartInfoResolution.Value, Native.Library, "CFHostStartInfoResolution"))(arg_theHost, arg_info, arg_error);
+        PommeFrameworksDispatch.call_ptr_int_ptr_byte(ObjCRuntime.Export(ref Cache_CFHostStartInfoResolution.Value, Native.Library, "CFHostStartInfoResolution"), arg_theHost, (int)arg_info, arg_error, "CFHostStartInfoResolution");
     private static class Cache_CFHostGetAddressing { internal static nint Value; }
     public static void* CFHostGetAddressing(void* arg_theHost, byte* arg_hasBeenResolved) =>
-        ((delegate* unmanaged<void*, byte*, void*>) ObjCRuntime.Export(ref Cache_CFHostGetAddressing.Value, Native.Library, "CFHostGetAddressing"))(arg_theHost, arg_hasBeenResolved);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHostGetAddressing.Value, Native.Library, "CFHostGetAddressing"), arg_theHost, arg_hasBeenResolved, "CFHostGetAddressing");
     private static class Cache_CFHostGetNames { internal static nint Value; }
     public static void* CFHostGetNames(void* arg_theHost, byte* arg_hasBeenResolved) =>
-        ((delegate* unmanaged<void*, byte*, void*>) ObjCRuntime.Export(ref Cache_CFHostGetNames.Value, Native.Library, "CFHostGetNames"))(arg_theHost, arg_hasBeenResolved);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHostGetNames.Value, Native.Library, "CFHostGetNames"), arg_theHost, arg_hasBeenResolved, "CFHostGetNames");
     private static class Cache_CFHostGetReachability { internal static nint Value; }
     public static void* CFHostGetReachability(void* arg_theHost, byte* arg_hasBeenResolved) =>
-        ((delegate* unmanaged<void*, byte*, void*>) ObjCRuntime.Export(ref Cache_CFHostGetReachability.Value, Native.Library, "CFHostGetReachability"))(arg_theHost, arg_hasBeenResolved);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHostGetReachability.Value, Native.Library, "CFHostGetReachability"), arg_theHost, arg_hasBeenResolved, "CFHostGetReachability");
     private static class Cache_CFHostCancelInfoResolution { internal static nint Value; }
     public static void CFHostCancelInfoResolution(void* arg_theHost, CFNetwork.CFHostInfoType arg_info) =>
-        ((delegate* unmanaged<void*, CFNetwork.CFHostInfoType, void>) ObjCRuntime.Export(ref Cache_CFHostCancelInfoResolution.Value, Native.Library, "CFHostCancelInfoResolution"))(arg_theHost, arg_info);
+        PommeFrameworksDispatch.call_ptr_int_void(ObjCRuntime.Export(ref Cache_CFHostCancelInfoResolution.Value, Native.Library, "CFHostCancelInfoResolution"), arg_theHost, (int)arg_info, "CFHostCancelInfoResolution");
     private static class Cache_CFHostSetClient { internal static nint Value; }
     public static byte CFHostSetClient(void* arg_theHost, void* arg_clientCB, CFNetwork.CFHostClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, CFNetwork.CFHostClientContext*, byte>) ObjCRuntime.Export(ref Cache_CFHostSetClient.Value, Native.Library, "CFHostSetClient"))(arg_theHost, arg_clientCB, arg_clientContext);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFHostSetClient.Value, Native.Library, "CFHostSetClient"), arg_theHost, arg_clientCB, arg_clientContext, "CFHostSetClient");
     private static class Cache_CFHostScheduleWithRunLoop { internal static nint Value; }
     public static void CFHostScheduleWithRunLoop(void* arg_theHost, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFHostScheduleWithRunLoop.Value, Native.Library, "CFHostScheduleWithRunLoop"))(arg_theHost, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFHostScheduleWithRunLoop.Value, Native.Library, "CFHostScheduleWithRunLoop"), arg_theHost, arg_runLoop, arg_runLoopMode, "CFHostScheduleWithRunLoop");
     private static class Cache_CFHostUnscheduleFromRunLoop { internal static nint Value; }
     public static void CFHostUnscheduleFromRunLoop(void* arg_theHost, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFHostUnscheduleFromRunLoop.Value, Native.Library, "CFHostUnscheduleFromRunLoop"))(arg_theHost, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFHostUnscheduleFromRunLoop.Value, Native.Library, "CFHostUnscheduleFromRunLoop"), arg_theHost, arg_runLoop, arg_runLoopMode, "CFHostUnscheduleFromRunLoop");
     private static class Cache_CFNetServiceGetTypeID { internal static nint Value; }
     public static ulong CFNetServiceGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFNetServiceGetTypeID.Value, Native.Library, "CFNetServiceGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFNetServiceGetTypeID.Value, Native.Library, "CFNetServiceGetTypeID"), "CFNetServiceGetTypeID");
     private static class Cache_CFNetServiceMonitorGetTypeID { internal static nint Value; }
     public static ulong CFNetServiceMonitorGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFNetServiceMonitorGetTypeID.Value, Native.Library, "CFNetServiceMonitorGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFNetServiceMonitorGetTypeID.Value, Native.Library, "CFNetServiceMonitorGetTypeID"), "CFNetServiceMonitorGetTypeID");
     private static class Cache_CFNetServiceBrowserGetTypeID { internal static nint Value; }
     public static ulong CFNetServiceBrowserGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFNetServiceBrowserGetTypeID.Value, Native.Library, "CFNetServiceBrowserGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFNetServiceBrowserGetTypeID.Value, Native.Library, "CFNetServiceBrowserGetTypeID"), "CFNetServiceBrowserGetTypeID");
     private static class Cache_CFNetServiceCreate { internal static nint Value; }
     public static void* CFNetServiceCreate(void* arg_alloc, void* arg_domain, void* arg_serviceType, void* arg_name, int arg_port) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, int, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceCreate.Value, Native.Library, "CFNetServiceCreate"))(arg_alloc, arg_domain, arg_serviceType, arg_name, arg_port);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceCreate.Value, Native.Library, "CFNetServiceCreate"), arg_alloc, arg_domain, arg_serviceType, arg_name, arg_port, "CFNetServiceCreate");
     private static class Cache_CFNetServiceCreateCopy { internal static nint Value; }
     public static void* CFNetServiceCreateCopy(void* arg_alloc, void* arg_service) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceCreateCopy.Value, Native.Library, "CFNetServiceCreateCopy"))(arg_alloc, arg_service);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceCreateCopy.Value, Native.Library, "CFNetServiceCreateCopy"), arg_alloc, arg_service, "CFNetServiceCreateCopy");
     private static class Cache_CFNetServiceGetDomain { internal static nint Value; }
     public static void* CFNetServiceGetDomain(void* arg_theService) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceGetDomain.Value, Native.Library, "CFNetServiceGetDomain"))(arg_theService);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceGetDomain.Value, Native.Library, "CFNetServiceGetDomain"), arg_theService, "CFNetServiceGetDomain");
     private static class Cache_CFNetServiceGetType { internal static nint Value; }
     public static void* CFNetServiceGetType(void* arg_theService) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceGetType.Value, Native.Library, "CFNetServiceGetType"))(arg_theService);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceGetType.Value, Native.Library, "CFNetServiceGetType"), arg_theService, "CFNetServiceGetType");
     private static class Cache_CFNetServiceGetName { internal static nint Value; }
     public static void* CFNetServiceGetName(void* arg_theService) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceGetName.Value, Native.Library, "CFNetServiceGetName"))(arg_theService);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceGetName.Value, Native.Library, "CFNetServiceGetName"), arg_theService, "CFNetServiceGetName");
     private static class Cache_CFNetServiceRegisterWithOptions { internal static nint Value; }
     public static byte CFNetServiceRegisterWithOptions(void* arg_theService, ulong arg_options, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, ulong, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceRegisterWithOptions.Value, Native.Library, "CFNetServiceRegisterWithOptions"))(arg_theService, arg_options, arg_error);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceRegisterWithOptions.Value, Native.Library, "CFNetServiceRegisterWithOptions"), arg_theService, arg_options, arg_error, "CFNetServiceRegisterWithOptions");
     private static class Cache_CFNetServiceResolveWithTimeout { internal static nint Value; }
     public static byte CFNetServiceResolveWithTimeout(void* arg_theService, double arg_timeout, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, double, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceResolveWithTimeout.Value, Native.Library, "CFNetServiceResolveWithTimeout"))(arg_theService, arg_timeout, arg_error);
+        PommeFrameworksDispatch.call_ptr_double_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceResolveWithTimeout.Value, Native.Library, "CFNetServiceResolveWithTimeout"), arg_theService, arg_timeout, arg_error, "CFNetServiceResolveWithTimeout");
     private static class Cache_CFNetServiceCancel { internal static nint Value; }
     public static void CFNetServiceCancel(void* arg_theService) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceCancel.Value, Native.Library, "CFNetServiceCancel"))(arg_theService);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceCancel.Value, Native.Library, "CFNetServiceCancel"), arg_theService, "CFNetServiceCancel");
     private static class Cache_CFNetServiceGetTargetHost { internal static nint Value; }
     public static void* CFNetServiceGetTargetHost(void* arg_theService) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceGetTargetHost.Value, Native.Library, "CFNetServiceGetTargetHost"))(arg_theService);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceGetTargetHost.Value, Native.Library, "CFNetServiceGetTargetHost"), arg_theService, "CFNetServiceGetTargetHost");
     private static class Cache_CFNetServiceGetPortNumber { internal static nint Value; }
     public static int CFNetServiceGetPortNumber(void* arg_theService) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CFNetServiceGetPortNumber.Value, Native.Library, "CFNetServiceGetPortNumber"))(arg_theService);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CFNetServiceGetPortNumber.Value, Native.Library, "CFNetServiceGetPortNumber"), arg_theService, "CFNetServiceGetPortNumber");
     private static class Cache_CFNetServiceGetAddressing { internal static nint Value; }
     public static void* CFNetServiceGetAddressing(void* arg_theService) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceGetAddressing.Value, Native.Library, "CFNetServiceGetAddressing"))(arg_theService);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceGetAddressing.Value, Native.Library, "CFNetServiceGetAddressing"), arg_theService, "CFNetServiceGetAddressing");
     private static class Cache_CFNetServiceGetTXTData { internal static nint Value; }
     public static void* CFNetServiceGetTXTData(void* arg_theService) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceGetTXTData.Value, Native.Library, "CFNetServiceGetTXTData"))(arg_theService);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceGetTXTData.Value, Native.Library, "CFNetServiceGetTXTData"), arg_theService, "CFNetServiceGetTXTData");
     private static class Cache_CFNetServiceSetTXTData { internal static nint Value; }
     public static byte CFNetServiceSetTXTData(void* arg_theService, void* arg_txtRecord) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceSetTXTData.Value, Native.Library, "CFNetServiceSetTXTData"))(arg_theService, arg_txtRecord);
+        PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceSetTXTData.Value, Native.Library, "CFNetServiceSetTXTData"), arg_theService, arg_txtRecord, "CFNetServiceSetTXTData");
     private static class Cache_CFNetServiceCreateDictionaryWithTXTData { internal static nint Value; }
     public static void* CFNetServiceCreateDictionaryWithTXTData(void* arg_alloc, void* arg_txtRecord) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceCreateDictionaryWithTXTData.Value, Native.Library, "CFNetServiceCreateDictionaryWithTXTData"))(arg_alloc, arg_txtRecord);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceCreateDictionaryWithTXTData.Value, Native.Library, "CFNetServiceCreateDictionaryWithTXTData"), arg_alloc, arg_txtRecord, "CFNetServiceCreateDictionaryWithTXTData");
     private static class Cache_CFNetServiceCreateTXTDataWithDictionary { internal static nint Value; }
     public static void* CFNetServiceCreateTXTDataWithDictionary(void* arg_alloc, void* arg_keyValuePairs) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceCreateTXTDataWithDictionary.Value, Native.Library, "CFNetServiceCreateTXTDataWithDictionary"))(arg_alloc, arg_keyValuePairs);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceCreateTXTDataWithDictionary.Value, Native.Library, "CFNetServiceCreateTXTDataWithDictionary"), arg_alloc, arg_keyValuePairs, "CFNetServiceCreateTXTDataWithDictionary");
     private static class Cache_CFNetServiceSetClient { internal static nint Value; }
     public static byte CFNetServiceSetClient(void* arg_theService, void* arg_clientCB, CFNetwork.CFNetServiceClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, CFNetwork.CFNetServiceClientContext*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceSetClient.Value, Native.Library, "CFNetServiceSetClient"))(arg_theService, arg_clientCB, arg_clientContext);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceSetClient.Value, Native.Library, "CFNetServiceSetClient"), arg_theService, arg_clientCB, arg_clientContext, "CFNetServiceSetClient");
     private static class Cache_CFNetServiceScheduleWithRunLoop { internal static nint Value; }
     public static void CFNetServiceScheduleWithRunLoop(void* arg_theService, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceScheduleWithRunLoop.Value, Native.Library, "CFNetServiceScheduleWithRunLoop"))(arg_theService, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceScheduleWithRunLoop.Value, Native.Library, "CFNetServiceScheduleWithRunLoop"), arg_theService, arg_runLoop, arg_runLoopMode, "CFNetServiceScheduleWithRunLoop");
     private static class Cache_CFNetServiceUnscheduleFromRunLoop { internal static nint Value; }
     public static void CFNetServiceUnscheduleFromRunLoop(void* arg_theService, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceUnscheduleFromRunLoop.Value, Native.Library, "CFNetServiceUnscheduleFromRunLoop"))(arg_theService, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceUnscheduleFromRunLoop.Value, Native.Library, "CFNetServiceUnscheduleFromRunLoop"), arg_theService, arg_runLoop, arg_runLoopMode, "CFNetServiceUnscheduleFromRunLoop");
     private static class Cache_CFNetServiceMonitorCreate { internal static nint Value; }
     public static void* CFNetServiceMonitorCreate(void* arg_alloc, void* arg_theService, void* arg_clientCB, CFNetwork.CFNetServiceClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, void*, CFNetwork.CFNetServiceClientContext*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceMonitorCreate.Value, Native.Library, "CFNetServiceMonitorCreate"))(arg_alloc, arg_theService, arg_clientCB, arg_clientContext);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceMonitorCreate.Value, Native.Library, "CFNetServiceMonitorCreate"), arg_alloc, arg_theService, arg_clientCB, arg_clientContext, "CFNetServiceMonitorCreate");
     private static class Cache_CFNetServiceMonitorInvalidate { internal static nint Value; }
     public static void CFNetServiceMonitorInvalidate(void* arg_monitor) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceMonitorInvalidate.Value, Native.Library, "CFNetServiceMonitorInvalidate"))(arg_monitor);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceMonitorInvalidate.Value, Native.Library, "CFNetServiceMonitorInvalidate"), arg_monitor, "CFNetServiceMonitorInvalidate");
     private static class Cache_CFNetServiceMonitorStart { internal static nint Value; }
     public static byte CFNetServiceMonitorStart(void* arg_monitor, CFNetwork.CFNetServiceMonitorType arg_recordType, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, CFNetwork.CFNetServiceMonitorType, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceMonitorStart.Value, Native.Library, "CFNetServiceMonitorStart"))(arg_monitor, arg_recordType, arg_error);
+        PommeFrameworksDispatch.call_ptr_int_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceMonitorStart.Value, Native.Library, "CFNetServiceMonitorStart"), arg_monitor, (int)arg_recordType, arg_error, "CFNetServiceMonitorStart");
     private static class Cache_CFNetServiceMonitorStop { internal static nint Value; }
     public static void CFNetServiceMonitorStop(void* arg_monitor, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamError*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceMonitorStop.Value, Native.Library, "CFNetServiceMonitorStop"))(arg_monitor, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceMonitorStop.Value, Native.Library, "CFNetServiceMonitorStop"), arg_monitor, arg_error, "CFNetServiceMonitorStop");
     private static class Cache_CFNetServiceMonitorScheduleWithRunLoop { internal static nint Value; }
     public static void CFNetServiceMonitorScheduleWithRunLoop(void* arg_monitor, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceMonitorScheduleWithRunLoop.Value, Native.Library, "CFNetServiceMonitorScheduleWithRunLoop"))(arg_monitor, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceMonitorScheduleWithRunLoop.Value, Native.Library, "CFNetServiceMonitorScheduleWithRunLoop"), arg_monitor, arg_runLoop, arg_runLoopMode, "CFNetServiceMonitorScheduleWithRunLoop");
     private static class Cache_CFNetServiceMonitorUnscheduleFromRunLoop { internal static nint Value; }
     public static void CFNetServiceMonitorUnscheduleFromRunLoop(void* arg_monitor, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceMonitorUnscheduleFromRunLoop.Value, Native.Library, "CFNetServiceMonitorUnscheduleFromRunLoop"))(arg_monitor, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceMonitorUnscheduleFromRunLoop.Value, Native.Library, "CFNetServiceMonitorUnscheduleFromRunLoop"), arg_monitor, arg_runLoop, arg_runLoopMode, "CFNetServiceMonitorUnscheduleFromRunLoop");
     private static class Cache_CFNetServiceBrowserCreate { internal static nint Value; }
     public static void* CFNetServiceBrowserCreate(void* arg_alloc, void* arg_clientCB, CFNetwork.CFNetServiceClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, CFNetwork.CFNetServiceClientContext*, void*>) ObjCRuntime.Export(ref Cache_CFNetServiceBrowserCreate.Value, Native.Library, "CFNetServiceBrowserCreate"))(arg_alloc, arg_clientCB, arg_clientContext);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetServiceBrowserCreate.Value, Native.Library, "CFNetServiceBrowserCreate"), arg_alloc, arg_clientCB, arg_clientContext, "CFNetServiceBrowserCreate");
     private static class Cache_CFNetServiceBrowserInvalidate { internal static nint Value; }
     public static void CFNetServiceBrowserInvalidate(void* arg_browser) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceBrowserInvalidate.Value, Native.Library, "CFNetServiceBrowserInvalidate"))(arg_browser);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceBrowserInvalidate.Value, Native.Library, "CFNetServiceBrowserInvalidate"), arg_browser, "CFNetServiceBrowserInvalidate");
     private static class Cache_CFNetServiceBrowserSearchForDomains { internal static nint Value; }
     public static byte CFNetServiceBrowserSearchForDomains(void* arg_browser, byte arg_registrationDomains, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, byte, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceBrowserSearchForDomains.Value, Native.Library, "CFNetServiceBrowserSearchForDomains"))(arg_browser, arg_registrationDomains, arg_error);
+        PommeFrameworksDispatch.call_ptr_byte_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceBrowserSearchForDomains.Value, Native.Library, "CFNetServiceBrowserSearchForDomains"), arg_browser, arg_registrationDomains, arg_error, "CFNetServiceBrowserSearchForDomains");
     private static class Cache_CFNetServiceBrowserSearchForServices { internal static nint Value; }
     public static byte CFNetServiceBrowserSearchForServices(void* arg_browser, void* arg_domain, void* arg_serviceType, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceBrowserSearchForServices.Value, Native.Library, "CFNetServiceBrowserSearchForServices"))(arg_browser, arg_domain, arg_serviceType, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceBrowserSearchForServices.Value, Native.Library, "CFNetServiceBrowserSearchForServices"), arg_browser, arg_domain, arg_serviceType, arg_error, "CFNetServiceBrowserSearchForServices");
     private static class Cache_CFNetServiceBrowserStopSearch { internal static nint Value; }
     public static void CFNetServiceBrowserStopSearch(void* arg_browser, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamError*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceBrowserStopSearch.Value, Native.Library, "CFNetServiceBrowserStopSearch"))(arg_browser, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceBrowserStopSearch.Value, Native.Library, "CFNetServiceBrowserStopSearch"), arg_browser, arg_error, "CFNetServiceBrowserStopSearch");
     private static class Cache_CFNetServiceBrowserScheduleWithRunLoop { internal static nint Value; }
     public static void CFNetServiceBrowserScheduleWithRunLoop(void* arg_browser, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceBrowserScheduleWithRunLoop.Value, Native.Library, "CFNetServiceBrowserScheduleWithRunLoop"))(arg_browser, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceBrowserScheduleWithRunLoop.Value, Native.Library, "CFNetServiceBrowserScheduleWithRunLoop"), arg_browser, arg_runLoop, arg_runLoopMode, "CFNetServiceBrowserScheduleWithRunLoop");
     private static class Cache_CFNetServiceBrowserUnscheduleFromRunLoop { internal static nint Value; }
     public static void CFNetServiceBrowserUnscheduleFromRunLoop(void* arg_browser, void* arg_runLoop, void* arg_runLoopMode) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNetServiceBrowserUnscheduleFromRunLoop.Value, Native.Library, "CFNetServiceBrowserUnscheduleFromRunLoop"))(arg_browser, arg_runLoop, arg_runLoopMode);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetServiceBrowserUnscheduleFromRunLoop.Value, Native.Library, "CFNetServiceBrowserUnscheduleFromRunLoop"), arg_browser, arg_runLoop, arg_runLoopMode, "CFNetServiceBrowserUnscheduleFromRunLoop");
     private static class Cache_CFNetServiceRegister { internal static nint Value; }
     public static byte CFNetServiceRegister(void* arg_theService, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceRegister.Value, Native.Library, "CFNetServiceRegister"))(arg_theService, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceRegister.Value, Native.Library, "CFNetServiceRegister"), arg_theService, arg_error, "CFNetServiceRegister");
     private static class Cache_CFNetServiceResolve { internal static nint Value; }
     public static byte CFNetServiceResolve(void* arg_theService, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFNetServiceResolve.Value, Native.Library, "CFNetServiceResolve"))(arg_theService, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFNetServiceResolve.Value, Native.Library, "CFNetServiceResolve"), arg_theService, arg_error, "CFNetServiceResolve");
     private static class Cache_CFStreamCreatePairWithSocketToCFHost { internal static nint Value; }
     public static void CFStreamCreatePairWithSocketToCFHost(void* arg_alloc, void* arg_host, int arg_port, void** arg_readStream, void** arg_writeStream) =>
-        ((delegate* unmanaged<void*, void*, int, void**, void**, void>) ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithSocketToCFHost.Value, Native.Library, "CFStreamCreatePairWithSocketToCFHost"))(arg_alloc, arg_host, arg_port, arg_readStream, arg_writeStream);
+        PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithSocketToCFHost.Value, Native.Library, "CFStreamCreatePairWithSocketToCFHost"), arg_alloc, arg_host, arg_port, arg_readStream, arg_writeStream, "CFStreamCreatePairWithSocketToCFHost");
     private static class Cache_CFStreamCreatePairWithSocketToNetService { internal static nint Value; }
     public static void CFStreamCreatePairWithSocketToNetService(void* arg_alloc, void* arg_service, void** arg_readStream, void** arg_writeStream) =>
-        ((delegate* unmanaged<void*, void*, void**, void**, void>) ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithSocketToNetService.Value, Native.Library, "CFStreamCreatePairWithSocketToNetService"))(arg_alloc, arg_service, arg_readStream, arg_writeStream);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFStreamCreatePairWithSocketToNetService.Value, Native.Library, "CFStreamCreatePairWithSocketToNetService"), arg_alloc, arg_service, arg_readStream, arg_writeStream, "CFStreamCreatePairWithSocketToNetService");
     private static class Cache_CFReadStreamCreateWithFTPURL { internal static nint Value; }
     public static void* CFReadStreamCreateWithFTPURL(void* arg_alloc, void* arg_ftpURL) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFReadStreamCreateWithFTPURL.Value, Native.Library, "CFReadStreamCreateWithFTPURL"))(arg_alloc, arg_ftpURL);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFReadStreamCreateWithFTPURL.Value, Native.Library, "CFReadStreamCreateWithFTPURL"), arg_alloc, arg_ftpURL, "CFReadStreamCreateWithFTPURL");
     private static class Cache_CFFTPCreateParsedResourceListing { internal static nint Value; }
     public static long CFFTPCreateParsedResourceListing(void* arg_alloc, byte* arg_buffer, long arg_bufferLength, void** arg_parsed) =>
-        ((delegate* unmanaged<void*, byte*, long, void**, long>) ObjCRuntime.Export(ref Cache_CFFTPCreateParsedResourceListing.Value, Native.Library, "CFFTPCreateParsedResourceListing"))(arg_alloc, arg_buffer, arg_bufferLength, arg_parsed);
+        PommeFrameworksDispatch.call_ptr_ptr_long_ptr_long(ObjCRuntime.Export(ref Cache_CFFTPCreateParsedResourceListing.Value, Native.Library, "CFFTPCreateParsedResourceListing"), arg_alloc, arg_buffer, arg_bufferLength, arg_parsed, "CFFTPCreateParsedResourceListing");
     private static class Cache_CFWriteStreamCreateWithFTPURL { internal static nint Value; }
     public static void* CFWriteStreamCreateWithFTPURL(void* arg_alloc, void* arg_ftpURL) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFWriteStreamCreateWithFTPURL.Value, Native.Library, "CFWriteStreamCreateWithFTPURL"))(arg_alloc, arg_ftpURL);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFWriteStreamCreateWithFTPURL.Value, Native.Library, "CFWriteStreamCreateWithFTPURL"), arg_alloc, arg_ftpURL, "CFWriteStreamCreateWithFTPURL");
     private static class Cache_CFHTTPMessageGetTypeID { internal static nint Value; }
     public static ulong CFHTTPMessageGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFHTTPMessageGetTypeID.Value, Native.Library, "CFHTTPMessageGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFHTTPMessageGetTypeID.Value, Native.Library, "CFHTTPMessageGetTypeID"), "CFHTTPMessageGetTypeID");
     private static class Cache_CFHTTPMessageCreateRequest { internal static nint Value; }
     public static void* CFHTTPMessageCreateRequest(void* arg_alloc, void* arg_requestMethod, void* arg_url, void* arg_httpVersion) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCreateRequest.Value, Native.Library, "CFHTTPMessageCreateRequest"))(arg_alloc, arg_requestMethod, arg_url, arg_httpVersion);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCreateRequest.Value, Native.Library, "CFHTTPMessageCreateRequest"), arg_alloc, arg_requestMethod, arg_url, arg_httpVersion, "CFHTTPMessageCreateRequest");
     private static class Cache_CFHTTPMessageCreateResponse { internal static nint Value; }
     public static void* CFHTTPMessageCreateResponse(void* arg_alloc, long arg_statusCode, void* arg_statusDescription, void* arg_httpVersion) =>
-        ((delegate* unmanaged<void*, long, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCreateResponse.Value, Native.Library, "CFHTTPMessageCreateResponse"))(arg_alloc, arg_statusCode, arg_statusDescription, arg_httpVersion);
+        PommeFrameworksDispatch.call_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCreateResponse.Value, Native.Library, "CFHTTPMessageCreateResponse"), arg_alloc, arg_statusCode, arg_statusDescription, arg_httpVersion, "CFHTTPMessageCreateResponse");
     private static class Cache_CFHTTPMessageCreateEmpty { internal static nint Value; }
     public static void* CFHTTPMessageCreateEmpty(void* arg_alloc, byte arg_isRequest) =>
-        ((delegate* unmanaged<void*, byte, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCreateEmpty.Value, Native.Library, "CFHTTPMessageCreateEmpty"))(arg_alloc, arg_isRequest);
+        PommeFrameworksDispatch.call_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCreateEmpty.Value, Native.Library, "CFHTTPMessageCreateEmpty"), arg_alloc, arg_isRequest, "CFHTTPMessageCreateEmpty");
     private static class Cache_CFHTTPMessageCreateCopy { internal static nint Value; }
     public static void* CFHTTPMessageCreateCopy(void* arg_alloc, void* arg_message) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCreateCopy.Value, Native.Library, "CFHTTPMessageCreateCopy"))(arg_alloc, arg_message);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCreateCopy.Value, Native.Library, "CFHTTPMessageCreateCopy"), arg_alloc, arg_message, "CFHTTPMessageCreateCopy");
     private static class Cache_CFHTTPMessageIsRequest { internal static nint Value; }
     public static byte CFHTTPMessageIsRequest(void* arg_message) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPMessageIsRequest.Value, Native.Library, "CFHTTPMessageIsRequest"))(arg_message);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPMessageIsRequest.Value, Native.Library, "CFHTTPMessageIsRequest"), arg_message, "CFHTTPMessageIsRequest");
     private static class Cache_CFHTTPMessageCopyVersion { internal static nint Value; }
     public static void* CFHTTPMessageCopyVersion(void* arg_message) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyVersion.Value, Native.Library, "CFHTTPMessageCopyVersion"))(arg_message);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyVersion.Value, Native.Library, "CFHTTPMessageCopyVersion"), arg_message, "CFHTTPMessageCopyVersion");
     private static class Cache_CFHTTPMessageCopyBody { internal static nint Value; }
     public static void* CFHTTPMessageCopyBody(void* arg_message) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyBody.Value, Native.Library, "CFHTTPMessageCopyBody"))(arg_message);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyBody.Value, Native.Library, "CFHTTPMessageCopyBody"), arg_message, "CFHTTPMessageCopyBody");
     private static class Cache_CFHTTPMessageSetBody { internal static nint Value; }
     public static void CFHTTPMessageSetBody(void* arg_message, void* arg_bodyData) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFHTTPMessageSetBody.Value, Native.Library, "CFHTTPMessageSetBody"))(arg_message, arg_bodyData);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFHTTPMessageSetBody.Value, Native.Library, "CFHTTPMessageSetBody"), arg_message, arg_bodyData, "CFHTTPMessageSetBody");
     private static class Cache_CFHTTPMessageCopyHeaderFieldValue { internal static nint Value; }
     public static void* CFHTTPMessageCopyHeaderFieldValue(void* arg_message, void* arg_headerField) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyHeaderFieldValue.Value, Native.Library, "CFHTTPMessageCopyHeaderFieldValue"))(arg_message, arg_headerField);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyHeaderFieldValue.Value, Native.Library, "CFHTTPMessageCopyHeaderFieldValue"), arg_message, arg_headerField, "CFHTTPMessageCopyHeaderFieldValue");
     private static class Cache_CFHTTPMessageCopyAllHeaderFields { internal static nint Value; }
     public static void* CFHTTPMessageCopyAllHeaderFields(void* arg_message) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyAllHeaderFields.Value, Native.Library, "CFHTTPMessageCopyAllHeaderFields"))(arg_message);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyAllHeaderFields.Value, Native.Library, "CFHTTPMessageCopyAllHeaderFields"), arg_message, "CFHTTPMessageCopyAllHeaderFields");
     private static class Cache_CFHTTPMessageSetHeaderFieldValue { internal static nint Value; }
     public static void CFHTTPMessageSetHeaderFieldValue(void* arg_message, void* arg_headerField, void* arg_value) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_CFHTTPMessageSetHeaderFieldValue.Value, Native.Library, "CFHTTPMessageSetHeaderFieldValue"))(arg_message, arg_headerField, arg_value);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFHTTPMessageSetHeaderFieldValue.Value, Native.Library, "CFHTTPMessageSetHeaderFieldValue"), arg_message, arg_headerField, arg_value, "CFHTTPMessageSetHeaderFieldValue");
     private static class Cache_CFHTTPMessageAppendBytes { internal static nint Value; }
     public static byte CFHTTPMessageAppendBytes(void* arg_message, byte* arg_newBytes, long arg_numBytes) =>
-        ((delegate* unmanaged<void*, byte*, long, byte>) ObjCRuntime.Export(ref Cache_CFHTTPMessageAppendBytes.Value, Native.Library, "CFHTTPMessageAppendBytes"))(arg_message, arg_newBytes, arg_numBytes);
+        PommeFrameworksDispatch.call_ptr_ptr_long_byte(ObjCRuntime.Export(ref Cache_CFHTTPMessageAppendBytes.Value, Native.Library, "CFHTTPMessageAppendBytes"), arg_message, arg_newBytes, arg_numBytes, "CFHTTPMessageAppendBytes");
     private static class Cache_CFHTTPMessageIsHeaderComplete { internal static nint Value; }
     public static byte CFHTTPMessageIsHeaderComplete(void* arg_message) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPMessageIsHeaderComplete.Value, Native.Library, "CFHTTPMessageIsHeaderComplete"))(arg_message);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPMessageIsHeaderComplete.Value, Native.Library, "CFHTTPMessageIsHeaderComplete"), arg_message, "CFHTTPMessageIsHeaderComplete");
     private static class Cache_CFHTTPMessageCopySerializedMessage { internal static nint Value; }
     public static void* CFHTTPMessageCopySerializedMessage(void* arg_message) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCopySerializedMessage.Value, Native.Library, "CFHTTPMessageCopySerializedMessage"))(arg_message);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCopySerializedMessage.Value, Native.Library, "CFHTTPMessageCopySerializedMessage"), arg_message, "CFHTTPMessageCopySerializedMessage");
     private static class Cache_CFHTTPMessageCopyRequestURL { internal static nint Value; }
     public static void* CFHTTPMessageCopyRequestURL(void* arg_request) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyRequestURL.Value, Native.Library, "CFHTTPMessageCopyRequestURL"))(arg_request);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyRequestURL.Value, Native.Library, "CFHTTPMessageCopyRequestURL"), arg_request, "CFHTTPMessageCopyRequestURL");
     private static class Cache_CFHTTPMessageCopyRequestMethod { internal static nint Value; }
     public static void* CFHTTPMessageCopyRequestMethod(void* arg_request) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyRequestMethod.Value, Native.Library, "CFHTTPMessageCopyRequestMethod"))(arg_request);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyRequestMethod.Value, Native.Library, "CFHTTPMessageCopyRequestMethod"), arg_request, "CFHTTPMessageCopyRequestMethod");
     private static class Cache_CFHTTPMessageAddAuthentication { internal static nint Value; }
     public static byte CFHTTPMessageAddAuthentication(void* arg_request, void* arg_authenticationFailureResponse, void* arg_username, void* arg_password, void* arg_authenticationScheme, byte arg_forProxy) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, byte, byte>) ObjCRuntime.Export(ref Cache_CFHTTPMessageAddAuthentication.Value, Native.Library, "CFHTTPMessageAddAuthentication"))(arg_request, arg_authenticationFailureResponse, arg_username, arg_password, arg_authenticationScheme, arg_forProxy);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_byte_byte(ObjCRuntime.Export(ref Cache_CFHTTPMessageAddAuthentication.Value, Native.Library, "CFHTTPMessageAddAuthentication"), arg_request, arg_authenticationFailureResponse, arg_username, arg_password, arg_authenticationScheme, arg_forProxy, "CFHTTPMessageAddAuthentication");
     private static class Cache_CFHTTPMessageGetResponseStatusCode { internal static nint Value; }
     public static long CFHTTPMessageGetResponseStatusCode(void* arg_response) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFHTTPMessageGetResponseStatusCode.Value, Native.Library, "CFHTTPMessageGetResponseStatusCode"))(arg_response);
+        PommeFrameworksDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFHTTPMessageGetResponseStatusCode.Value, Native.Library, "CFHTTPMessageGetResponseStatusCode"), arg_response, "CFHTTPMessageGetResponseStatusCode");
     private static class Cache_CFHTTPMessageCopyResponseStatusLine { internal static nint Value; }
     public static void* CFHTTPMessageCopyResponseStatusLine(void* arg_response) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyResponseStatusLine.Value, Native.Library, "CFHTTPMessageCopyResponseStatusLine"))(arg_response);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPMessageCopyResponseStatusLine.Value, Native.Library, "CFHTTPMessageCopyResponseStatusLine"), arg_response, "CFHTTPMessageCopyResponseStatusLine");
     private static class Cache_CFReadStreamCreateForHTTPRequest { internal static nint Value; }
     public static void* CFReadStreamCreateForHTTPRequest(void* arg_alloc, void* arg_request) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFReadStreamCreateForHTTPRequest.Value, Native.Library, "CFReadStreamCreateForHTTPRequest"))(arg_alloc, arg_request);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFReadStreamCreateForHTTPRequest.Value, Native.Library, "CFReadStreamCreateForHTTPRequest"), arg_alloc, arg_request, "CFReadStreamCreateForHTTPRequest");
     private static class Cache_CFReadStreamCreateForStreamedHTTPRequest { internal static nint Value; }
     public static void* CFReadStreamCreateForStreamedHTTPRequest(void* arg_alloc, void* arg_requestHeaders, void* arg_requestBody) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFReadStreamCreateForStreamedHTTPRequest.Value, Native.Library, "CFReadStreamCreateForStreamedHTTPRequest"))(arg_alloc, arg_requestHeaders, arg_requestBody);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFReadStreamCreateForStreamedHTTPRequest.Value, Native.Library, "CFReadStreamCreateForStreamedHTTPRequest"), arg_alloc, arg_requestHeaders, arg_requestBody, "CFReadStreamCreateForStreamedHTTPRequest");
     private static class Cache_CFHTTPAuthenticationGetTypeID { internal static nint Value; }
     public static ulong CFHTTPAuthenticationGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationGetTypeID.Value, Native.Library, "CFHTTPAuthenticationGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationGetTypeID.Value, Native.Library, "CFHTTPAuthenticationGetTypeID"), "CFHTTPAuthenticationGetTypeID");
     private static class Cache_CFHTTPAuthenticationCreateFromResponse { internal static nint Value; }
     public static void* CFHTTPAuthenticationCreateFromResponse(void* arg_alloc, void* arg_response) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationCreateFromResponse.Value, Native.Library, "CFHTTPAuthenticationCreateFromResponse"))(arg_alloc, arg_response);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationCreateFromResponse.Value, Native.Library, "CFHTTPAuthenticationCreateFromResponse"), arg_alloc, arg_response, "CFHTTPAuthenticationCreateFromResponse");
     private static class Cache_CFHTTPAuthenticationIsValid { internal static nint Value; }
     public static byte CFHTTPAuthenticationIsValid(void* arg_auth, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationIsValid.Value, Native.Library, "CFHTTPAuthenticationIsValid"))(arg_auth, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationIsValid.Value, Native.Library, "CFHTTPAuthenticationIsValid"), arg_auth, arg_error, "CFHTTPAuthenticationIsValid");
     private static class Cache_CFHTTPAuthenticationAppliesToRequest { internal static nint Value; }
     public static byte CFHTTPAuthenticationAppliesToRequest(void* arg_auth, void* arg_request) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationAppliesToRequest.Value, Native.Library, "CFHTTPAuthenticationAppliesToRequest"))(arg_auth, arg_request);
+        PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationAppliesToRequest.Value, Native.Library, "CFHTTPAuthenticationAppliesToRequest"), arg_auth, arg_request, "CFHTTPAuthenticationAppliesToRequest");
     private static class Cache_CFHTTPAuthenticationRequiresOrderedRequests { internal static nint Value; }
     public static byte CFHTTPAuthenticationRequiresOrderedRequests(void* arg_auth) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationRequiresOrderedRequests.Value, Native.Library, "CFHTTPAuthenticationRequiresOrderedRequests"))(arg_auth);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationRequiresOrderedRequests.Value, Native.Library, "CFHTTPAuthenticationRequiresOrderedRequests"), arg_auth, "CFHTTPAuthenticationRequiresOrderedRequests");
     private static class Cache_CFHTTPMessageApplyCredentials { internal static nint Value; }
     public static byte CFHTTPMessageApplyCredentials(void* arg_request, void* arg_auth, void* arg_username, void* arg_password, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPMessageApplyCredentials.Value, Native.Library, "CFHTTPMessageApplyCredentials"))(arg_request, arg_auth, arg_username, arg_password, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPMessageApplyCredentials.Value, Native.Library, "CFHTTPMessageApplyCredentials"), arg_request, arg_auth, arg_username, arg_password, arg_error, "CFHTTPMessageApplyCredentials");
     private static class Cache_CFHTTPMessageApplyCredentialDictionary { internal static nint Value; }
     public static byte CFHTTPMessageApplyCredentialDictionary(void* arg_request, void* arg_auth, void* arg_dict, CoreFoundation.CFStreamError* arg_error) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFStreamError*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPMessageApplyCredentialDictionary.Value, Native.Library, "CFHTTPMessageApplyCredentialDictionary"))(arg_request, arg_auth, arg_dict, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPMessageApplyCredentialDictionary.Value, Native.Library, "CFHTTPMessageApplyCredentialDictionary"), arg_request, arg_auth, arg_dict, arg_error, "CFHTTPMessageApplyCredentialDictionary");
     private static class Cache_CFHTTPAuthenticationCopyRealm { internal static nint Value; }
     public static void* CFHTTPAuthenticationCopyRealm(void* arg_auth) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationCopyRealm.Value, Native.Library, "CFHTTPAuthenticationCopyRealm"))(arg_auth);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationCopyRealm.Value, Native.Library, "CFHTTPAuthenticationCopyRealm"), arg_auth, "CFHTTPAuthenticationCopyRealm");
     private static class Cache_CFHTTPAuthenticationCopyDomains { internal static nint Value; }
     public static void* CFHTTPAuthenticationCopyDomains(void* arg_auth) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationCopyDomains.Value, Native.Library, "CFHTTPAuthenticationCopyDomains"))(arg_auth);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationCopyDomains.Value, Native.Library, "CFHTTPAuthenticationCopyDomains"), arg_auth, "CFHTTPAuthenticationCopyDomains");
     private static class Cache_CFHTTPAuthenticationCopyMethod { internal static nint Value; }
     public static void* CFHTTPAuthenticationCopyMethod(void* arg_auth) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationCopyMethod.Value, Native.Library, "CFHTTPAuthenticationCopyMethod"))(arg_auth);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationCopyMethod.Value, Native.Library, "CFHTTPAuthenticationCopyMethod"), arg_auth, "CFHTTPAuthenticationCopyMethod");
     private static class Cache_CFHTTPAuthenticationRequiresUserNameAndPassword { internal static nint Value; }
     public static byte CFHTTPAuthenticationRequiresUserNameAndPassword(void* arg_auth) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationRequiresUserNameAndPassword.Value, Native.Library, "CFHTTPAuthenticationRequiresUserNameAndPassword"))(arg_auth);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationRequiresUserNameAndPassword.Value, Native.Library, "CFHTTPAuthenticationRequiresUserNameAndPassword"), arg_auth, "CFHTTPAuthenticationRequiresUserNameAndPassword");
     private static class Cache_CFHTTPAuthenticationRequiresAccountDomain { internal static nint Value; }
     public static byte CFHTTPAuthenticationRequiresAccountDomain(void* arg_auth) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationRequiresAccountDomain.Value, Native.Library, "CFHTTPAuthenticationRequiresAccountDomain"))(arg_auth);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CFHTTPAuthenticationRequiresAccountDomain.Value, Native.Library, "CFHTTPAuthenticationRequiresAccountDomain"), arg_auth, "CFHTTPAuthenticationRequiresAccountDomain");
     private static class Cache_CFNetDiagnosticCreateWithStreams { internal static nint Value; }
     public static void* CFNetDiagnosticCreateWithStreams(void* arg_alloc, void* arg_readStream, void* arg_writeStream) =>
-        ((delegate* unmanaged<void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFNetDiagnosticCreateWithStreams.Value, Native.Library, "CFNetDiagnosticCreateWithStreams"))(arg_alloc, arg_readStream, arg_writeStream);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetDiagnosticCreateWithStreams.Value, Native.Library, "CFNetDiagnosticCreateWithStreams"), arg_alloc, arg_readStream, arg_writeStream, "CFNetDiagnosticCreateWithStreams");
     private static class Cache_CFNetDiagnosticCreateWithURL { internal static nint Value; }
     public static void* CFNetDiagnosticCreateWithURL(void* arg_alloc, void* arg_url) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFNetDiagnosticCreateWithURL.Value, Native.Library, "CFNetDiagnosticCreateWithURL"))(arg_alloc, arg_url);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetDiagnosticCreateWithURL.Value, Native.Library, "CFNetDiagnosticCreateWithURL"), arg_alloc, arg_url, "CFNetDiagnosticCreateWithURL");
     private static class Cache_CFNetDiagnosticSetName { internal static nint Value; }
     public static void CFNetDiagnosticSetName(void* arg_details, void* arg_name) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_CFNetDiagnosticSetName.Value, Native.Library, "CFNetDiagnosticSetName"))(arg_details, arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CFNetDiagnosticSetName.Value, Native.Library, "CFNetDiagnosticSetName"), arg_details, arg_name, "CFNetDiagnosticSetName");
     private static class Cache_CFNetDiagnosticDiagnoseProblemInteractively { internal static nint Value; }
     public static long CFNetDiagnosticDiagnoseProblemInteractively(void* arg_details) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CFNetDiagnosticDiagnoseProblemInteractively.Value, Native.Library, "CFNetDiagnosticDiagnoseProblemInteractively"))(arg_details);
+        PommeFrameworksDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CFNetDiagnosticDiagnoseProblemInteractively.Value, Native.Library, "CFNetDiagnosticDiagnoseProblemInteractively"), arg_details, "CFNetDiagnosticDiagnoseProblemInteractively");
     private static class Cache_CFNetDiagnosticCopyNetworkStatusPassively { internal static nint Value; }
     public static long CFNetDiagnosticCopyNetworkStatusPassively(void* arg_details, void** arg_description) =>
-        ((delegate* unmanaged<void*, void**, long>) ObjCRuntime.Export(ref Cache_CFNetDiagnosticCopyNetworkStatusPassively.Value, Native.Library, "CFNetDiagnosticCopyNetworkStatusPassively"))(arg_details, arg_description);
+        PommeFrameworksDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CFNetDiagnosticCopyNetworkStatusPassively.Value, Native.Library, "CFNetDiagnosticCopyNetworkStatusPassively"), arg_details, arg_description, "CFNetDiagnosticCopyNetworkStatusPassively");
     private static class Cache_CFNetworkCopySystemProxySettings { internal static nint Value; }
     public static void* CFNetworkCopySystemProxySettings() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFNetworkCopySystemProxySettings.Value, Native.Library, "CFNetworkCopySystemProxySettings"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CFNetworkCopySystemProxySettings.Value, Native.Library, "CFNetworkCopySystemProxySettings"), "CFNetworkCopySystemProxySettings");
     private static class Cache_CFNetworkCopyProxiesForURL { internal static nint Value; }
     public static void* CFNetworkCopyProxiesForURL(void* arg_url, void* arg_proxySettings) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFNetworkCopyProxiesForURL.Value, Native.Library, "CFNetworkCopyProxiesForURL"))(arg_url, arg_proxySettings);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetworkCopyProxiesForURL.Value, Native.Library, "CFNetworkCopyProxiesForURL"), arg_url, arg_proxySettings, "CFNetworkCopyProxiesForURL");
     private static class Cache_CFNetworkCopyProxiesForAutoConfigurationScript { internal static nint Value; }
     public static void* CFNetworkCopyProxiesForAutoConfigurationScript(void* arg_proxyAutoConfigurationScript, void* arg_targetURL, void** arg_error) =>
-        ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CFNetworkCopyProxiesForAutoConfigurationScript.Value, Native.Library, "CFNetworkCopyProxiesForAutoConfigurationScript"))(arg_proxyAutoConfigurationScript, arg_targetURL, arg_error);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetworkCopyProxiesForAutoConfigurationScript.Value, Native.Library, "CFNetworkCopyProxiesForAutoConfigurationScript"), arg_proxyAutoConfigurationScript, arg_targetURL, arg_error, "CFNetworkCopyProxiesForAutoConfigurationScript");
     private static class Cache_CFNetworkExecuteProxyAutoConfigurationScript { internal static nint Value; }
     public static void* CFNetworkExecuteProxyAutoConfigurationScript(void* arg_proxyAutoConfigurationScript, void* arg_targetURL, void* arg_cb, CoreFoundation.CFStreamClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFStreamClientContext*, void*>) ObjCRuntime.Export(ref Cache_CFNetworkExecuteProxyAutoConfigurationScript.Value, Native.Library, "CFNetworkExecuteProxyAutoConfigurationScript"))(arg_proxyAutoConfigurationScript, arg_targetURL, arg_cb, arg_clientContext);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetworkExecuteProxyAutoConfigurationScript.Value, Native.Library, "CFNetworkExecuteProxyAutoConfigurationScript"), arg_proxyAutoConfigurationScript, arg_targetURL, arg_cb, arg_clientContext, "CFNetworkExecuteProxyAutoConfigurationScript");
     private static class Cache_CFNetworkExecuteProxyAutoConfigurationURL { internal static nint Value; }
     public static void* CFNetworkExecuteProxyAutoConfigurationURL(void* arg_proxyAutoConfigURL, void* arg_targetURL, void* arg_cb, CoreFoundation.CFStreamClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreFoundation.CFStreamClientContext*, void*>) ObjCRuntime.Export(ref Cache_CFNetworkExecuteProxyAutoConfigurationURL.Value, Native.Library, "CFNetworkExecuteProxyAutoConfigurationURL"))(arg_proxyAutoConfigURL, arg_targetURL, arg_cb, arg_clientContext);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetworkExecuteProxyAutoConfigurationURL.Value, Native.Library, "CFNetworkExecuteProxyAutoConfigurationURL"), arg_proxyAutoConfigURL, arg_targetURL, arg_cb, arg_clientContext, "CFNetworkExecuteProxyAutoConfigurationURL");
     private static class Cache_kCFErrorDomainCFNetwork { internal static nint Value; }
     public static void* kCFErrorDomainCFNetwork => *(void**)ObjCRuntime.Export(ref Cache_kCFErrorDomainCFNetwork.Value, Native.Library, "kCFErrorDomainCFNetwork");
     private static class Cache_kCFErrorDomainWinSock { internal static nint Value; }

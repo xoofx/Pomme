@@ -15,43 +15,43 @@ public static unsafe partial class iTunesLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SortTitle { internal static nint Value; }
         public Foundation.NSString SortTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SortTitle.Value, Native.Library, "sortTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SortTitle.Value, Native.Library, "sortTitle"u8)));
         private static class Cache_IsCompilation { internal static nint Value; }
         public bool IsCompilation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompilation.Value, Native.Library, "isCompilation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCompilation.Value, Native.Library, "isCompilation"u8));
         private static class Cache_Artist { internal static nint Value; }
         public iTunesLibrary.ITLibArtist Artist() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibArtist>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Artist.Value, Native.Library, "artist"u8));
+            new iTunesLibrary.ITLibArtist(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Artist.Value, Native.Library, "artist"u8)));
         private static class Cache_DiscCount { internal static nint Value; }
         public nuint DiscCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscCount.Value, Native.Library, "discCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_DiscCount.Value, Native.Library, "discCount"u8));
         private static class Cache_DiscNumber { internal static nint Value; }
         public nuint DiscNumber() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscNumber.Value, Native.Library, "discNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_DiscNumber.Value, Native.Library, "discNumber"u8));
         private static class Cache_Rating { internal static nint Value; }
         public nint Rating() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rating.Value, Native.Library, "rating"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Rating.Value, Native.Library, "rating"u8));
         private static class Cache_IsRatingComputed { internal static nint Value; }
         public bool IsRatingComputed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRatingComputed.Value, Native.Library, "isRatingComputed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRatingComputed.Value, Native.Library, "isRatingComputed"u8));
         private static class Cache_IsGapless { internal static nint Value; }
         public bool IsGapless() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGapless.Value, Native.Library, "isGapless"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsGapless.Value, Native.Library, "isGapless"u8));
         private static class Cache_TrackCount { internal static nint Value; }
         public nuint TrackCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrackCount.Value, Native.Library, "trackCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TrackCount.Value, Native.Library, "trackCount"u8));
         private static class Cache_AlbumArtist { internal static nint Value; }
         public Foundation.NSString AlbumArtist() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlbumArtist.Value, Native.Library, "albumArtist"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AlbumArtist.Value, Native.Library, "albumArtist"u8)));
         private static class Cache_SortAlbumArtist { internal static nint Value; }
         public Foundation.NSString SortAlbumArtist() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SortAlbumArtist.Value, Native.Library, "sortAlbumArtist"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SortAlbumArtist.Value, Native.Library, "sortAlbumArtist"u8)));
         private static class Cache_PersistentID { internal static nint Value; }
         public Foundation.NSNumber PersistentID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentID.Value, Native.Library, "persistentID"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PersistentID.Value, Native.Library, "persistentID"u8)));
     }
     public readonly partial struct ITLibArtist(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -62,13 +62,13 @@ public static unsafe partial class iTunesLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SortName { internal static nint Value; }
         public Foundation.NSString SortName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SortName.Value, Native.Library, "sortName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SortName.Value, Native.Library, "sortName"u8)));
         private static class Cache_PersistentID { internal static nint Value; }
         public Foundation.NSNumber PersistentID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentID.Value, Native.Library, "persistentID"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PersistentID.Value, Native.Library, "persistentID"u8)));
     }
     public readonly partial struct ITLibArtwork(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -79,13 +79,13 @@ public static unsafe partial class iTunesLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Image { internal static nint Value; }
         public AppKit.NSImage Image() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8)));
         private static class Cache_ImageData { internal static nint Value; }
         public Foundation.NSData ImageData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageData.Value, Native.Library, "imageData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageData.Value, Native.Library, "imageData"u8)));
         private static class Cache_ImageDataFormat { internal static nint Value; }
         public iTunesLibrary.ITLibArtworkFormat ImageDataFormat() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibArtworkFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageDataFormat.Value, Native.Library, "imageDataFormat"u8));
+            (iTunesLibrary.ITLibArtworkFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ImageDataFormat.Value, Native.Library, "imageDataFormat"u8));
     }
     public readonly partial struct ITLibMediaEntity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -96,16 +96,16 @@ public static unsafe partial class iTunesLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ValueForProperty { internal static nint Value; }
         public ObjCRuntime.ObjCObject ValueForProperty(Foundation.NSString arg_property) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForProperty.Value, Native.Library, "valueForProperty:"u8), arg_property);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForProperty.Value, Native.Library, "valueForProperty:"u8), arg_property.Handle));
         private static class Cache_EnumerateValuesForPropertiesUsingBlock { internal static nint Value; }
         public void EnumerateValuesForPropertiesUsingBlock(Foundation.NSSet arg_properties, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateValuesForPropertiesUsingBlock.Value, Native.Library, "enumerateValuesForProperties:usingBlock:"u8), arg_properties, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateValuesForPropertiesUsingBlock.Value, Native.Library, "enumerateValuesForProperties:usingBlock:"u8), arg_properties.Handle, arg_block);
         private static class Cache_EnumerateValuesExceptForPropertiesUsingBlock { internal static nint Value; }
         public void EnumerateValuesExceptForPropertiesUsingBlock(Foundation.NSSet arg_properties, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateValuesExceptForPropertiesUsingBlock.Value, Native.Library, "enumerateValuesExceptForProperties:usingBlock:"u8), arg_properties, arg_block);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateValuesExceptForPropertiesUsingBlock.Value, Native.Library, "enumerateValuesExceptForProperties:usingBlock:"u8), arg_properties.Handle, arg_block);
         private static class Cache_PersistentID { internal static nint Value; }
         public Foundation.NSNumber PersistentID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentID.Value, Native.Library, "persistentID"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PersistentID.Value, Native.Library, "persistentID"u8)));
     }
     public readonly partial struct ITLibMediaItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -116,151 +116,151 @@ public static unsafe partial class iTunesLibrary
         public iTunesLibrary.ITLibMediaEntity AsITLibMediaEntity => new(Handle);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_SortTitle { internal static nint Value; }
         public Foundation.NSString SortTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SortTitle.Value, Native.Library, "sortTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SortTitle.Value, Native.Library, "sortTitle"u8)));
         private static class Cache_Artist { internal static nint Value; }
         public iTunesLibrary.ITLibArtist Artist() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibArtist>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Artist.Value, Native.Library, "artist"u8));
+            new iTunesLibrary.ITLibArtist(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Artist.Value, Native.Library, "artist"u8)));
         private static class Cache_Composer { internal static nint Value; }
         public Foundation.NSString Composer() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Composer.Value, Native.Library, "composer"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Composer.Value, Native.Library, "composer"u8)));
         private static class Cache_SortComposer { internal static nint Value; }
         public Foundation.NSString SortComposer() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SortComposer.Value, Native.Library, "sortComposer"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SortComposer.Value, Native.Library, "sortComposer"u8)));
         private static class Cache_Rating { internal static nint Value; }
         public nint Rating() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rating.Value, Native.Library, "rating"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Rating.Value, Native.Library, "rating"u8));
         private static class Cache_IsRatingComputed { internal static nint Value; }
         public bool IsRatingComputed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRatingComputed.Value, Native.Library, "isRatingComputed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRatingComputed.Value, Native.Library, "isRatingComputed"u8));
         private static class Cache_StartTime { internal static nint Value; }
         public nuint StartTime() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartTime.Value, Native.Library, "startTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_StartTime.Value, Native.Library, "startTime"u8));
         private static class Cache_StopTime { internal static nint Value; }
         public nuint StopTime() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopTime.Value, Native.Library, "stopTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_StopTime.Value, Native.Library, "stopTime"u8));
         private static class Cache_Album { internal static nint Value; }
         public iTunesLibrary.ITLibAlbum Album() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibAlbum>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Album.Value, Native.Library, "album"u8));
+            new iTunesLibrary.ITLibAlbum(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Album.Value, Native.Library, "album"u8)));
         private static class Cache_Genre { internal static nint Value; }
         public Foundation.NSString Genre() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Genre.Value, Native.Library, "genre"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Genre.Value, Native.Library, "genre"u8)));
         private static class Cache_Kind { internal static nint Value; }
         public Foundation.NSString Kind() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Kind.Value, Native.Library, "kind"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Kind.Value, Native.Library, "kind"u8)));
         private static class Cache_MediaKind { internal static nint Value; }
         public iTunesLibrary.ITLibMediaItemMediaKind MediaKind() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibMediaItemMediaKind>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaKind.Value, Native.Library, "mediaKind"u8));
+            (iTunesLibrary.ITLibMediaItemMediaKind)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MediaKind.Value, Native.Library, "mediaKind"u8));
         private static class Cache_FileSize { internal static nint Value; }
         public ulong FileSize() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileSize.Value, Native.Library, "fileSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_FileSize.Value, Native.Library, "fileSize"u8));
         private static class Cache_Size { internal static nint Value; }
         public nuint Size() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_TotalTime { internal static nint Value; }
         public nuint TotalTime() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalTime.Value, Native.Library, "totalTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TotalTime.Value, Native.Library, "totalTime"u8));
         private static class Cache_TrackNumber { internal static nint Value; }
         public nuint TrackNumber() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrackNumber.Value, Native.Library, "trackNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_TrackNumber.Value, Native.Library, "trackNumber"u8));
         private static class Cache_Category { internal static nint Value; }
         public Foundation.NSString Category() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8)));
         private static class Cache_Description { internal static nint Value; }
         public Foundation.NSString Description() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
         private static class Cache_LyricsContentRating { internal static nint Value; }
         public iTunesLibrary.ITLibMediaItemLyricsContentRating LyricsContentRating() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibMediaItemLyricsContentRating>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LyricsContentRating.Value, Native.Library, "lyricsContentRating"u8));
+            (iTunesLibrary.ITLibMediaItemLyricsContentRating)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_LyricsContentRating.Value, Native.Library, "lyricsContentRating"u8));
         private static class Cache_ContentRating { internal static nint Value; }
         public Foundation.NSString ContentRating() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentRating.Value, Native.Library, "contentRating"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentRating.Value, Native.Library, "contentRating"u8)));
         private static class Cache_ModifiedDate { internal static nint Value; }
         public Foundation.NSDate ModifiedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModifiedDate.Value, Native.Library, "modifiedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModifiedDate.Value, Native.Library, "modifiedDate"u8)));
         private static class Cache_AddedDate { internal static nint Value; }
         public Foundation.NSDate AddedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddedDate.Value, Native.Library, "addedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AddedDate.Value, Native.Library, "addedDate"u8)));
         private static class Cache_Bitrate { internal static nint Value; }
         public nuint Bitrate() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bitrate.Value, Native.Library, "bitrate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Bitrate.Value, Native.Library, "bitrate"u8));
         private static class Cache_SampleRate { internal static nint Value; }
         public nuint SampleRate() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleRate.Value, Native.Library, "sampleRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_SampleRate.Value, Native.Library, "sampleRate"u8));
         private static class Cache_BeatsPerMinute { internal static nint Value; }
         public nuint BeatsPerMinute() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeatsPerMinute.Value, Native.Library, "beatsPerMinute"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_BeatsPerMinute.Value, Native.Library, "beatsPerMinute"u8));
         private static class Cache_PlayCount { internal static nint Value; }
         public nuint PlayCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayCount.Value, Native.Library, "playCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_PlayCount.Value, Native.Library, "playCount"u8));
         private static class Cache_LastPlayedDate { internal static nint Value; }
         public Foundation.NSDate LastPlayedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastPlayedDate.Value, Native.Library, "lastPlayedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastPlayedDate.Value, Native.Library, "lastPlayedDate"u8)));
         private static class Cache_PlayStatus { internal static nint Value; }
         public iTunesLibrary.ITLibMediaItemPlayStatus PlayStatus() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibMediaItemPlayStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayStatus.Value, Native.Library, "playStatus"u8));
+            (iTunesLibrary.ITLibMediaItemPlayStatus)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_PlayStatus.Value, Native.Library, "playStatus"u8));
         private static class Cache_Location { internal static nint Value; }
         public Foundation.NSURL Location() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_HasArtworkAvailable { internal static nint Value; }
         public bool HasArtworkAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasArtworkAvailable.Value, Native.Library, "hasArtworkAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasArtworkAvailable.Value, Native.Library, "hasArtworkAvailable"u8));
         private static class Cache_Artwork { internal static nint Value; }
         public iTunesLibrary.ITLibArtwork Artwork() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibArtwork>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Artwork.Value, Native.Library, "artwork"u8));
+            new iTunesLibrary.ITLibArtwork(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Artwork.Value, Native.Library, "artwork"u8)));
         private static class Cache_Comments { internal static nint Value; }
         public Foundation.NSString Comments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Comments.Value, Native.Library, "comments"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Comments.Value, Native.Library, "comments"u8)));
         private static class Cache_IsPurchased { internal static nint Value; }
         public bool IsPurchased() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPurchased.Value, Native.Library, "isPurchased"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPurchased.Value, Native.Library, "isPurchased"u8));
         private static class Cache_IsCloud { internal static nint Value; }
         public bool IsCloud() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCloud.Value, Native.Library, "isCloud"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCloud.Value, Native.Library, "isCloud"u8));
         private static class Cache_IsDRMProtected { internal static nint Value; }
         public bool IsDRMProtected() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDRMProtected.Value, Native.Library, "isDRMProtected"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDRMProtected.Value, Native.Library, "isDRMProtected"u8));
         private static class Cache_IsVideo { internal static nint Value; }
         public bool IsVideo() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideo.Value, Native.Library, "isVideo"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVideo.Value, Native.Library, "isVideo"u8));
         private static class Cache_VideoInfo { internal static nint Value; }
         public iTunesLibrary.ITLibMediaItemVideoInfo VideoInfo() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibMediaItemVideoInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoInfo.Value, Native.Library, "videoInfo"u8));
+            new iTunesLibrary.ITLibMediaItemVideoInfo(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VideoInfo.Value, Native.Library, "videoInfo"u8)));
         private static class Cache_ReleaseDate { internal static nint Value; }
         public Foundation.NSDate ReleaseDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseDate.Value, Native.Library, "releaseDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReleaseDate.Value, Native.Library, "releaseDate"u8)));
         private static class Cache_Year { internal static nint Value; }
         public nuint Year() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Year.Value, Native.Library, "year"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Year.Value, Native.Library, "year"u8));
         private static class Cache_FileType { internal static nint Value; }
         public nuint FileType() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileType.Value, Native.Library, "fileType"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_FileType.Value, Native.Library, "fileType"u8));
         private static class Cache_SkipCount { internal static nint Value; }
         public nuint SkipCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SkipCount.Value, Native.Library, "skipCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_SkipCount.Value, Native.Library, "skipCount"u8));
         private static class Cache_SkipDate { internal static nint Value; }
         public Foundation.NSDate SkipDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SkipDate.Value, Native.Library, "skipDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SkipDate.Value, Native.Library, "skipDate"u8)));
         private static class Cache_VoiceOverLanguage { internal static nint Value; }
         public Foundation.NSString VoiceOverLanguage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceOverLanguage.Value, Native.Library, "voiceOverLanguage"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VoiceOverLanguage.Value, Native.Library, "voiceOverLanguage"u8)));
         private static class Cache_VolumeAdjustment { internal static nint Value; }
         public nint VolumeAdjustment() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VolumeAdjustment.Value, Native.Library, "volumeAdjustment"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VolumeAdjustment.Value, Native.Library, "volumeAdjustment"u8));
         private static class Cache_VolumeNormalizationEnergy { internal static nint Value; }
         public nuint VolumeNormalizationEnergy() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VolumeNormalizationEnergy.Value, Native.Library, "volumeNormalizationEnergy"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_VolumeNormalizationEnergy.Value, Native.Library, "volumeNormalizationEnergy"u8));
         private static class Cache_IsUserDisabled { internal static nint Value; }
         public bool IsUserDisabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUserDisabled.Value, Native.Library, "isUserDisabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUserDisabled.Value, Native.Library, "isUserDisabled"u8));
         private static class Cache_Grouping { internal static nint Value; }
         public Foundation.NSString Grouping() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Grouping.Value, Native.Library, "grouping"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Grouping.Value, Native.Library, "grouping"u8)));
         private static class Cache_LocationType { internal static nint Value; }
         public iTunesLibrary.ITLibMediaItemLocationType LocationType() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibMediaItemLocationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationType.Value, Native.Library, "locationType"u8));
+            (iTunesLibrary.ITLibMediaItemLocationType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_LocationType.Value, Native.Library, "locationType"u8));
     }
     public readonly partial struct ITLibMediaItemVideoInfo(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -271,28 +271,28 @@ public static unsafe partial class iTunesLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Series { internal static nint Value; }
         public Foundation.NSString Series() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Series.Value, Native.Library, "series"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Series.Value, Native.Library, "series"u8)));
         private static class Cache_SortSeries { internal static nint Value; }
         public Foundation.NSString SortSeries() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SortSeries.Value, Native.Library, "sortSeries"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SortSeries.Value, Native.Library, "sortSeries"u8)));
         private static class Cache_Season { internal static nint Value; }
         public nuint Season() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Season.Value, Native.Library, "season"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Season.Value, Native.Library, "season"u8));
         private static class Cache_Episode { internal static nint Value; }
         public Foundation.NSString Episode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Episode.Value, Native.Library, "episode"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Episode.Value, Native.Library, "episode"u8)));
         private static class Cache_EpisodeOrder { internal static nint Value; }
         public nint EpisodeOrder() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EpisodeOrder.Value, Native.Library, "episodeOrder"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EpisodeOrder.Value, Native.Library, "episodeOrder"u8));
         private static class Cache_IsHD { internal static nint Value; }
         public bool IsHD() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHD.Value, Native.Library, "isHD"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHD.Value, Native.Library, "isHD"u8));
         private static class Cache_VideoWidth { internal static nint Value; }
         public nuint VideoWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoWidth.Value, Native.Library, "videoWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_VideoWidth.Value, Native.Library, "videoWidth"u8));
         private static class Cache_VideoHeight { internal static nint Value; }
         public nuint VideoHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoHeight.Value, Native.Library, "videoHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_VideoHeight.Value, Native.Library, "videoHeight"u8));
     }
     public readonly partial struct ITLibPlaylist(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -303,31 +303,31 @@ public static unsafe partial class iTunesLibrary
         public iTunesLibrary.ITLibMediaEntity AsITLibMediaEntity => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_IsPrimary { internal static nint Value; }
         public bool IsPrimary() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPrimary.Value, Native.Library, "isPrimary"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPrimary.Value, Native.Library, "isPrimary"u8));
         private static class Cache_ParentID { internal static nint Value; }
         public Foundation.NSNumber ParentID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParentID.Value, Native.Library, "parentID"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParentID.Value, Native.Library, "parentID"u8)));
         private static class Cache_IsVisible { internal static nint Value; }
         public bool IsVisible() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVisible.Value, Native.Library, "isVisible"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVisible.Value, Native.Library, "isVisible"u8));
         private static class Cache_IsAllItemsPlaylist { internal static nint Value; }
         public bool IsAllItemsPlaylist() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAllItemsPlaylist.Value, Native.Library, "isAllItemsPlaylist"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAllItemsPlaylist.Value, Native.Library, "isAllItemsPlaylist"u8));
         private static class Cache_Items { internal static nint Value; }
         public Foundation.NSArray Items() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Items.Value, Native.Library, "items"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Items.Value, Native.Library, "items"u8)));
         private static class Cache_DistinguishedKind { internal static nint Value; }
         public iTunesLibrary.ITLibDistinguishedPlaylistKind DistinguishedKind() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibDistinguishedPlaylistKind>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistinguishedKind.Value, Native.Library, "distinguishedKind"u8));
+            (iTunesLibrary.ITLibDistinguishedPlaylistKind)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DistinguishedKind.Value, Native.Library, "distinguishedKind"u8));
         private static class Cache_Kind { internal static nint Value; }
         public iTunesLibrary.ITLibPlaylistKind Kind() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibPlaylistKind>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Kind.Value, Native.Library, "kind"u8));
+            (iTunesLibrary.ITLibPlaylistKind)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Kind.Value, Native.Library, "kind"u8));
         private static class Cache_IsMaster { internal static nint Value; }
         public bool IsMaster() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMaster.Value, Native.Library, "isMaster"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMaster.Value, Native.Library, "isMaster"u8));
     }
     public readonly partial struct ITLibrary(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -338,52 +338,52 @@ public static unsafe partial class iTunesLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LibraryWithAPIVersionError { internal static nint Value; }
         public static ITLibrary LibraryWithAPIVersionError(Foundation.NSString arg_requestedAPIVersion, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, ITLibrary>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LibraryWithAPIVersionError.Value, Native.Library, "libraryWithAPIVersion:error:"u8), arg_requestedAPIVersion, arg_error);
+            new ITLibrary(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LibraryWithAPIVersionError.Value, Native.Library, "libraryWithAPIVersion:error:"u8), arg_requestedAPIVersion.Handle, arg_error));
         private static class Cache_LibraryWithAPIVersionOptionsError { internal static nint Value; }
         public static ITLibrary LibraryWithAPIVersionOptionsError(Foundation.NSString arg_requestedAPIVersion, iTunesLibrary.ITLibInitOptions arg_options, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, iTunesLibrary.ITLibInitOptions, Foundation.NSError*, ITLibrary>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LibraryWithAPIVersionOptionsError.Value, Native.Library, "libraryWithAPIVersion:options:error:"u8), arg_requestedAPIVersion, arg_options, arg_error);
+            new ITLibrary(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LibraryWithAPIVersionOptionsError.Value, Native.Library, "libraryWithAPIVersion:options:error:"u8), arg_requestedAPIVersion.Handle, (ulong)arg_options, arg_error));
         private static class Cache_InitWithAPIVersionError { internal static nint Value; }
         public ITLibrary InitWithAPIVersionError(Foundation.NSString arg_requestedAPIVersion, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, ITLibrary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAPIVersionError.Value, Native.Library, "initWithAPIVersion:error:"u8), arg_requestedAPIVersion, arg_error);
+            new ITLibrary(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAPIVersionError.Value, Native.Library, "initWithAPIVersion:error:"u8), arg_requestedAPIVersion.Handle, arg_error));
         private static class Cache_InitWithAPIVersionOptionsError { internal static nint Value; }
         public ITLibrary InitWithAPIVersionOptionsError(Foundation.NSString arg_requestedAPIVersion, iTunesLibrary.ITLibInitOptions arg_options, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, iTunesLibrary.ITLibInitOptions, Foundation.NSError*, ITLibrary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAPIVersionOptionsError.Value, Native.Library, "initWithAPIVersion:options:error:"u8), arg_requestedAPIVersion, arg_options, arg_error);
+            new ITLibrary(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAPIVersionOptionsError.Value, Native.Library, "initWithAPIVersion:options:error:"u8), arg_requestedAPIVersion.Handle, (ulong)arg_options, arg_error));
         private static class Cache_ArtworkForMediaFile { internal static nint Value; }
         public iTunesLibrary.ITLibArtwork ArtworkForMediaFile(Foundation.NSURL arg_mediaFileURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, iTunesLibrary.ITLibArtwork>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArtworkForMediaFile.Value, Native.Library, "artworkForMediaFile:"u8), arg_mediaFileURL);
+            new iTunesLibrary.ITLibArtwork(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ArtworkForMediaFile.Value, Native.Library, "artworkForMediaFile:"u8), arg_mediaFileURL.Handle));
         private static class Cache_ReloadData { internal static nint Value; }
         public bool ReloadData() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadData.Value, Native.Library, "reloadData"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ReloadData.Value, Native.Library, "reloadData"u8));
         private static class Cache_UnloadData { internal static nint Value; }
         public void UnloadData() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnloadData.Value, Native.Library, "unloadData"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnloadData.Value, Native.Library, "unloadData"u8));
         private static class Cache_ApplicationVersion { internal static nint Value; }
         public Foundation.NSString ApplicationVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplicationVersion.Value, Native.Library, "applicationVersion"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplicationVersion.Value, Native.Library, "applicationVersion"u8)));
         private static class Cache_Features { internal static nint Value; }
         public iTunesLibrary.ITLibExportFeature Features() =>
-            ((delegate* unmanaged<nint, nint, iTunesLibrary.ITLibExportFeature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Features.Value, Native.Library, "features"u8));
+            (iTunesLibrary.ITLibExportFeature)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Features.Value, Native.Library, "features"u8));
         private static class Cache_ApiMajorVersion { internal static nint Value; }
         public nuint ApiMajorVersion() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApiMajorVersion.Value, Native.Library, "apiMajorVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ApiMajorVersion.Value, Native.Library, "apiMajorVersion"u8));
         private static class Cache_ApiMinorVersion { internal static nint Value; }
         public nuint ApiMinorVersion() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApiMinorVersion.Value, Native.Library, "apiMinorVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ApiMinorVersion.Value, Native.Library, "apiMinorVersion"u8));
         private static class Cache_MediaFolderLocation { internal static nint Value; }
         public Foundation.NSURL MediaFolderLocation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaFolderLocation.Value, Native.Library, "mediaFolderLocation"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaFolderLocation.Value, Native.Library, "mediaFolderLocation"u8)));
         private static class Cache_MusicFolderLocation { internal static nint Value; }
         public Foundation.NSURL MusicFolderLocation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MusicFolderLocation.Value, Native.Library, "musicFolderLocation"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MusicFolderLocation.Value, Native.Library, "musicFolderLocation"u8)));
         private static class Cache_ShouldShowContentRating { internal static nint Value; }
         public bool ShouldShowContentRating() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowContentRating.Value, Native.Library, "shouldShowContentRating"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowContentRating.Value, Native.Library, "shouldShowContentRating"u8));
         private static class Cache_AllMediaItems { internal static nint Value; }
         public Foundation.NSArray AllMediaItems() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllMediaItems.Value, Native.Library, "allMediaItems"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllMediaItems.Value, Native.Library, "allMediaItems"u8)));
         private static class Cache_AllPlaylists { internal static nint Value; }
         public Foundation.NSArray AllPlaylists() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllPlaylists.Value, Native.Library, "allPlaylists"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllPlaylists.Value, Native.Library, "allPlaylists"u8)));
     }
     public enum ITLibArtworkFormat : ulong
     {

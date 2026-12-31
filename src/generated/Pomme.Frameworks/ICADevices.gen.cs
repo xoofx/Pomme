@@ -563,214 +563,214 @@ public static unsafe partial class ICADevices
     public const uint kICS_ThumbnailDataFormatPNG = unchecked((uint)1953525351);
     private static class Cache_ICAImportImage { internal static nint Value; }
     public static short ICAImportImage(ICADevices.ICAImportImagePB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAImportImagePB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAImportImage.Value, Native.Library, "ICAImportImage"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAImportImage.Value, Native.Library, "ICAImportImage"), arg_pb, arg_completion, "ICAImportImage");
     private static class Cache_ICAShowDeviceBrowser { internal static nint Value; }
     public static short ICAShowDeviceBrowser(void* arg_options) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICAShowDeviceBrowser.Value, Native.Library, "ICAShowDeviceBrowser"))(arg_options);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICAShowDeviceBrowser.Value, Native.Library, "ICAShowDeviceBrowser"), arg_options, "ICAShowDeviceBrowser");
     private static class Cache_ICARegisterForEventNotification { internal static nint Value; }
     public static short ICARegisterForEventNotification(ICADevices.ICARegisterForEventNotificationPB* arg_params, void* arg_completionProc) =>
-        ((delegate* unmanaged<ICADevices.ICARegisterForEventNotificationPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICARegisterForEventNotification.Value, Native.Library, "ICARegisterForEventNotification"))(arg_params, arg_completionProc);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICARegisterForEventNotification.Value, Native.Library, "ICARegisterForEventNotification"), arg_params, arg_completionProc, "ICARegisterForEventNotification");
     private static class Cache_ICASendNotification { internal static nint Value; }
     public static short ICASendNotification(ICADevices.ICASendNotificationPB* arg_pb) =>
-        ((delegate* unmanaged<ICADevices.ICASendNotificationPB*, short>) ObjCRuntime.Export(ref Cache_ICASendNotification.Value, Native.Library, "ICASendNotification"))(arg_pb);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICASendNotification.Value, Native.Library, "ICASendNotification"), arg_pb, "ICASendNotification");
     private static class Cache_ICASendNotificationAndWaitForReply { internal static nint Value; }
     public static short ICASendNotificationAndWaitForReply(ICADevices.ICASendNotificationPB* arg_pb) =>
-        ((delegate* unmanaged<ICADevices.ICASendNotificationPB*, short>) ObjCRuntime.Export(ref Cache_ICASendNotificationAndWaitForReply.Value, Native.Library, "ICASendNotificationAndWaitForReply"))(arg_pb);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICASendNotificationAndWaitForReply.Value, Native.Library, "ICASendNotificationAndWaitForReply"), arg_pb, "ICASendNotificationAndWaitForReply");
     private static class Cache_ICAGetDeviceList { internal static nint Value; }
     public static short ICAGetDeviceList(ICADevices.ICAGetDeviceListPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAGetDeviceListPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAGetDeviceList.Value, Native.Library, "ICAGetDeviceList"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAGetDeviceList.Value, Native.Library, "ICAGetDeviceList"), arg_pb, arg_completion, "ICAGetDeviceList");
     private static class Cache_ICACopyObjectPropertyDictionary { internal static nint Value; }
     public static short ICACopyObjectPropertyDictionary(ICADevices.ICACopyObjectPropertyDictionaryPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICACopyObjectPropertyDictionaryPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICACopyObjectPropertyDictionary.Value, Native.Library, "ICACopyObjectPropertyDictionary"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICACopyObjectPropertyDictionary.Value, Native.Library, "ICACopyObjectPropertyDictionary"), arg_pb, arg_completion, "ICACopyObjectPropertyDictionary");
     private static class Cache_ICACopyObjectThumbnail { internal static nint Value; }
     public static short ICACopyObjectThumbnail(ICADevices.ICACopyObjectThumbnailPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICACopyObjectThumbnailPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICACopyObjectThumbnail.Value, Native.Library, "ICACopyObjectThumbnail"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICACopyObjectThumbnail.Value, Native.Library, "ICACopyObjectThumbnail"), arg_pb, arg_completion, "ICACopyObjectThumbnail");
     private static class Cache_ICACopyObjectData { internal static nint Value; }
     public static short ICACopyObjectData(ICADevices.ICACopyObjectDataPB* arg_params, void* arg_completionProc) =>
-        ((delegate* unmanaged<ICADevices.ICACopyObjectDataPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICACopyObjectData.Value, Native.Library, "ICACopyObjectData"))(arg_params, arg_completionProc);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICACopyObjectData.Value, Native.Library, "ICACopyObjectData"), arg_params, arg_completionProc, "ICACopyObjectData");
     private static class Cache_ICAObjectSendMessage { internal static nint Value; }
     public static short ICAObjectSendMessage(ICADevices.ICAObjectSendMessagePB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAObjectSendMessagePB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAObjectSendMessage.Value, Native.Library, "ICAObjectSendMessage"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAObjectSendMessage.Value, Native.Library, "ICAObjectSendMessage"), arg_pb, arg_completion, "ICAObjectSendMessage");
     private static class Cache_ICADownloadFile { internal static nint Value; }
     public static short ICADownloadFile(ICADevices.ICADownloadFilePB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICADownloadFilePB*, void*, short>) ObjCRuntime.Export(ref Cache_ICADownloadFile.Value, Native.Library, "ICADownloadFile"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICADownloadFile.Value, Native.Library, "ICADownloadFile"), arg_pb, arg_completion, "ICADownloadFile");
     private static class Cache_ICAUploadFile { internal static nint Value; }
     public static short ICAUploadFile(ICADevices.ICAUploadFilePB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAUploadFilePB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAUploadFile.Value, Native.Library, "ICAUploadFile"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAUploadFile.Value, Native.Library, "ICAUploadFile"), arg_pb, arg_completion, "ICAUploadFile");
     private static class Cache_ICALoadDeviceModule { internal static nint Value; }
     public static short ICALoadDeviceModule(ICADevices.ICALoadDeviceModulePB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICALoadDeviceModulePB*, void*, short>) ObjCRuntime.Export(ref Cache_ICALoadDeviceModule.Value, Native.Library, "ICALoadDeviceModule"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICALoadDeviceModule.Value, Native.Library, "ICALoadDeviceModule"), arg_pb, arg_completion, "ICALoadDeviceModule");
     private static class Cache_ICAUnloadDeviceModule { internal static nint Value; }
     public static short ICAUnloadDeviceModule(ICADevices.ICAUnloadDeviceModulePB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAUnloadDeviceModulePB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAUnloadDeviceModule.Value, Native.Library, "ICAUnloadDeviceModule"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAUnloadDeviceModule.Value, Native.Library, "ICAUnloadDeviceModule"), arg_pb, arg_completion, "ICAUnloadDeviceModule");
     private static class Cache_ICAOpenSession { internal static nint Value; }
     public static short ICAOpenSession(ICADevices.ICAOpenSessionPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAOpenSessionPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAOpenSession.Value, Native.Library, "ICAOpenSession"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAOpenSession.Value, Native.Library, "ICAOpenSession"), arg_pb, arg_completion, "ICAOpenSession");
     private static class Cache_ICACloseSession { internal static nint Value; }
     public static short ICACloseSession(ICADevices.ICACloseSessionPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICACloseSessionPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICACloseSession.Value, Native.Library, "ICACloseSession"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICACloseSession.Value, Native.Library, "ICACloseSession"), arg_pb, arg_completion, "ICACloseSession");
     private static class Cache_ICAScannerOpenSession { internal static nint Value; }
     public static short ICAScannerOpenSession(ICADevices.ICAScannerOpenSessionPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAScannerOpenSessionPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAScannerOpenSession.Value, Native.Library, "ICAScannerOpenSession"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAScannerOpenSession.Value, Native.Library, "ICAScannerOpenSession"), arg_pb, arg_completion, "ICAScannerOpenSession");
     private static class Cache_ICAScannerCloseSession { internal static nint Value; }
     public static short ICAScannerCloseSession(ICADevices.ICAScannerCloseSessionPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAScannerCloseSessionPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAScannerCloseSession.Value, Native.Library, "ICAScannerCloseSession"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAScannerCloseSession.Value, Native.Library, "ICAScannerCloseSession"), arg_pb, arg_completion, "ICAScannerCloseSession");
     private static class Cache_ICAScannerInitialize { internal static nint Value; }
     public static short ICAScannerInitialize(ICADevices.ICAScannerInitializePB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAScannerInitializePB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAScannerInitialize.Value, Native.Library, "ICAScannerInitialize"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAScannerInitialize.Value, Native.Library, "ICAScannerInitialize"), arg_pb, arg_completion, "ICAScannerInitialize");
     private static class Cache_ICAScannerGetParameters { internal static nint Value; }
     public static short ICAScannerGetParameters(ICADevices.ICAScannerGetParametersPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAScannerGetParametersPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAScannerGetParameters.Value, Native.Library, "ICAScannerGetParameters"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAScannerGetParameters.Value, Native.Library, "ICAScannerGetParameters"), arg_pb, arg_completion, "ICAScannerGetParameters");
     private static class Cache_ICAScannerSetParameters { internal static nint Value; }
     public static short ICAScannerSetParameters(ICADevices.ICAScannerSetParametersPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAScannerSetParametersPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAScannerSetParameters.Value, Native.Library, "ICAScannerSetParameters"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAScannerSetParameters.Value, Native.Library, "ICAScannerSetParameters"), arg_pb, arg_completion, "ICAScannerSetParameters");
     private static class Cache_ICAScannerStatus { internal static nint Value; }
     public static short ICAScannerStatus(ICADevices.ICAScannerStatusPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAScannerStatusPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAScannerStatus.Value, Native.Library, "ICAScannerStatus"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAScannerStatus.Value, Native.Library, "ICAScannerStatus"), arg_pb, arg_completion, "ICAScannerStatus");
     private static class Cache_ICAScannerStart { internal static nint Value; }
     public static short ICAScannerStart(ICADevices.ICAScannerStartPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICAScannerStartPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAScannerStart.Value, Native.Library, "ICAScannerStart"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAScannerStart.Value, Native.Library, "ICAScannerStart"), arg_pb, arg_completion, "ICAScannerStart");
     private static class Cache_ICDNewObject { internal static nint Value; }
     public static short ICDNewObject(ICADevices.ICD_NewObjectPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICD_NewObjectPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICDNewObject.Value, Native.Library, "ICDNewObject"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDNewObject.Value, Native.Library, "ICDNewObject"), arg_pb, arg_completion, "ICDNewObject");
     private static class Cache_ICDDisposeObject { internal static nint Value; }
     public static short ICDDisposeObject(ICADevices.ICD_DisposeObjectPB* arg_pb, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ICD_DisposeObjectPB*, void*, short>) ObjCRuntime.Export(ref Cache_ICDDisposeObject.Value, Native.Library, "ICDDisposeObject"))(arg_pb, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDDisposeObject.Value, Native.Library, "ICDDisposeObject"), arg_pb, arg_completion, "ICDDisposeObject");
     private static class Cache_ICD_main { internal static nint Value; }
     public static int ICD_main(int arg_argc, sbyte** arg_argv) =>
-        ((delegate* unmanaged<int, sbyte**, int>) ObjCRuntime.Export(ref Cache_ICD_main.Value, Native.Library, "ICD_main"))(arg_argc, arg_argv);
+        PommeFrameworksDispatch.call_int_ptr_int(ObjCRuntime.Export(ref Cache_ICD_main.Value, Native.Library, "ICD_main"), arg_argc, arg_argv, "ICD_main");
     private static class Cache_ICDGetStandardPropertyData { internal static nint Value; }
     public static short ICDGetStandardPropertyData(ICADevices.ObjectInfo* arg_objectInfo, void* arg_pb) =>
-        ((delegate* unmanaged<ICADevices.ObjectInfo*, void*, short>) ObjCRuntime.Export(ref Cache_ICDGetStandardPropertyData.Value, Native.Library, "ICDGetStandardPropertyData"))(arg_objectInfo, arg_pb);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDGetStandardPropertyData.Value, Native.Library, "ICDGetStandardPropertyData"), arg_objectInfo, arg_pb, "ICDGetStandardPropertyData");
     private static class Cache_ICDNewObjectInfoCreated { internal static nint Value; }
     public static short ICDNewObjectInfoCreated(ICADevices.ObjectInfo* arg_parentInfo, uint arg_index, uint* arg_newICAObject) =>
-        ((delegate* unmanaged<ICADevices.ObjectInfo*, uint, uint*, short>) ObjCRuntime.Export(ref Cache_ICDNewObjectInfoCreated.Value, Native.Library, "ICDNewObjectInfoCreated"))(arg_parentInfo, arg_index, arg_newICAObject);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDNewObjectInfoCreated.Value, Native.Library, "ICDNewObjectInfoCreated"), arg_parentInfo, arg_index, arg_newICAObject, "ICDNewObjectInfoCreated");
     private static class Cache_ICDNewObjectCreated { internal static nint Value; }
     public static short ICDNewObjectCreated(ICADevices.ObjectInfo* arg_parentInfo, ICADevices.ObjectInfo* arg_objectInfo, void* arg_completion) =>
-        ((delegate* unmanaged<ICADevices.ObjectInfo*, ICADevices.ObjectInfo*, void*, short>) ObjCRuntime.Export(ref Cache_ICDNewObjectCreated.Value, Native.Library, "ICDNewObjectCreated"))(arg_parentInfo, arg_objectInfo, arg_completion);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDNewObjectCreated.Value, Native.Library, "ICDNewObjectCreated"), arg_parentInfo, arg_objectInfo, arg_completion, "ICDNewObjectCreated");
     private static class Cache_ICDCopyDeviceInfoDictionary { internal static nint Value; }
     public static short ICDCopyDeviceInfoDictionary(sbyte* arg_deviceName, void** arg_theDict) =>
-        ((delegate* unmanaged<sbyte*, void**, short>) ObjCRuntime.Export(ref Cache_ICDCopyDeviceInfoDictionary.Value, Native.Library, "ICDCopyDeviceInfoDictionary"))(arg_deviceName, arg_theDict);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDCopyDeviceInfoDictionary.Value, Native.Library, "ICDCopyDeviceInfoDictionary"), arg_deviceName, arg_theDict, "ICDCopyDeviceInfoDictionary");
     private static class Cache_ICDCreateICAThumbnailFromICNS { internal static nint Value; }
     public static short ICDCreateICAThumbnailFromICNS(sbyte* arg_fileName, void* arg_thumbnail) =>
-        ((delegate* unmanaged<sbyte*, void*, short>) ObjCRuntime.Export(ref Cache_ICDCreateICAThumbnailFromICNS.Value, Native.Library, "ICDCreateICAThumbnailFromICNS"))(arg_fileName, arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDCreateICAThumbnailFromICNS.Value, Native.Library, "ICDCreateICAThumbnailFromICNS"), arg_fileName, arg_thumbnail, "ICDCreateICAThumbnailFromICNS");
     private static class Cache_ICDCreateICAThumbnailFromIconRef { internal static nint Value; }
     public static short ICDCreateICAThumbnailFromIconRef(void* arg_iconRef, void* arg_thumbnail) =>
-        ((delegate* unmanaged<void*, void*, short>) ObjCRuntime.Export(ref Cache_ICDCreateICAThumbnailFromIconRef.Value, Native.Library, "ICDCreateICAThumbnailFromIconRef"))(arg_iconRef, arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDCreateICAThumbnailFromIconRef.Value, Native.Library, "ICDCreateICAThumbnailFromIconRef"), arg_iconRef, arg_thumbnail, "ICDCreateICAThumbnailFromIconRef");
     private static class Cache_ICDInitiateNotificationCallback { internal static nint Value; }
     public static short ICDInitiateNotificationCallback(void* arg_pb) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDInitiateNotificationCallback.Value, Native.Library, "ICDInitiateNotificationCallback"))(arg_pb);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDInitiateNotificationCallback.Value, Native.Library, "ICDInitiateNotificationCallback"), arg_pb, "ICDInitiateNotificationCallback");
     private static class Cache_ICDCreateEventDataCookie { internal static nint Value; }
     public static short ICDCreateEventDataCookie(uint arg_object, uint* arg_cookie) =>
-        ((delegate* unmanaged<uint, uint*, short>) ObjCRuntime.Export(ref Cache_ICDCreateEventDataCookie.Value, Native.Library, "ICDCreateEventDataCookie"))(arg_object, arg_cookie);
+        PommeFrameworksDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDCreateEventDataCookie.Value, Native.Library, "ICDCreateEventDataCookie"), arg_object, arg_cookie, "ICDCreateEventDataCookie");
     private static class Cache_ICDConnectUSBDevice { internal static nint Value; }
     public static short ICDConnectUSBDevice(uint arg_locationID) =>
-        ((delegate* unmanaged<uint, short>) ObjCRuntime.Export(ref Cache_ICDConnectUSBDevice.Value, Native.Library, "ICDConnectUSBDevice"))(arg_locationID);
+        PommeFrameworksDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_ICDConnectUSBDevice.Value, Native.Library, "ICDConnectUSBDevice"), arg_locationID, "ICDConnectUSBDevice");
     private static class Cache_ICDConnectUSBDeviceWithIORegPath { internal static nint Value; }
     public static short ICDConnectUSBDeviceWithIORegPath(uint arg_locationID, sbyte* arg_ioregPath) =>
-        ((delegate* unmanaged<uint, sbyte*, short>) ObjCRuntime.Export(ref Cache_ICDConnectUSBDeviceWithIORegPath.Value, Native.Library, "ICDConnectUSBDeviceWithIORegPath"))(arg_locationID, arg_ioregPath);
+        PommeFrameworksDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDConnectUSBDeviceWithIORegPath.Value, Native.Library, "ICDConnectUSBDeviceWithIORegPath"), arg_locationID, arg_ioregPath, "ICDConnectUSBDeviceWithIORegPath");
     private static class Cache_ICDDisconnectUSBDevice { internal static nint Value; }
     public static short ICDDisconnectUSBDevice(uint arg_locationID) =>
-        ((delegate* unmanaged<uint, short>) ObjCRuntime.Export(ref Cache_ICDDisconnectUSBDevice.Value, Native.Library, "ICDDisconnectUSBDevice"))(arg_locationID);
+        PommeFrameworksDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_ICDDisconnectUSBDevice.Value, Native.Library, "ICDDisconnectUSBDevice"), arg_locationID, "ICDDisconnectUSBDevice");
     private static class Cache_ICDDisconnectUSBDeviceWithIORegPath { internal static nint Value; }
     public static short ICDDisconnectUSBDeviceWithIORegPath(uint arg_locationID, sbyte* arg_ioregPath) =>
-        ((delegate* unmanaged<uint, sbyte*, short>) ObjCRuntime.Export(ref Cache_ICDDisconnectUSBDeviceWithIORegPath.Value, Native.Library, "ICDDisconnectUSBDeviceWithIORegPath"))(arg_locationID, arg_ioregPath);
+        PommeFrameworksDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDDisconnectUSBDeviceWithIORegPath.Value, Native.Library, "ICDDisconnectUSBDeviceWithIORegPath"), arg_locationID, arg_ioregPath, "ICDDisconnectUSBDeviceWithIORegPath");
     private static class Cache_ICDConnectFWDevice { internal static nint Value; }
     public static short ICDConnectFWDevice(ulong arg_guid) =>
-        ((delegate* unmanaged<ulong, short>) ObjCRuntime.Export(ref Cache_ICDConnectFWDevice.Value, Native.Library, "ICDConnectFWDevice"))(arg_guid);
+        PommeFrameworksDispatch.call_ulong_short(ObjCRuntime.Export(ref Cache_ICDConnectFWDevice.Value, Native.Library, "ICDConnectFWDevice"), arg_guid, "ICDConnectFWDevice");
     private static class Cache_ICDConnectFWDeviceWithIORegPath { internal static nint Value; }
     public static short ICDConnectFWDeviceWithIORegPath(ulong arg_guid, sbyte* arg_ioregPath) =>
-        ((delegate* unmanaged<ulong, sbyte*, short>) ObjCRuntime.Export(ref Cache_ICDConnectFWDeviceWithIORegPath.Value, Native.Library, "ICDConnectFWDeviceWithIORegPath"))(arg_guid, arg_ioregPath);
+        PommeFrameworksDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_ICDConnectFWDeviceWithIORegPath.Value, Native.Library, "ICDConnectFWDeviceWithIORegPath"), arg_guid, arg_ioregPath, "ICDConnectFWDeviceWithIORegPath");
     private static class Cache_ICDDisconnectFWDevice { internal static nint Value; }
     public static short ICDDisconnectFWDevice(ulong arg_guid) =>
-        ((delegate* unmanaged<ulong, short>) ObjCRuntime.Export(ref Cache_ICDDisconnectFWDevice.Value, Native.Library, "ICDDisconnectFWDevice"))(arg_guid);
+        PommeFrameworksDispatch.call_ulong_short(ObjCRuntime.Export(ref Cache_ICDDisconnectFWDevice.Value, Native.Library, "ICDDisconnectFWDevice"), arg_guid, "ICDDisconnectFWDevice");
     private static class Cache_ICDDisconnectFWDeviceWithIORegPath { internal static nint Value; }
     public static short ICDDisconnectFWDeviceWithIORegPath(ulong arg_guid, sbyte* arg_ioregPath) =>
-        ((delegate* unmanaged<ulong, sbyte*, short>) ObjCRuntime.Export(ref Cache_ICDDisconnectFWDeviceWithIORegPath.Value, Native.Library, "ICDDisconnectFWDeviceWithIORegPath"))(arg_guid, arg_ioregPath);
+        PommeFrameworksDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_ICDDisconnectFWDeviceWithIORegPath.Value, Native.Library, "ICDDisconnectFWDeviceWithIORegPath"), arg_guid, arg_ioregPath, "ICDDisconnectFWDeviceWithIORegPath");
     private static class Cache_ICDConnectBluetoothDevice { internal static nint Value; }
     public static short ICDConnectBluetoothDevice(void* arg_params) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDConnectBluetoothDevice.Value, Native.Library, "ICDConnectBluetoothDevice"))(arg_params);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDConnectBluetoothDevice.Value, Native.Library, "ICDConnectBluetoothDevice"), arg_params, "ICDConnectBluetoothDevice");
     private static class Cache_ICDDisconnectBluetoothDevice { internal static nint Value; }
     public static short ICDDisconnectBluetoothDevice(void* arg_params) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDDisconnectBluetoothDevice.Value, Native.Library, "ICDDisconnectBluetoothDevice"))(arg_params);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDDisconnectBluetoothDevice.Value, Native.Library, "ICDDisconnectBluetoothDevice"), arg_params, "ICDDisconnectBluetoothDevice");
     private static class Cache_ICDConnectTCPIPDevice { internal static nint Value; }
     public static short ICDConnectTCPIPDevice(void* arg_params) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDConnectTCPIPDevice.Value, Native.Library, "ICDConnectTCPIPDevice"))(arg_params);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDConnectTCPIPDevice.Value, Native.Library, "ICDConnectTCPIPDevice"), arg_params, "ICDConnectTCPIPDevice");
     private static class Cache_ICDDisconnectTCPIPDevice { internal static nint Value; }
     public static short ICDDisconnectTCPIPDevice(void* arg_params) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDDisconnectTCPIPDevice.Value, Native.Library, "ICDDisconnectTCPIPDevice"))(arg_params);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDDisconnectTCPIPDevice.Value, Native.Library, "ICDDisconnectTCPIPDevice"), arg_params, "ICDDisconnectTCPIPDevice");
     private static class Cache_ICD_ScannerMain { internal static nint Value; }
     public static int ICD_ScannerMain(int arg_argc, sbyte** arg_argv) =>
-        ((delegate* unmanaged<int, sbyte**, int>) ObjCRuntime.Export(ref Cache_ICD_ScannerMain.Value, Native.Library, "ICD_ScannerMain"))(arg_argc, arg_argv);
+        PommeFrameworksDispatch.call_int_ptr_int(ObjCRuntime.Export(ref Cache_ICD_ScannerMain.Value, Native.Library, "ICD_ScannerMain"), arg_argc, arg_argv, "ICD_ScannerMain");
     private static class Cache_ICDScannerGetStandardPropertyData { internal static nint Value; }
     public static short ICDScannerGetStandardPropertyData(ICADevices.ScannerObjectInfo* arg_objectInfo, void* arg_pb) =>
-        ((delegate* unmanaged<ICADevices.ScannerObjectInfo*, void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerGetStandardPropertyData.Value, Native.Library, "ICDScannerGetStandardPropertyData"))(arg_objectInfo, arg_pb);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerGetStandardPropertyData.Value, Native.Library, "ICDScannerGetStandardPropertyData"), arg_objectInfo, arg_pb, "ICDScannerGetStandardPropertyData");
     private static class Cache_ICDScannerNewObjectInfoCreated { internal static nint Value; }
     public static short ICDScannerNewObjectInfoCreated(ICADevices.ScannerObjectInfo* arg_parentInfo, uint arg_index, uint* arg_newICAObject) =>
-        ((delegate* unmanaged<ICADevices.ScannerObjectInfo*, uint, uint*, short>) ObjCRuntime.Export(ref Cache_ICDScannerNewObjectInfoCreated.Value, Native.Library, "ICDScannerNewObjectInfoCreated"))(arg_parentInfo, arg_index, arg_newICAObject);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerNewObjectInfoCreated.Value, Native.Library, "ICDScannerNewObjectInfoCreated"), arg_parentInfo, arg_index, arg_newICAObject, "ICDScannerNewObjectInfoCreated");
     private static class Cache_ICDScannerCopyDeviceInfoDictionary { internal static nint Value; }
     public static short ICDScannerCopyDeviceInfoDictionary(sbyte* arg_deviceName, void** arg_theDict) =>
-        ((delegate* unmanaged<sbyte*, void**, short>) ObjCRuntime.Export(ref Cache_ICDScannerCopyDeviceInfoDictionary.Value, Native.Library, "ICDScannerCopyDeviceInfoDictionary"))(arg_deviceName, arg_theDict);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerCopyDeviceInfoDictionary.Value, Native.Library, "ICDScannerCopyDeviceInfoDictionary"), arg_deviceName, arg_theDict, "ICDScannerCopyDeviceInfoDictionary");
     private static class Cache_ICDScannerCreateICAThumbnailFromICNS { internal static nint Value; }
     public static short ICDScannerCreateICAThumbnailFromICNS(sbyte* arg_fileName, void* arg_thumbnail) =>
-        ((delegate* unmanaged<sbyte*, void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerCreateICAThumbnailFromICNS.Value, Native.Library, "ICDScannerCreateICAThumbnailFromICNS"))(arg_fileName, arg_thumbnail);
+        PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerCreateICAThumbnailFromICNS.Value, Native.Library, "ICDScannerCreateICAThumbnailFromICNS"), arg_fileName, arg_thumbnail, "ICDScannerCreateICAThumbnailFromICNS");
     private static class Cache_ICDScannerInitiateNotificationCallback { internal static nint Value; }
     public static short ICDScannerInitiateNotificationCallback(void* arg_pb) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerInitiateNotificationCallback.Value, Native.Library, "ICDScannerInitiateNotificationCallback"))(arg_pb);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerInitiateNotificationCallback.Value, Native.Library, "ICDScannerInitiateNotificationCallback"), arg_pb, "ICDScannerInitiateNotificationCallback");
     private static class Cache_ICDScannerCreateEventDataCookie { internal static nint Value; }
     public static short ICDScannerCreateEventDataCookie(uint arg_object, uint* arg_cookie) =>
-        ((delegate* unmanaged<uint, uint*, short>) ObjCRuntime.Export(ref Cache_ICDScannerCreateEventDataCookie.Value, Native.Library, "ICDScannerCreateEventDataCookie"))(arg_object, arg_cookie);
+        PommeFrameworksDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerCreateEventDataCookie.Value, Native.Library, "ICDScannerCreateEventDataCookie"), arg_object, arg_cookie, "ICDScannerCreateEventDataCookie");
     private static class Cache_ICDScannerConnectUSBDevice { internal static nint Value; }
     public static short ICDScannerConnectUSBDevice(uint arg_locationID) =>
-        ((delegate* unmanaged<uint, short>) ObjCRuntime.Export(ref Cache_ICDScannerConnectUSBDevice.Value, Native.Library, "ICDScannerConnectUSBDevice"))(arg_locationID);
+        PommeFrameworksDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_ICDScannerConnectUSBDevice.Value, Native.Library, "ICDScannerConnectUSBDevice"), arg_locationID, "ICDScannerConnectUSBDevice");
     private static class Cache_ICDScannerConnectUSBDeviceWithIORegPath { internal static nint Value; }
     public static short ICDScannerConnectUSBDeviceWithIORegPath(uint arg_locationID, sbyte* arg_ioregPath) =>
-        ((delegate* unmanaged<uint, sbyte*, short>) ObjCRuntime.Export(ref Cache_ICDScannerConnectUSBDeviceWithIORegPath.Value, Native.Library, "ICDScannerConnectUSBDeviceWithIORegPath"))(arg_locationID, arg_ioregPath);
+        PommeFrameworksDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerConnectUSBDeviceWithIORegPath.Value, Native.Library, "ICDScannerConnectUSBDeviceWithIORegPath"), arg_locationID, arg_ioregPath, "ICDScannerConnectUSBDeviceWithIORegPath");
     private static class Cache_ICDScannerDisconnectUSBDevice { internal static nint Value; }
     public static short ICDScannerDisconnectUSBDevice(uint arg_locationID) =>
-        ((delegate* unmanaged<uint, short>) ObjCRuntime.Export(ref Cache_ICDScannerDisconnectUSBDevice.Value, Native.Library, "ICDScannerDisconnectUSBDevice"))(arg_locationID);
+        PommeFrameworksDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectUSBDevice.Value, Native.Library, "ICDScannerDisconnectUSBDevice"), arg_locationID, "ICDScannerDisconnectUSBDevice");
     private static class Cache_ICDScannerDisconnectUSBDeviceWithIORegPath { internal static nint Value; }
     public static short ICDScannerDisconnectUSBDeviceWithIORegPath(uint arg_locationID, sbyte* arg_ioregPath) =>
-        ((delegate* unmanaged<uint, sbyte*, short>) ObjCRuntime.Export(ref Cache_ICDScannerDisconnectUSBDeviceWithIORegPath.Value, Native.Library, "ICDScannerDisconnectUSBDeviceWithIORegPath"))(arg_locationID, arg_ioregPath);
+        PommeFrameworksDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectUSBDeviceWithIORegPath.Value, Native.Library, "ICDScannerDisconnectUSBDeviceWithIORegPath"), arg_locationID, arg_ioregPath, "ICDScannerDisconnectUSBDeviceWithIORegPath");
     private static class Cache_ICDScannerConnectFWDevice { internal static nint Value; }
     public static short ICDScannerConnectFWDevice(ulong arg_guid) =>
-        ((delegate* unmanaged<ulong, short>) ObjCRuntime.Export(ref Cache_ICDScannerConnectFWDevice.Value, Native.Library, "ICDScannerConnectFWDevice"))(arg_guid);
+        PommeFrameworksDispatch.call_ulong_short(ObjCRuntime.Export(ref Cache_ICDScannerConnectFWDevice.Value, Native.Library, "ICDScannerConnectFWDevice"), arg_guid, "ICDScannerConnectFWDevice");
     private static class Cache_ICDScannerConnectFWDeviceWithIORegPath { internal static nint Value; }
     public static short ICDScannerConnectFWDeviceWithIORegPath(ulong arg_guid, sbyte* arg_ioregPath) =>
-        ((delegate* unmanaged<ulong, sbyte*, short>) ObjCRuntime.Export(ref Cache_ICDScannerConnectFWDeviceWithIORegPath.Value, Native.Library, "ICDScannerConnectFWDeviceWithIORegPath"))(arg_guid, arg_ioregPath);
+        PommeFrameworksDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerConnectFWDeviceWithIORegPath.Value, Native.Library, "ICDScannerConnectFWDeviceWithIORegPath"), arg_guid, arg_ioregPath, "ICDScannerConnectFWDeviceWithIORegPath");
     private static class Cache_ICDScannerDisconnectFWDevice { internal static nint Value; }
     public static short ICDScannerDisconnectFWDevice(ulong arg_guid) =>
-        ((delegate* unmanaged<ulong, short>) ObjCRuntime.Export(ref Cache_ICDScannerDisconnectFWDevice.Value, Native.Library, "ICDScannerDisconnectFWDevice"))(arg_guid);
+        PommeFrameworksDispatch.call_ulong_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectFWDevice.Value, Native.Library, "ICDScannerDisconnectFWDevice"), arg_guid, "ICDScannerDisconnectFWDevice");
     private static class Cache_ICDScannerDisconnectFWDeviceWithIORegPath { internal static nint Value; }
     public static short ICDScannerDisconnectFWDeviceWithIORegPath(ulong arg_guid, sbyte* arg_ioregPath) =>
-        ((delegate* unmanaged<ulong, sbyte*, short>) ObjCRuntime.Export(ref Cache_ICDScannerDisconnectFWDeviceWithIORegPath.Value, Native.Library, "ICDScannerDisconnectFWDeviceWithIORegPath"))(arg_guid, arg_ioregPath);
+        PommeFrameworksDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectFWDeviceWithIORegPath.Value, Native.Library, "ICDScannerDisconnectFWDeviceWithIORegPath"), arg_guid, arg_ioregPath, "ICDScannerDisconnectFWDeviceWithIORegPath");
     private static class Cache_ICDScannerConnectBluetoothDevice { internal static nint Value; }
     public static short ICDScannerConnectBluetoothDevice(void* arg_params) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerConnectBluetoothDevice.Value, Native.Library, "ICDScannerConnectBluetoothDevice"))(arg_params);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerConnectBluetoothDevice.Value, Native.Library, "ICDScannerConnectBluetoothDevice"), arg_params, "ICDScannerConnectBluetoothDevice");
     private static class Cache_ICDScannerDisconnectBluetoothDevice { internal static nint Value; }
     public static short ICDScannerDisconnectBluetoothDevice(void* arg_params) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerDisconnectBluetoothDevice.Value, Native.Library, "ICDScannerDisconnectBluetoothDevice"))(arg_params);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectBluetoothDevice.Value, Native.Library, "ICDScannerDisconnectBluetoothDevice"), arg_params, "ICDScannerDisconnectBluetoothDevice");
     private static class Cache_ICDScannerConnectTCPIPDevice { internal static nint Value; }
     public static short ICDScannerConnectTCPIPDevice(void* arg_params) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerConnectTCPIPDevice.Value, Native.Library, "ICDScannerConnectTCPIPDevice"))(arg_params);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerConnectTCPIPDevice.Value, Native.Library, "ICDScannerConnectTCPIPDevice"), arg_params, "ICDScannerConnectTCPIPDevice");
     private static class Cache_ICDScannerDisconnectTCPIPDevice { internal static nint Value; }
     public static short ICDScannerDisconnectTCPIPDevice(void* arg_params) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerDisconnectTCPIPDevice.Value, Native.Library, "ICDScannerDisconnectTCPIPDevice"))(arg_params);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectTCPIPDevice.Value, Native.Library, "ICDScannerDisconnectTCPIPDevice"), arg_params, "ICDScannerDisconnectTCPIPDevice");
     private static class Cache_ICDCreateColorSpace { internal static nint Value; }
     public static void* ICDCreateColorSpace(uint arg_bitsPerPixel, uint arg_samplesPerPixel, uint arg_icaObject, void* arg_colorSyncMode, void* arg_abstractProfile, sbyte* arg_tmpProfilePath) =>
-        ((delegate* unmanaged<uint, uint, uint, void*, void*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_ICDCreateColorSpace.Value, Native.Library, "ICDCreateColorSpace"))(arg_bitsPerPixel, arg_samplesPerPixel, arg_icaObject, arg_colorSyncMode, arg_abstractProfile, arg_tmpProfilePath);
+        PommeFrameworksDispatch.call_uint_uint_uint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ICDCreateColorSpace.Value, Native.Library, "ICDCreateColorSpace"), arg_bitsPerPixel, arg_samplesPerPixel, arg_icaObject, arg_colorSyncMode, arg_abstractProfile, arg_tmpProfilePath, "ICDCreateColorSpace");
     private static class Cache_ICDAddImageInfoToNotificationDictionary { internal static nint Value; }
     public static short ICDAddImageInfoToNotificationDictionary(void* arg_dict, uint arg_width, uint arg_height, uint arg_bytesPerRow, uint arg_dataStartRow, uint arg_dataNumberOfRows, uint arg_dataSize, void* arg_dataBuffer) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, uint, uint, uint, void*, short>) ObjCRuntime.Export(ref Cache_ICDAddImageInfoToNotificationDictionary.Value, Native.Library, "ICDAddImageInfoToNotificationDictionary"))(arg_dict, arg_width, arg_height, arg_bytesPerRow, arg_dataStartRow, arg_dataNumberOfRows, arg_dataSize, arg_dataBuffer);
+        PommeFrameworksDispatch.call_ptr_uint_uint_uint_uint_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDAddImageInfoToNotificationDictionary.Value, Native.Library, "ICDAddImageInfoToNotificationDictionary"), arg_dict, arg_width, arg_height, arg_bytesPerRow, arg_dataStartRow, arg_dataNumberOfRows, arg_dataSize, arg_dataBuffer, "ICDAddImageInfoToNotificationDictionary");
     private static class Cache_ICDAddBandInfoToNotificationDictionary { internal static nint Value; }
     public static short ICDAddBandInfoToNotificationDictionary(void* arg_dict, uint arg_width, uint arg_height, uint arg_bitsPerPixel, uint arg_bitsPerComponent, uint arg_numComponents, uint arg_endianness, uint arg_pixelDataType, uint arg_bytesPerRow, uint arg_dataStartRow, uint arg_dataNumberOfRows, uint arg_dataSize, void* arg_dataBuffer) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, void*, short>) ObjCRuntime.Export(ref Cache_ICDAddBandInfoToNotificationDictionary.Value, Native.Library, "ICDAddBandInfoToNotificationDictionary"))(arg_dict, arg_width, arg_height, arg_bitsPerPixel, arg_bitsPerComponent, arg_numComponents, arg_endianness, arg_pixelDataType, arg_bytesPerRow, arg_dataStartRow, arg_dataNumberOfRows, arg_dataSize, arg_dataBuffer);
+        PommeFrameworksDispatch.call_ptr_uint_uint_uint_uint_uint_uint_uint_uint_uint_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDAddBandInfoToNotificationDictionary.Value, Native.Library, "ICDAddBandInfoToNotificationDictionary"), arg_dict, arg_width, arg_height, arg_bitsPerPixel, arg_bitsPerComponent, arg_numComponents, arg_endianness, arg_pixelDataType, arg_bytesPerRow, arg_dataStartRow, arg_dataNumberOfRows, arg_dataSize, arg_dataBuffer, "ICDAddBandInfoToNotificationDictionary");
     private static class Cache_ICDSendNotification { internal static nint Value; }
     public static short ICDSendNotification(ICADevices.ICASendNotificationPB* arg_pb) =>
-        ((delegate* unmanaged<ICADevices.ICASendNotificationPB*, short>) ObjCRuntime.Export(ref Cache_ICDSendNotification.Value, Native.Library, "ICDSendNotification"))(arg_pb);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDSendNotification.Value, Native.Library, "ICDSendNotification"), arg_pb, "ICDSendNotification");
     private static class Cache_ICDSendNotificationAndWaitForReply { internal static nint Value; }
     public static short ICDSendNotificationAndWaitForReply(ICADevices.ICASendNotificationPB* arg_pb) =>
-        ((delegate* unmanaged<ICADevices.ICASendNotificationPB*, short>) ObjCRuntime.Export(ref Cache_ICDSendNotificationAndWaitForReply.Value, Native.Library, "ICDSendNotificationAndWaitForReply"))(arg_pb);
+        PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDSendNotificationAndWaitForReply.Value, Native.Library, "ICDSendNotificationAndWaitForReply"), arg_pb, "ICDSendNotificationAndWaitForReply");
     private static class Cache_kICADevicesArrayKey { internal static nint Value; }
     public static void* kICADevicesArrayKey => *(void**)ObjCRuntime.Export(ref Cache_kICADevicesArrayKey.Value, Native.Library, "kICADevicesArrayKey");
     private static class Cache_kICAObjectKey { internal static nint Value; }

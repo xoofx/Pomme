@@ -15,133 +15,133 @@ public static unsafe partial class DeviceDiscoveryExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDisplayNameCategoryProtocolTypeIdentifier { internal static nint Value; }
         public DDDevice InitWithDisplayNameCategoryProtocolTypeIdentifier(Foundation.NSString arg_displayName, DeviceDiscoveryExtension.DDDeviceCategory arg_category, UniformTypeIdentifiers.UTType arg_protocolType, Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, DeviceDiscoveryExtension.DDDeviceCategory, UniformTypeIdentifiers.UTType, Foundation.NSString, DDDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDisplayNameCategoryProtocolTypeIdentifier.Value, Native.Library, "initWithDisplayName:category:protocolType:identifier:"u8), arg_displayName, arg_category, arg_protocolType, arg_identifier);
+            new DDDevice(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDisplayNameCategoryProtocolTypeIdentifier.Value, Native.Library, "initWithDisplayName:category:protocolType:identifier:"u8), arg_displayName.Handle, (long)arg_category, arg_protocolType.Handle, arg_identifier.Handle));
         private static class Cache_DeviceSupports { internal static nint Value; }
         public DeviceDiscoveryExtension.DDDeviceSupports DeviceSupports() =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceSupports>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceSupports.Value, Native.Library, "deviceSupports"u8));
+            (DeviceDiscoveryExtension.DDDeviceSupports)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DeviceSupports.Value, Native.Library, "deviceSupports"u8));
         private static class Cache_SetDeviceSupports { internal static nint Value; }
         public void SetDeviceSupports(DeviceDiscoveryExtension.DDDeviceSupports arg_deviceSupports) =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceSupports, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDeviceSupports.Value, Native.Library, "setDeviceSupports:"u8), arg_deviceSupports);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetDeviceSupports.Value, Native.Library, "setDeviceSupports:"u8), (ulong)arg_deviceSupports);
         private static class Cache_BluetoothIdentifier { internal static nint Value; }
         public Foundation.NSUUID BluetoothIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BluetoothIdentifier.Value, Native.Library, "bluetoothIdentifier"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BluetoothIdentifier.Value, Native.Library, "bluetoothIdentifier"u8)));
         private static class Cache_SetBluetoothIdentifier { internal static nint Value; }
         public void SetBluetoothIdentifier(Foundation.NSUUID arg_bluetoothIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBluetoothIdentifier.Value, Native.Library, "setBluetoothIdentifier:"u8), arg_bluetoothIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBluetoothIdentifier.Value, Native.Library, "setBluetoothIdentifier:"u8), arg_bluetoothIdentifier.Handle);
         private static class Cache_Category { internal static nint Value; }
         public DeviceDiscoveryExtension.DDDeviceCategory Category() =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceCategory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
+            (DeviceDiscoveryExtension.DDDeviceCategory)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
         private static class Cache_SetCategory { internal static nint Value; }
         public void SetCategory(DeviceDiscoveryExtension.DDDeviceCategory arg_category) =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceCategory, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), (long)arg_category);
         private static class Cache_DisplayImageName { internal static nint Value; }
         public Foundation.NSString DisplayImageName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayImageName.Value, Native.Library, "displayImageName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayImageName.Value, Native.Library, "displayImageName"u8)));
         private static class Cache_SetDisplayImageName { internal static nint Value; }
         public void SetDisplayImageName(Foundation.NSString arg_displayImageName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayImageName.Value, Native.Library, "setDisplayImageName:"u8), arg_displayImageName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayImageName.Value, Native.Library, "setDisplayImageName:"u8), arg_displayImageName.Handle);
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
         private static class Cache_SetDisplayName { internal static nint Value; }
         public void SetDisplayName(Foundation.NSString arg_displayName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayName.Value, Native.Library, "setDisplayName:"u8), arg_displayName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplayName.Value, Native.Library, "setDisplayName:"u8), arg_displayName.Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_SetIdentifier { internal static nint Value; }
         public void SetIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifier.Value, Native.Library, "setIdentifier:"u8), arg_identifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifier.Value, Native.Library, "setIdentifier:"u8), arg_identifier.Handle);
         private static class Cache_MediaPlaybackState { internal static nint Value; }
         public DeviceDiscoveryExtension.DDDeviceMediaPlaybackState MediaPlaybackState() =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceMediaPlaybackState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaPlaybackState.Value, Native.Library, "mediaPlaybackState"u8));
+            (DeviceDiscoveryExtension.DDDeviceMediaPlaybackState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MediaPlaybackState.Value, Native.Library, "mediaPlaybackState"u8));
         private static class Cache_SetMediaPlaybackState { internal static nint Value; }
         public void SetMediaPlaybackState(DeviceDiscoveryExtension.DDDeviceMediaPlaybackState arg_mediaPlaybackState) =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceMediaPlaybackState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMediaPlaybackState.Value, Native.Library, "setMediaPlaybackState:"u8), arg_mediaPlaybackState);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMediaPlaybackState.Value, Native.Library, "setMediaPlaybackState:"u8), (long)arg_mediaPlaybackState);
         private static class Cache_MediaContentTitle { internal static nint Value; }
         public Foundation.NSString MediaContentTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaContentTitle.Value, Native.Library, "mediaContentTitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaContentTitle.Value, Native.Library, "mediaContentTitle"u8)));
         private static class Cache_SetMediaContentTitle { internal static nint Value; }
         public void SetMediaContentTitle(Foundation.NSString arg_mediaContentTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMediaContentTitle.Value, Native.Library, "setMediaContentTitle:"u8), arg_mediaContentTitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMediaContentTitle.Value, Native.Library, "setMediaContentTitle:"u8), arg_mediaContentTitle.Handle);
         private static class Cache_MediaContentSubtitle { internal static nint Value; }
         public Foundation.NSString MediaContentSubtitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaContentSubtitle.Value, Native.Library, "mediaContentSubtitle"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaContentSubtitle.Value, Native.Library, "mediaContentSubtitle"u8)));
         private static class Cache_SetMediaContentSubtitle { internal static nint Value; }
         public void SetMediaContentSubtitle(Foundation.NSString arg_mediaContentSubtitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMediaContentSubtitle.Value, Native.Library, "setMediaContentSubtitle:"u8), arg_mediaContentSubtitle);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMediaContentSubtitle.Value, Native.Library, "setMediaContentSubtitle:"u8), arg_mediaContentSubtitle.Handle);
         private static class Cache_NetworkEndpoint { internal static nint Value; }
         public ObjCRuntime.NSObject NetworkEndpoint() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkEndpoint.Value, Native.Library, "networkEndpoint"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkEndpoint.Value, Native.Library, "networkEndpoint"u8)));
         private static class Cache_SetNetworkEndpoint { internal static nint Value; }
         public void SetNetworkEndpoint(ObjCRuntime.NSObject arg_networkEndpoint) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkEndpoint.Value, Native.Library, "setNetworkEndpoint:"u8), arg_networkEndpoint);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkEndpoint.Value, Native.Library, "setNetworkEndpoint:"u8), arg_networkEndpoint.Handle);
         private static class Cache_InstanceProtocol { internal static nint Value; }
         public DeviceDiscoveryExtension.DDDeviceProtocol InstanceProtocol() =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceProtocol.Value, Native.Library, "protocol"u8));
+            (DeviceDiscoveryExtension.DDDeviceProtocol)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_InstanceProtocol.Value, Native.Library, "protocol"u8));
         private static class Cache_SetProtocol { internal static nint Value; }
         public void SetProtocol(DeviceDiscoveryExtension.DDDeviceProtocol arg_protocol) =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProtocol.Value, Native.Library, "setProtocol:"u8), arg_protocol);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetProtocol.Value, Native.Library, "setProtocol:"u8), (long)arg_protocol);
         private static class Cache_ProtocolType { internal static nint Value; }
         public UniformTypeIdentifiers.UTType ProtocolType() =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProtocolType.Value, Native.Library, "protocolType"u8));
+            new UniformTypeIdentifiers.UTType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProtocolType.Value, Native.Library, "protocolType"u8)));
         private static class Cache_SetProtocolType { internal static nint Value; }
         public void SetProtocolType(UniformTypeIdentifiers.UTType arg_protocolType) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProtocolType.Value, Native.Library, "setProtocolType:"u8), arg_protocolType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProtocolType.Value, Native.Library, "setProtocolType:"u8), arg_protocolType.Handle);
         private static class Cache_State { internal static nint Value; }
         public DeviceDiscoveryExtension.DDDeviceState State() =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (DeviceDiscoveryExtension.DDDeviceState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_SetState { internal static nint Value; }
         public void SetState(DeviceDiscoveryExtension.DDDeviceState arg_state) =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetState.Value, Native.Library, "setState:"u8), arg_state);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetState.Value, Native.Library, "setState:"u8), (long)arg_state);
         private static class Cache_SSID { internal static nint Value; }
         public Foundation.NSString SSID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SSID.Value, Native.Library, "SSID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SSID.Value, Native.Library, "SSID"u8)));
         private static class Cache_SetSSID { internal static nint Value; }
         public void SetSSID(Foundation.NSString arg_SSID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSSID.Value, Native.Library, "setSSID:"u8), arg_SSID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSSID.Value, Native.Library, "setSSID:"u8), arg_SSID.Handle);
         private static class Cache_SupportsGrouping { internal static nint Value; }
         public bool SupportsGrouping() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsGrouping.Value, Native.Library, "supportsGrouping"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsGrouping.Value, Native.Library, "supportsGrouping"u8));
         private static class Cache_SetSupportsGrouping { internal static nint Value; }
         public void SetSupportsGrouping(bool arg_supportsGrouping) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsGrouping.Value, Native.Library, "setSupportsGrouping:"u8), arg_supportsGrouping);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsGrouping.Value, Native.Library, "setSupportsGrouping:"u8), arg_supportsGrouping);
         private static class Cache_TxtRecordData { internal static nint Value; }
         public Foundation.NSData TxtRecordData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TxtRecordData.Value, Native.Library, "txtRecordData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TxtRecordData.Value, Native.Library, "txtRecordData"u8)));
         private static class Cache_SetTxtRecordData { internal static nint Value; }
         public void SetTxtRecordData(Foundation.NSData arg_txtRecordData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTxtRecordData.Value, Native.Library, "setTxtRecordData:"u8), arg_txtRecordData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTxtRecordData.Value, Native.Library, "setTxtRecordData:"u8), arg_txtRecordData.Handle);
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_SetUrl { internal static nint Value; }
         public void SetUrl(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUrl.Value, Native.Library, "setUrl:"u8), arg_url);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUrl.Value, Native.Library, "setUrl:"u8), arg_url.Handle);
         private static class Cache_WifiAwareServiceName { internal static nint Value; }
         public Foundation.NSString WifiAwareServiceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WifiAwareServiceName.Value, Native.Library, "wifiAwareServiceName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WifiAwareServiceName.Value, Native.Library, "wifiAwareServiceName"u8)));
         private static class Cache_SetWifiAwareServiceName { internal static nint Value; }
         public void SetWifiAwareServiceName(Foundation.NSString arg_wifiAwareServiceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWifiAwareServiceName.Value, Native.Library, "setWifiAwareServiceName:"u8), arg_wifiAwareServiceName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWifiAwareServiceName.Value, Native.Library, "setWifiAwareServiceName:"u8), arg_wifiAwareServiceName.Handle);
         private static class Cache_WifiAwareServiceRole { internal static nint Value; }
         public DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole WifiAwareServiceRole() =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WifiAwareServiceRole.Value, Native.Library, "wifiAwareServiceRole"u8));
+            (DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_WifiAwareServiceRole.Value, Native.Library, "wifiAwareServiceRole"u8));
         private static class Cache_SetWifiAwareServiceRole { internal static nint Value; }
         public void SetWifiAwareServiceRole(DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole arg_wifiAwareServiceRole) =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceWiFiAwareServiceRole, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWifiAwareServiceRole.Value, Native.Library, "setWifiAwareServiceRole:"u8), arg_wifiAwareServiceRole);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetWifiAwareServiceRole.Value, Native.Library, "setWifiAwareServiceRole:"u8), (long)arg_wifiAwareServiceRole);
         private static class Cache_WifiAwareModelName { internal static nint Value; }
         public Foundation.NSString WifiAwareModelName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WifiAwareModelName.Value, Native.Library, "wifiAwareModelName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WifiAwareModelName.Value, Native.Library, "wifiAwareModelName"u8)));
         private static class Cache_SetWifiAwareModelName { internal static nint Value; }
         public void SetWifiAwareModelName(Foundation.NSString arg_wifiAwareModelName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWifiAwareModelName.Value, Native.Library, "setWifiAwareModelName:"u8), arg_wifiAwareModelName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWifiAwareModelName.Value, Native.Library, "setWifiAwareModelName:"u8), arg_wifiAwareModelName.Handle);
         private static class Cache_WifiAwareVendorName { internal static nint Value; }
         public Foundation.NSString WifiAwareVendorName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WifiAwareVendorName.Value, Native.Library, "wifiAwareVendorName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WifiAwareVendorName.Value, Native.Library, "wifiAwareVendorName"u8)));
         private static class Cache_SetWifiAwareVendorName { internal static nint Value; }
         public void SetWifiAwareVendorName(Foundation.NSString arg_wifiAwareVendorName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWifiAwareVendorName.Value, Native.Library, "setWifiAwareVendorName:"u8), arg_wifiAwareVendorName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWifiAwareVendorName.Value, Native.Library, "setWifiAwareVendorName:"u8), arg_wifiAwareVendorName.Handle);
     }
     public readonly partial struct DDDeviceEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -152,13 +152,13 @@ public static unsafe partial class DeviceDiscoveryExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEventTypeDevice { internal static nint Value; }
         public DDDeviceEvent InitWithEventTypeDevice(DeviceDiscoveryExtension.DDEventType arg_type, DeviceDiscoveryExtension.DDDevice arg_device) =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDEventType, DeviceDiscoveryExtension.DDDevice, DDDeviceEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEventTypeDevice.Value, Native.Library, "initWithEventType:device:"u8), arg_type, arg_device);
+            new DDDeviceEvent(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEventTypeDevice.Value, Native.Library, "initWithEventType:device:"u8), (long)arg_type, arg_device.Handle));
         private static class Cache_Device { internal static nint Value; }
         public DeviceDiscoveryExtension.DDDevice Device() =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
+            new DeviceDiscoveryExtension.DDDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_EventType { internal static nint Value; }
         public DeviceDiscoveryExtension.DDEventType EventType() =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDEventType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EventType.Value, Native.Library, "eventType"u8));
+            (DeviceDiscoveryExtension.DDEventType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_EventType.Value, Native.Library, "eventType"u8));
     }
     public readonly partial struct DDDiscoverySession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -169,7 +169,7 @@ public static unsafe partial class DeviceDiscoveryExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReportEvent { internal static nint Value; }
         public void ReportEvent(DeviceDiscoveryExtension.DDDeviceEvent arg_inEvent) =>
-            ((delegate* unmanaged<nint, nint, DeviceDiscoveryExtension.DDDeviceEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportEvent.Value, Native.Library, "reportEvent:"u8), arg_inEvent);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReportEvent.Value, Native.Library, "reportEvent:"u8), arg_inEvent.Handle);
     }
     public enum DDDeviceProtocol : long
     {
@@ -232,19 +232,19 @@ public static unsafe partial class DeviceDiscoveryExtension
     }
     private static class Cache_DDDeviceProtocolToString { internal static nint Value; }
     public static Foundation.NSString DDDeviceProtocolToString(DeviceDiscoveryExtension.DDDeviceProtocol arg_inValue) =>
-        ((delegate* unmanaged<DeviceDiscoveryExtension.DDDeviceProtocol, Foundation.NSString>) ObjCRuntime.Export(ref Cache_DDDeviceProtocolToString.Value, Native.Library, "DDDeviceProtocolToString"))(arg_inValue);
+        new Foundation.NSString(PommeFrameworksDispatch.call_long_nint(ObjCRuntime.Export(ref Cache_DDDeviceProtocolToString.Value, Native.Library, "DDDeviceProtocolToString"), (long)arg_inValue, "DDDeviceProtocolToString"));
     private static class Cache_DDDeviceCategoryToString { internal static nint Value; }
     public static Foundation.NSString DDDeviceCategoryToString(DeviceDiscoveryExtension.DDDeviceCategory arg_inValue) =>
-        ((delegate* unmanaged<DeviceDiscoveryExtension.DDDeviceCategory, Foundation.NSString>) ObjCRuntime.Export(ref Cache_DDDeviceCategoryToString.Value, Native.Library, "DDDeviceCategoryToString"))(arg_inValue);
+        new Foundation.NSString(PommeFrameworksDispatch.call_long_nint(ObjCRuntime.Export(ref Cache_DDDeviceCategoryToString.Value, Native.Library, "DDDeviceCategoryToString"), (long)arg_inValue, "DDDeviceCategoryToString"));
     private static class Cache_DDDeviceStateToString { internal static nint Value; }
     public static Foundation.NSString DDDeviceStateToString(DeviceDiscoveryExtension.DDDeviceState arg_inValue) =>
-        ((delegate* unmanaged<DeviceDiscoveryExtension.DDDeviceState, Foundation.NSString>) ObjCRuntime.Export(ref Cache_DDDeviceStateToString.Value, Native.Library, "DDDeviceStateToString"))(arg_inValue);
+        new Foundation.NSString(PommeFrameworksDispatch.call_long_nint(ObjCRuntime.Export(ref Cache_DDDeviceStateToString.Value, Native.Library, "DDDeviceStateToString"), (long)arg_inValue, "DDDeviceStateToString"));
     private static class Cache_DDDeviceMediaPlaybackStateToString { internal static nint Value; }
     public static Foundation.NSString DDDeviceMediaPlaybackStateToString(DeviceDiscoveryExtension.DDDeviceMediaPlaybackState arg_inValue) =>
-        ((delegate* unmanaged<DeviceDiscoveryExtension.DDDeviceMediaPlaybackState, Foundation.NSString>) ObjCRuntime.Export(ref Cache_DDDeviceMediaPlaybackStateToString.Value, Native.Library, "DDDeviceMediaPlaybackStateToString"))(arg_inValue);
+        new Foundation.NSString(PommeFrameworksDispatch.call_long_nint(ObjCRuntime.Export(ref Cache_DDDeviceMediaPlaybackStateToString.Value, Native.Library, "DDDeviceMediaPlaybackStateToString"), (long)arg_inValue, "DDDeviceMediaPlaybackStateToString"));
     private static class Cache_DDEventTypeToString { internal static nint Value; }
     public static Foundation.NSString DDEventTypeToString(DeviceDiscoveryExtension.DDEventType arg_inValue) =>
-        ((delegate* unmanaged<DeviceDiscoveryExtension.DDEventType, Foundation.NSString>) ObjCRuntime.Export(ref Cache_DDEventTypeToString.Value, Native.Library, "DDEventTypeToString"))(arg_inValue);
+        new Foundation.NSString(PommeFrameworksDispatch.call_long_nint(ObjCRuntime.Export(ref Cache_DDEventTypeToString.Value, Native.Library, "DDEventTypeToString"), (long)arg_inValue, "DDEventTypeToString"));
     private static class Cache_DDDeviceProtocolStringInvalid { internal static nint Value; }
     public static Foundation.NSString DDDeviceProtocolStringInvalid => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_DDDeviceProtocolStringInvalid.Value, Native.Library, "DDDeviceProtocolStringInvalid");
     private static class Cache_DDDeviceProtocolStringDIAL { internal static nint Value; }

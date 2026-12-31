@@ -15,34 +15,34 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_OpenWithLocalFlowEndpointCompletionHandler { internal static nint Value; }
         public void OpenWithLocalFlowEndpointCompletionHandler(ObjCRuntime.NSObject arg_localEndpoint, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpenWithLocalFlowEndpointCompletionHandler.Value, Native.Library, "openWithLocalFlowEndpoint:completionHandler:"u8), arg_localEndpoint, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_OpenWithLocalFlowEndpointCompletionHandler.Value, Native.Library, "openWithLocalFlowEndpoint:completionHandler:"u8), arg_localEndpoint.Handle, arg_completionHandler);
         private static class Cache_OpenWithLocalEndpointCompletionHandler { internal static nint Value; }
         public void OpenWithLocalEndpointCompletionHandler(NetworkExtension.NWHostEndpoint arg_localEndpoint, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWHostEndpoint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpenWithLocalEndpointCompletionHandler.Value, Native.Library, "openWithLocalEndpoint:completionHandler:"u8), arg_localEndpoint, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_OpenWithLocalEndpointCompletionHandler.Value, Native.Library, "openWithLocalEndpoint:completionHandler:"u8), arg_localEndpoint.Handle, arg_completionHandler);
         private static class Cache_CloseReadWithError { internal static nint Value; }
         public void CloseReadWithError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CloseReadWithError.Value, Native.Library, "closeReadWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CloseReadWithError.Value, Native.Library, "closeReadWithError:"u8), arg_error.Handle);
         private static class Cache_CloseWriteWithError { internal static nint Value; }
         public void CloseWriteWithError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CloseWriteWithError.Value, Native.Library, "closeWriteWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CloseWriteWithError.Value, Native.Library, "closeWriteWithError:"u8), arg_error.Handle);
         private static class Cache_SetMetadata { internal static nint Value; }
         public void SetMetadata(ObjCRuntime.NSObject arg_parameters) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMetadata.Value, Native.Library, "setMetadata:"u8), arg_parameters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMetadata.Value, Native.Library, "setMetadata:"u8), arg_parameters.Handle);
         private static class Cache_MetaData { internal static nint Value; }
         public NetworkExtension.NEFlowMetaData MetaData() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFlowMetaData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MetaData.Value, Native.Library, "metaData"u8));
+            new NetworkExtension.NEFlowMetaData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MetaData.Value, Native.Library, "metaData"u8)));
         private static class Cache_NetworkInterface { internal static nint Value; }
         public ObjCRuntime.NSObject NetworkInterface() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkInterface.Value, Native.Library, "networkInterface"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkInterface.Value, Native.Library, "networkInterface"u8)));
         private static class Cache_SetNetworkInterface { internal static nint Value; }
         public void SetNetworkInterface(ObjCRuntime.NSObject arg_networkInterface) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkInterface.Value, Native.Library, "setNetworkInterface:"u8), arg_networkInterface);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkInterface.Value, Native.Library, "setNetworkInterface:"u8), arg_networkInterface.Handle);
         private static class Cache_RemoteHostname { internal static nint Value; }
         public Foundation.NSString RemoteHostname() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteHostname.Value, Native.Library, "remoteHostname"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteHostname.Value, Native.Library, "remoteHostname"u8)));
         private static class Cache_IsBound { internal static nint Value; }
         public bool IsBound() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsBound.Value, Native.Library, "isBound"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsBound.Value, Native.Library, "isBound"u8));
     }
     public readonly partial struct NWHostEndpoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -53,13 +53,13 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NWEndpoint AsNWEndpoint => new(Handle);
         private static class Cache_EndpointWithHostnamePort { internal static nint Value; }
         public static NWHostEndpoint EndpointWithHostnamePort(Foundation.NSString arg_hostname, Foundation.NSString arg_port) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, NWHostEndpoint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EndpointWithHostnamePort.Value, Native.Library, "endpointWithHostname:port:"u8), arg_hostname, arg_port);
+            new NWHostEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EndpointWithHostnamePort.Value, Native.Library, "endpointWithHostname:port:"u8), arg_hostname.Handle, arg_port.Handle));
         private static class Cache_Hostname { internal static nint Value; }
         public Foundation.NSString Hostname() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Hostname.Value, Native.Library, "hostname"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Hostname.Value, Native.Library, "hostname"u8)));
         private static class Cache_Port { internal static nint Value; }
         public Foundation.NSString Port() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Port.Value, Native.Library, "port"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Port.Value, Native.Library, "port"u8)));
     }
     public readonly partial struct NWEndpoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -82,16 +82,16 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SourceAppUniqueIdentifier { internal static nint Value; }
         public Foundation.NSData SourceAppUniqueIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceAppUniqueIdentifier.Value, Native.Library, "sourceAppUniqueIdentifier"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceAppUniqueIdentifier.Value, Native.Library, "sourceAppUniqueIdentifier"u8)));
         private static class Cache_SourceAppSigningIdentifier { internal static nint Value; }
         public Foundation.NSString SourceAppSigningIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceAppSigningIdentifier.Value, Native.Library, "sourceAppSigningIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceAppSigningIdentifier.Value, Native.Library, "sourceAppSigningIdentifier"u8)));
         private static class Cache_SourceAppAuditToken { internal static nint Value; }
         public Foundation.NSData SourceAppAuditToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceAppAuditToken.Value, Native.Library, "sourceAppAuditToken"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceAppAuditToken.Value, Native.Library, "sourceAppAuditToken"u8)));
         private static class Cache_FilterFlowIdentifier { internal static nint Value; }
         public Foundation.NSUUID FilterFlowIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterFlowIdentifier.Value, Native.Library, "filterFlowIdentifier"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterFlowIdentifier.Value, Native.Library, "filterFlowIdentifier"u8)));
     }
     public readonly partial struct NEProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -102,25 +102,25 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SleepWithCompletionHandler { internal static nint Value; }
         public void SleepWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SleepWithCompletionHandler.Value, Native.Library, "sleepWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SleepWithCompletionHandler.Value, Native.Library, "sleepWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Wake { internal static nint Value; }
         public void Wake() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Wake.Value, Native.Library, "wake"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Wake.Value, Native.Library, "wake"u8));
         private static class Cache_CreateTCPConnectionToEndpointEnableTLSTLSParametersDelegate { internal static nint Value; }
         public NetworkExtension.NWTCPConnection CreateTCPConnectionToEndpointEnableTLSTLSParametersDelegate(NetworkExtension.NWEndpoint arg_remoteEndpoint, bool arg_enableTLS, NetworkExtension.NWTLSParameters arg_TLSParameters, ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint, bool, NetworkExtension.NWTLSParameters, ObjCRuntime.ObjCObject, NetworkExtension.NWTCPConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateTCPConnectionToEndpointEnableTLSTLSParametersDelegate.Value, Native.Library, "createTCPConnectionToEndpoint:enableTLS:TLSParameters:delegate:"u8), arg_remoteEndpoint, arg_enableTLS, arg_TLSParameters, arg_delegate);
+            new NetworkExtension.NWTCPConnection(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateTCPConnectionToEndpointEnableTLSTLSParametersDelegate.Value, Native.Library, "createTCPConnectionToEndpoint:enableTLS:TLSParameters:delegate:"u8), arg_remoteEndpoint.Handle, arg_enableTLS, arg_TLSParameters.Handle, arg_delegate.Handle));
         private static class Cache_CreateUDPSessionToEndpointFromEndpoint { internal static nint Value; }
         public NetworkExtension.NWUDPSession CreateUDPSessionToEndpointFromEndpoint(NetworkExtension.NWEndpoint arg_remoteEndpoint, NetworkExtension.NWHostEndpoint arg_localEndpoint) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint, NetworkExtension.NWHostEndpoint, NetworkExtension.NWUDPSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateUDPSessionToEndpointFromEndpoint.Value, Native.Library, "createUDPSessionToEndpoint:fromEndpoint:"u8), arg_remoteEndpoint, arg_localEndpoint);
+            new NetworkExtension.NWUDPSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateUDPSessionToEndpointFromEndpoint.Value, Native.Library, "createUDPSessionToEndpoint:fromEndpoint:"u8), arg_remoteEndpoint.Handle, arg_localEndpoint.Handle));
         private static class Cache_DisplayMessageCompletionHandler { internal static nint Value; }
         public void DisplayMessageCompletionHandler(Foundation.NSString arg_message, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayMessageCompletionHandler.Value, Native.Library, "displayMessage:completionHandler:"u8), arg_message, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayMessageCompletionHandler.Value, Native.Library, "displayMessage:completionHandler:"u8), arg_message.Handle, arg_completionHandler);
         private static class Cache_StartSystemExtensionMode { internal static nint Value; }
         public static void StartSystemExtensionMode() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartSystemExtensionMode.Value, Native.Library, "startSystemExtensionMode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartSystemExtensionMode.Value, Native.Library, "startSystemExtensionMode"u8));
         private static class Cache_DefaultPath { internal static nint Value; }
         public NetworkExtension.NWPath DefaultPath() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWPath>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultPath.Value, Native.Library, "defaultPath"u8));
+            new NetworkExtension.NWPath(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DefaultPath.Value, Native.Library, "defaultPath"u8)));
     }
     public readonly partial struct NWTCPConnection(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -131,49 +131,49 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithUpgradeForConnection { internal static nint Value; }
         public NWTCPConnection InitWithUpgradeForConnection(NetworkExtension.NWTCPConnection arg_connection) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, NWTCPConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpgradeForConnection.Value, Native.Library, "initWithUpgradeForConnection:"u8), arg_connection);
+            new NWTCPConnection(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpgradeForConnection.Value, Native.Library, "initWithUpgradeForConnection:"u8), arg_connection.Handle));
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
         private static class Cache_ReadLengthCompletionHandler { internal static nint Value; }
         public void ReadLengthCompletionHandler(nuint arg_length, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nuint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadLengthCompletionHandler.Value, Native.Library, "readLength:completionHandler:"u8), arg_length, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReadLengthCompletionHandler.Value, Native.Library, "readLength:completionHandler:"u8), arg_length, arg_completion);
         private static class Cache_ReadMinimumLengthMaximumLengthCompletionHandler { internal static nint Value; }
         public void ReadMinimumLengthMaximumLengthCompletionHandler(nuint arg_minimum, nuint arg_maximum, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadMinimumLengthMaximumLengthCompletionHandler.Value, Native.Library, "readMinimumLength:maximumLength:completionHandler:"u8), arg_minimum, arg_maximum, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReadMinimumLengthMaximumLengthCompletionHandler.Value, Native.Library, "readMinimumLength:maximumLength:completionHandler:"u8), arg_minimum, arg_maximum, arg_completion);
         private static class Cache_WriteCompletionHandler { internal static nint Value; }
         public void WriteCompletionHandler(Foundation.NSData arg_data, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteCompletionHandler.Value, Native.Library, "write:completionHandler:"u8), arg_data, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteCompletionHandler.Value, Native.Library, "write:completionHandler:"u8), arg_data.Handle, arg_completion);
         private static class Cache_WriteClose { internal static nint Value; }
         public void WriteClose() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteClose.Value, Native.Library, "writeClose"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteClose.Value, Native.Library, "writeClose"u8));
         private static class Cache_State { internal static nint Value; }
         public NetworkExtension.NWTCPConnectionState State() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnectionState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (NetworkExtension.NWTCPConnectionState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_IsViable { internal static nint Value; }
         public bool IsViable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsViable.Value, Native.Library, "isViable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsViable.Value, Native.Library, "isViable"u8));
         private static class Cache_HasBetterPath { internal static nint Value; }
         public bool HasBetterPath() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasBetterPath.Value, Native.Library, "hasBetterPath"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasBetterPath.Value, Native.Library, "hasBetterPath"u8));
         private static class Cache_Endpoint { internal static nint Value; }
         public NetworkExtension.NWEndpoint Endpoint() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Endpoint.Value, Native.Library, "endpoint"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Endpoint.Value, Native.Library, "endpoint"u8)));
         private static class Cache_ConnectedPath { internal static nint Value; }
         public NetworkExtension.NWPath ConnectedPath() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWPath>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectedPath.Value, Native.Library, "connectedPath"u8));
+            new NetworkExtension.NWPath(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConnectedPath.Value, Native.Library, "connectedPath"u8)));
         private static class Cache_LocalAddress { internal static nint Value; }
         public NetworkExtension.NWEndpoint LocalAddress() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalAddress.Value, Native.Library, "localAddress"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalAddress.Value, Native.Library, "localAddress"u8)));
         private static class Cache_RemoteAddress { internal static nint Value; }
         public NetworkExtension.NWEndpoint RemoteAddress() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteAddress.Value, Native.Library, "remoteAddress"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteAddress.Value, Native.Library, "remoteAddress"u8)));
         private static class Cache_TxtRecord { internal static nint Value; }
         public Foundation.NSData TxtRecord() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TxtRecord.Value, Native.Library, "txtRecord"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TxtRecord.Value, Native.Library, "txtRecord"u8)));
         private static class Cache_Error { internal static nint Value; }
         public Foundation.NSError Error() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8)));
     }
     public readonly partial struct NWPath(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -184,16 +184,16 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsEqualToPath { internal static nint Value; }
         public bool IsEqualToPath(NetworkExtension.NWPath arg_path) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWPath, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToPath.Value, Native.Library, "isEqualToPath:"u8), arg_path);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToPath.Value, Native.Library, "isEqualToPath:"u8), arg_path.Handle);
         private static class Cache_Status { internal static nint Value; }
         public NetworkExtension.NWPathStatus Status() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWPathStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (NetworkExtension.NWPathStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_IsExpensive { internal static nint Value; }
         public bool IsExpensive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsExpensive.Value, Native.Library, "isExpensive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsExpensive.Value, Native.Library, "isExpensive"u8));
         private static class Cache_IsConstrained { internal static nint Value; }
         public bool IsConstrained() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsConstrained.Value, Native.Library, "isConstrained"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsConstrained.Value, Native.Library, "isConstrained"u8));
     }
     public readonly partial struct NWTLSParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -204,28 +204,28 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TLSSessionID { internal static nint Value; }
         public Foundation.NSData TLSSessionID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TLSSessionID.Value, Native.Library, "TLSSessionID"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TLSSessionID.Value, Native.Library, "TLSSessionID"u8)));
         private static class Cache_SetTLSSessionID { internal static nint Value; }
         public void SetTLSSessionID(Foundation.NSData arg_TLSSessionID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTLSSessionID.Value, Native.Library, "setTLSSessionID:"u8), arg_TLSSessionID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTLSSessionID.Value, Native.Library, "setTLSSessionID:"u8), arg_TLSSessionID.Handle);
         private static class Cache_SSLCipherSuites { internal static nint Value; }
         public Foundation.NSSet SSLCipherSuites() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SSLCipherSuites.Value, Native.Library, "SSLCipherSuites"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SSLCipherSuites.Value, Native.Library, "SSLCipherSuites"u8)));
         private static class Cache_SetSSLCipherSuites { internal static nint Value; }
         public void SetSSLCipherSuites(Foundation.NSSet arg_SSLCipherSuites) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSSLCipherSuites.Value, Native.Library, "setSSLCipherSuites:"u8), arg_SSLCipherSuites);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSSLCipherSuites.Value, Native.Library, "setSSLCipherSuites:"u8), arg_SSLCipherSuites.Handle);
         private static class Cache_MinimumSSLProtocolVersion { internal static nint Value; }
         public nuint MinimumSSLProtocolVersion() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumSSLProtocolVersion.Value, Native.Library, "minimumSSLProtocolVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MinimumSSLProtocolVersion.Value, Native.Library, "minimumSSLProtocolVersion"u8));
         private static class Cache_SetMinimumSSLProtocolVersion { internal static nint Value; }
         public void SetMinimumSSLProtocolVersion(nuint arg_minimumSSLProtocolVersion) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumSSLProtocolVersion.Value, Native.Library, "setMinimumSSLProtocolVersion:"u8), arg_minimumSSLProtocolVersion);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumSSLProtocolVersion.Value, Native.Library, "setMinimumSSLProtocolVersion:"u8), arg_minimumSSLProtocolVersion);
         private static class Cache_MaximumSSLProtocolVersion { internal static nint Value; }
         public nuint MaximumSSLProtocolVersion() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumSSLProtocolVersion.Value, Native.Library, "maximumSSLProtocolVersion"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaximumSSLProtocolVersion.Value, Native.Library, "maximumSSLProtocolVersion"u8));
         private static class Cache_SetMaximumSSLProtocolVersion { internal static nint Value; }
         public void SetMaximumSSLProtocolVersion(nuint arg_maximumSSLProtocolVersion) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumSSLProtocolVersion.Value, Native.Library, "setMaximumSSLProtocolVersion:"u8), arg_maximumSSLProtocolVersion);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumSSLProtocolVersion.Value, Native.Library, "setMaximumSSLProtocolVersion:"u8), arg_maximumSSLProtocolVersion);
     }
     public readonly partial struct NWUDPSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -236,43 +236,43 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithUpgradeForSession { internal static nint Value; }
         public NWUDPSession InitWithUpgradeForSession(NetworkExtension.NWUDPSession arg_session) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWUDPSession, NWUDPSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpgradeForSession.Value, Native.Library, "initWithUpgradeForSession:"u8), arg_session);
+            new NWUDPSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpgradeForSession.Value, Native.Library, "initWithUpgradeForSession:"u8), arg_session.Handle));
         private static class Cache_TryNextResolvedEndpoint { internal static nint Value; }
         public void TryNextResolvedEndpoint() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TryNextResolvedEndpoint.Value, Native.Library, "tryNextResolvedEndpoint"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TryNextResolvedEndpoint.Value, Native.Library, "tryNextResolvedEndpoint"u8));
         private static class Cache_SetReadHandlerMaxDatagrams { internal static nint Value; }
         public void SetReadHandlerMaxDatagrams(nint arg_handler, nuint arg_maxDatagrams) =>
-            ((delegate* unmanaged<nint, nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReadHandlerMaxDatagrams.Value, Native.Library, "setReadHandler:maxDatagrams:"u8), arg_handler, arg_maxDatagrams);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetReadHandlerMaxDatagrams.Value, Native.Library, "setReadHandler:maxDatagrams:"u8), arg_handler, arg_maxDatagrams);
         private static class Cache_WriteMultipleDatagramsCompletionHandler { internal static nint Value; }
         public void WriteMultipleDatagramsCompletionHandler(Foundation.NSArray arg_datagramArray, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteMultipleDatagramsCompletionHandler.Value, Native.Library, "writeMultipleDatagrams:completionHandler:"u8), arg_datagramArray, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteMultipleDatagramsCompletionHandler.Value, Native.Library, "writeMultipleDatagrams:completionHandler:"u8), arg_datagramArray.Handle, arg_completionHandler);
         private static class Cache_WriteDatagramCompletionHandler { internal static nint Value; }
         public void WriteDatagramCompletionHandler(Foundation.NSData arg_datagram, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteDatagramCompletionHandler.Value, Native.Library, "writeDatagram:completionHandler:"u8), arg_datagram, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteDatagramCompletionHandler.Value, Native.Library, "writeDatagram:completionHandler:"u8), arg_datagram.Handle, arg_completionHandler);
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
         private static class Cache_State { internal static nint Value; }
         public NetworkExtension.NWUDPSessionState State() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWUDPSessionState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (NetworkExtension.NWUDPSessionState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_Endpoint { internal static nint Value; }
         public NetworkExtension.NWEndpoint Endpoint() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Endpoint.Value, Native.Library, "endpoint"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Endpoint.Value, Native.Library, "endpoint"u8)));
         private static class Cache_ResolvedEndpoint { internal static nint Value; }
         public NetworkExtension.NWEndpoint ResolvedEndpoint() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvedEndpoint.Value, Native.Library, "resolvedEndpoint"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ResolvedEndpoint.Value, Native.Library, "resolvedEndpoint"u8)));
         private static class Cache_IsViable { internal static nint Value; }
         public bool IsViable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsViable.Value, Native.Library, "isViable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsViable.Value, Native.Library, "isViable"u8));
         private static class Cache_HasBetterPath { internal static nint Value; }
         public bool HasBetterPath() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasBetterPath.Value, Native.Library, "hasBetterPath"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasBetterPath.Value, Native.Library, "hasBetterPath"u8));
         private static class Cache_CurrentPath { internal static nint Value; }
         public NetworkExtension.NWPath CurrentPath() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWPath>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentPath.Value, Native.Library, "currentPath"u8));
+            new NetworkExtension.NWPath(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentPath.Value, Native.Library, "currentPath"u8)));
         private static class Cache_MaximumDatagramLength { internal static nint Value; }
         public nuint MaximumDatagramLength() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumDatagramLength.Value, Native.Library, "maximumDatagramLength"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaximumDatagramLength.Value, Native.Library, "maximumDatagramLength"u8));
     }
     public readonly partial struct NETunnelProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -283,25 +283,25 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEProvider AsNEProvider => new(Handle);
         private static class Cache_HandleAppMessageCompletionHandler { internal static nint Value; }
         public void HandleAppMessageCompletionHandler(Foundation.NSData arg_messageData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleAppMessageCompletionHandler.Value, Native.Library, "handleAppMessage:completionHandler:"u8), arg_messageData, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleAppMessageCompletionHandler.Value, Native.Library, "handleAppMessage:completionHandler:"u8), arg_messageData.Handle, arg_completionHandler);
         private static class Cache_SetTunnelNetworkSettingsCompletionHandler { internal static nint Value; }
         public void SetTunnelNetworkSettingsCompletionHandler(NetworkExtension.NETunnelNetworkSettings arg_tunnelNetworkSettings, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NETunnelNetworkSettings, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTunnelNetworkSettingsCompletionHandler.Value, Native.Library, "setTunnelNetworkSettings:completionHandler:"u8), arg_tunnelNetworkSettings, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTunnelNetworkSettingsCompletionHandler.Value, Native.Library, "setTunnelNetworkSettings:completionHandler:"u8), arg_tunnelNetworkSettings.Handle, arg_completionHandler);
         private static class Cache_ProtocolConfiguration { internal static nint Value; }
         public NetworkExtension.NEVPNProtocol ProtocolConfiguration() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProtocolConfiguration.Value, Native.Library, "protocolConfiguration"u8));
+            new NetworkExtension.NEVPNProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProtocolConfiguration.Value, Native.Library, "protocolConfiguration"u8)));
         private static class Cache_AppRules { internal static nint Value; }
         public Foundation.NSArray AppRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppRules.Value, Native.Library, "appRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppRules.Value, Native.Library, "appRules"u8)));
         private static class Cache_RoutingMethod { internal static nint Value; }
         public NetworkExtension.NETunnelProviderRoutingMethod RoutingMethod() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NETunnelProviderRoutingMethod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoutingMethod.Value, Native.Library, "routingMethod"u8));
+            (NetworkExtension.NETunnelProviderRoutingMethod)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RoutingMethod.Value, Native.Library, "routingMethod"u8));
         private static class Cache_Reasserting { internal static nint Value; }
         public bool Reasserting() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reasserting.Value, Native.Library, "reasserting"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Reasserting.Value, Native.Library, "reasserting"u8));
         private static class Cache_SetReasserting { internal static nint Value; }
         public void SetReasserting(bool arg_reasserting) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReasserting.Value, Native.Library, "setReasserting:"u8), arg_reasserting);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetReasserting.Value, Native.Library, "setReasserting:"u8), arg_reasserting);
     }
     public readonly partial struct NETunnelNetworkSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -314,22 +314,22 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTunnelRemoteAddress { internal static nint Value; }
         public NETunnelNetworkSettings InitWithTunnelRemoteAddress(Foundation.NSString arg_address) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NETunnelNetworkSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTunnelRemoteAddress.Value, Native.Library, "initWithTunnelRemoteAddress:"u8), arg_address);
+            new NETunnelNetworkSettings(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTunnelRemoteAddress.Value, Native.Library, "initWithTunnelRemoteAddress:"u8), arg_address.Handle));
         private static class Cache_TunnelRemoteAddress { internal static nint Value; }
         public Foundation.NSString TunnelRemoteAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TunnelRemoteAddress.Value, Native.Library, "tunnelRemoteAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TunnelRemoteAddress.Value, Native.Library, "tunnelRemoteAddress"u8)));
         private static class Cache_DNSSettings { internal static nint Value; }
         public NetworkExtension.NEDNSSettings DNSSettings() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DNSSettings.Value, Native.Library, "DNSSettings"u8));
+            new NetworkExtension.NEDNSSettings(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DNSSettings.Value, Native.Library, "DNSSettings"u8)));
         private static class Cache_SetDNSSettings { internal static nint Value; }
         public void SetDNSSettings(NetworkExtension.NEDNSSettings arg_DNSSettings) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSSettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDNSSettings.Value, Native.Library, "setDNSSettings:"u8), arg_DNSSettings);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDNSSettings.Value, Native.Library, "setDNSSettings:"u8), arg_DNSSettings.Handle);
         private static class Cache_ProxySettings { internal static nint Value; }
         public NetworkExtension.NEProxySettings ProxySettings() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProxySettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProxySettings.Value, Native.Library, "proxySettings"u8));
+            new NetworkExtension.NEProxySettings(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProxySettings.Value, Native.Library, "proxySettings"u8)));
         private static class Cache_SetProxySettings { internal static nint Value; }
         public void SetProxySettings(NetworkExtension.NEProxySettings arg_proxySettings) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProxySettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProxySettings.Value, Native.Library, "setProxySettings:"u8), arg_proxySettings);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProxySettings.Value, Native.Library, "setProxySettings:"u8), arg_proxySettings.Handle);
     }
     public readonly partial struct NEDNSSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -342,43 +342,43 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithServers { internal static nint Value; }
         public NEDNSSettings InitWithServers(Foundation.NSArray arg_servers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, NEDNSSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithServers.Value, Native.Library, "initWithServers:"u8), arg_servers);
+            new NEDNSSettings(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithServers.Value, Native.Library, "initWithServers:"u8), arg_servers.Handle));
         private static class Cache_DnsProtocol { internal static nint Value; }
         public NetworkExtension.NEDNSProtocol DnsProtocol() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DnsProtocol.Value, Native.Library, "dnsProtocol"u8));
+            (NetworkExtension.NEDNSProtocol)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DnsProtocol.Value, Native.Library, "dnsProtocol"u8));
         private static class Cache_Servers { internal static nint Value; }
         public Foundation.NSArray Servers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Servers.Value, Native.Library, "servers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Servers.Value, Native.Library, "servers"u8)));
         private static class Cache_SearchDomains { internal static nint Value; }
         public Foundation.NSArray SearchDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SearchDomains.Value, Native.Library, "searchDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SearchDomains.Value, Native.Library, "searchDomains"u8)));
         private static class Cache_SetSearchDomains { internal static nint Value; }
         public void SetSearchDomains(Foundation.NSArray arg_searchDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSearchDomains.Value, Native.Library, "setSearchDomains:"u8), arg_searchDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSearchDomains.Value, Native.Library, "setSearchDomains:"u8), arg_searchDomains.Handle);
         private static class Cache_DomainName { internal static nint Value; }
         public Foundation.NSString DomainName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DomainName.Value, Native.Library, "domainName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DomainName.Value, Native.Library, "domainName"u8)));
         private static class Cache_SetDomainName { internal static nint Value; }
         public void SetDomainName(Foundation.NSString arg_domainName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDomainName.Value, Native.Library, "setDomainName:"u8), arg_domainName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDomainName.Value, Native.Library, "setDomainName:"u8), arg_domainName.Handle);
         private static class Cache_MatchDomains { internal static nint Value; }
         public Foundation.NSArray MatchDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8)));
         private static class Cache_SetMatchDomains { internal static nint Value; }
         public void SetMatchDomains(Foundation.NSArray arg_matchDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomains.Value, Native.Library, "setMatchDomains:"u8), arg_matchDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomains.Value, Native.Library, "setMatchDomains:"u8), arg_matchDomains.Handle);
         private static class Cache_MatchDomainsNoSearch { internal static nint Value; }
         public bool MatchDomainsNoSearch() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDomainsNoSearch.Value, Native.Library, "matchDomainsNoSearch"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MatchDomainsNoSearch.Value, Native.Library, "matchDomainsNoSearch"u8));
         private static class Cache_SetMatchDomainsNoSearch { internal static nint Value; }
         public void SetMatchDomainsNoSearch(bool arg_matchDomainsNoSearch) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomainsNoSearch.Value, Native.Library, "setMatchDomainsNoSearch:"u8), arg_matchDomainsNoSearch);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomainsNoSearch.Value, Native.Library, "setMatchDomainsNoSearch:"u8), arg_matchDomainsNoSearch);
         private static class Cache_AllowFailover { internal static nint Value; }
         public bool AllowFailover() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowFailover.Value, Native.Library, "allowFailover"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowFailover.Value, Native.Library, "allowFailover"u8));
         private static class Cache_SetAllowFailover { internal static nint Value; }
         public void SetAllowFailover(bool arg_allowFailover) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowFailover.Value, Native.Library, "setAllowFailover:"u8), arg_allowFailover);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowFailover.Value, Native.Library, "setAllowFailover:"u8), arg_allowFailover);
     }
     public readonly partial struct NEProxySettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -391,64 +391,64 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AutoProxyConfigurationEnabled { internal static nint Value; }
         public bool AutoProxyConfigurationEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutoProxyConfigurationEnabled.Value, Native.Library, "autoProxyConfigurationEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AutoProxyConfigurationEnabled.Value, Native.Library, "autoProxyConfigurationEnabled"u8));
         private static class Cache_SetAutoProxyConfigurationEnabled { internal static nint Value; }
         public void SetAutoProxyConfigurationEnabled(bool arg_autoProxyConfigurationEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoProxyConfigurationEnabled.Value, Native.Library, "setAutoProxyConfigurationEnabled:"u8), arg_autoProxyConfigurationEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoProxyConfigurationEnabled.Value, Native.Library, "setAutoProxyConfigurationEnabled:"u8), arg_autoProxyConfigurationEnabled);
         private static class Cache_ProxyAutoConfigurationURL { internal static nint Value; }
         public Foundation.NSURL ProxyAutoConfigurationURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProxyAutoConfigurationURL.Value, Native.Library, "proxyAutoConfigurationURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProxyAutoConfigurationURL.Value, Native.Library, "proxyAutoConfigurationURL"u8)));
         private static class Cache_SetProxyAutoConfigurationURL { internal static nint Value; }
         public void SetProxyAutoConfigurationURL(Foundation.NSURL arg_proxyAutoConfigurationURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProxyAutoConfigurationURL.Value, Native.Library, "setProxyAutoConfigurationURL:"u8), arg_proxyAutoConfigurationURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProxyAutoConfigurationURL.Value, Native.Library, "setProxyAutoConfigurationURL:"u8), arg_proxyAutoConfigurationURL.Handle);
         private static class Cache_ProxyAutoConfigurationJavaScript { internal static nint Value; }
         public Foundation.NSString ProxyAutoConfigurationJavaScript() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProxyAutoConfigurationJavaScript.Value, Native.Library, "proxyAutoConfigurationJavaScript"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProxyAutoConfigurationJavaScript.Value, Native.Library, "proxyAutoConfigurationJavaScript"u8)));
         private static class Cache_SetProxyAutoConfigurationJavaScript { internal static nint Value; }
         public void SetProxyAutoConfigurationJavaScript(Foundation.NSString arg_proxyAutoConfigurationJavaScript) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProxyAutoConfigurationJavaScript.Value, Native.Library, "setProxyAutoConfigurationJavaScript:"u8), arg_proxyAutoConfigurationJavaScript);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProxyAutoConfigurationJavaScript.Value, Native.Library, "setProxyAutoConfigurationJavaScript:"u8), arg_proxyAutoConfigurationJavaScript.Handle);
         private static class Cache_HTTPEnabled { internal static nint Value; }
         public bool HTTPEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HTTPEnabled.Value, Native.Library, "HTTPEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HTTPEnabled.Value, Native.Library, "HTTPEnabled"u8));
         private static class Cache_SetHTTPEnabled { internal static nint Value; }
         public void SetHTTPEnabled(bool arg_HTTPEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHTTPEnabled.Value, Native.Library, "setHTTPEnabled:"u8), arg_HTTPEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHTTPEnabled.Value, Native.Library, "setHTTPEnabled:"u8), arg_HTTPEnabled);
         private static class Cache_HTTPServer { internal static nint Value; }
         public NetworkExtension.NEProxyServer HTTPServer() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProxyServer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HTTPServer.Value, Native.Library, "HTTPServer"u8));
+            new NetworkExtension.NEProxyServer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HTTPServer.Value, Native.Library, "HTTPServer"u8)));
         private static class Cache_SetHTTPServer { internal static nint Value; }
         public void SetHTTPServer(NetworkExtension.NEProxyServer arg_HTTPServer) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProxyServer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHTTPServer.Value, Native.Library, "setHTTPServer:"u8), arg_HTTPServer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHTTPServer.Value, Native.Library, "setHTTPServer:"u8), arg_HTTPServer.Handle);
         private static class Cache_HTTPSEnabled { internal static nint Value; }
         public bool HTTPSEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HTTPSEnabled.Value, Native.Library, "HTTPSEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HTTPSEnabled.Value, Native.Library, "HTTPSEnabled"u8));
         private static class Cache_SetHTTPSEnabled { internal static nint Value; }
         public void SetHTTPSEnabled(bool arg_HTTPSEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHTTPSEnabled.Value, Native.Library, "setHTTPSEnabled:"u8), arg_HTTPSEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHTTPSEnabled.Value, Native.Library, "setHTTPSEnabled:"u8), arg_HTTPSEnabled);
         private static class Cache_HTTPSServer { internal static nint Value; }
         public NetworkExtension.NEProxyServer HTTPSServer() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProxyServer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HTTPSServer.Value, Native.Library, "HTTPSServer"u8));
+            new NetworkExtension.NEProxyServer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HTTPSServer.Value, Native.Library, "HTTPSServer"u8)));
         private static class Cache_SetHTTPSServer { internal static nint Value; }
         public void SetHTTPSServer(NetworkExtension.NEProxyServer arg_HTTPSServer) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProxyServer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHTTPSServer.Value, Native.Library, "setHTTPSServer:"u8), arg_HTTPSServer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHTTPSServer.Value, Native.Library, "setHTTPSServer:"u8), arg_HTTPSServer.Handle);
         private static class Cache_ExcludeSimpleHostnames { internal static nint Value; }
         public bool ExcludeSimpleHostnames() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludeSimpleHostnames.Value, Native.Library, "excludeSimpleHostnames"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExcludeSimpleHostnames.Value, Native.Library, "excludeSimpleHostnames"u8));
         private static class Cache_SetExcludeSimpleHostnames { internal static nint Value; }
         public void SetExcludeSimpleHostnames(bool arg_excludeSimpleHostnames) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeSimpleHostnames.Value, Native.Library, "setExcludeSimpleHostnames:"u8), arg_excludeSimpleHostnames);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeSimpleHostnames.Value, Native.Library, "setExcludeSimpleHostnames:"u8), arg_excludeSimpleHostnames);
         private static class Cache_ExceptionList { internal static nint Value; }
         public Foundation.NSArray ExceptionList() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionList.Value, Native.Library, "exceptionList"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExceptionList.Value, Native.Library, "exceptionList"u8)));
         private static class Cache_SetExceptionList { internal static nint Value; }
         public void SetExceptionList(Foundation.NSArray arg_exceptionList) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExceptionList.Value, Native.Library, "setExceptionList:"u8), arg_exceptionList);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExceptionList.Value, Native.Library, "setExceptionList:"u8), arg_exceptionList.Handle);
         private static class Cache_MatchDomains { internal static nint Value; }
         public Foundation.NSArray MatchDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8)));
         private static class Cache_SetMatchDomains { internal static nint Value; }
         public void SetMatchDomains(Foundation.NSArray arg_matchDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomains.Value, Native.Library, "setMatchDomains:"u8), arg_matchDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomains.Value, Native.Library, "setMatchDomains:"u8), arg_matchDomains.Handle);
     }
     public readonly partial struct NEProxyServer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -461,31 +461,31 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithAddressPort { internal static nint Value; }
         public NEProxyServer InitWithAddressPort(Foundation.NSString arg_address, nint arg_port) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, NEProxyServer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressPort.Value, Native.Library, "initWithAddress:port:"u8), arg_address, arg_port);
+            new NEProxyServer(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressPort.Value, Native.Library, "initWithAddress:port:"u8), arg_address.Handle, arg_port));
         private static class Cache_Address { internal static nint Value; }
         public Foundation.NSString Address() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8)));
         private static class Cache_Port { internal static nint Value; }
         public nint Port() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Port.Value, Native.Library, "port"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Port.Value, Native.Library, "port"u8));
         private static class Cache_AuthenticationRequired { internal static nint Value; }
         public bool AuthenticationRequired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthenticationRequired.Value, Native.Library, "authenticationRequired"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AuthenticationRequired.Value, Native.Library, "authenticationRequired"u8));
         private static class Cache_SetAuthenticationRequired { internal static nint Value; }
         public void SetAuthenticationRequired(bool arg_authenticationRequired) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAuthenticationRequired.Value, Native.Library, "setAuthenticationRequired:"u8), arg_authenticationRequired);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAuthenticationRequired.Value, Native.Library, "setAuthenticationRequired:"u8), arg_authenticationRequired);
         private static class Cache_Username { internal static nint Value; }
         public Foundation.NSString Username() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8)));
         private static class Cache_SetUsername { internal static nint Value; }
         public void SetUsername(Foundation.NSString arg_username) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username.Handle);
         private static class Cache_Password { internal static nint Value; }
         public Foundation.NSString Password() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Password.Value, Native.Library, "password"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Password.Value, Native.Library, "password"u8)));
         private static class Cache_SetPassword { internal static nint Value; }
         public void SetPassword(Foundation.NSString arg_password) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPassword.Value, Native.Library, "setPassword:"u8), arg_password);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPassword.Value, Native.Library, "setPassword:"u8), arg_password.Handle);
     }
     public readonly partial struct NEVPNProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -498,88 +498,88 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ServerAddress { internal static nint Value; }
         public Foundation.NSString ServerAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServerAddress.Value, Native.Library, "serverAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServerAddress.Value, Native.Library, "serverAddress"u8)));
         private static class Cache_SetServerAddress { internal static nint Value; }
         public void SetServerAddress(Foundation.NSString arg_serverAddress) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetServerAddress.Value, Native.Library, "setServerAddress:"u8), arg_serverAddress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetServerAddress.Value, Native.Library, "setServerAddress:"u8), arg_serverAddress.Handle);
         private static class Cache_Username { internal static nint Value; }
         public Foundation.NSString Username() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8)));
         private static class Cache_SetUsername { internal static nint Value; }
         public void SetUsername(Foundation.NSString arg_username) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username.Handle);
         private static class Cache_PasswordReference { internal static nint Value; }
         public Foundation.NSData PasswordReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PasswordReference.Value, Native.Library, "passwordReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PasswordReference.Value, Native.Library, "passwordReference"u8)));
         private static class Cache_SetPasswordReference { internal static nint Value; }
         public void SetPasswordReference(Foundation.NSData arg_passwordReference) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPasswordReference.Value, Native.Library, "setPasswordReference:"u8), arg_passwordReference);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPasswordReference.Value, Native.Library, "setPasswordReference:"u8), arg_passwordReference.Handle);
         private static class Cache_IdentityReference { internal static nint Value; }
         public Foundation.NSData IdentityReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentityReference.Value, Native.Library, "identityReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentityReference.Value, Native.Library, "identityReference"u8)));
         private static class Cache_SetIdentityReference { internal static nint Value; }
         public void SetIdentityReference(Foundation.NSData arg_identityReference) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityReference.Value, Native.Library, "setIdentityReference:"u8), arg_identityReference);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityReference.Value, Native.Library, "setIdentityReference:"u8), arg_identityReference.Handle);
         private static class Cache_IdentityData { internal static nint Value; }
         public Foundation.NSData IdentityData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentityData.Value, Native.Library, "identityData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentityData.Value, Native.Library, "identityData"u8)));
         private static class Cache_SetIdentityData { internal static nint Value; }
         public void SetIdentityData(Foundation.NSData arg_identityData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityData.Value, Native.Library, "setIdentityData:"u8), arg_identityData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityData.Value, Native.Library, "setIdentityData:"u8), arg_identityData.Handle);
         private static class Cache_IdentityDataPassword { internal static nint Value; }
         public Foundation.NSString IdentityDataPassword() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentityDataPassword.Value, Native.Library, "identityDataPassword"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentityDataPassword.Value, Native.Library, "identityDataPassword"u8)));
         private static class Cache_SetIdentityDataPassword { internal static nint Value; }
         public void SetIdentityDataPassword(Foundation.NSString arg_identityDataPassword) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityDataPassword.Value, Native.Library, "setIdentityDataPassword:"u8), arg_identityDataPassword);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityDataPassword.Value, Native.Library, "setIdentityDataPassword:"u8), arg_identityDataPassword.Handle);
         private static class Cache_DisconnectOnSleep { internal static nint Value; }
         public bool DisconnectOnSleep() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectOnSleep.Value, Native.Library, "disconnectOnSleep"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisconnectOnSleep.Value, Native.Library, "disconnectOnSleep"u8));
         private static class Cache_SetDisconnectOnSleep { internal static nint Value; }
         public void SetDisconnectOnSleep(bool arg_disconnectOnSleep) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisconnectOnSleep.Value, Native.Library, "setDisconnectOnSleep:"u8), arg_disconnectOnSleep);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisconnectOnSleep.Value, Native.Library, "setDisconnectOnSleep:"u8), arg_disconnectOnSleep);
         private static class Cache_ProxySettings { internal static nint Value; }
         public NetworkExtension.NEProxySettings ProxySettings() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProxySettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProxySettings.Value, Native.Library, "proxySettings"u8));
+            new NetworkExtension.NEProxySettings(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProxySettings.Value, Native.Library, "proxySettings"u8)));
         private static class Cache_SetProxySettings { internal static nint Value; }
         public void SetProxySettings(NetworkExtension.NEProxySettings arg_proxySettings) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProxySettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProxySettings.Value, Native.Library, "setProxySettings:"u8), arg_proxySettings);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProxySettings.Value, Native.Library, "setProxySettings:"u8), arg_proxySettings.Handle);
         private static class Cache_IncludeAllNetworks { internal static nint Value; }
         public bool IncludeAllNetworks() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncludeAllNetworks.Value, Native.Library, "includeAllNetworks"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IncludeAllNetworks.Value, Native.Library, "includeAllNetworks"u8));
         private static class Cache_SetIncludeAllNetworks { internal static nint Value; }
         public void SetIncludeAllNetworks(bool arg_includeAllNetworks) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIncludeAllNetworks.Value, Native.Library, "setIncludeAllNetworks:"u8), arg_includeAllNetworks);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIncludeAllNetworks.Value, Native.Library, "setIncludeAllNetworks:"u8), arg_includeAllNetworks);
         private static class Cache_ExcludeLocalNetworks { internal static nint Value; }
         public bool ExcludeLocalNetworks() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludeLocalNetworks.Value, Native.Library, "excludeLocalNetworks"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExcludeLocalNetworks.Value, Native.Library, "excludeLocalNetworks"u8));
         private static class Cache_SetExcludeLocalNetworks { internal static nint Value; }
         public void SetExcludeLocalNetworks(bool arg_excludeLocalNetworks) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeLocalNetworks.Value, Native.Library, "setExcludeLocalNetworks:"u8), arg_excludeLocalNetworks);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeLocalNetworks.Value, Native.Library, "setExcludeLocalNetworks:"u8), arg_excludeLocalNetworks);
         private static class Cache_ExcludeCellularServices { internal static nint Value; }
         public bool ExcludeCellularServices() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludeCellularServices.Value, Native.Library, "excludeCellularServices"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExcludeCellularServices.Value, Native.Library, "excludeCellularServices"u8));
         private static class Cache_SetExcludeCellularServices { internal static nint Value; }
         public void SetExcludeCellularServices(bool arg_excludeCellularServices) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeCellularServices.Value, Native.Library, "setExcludeCellularServices:"u8), arg_excludeCellularServices);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeCellularServices.Value, Native.Library, "setExcludeCellularServices:"u8), arg_excludeCellularServices);
         private static class Cache_ExcludeAPNs { internal static nint Value; }
         public bool ExcludeAPNs() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludeAPNs.Value, Native.Library, "excludeAPNs"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExcludeAPNs.Value, Native.Library, "excludeAPNs"u8));
         private static class Cache_SetExcludeAPNs { internal static nint Value; }
         public void SetExcludeAPNs(bool arg_excludeAPNs) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeAPNs.Value, Native.Library, "setExcludeAPNs:"u8), arg_excludeAPNs);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeAPNs.Value, Native.Library, "setExcludeAPNs:"u8), arg_excludeAPNs);
         private static class Cache_ExcludeDeviceCommunication { internal static nint Value; }
         public bool ExcludeDeviceCommunication() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludeDeviceCommunication.Value, Native.Library, "excludeDeviceCommunication"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ExcludeDeviceCommunication.Value, Native.Library, "excludeDeviceCommunication"u8));
         private static class Cache_SetExcludeDeviceCommunication { internal static nint Value; }
         public void SetExcludeDeviceCommunication(bool arg_excludeDeviceCommunication) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeDeviceCommunication.Value, Native.Library, "setExcludeDeviceCommunication:"u8), arg_excludeDeviceCommunication);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludeDeviceCommunication.Value, Native.Library, "setExcludeDeviceCommunication:"u8), arg_excludeDeviceCommunication);
         private static class Cache_EnforceRoutes { internal static nint Value; }
         public bool EnforceRoutes() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnforceRoutes.Value, Native.Library, "enforceRoutes"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnforceRoutes.Value, Native.Library, "enforceRoutes"u8));
         private static class Cache_SetEnforceRoutes { internal static nint Value; }
         public void SetEnforceRoutes(bool arg_enforceRoutes) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnforceRoutes.Value, Native.Library, "setEnforceRoutes:"u8), arg_enforceRoutes);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnforceRoutes.Value, Native.Library, "setEnforceRoutes:"u8), arg_enforceRoutes);
     }
     public readonly partial struct NEAppRule(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -592,31 +592,31 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSigningIdentifierDesignatedRequirement { internal static nint Value; }
         public NEAppRule InitWithSigningIdentifierDesignatedRequirement(Foundation.NSString arg_signingIdentifier, Foundation.NSString arg_designatedRequirement) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, NEAppRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSigningIdentifierDesignatedRequirement.Value, Native.Library, "initWithSigningIdentifier:designatedRequirement:"u8), arg_signingIdentifier, arg_designatedRequirement);
+            new NEAppRule(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSigningIdentifierDesignatedRequirement.Value, Native.Library, "initWithSigningIdentifier:designatedRequirement:"u8), arg_signingIdentifier.Handle, arg_designatedRequirement.Handle));
         private static class Cache_MatchSigningIdentifier { internal static nint Value; }
         public Foundation.NSString MatchSigningIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchSigningIdentifier.Value, Native.Library, "matchSigningIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchSigningIdentifier.Value, Native.Library, "matchSigningIdentifier"u8)));
         private static class Cache_MatchDesignatedRequirement { internal static nint Value; }
         public Foundation.NSString MatchDesignatedRequirement() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDesignatedRequirement.Value, Native.Library, "matchDesignatedRequirement"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchDesignatedRequirement.Value, Native.Library, "matchDesignatedRequirement"u8)));
         private static class Cache_MatchPath { internal static nint Value; }
         public Foundation.NSString MatchPath() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchPath.Value, Native.Library, "matchPath"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchPath.Value, Native.Library, "matchPath"u8)));
         private static class Cache_SetMatchPath { internal static nint Value; }
         public void SetMatchPath(Foundation.NSString arg_matchPath) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchPath.Value, Native.Library, "setMatchPath:"u8), arg_matchPath);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchPath.Value, Native.Library, "setMatchPath:"u8), arg_matchPath.Handle);
         private static class Cache_MatchDomains { internal static nint Value; }
         public Foundation.NSArray MatchDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8)));
         private static class Cache_SetMatchDomains { internal static nint Value; }
         public void SetMatchDomains(Foundation.NSArray arg_matchDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomains.Value, Native.Library, "setMatchDomains:"u8), arg_matchDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomains.Value, Native.Library, "setMatchDomains:"u8), arg_matchDomains.Handle);
         private static class Cache_MatchTools { internal static nint Value; }
         public Foundation.NSArray MatchTools() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchTools.Value, Native.Library, "matchTools"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchTools.Value, Native.Library, "matchTools"u8)));
         private static class Cache_SetMatchTools { internal static nint Value; }
         public void SetMatchTools(Foundation.NSArray arg_matchTools) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchTools.Value, Native.Library, "setMatchTools:"u8), arg_matchTools);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchTools.Value, Native.Library, "setMatchTools:"u8), arg_matchTools.Handle);
     }
     public readonly partial struct NEAppProxyProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -627,22 +627,22 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NETunnelProvider AsNETunnelProvider => new(Handle);
         private static class Cache_StartProxyWithOptionsCompletionHandler { internal static nint Value; }
         public void StartProxyWithOptionsCompletionHandler(Foundation.NSDictionary arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartProxyWithOptionsCompletionHandler.Value, Native.Library, "startProxyWithOptions:completionHandler:"u8), arg_options, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartProxyWithOptionsCompletionHandler.Value, Native.Library, "startProxyWithOptions:completionHandler:"u8), arg_options.Handle, arg_completionHandler);
         private static class Cache_StopProxyWithReasonCompletionHandler { internal static nint Value; }
         public void StopProxyWithReasonCompletionHandler(NetworkExtension.NEProviderStopReason arg_reason, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProviderStopReason, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopProxyWithReasonCompletionHandler.Value, Native.Library, "stopProxyWithReason:completionHandler:"u8), arg_reason, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopProxyWithReasonCompletionHandler.Value, Native.Library, "stopProxyWithReason:completionHandler:"u8), (long)arg_reason, arg_completionHandler);
         private static class Cache_CancelProxyWithError { internal static nint Value; }
         public void CancelProxyWithError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelProxyWithError.Value, Native.Library, "cancelProxyWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelProxyWithError.Value, Native.Library, "cancelProxyWithError:"u8), arg_error.Handle);
         private static class Cache_HandleNewFlow { internal static nint Value; }
         public bool HandleNewFlow(NetworkExtension.NEAppProxyFlow arg_flow) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppProxyFlow, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlow.Value, Native.Library, "handleNewFlow:"u8), arg_flow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlow.Value, Native.Library, "handleNewFlow:"u8), arg_flow.Handle);
         private static class Cache_HandleNewUDPFlowInitialRemoteFlowEndpoint { internal static nint Value; }
         public bool HandleNewUDPFlowInitialRemoteFlowEndpoint(NetworkExtension.NEAppProxyUDPFlow arg_flow, ObjCRuntime.NSObject arg_remoteEndpoint) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppProxyUDPFlow, ObjCRuntime.NSObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewUDPFlowInitialRemoteFlowEndpoint.Value, Native.Library, "handleNewUDPFlow:initialRemoteFlowEndpoint:"u8), arg_flow, arg_remoteEndpoint);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HandleNewUDPFlowInitialRemoteFlowEndpoint.Value, Native.Library, "handleNewUDPFlow:initialRemoteFlowEndpoint:"u8), arg_flow.Handle, arg_remoteEndpoint.Handle);
         private static class Cache_HandleNewUDPFlowInitialRemoteEndpoint { internal static nint Value; }
         public bool HandleNewUDPFlowInitialRemoteEndpoint(NetworkExtension.NEAppProxyUDPFlow arg_flow, NetworkExtension.NWEndpoint arg_remoteEndpoint) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppProxyUDPFlow, NetworkExtension.NWEndpoint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewUDPFlowInitialRemoteEndpoint.Value, Native.Library, "handleNewUDPFlow:initialRemoteEndpoint:"u8), arg_flow, arg_remoteEndpoint);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HandleNewUDPFlowInitialRemoteEndpoint.Value, Native.Library, "handleNewUDPFlow:initialRemoteEndpoint:"u8), arg_flow.Handle, arg_remoteEndpoint.Handle);
     }
     public readonly partial struct NEAppProxyUDPFlow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -653,22 +653,22 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEAppProxyFlow AsNEAppProxyFlow => new(Handle);
         private static class Cache_ReadDatagramsAndFlowEndpointsWithCompletionHandler { internal static nint Value; }
         public void ReadDatagramsAndFlowEndpointsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadDatagramsAndFlowEndpointsWithCompletionHandler.Value, Native.Library, "readDatagramsAndFlowEndpointsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReadDatagramsAndFlowEndpointsWithCompletionHandler.Value, Native.Library, "readDatagramsAndFlowEndpointsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_ReadDatagramsWithCompletionHandler { internal static nint Value; }
         public void ReadDatagramsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadDatagramsWithCompletionHandler.Value, Native.Library, "readDatagramsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReadDatagramsWithCompletionHandler.Value, Native.Library, "readDatagramsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_WriteDatagramsSentByFlowEndpointsCompletionHandler { internal static nint Value; }
         public void WriteDatagramsSentByFlowEndpointsCompletionHandler(Foundation.NSArray arg_datagrams, Foundation.NSArray arg_remoteEndpoints, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteDatagramsSentByFlowEndpointsCompletionHandler.Value, Native.Library, "writeDatagrams:sentByFlowEndpoints:completionHandler:"u8), arg_datagrams, arg_remoteEndpoints, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteDatagramsSentByFlowEndpointsCompletionHandler.Value, Native.Library, "writeDatagrams:sentByFlowEndpoints:completionHandler:"u8), arg_datagrams.Handle, arg_remoteEndpoints.Handle, arg_completionHandler);
         private static class Cache_WriteDatagramsSentByEndpointsCompletionHandler { internal static nint Value; }
         public void WriteDatagramsSentByEndpointsCompletionHandler(Foundation.NSArray arg_datagrams, Foundation.NSArray arg_remoteEndpoints, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteDatagramsSentByEndpointsCompletionHandler.Value, Native.Library, "writeDatagrams:sentByEndpoints:completionHandler:"u8), arg_datagrams, arg_remoteEndpoints, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteDatagramsSentByEndpointsCompletionHandler.Value, Native.Library, "writeDatagrams:sentByEndpoints:completionHandler:"u8), arg_datagrams.Handle, arg_remoteEndpoints.Handle, arg_completionHandler);
         private static class Cache_LocalFlowEndpoint { internal static nint Value; }
         public ObjCRuntime.NSObject LocalFlowEndpoint() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalFlowEndpoint.Value, Native.Library, "localFlowEndpoint"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalFlowEndpoint.Value, Native.Library, "localFlowEndpoint"u8)));
         private static class Cache_LocalEndpoint { internal static nint Value; }
         public NetworkExtension.NWEndpoint LocalEndpoint() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalEndpoint.Value, Native.Library, "localEndpoint"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalEndpoint.Value, Native.Library, "localEndpoint"u8)));
     }
     public readonly partial struct NEVPNManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -679,58 +679,58 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static NetworkExtension.NEVPNManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new NetworkExtension.NEVPNManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
         private static class Cache_LoadFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void LoadFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RemoveFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void RemoveFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SaveToPreferencesWithCompletionHandler { internal static nint Value; }
         public void SaveToPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SetAuthorization { internal static nint Value; }
         public void SetAuthorization(void* arg_authorization) =>
-            ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAuthorization.Value, Native.Library, "setAuthorization:"u8), arg_authorization);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetAuthorization.Value, Native.Library, "setAuthorization:"u8), arg_authorization);
         private static class Cache_OnDemandRules { internal static nint Value; }
         public Foundation.NSArray OnDemandRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OnDemandRules.Value, Native.Library, "onDemandRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OnDemandRules.Value, Native.Library, "onDemandRules"u8)));
         private static class Cache_SetOnDemandRules { internal static nint Value; }
         public void SetOnDemandRules(Foundation.NSArray arg_onDemandRules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOnDemandRules.Value, Native.Library, "setOnDemandRules:"u8), arg_onDemandRules);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOnDemandRules.Value, Native.Library, "setOnDemandRules:"u8), arg_onDemandRules.Handle);
         private static class Cache_IsOnDemandEnabled { internal static nint Value; }
         public bool IsOnDemandEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOnDemandEnabled.Value, Native.Library, "isOnDemandEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsOnDemandEnabled.Value, Native.Library, "isOnDemandEnabled"u8));
         private static class Cache_SetOnDemandEnabled { internal static nint Value; }
         public void SetOnDemandEnabled(bool arg_onDemandEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOnDemandEnabled.Value, Native.Library, "setOnDemandEnabled:"u8), arg_onDemandEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetOnDemandEnabled.Value, Native.Library, "setOnDemandEnabled:"u8), arg_onDemandEnabled);
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
         private static class Cache_SetLocalizedDescription { internal static nint Value; }
         public void SetLocalizedDescription(Foundation.NSString arg_localizedDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription.Handle);
         private static class Cache_InstanceProtocol { internal static nint Value; }
         public NetworkExtension.NEVPNProtocol InstanceProtocol() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceProtocol.Value, Native.Library, "protocol"u8));
+            new NetworkExtension.NEVPNProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceProtocol.Value, Native.Library, "protocol"u8)));
         private static class Cache_SetProtocol { internal static nint Value; }
         public void SetProtocol(NetworkExtension.NEVPNProtocol arg_protocol) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProtocol.Value, Native.Library, "setProtocol:"u8), arg_protocol);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProtocol.Value, Native.Library, "setProtocol:"u8), arg_protocol.Handle);
         private static class Cache_ProtocolConfiguration { internal static nint Value; }
         public NetworkExtension.NEVPNProtocol ProtocolConfiguration() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProtocolConfiguration.Value, Native.Library, "protocolConfiguration"u8));
+            new NetworkExtension.NEVPNProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProtocolConfiguration.Value, Native.Library, "protocolConfiguration"u8)));
         private static class Cache_SetProtocolConfiguration { internal static nint Value; }
         public void SetProtocolConfiguration(NetworkExtension.NEVPNProtocol arg_protocolConfiguration) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProtocolConfiguration.Value, Native.Library, "setProtocolConfiguration:"u8), arg_protocolConfiguration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProtocolConfiguration.Value, Native.Library, "setProtocolConfiguration:"u8), arg_protocolConfiguration.Handle);
         private static class Cache_Connection { internal static nint Value; }
         public NetworkExtension.NEVPNConnection Connection() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Connection.Value, Native.Library, "connection"u8));
+            new NetworkExtension.NEVPNConnection(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Connection.Value, Native.Library, "connection"u8)));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
     }
     public readonly partial struct NEOnDemandRule(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -743,37 +743,37 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Action { internal static nint Value; }
         public NetworkExtension.NEOnDemandRuleAction Action() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEOnDemandRuleAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
+            (NetworkExtension.NEOnDemandRuleAction)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
         private static class Cache_DNSSearchDomainMatch { internal static nint Value; }
         public Foundation.NSArray DNSSearchDomainMatch() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DNSSearchDomainMatch.Value, Native.Library, "DNSSearchDomainMatch"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DNSSearchDomainMatch.Value, Native.Library, "DNSSearchDomainMatch"u8)));
         private static class Cache_SetDNSSearchDomainMatch { internal static nint Value; }
         public void SetDNSSearchDomainMatch(Foundation.NSArray arg_DNSSearchDomainMatch) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDNSSearchDomainMatch.Value, Native.Library, "setDNSSearchDomainMatch:"u8), arg_DNSSearchDomainMatch);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDNSSearchDomainMatch.Value, Native.Library, "setDNSSearchDomainMatch:"u8), arg_DNSSearchDomainMatch.Handle);
         private static class Cache_DNSServerAddressMatch { internal static nint Value; }
         public Foundation.NSArray DNSServerAddressMatch() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DNSServerAddressMatch.Value, Native.Library, "DNSServerAddressMatch"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DNSServerAddressMatch.Value, Native.Library, "DNSServerAddressMatch"u8)));
         private static class Cache_SetDNSServerAddressMatch { internal static nint Value; }
         public void SetDNSServerAddressMatch(Foundation.NSArray arg_DNSServerAddressMatch) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDNSServerAddressMatch.Value, Native.Library, "setDNSServerAddressMatch:"u8), arg_DNSServerAddressMatch);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDNSServerAddressMatch.Value, Native.Library, "setDNSServerAddressMatch:"u8), arg_DNSServerAddressMatch.Handle);
         private static class Cache_InterfaceTypeMatch { internal static nint Value; }
         public NetworkExtension.NEOnDemandRuleInterfaceType InterfaceTypeMatch() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEOnDemandRuleInterfaceType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceTypeMatch.Value, Native.Library, "interfaceTypeMatch"u8));
+            (NetworkExtension.NEOnDemandRuleInterfaceType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_InterfaceTypeMatch.Value, Native.Library, "interfaceTypeMatch"u8));
         private static class Cache_SetInterfaceTypeMatch { internal static nint Value; }
         public void SetInterfaceTypeMatch(NetworkExtension.NEOnDemandRuleInterfaceType arg_interfaceTypeMatch) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEOnDemandRuleInterfaceType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInterfaceTypeMatch.Value, Native.Library, "setInterfaceTypeMatch:"u8), arg_interfaceTypeMatch);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetInterfaceTypeMatch.Value, Native.Library, "setInterfaceTypeMatch:"u8), (long)arg_interfaceTypeMatch);
         private static class Cache_SSIDMatch { internal static nint Value; }
         public Foundation.NSArray SSIDMatch() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SSIDMatch.Value, Native.Library, "SSIDMatch"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SSIDMatch.Value, Native.Library, "SSIDMatch"u8)));
         private static class Cache_SetSSIDMatch { internal static nint Value; }
         public void SetSSIDMatch(Foundation.NSArray arg_SSIDMatch) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSSIDMatch.Value, Native.Library, "setSSIDMatch:"u8), arg_SSIDMatch);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSSIDMatch.Value, Native.Library, "setSSIDMatch:"u8), arg_SSIDMatch.Handle);
         private static class Cache_ProbeURL { internal static nint Value; }
         public Foundation.NSURL ProbeURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProbeURL.Value, Native.Library, "probeURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProbeURL.Value, Native.Library, "probeURL"u8)));
         private static class Cache_SetProbeURL { internal static nint Value; }
         public void SetProbeURL(Foundation.NSURL arg_probeURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProbeURL.Value, Native.Library, "setProbeURL:"u8), arg_probeURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProbeURL.Value, Native.Library, "setProbeURL:"u8), arg_probeURL.Handle);
     }
     public readonly partial struct NEVPNConnection(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -784,25 +784,25 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartVPNTunnelAndReturnError { internal static nint Value; }
         public bool StartVPNTunnelAndReturnError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartVPNTunnelAndReturnError.Value, Native.Library, "startVPNTunnelAndReturnError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartVPNTunnelAndReturnError.Value, Native.Library, "startVPNTunnelAndReturnError:"u8), arg_error);
         private static class Cache_StartVPNTunnelWithOptionsAndReturnError { internal static nint Value; }
         public bool StartVPNTunnelWithOptionsAndReturnError(Foundation.NSDictionary arg_options, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartVPNTunnelWithOptionsAndReturnError.Value, Native.Library, "startVPNTunnelWithOptions:andReturnError:"u8), arg_options, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartVPNTunnelWithOptionsAndReturnError.Value, Native.Library, "startVPNTunnelWithOptions:andReturnError:"u8), arg_options.Handle, arg_error);
         private static class Cache_StopVPNTunnel { internal static nint Value; }
         public void StopVPNTunnel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopVPNTunnel.Value, Native.Library, "stopVPNTunnel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopVPNTunnel.Value, Native.Library, "stopVPNTunnel"u8));
         private static class Cache_FetchLastDisconnectErrorWithCompletionHandler { internal static nint Value; }
         public void FetchLastDisconnectErrorWithCompletionHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchLastDisconnectErrorWithCompletionHandler.Value, Native.Library, "fetchLastDisconnectErrorWithCompletionHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FetchLastDisconnectErrorWithCompletionHandler.Value, Native.Library, "fetchLastDisconnectErrorWithCompletionHandler:"u8), arg_handler);
         private static class Cache_Status { internal static nint Value; }
         public NetworkExtension.NEVPNStatus Status() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (NetworkExtension.NEVPNStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_ConnectedDate { internal static nint Value; }
         public Foundation.NSDate ConnectedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectedDate.Value, Native.Library, "connectedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConnectedDate.Value, Native.Library, "connectedDate"u8)));
         private static class Cache_Manager { internal static nint Value; }
         public NetworkExtension.NEVPNManager Manager() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Manager.Value, Native.Library, "manager"u8));
+            new NetworkExtension.NEVPNManager(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Manager.Value, Native.Library, "manager"u8)));
     }
     public readonly partial struct NETunnelProviderManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -813,58 +813,58 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEVPNManager AsNEVPNManager => new(Handle);
         private static class Cache_LoadAllFromPreferencesWithCompletionHandler { internal static nint Value; }
         public static void LoadAllFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_ForPerAppVPN { internal static nint Value; }
         public static NETunnelProviderManager ForPerAppVPN() =>
-            ((delegate* unmanaged<nint, nint, NETunnelProviderManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ForPerAppVPN.Value, Native.Library, "forPerAppVPN"u8));
+            new NETunnelProviderManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ForPerAppVPN.Value, Native.Library, "forPerAppVPN"u8)));
         private static class Cache_CopyAppRules { internal static nint Value; }
         public Foundation.NSArray CopyAppRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyAppRules.Value, Native.Library, "copyAppRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CopyAppRules.Value, Native.Library, "copyAppRules"u8)));
         private static class Cache_RoutingMethod { internal static nint Value; }
         public NetworkExtension.NETunnelProviderRoutingMethod RoutingMethod() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NETunnelProviderRoutingMethod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoutingMethod.Value, Native.Library, "routingMethod"u8));
+            (NetworkExtension.NETunnelProviderRoutingMethod)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_RoutingMethod.Value, Native.Library, "routingMethod"u8));
         private static class Cache_SafariDomains { internal static nint Value; }
         public Foundation.NSArray SafariDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SafariDomains.Value, Native.Library, "safariDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SafariDomains.Value, Native.Library, "safariDomains"u8)));
         private static class Cache_SetSafariDomains { internal static nint Value; }
         public void SetSafariDomains(Foundation.NSArray arg_safariDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSafariDomains.Value, Native.Library, "setSafariDomains:"u8), arg_safariDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSafariDomains.Value, Native.Library, "setSafariDomains:"u8), arg_safariDomains.Handle);
         private static class Cache_MailDomains { internal static nint Value; }
         public Foundation.NSArray MailDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MailDomains.Value, Native.Library, "mailDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MailDomains.Value, Native.Library, "mailDomains"u8)));
         private static class Cache_SetMailDomains { internal static nint Value; }
         public void SetMailDomains(Foundation.NSArray arg_mailDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMailDomains.Value, Native.Library, "setMailDomains:"u8), arg_mailDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMailDomains.Value, Native.Library, "setMailDomains:"u8), arg_mailDomains.Handle);
         private static class Cache_CalendarDomains { internal static nint Value; }
         public Foundation.NSArray CalendarDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CalendarDomains.Value, Native.Library, "calendarDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CalendarDomains.Value, Native.Library, "calendarDomains"u8)));
         private static class Cache_SetCalendarDomains { internal static nint Value; }
         public void SetCalendarDomains(Foundation.NSArray arg_calendarDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCalendarDomains.Value, Native.Library, "setCalendarDomains:"u8), arg_calendarDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCalendarDomains.Value, Native.Library, "setCalendarDomains:"u8), arg_calendarDomains.Handle);
         private static class Cache_ContactsDomains { internal static nint Value; }
         public Foundation.NSArray ContactsDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactsDomains.Value, Native.Library, "contactsDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContactsDomains.Value, Native.Library, "contactsDomains"u8)));
         private static class Cache_SetContactsDomains { internal static nint Value; }
         public void SetContactsDomains(Foundation.NSArray arg_contactsDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContactsDomains.Value, Native.Library, "setContactsDomains:"u8), arg_contactsDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContactsDomains.Value, Native.Library, "setContactsDomains:"u8), arg_contactsDomains.Handle);
         private static class Cache_AppRules { internal static nint Value; }
         public Foundation.NSArray AppRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppRules.Value, Native.Library, "appRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AppRules.Value, Native.Library, "appRules"u8)));
         private static class Cache_SetAppRules { internal static nint Value; }
         public void SetAppRules(Foundation.NSArray arg_appRules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppRules.Value, Native.Library, "setAppRules:"u8), arg_appRules);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAppRules.Value, Native.Library, "setAppRules:"u8), arg_appRules.Handle);
         private static class Cache_ExcludedDomains { internal static nint Value; }
         public Foundation.NSArray ExcludedDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludedDomains.Value, Native.Library, "excludedDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExcludedDomains.Value, Native.Library, "excludedDomains"u8)));
         private static class Cache_SetExcludedDomains { internal static nint Value; }
         public void SetExcludedDomains(Foundation.NSArray arg_excludedDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedDomains.Value, Native.Library, "setExcludedDomains:"u8), arg_excludedDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedDomains.Value, Native.Library, "setExcludedDomains:"u8), arg_excludedDomains.Handle);
         private static class Cache_AssociatedDomains { internal static nint Value; }
         public Foundation.NSArray AssociatedDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssociatedDomains.Value, Native.Library, "associatedDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AssociatedDomains.Value, Native.Library, "associatedDomains"u8)));
         private static class Cache_SetAssociatedDomains { internal static nint Value; }
         public void SetAssociatedDomains(Foundation.NSArray arg_associatedDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAssociatedDomains.Value, Native.Library, "setAssociatedDomains:"u8), arg_associatedDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAssociatedDomains.Value, Native.Library, "setAssociatedDomains:"u8), arg_associatedDomains.Handle);
     }
     public readonly partial struct NEAppProxyProviderManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -875,7 +875,7 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NETunnelProviderManager AsNETunnelProviderManager => new(Handle);
         private static class Cache_LoadAllFromPreferencesWithCompletionHandler { internal static nint Value; }
         public static void LoadAllFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
     }
     public readonly partial struct NEAppProxyTCPFlow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -886,16 +886,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEAppProxyFlow AsNEAppProxyFlow => new(Handle);
         private static class Cache_ReadDataWithCompletionHandler { internal static nint Value; }
         public void ReadDataWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadDataWithCompletionHandler.Value, Native.Library, "readDataWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReadDataWithCompletionHandler.Value, Native.Library, "readDataWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_WriteDataWithCompletionHandler { internal static nint Value; }
         public void WriteDataWithCompletionHandler(Foundation.NSData arg_data, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteDataWithCompletionHandler.Value, Native.Library, "writeData:withCompletionHandler:"u8), arg_data, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteDataWithCompletionHandler.Value, Native.Library, "writeData:withCompletionHandler:"u8), arg_data.Handle, arg_completionHandler);
         private static class Cache_RemoteFlowEndpoint { internal static nint Value; }
         public ObjCRuntime.NSObject RemoteFlowEndpoint() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteFlowEndpoint.Value, Native.Library, "remoteFlowEndpoint"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteFlowEndpoint.Value, Native.Library, "remoteFlowEndpoint"u8)));
         private static class Cache_RemoteEndpoint { internal static nint Value; }
         public NetworkExtension.NWEndpoint RemoteEndpoint() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteEndpoint.Value, Native.Library, "remoteEndpoint"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteEndpoint.Value, Native.Library, "remoteEndpoint"u8)));
     }
     public readonly partial struct NEDNSProxyManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -906,34 +906,34 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static NetworkExtension.NEDNSProxyManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSProxyManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new NetworkExtension.NEDNSProxyManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
         private static class Cache_LoadFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void LoadFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RemoveFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void RemoveFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SaveToPreferencesWithCompletionHandler { internal static nint Value; }
         public void SaveToPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
         private static class Cache_SetLocalizedDescription { internal static nint Value; }
         public void SetLocalizedDescription(Foundation.NSString arg_localizedDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription.Handle);
         private static class Cache_ProviderProtocol { internal static nint Value; }
         public NetworkExtension.NEDNSProxyProviderProtocol ProviderProtocol() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSProxyProviderProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderProtocol.Value, Native.Library, "providerProtocol"u8));
+            new NetworkExtension.NEDNSProxyProviderProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderProtocol.Value, Native.Library, "providerProtocol"u8)));
         private static class Cache_SetProviderProtocol { internal static nint Value; }
         public void SetProviderProtocol(NetworkExtension.NEDNSProxyProviderProtocol arg_providerProtocol) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSProxyProviderProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderProtocol.Value, Native.Library, "setProviderProtocol:"u8), arg_providerProtocol);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProviderProtocol.Value, Native.Library, "setProviderProtocol:"u8), arg_providerProtocol.Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
     }
     public readonly partial struct NEDNSProxyProviderProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -944,16 +944,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEVPNProtocol AsNEVPNProtocol => new(Handle);
         private static class Cache_ProviderConfiguration { internal static nint Value; }
         public Foundation.NSDictionary ProviderConfiguration() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderConfiguration.Value, Native.Library, "providerConfiguration"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderConfiguration.Value, Native.Library, "providerConfiguration"u8)));
         private static class Cache_SetProviderConfiguration { internal static nint Value; }
         public void SetProviderConfiguration(Foundation.NSDictionary arg_providerConfiguration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderConfiguration.Value, Native.Library, "setProviderConfiguration:"u8), arg_providerConfiguration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProviderConfiguration.Value, Native.Library, "setProviderConfiguration:"u8), arg_providerConfiguration.Handle);
         private static class Cache_ProviderBundleIdentifier { internal static nint Value; }
         public Foundation.NSString ProviderBundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderBundleIdentifier.Value, Native.Library, "providerBundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderBundleIdentifier.Value, Native.Library, "providerBundleIdentifier"u8)));
         private static class Cache_SetProviderBundleIdentifier { internal static nint Value; }
         public void SetProviderBundleIdentifier(Foundation.NSString arg_providerBundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderBundleIdentifier.Value, Native.Library, "setProviderBundleIdentifier:"u8), arg_providerBundleIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProviderBundleIdentifier.Value, Native.Library, "setProviderBundleIdentifier:"u8), arg_providerBundleIdentifier.Handle);
     }
     public readonly partial struct NEDNSProxyProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -964,25 +964,25 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEProvider AsNEProvider => new(Handle);
         private static class Cache_StartProxyWithOptionsCompletionHandler { internal static nint Value; }
         public void StartProxyWithOptionsCompletionHandler(Foundation.NSDictionary arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartProxyWithOptionsCompletionHandler.Value, Native.Library, "startProxyWithOptions:completionHandler:"u8), arg_options, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartProxyWithOptionsCompletionHandler.Value, Native.Library, "startProxyWithOptions:completionHandler:"u8), arg_options.Handle, arg_completionHandler);
         private static class Cache_StopProxyWithReasonCompletionHandler { internal static nint Value; }
         public void StopProxyWithReasonCompletionHandler(NetworkExtension.NEProviderStopReason arg_reason, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProviderStopReason, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopProxyWithReasonCompletionHandler.Value, Native.Library, "stopProxyWithReason:completionHandler:"u8), arg_reason, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopProxyWithReasonCompletionHandler.Value, Native.Library, "stopProxyWithReason:completionHandler:"u8), (long)arg_reason, arg_completionHandler);
         private static class Cache_CancelProxyWithError { internal static nint Value; }
         public void CancelProxyWithError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelProxyWithError.Value, Native.Library, "cancelProxyWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelProxyWithError.Value, Native.Library, "cancelProxyWithError:"u8), arg_error.Handle);
         private static class Cache_HandleNewFlow { internal static nint Value; }
         public bool HandleNewFlow(NetworkExtension.NEAppProxyFlow arg_flow) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppProxyFlow, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlow.Value, Native.Library, "handleNewFlow:"u8), arg_flow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlow.Value, Native.Library, "handleNewFlow:"u8), arg_flow.Handle);
         private static class Cache_HandleNewUDPFlowInitialRemoteFlowEndpoint { internal static nint Value; }
         public bool HandleNewUDPFlowInitialRemoteFlowEndpoint(NetworkExtension.NEAppProxyUDPFlow arg_flow, ObjCRuntime.NSObject arg_remoteEndpoint) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppProxyUDPFlow, ObjCRuntime.NSObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewUDPFlowInitialRemoteFlowEndpoint.Value, Native.Library, "handleNewUDPFlow:initialRemoteFlowEndpoint:"u8), arg_flow, arg_remoteEndpoint);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HandleNewUDPFlowInitialRemoteFlowEndpoint.Value, Native.Library, "handleNewUDPFlow:initialRemoteFlowEndpoint:"u8), arg_flow.Handle, arg_remoteEndpoint.Handle);
         private static class Cache_HandleNewUDPFlowInitialRemoteEndpoint { internal static nint Value; }
         public bool HandleNewUDPFlowInitialRemoteEndpoint(NetworkExtension.NEAppProxyUDPFlow arg_flow, NetworkExtension.NWEndpoint arg_remoteEndpoint) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppProxyUDPFlow, NetworkExtension.NWEndpoint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewUDPFlowInitialRemoteEndpoint.Value, Native.Library, "handleNewUDPFlow:initialRemoteEndpoint:"u8), arg_flow, arg_remoteEndpoint);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HandleNewUDPFlowInitialRemoteEndpoint.Value, Native.Library, "handleNewUDPFlow:initialRemoteEndpoint:"u8), arg_flow.Handle, arg_remoteEndpoint.Handle);
         private static class Cache_SystemDNSSettings { internal static nint Value; }
         public Foundation.NSArray SystemDNSSettings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemDNSSettings.Value, Native.Library, "systemDNSSettings"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SystemDNSSettings.Value, Native.Library, "systemDNSSettings"u8)));
     }
     public readonly partial struct NEDNSOverTLSSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -993,16 +993,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEDNSSettings AsNEDNSSettings => new(Handle);
         private static class Cache_ServerName { internal static nint Value; }
         public Foundation.NSString ServerName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServerName.Value, Native.Library, "serverName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServerName.Value, Native.Library, "serverName"u8)));
         private static class Cache_SetServerName { internal static nint Value; }
         public void SetServerName(Foundation.NSString arg_serverName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetServerName.Value, Native.Library, "setServerName:"u8), arg_serverName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetServerName.Value, Native.Library, "setServerName:"u8), arg_serverName.Handle);
         private static class Cache_IdentityReference { internal static nint Value; }
         public Foundation.NSData IdentityReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentityReference.Value, Native.Library, "identityReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentityReference.Value, Native.Library, "identityReference"u8)));
         private static class Cache_SetIdentityReference { internal static nint Value; }
         public void SetIdentityReference(Foundation.NSData arg_identityReference) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityReference.Value, Native.Library, "setIdentityReference:"u8), arg_identityReference);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityReference.Value, Native.Library, "setIdentityReference:"u8), arg_identityReference.Handle);
     }
     public readonly partial struct NEDNSOverHTTPSSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1013,16 +1013,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEDNSSettings AsNEDNSSettings => new(Handle);
         private static class Cache_ServerURL { internal static nint Value; }
         public Foundation.NSURL ServerURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServerURL.Value, Native.Library, "serverURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServerURL.Value, Native.Library, "serverURL"u8)));
         private static class Cache_SetServerURL { internal static nint Value; }
         public void SetServerURL(Foundation.NSURL arg_serverURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetServerURL.Value, Native.Library, "setServerURL:"u8), arg_serverURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetServerURL.Value, Native.Library, "setServerURL:"u8), arg_serverURL.Handle);
         private static class Cache_IdentityReference { internal static nint Value; }
         public Foundation.NSData IdentityReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentityReference.Value, Native.Library, "identityReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentityReference.Value, Native.Library, "identityReference"u8)));
         private static class Cache_SetIdentityReference { internal static nint Value; }
         public void SetIdentityReference(Foundation.NSData arg_identityReference) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityReference.Value, Native.Library, "setIdentityReference:"u8), arg_identityReference);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityReference.Value, Native.Library, "setIdentityReference:"u8), arg_identityReference.Handle);
     }
     public readonly partial struct NEDNSSettingsManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1033,37 +1033,37 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static NetworkExtension.NEDNSSettingsManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSSettingsManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new NetworkExtension.NEDNSSettingsManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
         private static class Cache_LoadFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void LoadFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RemoveFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void RemoveFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SaveToPreferencesWithCompletionHandler { internal static nint Value; }
         public void SaveToPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
         private static class Cache_SetLocalizedDescription { internal static nint Value; }
         public void SetLocalizedDescription(Foundation.NSString arg_localizedDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription.Handle);
         private static class Cache_DnsSettings { internal static nint Value; }
         public NetworkExtension.NEDNSSettings DnsSettings() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DnsSettings.Value, Native.Library, "dnsSettings"u8));
+            new NetworkExtension.NEDNSSettings(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DnsSettings.Value, Native.Library, "dnsSettings"u8)));
         private static class Cache_SetDnsSettings { internal static nint Value; }
         public void SetDnsSettings(NetworkExtension.NEDNSSettings arg_dnsSettings) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEDNSSettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDnsSettings.Value, Native.Library, "setDnsSettings:"u8), arg_dnsSettings);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDnsSettings.Value, Native.Library, "setDnsSettings:"u8), arg_dnsSettings.Handle);
         private static class Cache_OnDemandRules { internal static nint Value; }
         public Foundation.NSArray OnDemandRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OnDemandRules.Value, Native.Library, "onDemandRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OnDemandRules.Value, Native.Library, "onDemandRules"u8)));
         private static class Cache_SetOnDemandRules { internal static nint Value; }
         public void SetOnDemandRules(Foundation.NSArray arg_onDemandRules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOnDemandRules.Value, Native.Library, "setOnDemandRules:"u8), arg_onDemandRules);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOnDemandRules.Value, Native.Library, "setOnDemandRules:"u8), arg_onDemandRules.Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
     }
     public readonly partial struct NENetworkRule(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1076,46 +1076,46 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithDestinationNetworkEndpointPrefixProtocol { internal static nint Value; }
         public NENetworkRule InitWithDestinationNetworkEndpointPrefixProtocol(ObjCRuntime.NSObject arg_networkEndpoint, nuint arg_destinationPrefix, NetworkExtension.NENetworkRuleProtocol arg_protocol) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, nuint, NetworkExtension.NENetworkRuleProtocol, NENetworkRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationNetworkEndpointPrefixProtocol.Value, Native.Library, "initWithDestinationNetworkEndpoint:prefix:protocol:"u8), arg_networkEndpoint, arg_destinationPrefix, arg_protocol);
+            new NENetworkRule(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationNetworkEndpointPrefixProtocol.Value, Native.Library, "initWithDestinationNetworkEndpoint:prefix:protocol:"u8), arg_networkEndpoint.Handle, arg_destinationPrefix, (long)arg_protocol));
         private static class Cache_InitWithDestinationNetworkPrefixProtocol { internal static nint Value; }
         public NENetworkRule InitWithDestinationNetworkPrefixProtocol(NetworkExtension.NWHostEndpoint arg_networkEndpoint, nuint arg_destinationPrefix, NetworkExtension.NENetworkRuleProtocol arg_protocol) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWHostEndpoint, nuint, NetworkExtension.NENetworkRuleProtocol, NENetworkRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationNetworkPrefixProtocol.Value, Native.Library, "initWithDestinationNetwork:prefix:protocol:"u8), arg_networkEndpoint, arg_destinationPrefix, arg_protocol);
+            new NENetworkRule(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationNetworkPrefixProtocol.Value, Native.Library, "initWithDestinationNetwork:prefix:protocol:"u8), arg_networkEndpoint.Handle, arg_destinationPrefix, (long)arg_protocol));
         private static class Cache_InitWithDestinationHostEndpointProtocol { internal static nint Value; }
         public NENetworkRule InitWithDestinationHostEndpointProtocol(ObjCRuntime.NSObject arg_hostEndpoint, NetworkExtension.NENetworkRuleProtocol arg_protocol) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, NetworkExtension.NENetworkRuleProtocol, NENetworkRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationHostEndpointProtocol.Value, Native.Library, "initWithDestinationHostEndpoint:protocol:"u8), arg_hostEndpoint, arg_protocol);
+            new NENetworkRule(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationHostEndpointProtocol.Value, Native.Library, "initWithDestinationHostEndpoint:protocol:"u8), arg_hostEndpoint.Handle, (long)arg_protocol));
         private static class Cache_InitWithDestinationHostProtocol { internal static nint Value; }
         public NENetworkRule InitWithDestinationHostProtocol(NetworkExtension.NWHostEndpoint arg_hostEndpoint, NetworkExtension.NENetworkRuleProtocol arg_protocol) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWHostEndpoint, NetworkExtension.NENetworkRuleProtocol, NENetworkRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationHostProtocol.Value, Native.Library, "initWithDestinationHost:protocol:"u8), arg_hostEndpoint, arg_protocol);
+            new NENetworkRule(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationHostProtocol.Value, Native.Library, "initWithDestinationHost:protocol:"u8), arg_hostEndpoint.Handle, (long)arg_protocol));
         private static class Cache_InitWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection { internal static nint Value; }
         public NENetworkRule InitWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection(ObjCRuntime.NSObject arg_remoteNetwork, nuint arg_remotePrefix, ObjCRuntime.NSObject arg_localNetwork, nuint arg_localPrefix, NetworkExtension.NENetworkRuleProtocol arg_protocol, NetworkExtension.NETrafficDirection arg_direction) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, nuint, ObjCRuntime.NSObject, nuint, NetworkExtension.NENetworkRuleProtocol, NetworkExtension.NETrafficDirection, NENetworkRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection.Value, Native.Library, "initWithRemoteNetworkEndpoint:remotePrefix:localNetworkEndpoint:localPrefix:protocol:direction:"u8), arg_remoteNetwork, arg_remotePrefix, arg_localNetwork, arg_localPrefix, arg_protocol, arg_direction);
+            new NENetworkRule(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint_nuint_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection.Value, Native.Library, "initWithRemoteNetworkEndpoint:remotePrefix:localNetworkEndpoint:localPrefix:protocol:direction:"u8), arg_remoteNetwork.Handle, arg_remotePrefix, arg_localNetwork.Handle, arg_localPrefix, (long)arg_protocol, (long)arg_direction));
         private static class Cache_InitWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection { internal static nint Value; }
         public NENetworkRule InitWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection(NetworkExtension.NWHostEndpoint arg_remoteNetwork, nuint arg_remotePrefix, NetworkExtension.NWHostEndpoint arg_localNetwork, nuint arg_localPrefix, NetworkExtension.NENetworkRuleProtocol arg_protocol, NetworkExtension.NETrafficDirection arg_direction) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWHostEndpoint, nuint, NetworkExtension.NWHostEndpoint, nuint, NetworkExtension.NENetworkRuleProtocol, NetworkExtension.NETrafficDirection, NENetworkRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection.Value, Native.Library, "initWithRemoteNetwork:remotePrefix:localNetwork:localPrefix:protocol:direction:"u8), arg_remoteNetwork, arg_remotePrefix, arg_localNetwork, arg_localPrefix, arg_protocol, arg_direction);
+            new NENetworkRule(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint_nuint_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection.Value, Native.Library, "initWithRemoteNetwork:remotePrefix:localNetwork:localPrefix:protocol:direction:"u8), arg_remoteNetwork.Handle, arg_remotePrefix, arg_localNetwork.Handle, arg_localPrefix, (long)arg_protocol, (long)arg_direction));
         private static class Cache_MatchRemoteHostOrNetworkEndpoint { internal static nint Value; }
         public ObjCRuntime.NSObject MatchRemoteHostOrNetworkEndpoint() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchRemoteHostOrNetworkEndpoint.Value, Native.Library, "matchRemoteHostOrNetworkEndpoint"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchRemoteHostOrNetworkEndpoint.Value, Native.Library, "matchRemoteHostOrNetworkEndpoint"u8)));
         private static class Cache_MatchRemoteEndpoint { internal static nint Value; }
         public NetworkExtension.NWHostEndpoint MatchRemoteEndpoint() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWHostEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchRemoteEndpoint.Value, Native.Library, "matchRemoteEndpoint"u8));
+            new NetworkExtension.NWHostEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchRemoteEndpoint.Value, Native.Library, "matchRemoteEndpoint"u8)));
         private static class Cache_MatchRemotePrefix { internal static nint Value; }
         public nuint MatchRemotePrefix() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchRemotePrefix.Value, Native.Library, "matchRemotePrefix"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MatchRemotePrefix.Value, Native.Library, "matchRemotePrefix"u8));
         private static class Cache_MatchLocalNetworkEndpoint { internal static nint Value; }
         public ObjCRuntime.NSObject MatchLocalNetworkEndpoint() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchLocalNetworkEndpoint.Value, Native.Library, "matchLocalNetworkEndpoint"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchLocalNetworkEndpoint.Value, Native.Library, "matchLocalNetworkEndpoint"u8)));
         private static class Cache_MatchLocalNetwork { internal static nint Value; }
         public NetworkExtension.NWHostEndpoint MatchLocalNetwork() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWHostEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchLocalNetwork.Value, Native.Library, "matchLocalNetwork"u8));
+            new NetworkExtension.NWHostEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchLocalNetwork.Value, Native.Library, "matchLocalNetwork"u8)));
         private static class Cache_MatchLocalPrefix { internal static nint Value; }
         public nuint MatchLocalPrefix() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchLocalPrefix.Value, Native.Library, "matchLocalPrefix"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MatchLocalPrefix.Value, Native.Library, "matchLocalPrefix"u8));
         private static class Cache_MatchProtocol { internal static nint Value; }
         public NetworkExtension.NENetworkRuleProtocol MatchProtocol() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NENetworkRuleProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchProtocol.Value, Native.Library, "matchProtocol"u8));
+            (NetworkExtension.NENetworkRuleProtocol)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MatchProtocol.Value, Native.Library, "matchProtocol"u8));
         private static class Cache_MatchDirection { internal static nint Value; }
         public NetworkExtension.NETrafficDirection MatchDirection() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NETrafficDirection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDirection.Value, Native.Library, "matchDirection"u8));
+            (NetworkExtension.NETrafficDirection)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MatchDirection.Value, Native.Library, "matchDirection"u8));
     }
     public readonly partial struct NEFilterFlow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1128,19 +1128,19 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_Direction { internal static nint Value; }
         public NetworkExtension.NETrafficDirection Direction() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NETrafficDirection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
+            (NetworkExtension.NETrafficDirection)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
         private static class Cache_SourceAppAuditToken { internal static nint Value; }
         public Foundation.NSData SourceAppAuditToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceAppAuditToken.Value, Native.Library, "sourceAppAuditToken"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceAppAuditToken.Value, Native.Library, "sourceAppAuditToken"u8)));
         private static class Cache_SourceProcessAuditToken { internal static nint Value; }
         public Foundation.NSData SourceProcessAuditToken() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceProcessAuditToken.Value, Native.Library, "sourceProcessAuditToken"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceProcessAuditToken.Value, Native.Library, "sourceProcessAuditToken"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSUUID Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
     }
     public readonly partial struct NEFilterBrowserFlow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1163,28 +1163,28 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RemoteFlowEndpoint { internal static nint Value; }
         public ObjCRuntime.NSObject RemoteFlowEndpoint() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteFlowEndpoint.Value, Native.Library, "remoteFlowEndpoint"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteFlowEndpoint.Value, Native.Library, "remoteFlowEndpoint"u8)));
         private static class Cache_RemoteEndpoint { internal static nint Value; }
         public NetworkExtension.NWEndpoint RemoteEndpoint() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteEndpoint.Value, Native.Library, "remoteEndpoint"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteEndpoint.Value, Native.Library, "remoteEndpoint"u8)));
         private static class Cache_RemoteHostname { internal static nint Value; }
         public Foundation.NSString RemoteHostname() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteHostname.Value, Native.Library, "remoteHostname"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteHostname.Value, Native.Library, "remoteHostname"u8)));
         private static class Cache_LocalFlowEndpoint { internal static nint Value; }
         public ObjCRuntime.NSObject LocalFlowEndpoint() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalFlowEndpoint.Value, Native.Library, "localFlowEndpoint"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalFlowEndpoint.Value, Native.Library, "localFlowEndpoint"u8)));
         private static class Cache_LocalEndpoint { internal static nint Value; }
         public NetworkExtension.NWEndpoint LocalEndpoint() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalEndpoint.Value, Native.Library, "localEndpoint"u8));
+            new NetworkExtension.NWEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalEndpoint.Value, Native.Library, "localEndpoint"u8)));
         private static class Cache_SocketFamily { internal static nint Value; }
         public int SocketFamily() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SocketFamily.Value, Native.Library, "socketFamily"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_SocketFamily.Value, Native.Library, "socketFamily"u8));
         private static class Cache_SocketType { internal static nint Value; }
         public int SocketType() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SocketType.Value, Native.Library, "socketType"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_SocketType.Value, Native.Library, "socketType"u8));
         private static class Cache_SocketProtocol { internal static nint Value; }
         public int SocketProtocol() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SocketProtocol.Value, Native.Library, "socketProtocol"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_SocketProtocol.Value, Native.Library, "socketProtocol"u8));
     }
     public readonly partial struct NEFilterProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1195,16 +1195,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEProvider AsNEProvider => new(Handle);
         private static class Cache_StartFilterWithCompletionHandler { internal static nint Value; }
         public void StartFilterWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartFilterWithCompletionHandler.Value, Native.Library, "startFilterWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartFilterWithCompletionHandler.Value, Native.Library, "startFilterWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_StopFilterWithReasonCompletionHandler { internal static nint Value; }
         public void StopFilterWithReasonCompletionHandler(NetworkExtension.NEProviderStopReason arg_reason, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProviderStopReason, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopFilterWithReasonCompletionHandler.Value, Native.Library, "stopFilterWithReason:completionHandler:"u8), arg_reason, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopFilterWithReasonCompletionHandler.Value, Native.Library, "stopFilterWithReason:completionHandler:"u8), (long)arg_reason, arg_completionHandler);
         private static class Cache_HandleReport { internal static nint Value; }
         public void HandleReport(NetworkExtension.NEFilterReport arg_report) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterReport, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleReport.Value, Native.Library, "handleReport:"u8), arg_report);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleReport.Value, Native.Library, "handleReport:"u8), arg_report.Handle);
         private static class Cache_FilterConfiguration { internal static nint Value; }
         public NetworkExtension.NEFilterProviderConfiguration FilterConfiguration() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterProviderConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterConfiguration.Value, Native.Library, "filterConfiguration"u8));
+            new NetworkExtension.NEFilterProviderConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterConfiguration.Value, Native.Library, "filterConfiguration"u8)));
     }
     public readonly partial struct NEFilterProviderConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1217,70 +1217,70 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FilterBrowsers { internal static nint Value; }
         public bool FilterBrowsers() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterBrowsers.Value, Native.Library, "filterBrowsers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FilterBrowsers.Value, Native.Library, "filterBrowsers"u8));
         private static class Cache_SetFilterBrowsers { internal static nint Value; }
         public void SetFilterBrowsers(bool arg_filterBrowsers) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilterBrowsers.Value, Native.Library, "setFilterBrowsers:"u8), arg_filterBrowsers);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilterBrowsers.Value, Native.Library, "setFilterBrowsers:"u8), arg_filterBrowsers);
         private static class Cache_FilterSockets { internal static nint Value; }
         public bool FilterSockets() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterSockets.Value, Native.Library, "filterSockets"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FilterSockets.Value, Native.Library, "filterSockets"u8));
         private static class Cache_SetFilterSockets { internal static nint Value; }
         public void SetFilterSockets(bool arg_filterSockets) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilterSockets.Value, Native.Library, "setFilterSockets:"u8), arg_filterSockets);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilterSockets.Value, Native.Library, "setFilterSockets:"u8), arg_filterSockets);
         private static class Cache_FilterPackets { internal static nint Value; }
         public bool FilterPackets() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterPackets.Value, Native.Library, "filterPackets"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FilterPackets.Value, Native.Library, "filterPackets"u8));
         private static class Cache_SetFilterPackets { internal static nint Value; }
         public void SetFilterPackets(bool arg_filterPackets) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilterPackets.Value, Native.Library, "setFilterPackets:"u8), arg_filterPackets);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilterPackets.Value, Native.Library, "setFilterPackets:"u8), arg_filterPackets);
         private static class Cache_VendorConfiguration { internal static nint Value; }
         public Foundation.NSDictionary VendorConfiguration() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VendorConfiguration.Value, Native.Library, "vendorConfiguration"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VendorConfiguration.Value, Native.Library, "vendorConfiguration"u8)));
         private static class Cache_SetVendorConfiguration { internal static nint Value; }
         public void SetVendorConfiguration(Foundation.NSDictionary arg_vendorConfiguration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVendorConfiguration.Value, Native.Library, "setVendorConfiguration:"u8), arg_vendorConfiguration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVendorConfiguration.Value, Native.Library, "setVendorConfiguration:"u8), arg_vendorConfiguration.Handle);
         private static class Cache_ServerAddress { internal static nint Value; }
         public Foundation.NSString ServerAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServerAddress.Value, Native.Library, "serverAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServerAddress.Value, Native.Library, "serverAddress"u8)));
         private static class Cache_SetServerAddress { internal static nint Value; }
         public void SetServerAddress(Foundation.NSString arg_serverAddress) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetServerAddress.Value, Native.Library, "setServerAddress:"u8), arg_serverAddress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetServerAddress.Value, Native.Library, "setServerAddress:"u8), arg_serverAddress.Handle);
         private static class Cache_Username { internal static nint Value; }
         public Foundation.NSString Username() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8)));
         private static class Cache_SetUsername { internal static nint Value; }
         public void SetUsername(Foundation.NSString arg_username) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username.Handle);
         private static class Cache_Organization { internal static nint Value; }
         public Foundation.NSString Organization() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Organization.Value, Native.Library, "organization"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Organization.Value, Native.Library, "organization"u8)));
         private static class Cache_SetOrganization { internal static nint Value; }
         public void SetOrganization(Foundation.NSString arg_organization) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOrganization.Value, Native.Library, "setOrganization:"u8), arg_organization);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOrganization.Value, Native.Library, "setOrganization:"u8), arg_organization.Handle);
         private static class Cache_PasswordReference { internal static nint Value; }
         public Foundation.NSData PasswordReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PasswordReference.Value, Native.Library, "passwordReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PasswordReference.Value, Native.Library, "passwordReference"u8)));
         private static class Cache_SetPasswordReference { internal static nint Value; }
         public void SetPasswordReference(Foundation.NSData arg_passwordReference) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPasswordReference.Value, Native.Library, "setPasswordReference:"u8), arg_passwordReference);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPasswordReference.Value, Native.Library, "setPasswordReference:"u8), arg_passwordReference.Handle);
         private static class Cache_IdentityReference { internal static nint Value; }
         public Foundation.NSData IdentityReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentityReference.Value, Native.Library, "identityReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentityReference.Value, Native.Library, "identityReference"u8)));
         private static class Cache_SetIdentityReference { internal static nint Value; }
         public void SetIdentityReference(Foundation.NSData arg_identityReference) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityReference.Value, Native.Library, "setIdentityReference:"u8), arg_identityReference);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityReference.Value, Native.Library, "setIdentityReference:"u8), arg_identityReference.Handle);
         private static class Cache_FilterDataProviderBundleIdentifier { internal static nint Value; }
         public Foundation.NSString FilterDataProviderBundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterDataProviderBundleIdentifier.Value, Native.Library, "filterDataProviderBundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterDataProviderBundleIdentifier.Value, Native.Library, "filterDataProviderBundleIdentifier"u8)));
         private static class Cache_SetFilterDataProviderBundleIdentifier { internal static nint Value; }
         public void SetFilterDataProviderBundleIdentifier(Foundation.NSString arg_filterDataProviderBundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilterDataProviderBundleIdentifier.Value, Native.Library, "setFilterDataProviderBundleIdentifier:"u8), arg_filterDataProviderBundleIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilterDataProviderBundleIdentifier.Value, Native.Library, "setFilterDataProviderBundleIdentifier:"u8), arg_filterDataProviderBundleIdentifier.Handle);
         private static class Cache_FilterPacketProviderBundleIdentifier { internal static nint Value; }
         public Foundation.NSString FilterPacketProviderBundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterPacketProviderBundleIdentifier.Value, Native.Library, "filterPacketProviderBundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FilterPacketProviderBundleIdentifier.Value, Native.Library, "filterPacketProviderBundleIdentifier"u8)));
         private static class Cache_SetFilterPacketProviderBundleIdentifier { internal static nint Value; }
         public void SetFilterPacketProviderBundleIdentifier(Foundation.NSString arg_filterPacketProviderBundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilterPacketProviderBundleIdentifier.Value, Native.Library, "setFilterPacketProviderBundleIdentifier:"u8), arg_filterPacketProviderBundleIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilterPacketProviderBundleIdentifier.Value, Native.Library, "setFilterPacketProviderBundleIdentifier:"u8), arg_filterPacketProviderBundleIdentifier.Handle);
     }
     public readonly partial struct NEFilterReport(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1293,19 +1293,19 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Flow { internal static nint Value; }
         public NetworkExtension.NEFilterFlow Flow() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Flow.Value, Native.Library, "flow"u8));
+            new NetworkExtension.NEFilterFlow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Flow.Value, Native.Library, "flow"u8)));
         private static class Cache_Action { internal static nint Value; }
         public NetworkExtension.NEFilterAction Action() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
+            (NetworkExtension.NEFilterAction)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
         private static class Cache_Event { internal static nint Value; }
         public NetworkExtension.NEFilterReportEvent Event() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterReportEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Event.Value, Native.Library, "event"u8));
+            (NetworkExtension.NEFilterReportEvent)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Event.Value, Native.Library, "event"u8));
         private static class Cache_BytesInboundCount { internal static nint Value; }
         public nuint BytesInboundCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BytesInboundCount.Value, Native.Library, "bytesInboundCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_BytesInboundCount.Value, Native.Library, "bytesInboundCount"u8));
         private static class Cache_BytesOutboundCount { internal static nint Value; }
         public nuint BytesOutboundCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BytesOutboundCount.Value, Native.Library, "bytesOutboundCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_BytesOutboundCount.Value, Native.Library, "bytesOutboundCount"u8));
     }
     public readonly partial struct NEFilterVerdict(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1318,10 +1318,10 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ShouldReport { internal static nint Value; }
         public bool ShouldReport() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldReport.Value, Native.Library, "shouldReport"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldReport.Value, Native.Library, "shouldReport"u8));
         private static class Cache_SetShouldReport { internal static nint Value; }
         public void SetShouldReport(bool arg_shouldReport) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldReport.Value, Native.Library, "setShouldReport:"u8), arg_shouldReport);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldReport.Value, Native.Library, "setShouldReport:"u8), arg_shouldReport);
     }
     public readonly partial struct NEFilterNewFlowVerdict(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1334,22 +1334,22 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AllowVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterNewFlowVerdict AllowVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllowVerdict.Value, Native.Library, "allowVerdict"u8));
+            new NetworkExtension.NEFilterNewFlowVerdict(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllowVerdict.Value, Native.Library, "allowVerdict"u8)));
         private static class Cache_DropVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterNewFlowVerdict DropVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DropVerdict.Value, Native.Library, "dropVerdict"u8));
+            new NetworkExtension.NEFilterNewFlowVerdict(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DropVerdict.Value, Native.Library, "dropVerdict"u8)));
         private static class Cache_FilterDataVerdictWithFilterInboundPeekInboundBytesFilterOutboundPeekOutboundBytes { internal static nint Value; }
         public static NetworkExtension.NEFilterNewFlowVerdict FilterDataVerdictWithFilterInboundPeekInboundBytesFilterOutboundPeekOutboundBytes(bool arg_filterInbound, nuint arg_peekInboundBytes, bool arg_filterOutbound, nuint arg_peekOutboundBytes) =>
-            ((delegate* unmanaged<nint, nint, bool, nuint, bool, nuint, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterDataVerdictWithFilterInboundPeekInboundBytesFilterOutboundPeekOutboundBytes.Value, Native.Library, "filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:"u8), arg_filterInbound, arg_peekInboundBytes, arg_filterOutbound, arg_peekOutboundBytes);
+            new NetworkExtension.NEFilterNewFlowVerdict(PommeFrameworksDispatch.msg_nint_nint_bool_nuint_bool_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterDataVerdictWithFilterInboundPeekInboundBytesFilterOutboundPeekOutboundBytes.Value, Native.Library, "filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:"u8), arg_filterInbound, arg_peekInboundBytes, arg_filterOutbound, arg_peekOutboundBytes));
         private static class Cache_PauseVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterNewFlowVerdict PauseVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PauseVerdict.Value, Native.Library, "pauseVerdict"u8));
+            new NetworkExtension.NEFilterNewFlowVerdict(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PauseVerdict.Value, Native.Library, "pauseVerdict"u8)));
         private static class Cache_StatisticsReportFrequency { internal static nint Value; }
         public NetworkExtension.NEFilterReportFrequency StatisticsReportFrequency() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterReportFrequency>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StatisticsReportFrequency.Value, Native.Library, "statisticsReportFrequency"u8));
+            (NetworkExtension.NEFilterReportFrequency)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_StatisticsReportFrequency.Value, Native.Library, "statisticsReportFrequency"u8));
         private static class Cache_SetStatisticsReportFrequency { internal static nint Value; }
         public void SetStatisticsReportFrequency(NetworkExtension.NEFilterReportFrequency arg_statisticsReportFrequency) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterReportFrequency, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStatisticsReportFrequency.Value, Native.Library, "setStatisticsReportFrequency:"u8), arg_statisticsReportFrequency);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetStatisticsReportFrequency.Value, Native.Library, "setStatisticsReportFrequency:"u8), (long)arg_statisticsReportFrequency);
     }
     public readonly partial struct NEFilterControlVerdict(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1370,7 +1370,7 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEFilterProvider AsNEFilterProvider => new(Handle);
         private static class Cache_HandleNewFlowCompletionHandler { internal static nint Value; }
         public void HandleNewFlowCompletionHandler(NetworkExtension.NEFilterFlow arg_flow, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlowCompletionHandler.Value, Native.Library, "handleNewFlow:completionHandler:"u8), arg_flow, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlowCompletionHandler.Value, Native.Library, "handleNewFlow:completionHandler:"u8), arg_flow.Handle, arg_completionHandler);
     }
     public readonly partial struct NEFilterDataProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1381,28 +1381,28 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEFilterProvider AsNEFilterProvider => new(Handle);
         private static class Cache_HandleNewFlow { internal static nint Value; }
         public NetworkExtension.NEFilterNewFlowVerdict HandleNewFlow(NetworkExtension.NEFilterFlow arg_flow) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlow.Value, Native.Library, "handleNewFlow:"u8), arg_flow);
+            new NetworkExtension.NEFilterNewFlowVerdict(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlow.Value, Native.Library, "handleNewFlow:"u8), arg_flow.Handle));
         private static class Cache_HandleInboundDataFromFlowReadBytesStartOffsetReadBytes { internal static nint Value; }
         public NetworkExtension.NEFilterDataVerdict HandleInboundDataFromFlowReadBytesStartOffsetReadBytes(NetworkExtension.NEFilterFlow arg_flow, nuint arg_offset, Foundation.NSData arg_readBytes) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, nuint, Foundation.NSData, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleInboundDataFromFlowReadBytesStartOffsetReadBytes.Value, Native.Library, "handleInboundDataFromFlow:readBytesStartOffset:readBytes:"u8), arg_flow, arg_offset, arg_readBytes);
+            new NetworkExtension.NEFilterDataVerdict(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HandleInboundDataFromFlowReadBytesStartOffsetReadBytes.Value, Native.Library, "handleInboundDataFromFlow:readBytesStartOffset:readBytes:"u8), arg_flow.Handle, arg_offset, arg_readBytes.Handle));
         private static class Cache_HandleOutboundDataFromFlowReadBytesStartOffsetReadBytes { internal static nint Value; }
         public NetworkExtension.NEFilterDataVerdict HandleOutboundDataFromFlowReadBytesStartOffsetReadBytes(NetworkExtension.NEFilterFlow arg_flow, nuint arg_offset, Foundation.NSData arg_readBytes) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, nuint, Foundation.NSData, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleOutboundDataFromFlowReadBytesStartOffsetReadBytes.Value, Native.Library, "handleOutboundDataFromFlow:readBytesStartOffset:readBytes:"u8), arg_flow, arg_offset, arg_readBytes);
+            new NetworkExtension.NEFilterDataVerdict(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HandleOutboundDataFromFlowReadBytesStartOffsetReadBytes.Value, Native.Library, "handleOutboundDataFromFlow:readBytesStartOffset:readBytes:"u8), arg_flow.Handle, arg_offset, arg_readBytes.Handle));
         private static class Cache_HandleInboundDataCompleteForFlow { internal static nint Value; }
         public NetworkExtension.NEFilterDataVerdict HandleInboundDataCompleteForFlow(NetworkExtension.NEFilterFlow arg_flow) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleInboundDataCompleteForFlow.Value, Native.Library, "handleInboundDataCompleteForFlow:"u8), arg_flow);
+            new NetworkExtension.NEFilterDataVerdict(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HandleInboundDataCompleteForFlow.Value, Native.Library, "handleInboundDataCompleteForFlow:"u8), arg_flow.Handle));
         private static class Cache_HandleOutboundDataCompleteForFlow { internal static nint Value; }
         public NetworkExtension.NEFilterDataVerdict HandleOutboundDataCompleteForFlow(NetworkExtension.NEFilterFlow arg_flow) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleOutboundDataCompleteForFlow.Value, Native.Library, "handleOutboundDataCompleteForFlow:"u8), arg_flow);
+            new NetworkExtension.NEFilterDataVerdict(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HandleOutboundDataCompleteForFlow.Value, Native.Library, "handleOutboundDataCompleteForFlow:"u8), arg_flow.Handle));
         private static class Cache_ApplySettingsCompletionHandler { internal static nint Value; }
         public void ApplySettingsCompletionHandler(NetworkExtension.NEFilterSettings arg_settings, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterSettings, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplySettingsCompletionHandler.Value, Native.Library, "applySettings:completionHandler:"u8), arg_settings, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ApplySettingsCompletionHandler.Value, Native.Library, "applySettings:completionHandler:"u8), arg_settings.Handle, arg_completionHandler);
         private static class Cache_ResumeFlowWithVerdict { internal static nint Value; }
         public void ResumeFlowWithVerdict(NetworkExtension.NEFilterFlow arg_flow, NetworkExtension.NEFilterVerdict arg_verdict) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, NetworkExtension.NEFilterVerdict, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeFlowWithVerdict.Value, Native.Library, "resumeFlow:withVerdict:"u8), arg_flow, arg_verdict);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResumeFlowWithVerdict.Value, Native.Library, "resumeFlow:withVerdict:"u8), arg_flow.Handle, arg_verdict.Handle);
         private static class Cache_UpdateFlowUsingVerdictForDirection { internal static nint Value; }
         public void UpdateFlowUsingVerdictForDirection(NetworkExtension.NEFilterSocketFlow arg_flow, NetworkExtension.NEFilterDataVerdict arg_verdict, NetworkExtension.NETrafficDirection arg_direction) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterSocketFlow, NetworkExtension.NEFilterDataVerdict, NetworkExtension.NETrafficDirection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateFlowUsingVerdictForDirection.Value, Native.Library, "updateFlow:usingVerdict:forDirection:"u8), arg_flow, arg_verdict, arg_direction);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateFlowUsingVerdictForDirection.Value, Native.Library, "updateFlow:usingVerdict:forDirection:"u8), arg_flow.Handle, arg_verdict.Handle, (long)arg_direction);
     }
     public readonly partial struct NEFilterDataVerdict(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1415,22 +1415,22 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AllowVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterDataVerdict AllowVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllowVerdict.Value, Native.Library, "allowVerdict"u8));
+            new NetworkExtension.NEFilterDataVerdict(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllowVerdict.Value, Native.Library, "allowVerdict"u8)));
         private static class Cache_DropVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterDataVerdict DropVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DropVerdict.Value, Native.Library, "dropVerdict"u8));
+            new NetworkExtension.NEFilterDataVerdict(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DropVerdict.Value, Native.Library, "dropVerdict"u8)));
         private static class Cache_DataVerdictWithPassBytesPeekBytes { internal static nint Value; }
         public static NetworkExtension.NEFilterDataVerdict DataVerdictWithPassBytesPeekBytes(nuint arg_passBytes, nuint arg_peekBytes) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DataVerdictWithPassBytesPeekBytes.Value, Native.Library, "dataVerdictWithPassBytes:peekBytes:"u8), arg_passBytes, arg_peekBytes);
+            new NetworkExtension.NEFilterDataVerdict(PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DataVerdictWithPassBytesPeekBytes.Value, Native.Library, "dataVerdictWithPassBytes:peekBytes:"u8), arg_passBytes, arg_peekBytes));
         private static class Cache_PauseVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterDataVerdict PauseVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PauseVerdict.Value, Native.Library, "pauseVerdict"u8));
+            new NetworkExtension.NEFilterDataVerdict(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PauseVerdict.Value, Native.Library, "pauseVerdict"u8)));
         private static class Cache_StatisticsReportFrequency { internal static nint Value; }
         public NetworkExtension.NEFilterReportFrequency StatisticsReportFrequency() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterReportFrequency>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StatisticsReportFrequency.Value, Native.Library, "statisticsReportFrequency"u8));
+            (NetworkExtension.NEFilterReportFrequency)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_StatisticsReportFrequency.Value, Native.Library, "statisticsReportFrequency"u8));
         private static class Cache_SetStatisticsReportFrequency { internal static nint Value; }
         public void SetStatisticsReportFrequency(NetworkExtension.NEFilterReportFrequency arg_statisticsReportFrequency) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterReportFrequency, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStatisticsReportFrequency.Value, Native.Library, "setStatisticsReportFrequency:"u8), arg_statisticsReportFrequency);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetStatisticsReportFrequency.Value, Native.Library, "setStatisticsReportFrequency:"u8), (long)arg_statisticsReportFrequency);
     }
     public readonly partial struct NEFilterRemediationVerdict(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1453,13 +1453,13 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithRulesDefaultAction { internal static nint Value; }
         public NEFilterSettings InitWithRulesDefaultAction(Foundation.NSArray arg_rules, NetworkExtension.NEFilterAction arg_defaultAction) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, NetworkExtension.NEFilterAction, NEFilterSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRulesDefaultAction.Value, Native.Library, "initWithRules:defaultAction:"u8), arg_rules, arg_defaultAction);
+            new NEFilterSettings(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRulesDefaultAction.Value, Native.Library, "initWithRules:defaultAction:"u8), arg_rules.Handle, (long)arg_defaultAction));
         private static class Cache_Rules { internal static nint Value; }
         public Foundation.NSArray Rules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rules.Value, Native.Library, "rules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Rules.Value, Native.Library, "rules"u8)));
         private static class Cache_DefaultAction { internal static nint Value; }
         public NetworkExtension.NEFilterAction DefaultAction() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultAction.Value, Native.Library, "defaultAction"u8));
+            (NetworkExtension.NEFilterAction)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DefaultAction.Value, Native.Library, "defaultAction"u8));
     }
     public readonly partial struct NEFilterRule(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1472,13 +1472,13 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNetworkRuleAction { internal static nint Value; }
         public NEFilterRule InitWithNetworkRuleAction(NetworkExtension.NENetworkRule arg_networkRule, NetworkExtension.NEFilterAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NENetworkRule, NetworkExtension.NEFilterAction, NEFilterRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNetworkRuleAction.Value, Native.Library, "initWithNetworkRule:action:"u8), arg_networkRule, arg_action);
+            new NEFilterRule(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNetworkRuleAction.Value, Native.Library, "initWithNetworkRule:action:"u8), arg_networkRule.Handle, (long)arg_action));
         private static class Cache_NetworkRule { internal static nint Value; }
         public NetworkExtension.NENetworkRule NetworkRule() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NENetworkRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkRule.Value, Native.Library, "networkRule"u8));
+            new NetworkExtension.NENetworkRule(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkRule.Value, Native.Library, "networkRule"u8)));
         private static class Cache_Action { internal static nint Value; }
         public NetworkExtension.NEFilterAction Action() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
+            (NetworkExtension.NEFilterAction)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
     }
     public readonly partial struct NEFilterManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1489,46 +1489,46 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static NetworkExtension.NEFilterManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new NetworkExtension.NEFilterManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
         private static class Cache_LoadFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void LoadFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RemoveFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void RemoveFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SaveToPreferencesWithCompletionHandler { internal static nint Value; }
         public void SaveToPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
         private static class Cache_SetLocalizedDescription { internal static nint Value; }
         public void SetLocalizedDescription(Foundation.NSString arg_localizedDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription.Handle);
         private static class Cache_ProviderConfiguration { internal static nint Value; }
         public NetworkExtension.NEFilterProviderConfiguration ProviderConfiguration() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterProviderConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderConfiguration.Value, Native.Library, "providerConfiguration"u8));
+            new NetworkExtension.NEFilterProviderConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderConfiguration.Value, Native.Library, "providerConfiguration"u8)));
         private static class Cache_SetProviderConfiguration { internal static nint Value; }
         public void SetProviderConfiguration(NetworkExtension.NEFilterProviderConfiguration arg_providerConfiguration) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterProviderConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderConfiguration.Value, Native.Library, "setProviderConfiguration:"u8), arg_providerConfiguration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProviderConfiguration.Value, Native.Library, "setProviderConfiguration:"u8), arg_providerConfiguration.Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_Grade { internal static nint Value; }
         public NetworkExtension.NEFilterManagerGrade Grade() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterManagerGrade>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Grade.Value, Native.Library, "grade"u8));
+            (NetworkExtension.NEFilterManagerGrade)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Grade.Value, Native.Library, "grade"u8));
         private static class Cache_SetGrade { internal static nint Value; }
         public void SetGrade(NetworkExtension.NEFilterManagerGrade arg_grade) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterManagerGrade, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGrade.Value, Native.Library, "setGrade:"u8), arg_grade);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetGrade.Value, Native.Library, "setGrade:"u8), (long)arg_grade);
         private static class Cache_DisableEncryptedDNSSettings { internal static nint Value; }
         public bool DisableEncryptedDNSSettings() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableEncryptedDNSSettings.Value, Native.Library, "disableEncryptedDNSSettings"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisableEncryptedDNSSettings.Value, Native.Library, "disableEncryptedDNSSettings"u8));
         private static class Cache_SetDisableEncryptedDNSSettings { internal static nint Value; }
         public void SetDisableEncryptedDNSSettings(bool arg_disableEncryptedDNSSettings) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisableEncryptedDNSSettings.Value, Native.Library, "setDisableEncryptedDNSSettings:"u8), arg_disableEncryptedDNSSettings);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisableEncryptedDNSSettings.Value, Native.Library, "setDisableEncryptedDNSSettings:"u8), arg_disableEncryptedDNSSettings);
     }
     public readonly partial struct NEFilterPacketContext(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1547,16 +1547,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEFilterProvider AsNEFilterProvider => new(Handle);
         private static class Cache_DelayCurrentPacket { internal static nint Value; }
         public NetworkExtension.NEPacket DelayCurrentPacket(NetworkExtension.NEFilterPacketContext arg_context) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterPacketContext, NetworkExtension.NEPacket>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DelayCurrentPacket.Value, Native.Library, "delayCurrentPacket:"u8), arg_context);
+            new NetworkExtension.NEPacket(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DelayCurrentPacket.Value, Native.Library, "delayCurrentPacket:"u8), arg_context.Handle));
         private static class Cache_AllowPacket { internal static nint Value; }
         public void AllowPacket(NetworkExtension.NEPacket arg_packet) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEPacket, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowPacket.Value, Native.Library, "allowPacket:"u8), arg_packet);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AllowPacket.Value, Native.Library, "allowPacket:"u8), arg_packet.Handle);
         private static class Cache_PacketHandler { internal static nint Value; }
         public nint PacketHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PacketHandler.Value, Native.Library, "packetHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PacketHandler.Value, Native.Library, "packetHandler"u8));
         private static class Cache_SetPacketHandler { internal static nint Value; }
         public void SetPacketHandler(nint arg_packetHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPacketHandler.Value, Native.Library, "setPacketHandler:"u8), arg_packetHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPacketHandler.Value, Native.Library, "setPacketHandler:"u8), arg_packetHandler);
     }
     public readonly partial struct NEPacket(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1569,19 +1569,19 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithDataProtocolFamily { internal static nint Value; }
         public NEPacket InitWithDataProtocolFamily(Foundation.NSData arg_data, byte arg_protocolFamily) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, byte, NEPacket>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataProtocolFamily.Value, Native.Library, "initWithData:protocolFamily:"u8), arg_data, arg_protocolFamily);
+            new NEPacket(PommeFrameworksDispatch.msg_nint_nint_nint_byte_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataProtocolFamily.Value, Native.Library, "initWithData:protocolFamily:"u8), arg_data.Handle, arg_protocolFamily));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
         private static class Cache_ProtocolFamily { internal static nint Value; }
         public byte ProtocolFamily() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProtocolFamily.Value, Native.Library, "protocolFamily"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_ProtocolFamily.Value, Native.Library, "protocolFamily"u8));
         private static class Cache_Direction { internal static nint Value; }
         public NetworkExtension.NETrafficDirection Direction() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NETrafficDirection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
+            (NetworkExtension.NETrafficDirection)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
         private static class Cache_Metadata { internal static nint Value; }
         public NetworkExtension.NEFlowMetaData Metadata() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFlowMetaData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
+            new NetworkExtension.NEFlowMetaData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
     }
     public readonly partial struct NEHotspotNetwork(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1654,7 +1654,7 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static NetworkExtension.NEHotspotConfigurationManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotConfigurationManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new NetworkExtension.NEHotspotConfigurationManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
     }
     public readonly partial struct ASAccessory(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1674,31 +1674,31 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithAddressesSubnetMasks { internal static nint Value; }
         public NEIPv4Settings InitWithAddressesSubnetMasks(Foundation.NSArray arg_addresses, Foundation.NSArray arg_subnetMasks) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, NEIPv4Settings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressesSubnetMasks.Value, Native.Library, "initWithAddresses:subnetMasks:"u8), arg_addresses, arg_subnetMasks);
+            new NEIPv4Settings(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressesSubnetMasks.Value, Native.Library, "initWithAddresses:subnetMasks:"u8), arg_addresses.Handle, arg_subnetMasks.Handle));
         private static class Cache_Addresses { internal static nint Value; }
         public Foundation.NSArray Addresses() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Addresses.Value, Native.Library, "addresses"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Addresses.Value, Native.Library, "addresses"u8)));
         private static class Cache_SubnetMasks { internal static nint Value; }
         public Foundation.NSArray SubnetMasks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubnetMasks.Value, Native.Library, "subnetMasks"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubnetMasks.Value, Native.Library, "subnetMasks"u8)));
         private static class Cache_Router { internal static nint Value; }
         public Foundation.NSString Router() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Router.Value, Native.Library, "router"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Router.Value, Native.Library, "router"u8)));
         private static class Cache_SetRouter { internal static nint Value; }
         public void SetRouter(Foundation.NSString arg_router) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRouter.Value, Native.Library, "setRouter:"u8), arg_router);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRouter.Value, Native.Library, "setRouter:"u8), arg_router.Handle);
         private static class Cache_IncludedRoutes { internal static nint Value; }
         public Foundation.NSArray IncludedRoutes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncludedRoutes.Value, Native.Library, "includedRoutes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IncludedRoutes.Value, Native.Library, "includedRoutes"u8)));
         private static class Cache_SetIncludedRoutes { internal static nint Value; }
         public void SetIncludedRoutes(Foundation.NSArray arg_includedRoutes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIncludedRoutes.Value, Native.Library, "setIncludedRoutes:"u8), arg_includedRoutes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIncludedRoutes.Value, Native.Library, "setIncludedRoutes:"u8), arg_includedRoutes.Handle);
         private static class Cache_ExcludedRoutes { internal static nint Value; }
         public Foundation.NSArray ExcludedRoutes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludedRoutes.Value, Native.Library, "excludedRoutes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExcludedRoutes.Value, Native.Library, "excludedRoutes"u8)));
         private static class Cache_SetExcludedRoutes { internal static nint Value; }
         public void SetExcludedRoutes(Foundation.NSArray arg_excludedRoutes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedRoutes.Value, Native.Library, "setExcludedRoutes:"u8), arg_excludedRoutes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedRoutes.Value, Native.Library, "setExcludedRoutes:"u8), arg_excludedRoutes.Handle);
     }
     public readonly partial struct NEIPv4Route(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1711,22 +1711,22 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithDestinationAddressSubnetMask { internal static nint Value; }
         public NEIPv4Route InitWithDestinationAddressSubnetMask(Foundation.NSString arg_address, Foundation.NSString arg_subnetMask) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, NEIPv4Route>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationAddressSubnetMask.Value, Native.Library, "initWithDestinationAddress:subnetMask:"u8), arg_address, arg_subnetMask);
+            new NEIPv4Route(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationAddressSubnetMask.Value, Native.Library, "initWithDestinationAddress:subnetMask:"u8), arg_address.Handle, arg_subnetMask.Handle));
         private static class Cache_DefaultRoute { internal static nint Value; }
         public static NetworkExtension.NEIPv4Route DefaultRoute() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEIPv4Route>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRoute.Value, Native.Library, "defaultRoute"u8));
+            new NetworkExtension.NEIPv4Route(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRoute.Value, Native.Library, "defaultRoute"u8)));
         private static class Cache_DestinationAddress { internal static nint Value; }
         public Foundation.NSString DestinationAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationAddress.Value, Native.Library, "destinationAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationAddress.Value, Native.Library, "destinationAddress"u8)));
         private static class Cache_DestinationSubnetMask { internal static nint Value; }
         public Foundation.NSString DestinationSubnetMask() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationSubnetMask.Value, Native.Library, "destinationSubnetMask"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationSubnetMask.Value, Native.Library, "destinationSubnetMask"u8)));
         private static class Cache_GatewayAddress { internal static nint Value; }
         public Foundation.NSString GatewayAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GatewayAddress.Value, Native.Library, "gatewayAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GatewayAddress.Value, Native.Library, "gatewayAddress"u8)));
         private static class Cache_SetGatewayAddress { internal static nint Value; }
         public void SetGatewayAddress(Foundation.NSString arg_gatewayAddress) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGatewayAddress.Value, Native.Library, "setGatewayAddress:"u8), arg_gatewayAddress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGatewayAddress.Value, Native.Library, "setGatewayAddress:"u8), arg_gatewayAddress.Handle);
     }
     public readonly partial struct NEIPv6Settings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1739,25 +1739,25 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithAddressesNetworkPrefixLengths { internal static nint Value; }
         public NEIPv6Settings InitWithAddressesNetworkPrefixLengths(Foundation.NSArray arg_addresses, Foundation.NSArray arg_networkPrefixLengths) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, NEIPv6Settings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressesNetworkPrefixLengths.Value, Native.Library, "initWithAddresses:networkPrefixLengths:"u8), arg_addresses, arg_networkPrefixLengths);
+            new NEIPv6Settings(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressesNetworkPrefixLengths.Value, Native.Library, "initWithAddresses:networkPrefixLengths:"u8), arg_addresses.Handle, arg_networkPrefixLengths.Handle));
         private static class Cache_Addresses { internal static nint Value; }
         public Foundation.NSArray Addresses() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Addresses.Value, Native.Library, "addresses"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Addresses.Value, Native.Library, "addresses"u8)));
         private static class Cache_NetworkPrefixLengths { internal static nint Value; }
         public Foundation.NSArray NetworkPrefixLengths() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkPrefixLengths.Value, Native.Library, "networkPrefixLengths"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkPrefixLengths.Value, Native.Library, "networkPrefixLengths"u8)));
         private static class Cache_IncludedRoutes { internal static nint Value; }
         public Foundation.NSArray IncludedRoutes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncludedRoutes.Value, Native.Library, "includedRoutes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IncludedRoutes.Value, Native.Library, "includedRoutes"u8)));
         private static class Cache_SetIncludedRoutes { internal static nint Value; }
         public void SetIncludedRoutes(Foundation.NSArray arg_includedRoutes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIncludedRoutes.Value, Native.Library, "setIncludedRoutes:"u8), arg_includedRoutes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIncludedRoutes.Value, Native.Library, "setIncludedRoutes:"u8), arg_includedRoutes.Handle);
         private static class Cache_ExcludedRoutes { internal static nint Value; }
         public Foundation.NSArray ExcludedRoutes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludedRoutes.Value, Native.Library, "excludedRoutes"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExcludedRoutes.Value, Native.Library, "excludedRoutes"u8)));
         private static class Cache_SetExcludedRoutes { internal static nint Value; }
         public void SetExcludedRoutes(Foundation.NSArray arg_excludedRoutes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedRoutes.Value, Native.Library, "setExcludedRoutes:"u8), arg_excludedRoutes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedRoutes.Value, Native.Library, "setExcludedRoutes:"u8), arg_excludedRoutes.Handle);
     }
     public readonly partial struct NEIPv6Route(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1770,22 +1770,22 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithDestinationAddressNetworkPrefixLength { internal static nint Value; }
         public NEIPv6Route InitWithDestinationAddressNetworkPrefixLength(Foundation.NSString arg_address, Foundation.NSNumber arg_networkPrefixLength) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSNumber, NEIPv6Route>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationAddressNetworkPrefixLength.Value, Native.Library, "initWithDestinationAddress:networkPrefixLength:"u8), arg_address, arg_networkPrefixLength);
+            new NEIPv6Route(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationAddressNetworkPrefixLength.Value, Native.Library, "initWithDestinationAddress:networkPrefixLength:"u8), arg_address.Handle, arg_networkPrefixLength.Handle));
         private static class Cache_DefaultRoute { internal static nint Value; }
         public static NetworkExtension.NEIPv6Route DefaultRoute() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEIPv6Route>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRoute.Value, Native.Library, "defaultRoute"u8));
+            new NetworkExtension.NEIPv6Route(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRoute.Value, Native.Library, "defaultRoute"u8)));
         private static class Cache_DestinationAddress { internal static nint Value; }
         public Foundation.NSString DestinationAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationAddress.Value, Native.Library, "destinationAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationAddress.Value, Native.Library, "destinationAddress"u8)));
         private static class Cache_DestinationNetworkPrefixLength { internal static nint Value; }
         public Foundation.NSNumber DestinationNetworkPrefixLength() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationNetworkPrefixLength.Value, Native.Library, "destinationNetworkPrefixLength"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationNetworkPrefixLength.Value, Native.Library, "destinationNetworkPrefixLength"u8)));
         private static class Cache_GatewayAddress { internal static nint Value; }
         public Foundation.NSString GatewayAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GatewayAddress.Value, Native.Library, "gatewayAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GatewayAddress.Value, Native.Library, "gatewayAddress"u8)));
         private static class Cache_SetGatewayAddress { internal static nint Value; }
         public void SetGatewayAddress(Foundation.NSString arg_gatewayAddress) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGatewayAddress.Value, Native.Library, "setGatewayAddress:"u8), arg_gatewayAddress);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGatewayAddress.Value, Native.Library, "setGatewayAddress:"u8), arg_gatewayAddress.Handle);
     }
     public readonly partial struct NEPacketTunnelNetworkSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1796,28 +1796,28 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NETunnelNetworkSettings AsNETunnelNetworkSettings => new(Handle);
         private static class Cache_IPv4Settings { internal static nint Value; }
         public NetworkExtension.NEIPv4Settings IPv4Settings() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEIPv4Settings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IPv4Settings.Value, Native.Library, "IPv4Settings"u8));
+            new NetworkExtension.NEIPv4Settings(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IPv4Settings.Value, Native.Library, "IPv4Settings"u8)));
         private static class Cache_SetIPv4Settings { internal static nint Value; }
         public void SetIPv4Settings(NetworkExtension.NEIPv4Settings arg_IPv4Settings) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEIPv4Settings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIPv4Settings.Value, Native.Library, "setIPv4Settings:"u8), arg_IPv4Settings);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIPv4Settings.Value, Native.Library, "setIPv4Settings:"u8), arg_IPv4Settings.Handle);
         private static class Cache_IPv6Settings { internal static nint Value; }
         public NetworkExtension.NEIPv6Settings IPv6Settings() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEIPv6Settings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IPv6Settings.Value, Native.Library, "IPv6Settings"u8));
+            new NetworkExtension.NEIPv6Settings(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IPv6Settings.Value, Native.Library, "IPv6Settings"u8)));
         private static class Cache_SetIPv6Settings { internal static nint Value; }
         public void SetIPv6Settings(NetworkExtension.NEIPv6Settings arg_IPv6Settings) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEIPv6Settings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIPv6Settings.Value, Native.Library, "setIPv6Settings:"u8), arg_IPv6Settings);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIPv6Settings.Value, Native.Library, "setIPv6Settings:"u8), arg_IPv6Settings.Handle);
         private static class Cache_TunnelOverheadBytes { internal static nint Value; }
         public Foundation.NSNumber TunnelOverheadBytes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TunnelOverheadBytes.Value, Native.Library, "tunnelOverheadBytes"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TunnelOverheadBytes.Value, Native.Library, "tunnelOverheadBytes"u8)));
         private static class Cache_SetTunnelOverheadBytes { internal static nint Value; }
         public void SetTunnelOverheadBytes(Foundation.NSNumber arg_tunnelOverheadBytes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTunnelOverheadBytes.Value, Native.Library, "setTunnelOverheadBytes:"u8), arg_tunnelOverheadBytes);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTunnelOverheadBytes.Value, Native.Library, "setTunnelOverheadBytes:"u8), arg_tunnelOverheadBytes.Handle);
         private static class Cache_MTU { internal static nint Value; }
         public Foundation.NSNumber MTU() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MTU.Value, Native.Library, "MTU"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MTU.Value, Native.Library, "MTU"u8)));
         private static class Cache_SetMTU { internal static nint Value; }
         public void SetMTU(Foundation.NSNumber arg_MTU) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMTU.Value, Native.Library, "setMTU:"u8), arg_MTU);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMTU.Value, Native.Library, "setMTU:"u8), arg_MTU.Handle);
     }
     public readonly partial struct NEEthernetTunnelNetworkSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1828,10 +1828,10 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEPacketTunnelNetworkSettings AsNEPacketTunnelNetworkSettings => new(Handle);
         private static class Cache_InitWithTunnelRemoteAddressEthernetAddressMtu { internal static nint Value; }
         public NEEthernetTunnelNetworkSettings InitWithTunnelRemoteAddressEthernetAddressMtu(Foundation.NSString arg_address, Foundation.NSString arg_ethernetAddress, nint arg_mtu) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, nint, NEEthernetTunnelNetworkSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTunnelRemoteAddressEthernetAddressMtu.Value, Native.Library, "initWithTunnelRemoteAddress:ethernetAddress:mtu:"u8), arg_address, arg_ethernetAddress, arg_mtu);
+            new NEEthernetTunnelNetworkSettings(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTunnelRemoteAddressEthernetAddressMtu.Value, Native.Library, "initWithTunnelRemoteAddress:ethernetAddress:mtu:"u8), arg_address.Handle, arg_ethernetAddress.Handle, arg_mtu));
         private static class Cache_EthernetAddress { internal static nint Value; }
         public Foundation.NSString EthernetAddress() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EthernetAddress.Value, Native.Library, "ethernetAddress"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EthernetAddress.Value, Native.Library, "ethernetAddress"u8)));
     }
     public readonly partial struct NEPacketTunnelProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1842,25 +1842,25 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NETunnelProvider AsNETunnelProvider => new(Handle);
         private static class Cache_StartTunnelWithOptionsCompletionHandler { internal static nint Value; }
         public void StartTunnelWithOptionsCompletionHandler(Foundation.NSDictionary arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartTunnelWithOptionsCompletionHandler.Value, Native.Library, "startTunnelWithOptions:completionHandler:"u8), arg_options, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartTunnelWithOptionsCompletionHandler.Value, Native.Library, "startTunnelWithOptions:completionHandler:"u8), arg_options.Handle, arg_completionHandler);
         private static class Cache_StopTunnelWithReasonCompletionHandler { internal static nint Value; }
         public void StopTunnelWithReasonCompletionHandler(NetworkExtension.NEProviderStopReason arg_reason, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProviderStopReason, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopTunnelWithReasonCompletionHandler.Value, Native.Library, "stopTunnelWithReason:completionHandler:"u8), arg_reason, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopTunnelWithReasonCompletionHandler.Value, Native.Library, "stopTunnelWithReason:completionHandler:"u8), (long)arg_reason, arg_completionHandler);
         private static class Cache_CancelTunnelWithError { internal static nint Value; }
         public void CancelTunnelWithError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelTunnelWithError.Value, Native.Library, "cancelTunnelWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelTunnelWithError.Value, Native.Library, "cancelTunnelWithError:"u8), arg_error.Handle);
         private static class Cache_CreateTCPConnectionThroughTunnelToEndpointEnableTLSTLSParametersDelegate { internal static nint Value; }
         public NetworkExtension.NWTCPConnection CreateTCPConnectionThroughTunnelToEndpointEnableTLSTLSParametersDelegate(NetworkExtension.NWEndpoint arg_remoteEndpoint, bool arg_enableTLS, NetworkExtension.NWTLSParameters arg_TLSParameters, ObjCRuntime.ObjCObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint, bool, NetworkExtension.NWTLSParameters, ObjCRuntime.ObjCObject, NetworkExtension.NWTCPConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateTCPConnectionThroughTunnelToEndpointEnableTLSTLSParametersDelegate.Value, Native.Library, "createTCPConnectionThroughTunnelToEndpoint:enableTLS:TLSParameters:delegate:"u8), arg_remoteEndpoint, arg_enableTLS, arg_TLSParameters, arg_delegate);
+            new NetworkExtension.NWTCPConnection(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateTCPConnectionThroughTunnelToEndpointEnableTLSTLSParametersDelegate.Value, Native.Library, "createTCPConnectionThroughTunnelToEndpoint:enableTLS:TLSParameters:delegate:"u8), arg_remoteEndpoint.Handle, arg_enableTLS, arg_TLSParameters.Handle, arg_delegate.Handle));
         private static class Cache_CreateUDPSessionThroughTunnelToEndpointFromEndpoint { internal static nint Value; }
         public NetworkExtension.NWUDPSession CreateUDPSessionThroughTunnelToEndpointFromEndpoint(NetworkExtension.NWEndpoint arg_remoteEndpoint, NetworkExtension.NWHostEndpoint arg_localEndpoint) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint, NetworkExtension.NWHostEndpoint, NetworkExtension.NWUDPSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateUDPSessionThroughTunnelToEndpointFromEndpoint.Value, Native.Library, "createUDPSessionThroughTunnelToEndpoint:fromEndpoint:"u8), arg_remoteEndpoint, arg_localEndpoint);
+            new NetworkExtension.NWUDPSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateUDPSessionThroughTunnelToEndpointFromEndpoint.Value, Native.Library, "createUDPSessionThroughTunnelToEndpoint:fromEndpoint:"u8), arg_remoteEndpoint.Handle, arg_localEndpoint.Handle));
         private static class Cache_PacketFlow { internal static nint Value; }
         public NetworkExtension.NEPacketTunnelFlow PacketFlow() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEPacketTunnelFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PacketFlow.Value, Native.Library, "packetFlow"u8));
+            new NetworkExtension.NEPacketTunnelFlow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PacketFlow.Value, Native.Library, "packetFlow"u8)));
         private static class Cache_VirtualInterface { internal static nint Value; }
         public ObjCRuntime.NSObject VirtualInterface() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualInterface.Value, Native.Library, "virtualInterface"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VirtualInterface.Value, Native.Library, "virtualInterface"u8)));
     }
     public readonly partial struct NEPacketTunnelFlow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1871,16 +1871,16 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReadPacketsWithCompletionHandler { internal static nint Value; }
         public void ReadPacketsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadPacketsWithCompletionHandler.Value, Native.Library, "readPacketsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReadPacketsWithCompletionHandler.Value, Native.Library, "readPacketsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_WritePacketsWithProtocols { internal static nint Value; }
         public bool WritePacketsWithProtocols(Foundation.NSArray arg_packets, Foundation.NSArray arg_protocols) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WritePacketsWithProtocols.Value, Native.Library, "writePackets:withProtocols:"u8), arg_packets, arg_protocols);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WritePacketsWithProtocols.Value, Native.Library, "writePackets:withProtocols:"u8), arg_packets.Handle, arg_protocols.Handle);
         private static class Cache_ReadPacketObjectsWithCompletionHandler { internal static nint Value; }
         public void ReadPacketObjectsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadPacketObjectsWithCompletionHandler.Value, Native.Library, "readPacketObjectsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReadPacketObjectsWithCompletionHandler.Value, Native.Library, "readPacketObjectsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_WritePacketObjects { internal static nint Value; }
         public bool WritePacketObjects(Foundation.NSArray arg_packets) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WritePacketObjects.Value, Native.Library, "writePacketObjects:"u8), arg_packets);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WritePacketObjects.Value, Native.Library, "writePacketObjects:"u8), arg_packets.Handle);
     }
     public readonly partial struct NEEthernetTunnelProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1923,10 +1923,10 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEOnDemandRule AsNEOnDemandRule => new(Handle);
         private static class Cache_ConnectionRules { internal static nint Value; }
         public Foundation.NSArray ConnectionRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectionRules.Value, Native.Library, "connectionRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConnectionRules.Value, Native.Library, "connectionRules"u8)));
         private static class Cache_SetConnectionRules { internal static nint Value; }
         public void SetConnectionRules(Foundation.NSArray arg_connectionRules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionRules.Value, Native.Library, "setConnectionRules:"u8), arg_connectionRules);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionRules.Value, Native.Library, "setConnectionRules:"u8), arg_connectionRules.Handle);
     }
     public readonly partial struct NEEvaluateConnectionRule(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1939,25 +1939,25 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithMatchDomainsAndAction { internal static nint Value; }
         public NEEvaluateConnectionRule InitWithMatchDomainsAndAction(Foundation.NSArray arg_domains, NetworkExtension.NEEvaluateConnectionRuleAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, NetworkExtension.NEEvaluateConnectionRuleAction, NEEvaluateConnectionRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMatchDomainsAndAction.Value, Native.Library, "initWithMatchDomains:andAction:"u8), arg_domains, arg_action);
+            new NEEvaluateConnectionRule(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMatchDomainsAndAction.Value, Native.Library, "initWithMatchDomains:andAction:"u8), arg_domains.Handle, (long)arg_action));
         private static class Cache_Action { internal static nint Value; }
         public NetworkExtension.NEEvaluateConnectionRuleAction Action() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEEvaluateConnectionRuleAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
+            (NetworkExtension.NEEvaluateConnectionRuleAction)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
         private static class Cache_MatchDomains { internal static nint Value; }
         public Foundation.NSArray MatchDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8)));
         private static class Cache_UseDNSServers { internal static nint Value; }
         public Foundation.NSArray UseDNSServers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UseDNSServers.Value, Native.Library, "useDNSServers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UseDNSServers.Value, Native.Library, "useDNSServers"u8)));
         private static class Cache_SetUseDNSServers { internal static nint Value; }
         public void SetUseDNSServers(Foundation.NSArray arg_useDNSServers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUseDNSServers.Value, Native.Library, "setUseDNSServers:"u8), arg_useDNSServers);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUseDNSServers.Value, Native.Library, "setUseDNSServers:"u8), arg_useDNSServers.Handle);
         private static class Cache_ProbeURL { internal static nint Value; }
         public Foundation.NSURL ProbeURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProbeURL.Value, Native.Library, "probeURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProbeURL.Value, Native.Library, "probeURL"u8)));
         private static class Cache_SetProbeURL { internal static nint Value; }
         public void SetProbeURL(Foundation.NSURL arg_probeURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProbeURL.Value, Native.Library, "setProbeURL:"u8), arg_probeURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProbeURL.Value, Native.Library, "setProbeURL:"u8), arg_probeURL.Handle);
     }
     public readonly partial struct NERelay(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1970,58 +1970,58 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_HTTP3RelayURL { internal static nint Value; }
         public Foundation.NSURL HTTP3RelayURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HTTP3RelayURL.Value, Native.Library, "HTTP3RelayURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HTTP3RelayURL.Value, Native.Library, "HTTP3RelayURL"u8)));
         private static class Cache_SetHTTP3RelayURL { internal static nint Value; }
         public void SetHTTP3RelayURL(Foundation.NSURL arg_HTTP3RelayURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHTTP3RelayURL.Value, Native.Library, "setHTTP3RelayURL:"u8), arg_HTTP3RelayURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHTTP3RelayURL.Value, Native.Library, "setHTTP3RelayURL:"u8), arg_HTTP3RelayURL.Handle);
         private static class Cache_HTTP2RelayURL { internal static nint Value; }
         public Foundation.NSURL HTTP2RelayURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HTTP2RelayURL.Value, Native.Library, "HTTP2RelayURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HTTP2RelayURL.Value, Native.Library, "HTTP2RelayURL"u8)));
         private static class Cache_SetHTTP2RelayURL { internal static nint Value; }
         public void SetHTTP2RelayURL(Foundation.NSURL arg_HTTP2RelayURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHTTP2RelayURL.Value, Native.Library, "setHTTP2RelayURL:"u8), arg_HTTP2RelayURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHTTP2RelayURL.Value, Native.Library, "setHTTP2RelayURL:"u8), arg_HTTP2RelayURL.Handle);
         private static class Cache_DnsOverHTTPSURL { internal static nint Value; }
         public Foundation.NSURL DnsOverHTTPSURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DnsOverHTTPSURL.Value, Native.Library, "dnsOverHTTPSURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DnsOverHTTPSURL.Value, Native.Library, "dnsOverHTTPSURL"u8)));
         private static class Cache_SetDnsOverHTTPSURL { internal static nint Value; }
         public void SetDnsOverHTTPSURL(Foundation.NSURL arg_dnsOverHTTPSURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDnsOverHTTPSURL.Value, Native.Library, "setDnsOverHTTPSURL:"u8), arg_dnsOverHTTPSURL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDnsOverHTTPSURL.Value, Native.Library, "setDnsOverHTTPSURL:"u8), arg_dnsOverHTTPSURL.Handle);
         private static class Cache_SyntheticDNSAnswerIPv4Prefix { internal static nint Value; }
         public Foundation.NSString SyntheticDNSAnswerIPv4Prefix() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SyntheticDNSAnswerIPv4Prefix.Value, Native.Library, "syntheticDNSAnswerIPv4Prefix"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SyntheticDNSAnswerIPv4Prefix.Value, Native.Library, "syntheticDNSAnswerIPv4Prefix"u8)));
         private static class Cache_SetSyntheticDNSAnswerIPv4Prefix { internal static nint Value; }
         public void SetSyntheticDNSAnswerIPv4Prefix(Foundation.NSString arg_syntheticDNSAnswerIPv4Prefix) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSyntheticDNSAnswerIPv4Prefix.Value, Native.Library, "setSyntheticDNSAnswerIPv4Prefix:"u8), arg_syntheticDNSAnswerIPv4Prefix);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSyntheticDNSAnswerIPv4Prefix.Value, Native.Library, "setSyntheticDNSAnswerIPv4Prefix:"u8), arg_syntheticDNSAnswerIPv4Prefix.Handle);
         private static class Cache_SyntheticDNSAnswerIPv6Prefix { internal static nint Value; }
         public Foundation.NSString SyntheticDNSAnswerIPv6Prefix() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SyntheticDNSAnswerIPv6Prefix.Value, Native.Library, "syntheticDNSAnswerIPv6Prefix"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SyntheticDNSAnswerIPv6Prefix.Value, Native.Library, "syntheticDNSAnswerIPv6Prefix"u8)));
         private static class Cache_SetSyntheticDNSAnswerIPv6Prefix { internal static nint Value; }
         public void SetSyntheticDNSAnswerIPv6Prefix(Foundation.NSString arg_syntheticDNSAnswerIPv6Prefix) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSyntheticDNSAnswerIPv6Prefix.Value, Native.Library, "setSyntheticDNSAnswerIPv6Prefix:"u8), arg_syntheticDNSAnswerIPv6Prefix);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSyntheticDNSAnswerIPv6Prefix.Value, Native.Library, "setSyntheticDNSAnswerIPv6Prefix:"u8), arg_syntheticDNSAnswerIPv6Prefix.Handle);
         private static class Cache_AdditionalHTTPHeaderFields { internal static nint Value; }
         public Foundation.NSDictionary AdditionalHTTPHeaderFields() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdditionalHTTPHeaderFields.Value, Native.Library, "additionalHTTPHeaderFields"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdditionalHTTPHeaderFields.Value, Native.Library, "additionalHTTPHeaderFields"u8)));
         private static class Cache_SetAdditionalHTTPHeaderFields { internal static nint Value; }
         public void SetAdditionalHTTPHeaderFields(Foundation.NSDictionary arg_additionalHTTPHeaderFields) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalHTTPHeaderFields.Value, Native.Library, "setAdditionalHTTPHeaderFields:"u8), arg_additionalHTTPHeaderFields);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdditionalHTTPHeaderFields.Value, Native.Library, "setAdditionalHTTPHeaderFields:"u8), arg_additionalHTTPHeaderFields.Handle);
         private static class Cache_RawPublicKeys { internal static nint Value; }
         public Foundation.NSArray RawPublicKeys() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RawPublicKeys.Value, Native.Library, "rawPublicKeys"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RawPublicKeys.Value, Native.Library, "rawPublicKeys"u8)));
         private static class Cache_SetRawPublicKeys { internal static nint Value; }
         public void SetRawPublicKeys(Foundation.NSArray arg_rawPublicKeys) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRawPublicKeys.Value, Native.Library, "setRawPublicKeys:"u8), arg_rawPublicKeys);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRawPublicKeys.Value, Native.Library, "setRawPublicKeys:"u8), arg_rawPublicKeys.Handle);
         private static class Cache_IdentityData { internal static nint Value; }
         public Foundation.NSData IdentityData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentityData.Value, Native.Library, "identityData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentityData.Value, Native.Library, "identityData"u8)));
         private static class Cache_SetIdentityData { internal static nint Value; }
         public void SetIdentityData(Foundation.NSData arg_identityData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityData.Value, Native.Library, "setIdentityData:"u8), arg_identityData);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityData.Value, Native.Library, "setIdentityData:"u8), arg_identityData.Handle);
         private static class Cache_IdentityDataPassword { internal static nint Value; }
         public Foundation.NSString IdentityDataPassword() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentityDataPassword.Value, Native.Library, "identityDataPassword"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IdentityDataPassword.Value, Native.Library, "identityDataPassword"u8)));
         private static class Cache_SetIdentityDataPassword { internal static nint Value; }
         public void SetIdentityDataPassword(Foundation.NSString arg_identityDataPassword) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityDataPassword.Value, Native.Library, "setIdentityDataPassword:"u8), arg_identityDataPassword);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentityDataPassword.Value, Native.Library, "setIdentityDataPassword:"u8), arg_identityDataPassword.Handle);
     }
     public readonly partial struct NERelayManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2032,82 +2032,82 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedManager { internal static nint Value; }
         public static NetworkExtension.NERelayManager SharedManager() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NERelayManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
+            new NetworkExtension.NERelayManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
         private static class Cache_LoadFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void LoadFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RemoveFromPreferencesWithCompletionHandler { internal static nint Value; }
         public void RemoveFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SaveToPreferencesWithCompletionHandler { internal static nint Value; }
         public void SaveToPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GetLastClientErrorsCompletionHandler { internal static nint Value; }
         public void GetLastClientErrorsCompletionHandler(double arg_seconds, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, double, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetLastClientErrorsCompletionHandler.Value, Native.Library, "getLastClientErrors:completionHandler:"u8), arg_seconds, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_double_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetLastClientErrorsCompletionHandler.Value, Native.Library, "getLastClientErrors:completionHandler:"u8), arg_seconds, arg_completionHandler);
         private static class Cache_LoadAllManagersFromPreferencesWithCompletionHandler { internal static nint Value; }
         public static void LoadAllManagersFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllManagersFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllManagersFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllManagersFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllManagersFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
         private static class Cache_SetLocalizedDescription { internal static nint Value; }
         public void SetLocalizedDescription(Foundation.NSString arg_localizedDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription.Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_IsUIToggleEnabled { internal static nint Value; }
         public bool IsUIToggleEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUIToggleEnabled.Value, Native.Library, "isUIToggleEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUIToggleEnabled.Value, Native.Library, "isUIToggleEnabled"u8));
         private static class Cache_SetUIToggleEnabled { internal static nint Value; }
         public void SetUIToggleEnabled(bool arg_UIToggleEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUIToggleEnabled.Value, Native.Library, "setUIToggleEnabled:"u8), arg_UIToggleEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUIToggleEnabled.Value, Native.Library, "setUIToggleEnabled:"u8), arg_UIToggleEnabled);
         private static class Cache_IsDNSFailoverAllowed { internal static nint Value; }
         public bool IsDNSFailoverAllowed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDNSFailoverAllowed.Value, Native.Library, "isDNSFailoverAllowed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDNSFailoverAllowed.Value, Native.Library, "isDNSFailoverAllowed"u8));
         private static class Cache_SetAllowDNSFailover { internal static nint Value; }
         public void SetAllowDNSFailover(bool arg_allowDNSFailover) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowDNSFailover.Value, Native.Library, "setAllowDNSFailover:"u8), arg_allowDNSFailover);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowDNSFailover.Value, Native.Library, "setAllowDNSFailover:"u8), arg_allowDNSFailover);
         private static class Cache_Relays { internal static nint Value; }
         public Foundation.NSArray Relays() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Relays.Value, Native.Library, "relays"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Relays.Value, Native.Library, "relays"u8)));
         private static class Cache_SetRelays { internal static nint Value; }
         public void SetRelays(Foundation.NSArray arg_relays) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRelays.Value, Native.Library, "setRelays:"u8), arg_relays);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRelays.Value, Native.Library, "setRelays:"u8), arg_relays.Handle);
         private static class Cache_MatchDomains { internal static nint Value; }
         public Foundation.NSArray MatchDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchDomains.Value, Native.Library, "matchDomains"u8)));
         private static class Cache_SetMatchDomains { internal static nint Value; }
         public void SetMatchDomains(Foundation.NSArray arg_matchDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomains.Value, Native.Library, "setMatchDomains:"u8), arg_matchDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchDomains.Value, Native.Library, "setMatchDomains:"u8), arg_matchDomains.Handle);
         private static class Cache_MatchFQDNs { internal static nint Value; }
         public Foundation.NSArray MatchFQDNs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchFQDNs.Value, Native.Library, "matchFQDNs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchFQDNs.Value, Native.Library, "matchFQDNs"u8)));
         private static class Cache_SetMatchFQDNs { internal static nint Value; }
         public void SetMatchFQDNs(Foundation.NSArray arg_matchFQDNs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchFQDNs.Value, Native.Library, "setMatchFQDNs:"u8), arg_matchFQDNs);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchFQDNs.Value, Native.Library, "setMatchFQDNs:"u8), arg_matchFQDNs.Handle);
         private static class Cache_ExcludedDomains { internal static nint Value; }
         public Foundation.NSArray ExcludedDomains() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludedDomains.Value, Native.Library, "excludedDomains"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExcludedDomains.Value, Native.Library, "excludedDomains"u8)));
         private static class Cache_SetExcludedDomains { internal static nint Value; }
         public void SetExcludedDomains(Foundation.NSArray arg_excludedDomains) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedDomains.Value, Native.Library, "setExcludedDomains:"u8), arg_excludedDomains);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedDomains.Value, Native.Library, "setExcludedDomains:"u8), arg_excludedDomains.Handle);
         private static class Cache_ExcludedFQDNs { internal static nint Value; }
         public Foundation.NSArray ExcludedFQDNs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludedFQDNs.Value, Native.Library, "excludedFQDNs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExcludedFQDNs.Value, Native.Library, "excludedFQDNs"u8)));
         private static class Cache_SetExcludedFQDNs { internal static nint Value; }
         public void SetExcludedFQDNs(Foundation.NSArray arg_excludedFQDNs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedFQDNs.Value, Native.Library, "setExcludedFQDNs:"u8), arg_excludedFQDNs);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedFQDNs.Value, Native.Library, "setExcludedFQDNs:"u8), arg_excludedFQDNs.Handle);
         private static class Cache_OnDemandRules { internal static nint Value; }
         public Foundation.NSArray OnDemandRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OnDemandRules.Value, Native.Library, "onDemandRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OnDemandRules.Value, Native.Library, "onDemandRules"u8)));
         private static class Cache_SetOnDemandRules { internal static nint Value; }
         public void SetOnDemandRules(Foundation.NSArray arg_onDemandRules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOnDemandRules.Value, Native.Library, "setOnDemandRules:"u8), arg_onDemandRules);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOnDemandRules.Value, Native.Library, "setOnDemandRules:"u8), arg_onDemandRules.Handle);
     }
     public readonly partial struct NETransparentProxyManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2118,7 +2118,7 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEVPNManager AsNEVPNManager => new(Handle);
         private static class Cache_LoadAllFromPreferencesWithCompletionHandler { internal static nint Value; }
         public static void LoadAllFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
     }
     public readonly partial struct NETransparentProxyNetworkSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2129,16 +2129,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NETunnelNetworkSettings AsNETunnelNetworkSettings => new(Handle);
         private static class Cache_IncludedNetworkRules { internal static nint Value; }
         public Foundation.NSArray IncludedNetworkRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IncludedNetworkRules.Value, Native.Library, "includedNetworkRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IncludedNetworkRules.Value, Native.Library, "includedNetworkRules"u8)));
         private static class Cache_SetIncludedNetworkRules { internal static nint Value; }
         public void SetIncludedNetworkRules(Foundation.NSArray arg_includedNetworkRules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIncludedNetworkRules.Value, Native.Library, "setIncludedNetworkRules:"u8), arg_includedNetworkRules);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIncludedNetworkRules.Value, Native.Library, "setIncludedNetworkRules:"u8), arg_includedNetworkRules.Handle);
         private static class Cache_ExcludedNetworkRules { internal static nint Value; }
         public Foundation.NSArray ExcludedNetworkRules() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExcludedNetworkRules.Value, Native.Library, "excludedNetworkRules"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExcludedNetworkRules.Value, Native.Library, "excludedNetworkRules"u8)));
         private static class Cache_SetExcludedNetworkRules { internal static nint Value; }
         public void SetExcludedNetworkRules(Foundation.NSArray arg_excludedNetworkRules) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedNetworkRules.Value, Native.Library, "setExcludedNetworkRules:"u8), arg_excludedNetworkRules);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExcludedNetworkRules.Value, Native.Library, "setExcludedNetworkRules:"u8), arg_excludedNetworkRules.Handle);
     }
     public readonly partial struct NETransparentProxyProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2157,13 +2157,13 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEVPNConnection AsNEVPNConnection => new(Handle);
         private static class Cache_StartTunnelWithOptionsAndReturnError { internal static nint Value; }
         public bool StartTunnelWithOptionsAndReturnError(Foundation.NSDictionary arg_options, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartTunnelWithOptionsAndReturnError.Value, Native.Library, "startTunnelWithOptions:andReturnError:"u8), arg_options, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartTunnelWithOptionsAndReturnError.Value, Native.Library, "startTunnelWithOptions:andReturnError:"u8), arg_options.Handle, arg_error);
         private static class Cache_StopTunnel { internal static nint Value; }
         public void StopTunnel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopTunnel.Value, Native.Library, "stopTunnel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopTunnel.Value, Native.Library, "stopTunnel"u8));
         private static class Cache_SendProviderMessageReturnErrorResponseHandler { internal static nint Value; }
         public bool SendProviderMessageReturnErrorResponseHandler(Foundation.NSData arg_messageData, Foundation.NSError* arg_error, nint arg_responseHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendProviderMessageReturnErrorResponseHandler.Value, Native.Library, "sendProviderMessage:returnError:responseHandler:"u8), arg_messageData, arg_error, arg_responseHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SendProviderMessageReturnErrorResponseHandler.Value, Native.Library, "sendProviderMessage:returnError:responseHandler:"u8), arg_messageData.Handle, arg_error, arg_responseHandler);
     }
     public readonly partial struct NETunnelProviderProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2174,16 +2174,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEVPNProtocol AsNEVPNProtocol => new(Handle);
         private static class Cache_ProviderConfiguration { internal static nint Value; }
         public Foundation.NSDictionary ProviderConfiguration() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderConfiguration.Value, Native.Library, "providerConfiguration"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderConfiguration.Value, Native.Library, "providerConfiguration"u8)));
         private static class Cache_SetProviderConfiguration { internal static nint Value; }
         public void SetProviderConfiguration(Foundation.NSDictionary arg_providerConfiguration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderConfiguration.Value, Native.Library, "setProviderConfiguration:"u8), arg_providerConfiguration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProviderConfiguration.Value, Native.Library, "setProviderConfiguration:"u8), arg_providerConfiguration.Handle);
         private static class Cache_ProviderBundleIdentifier { internal static nint Value; }
         public Foundation.NSString ProviderBundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderBundleIdentifier.Value, Native.Library, "providerBundleIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProviderBundleIdentifier.Value, Native.Library, "providerBundleIdentifier"u8)));
         private static class Cache_SetProviderBundleIdentifier { internal static nint Value; }
         public void SetProviderBundleIdentifier(Foundation.NSString arg_providerBundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderBundleIdentifier.Value, Native.Library, "setProviderBundleIdentifier:"u8), arg_providerBundleIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProviderBundleIdentifier.Value, Native.Library, "setProviderBundleIdentifier:"u8), arg_providerBundleIdentifier.Handle);
     }
     public readonly partial struct NEVPNProtocolIPSec(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2194,34 +2194,34 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEVPNProtocol AsNEVPNProtocol => new(Handle);
         private static class Cache_AuthenticationMethod { internal static nint Value; }
         public NetworkExtension.NEVPNIKEAuthenticationMethod AuthenticationMethod() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEAuthenticationMethod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthenticationMethod.Value, Native.Library, "authenticationMethod"u8));
+            (NetworkExtension.NEVPNIKEAuthenticationMethod)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_AuthenticationMethod.Value, Native.Library, "authenticationMethod"u8));
         private static class Cache_SetAuthenticationMethod { internal static nint Value; }
         public void SetAuthenticationMethod(NetworkExtension.NEVPNIKEAuthenticationMethod arg_authenticationMethod) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEAuthenticationMethod, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAuthenticationMethod.Value, Native.Library, "setAuthenticationMethod:"u8), arg_authenticationMethod);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetAuthenticationMethod.Value, Native.Library, "setAuthenticationMethod:"u8), (long)arg_authenticationMethod);
         private static class Cache_UseExtendedAuthentication { internal static nint Value; }
         public bool UseExtendedAuthentication() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UseExtendedAuthentication.Value, Native.Library, "useExtendedAuthentication"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UseExtendedAuthentication.Value, Native.Library, "useExtendedAuthentication"u8));
         private static class Cache_SetUseExtendedAuthentication { internal static nint Value; }
         public void SetUseExtendedAuthentication(bool arg_useExtendedAuthentication) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUseExtendedAuthentication.Value, Native.Library, "setUseExtendedAuthentication:"u8), arg_useExtendedAuthentication);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUseExtendedAuthentication.Value, Native.Library, "setUseExtendedAuthentication:"u8), arg_useExtendedAuthentication);
         private static class Cache_SharedSecretReference { internal static nint Value; }
         public Foundation.NSData SharedSecretReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SharedSecretReference.Value, Native.Library, "sharedSecretReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SharedSecretReference.Value, Native.Library, "sharedSecretReference"u8)));
         private static class Cache_SetSharedSecretReference { internal static nint Value; }
         public void SetSharedSecretReference(Foundation.NSData arg_sharedSecretReference) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSharedSecretReference.Value, Native.Library, "setSharedSecretReference:"u8), arg_sharedSecretReference);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSharedSecretReference.Value, Native.Library, "setSharedSecretReference:"u8), arg_sharedSecretReference.Handle);
         private static class Cache_LocalIdentifier { internal static nint Value; }
         public Foundation.NSString LocalIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalIdentifier.Value, Native.Library, "localIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalIdentifier.Value, Native.Library, "localIdentifier"u8)));
         private static class Cache_SetLocalIdentifier { internal static nint Value; }
         public void SetLocalIdentifier(Foundation.NSString arg_localIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalIdentifier.Value, Native.Library, "setLocalIdentifier:"u8), arg_localIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalIdentifier.Value, Native.Library, "setLocalIdentifier:"u8), arg_localIdentifier.Handle);
         private static class Cache_RemoteIdentifier { internal static nint Value; }
         public Foundation.NSString RemoteIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteIdentifier.Value, Native.Library, "remoteIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RemoteIdentifier.Value, Native.Library, "remoteIdentifier"u8)));
         private static class Cache_SetRemoteIdentifier { internal static nint Value; }
         public void SetRemoteIdentifier(Foundation.NSString arg_remoteIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRemoteIdentifier.Value, Native.Library, "setRemoteIdentifier:"u8), arg_remoteIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRemoteIdentifier.Value, Native.Library, "setRemoteIdentifier:"u8), arg_remoteIdentifier.Handle);
     }
     public readonly partial struct NEVPNIKEv2SecurityAssociationParameters(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2234,34 +2234,34 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_EncryptionAlgorithm { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2EncryptionAlgorithm EncryptionAlgorithm() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2EncryptionAlgorithm>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncryptionAlgorithm.Value, Native.Library, "encryptionAlgorithm"u8));
+            (NetworkExtension.NEVPNIKEv2EncryptionAlgorithm)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_EncryptionAlgorithm.Value, Native.Library, "encryptionAlgorithm"u8));
         private static class Cache_SetEncryptionAlgorithm { internal static nint Value; }
         public void SetEncryptionAlgorithm(NetworkExtension.NEVPNIKEv2EncryptionAlgorithm arg_encryptionAlgorithm) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2EncryptionAlgorithm, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEncryptionAlgorithm.Value, Native.Library, "setEncryptionAlgorithm:"u8), arg_encryptionAlgorithm);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetEncryptionAlgorithm.Value, Native.Library, "setEncryptionAlgorithm:"u8), (long)arg_encryptionAlgorithm);
         private static class Cache_IntegrityAlgorithm { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2IntegrityAlgorithm IntegrityAlgorithm() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2IntegrityAlgorithm>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntegrityAlgorithm.Value, Native.Library, "integrityAlgorithm"u8));
+            (NetworkExtension.NEVPNIKEv2IntegrityAlgorithm)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_IntegrityAlgorithm.Value, Native.Library, "integrityAlgorithm"u8));
         private static class Cache_SetIntegrityAlgorithm { internal static nint Value; }
         public void SetIntegrityAlgorithm(NetworkExtension.NEVPNIKEv2IntegrityAlgorithm arg_integrityAlgorithm) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2IntegrityAlgorithm, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIntegrityAlgorithm.Value, Native.Library, "setIntegrityAlgorithm:"u8), arg_integrityAlgorithm);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetIntegrityAlgorithm.Value, Native.Library, "setIntegrityAlgorithm:"u8), (long)arg_integrityAlgorithm);
         private static class Cache_DiffieHellmanGroup { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2DiffieHellmanGroup DiffieHellmanGroup() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2DiffieHellmanGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiffieHellmanGroup.Value, Native.Library, "diffieHellmanGroup"u8));
+            (NetworkExtension.NEVPNIKEv2DiffieHellmanGroup)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DiffieHellmanGroup.Value, Native.Library, "diffieHellmanGroup"u8));
         private static class Cache_SetDiffieHellmanGroup { internal static nint Value; }
         public void SetDiffieHellmanGroup(NetworkExtension.NEVPNIKEv2DiffieHellmanGroup arg_diffieHellmanGroup) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2DiffieHellmanGroup, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDiffieHellmanGroup.Value, Native.Library, "setDiffieHellmanGroup:"u8), arg_diffieHellmanGroup);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetDiffieHellmanGroup.Value, Native.Library, "setDiffieHellmanGroup:"u8), (long)arg_diffieHellmanGroup);
         private static class Cache_PostQuantumKeyExchangeMethods { internal static nint Value; }
         public Foundation.NSArray PostQuantumKeyExchangeMethods() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PostQuantumKeyExchangeMethods.Value, Native.Library, "postQuantumKeyExchangeMethods"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PostQuantumKeyExchangeMethods.Value, Native.Library, "postQuantumKeyExchangeMethods"u8)));
         private static class Cache_SetPostQuantumKeyExchangeMethods { internal static nint Value; }
         public void SetPostQuantumKeyExchangeMethods(Foundation.NSArray arg_postQuantumKeyExchangeMethods) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPostQuantumKeyExchangeMethods.Value, Native.Library, "setPostQuantumKeyExchangeMethods:"u8), arg_postQuantumKeyExchangeMethods);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPostQuantumKeyExchangeMethods.Value, Native.Library, "setPostQuantumKeyExchangeMethods:"u8), arg_postQuantumKeyExchangeMethods.Handle);
         private static class Cache_LifetimeMinutes { internal static nint Value; }
         public int LifetimeMinutes() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LifetimeMinutes.Value, Native.Library, "lifetimeMinutes"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_LifetimeMinutes.Value, Native.Library, "lifetimeMinutes"u8));
         private static class Cache_SetLifetimeMinutes { internal static nint Value; }
         public void SetLifetimeMinutes(int arg_lifetimeMinutes) =>
-            ((delegate* unmanaged<nint, nint, int, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLifetimeMinutes.Value, Native.Library, "setLifetimeMinutes:"u8), arg_lifetimeMinutes);
+            PommeFrameworksDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetLifetimeMinutes.Value, Native.Library, "setLifetimeMinutes:"u8), arg_lifetimeMinutes);
     }
     public readonly partial struct NEVPNIKEv2PPKConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2273,19 +2273,19 @@ public static unsafe partial class NetworkExtension
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithIdentifierKeychainReference { internal static nint Value; }
         public NEVPNIKEv2PPKConfiguration InitWithIdentifierKeychainReference(Foundation.NSString arg_identifier, Foundation.NSData arg_keychainReference) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSData, NEVPNIKEv2PPKConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierKeychainReference.Value, Native.Library, "initWithIdentifier:keychainReference:"u8), arg_identifier, arg_keychainReference);
+            new NEVPNIKEv2PPKConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierKeychainReference.Value, Native.Library, "initWithIdentifier:keychainReference:"u8), arg_identifier.Handle, arg_keychainReference.Handle));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_KeychainReference { internal static nint Value; }
         public Foundation.NSData KeychainReference() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KeychainReference.Value, Native.Library, "keychainReference"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KeychainReference.Value, Native.Library, "keychainReference"u8)));
         private static class Cache_IsMandatory { internal static nint Value; }
         public bool IsMandatory() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMandatory.Value, Native.Library, "isMandatory"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMandatory.Value, Native.Library, "isMandatory"u8));
         private static class Cache_SetIsMandatory { internal static nint Value; }
         public void SetIsMandatory(bool arg_isMandatory) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIsMandatory.Value, Native.Library, "setIsMandatory:"u8), arg_isMandatory);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIsMandatory.Value, Native.Library, "setIsMandatory:"u8), arg_isMandatory);
     }
     public readonly partial struct NEVPNProtocolIKEv2(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2296,100 +2296,100 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEVPNProtocolIPSec AsNEVPNProtocolIPSec => new(Handle);
         private static class Cache_DeadPeerDetectionRate { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2DeadPeerDetectionRate DeadPeerDetectionRate() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2DeadPeerDetectionRate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeadPeerDetectionRate.Value, Native.Library, "deadPeerDetectionRate"u8));
+            (NetworkExtension.NEVPNIKEv2DeadPeerDetectionRate)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DeadPeerDetectionRate.Value, Native.Library, "deadPeerDetectionRate"u8));
         private static class Cache_SetDeadPeerDetectionRate { internal static nint Value; }
         public void SetDeadPeerDetectionRate(NetworkExtension.NEVPNIKEv2DeadPeerDetectionRate arg_deadPeerDetectionRate) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2DeadPeerDetectionRate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDeadPeerDetectionRate.Value, Native.Library, "setDeadPeerDetectionRate:"u8), arg_deadPeerDetectionRate);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetDeadPeerDetectionRate.Value, Native.Library, "setDeadPeerDetectionRate:"u8), (long)arg_deadPeerDetectionRate);
         private static class Cache_ServerCertificateIssuerCommonName { internal static nint Value; }
         public Foundation.NSString ServerCertificateIssuerCommonName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServerCertificateIssuerCommonName.Value, Native.Library, "serverCertificateIssuerCommonName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServerCertificateIssuerCommonName.Value, Native.Library, "serverCertificateIssuerCommonName"u8)));
         private static class Cache_SetServerCertificateIssuerCommonName { internal static nint Value; }
         public void SetServerCertificateIssuerCommonName(Foundation.NSString arg_serverCertificateIssuerCommonName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetServerCertificateIssuerCommonName.Value, Native.Library, "setServerCertificateIssuerCommonName:"u8), arg_serverCertificateIssuerCommonName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetServerCertificateIssuerCommonName.Value, Native.Library, "setServerCertificateIssuerCommonName:"u8), arg_serverCertificateIssuerCommonName.Handle);
         private static class Cache_ServerCertificateCommonName { internal static nint Value; }
         public Foundation.NSString ServerCertificateCommonName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServerCertificateCommonName.Value, Native.Library, "serverCertificateCommonName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ServerCertificateCommonName.Value, Native.Library, "serverCertificateCommonName"u8)));
         private static class Cache_SetServerCertificateCommonName { internal static nint Value; }
         public void SetServerCertificateCommonName(Foundation.NSString arg_serverCertificateCommonName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetServerCertificateCommonName.Value, Native.Library, "setServerCertificateCommonName:"u8), arg_serverCertificateCommonName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetServerCertificateCommonName.Value, Native.Library, "setServerCertificateCommonName:"u8), arg_serverCertificateCommonName.Handle);
         private static class Cache_CertificateType { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2CertificateType CertificateType() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2CertificateType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CertificateType.Value, Native.Library, "certificateType"u8));
+            (NetworkExtension.NEVPNIKEv2CertificateType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CertificateType.Value, Native.Library, "certificateType"u8));
         private static class Cache_SetCertificateType { internal static nint Value; }
         public void SetCertificateType(NetworkExtension.NEVPNIKEv2CertificateType arg_certificateType) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2CertificateType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCertificateType.Value, Native.Library, "setCertificateType:"u8), arg_certificateType);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetCertificateType.Value, Native.Library, "setCertificateType:"u8), (long)arg_certificateType);
         private static class Cache_UseConfigurationAttributeInternalIPSubnet { internal static nint Value; }
         public bool UseConfigurationAttributeInternalIPSubnet() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UseConfigurationAttributeInternalIPSubnet.Value, Native.Library, "useConfigurationAttributeInternalIPSubnet"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UseConfigurationAttributeInternalIPSubnet.Value, Native.Library, "useConfigurationAttributeInternalIPSubnet"u8));
         private static class Cache_SetUseConfigurationAttributeInternalIPSubnet { internal static nint Value; }
         public void SetUseConfigurationAttributeInternalIPSubnet(bool arg_useConfigurationAttributeInternalIPSubnet) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUseConfigurationAttributeInternalIPSubnet.Value, Native.Library, "setUseConfigurationAttributeInternalIPSubnet:"u8), arg_useConfigurationAttributeInternalIPSubnet);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetUseConfigurationAttributeInternalIPSubnet.Value, Native.Library, "setUseConfigurationAttributeInternalIPSubnet:"u8), arg_useConfigurationAttributeInternalIPSubnet);
         private static class Cache_IKESecurityAssociationParameters { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2SecurityAssociationParameters IKESecurityAssociationParameters() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2SecurityAssociationParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IKESecurityAssociationParameters.Value, Native.Library, "IKESecurityAssociationParameters"u8));
+            new NetworkExtension.NEVPNIKEv2SecurityAssociationParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IKESecurityAssociationParameters.Value, Native.Library, "IKESecurityAssociationParameters"u8)));
         private static class Cache_ChildSecurityAssociationParameters { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2SecurityAssociationParameters ChildSecurityAssociationParameters() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2SecurityAssociationParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChildSecurityAssociationParameters.Value, Native.Library, "childSecurityAssociationParameters"u8));
+            new NetworkExtension.NEVPNIKEv2SecurityAssociationParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChildSecurityAssociationParameters.Value, Native.Library, "childSecurityAssociationParameters"u8)));
         private static class Cache_DisableMOBIKE { internal static nint Value; }
         public bool DisableMOBIKE() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableMOBIKE.Value, Native.Library, "disableMOBIKE"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisableMOBIKE.Value, Native.Library, "disableMOBIKE"u8));
         private static class Cache_SetDisableMOBIKE { internal static nint Value; }
         public void SetDisableMOBIKE(bool arg_disableMOBIKE) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisableMOBIKE.Value, Native.Library, "setDisableMOBIKE:"u8), arg_disableMOBIKE);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisableMOBIKE.Value, Native.Library, "setDisableMOBIKE:"u8), arg_disableMOBIKE);
         private static class Cache_DisableRedirect { internal static nint Value; }
         public bool DisableRedirect() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableRedirect.Value, Native.Library, "disableRedirect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisableRedirect.Value, Native.Library, "disableRedirect"u8));
         private static class Cache_SetDisableRedirect { internal static nint Value; }
         public void SetDisableRedirect(bool arg_disableRedirect) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisableRedirect.Value, Native.Library, "setDisableRedirect:"u8), arg_disableRedirect);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisableRedirect.Value, Native.Library, "setDisableRedirect:"u8), arg_disableRedirect);
         private static class Cache_EnablePFS { internal static nint Value; }
         public bool EnablePFS() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnablePFS.Value, Native.Library, "enablePFS"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnablePFS.Value, Native.Library, "enablePFS"u8));
         private static class Cache_SetEnablePFS { internal static nint Value; }
         public void SetEnablePFS(bool arg_enablePFS) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnablePFS.Value, Native.Library, "setEnablePFS:"u8), arg_enablePFS);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnablePFS.Value, Native.Library, "setEnablePFS:"u8), arg_enablePFS);
         private static class Cache_AllowPostQuantumKeyExchangeFallback { internal static nint Value; }
         public bool AllowPostQuantumKeyExchangeFallback() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowPostQuantumKeyExchangeFallback.Value, Native.Library, "allowPostQuantumKeyExchangeFallback"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowPostQuantumKeyExchangeFallback.Value, Native.Library, "allowPostQuantumKeyExchangeFallback"u8));
         private static class Cache_SetAllowPostQuantumKeyExchangeFallback { internal static nint Value; }
         public void SetAllowPostQuantumKeyExchangeFallback(bool arg_allowPostQuantumKeyExchangeFallback) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowPostQuantumKeyExchangeFallback.Value, Native.Library, "setAllowPostQuantumKeyExchangeFallback:"u8), arg_allowPostQuantumKeyExchangeFallback);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowPostQuantumKeyExchangeFallback.Value, Native.Library, "setAllowPostQuantumKeyExchangeFallback:"u8), arg_allowPostQuantumKeyExchangeFallback);
         private static class Cache_EnableRevocationCheck { internal static nint Value; }
         public bool EnableRevocationCheck() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableRevocationCheck.Value, Native.Library, "enableRevocationCheck"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnableRevocationCheck.Value, Native.Library, "enableRevocationCheck"u8));
         private static class Cache_SetEnableRevocationCheck { internal static nint Value; }
         public void SetEnableRevocationCheck(bool arg_enableRevocationCheck) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnableRevocationCheck.Value, Native.Library, "setEnableRevocationCheck:"u8), arg_enableRevocationCheck);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnableRevocationCheck.Value, Native.Library, "setEnableRevocationCheck:"u8), arg_enableRevocationCheck);
         private static class Cache_StrictRevocationCheck { internal static nint Value; }
         public bool StrictRevocationCheck() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StrictRevocationCheck.Value, Native.Library, "strictRevocationCheck"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_StrictRevocationCheck.Value, Native.Library, "strictRevocationCheck"u8));
         private static class Cache_SetStrictRevocationCheck { internal static nint Value; }
         public void SetStrictRevocationCheck(bool arg_strictRevocationCheck) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStrictRevocationCheck.Value, Native.Library, "setStrictRevocationCheck:"u8), arg_strictRevocationCheck);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrictRevocationCheck.Value, Native.Library, "setStrictRevocationCheck:"u8), arg_strictRevocationCheck);
         private static class Cache_MinimumTLSVersion { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2TLSVersion MinimumTLSVersion() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2TLSVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumTLSVersion.Value, Native.Library, "minimumTLSVersion"u8));
+            (NetworkExtension.NEVPNIKEv2TLSVersion)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MinimumTLSVersion.Value, Native.Library, "minimumTLSVersion"u8));
         private static class Cache_SetMinimumTLSVersion { internal static nint Value; }
         public void SetMinimumTLSVersion(NetworkExtension.NEVPNIKEv2TLSVersion arg_minimumTLSVersion) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2TLSVersion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumTLSVersion.Value, Native.Library, "setMinimumTLSVersion:"u8), arg_minimumTLSVersion);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinimumTLSVersion.Value, Native.Library, "setMinimumTLSVersion:"u8), (long)arg_minimumTLSVersion);
         private static class Cache_MaximumTLSVersion { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2TLSVersion MaximumTLSVersion() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2TLSVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumTLSVersion.Value, Native.Library, "maximumTLSVersion"u8));
+            (NetworkExtension.NEVPNIKEv2TLSVersion)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MaximumTLSVersion.Value, Native.Library, "maximumTLSVersion"u8));
         private static class Cache_SetMaximumTLSVersion { internal static nint Value; }
         public void SetMaximumTLSVersion(NetworkExtension.NEVPNIKEv2TLSVersion arg_maximumTLSVersion) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2TLSVersion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumTLSVersion.Value, Native.Library, "setMaximumTLSVersion:"u8), arg_maximumTLSVersion);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumTLSVersion.Value, Native.Library, "setMaximumTLSVersion:"u8), (long)arg_maximumTLSVersion);
         private static class Cache_Mtu { internal static nint Value; }
         public nuint Mtu() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mtu.Value, Native.Library, "mtu"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Mtu.Value, Native.Library, "mtu"u8));
         private static class Cache_SetMtu { internal static nint Value; }
         public void SetMtu(nuint arg_mtu) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMtu.Value, Native.Library, "setMtu:"u8), arg_mtu);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMtu.Value, Native.Library, "setMtu:"u8), arg_mtu);
         private static class Cache_PpkConfiguration { internal static nint Value; }
         public NetworkExtension.NEVPNIKEv2PPKConfiguration PpkConfiguration() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2PPKConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PpkConfiguration.Value, Native.Library, "ppkConfiguration"u8));
+            new NetworkExtension.NEVPNIKEv2PPKConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PpkConfiguration.Value, Native.Library, "ppkConfiguration"u8)));
         private static class Cache_SetPpkConfiguration { internal static nint Value; }
         public void SetPpkConfiguration(NetworkExtension.NEVPNIKEv2PPKConfiguration arg_ppkConfiguration) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2PPKConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPpkConfiguration.Value, Native.Library, "setPpkConfiguration:"u8), arg_ppkConfiguration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPpkConfiguration.Value, Native.Library, "setPpkConfiguration:"u8), arg_ppkConfiguration.Handle);
     }
     public readonly partial struct NEPrivateLTENetwork(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2410,10 +2410,10 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public NetworkExtension.NEAppPushDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppPushDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new NetworkExtension.NEAppPushDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(NetworkExtension.NEAppPushDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppPushDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct NEAppPushDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2440,16 +2440,16 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NWEndpoint AsNWEndpoint => new(Handle);
         private static class Cache_EndpointWithNameTypeDomain { internal static nint Value; }
         public static NWBonjourServiceEndpoint EndpointWithNameTypeDomain(Foundation.NSString arg_name, Foundation.NSString arg_type, Foundation.NSString arg_domain) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, NWBonjourServiceEndpoint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EndpointWithNameTypeDomain.Value, Native.Library, "endpointWithName:type:domain:"u8), arg_name, arg_type, arg_domain);
+            new NWBonjourServiceEndpoint(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EndpointWithNameTypeDomain.Value, Native.Library, "endpointWithName:type:domain:"u8), arg_name.Handle, arg_type.Handle, arg_domain.Handle));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Type { internal static nint Value; }
         public Foundation.NSString Type() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
         private static class Cache_Domain { internal static nint Value; }
         public Foundation.NSString Domain() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8)));
     }
     public readonly partial struct NWTCPConnectionAuthenticationDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2462,22 +2462,22 @@ public static unsafe partial class NetworkExtension
         public bool CanInvoke_ShouldProvideIdentityForConnection() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldProvideIdentityForConnection.Value, Native.Library, "shouldProvideIdentityForConnection:"u8)));
         public bool ShouldProvideIdentityForConnection(NetworkExtension.NWTCPConnection arg_connection) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldProvideIdentityForConnection.Value, Native.Library, "shouldProvideIdentityForConnection:"u8), arg_connection);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldProvideIdentityForConnection.Value, Native.Library, "shouldProvideIdentityForConnection:"u8), arg_connection.Handle);
         private static class Cache_ProvideIdentityForConnectionCompletionHandler { internal static nint Value; }
         public bool CanInvoke_ProvideIdentityForConnectionCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProvideIdentityForConnectionCompletionHandler.Value, Native.Library, "provideIdentityForConnection:completionHandler:"u8)));
         public void ProvideIdentityForConnectionCompletionHandler(NetworkExtension.NWTCPConnection arg_connection, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProvideIdentityForConnectionCompletionHandler.Value, Native.Library, "provideIdentityForConnection:completionHandler:"u8), arg_connection, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProvideIdentityForConnectionCompletionHandler.Value, Native.Library, "provideIdentityForConnection:completionHandler:"u8), arg_connection.Handle, arg_completion);
         private static class Cache_ShouldEvaluateTrustForConnection { internal static nint Value; }
         public bool CanInvoke_ShouldEvaluateTrustForConnection() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldEvaluateTrustForConnection.Value, Native.Library, "shouldEvaluateTrustForConnection:"u8)));
         public bool ShouldEvaluateTrustForConnection(NetworkExtension.NWTCPConnection arg_connection) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldEvaluateTrustForConnection.Value, Native.Library, "shouldEvaluateTrustForConnection:"u8), arg_connection);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldEvaluateTrustForConnection.Value, Native.Library, "shouldEvaluateTrustForConnection:"u8), arg_connection.Handle);
         private static class Cache_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler { internal static nint Value; }
         public bool CanInvoke_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler.Value, Native.Library, "evaluateTrustForConnection:peerCertificateChain:completionHandler:"u8)));
         public void EvaluateTrustForConnectionPeerCertificateChainCompletionHandler(NetworkExtension.NWTCPConnection arg_connection, Foundation.NSArray arg_peerCertificateChain, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler.Value, Native.Library, "evaluateTrustForConnection:peerCertificateChain:completionHandler:"u8), arg_connection, arg_peerCertificateChain, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler.Value, Native.Library, "evaluateTrustForConnection:peerCertificateChain:completionHandler:"u8), arg_connection.Handle, arg_peerCertificateChain.Handle, arg_completion);
     }
     public readonly partial struct NEURLFilter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2488,7 +2488,7 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_VerdictForURLCompletionHandler { internal static nint Value; }
         public static void VerdictForURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VerdictForURLCompletionHandler.Value, Native.Library, "verdictForURL:completionHandler:"u8), arg_url, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VerdictForURLCompletionHandler.Value, Native.Library, "verdictForURL:completionHandler:"u8), arg_url.Handle, arg_completionHandler);
     }
     public enum NEAppProxyFlowError : long
     {

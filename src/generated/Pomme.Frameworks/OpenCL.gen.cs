@@ -69,425 +69,425 @@ public static unsafe partial class OpenCL
     }
     private static class Cache_clGetPlatformIDs { internal static nint Value; }
     public static int clGetPlatformIDs(uint arg0, void** arg1, uint* arg2) =>
-        ((delegate* unmanaged<uint, void**, uint*, int>) ObjCRuntime.Export(ref Cache_clGetPlatformIDs.Value, Native.Library, "clGetPlatformIDs"))(arg0, arg1, arg2);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetPlatformIDs.Value, Native.Library, "clGetPlatformIDs"), arg0, arg1, arg2, "clGetPlatformIDs");
     private static class Cache_clGetPlatformInfo { internal static nint Value; }
     public static int clGetPlatformInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetPlatformInfo.Value, Native.Library, "clGetPlatformInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetPlatformInfo.Value, Native.Library, "clGetPlatformInfo"), arg0, arg1, arg2, arg3, arg4, "clGetPlatformInfo");
     private static class Cache_clGetDeviceIDs { internal static nint Value; }
     public static int clGetDeviceIDs(void* arg0, ulong arg1, uint arg2, void** arg3, uint* arg4) =>
-        ((delegate* unmanaged<void*, ulong, uint, void**, uint*, int>) ObjCRuntime.Export(ref Cache_clGetDeviceIDs.Value, Native.Library, "clGetDeviceIDs"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_ulong_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetDeviceIDs.Value, Native.Library, "clGetDeviceIDs"), arg0, arg1, arg2, arg3, arg4, "clGetDeviceIDs");
     private static class Cache_clGetDeviceInfo { internal static nint Value; }
     public static int clGetDeviceInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetDeviceInfo.Value, Native.Library, "clGetDeviceInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetDeviceInfo.Value, Native.Library, "clGetDeviceInfo"), arg0, arg1, arg2, arg3, arg4, "clGetDeviceInfo");
     private static class Cache_clCreateSubDevices { internal static nint Value; }
     public static int clCreateSubDevices(void* arg0, long* arg1, uint arg2, void** arg3, uint* arg4) =>
-        ((delegate* unmanaged<void*, long*, uint, void**, uint*, int>) ObjCRuntime.Export(ref Cache_clCreateSubDevices.Value, Native.Library, "clCreateSubDevices"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clCreateSubDevices.Value, Native.Library, "clCreateSubDevices"), arg0, arg1, arg2, arg3, arg4, "clCreateSubDevices");
     private static class Cache_clRetainDevice { internal static nint Value; }
     public static int clRetainDevice(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clRetainDevice.Value, Native.Library, "clRetainDevice"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clRetainDevice.Value, Native.Library, "clRetainDevice"), arg0, "clRetainDevice");
     private static class Cache_clReleaseDevice { internal static nint Value; }
     public static int clReleaseDevice(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clReleaseDevice.Value, Native.Library, "clReleaseDevice"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseDevice.Value, Native.Library, "clReleaseDevice"), arg0, "clReleaseDevice");
     private static class Cache_clCreateContext { internal static nint Value; }
     public static void* clCreateContext(long* arg0, uint arg1, void** arg2, void* arg3, void* arg4, int* arg5) =>
-        ((delegate* unmanaged<long*, uint, void**, void*, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateContext.Value, Native.Library, "clCreateContext"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateContext.Value, Native.Library, "clCreateContext"), arg0, arg1, arg2, arg3, arg4, arg5, "clCreateContext");
     private static class Cache_clCreateContextFromType { internal static nint Value; }
     public static void* clCreateContextFromType(long* arg0, ulong arg1, void* arg2, void* arg3, int* arg4) =>
-        ((delegate* unmanaged<long*, ulong, void*, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateContextFromType.Value, Native.Library, "clCreateContextFromType"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateContextFromType.Value, Native.Library, "clCreateContextFromType"), arg0, arg1, arg2, arg3, arg4, "clCreateContextFromType");
     private static class Cache_clRetainContext { internal static nint Value; }
     public static int clRetainContext(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clRetainContext.Value, Native.Library, "clRetainContext"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clRetainContext.Value, Native.Library, "clRetainContext"), arg0, "clRetainContext");
     private static class Cache_clReleaseContext { internal static nint Value; }
     public static int clReleaseContext(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clReleaseContext.Value, Native.Library, "clReleaseContext"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseContext.Value, Native.Library, "clReleaseContext"), arg0, "clReleaseContext");
     private static class Cache_clGetContextInfo { internal static nint Value; }
     public static int clGetContextInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetContextInfo.Value, Native.Library, "clGetContextInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetContextInfo.Value, Native.Library, "clGetContextInfo"), arg0, arg1, arg2, arg3, arg4, "clGetContextInfo");
     private static class Cache_clCreateCommandQueue { internal static nint Value; }
     public static void* clCreateCommandQueue(void* arg0, void* arg1, ulong arg2, int* arg3) =>
-        ((delegate* unmanaged<void*, void*, ulong, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateCommandQueue.Value, Native.Library, "clCreateCommandQueue"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateCommandQueue.Value, Native.Library, "clCreateCommandQueue"), arg0, arg1, arg2, arg3, "clCreateCommandQueue");
     private static class Cache_clRetainCommandQueue { internal static nint Value; }
     public static int clRetainCommandQueue(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clRetainCommandQueue.Value, Native.Library, "clRetainCommandQueue"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clRetainCommandQueue.Value, Native.Library, "clRetainCommandQueue"), arg0, "clRetainCommandQueue");
     private static class Cache_clReleaseCommandQueue { internal static nint Value; }
     public static int clReleaseCommandQueue(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clReleaseCommandQueue.Value, Native.Library, "clReleaseCommandQueue"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseCommandQueue.Value, Native.Library, "clReleaseCommandQueue"), arg0, "clReleaseCommandQueue");
     private static class Cache_clGetCommandQueueInfo { internal static nint Value; }
     public static int clGetCommandQueueInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetCommandQueueInfo.Value, Native.Library, "clGetCommandQueueInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetCommandQueueInfo.Value, Native.Library, "clGetCommandQueueInfo"), arg0, arg1, arg2, arg3, arg4, "clGetCommandQueueInfo");
     private static class Cache_clCreateBuffer { internal static nint Value; }
     public static void* clCreateBuffer(void* arg0, ulong arg1, nuint arg2, void* arg3, int* arg4) =>
-        ((delegate* unmanaged<void*, ulong, nuint, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateBuffer.Value, Native.Library, "clCreateBuffer"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_ulong_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateBuffer.Value, Native.Library, "clCreateBuffer"), arg0, arg1, arg2, arg3, arg4, "clCreateBuffer");
     private static class Cache_clCreateSubBuffer { internal static nint Value; }
     public static void* clCreateSubBuffer(void* arg0, ulong arg1, uint arg2, void* arg3, int* arg4) =>
-        ((delegate* unmanaged<void*, ulong, uint, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateSubBuffer.Value, Native.Library, "clCreateSubBuffer"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_ulong_uint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateSubBuffer.Value, Native.Library, "clCreateSubBuffer"), arg0, arg1, arg2, arg3, arg4, "clCreateSubBuffer");
     private static class Cache_clCreateImage { internal static nint Value; }
     public static void* clCreateImage(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, OpenCL._cl_image_desc* arg3, void* arg4, int* arg5) =>
-        ((delegate* unmanaged<void*, ulong, OpenCL._cl_image_format*, OpenCL._cl_image_desc*, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateImage.Value, Native.Library, "clCreateImage"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImage.Value, Native.Library, "clCreateImage"), arg0, arg1, arg2, arg3, arg4, arg5, "clCreateImage");
     private static class Cache_clRetainMemObject { internal static nint Value; }
     public static int clRetainMemObject(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clRetainMemObject.Value, Native.Library, "clRetainMemObject"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clRetainMemObject.Value, Native.Library, "clRetainMemObject"), arg0, "clRetainMemObject");
     private static class Cache_clReleaseMemObject { internal static nint Value; }
     public static int clReleaseMemObject(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clReleaseMemObject.Value, Native.Library, "clReleaseMemObject"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseMemObject.Value, Native.Library, "clReleaseMemObject"), arg0, "clReleaseMemObject");
     private static class Cache_clGetSupportedImageFormats { internal static nint Value; }
     public static int clGetSupportedImageFormats(void* arg0, ulong arg1, uint arg2, uint arg3, OpenCL._cl_image_format* arg4, uint* arg5) =>
-        ((delegate* unmanaged<void*, ulong, uint, uint, OpenCL._cl_image_format*, uint*, int>) ObjCRuntime.Export(ref Cache_clGetSupportedImageFormats.Value, Native.Library, "clGetSupportedImageFormats"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ulong_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetSupportedImageFormats.Value, Native.Library, "clGetSupportedImageFormats"), arg0, arg1, arg2, arg3, arg4, arg5, "clGetSupportedImageFormats");
     private static class Cache_clGetMemObjectInfo { internal static nint Value; }
     public static int clGetMemObjectInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetMemObjectInfo.Value, Native.Library, "clGetMemObjectInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetMemObjectInfo.Value, Native.Library, "clGetMemObjectInfo"), arg0, arg1, arg2, arg3, arg4, "clGetMemObjectInfo");
     private static class Cache_clGetImageInfo { internal static nint Value; }
     public static int clGetImageInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetImageInfo.Value, Native.Library, "clGetImageInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetImageInfo.Value, Native.Library, "clGetImageInfo"), arg0, arg1, arg2, arg3, arg4, "clGetImageInfo");
     private static class Cache_clSetMemObjectDestructorCallback { internal static nint Value; }
     public static int clSetMemObjectDestructorCallback(void* arg0, void* arg1, void* arg2) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_clSetMemObjectDestructorCallback.Value, Native.Library, "clSetMemObjectDestructorCallback"))(arg0, arg1, arg2);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clSetMemObjectDestructorCallback.Value, Native.Library, "clSetMemObjectDestructorCallback"), arg0, arg1, arg2, "clSetMemObjectDestructorCallback");
     private static class Cache_clCreateSampler { internal static nint Value; }
     public static void* clCreateSampler(void* arg0, uint arg1, uint arg2, uint arg3, int* arg4) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateSampler.Value, Native.Library, "clCreateSampler"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_uint_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateSampler.Value, Native.Library, "clCreateSampler"), arg0, arg1, arg2, arg3, arg4, "clCreateSampler");
     private static class Cache_clRetainSampler { internal static nint Value; }
     public static int clRetainSampler(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clRetainSampler.Value, Native.Library, "clRetainSampler"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clRetainSampler.Value, Native.Library, "clRetainSampler"), arg0, "clRetainSampler");
     private static class Cache_clReleaseSampler { internal static nint Value; }
     public static int clReleaseSampler(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clReleaseSampler.Value, Native.Library, "clReleaseSampler"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseSampler.Value, Native.Library, "clReleaseSampler"), arg0, "clReleaseSampler");
     private static class Cache_clGetSamplerInfo { internal static nint Value; }
     public static int clGetSamplerInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetSamplerInfo.Value, Native.Library, "clGetSamplerInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetSamplerInfo.Value, Native.Library, "clGetSamplerInfo"), arg0, arg1, arg2, arg3, arg4, "clGetSamplerInfo");
     private static class Cache_clCreateProgramWithSource { internal static nint Value; }
     public static void* clCreateProgramWithSource(void* arg0, uint arg1, sbyte** arg2, nuint* arg3, int* arg4) =>
-        ((delegate* unmanaged<void*, uint, sbyte**, nuint*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateProgramWithSource.Value, Native.Library, "clCreateProgramWithSource"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateProgramWithSource.Value, Native.Library, "clCreateProgramWithSource"), arg0, arg1, arg2, arg3, arg4, "clCreateProgramWithSource");
     private static class Cache_clCreateProgramWithBinary { internal static nint Value; }
     public static void* clCreateProgramWithBinary(void* arg0, uint arg1, void** arg2, nuint* arg3, byte** arg4, int* arg5, int* arg6) =>
-        ((delegate* unmanaged<void*, uint, void**, nuint*, byte**, int*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateProgramWithBinary.Value, Native.Library, "clCreateProgramWithBinary"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateProgramWithBinary.Value, Native.Library, "clCreateProgramWithBinary"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, "clCreateProgramWithBinary");
     private static class Cache_clCreateProgramWithBuiltInKernels { internal static nint Value; }
     public static void* clCreateProgramWithBuiltInKernels(void* arg0, uint arg1, void** arg2, sbyte* arg3, int* arg4) =>
-        ((delegate* unmanaged<void*, uint, void**, sbyte*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateProgramWithBuiltInKernels.Value, Native.Library, "clCreateProgramWithBuiltInKernels"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateProgramWithBuiltInKernels.Value, Native.Library, "clCreateProgramWithBuiltInKernels"), arg0, arg1, arg2, arg3, arg4, "clCreateProgramWithBuiltInKernels");
     private static class Cache_clRetainProgram { internal static nint Value; }
     public static int clRetainProgram(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clRetainProgram.Value, Native.Library, "clRetainProgram"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clRetainProgram.Value, Native.Library, "clRetainProgram"), arg0, "clRetainProgram");
     private static class Cache_clReleaseProgram { internal static nint Value; }
     public static int clReleaseProgram(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clReleaseProgram.Value, Native.Library, "clReleaseProgram"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseProgram.Value, Native.Library, "clReleaseProgram"), arg0, "clReleaseProgram");
     private static class Cache_clBuildProgram { internal static nint Value; }
     public static int clBuildProgram(void* arg0, uint arg1, void** arg2, sbyte* arg3, void* arg4, void* arg5) =>
-        ((delegate* unmanaged<void*, uint, void**, sbyte*, void*, void*, int>) ObjCRuntime.Export(ref Cache_clBuildProgram.Value, Native.Library, "clBuildProgram"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clBuildProgram.Value, Native.Library, "clBuildProgram"), arg0, arg1, arg2, arg3, arg4, arg5, "clBuildProgram");
     private static class Cache_clCompileProgram { internal static nint Value; }
     public static int clCompileProgram(void* arg0, uint arg1, void** arg2, sbyte* arg3, uint arg4, void** arg5, sbyte** arg6, void* arg7, void* arg8) =>
-        ((delegate* unmanaged<void*, uint, void**, sbyte*, uint, void**, sbyte**, void*, void*, int>) ObjCRuntime.Export(ref Cache_clCompileProgram.Value, Native.Library, "clCompileProgram"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clCompileProgram.Value, Native.Library, "clCompileProgram"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clCompileProgram");
     private static class Cache_clLinkProgram { internal static nint Value; }
     public static void* clLinkProgram(void* arg0, uint arg1, void** arg2, sbyte* arg3, uint arg4, void** arg5, void* arg6, void* arg7, int* arg8) =>
-        ((delegate* unmanaged<void*, uint, void**, sbyte*, uint, void**, void*, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clLinkProgram.Value, Native.Library, "clLinkProgram"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_uint_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clLinkProgram.Value, Native.Library, "clLinkProgram"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clLinkProgram");
     private static class Cache_clUnloadPlatformCompiler { internal static nint Value; }
     public static int clUnloadPlatformCompiler(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clUnloadPlatformCompiler.Value, Native.Library, "clUnloadPlatformCompiler"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clUnloadPlatformCompiler.Value, Native.Library, "clUnloadPlatformCompiler"), arg0, "clUnloadPlatformCompiler");
     private static class Cache_clGetProgramInfo { internal static nint Value; }
     public static int clGetProgramInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetProgramInfo.Value, Native.Library, "clGetProgramInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetProgramInfo.Value, Native.Library, "clGetProgramInfo"), arg0, arg1, arg2, arg3, arg4, "clGetProgramInfo");
     private static class Cache_clGetProgramBuildInfo { internal static nint Value; }
     public static int clGetProgramBuildInfo(void* arg0, void* arg1, uint arg2, nuint arg3, void* arg4, nuint* arg5) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetProgramBuildInfo.Value, Native.Library, "clGetProgramBuildInfo"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetProgramBuildInfo.Value, Native.Library, "clGetProgramBuildInfo"), arg0, arg1, arg2, arg3, arg4, arg5, "clGetProgramBuildInfo");
     private static class Cache_clCreateKernel { internal static nint Value; }
     public static void* clCreateKernel(void* arg0, sbyte* arg1, int* arg2) =>
-        ((delegate* unmanaged<void*, sbyte*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateKernel.Value, Native.Library, "clCreateKernel"))(arg0, arg1, arg2);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateKernel.Value, Native.Library, "clCreateKernel"), arg0, arg1, arg2, "clCreateKernel");
     private static class Cache_clCreateKernelsInProgram { internal static nint Value; }
     public static int clCreateKernelsInProgram(void* arg0, uint arg1, void** arg2, uint* arg3) =>
-        ((delegate* unmanaged<void*, uint, void**, uint*, int>) ObjCRuntime.Export(ref Cache_clCreateKernelsInProgram.Value, Native.Library, "clCreateKernelsInProgram"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clCreateKernelsInProgram.Value, Native.Library, "clCreateKernelsInProgram"), arg0, arg1, arg2, arg3, "clCreateKernelsInProgram");
     private static class Cache_clRetainKernel { internal static nint Value; }
     public static int clRetainKernel(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clRetainKernel.Value, Native.Library, "clRetainKernel"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clRetainKernel.Value, Native.Library, "clRetainKernel"), arg0, "clRetainKernel");
     private static class Cache_clReleaseKernel { internal static nint Value; }
     public static int clReleaseKernel(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clReleaseKernel.Value, Native.Library, "clReleaseKernel"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseKernel.Value, Native.Library, "clReleaseKernel"), arg0, "clReleaseKernel");
     private static class Cache_clSetKernelArg { internal static nint Value; }
     public static int clSetKernelArg(void* arg0, uint arg1, nuint arg2, void* arg3) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, int>) ObjCRuntime.Export(ref Cache_clSetKernelArg.Value, Native.Library, "clSetKernelArg"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_int(ObjCRuntime.Export(ref Cache_clSetKernelArg.Value, Native.Library, "clSetKernelArg"), arg0, arg1, arg2, arg3, "clSetKernelArg");
     private static class Cache_clGetKernelInfo { internal static nint Value; }
     public static int clGetKernelInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetKernelInfo.Value, Native.Library, "clGetKernelInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetKernelInfo.Value, Native.Library, "clGetKernelInfo"), arg0, arg1, arg2, arg3, arg4, "clGetKernelInfo");
     private static class Cache_clGetKernelArgInfo { internal static nint Value; }
     public static int clGetKernelArgInfo(void* arg0, uint arg1, uint arg2, nuint arg3, void* arg4, nuint* arg5) =>
-        ((delegate* unmanaged<void*, uint, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetKernelArgInfo.Value, Native.Library, "clGetKernelArgInfo"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_uint_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetKernelArgInfo.Value, Native.Library, "clGetKernelArgInfo"), arg0, arg1, arg2, arg3, arg4, arg5, "clGetKernelArgInfo");
     private static class Cache_clGetKernelWorkGroupInfo { internal static nint Value; }
     public static int clGetKernelWorkGroupInfo(void* arg0, void* arg1, uint arg2, nuint arg3, void* arg4, nuint* arg5) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetKernelWorkGroupInfo.Value, Native.Library, "clGetKernelWorkGroupInfo"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetKernelWorkGroupInfo.Value, Native.Library, "clGetKernelWorkGroupInfo"), arg0, arg1, arg2, arg3, arg4, arg5, "clGetKernelWorkGroupInfo");
     private static class Cache_clWaitForEvents { internal static nint Value; }
     public static int clWaitForEvents(uint arg0, void** arg1) =>
-        ((delegate* unmanaged<uint, void**, int>) ObjCRuntime.Export(ref Cache_clWaitForEvents.Value, Native.Library, "clWaitForEvents"))(arg0, arg1);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_clWaitForEvents.Value, Native.Library, "clWaitForEvents"), arg0, arg1, "clWaitForEvents");
     private static class Cache_clGetEventInfo { internal static nint Value; }
     public static int clGetEventInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetEventInfo.Value, Native.Library, "clGetEventInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetEventInfo.Value, Native.Library, "clGetEventInfo"), arg0, arg1, arg2, arg3, arg4, "clGetEventInfo");
     private static class Cache_clCreateUserEvent { internal static nint Value; }
     public static void* clCreateUserEvent(void* arg0, int* arg1) =>
-        ((delegate* unmanaged<void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateUserEvent.Value, Native.Library, "clCreateUserEvent"))(arg0, arg1);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateUserEvent.Value, Native.Library, "clCreateUserEvent"), arg0, arg1, "clCreateUserEvent");
     private static class Cache_clRetainEvent { internal static nint Value; }
     public static int clRetainEvent(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clRetainEvent.Value, Native.Library, "clRetainEvent"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clRetainEvent.Value, Native.Library, "clRetainEvent"), arg0, "clRetainEvent");
     private static class Cache_clReleaseEvent { internal static nint Value; }
     public static int clReleaseEvent(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clReleaseEvent.Value, Native.Library, "clReleaseEvent"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseEvent.Value, Native.Library, "clReleaseEvent"), arg0, "clReleaseEvent");
     private static class Cache_clSetUserEventStatus { internal static nint Value; }
     public static int clSetUserEventStatus(void* arg0, int arg1) =>
-        ((delegate* unmanaged<void*, int, int>) ObjCRuntime.Export(ref Cache_clSetUserEventStatus.Value, Native.Library, "clSetUserEventStatus"))(arg0, arg1);
+        PommeFrameworksDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_clSetUserEventStatus.Value, Native.Library, "clSetUserEventStatus"), arg0, arg1, "clSetUserEventStatus");
     private static class Cache_clSetEventCallback { internal static nint Value; }
     public static int clSetEventCallback(void* arg0, int arg1, void* arg2, void* arg3) =>
-        ((delegate* unmanaged<void*, int, void*, void*, int>) ObjCRuntime.Export(ref Cache_clSetEventCallback.Value, Native.Library, "clSetEventCallback"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clSetEventCallback.Value, Native.Library, "clSetEventCallback"), arg0, arg1, arg2, arg3, "clSetEventCallback");
     private static class Cache_clGetEventProfilingInfo { internal static nint Value; }
     public static int clGetEventProfilingInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetEventProfilingInfo.Value, Native.Library, "clGetEventProfilingInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetEventProfilingInfo.Value, Native.Library, "clGetEventProfilingInfo"), arg0, arg1, arg2, arg3, arg4, "clGetEventProfilingInfo");
     private static class Cache_clFlush { internal static nint Value; }
     public static int clFlush(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clFlush.Value, Native.Library, "clFlush"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clFlush.Value, Native.Library, "clFlush"), arg0, "clFlush");
     private static class Cache_clFinish { internal static nint Value; }
     public static int clFinish(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clFinish.Value, Native.Library, "clFinish"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clFinish.Value, Native.Library, "clFinish"), arg0, "clFinish");
     private static class Cache_clEnqueueReadBuffer { internal static nint Value; }
     public static int clEnqueueReadBuffer(void* arg0, void* arg1, uint arg2, nuint arg3, nuint arg4, void* arg5, uint arg6, void** arg7, void** arg8) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint, nuint, void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueReadBuffer.Value, Native.Library, "clEnqueueReadBuffer"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_nuint_nuint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueReadBuffer.Value, Native.Library, "clEnqueueReadBuffer"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clEnqueueReadBuffer");
     private static class Cache_clEnqueueReadBufferRect { internal static nint Value; }
     public static int clEnqueueReadBufferRect(void* arg0, void* arg1, uint arg2, nuint* arg3, nuint* arg4, nuint* arg5, nuint arg6, nuint arg7, nuint arg8, nuint arg9, void* arg10, uint arg11, void** arg12, void** arg13) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint*, nuint*, nuint*, nuint, nuint, nuint, nuint, void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueReadBufferRect.Value, Native.Library, "clEnqueueReadBufferRect"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_nuint_nuint_nuint_nuint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueReadBufferRect.Value, Native.Library, "clEnqueueReadBufferRect"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, "clEnqueueReadBufferRect");
     private static class Cache_clEnqueueWriteBuffer { internal static nint Value; }
     public static int clEnqueueWriteBuffer(void* arg0, void* arg1, uint arg2, nuint arg3, nuint arg4, void* arg5, uint arg6, void** arg7, void** arg8) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint, nuint, void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueWriteBuffer.Value, Native.Library, "clEnqueueWriteBuffer"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_nuint_nuint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueWriteBuffer.Value, Native.Library, "clEnqueueWriteBuffer"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clEnqueueWriteBuffer");
     private static class Cache_clEnqueueWriteBufferRect { internal static nint Value; }
     public static int clEnqueueWriteBufferRect(void* arg0, void* arg1, uint arg2, nuint* arg3, nuint* arg4, nuint* arg5, nuint arg6, nuint arg7, nuint arg8, nuint arg9, void* arg10, uint arg11, void** arg12, void** arg13) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint*, nuint*, nuint*, nuint, nuint, nuint, nuint, void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueWriteBufferRect.Value, Native.Library, "clEnqueueWriteBufferRect"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_nuint_nuint_nuint_nuint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueWriteBufferRect.Value, Native.Library, "clEnqueueWriteBufferRect"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, "clEnqueueWriteBufferRect");
     private static class Cache_clEnqueueFillBuffer { internal static nint Value; }
     public static int clEnqueueFillBuffer(void* arg0, void* arg1, void* arg2, nuint arg3, nuint arg4, nuint arg5, uint arg6, void** arg7, void** arg8) =>
-        ((delegate* unmanaged<void*, void*, void*, nuint, nuint, nuint, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueFillBuffer.Value, Native.Library, "clEnqueueFillBuffer"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint_nuint_nuint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueFillBuffer.Value, Native.Library, "clEnqueueFillBuffer"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clEnqueueFillBuffer");
     private static class Cache_clEnqueueCopyBuffer { internal static nint Value; }
     public static int clEnqueueCopyBuffer(void* arg0, void* arg1, void* arg2, nuint arg3, nuint arg4, nuint arg5, uint arg6, void** arg7, void** arg8) =>
-        ((delegate* unmanaged<void*, void*, void*, nuint, nuint, nuint, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueCopyBuffer.Value, Native.Library, "clEnqueueCopyBuffer"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint_nuint_nuint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueCopyBuffer.Value, Native.Library, "clEnqueueCopyBuffer"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clEnqueueCopyBuffer");
     private static class Cache_clEnqueueCopyBufferRect { internal static nint Value; }
     public static int clEnqueueCopyBufferRect(void* arg0, void* arg1, void* arg2, nuint* arg3, nuint* arg4, nuint* arg5, nuint arg6, nuint arg7, nuint arg8, nuint arg9, uint arg10, void** arg11, void** arg12) =>
-        ((delegate* unmanaged<void*, void*, void*, nuint*, nuint*, nuint*, nuint, nuint, nuint, nuint, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueCopyBufferRect.Value, Native.Library, "clEnqueueCopyBufferRect"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_nuint_nuint_nuint_nuint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueCopyBufferRect.Value, Native.Library, "clEnqueueCopyBufferRect"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, "clEnqueueCopyBufferRect");
     private static class Cache_clEnqueueReadImage { internal static nint Value; }
     public static int clEnqueueReadImage(void* arg0, void* arg1, uint arg2, nuint* arg3, nuint* arg4, nuint arg5, nuint arg6, void* arg7, uint arg8, void** arg9, void** arg10) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint*, nuint*, nuint, nuint, void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueReadImage.Value, Native.Library, "clEnqueueReadImage"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_nuint_nuint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueReadImage.Value, Native.Library, "clEnqueueReadImage"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, "clEnqueueReadImage");
     private static class Cache_clEnqueueWriteImage { internal static nint Value; }
     public static int clEnqueueWriteImage(void* arg0, void* arg1, uint arg2, nuint* arg3, nuint* arg4, nuint arg5, nuint arg6, void* arg7, uint arg8, void** arg9, void** arg10) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint*, nuint*, nuint, nuint, void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueWriteImage.Value, Native.Library, "clEnqueueWriteImage"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_nuint_nuint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueWriteImage.Value, Native.Library, "clEnqueueWriteImage"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, "clEnqueueWriteImage");
     private static class Cache_clEnqueueFillImage { internal static nint Value; }
     public static int clEnqueueFillImage(void* arg0, void* arg1, void* arg2, nuint* arg3, nuint* arg4, uint arg5, void** arg6, void** arg7) =>
-        ((delegate* unmanaged<void*, void*, void*, nuint*, nuint*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueFillImage.Value, Native.Library, "clEnqueueFillImage"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueFillImage.Value, Native.Library, "clEnqueueFillImage"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, "clEnqueueFillImage");
     private static class Cache_clEnqueueCopyImage { internal static nint Value; }
     public static int clEnqueueCopyImage(void* arg0, void* arg1, void* arg2, nuint* arg3, nuint* arg4, nuint* arg5, uint arg6, void** arg7, void** arg8) =>
-        ((delegate* unmanaged<void*, void*, void*, nuint*, nuint*, nuint*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueCopyImage.Value, Native.Library, "clEnqueueCopyImage"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueCopyImage.Value, Native.Library, "clEnqueueCopyImage"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clEnqueueCopyImage");
     private static class Cache_clEnqueueCopyImageToBuffer { internal static nint Value; }
     public static int clEnqueueCopyImageToBuffer(void* arg0, void* arg1, void* arg2, nuint* arg3, nuint* arg4, nuint arg5, uint arg6, void** arg7, void** arg8) =>
-        ((delegate* unmanaged<void*, void*, void*, nuint*, nuint*, nuint, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueCopyImageToBuffer.Value, Native.Library, "clEnqueueCopyImageToBuffer"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_nuint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueCopyImageToBuffer.Value, Native.Library, "clEnqueueCopyImageToBuffer"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clEnqueueCopyImageToBuffer");
     private static class Cache_clEnqueueCopyBufferToImage { internal static nint Value; }
     public static int clEnqueueCopyBufferToImage(void* arg0, void* arg1, void* arg2, nuint arg3, nuint* arg4, nuint* arg5, uint arg6, void** arg7, void** arg8) =>
-        ((delegate* unmanaged<void*, void*, void*, nuint, nuint*, nuint*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueCopyBufferToImage.Value, Native.Library, "clEnqueueCopyBufferToImage"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueCopyBufferToImage.Value, Native.Library, "clEnqueueCopyBufferToImage"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clEnqueueCopyBufferToImage");
     private static class Cache_clEnqueueMapBuffer { internal static nint Value; }
     public static void* clEnqueueMapBuffer(void* arg0, void* arg1, uint arg2, ulong arg3, nuint arg4, nuint arg5, uint arg6, void** arg7, void** arg8, int* arg9) =>
-        ((delegate* unmanaged<void*, void*, uint, ulong, nuint, nuint, uint, void**, void**, int*, void*>) ObjCRuntime.Export(ref Cache_clEnqueueMapBuffer.Value, Native.Library, "clEnqueueMapBuffer"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ulong_nuint_nuint_uint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clEnqueueMapBuffer.Value, Native.Library, "clEnqueueMapBuffer"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, "clEnqueueMapBuffer");
     private static class Cache_clEnqueueMapImage { internal static nint Value; }
     public static void* clEnqueueMapImage(void* arg0, void* arg1, uint arg2, ulong arg3, nuint* arg4, nuint* arg5, nuint* arg6, nuint* arg7, uint arg8, void** arg9, void** arg10, int* arg11) =>
-        ((delegate* unmanaged<void*, void*, uint, ulong, nuint*, nuint*, nuint*, nuint*, uint, void**, void**, int*, void*>) ObjCRuntime.Export(ref Cache_clEnqueueMapImage.Value, Native.Library, "clEnqueueMapImage"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ulong_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clEnqueueMapImage.Value, Native.Library, "clEnqueueMapImage"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, "clEnqueueMapImage");
     private static class Cache_clEnqueueUnmapMemObject { internal static nint Value; }
     public static int clEnqueueUnmapMemObject(void* arg0, void* arg1, void* arg2, uint arg3, void** arg4, void** arg5) =>
-        ((delegate* unmanaged<void*, void*, void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueUnmapMemObject.Value, Native.Library, "clEnqueueUnmapMemObject"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueUnmapMemObject.Value, Native.Library, "clEnqueueUnmapMemObject"), arg0, arg1, arg2, arg3, arg4, arg5, "clEnqueueUnmapMemObject");
     private static class Cache_clEnqueueMigrateMemObjects { internal static nint Value; }
     public static int clEnqueueMigrateMemObjects(void* arg0, uint arg1, void** arg2, ulong arg3, uint arg4, void** arg5, void** arg6) =>
-        ((delegate* unmanaged<void*, uint, void**, ulong, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueMigrateMemObjects.Value, Native.Library, "clEnqueueMigrateMemObjects"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ulong_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueMigrateMemObjects.Value, Native.Library, "clEnqueueMigrateMemObjects"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, "clEnqueueMigrateMemObjects");
     private static class Cache_clEnqueueNDRangeKernel { internal static nint Value; }
     public static int clEnqueueNDRangeKernel(void* arg0, void* arg1, uint arg2, nuint* arg3, nuint* arg4, nuint* arg5, uint arg6, void** arg7, void** arg8) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint*, nuint*, nuint*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueNDRangeKernel.Value, Native.Library, "clEnqueueNDRangeKernel"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueNDRangeKernel.Value, Native.Library, "clEnqueueNDRangeKernel"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, "clEnqueueNDRangeKernel");
     private static class Cache_clEnqueueTask { internal static nint Value; }
     public static int clEnqueueTask(void* arg0, void* arg1, uint arg2, void** arg3, void** arg4) =>
-        ((delegate* unmanaged<void*, void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueTask.Value, Native.Library, "clEnqueueTask"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueTask.Value, Native.Library, "clEnqueueTask"), arg0, arg1, arg2, arg3, arg4, "clEnqueueTask");
     private static class Cache_clEnqueueNativeKernel { internal static nint Value; }
     public static int clEnqueueNativeKernel(void* arg0, void* arg1, void* arg2, nuint arg3, uint arg4, void** arg5, void** arg6, uint arg7, void** arg8, void** arg9) =>
-        ((delegate* unmanaged<void*, void*, void*, nuint, uint, void**, void**, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueNativeKernel.Value, Native.Library, "clEnqueueNativeKernel"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint_uint_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueNativeKernel.Value, Native.Library, "clEnqueueNativeKernel"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, "clEnqueueNativeKernel");
     private static class Cache_clEnqueueMarkerWithWaitList { internal static nint Value; }
     public static int clEnqueueMarkerWithWaitList(void* arg0, uint arg1, void** arg2, void** arg3) =>
-        ((delegate* unmanaged<void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueMarkerWithWaitList.Value, Native.Library, "clEnqueueMarkerWithWaitList"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueMarkerWithWaitList.Value, Native.Library, "clEnqueueMarkerWithWaitList"), arg0, arg1, arg2, arg3, "clEnqueueMarkerWithWaitList");
     private static class Cache_clEnqueueBarrierWithWaitList { internal static nint Value; }
     public static int clEnqueueBarrierWithWaitList(void* arg0, uint arg1, void** arg2, void** arg3) =>
-        ((delegate* unmanaged<void*, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueBarrierWithWaitList.Value, Native.Library, "clEnqueueBarrierWithWaitList"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueBarrierWithWaitList.Value, Native.Library, "clEnqueueBarrierWithWaitList"), arg0, arg1, arg2, arg3, "clEnqueueBarrierWithWaitList");
     private static class Cache_clGetExtensionFunctionAddressForPlatform { internal static nint Value; }
     public static void* clGetExtensionFunctionAddressForPlatform(void* arg0, sbyte* arg1) =>
-        ((delegate* unmanaged<void*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_clGetExtensionFunctionAddressForPlatform.Value, Native.Library, "clGetExtensionFunctionAddressForPlatform"))(arg0, arg1);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clGetExtensionFunctionAddressForPlatform.Value, Native.Library, "clGetExtensionFunctionAddressForPlatform"), arg0, arg1, "clGetExtensionFunctionAddressForPlatform");
     private static class Cache_clCreateImage2D { internal static nint Value; }
     public static void* clCreateImage2D(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, nuint arg3, nuint arg4, nuint arg5, void* arg6, int* arg7) =>
-        ((delegate* unmanaged<void*, ulong, OpenCL._cl_image_format*, nuint, nuint, nuint, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateImage2D.Value, Native.Library, "clCreateImage2D"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr_nuint_nuint_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImage2D.Value, Native.Library, "clCreateImage2D"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, "clCreateImage2D");
     private static class Cache_clCreateImage3D { internal static nint Value; }
     public static void* clCreateImage3D(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, nuint arg3, nuint arg4, nuint arg5, nuint arg6, nuint arg7, void* arg8, int* arg9) =>
-        ((delegate* unmanaged<void*, ulong, OpenCL._cl_image_format*, nuint, nuint, nuint, nuint, nuint, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateImage3D.Value, Native.Library, "clCreateImage3D"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr_nuint_nuint_nuint_nuint_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImage3D.Value, Native.Library, "clCreateImage3D"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, "clCreateImage3D");
     private static class Cache_clEnqueueMarker { internal static nint Value; }
     public static int clEnqueueMarker(void* arg0, void** arg1) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueMarker.Value, Native.Library, "clEnqueueMarker"))(arg0, arg1);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueMarker.Value, Native.Library, "clEnqueueMarker"), arg0, arg1, "clEnqueueMarker");
     private static class Cache_clEnqueueWaitForEvents { internal static nint Value; }
     public static int clEnqueueWaitForEvents(void* arg0, uint arg1, void** arg2) =>
-        ((delegate* unmanaged<void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueWaitForEvents.Value, Native.Library, "clEnqueueWaitForEvents"))(arg0, arg1, arg2);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueWaitForEvents.Value, Native.Library, "clEnqueueWaitForEvents"), arg0, arg1, arg2, "clEnqueueWaitForEvents");
     private static class Cache_clEnqueueBarrier { internal static nint Value; }
     public static int clEnqueueBarrier(void* arg0) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_clEnqueueBarrier.Value, Native.Library, "clEnqueueBarrier"))(arg0);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueBarrier.Value, Native.Library, "clEnqueueBarrier"), arg0, "clEnqueueBarrier");
     private static class Cache_clUnloadCompiler { internal static nint Value; }
     public static int clUnloadCompiler() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_clUnloadCompiler.Value, Native.Library, "clUnloadCompiler"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_clUnloadCompiler.Value, Native.Library, "clUnloadCompiler"), "clUnloadCompiler");
     private static class Cache_clGetExtensionFunctionAddress { internal static nint Value; }
     public static void* clGetExtensionFunctionAddress(sbyte* arg0) =>
-        ((delegate* unmanaged<sbyte*, void*>) ObjCRuntime.Export(ref Cache_clGetExtensionFunctionAddress.Value, Native.Library, "clGetExtensionFunctionAddress"))(arg0);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_clGetExtensionFunctionAddress.Value, Native.Library, "clGetExtensionFunctionAddress"), arg0, "clGetExtensionFunctionAddress");
     private static class Cache_clCreateFromGLBuffer { internal static nint Value; }
     public static void* clCreateFromGLBuffer(void* arg0, ulong arg1, uint arg2, int* arg3) =>
-        ((delegate* unmanaged<void*, ulong, uint, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateFromGLBuffer.Value, Native.Library, "clCreateFromGLBuffer"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_ulong_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateFromGLBuffer.Value, Native.Library, "clCreateFromGLBuffer"), arg0, arg1, arg2, arg3, "clCreateFromGLBuffer");
     private static class Cache_clCreateFromGLTexture { internal static nint Value; }
     public static void* clCreateFromGLTexture(void* arg0, ulong arg1, uint arg2, int arg3, uint arg4, int* arg5) =>
-        ((delegate* unmanaged<void*, ulong, uint, int, uint, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateFromGLTexture.Value, Native.Library, "clCreateFromGLTexture"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ulong_uint_int_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateFromGLTexture.Value, Native.Library, "clCreateFromGLTexture"), arg0, arg1, arg2, arg3, arg4, arg5, "clCreateFromGLTexture");
     private static class Cache_clCreateFromGLRenderbuffer { internal static nint Value; }
     public static void* clCreateFromGLRenderbuffer(void* arg0, ulong arg1, uint arg2, int* arg3) =>
-        ((delegate* unmanaged<void*, ulong, uint, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateFromGLRenderbuffer.Value, Native.Library, "clCreateFromGLRenderbuffer"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_ulong_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateFromGLRenderbuffer.Value, Native.Library, "clCreateFromGLRenderbuffer"), arg0, arg1, arg2, arg3, "clCreateFromGLRenderbuffer");
     private static class Cache_clGetGLObjectInfo { internal static nint Value; }
     public static int clGetGLObjectInfo(void* arg0, uint* arg1, uint* arg2) =>
-        ((delegate* unmanaged<void*, uint*, uint*, int>) ObjCRuntime.Export(ref Cache_clGetGLObjectInfo.Value, Native.Library, "clGetGLObjectInfo"))(arg0, arg1, arg2);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetGLObjectInfo.Value, Native.Library, "clGetGLObjectInfo"), arg0, arg1, arg2, "clGetGLObjectInfo");
     private static class Cache_clGetGLTextureInfo { internal static nint Value; }
     public static int clGetGLTextureInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetGLTextureInfo.Value, Native.Library, "clGetGLTextureInfo"))(arg0, arg1, arg2, arg3, arg4);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetGLTextureInfo.Value, Native.Library, "clGetGLTextureInfo"), arg0, arg1, arg2, arg3, arg4, "clGetGLTextureInfo");
     private static class Cache_clEnqueueAcquireGLObjects { internal static nint Value; }
     public static int clEnqueueAcquireGLObjects(void* arg0, uint arg1, void** arg2, uint arg3, void** arg4, void** arg5) =>
-        ((delegate* unmanaged<void*, uint, void**, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueAcquireGLObjects.Value, Native.Library, "clEnqueueAcquireGLObjects"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueAcquireGLObjects.Value, Native.Library, "clEnqueueAcquireGLObjects"), arg0, arg1, arg2, arg3, arg4, arg5, "clEnqueueAcquireGLObjects");
     private static class Cache_clEnqueueReleaseGLObjects { internal static nint Value; }
     public static int clEnqueueReleaseGLObjects(void* arg0, uint arg1, void** arg2, uint arg3, void** arg4, void** arg5) =>
-        ((delegate* unmanaged<void*, uint, void**, uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_clEnqueueReleaseGLObjects.Value, Native.Library, "clEnqueueReleaseGLObjects"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clEnqueueReleaseGLObjects.Value, Native.Library, "clEnqueueReleaseGLObjects"), arg0, arg1, arg2, arg3, arg4, arg5, "clEnqueueReleaseGLObjects");
     private static class Cache_clCreateFromGLTexture2D { internal static nint Value; }
     public static void* clCreateFromGLTexture2D(void* arg0, ulong arg1, uint arg2, int arg3, uint arg4, int* arg5) =>
-        ((delegate* unmanaged<void*, ulong, uint, int, uint, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateFromGLTexture2D.Value, Native.Library, "clCreateFromGLTexture2D"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ulong_uint_int_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateFromGLTexture2D.Value, Native.Library, "clCreateFromGLTexture2D"), arg0, arg1, arg2, arg3, arg4, arg5, "clCreateFromGLTexture2D");
     private static class Cache_clCreateFromGLTexture3D { internal static nint Value; }
     public static void* clCreateFromGLTexture3D(void* arg0, ulong arg1, uint arg2, int arg3, uint arg4, int* arg5) =>
-        ((delegate* unmanaged<void*, ulong, uint, int, uint, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateFromGLTexture3D.Value, Native.Library, "clCreateFromGLTexture3D"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ulong_uint_int_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateFromGLTexture3D.Value, Native.Library, "clCreateFromGLTexture3D"), arg0, arg1, arg2, arg3, arg4, arg5, "clCreateFromGLTexture3D");
     private static class Cache_clGetGLContextInfoAPPLE { internal static nint Value; }
     public static int clGetGLContextInfoAPPLE(void* arg0, void* arg1, uint arg2, nuint arg3, void* arg4, nuint* arg5) =>
-        ((delegate* unmanaged<void*, void*, uint, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_clGetGLContextInfoAPPLE.Value, Native.Library, "clGetGLContextInfoAPPLE"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetGLContextInfoAPPLE.Value, Native.Library, "clGetGLContextInfoAPPLE"), arg0, arg1, arg2, arg3, arg4, arg5, "clGetGLContextInfoAPPLE");
     private static class Cache_clCreateEventFromGLsyncKHR { internal static nint Value; }
     public static void* clCreateEventFromGLsyncKHR(void* arg0, void* arg1, int* arg2) =>
-        ((delegate* unmanaged<void*, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateEventFromGLsyncKHR.Value, Native.Library, "clCreateEventFromGLsyncKHR"))(arg0, arg1, arg2);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateEventFromGLsyncKHR.Value, Native.Library, "clCreateEventFromGLsyncKHR"), arg0, arg1, arg2, "clCreateEventFromGLsyncKHR");
     private static class Cache_clCreateImageFromIOSurface2DAPPLE { internal static nint Value; }
     public static void* clCreateImageFromIOSurface2DAPPLE(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, nuint arg3, nuint arg4, void* arg5, int* arg6) =>
-        ((delegate* unmanaged<void*, ulong, OpenCL._cl_image_format*, nuint, nuint, void*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateImageFromIOSurface2DAPPLE.Value, Native.Library, "clCreateImageFromIOSurface2DAPPLE"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr_nuint_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImageFromIOSurface2DAPPLE.Value, Native.Library, "clCreateImageFromIOSurface2DAPPLE"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, "clCreateImageFromIOSurface2DAPPLE");
     private static class Cache_clCreateImageFromIOSurfaceWithPropertiesAPPLE { internal static nint Value; }
     public static void* clCreateImageFromIOSurfaceWithPropertiesAPPLE(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, OpenCL._cl_image_desc* arg3, long* arg4, int* arg5) =>
-        ((delegate* unmanaged<void*, ulong, OpenCL._cl_image_format*, OpenCL._cl_image_desc*, long*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateImageFromIOSurfaceWithPropertiesAPPLE.Value, Native.Library, "clCreateImageFromIOSurfaceWithPropertiesAPPLE"))(arg0, arg1, arg2, arg3, arg4, arg5);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImageFromIOSurfaceWithPropertiesAPPLE.Value, Native.Library, "clCreateImageFromIOSurfaceWithPropertiesAPPLE"), arg0, arg1, arg2, arg3, arg4, arg5, "clCreateImageFromIOSurfaceWithPropertiesAPPLE");
     private static class Cache_clSetMemObjectDestructorAPPLE { internal static nint Value; }
     public static int clSetMemObjectDestructorAPPLE(void* arg0, void* arg1, void* arg2) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_clSetMemObjectDestructorAPPLE.Value, Native.Library, "clSetMemObjectDestructorAPPLE"))(arg0, arg1, arg2);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clSetMemObjectDestructorAPPLE.Value, Native.Library, "clSetMemObjectDestructorAPPLE"), arg0, arg1, arg2, "clSetMemObjectDestructorAPPLE");
     private static class Cache_clLogMessagesToSystemLogAPPLE { internal static nint Value; }
     public static void clLogMessagesToSystemLogAPPLE(sbyte* arg0, void* arg1, nuint arg2, void* arg3) =>
-        ((delegate* unmanaged<sbyte*, void*, nuint, void*, void>) ObjCRuntime.Export(ref Cache_clLogMessagesToSystemLogAPPLE.Value, Native.Library, "clLogMessagesToSystemLogAPPLE"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_void(ObjCRuntime.Export(ref Cache_clLogMessagesToSystemLogAPPLE.Value, Native.Library, "clLogMessagesToSystemLogAPPLE"), arg0, arg1, arg2, arg3, "clLogMessagesToSystemLogAPPLE");
     private static class Cache_clLogMessagesToStdoutAPPLE { internal static nint Value; }
     public static void clLogMessagesToStdoutAPPLE(sbyte* arg0, void* arg1, nuint arg2, void* arg3) =>
-        ((delegate* unmanaged<sbyte*, void*, nuint, void*, void>) ObjCRuntime.Export(ref Cache_clLogMessagesToStdoutAPPLE.Value, Native.Library, "clLogMessagesToStdoutAPPLE"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_void(ObjCRuntime.Export(ref Cache_clLogMessagesToStdoutAPPLE.Value, Native.Library, "clLogMessagesToStdoutAPPLE"), arg0, arg1, arg2, arg3, "clLogMessagesToStdoutAPPLE");
     private static class Cache_clLogMessagesToStderrAPPLE { internal static nint Value; }
     public static void clLogMessagesToStderrAPPLE(sbyte* arg0, void* arg1, nuint arg2, void* arg3) =>
-        ((delegate* unmanaged<sbyte*, void*, nuint, void*, void>) ObjCRuntime.Export(ref Cache_clLogMessagesToStderrAPPLE.Value, Native.Library, "clLogMessagesToStderrAPPLE"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_void(ObjCRuntime.Export(ref Cache_clLogMessagesToStderrAPPLE.Value, Native.Library, "clLogMessagesToStderrAPPLE"), arg0, arg1, arg2, arg3, "clLogMessagesToStderrAPPLE");
     private static class Cache_clCreateContextAndCommandQueueAPPLE { internal static nint Value; }
     public static int clCreateContextAndCommandQueueAPPLE(long* arg0, uint arg1, void** arg2, void* arg3, void* arg4, ulong arg5, void** arg6, void** arg7) =>
-        ((delegate* unmanaged<long*, uint, void**, void*, void*, ulong, void**, void**, int>) ObjCRuntime.Export(ref Cache_clCreateContextAndCommandQueueAPPLE.Value, Native.Library, "clCreateContextAndCommandQueueAPPLE"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clCreateContextAndCommandQueueAPPLE.Value, Native.Library, "clCreateContextAndCommandQueueAPPLE"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, "clCreateContextAndCommandQueueAPPLE");
     private static class Cache_clCreateProgramAndKernelsWithSourceAPPLE { internal static nint Value; }
     public static int clCreateProgramAndKernelsWithSourceAPPLE(void* arg0, uint arg1, sbyte** arg2, nuint* arg3, uint arg4, void** arg5, sbyte* arg6, uint arg7, sbyte** arg8, void** arg9, void** arg10) =>
-        ((delegate* unmanaged<void*, uint, sbyte**, nuint*, uint, void**, sbyte*, uint, sbyte**, void**, void**, int>) ObjCRuntime.Export(ref Cache_clCreateProgramAndKernelsWithSourceAPPLE.Value, Native.Library, "clCreateProgramAndKernelsWithSourceAPPLE"))(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_uint_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clCreateProgramAndKernelsWithSourceAPPLE.Value, Native.Library, "clCreateProgramAndKernelsWithSourceAPPLE"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, "clCreateProgramAndKernelsWithSourceAPPLE");
     private static class Cache_clSetKernelArgsVaListAPPLE { internal static nint Value; }
     public static int clSetKernelArgsVaListAPPLE(void* arg0, uint arg1, sbyte* arg2) =>
-        ((delegate* unmanaged<void*, uint, sbyte*, int>) ObjCRuntime.Export(ref Cache_clSetKernelArgsVaListAPPLE.Value, Native.Library, "clSetKernelArgsVaListAPPLE"))(arg0, arg1, arg2);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_clSetKernelArgsVaListAPPLE.Value, Native.Library, "clSetKernelArgsVaListAPPLE"), arg0, arg1, arg2, "clSetKernelArgsVaListAPPLE");
     private static class Cache_clSetKernelArgByNameAPPLE { internal static nint Value; }
     public static int clSetKernelArgByNameAPPLE(void* arg0, sbyte* arg1, nuint arg2, void* arg3) =>
-        ((delegate* unmanaged<void*, sbyte*, nuint, void*, int>) ObjCRuntime.Export(ref Cache_clSetKernelArgByNameAPPLE.Value, Native.Library, "clSetKernelArgByNameAPPLE"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_clSetKernelArgByNameAPPLE.Value, Native.Library, "clSetKernelArgByNameAPPLE"), arg0, arg1, arg2, arg3, "clSetKernelArgByNameAPPLE");
     private static class Cache_clCreateDAGAPPLE { internal static nint Value; }
     public static void* clCreateDAGAPPLE(void* arg_c) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_clCreateDAGAPPLE.Value, Native.Library, "clCreateDAGAPPLE"))(arg_c);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateDAGAPPLE.Value, Native.Library, "clCreateDAGAPPLE"), arg_c, "clCreateDAGAPPLE");
     private static class Cache_clReleaseDAGAPPLE { internal static nint Value; }
     public static void clReleaseDAGAPPLE(void* arg_dag) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_clReleaseDAGAPPLE.Value, Native.Library, "clReleaseDAGAPPLE"))(arg_dag);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_clReleaseDAGAPPLE.Value, Native.Library, "clReleaseDAGAPPLE"), arg_dag, "clReleaseDAGAPPLE");
     private static class Cache_clGetDAGNodeAPPLE { internal static nint Value; }
     public static int clGetDAGNodeAPPLE(void* arg_d, void* arg_f, int* arg_args, uint* arg_arg_indices, uint arg_nargs) =>
-        ((delegate* unmanaged<void*, void*, int*, uint*, uint, int>) ObjCRuntime.Export(ref Cache_clGetDAGNodeAPPLE.Value, Native.Library, "clGetDAGNodeAPPLE"))(arg_d, arg_f, arg_args, arg_arg_indices, arg_nargs);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_clGetDAGNodeAPPLE.Value, Native.Library, "clGetDAGNodeAPPLE"), arg_d, arg_f, arg_args, arg_arg_indices, arg_nargs, "clGetDAGNodeAPPLE");
     private static class Cache_clCreateKernelFromDAGAPPLE { internal static nint Value; }
     public static void* clCreateKernelFromDAGAPPLE(void* arg_d, uint arg_n, void** arg_list) =>
-        ((delegate* unmanaged<void*, uint, void**, void*>) ObjCRuntime.Export(ref Cache_clCreateKernelFromDAGAPPLE.Value, Native.Library, "clCreateKernelFromDAGAPPLE"))(arg_d, arg_n, arg_list);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateKernelFromDAGAPPLE.Value, Native.Library, "clCreateKernelFromDAGAPPLE"), arg_d, arg_n, arg_list, "clCreateKernelFromDAGAPPLE");
     private static class Cache_clCreateCommandQueueWithPropertiesAPPLE { internal static nint Value; }
     public static void* clCreateCommandQueueWithPropertiesAPPLE(void* arg0, void* arg1, long* arg2, int* arg3) =>
-        ((delegate* unmanaged<void*, void*, long*, int*, void*>) ObjCRuntime.Export(ref Cache_clCreateCommandQueueWithPropertiesAPPLE.Value, Native.Library, "clCreateCommandQueueWithPropertiesAPPLE"))(arg0, arg1, arg2, arg3);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateCommandQueueWithPropertiesAPPLE.Value, Native.Library, "clCreateCommandQueueWithPropertiesAPPLE"), arg0, arg1, arg2, arg3, "clCreateCommandQueueWithPropertiesAPPLE");
     private static class Cache_gcl_create_dispatch_queue { internal static nint Value; }
     public static ObjCRuntime.NSObject gcl_create_dispatch_queue(ulong arg_flags, void* arg_device_id) =>
-        ((delegate* unmanaged<ulong, void*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_gcl_create_dispatch_queue.Value, Native.Library, "gcl_create_dispatch_queue"))(arg_flags, arg_device_id);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ulong_ptr_nint(ObjCRuntime.Export(ref Cache_gcl_create_dispatch_queue.Value, Native.Library, "gcl_create_dispatch_queue"), arg_flags, arg_device_id, "gcl_create_dispatch_queue"));
     private static class Cache_gcl_malloc { internal static nint Value; }
     public static void* gcl_malloc(nuint arg_bytes, void* arg_host_ptr, ulong arg_flags) =>
-        ((delegate* unmanaged<nuint, void*, ulong, void*>) ObjCRuntime.Export(ref Cache_gcl_malloc.Value, Native.Library, "gcl_malloc"))(arg_bytes, arg_host_ptr, arg_flags);
+        PommeFrameworksDispatch.call_nuint_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_gcl_malloc.Value, Native.Library, "gcl_malloc"), arg_bytes, arg_host_ptr, arg_flags, "gcl_malloc");
     private static class Cache_gcl_free { internal static nint Value; }
     public static void gcl_free(void* arg_ptr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_gcl_free.Value, Native.Library, "gcl_free"))(arg_ptr);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_gcl_free.Value, Native.Library, "gcl_free"), arg_ptr, "gcl_free");
     private static class Cache_gcl_create_image { internal static nint Value; }
     public static void* gcl_create_image(OpenCL._cl_image_format* arg_image_format, nuint arg_image_width, nuint arg_image_height, nuint arg_image_depth, void* arg_io_surface) =>
-        ((delegate* unmanaged<OpenCL._cl_image_format*, nuint, nuint, nuint, void*, void*>) ObjCRuntime.Export(ref Cache_gcl_create_image.Value, Native.Library, "gcl_create_image"))(arg_image_format, arg_image_width, arg_image_height, arg_image_depth, arg_io_surface);
+        PommeFrameworksDispatch.call_ptr_nuint_nuint_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_gcl_create_image.Value, Native.Library, "gcl_create_image"), arg_image_format, arg_image_width, arg_image_height, arg_image_depth, arg_io_surface, "gcl_create_image");
     private static class Cache_gcl_retain_image { internal static nint Value; }
     public static void gcl_retain_image(void* arg_image) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_gcl_retain_image.Value, Native.Library, "gcl_retain_image"))(arg_image);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_gcl_retain_image.Value, Native.Library, "gcl_retain_image"), arg_image, "gcl_retain_image");
     private static class Cache_gcl_release_image { internal static nint Value; }
     public static void gcl_release_image(void* arg_image) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_gcl_release_image.Value, Native.Library, "gcl_release_image"))(arg_image);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_gcl_release_image.Value, Native.Library, "gcl_release_image"), arg_image, "gcl_release_image");
     private static class Cache_gcl_get_supported_image_formats { internal static nint Value; }
     public static void gcl_get_supported_image_formats(void* arg_device_id, uint arg_image_type, uint arg_num_entries, OpenCL._cl_image_format* arg_image_formats, uint* arg_num_image_formats) =>
-        ((delegate* unmanaged<void*, uint, uint, OpenCL._cl_image_format*, uint*, void>) ObjCRuntime.Export(ref Cache_gcl_get_supported_image_formats.Value, Native.Library, "gcl_get_supported_image_formats"))(arg_device_id, arg_image_type, arg_num_entries, arg_image_formats, arg_num_image_formats);
+        PommeFrameworksDispatch.call_ptr_uint_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_gcl_get_supported_image_formats.Value, Native.Library, "gcl_get_supported_image_formats"), arg_device_id, arg_image_type, arg_num_entries, arg_image_formats, arg_num_image_formats, "gcl_get_supported_image_formats");
     private static class Cache_gcl_memcpy { internal static nint Value; }
     public static void gcl_memcpy(void* arg_dst, void* arg_src, nuint arg_size) =>
-        ((delegate* unmanaged<void*, void*, nuint, void>) ObjCRuntime.Export(ref Cache_gcl_memcpy.Value, Native.Library, "gcl_memcpy"))(arg_dst, arg_src, arg_size);
+        PommeFrameworksDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_gcl_memcpy.Value, Native.Library, "gcl_memcpy"), arg_dst, arg_src, arg_size, "gcl_memcpy");
     private static class Cache_gcl_memcpy_rect { internal static nint Value; }
     public static void gcl_memcpy_rect(void* arg_dst, void* arg_src, nuint* arg_dst_origin, nuint* arg_src_origin, nuint* arg_region, nuint arg_dst_row_pitch, nuint arg_dst_slice_pitch, nuint arg_src_row_pitch, nuint arg_src_slice_pitch) =>
-        ((delegate* unmanaged<void*, void*, nuint*, nuint*, nuint*, nuint, nuint, nuint, nuint, void>) ObjCRuntime.Export(ref Cache_gcl_memcpy_rect.Value, Native.Library, "gcl_memcpy_rect"))(arg_dst, arg_src, arg_dst_origin, arg_src_origin, arg_region, arg_dst_row_pitch, arg_dst_slice_pitch, arg_src_row_pitch, arg_src_slice_pitch);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_nuint_nuint_nuint_nuint_void(ObjCRuntime.Export(ref Cache_gcl_memcpy_rect.Value, Native.Library, "gcl_memcpy_rect"), arg_dst, arg_src, arg_dst_origin, arg_src_origin, arg_region, arg_dst_row_pitch, arg_dst_slice_pitch, arg_src_row_pitch, arg_src_slice_pitch, "gcl_memcpy_rect");
     private static class Cache_gcl_copy_image { internal static nint Value; }
     public static void gcl_copy_image(void* arg_dst_image, void* arg_src_image, nuint* arg_dst_origin, nuint* arg_src_origin, nuint* arg_region) =>
-        ((delegate* unmanaged<void*, void*, nuint*, nuint*, nuint*, void>) ObjCRuntime.Export(ref Cache_gcl_copy_image.Value, Native.Library, "gcl_copy_image"))(arg_dst_image, arg_src_image, arg_dst_origin, arg_src_origin, arg_region);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_gcl_copy_image.Value, Native.Library, "gcl_copy_image"), arg_dst_image, arg_src_image, arg_dst_origin, arg_src_origin, arg_region, "gcl_copy_image");
     private static class Cache_gcl_copy_ptr_to_image { internal static nint Value; }
     public static void gcl_copy_ptr_to_image(void* arg_dst_image, void* arg_src_ptr, nuint* arg_dst_origin, nuint* arg_region) =>
-        ((delegate* unmanaged<void*, void*, nuint*, nuint*, void>) ObjCRuntime.Export(ref Cache_gcl_copy_ptr_to_image.Value, Native.Library, "gcl_copy_ptr_to_image"))(arg_dst_image, arg_src_ptr, arg_dst_origin, arg_region);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_gcl_copy_ptr_to_image.Value, Native.Library, "gcl_copy_ptr_to_image"), arg_dst_image, arg_src_ptr, arg_dst_origin, arg_region, "gcl_copy_ptr_to_image");
     private static class Cache_gcl_copy_image_to_ptr { internal static nint Value; }
     public static void gcl_copy_image_to_ptr(void* arg_dst_ptr, void* arg_src_image, nuint* arg_src_origin, nuint* arg_region) =>
-        ((delegate* unmanaged<void*, void*, nuint*, nuint*, void>) ObjCRuntime.Export(ref Cache_gcl_copy_image_to_ptr.Value, Native.Library, "gcl_copy_image_to_ptr"))(arg_dst_ptr, arg_src_image, arg_src_origin, arg_region);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_gcl_copy_image_to_ptr.Value, Native.Library, "gcl_copy_image_to_ptr"), arg_dst_ptr, arg_src_image, arg_src_origin, arg_region, "gcl_copy_image_to_ptr");
     private static class Cache_gcl_map_ptr { internal static nint Value; }
     public static void* gcl_map_ptr(void* arg_ptr, ulong arg_map_flags, nuint arg_cb) =>
-        ((delegate* unmanaged<void*, ulong, nuint, void*>) ObjCRuntime.Export(ref Cache_gcl_map_ptr.Value, Native.Library, "gcl_map_ptr"))(arg_ptr, arg_map_flags, arg_cb);
+        PommeFrameworksDispatch.call_ptr_ulong_nuint_ptr(ObjCRuntime.Export(ref Cache_gcl_map_ptr.Value, Native.Library, "gcl_map_ptr"), arg_ptr, arg_map_flags, arg_cb, "gcl_map_ptr");
     private static class Cache_gcl_map_image { internal static nint Value; }
     public static void* gcl_map_image(void* arg_image, ulong arg_map_flags, nuint* arg_origin, nuint* arg_region) =>
-        ((delegate* unmanaged<void*, ulong, nuint*, nuint*, void*>) ObjCRuntime.Export(ref Cache_gcl_map_image.Value, Native.Library, "gcl_map_image"))(arg_image, arg_map_flags, arg_origin, arg_region);
+        PommeFrameworksDispatch.call_ptr_ulong_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_gcl_map_image.Value, Native.Library, "gcl_map_image"), arg_image, arg_map_flags, arg_origin, arg_region, "gcl_map_image");
     private static class Cache_gcl_unmap { internal static nint Value; }
     public static void gcl_unmap(void* arg0) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_gcl_unmap.Value, Native.Library, "gcl_unmap"))(arg0);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_gcl_unmap.Value, Native.Library, "gcl_unmap"), arg0, "gcl_unmap");
     private static class Cache_gcl_create_kernel_from_block { internal static nint Value; }
     public static void* gcl_create_kernel_from_block(void* arg_kernel_block_ptr) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_gcl_create_kernel_from_block.Value, Native.Library, "gcl_create_kernel_from_block"))(arg_kernel_block_ptr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_gcl_create_kernel_from_block.Value, Native.Library, "gcl_create_kernel_from_block"), arg_kernel_block_ptr, "gcl_create_kernel_from_block");
     private static class Cache_gcl_get_kernel_block_workgroup_info { internal static nint Value; }
     public static void gcl_get_kernel_block_workgroup_info(void* arg_kernel_block_ptr, uint arg_param_name, nuint arg_param_value_size, void* arg_param_value, nuint* arg_param_value_size_ret) =>
-        ((delegate* unmanaged<void*, uint, nuint, void*, nuint*, void>) ObjCRuntime.Export(ref Cache_gcl_get_kernel_block_workgroup_info.Value, Native.Library, "gcl_get_kernel_block_workgroup_info"))(arg_kernel_block_ptr, arg_param_name, arg_param_value_size, arg_param_value, arg_param_value_size_ret);
+        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_gcl_get_kernel_block_workgroup_info.Value, Native.Library, "gcl_get_kernel_block_workgroup_info"), arg_kernel_block_ptr, arg_param_name, arg_param_value_size, arg_param_value, arg_param_value_size_ret, "gcl_get_kernel_block_workgroup_info");
     private static class Cache_gcl_get_device_id_with_dispatch_queue { internal static nint Value; }
     public static void* gcl_get_device_id_with_dispatch_queue(ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*>) ObjCRuntime.Export(ref Cache_gcl_get_device_id_with_dispatch_queue.Value, Native.Library, "gcl_get_device_id_with_dispatch_queue"))(arg_queue);
+        PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_gcl_get_device_id_with_dispatch_queue.Value, Native.Library, "gcl_get_device_id_with_dispatch_queue"), arg_queue.Handle, "gcl_get_device_id_with_dispatch_queue");
     private static class Cache_gcl_set_finalizer { internal static nint Value; }
     public static void gcl_set_finalizer(void* arg_object, void* arg_cl_pfn_finalizer, void* arg_user_data) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_gcl_set_finalizer.Value, Native.Library, "gcl_set_finalizer"))(arg_object, arg_cl_pfn_finalizer, arg_user_data);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_gcl_set_finalizer.Value, Native.Library, "gcl_set_finalizer"), arg_object, arg_cl_pfn_finalizer, arg_user_data, "gcl_set_finalizer");
     private static class Cache_gcl_start_timer { internal static nint Value; }
     public static ulong gcl_start_timer() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_gcl_start_timer.Value, Native.Library, "gcl_start_timer"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_gcl_start_timer.Value, Native.Library, "gcl_start_timer"), "gcl_start_timer");
     private static class Cache_gcl_stop_timer { internal static nint Value; }
     public static double gcl_stop_timer(ulong arg_t) =>
-        ((delegate* unmanaged<ulong, double>) ObjCRuntime.Export(ref Cache_gcl_stop_timer.Value, Native.Library, "gcl_stop_timer"))(arg_t);
+        PommeFrameworksDispatch.call_ulong_double(ObjCRuntime.Export(ref Cache_gcl_stop_timer.Value, Native.Library, "gcl_stop_timer"), arg_t, "gcl_stop_timer");
     private static class Cache_gcl_create_buffer_from_ptr { internal static nint Value; }
     public static void* gcl_create_buffer_from_ptr(void* arg_ptr) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_gcl_create_buffer_from_ptr.Value, Native.Library, "gcl_create_buffer_from_ptr"))(arg_ptr);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_gcl_create_buffer_from_ptr.Value, Native.Library, "gcl_create_buffer_from_ptr"), arg_ptr, "gcl_create_buffer_from_ptr");
     private static class Cache_gcl_gl_create_ptr_from_buffer { internal static nint Value; }
     public static void* gcl_gl_create_ptr_from_buffer(uint arg_bufobj) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_gcl_gl_create_ptr_from_buffer.Value, Native.Library, "gcl_gl_create_ptr_from_buffer"))(arg_bufobj);
+        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_gcl_gl_create_ptr_from_buffer.Value, Native.Library, "gcl_gl_create_ptr_from_buffer"), arg_bufobj, "gcl_gl_create_ptr_from_buffer");
     private static class Cache_gcl_gl_create_image_from_texture { internal static nint Value; }
     public static void* gcl_gl_create_image_from_texture(uint arg_texture_target, int arg_mip_level, uint arg_texture) =>
-        ((delegate* unmanaged<uint, int, uint, void*>) ObjCRuntime.Export(ref Cache_gcl_gl_create_image_from_texture.Value, Native.Library, "gcl_gl_create_image_from_texture"))(arg_texture_target, arg_mip_level, arg_texture);
+        PommeFrameworksDispatch.call_uint_int_uint_ptr(ObjCRuntime.Export(ref Cache_gcl_gl_create_image_from_texture.Value, Native.Library, "gcl_gl_create_image_from_texture"), arg_texture_target, arg_mip_level, arg_texture, "gcl_gl_create_image_from_texture");
     private static class Cache_gcl_gl_create_image_from_renderbuffer { internal static nint Value; }
     public static void* gcl_gl_create_image_from_renderbuffer(uint arg_render_buffer) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_gcl_gl_create_image_from_renderbuffer.Value, Native.Library, "gcl_gl_create_image_from_renderbuffer"))(arg_render_buffer);
+        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_gcl_gl_create_image_from_renderbuffer.Value, Native.Library, "gcl_gl_create_image_from_renderbuffer"), arg_render_buffer, "gcl_gl_create_image_from_renderbuffer");
     private static class Cache_gcl_gl_set_sharegroup { internal static nint Value; }
     public static void gcl_gl_set_sharegroup(void* arg_share) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_gcl_gl_set_sharegroup.Value, Native.Library, "gcl_gl_set_sharegroup"))(arg_share);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_gcl_gl_set_sharegroup.Value, Native.Library, "gcl_gl_set_sharegroup"), arg_share, "gcl_gl_set_sharegroup");
     private static class Cache_gcl_get_context { internal static nint Value; }
     public static void* gcl_get_context() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_gcl_get_context.Value, Native.Library, "gcl_get_context"))();
+        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_gcl_get_context.Value, Native.Library, "gcl_get_context"), "gcl_get_context");
 }

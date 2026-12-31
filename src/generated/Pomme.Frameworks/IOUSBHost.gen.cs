@@ -34,88 +34,88 @@ public static unsafe partial class IOUSBHost
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithIOServiceOptionsQueueErrorInterestHandler { internal static nint Value; }
         public IOUSBHostObject InitWithIOServiceOptionsQueueErrorInterestHandler(uint arg_ioService, IOUSBHost.IOUSBHostObjectInitOptions arg_options, ObjCRuntime.NSObject arg_queue, Foundation.NSError* arg_error, nint arg_interestHandler) =>
-            ((delegate* unmanaged<nint, nint, uint, IOUSBHost.IOUSBHostObjectInitOptions, ObjCRuntime.NSObject, Foundation.NSError*, nint, IOUSBHostObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOServiceOptionsQueueErrorInterestHandler.Value, Native.Library, "initWithIOService:options:queue:error:interestHandler:"u8), arg_ioService, arg_options, arg_queue, arg_error, arg_interestHandler);
+            new IOUSBHostObject(PommeFrameworksDispatch.msg_nint_nint_uint_ulong_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOServiceOptionsQueueErrorInterestHandler.Value, Native.Library, "initWithIOService:options:queue:error:interestHandler:"u8), arg_ioService, (ulong)arg_options, arg_queue.Handle, arg_error, arg_interestHandler));
         private static class Cache_InitWithIOServiceQueueErrorInterestHandler { internal static nint Value; }
         public IOUSBHostObject InitWithIOServiceQueueErrorInterestHandler(uint arg_ioService, ObjCRuntime.NSObject arg_queue, Foundation.NSError* arg_error, nint arg_interestHandler) =>
-            ((delegate* unmanaged<nint, nint, uint, ObjCRuntime.NSObject, Foundation.NSError*, nint, IOUSBHostObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOServiceQueueErrorInterestHandler.Value, Native.Library, "initWithIOService:queue:error:interestHandler:"u8), arg_ioService, arg_queue, arg_error, arg_interestHandler);
+            new IOUSBHostObject(PommeFrameworksDispatch.msg_nint_nint_uint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOServiceQueueErrorInterestHandler.Value, Native.Library, "initWithIOService:queue:error:interestHandler:"u8), arg_ioService, arg_queue.Handle, arg_error, arg_interestHandler));
         private static class Cache_Destroy { internal static nint Value; }
         public void Destroy() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Destroy.Value, Native.Library, "destroy"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Destroy.Value, Native.Library, "destroy"u8));
         private static class Cache_DestroyWithOptions { internal static nint Value; }
         public void DestroyWithOptions(IOUSBHost.IOUSBHostObjectDestroyOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostObjectDestroyOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestroyWithOptions.Value, Native.Library, "destroyWithOptions:"u8), arg_options);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_DestroyWithOptions.Value, Native.Library, "destroyWithOptions:"u8), (ulong)arg_options);
         private static class Cache_SendDeviceRequestDataBytesTransferredCompletionTimeoutError { internal static nint Value; }
         public bool SendDeviceRequestDataBytesTransferredCompletionTimeoutError(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSMutableData arg_data, nuint* arg_bytesTransferred, double arg_completionTimeout, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSMutableData, nuint*, double, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDeviceRequestDataBytesTransferredCompletionTimeoutError.Value, Native.Library, "sendDeviceRequest:data:bytesTransferred:completionTimeout:error:"u8), arg_request, arg_data, arg_bytesTransferred, arg_completionTimeout, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_nint_ptr_double_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDeviceRequestDataBytesTransferredCompletionTimeoutError.Value, Native.Library, "sendDeviceRequest:data:bytesTransferred:completionTimeout:error:"u8), arg_request, arg_data.Handle, arg_bytesTransferred, arg_completionTimeout, arg_error);
         private static class Cache_SendDeviceRequestDataBytesTransferredError { internal static nint Value; }
         public bool SendDeviceRequestDataBytesTransferredError(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSMutableData arg_data, nuint* arg_bytesTransferred, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSMutableData, nuint*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDeviceRequestDataBytesTransferredError.Value, Native.Library, "sendDeviceRequest:data:bytesTransferred:error:"u8), arg_request, arg_data, arg_bytesTransferred, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDeviceRequestDataBytesTransferredError.Value, Native.Library, "sendDeviceRequest:data:bytesTransferred:error:"u8), arg_request, arg_data.Handle, arg_bytesTransferred, arg_error);
         private static class Cache_SendDeviceRequestError { internal static nint Value; }
         public bool SendDeviceRequestError(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDeviceRequestError.Value, Native.Library, "sendDeviceRequest:error:"u8), arg_request, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDeviceRequestError.Value, Native.Library, "sendDeviceRequest:error:"u8), arg_request, arg_error);
         private static class Cache_EnqueueDeviceRequestDataCompletionTimeoutErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueDeviceRequestDataCompletionTimeoutErrorCompletionHandler(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSMutableData arg_data, double arg_completionTimeout, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSMutableData, double, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueDeviceRequestDataCompletionTimeoutErrorCompletionHandler.Value, Native.Library, "enqueueDeviceRequest:data:completionTimeout:error:completionHandler:"u8), arg_request, arg_data, arg_completionTimeout, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_nint_double_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueDeviceRequestDataCompletionTimeoutErrorCompletionHandler.Value, Native.Library, "enqueueDeviceRequest:data:completionTimeout:error:completionHandler:"u8), arg_request, arg_data.Handle, arg_completionTimeout, arg_error, arg_completionHandler);
         private static class Cache_EnqueueDeviceRequestDataErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueDeviceRequestDataErrorCompletionHandler(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSMutableData arg_data, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSMutableData, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueDeviceRequestDataErrorCompletionHandler.Value, Native.Library, "enqueueDeviceRequest:data:error:completionHandler:"u8), arg_request, arg_data, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_nint_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueDeviceRequestDataErrorCompletionHandler.Value, Native.Library, "enqueueDeviceRequest:data:error:completionHandler:"u8), arg_request, arg_data.Handle, arg_error, arg_completionHandler);
         private static class Cache_EnqueueDeviceRequestErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueDeviceRequestErrorCompletionHandler(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueDeviceRequestErrorCompletionHandler.Value, Native.Library, "enqueueDeviceRequest:error:completionHandler:"u8), arg_request, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueDeviceRequestErrorCompletionHandler.Value, Native.Library, "enqueueDeviceRequest:error:completionHandler:"u8), arg_request, arg_error, arg_completionHandler);
         private static class Cache_AbortDeviceRequestsWithOptionError { internal static nint Value; }
         public bool AbortDeviceRequestsWithOptionError(IOUSBHost.IOUSBHostAbortOption arg_option, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostAbortOption, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AbortDeviceRequestsWithOptionError.Value, Native.Library, "abortDeviceRequestsWithOption:error:"u8), arg_option, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AbortDeviceRequestsWithOptionError.Value, Native.Library, "abortDeviceRequestsWithOption:error:"u8), (ulong)arg_option, arg_error);
         private static class Cache_AbortDeviceRequestsWithError { internal static nint Value; }
         public bool AbortDeviceRequestsWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AbortDeviceRequestsWithError.Value, Native.Library, "abortDeviceRequestsWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AbortDeviceRequestsWithError.Value, Native.Library, "abortDeviceRequestsWithError:"u8), arg_error);
         private static class Cache_DescriptorWithTypeLengthIndexLanguageIDRequestTypeRequestRecipientError { internal static nint Value; }
         public IOKit.IOUSBDescriptorHeader* DescriptorWithTypeLengthIndexLanguageIDRequestTypeRequestRecipientError(IOKit.tIOUSBDescriptorType arg_type, nuint* arg_length, nuint arg_index, nuint arg_languageID, IOKit.tIOUSBDeviceRequestTypeValue arg_requestType, IOKit.tIOUSBDeviceRequestRecipientValue arg_requestRecipient, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.tIOUSBDescriptorType, nuint*, nuint, nuint, IOKit.tIOUSBDeviceRequestTypeValue, IOKit.tIOUSBDeviceRequestRecipientValue, Foundation.NSError*, IOKit.IOUSBDescriptorHeader*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithTypeLengthIndexLanguageIDRequestTypeRequestRecipientError.Value, Native.Library, "descriptorWithType:length:index:languageID:requestType:requestRecipient:error:"u8), arg_type, arg_length, arg_index, arg_languageID, arg_requestType, arg_requestRecipient, arg_error);
+            (IOKit.IOUSBDescriptorHeader*)PommeFrameworksDispatch.msg_nint_nint_uint_ptr_nuint_nuint_uint_uint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithTypeLengthIndexLanguageIDRequestTypeRequestRecipientError.Value, Native.Library, "descriptorWithType:length:index:languageID:requestType:requestRecipient:error:"u8), (uint)arg_type, arg_length, arg_index, arg_languageID, (uint)arg_requestType, (uint)arg_requestRecipient, arg_error);
         private static class Cache_DescriptorWithTypeLengthIndexLanguageIDError { internal static nint Value; }
         public IOKit.IOUSBDescriptorHeader* DescriptorWithTypeLengthIndexLanguageIDError(IOKit.tIOUSBDescriptorType arg_type, nuint* arg_length, nuint arg_index, nuint arg_languageID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.tIOUSBDescriptorType, nuint*, nuint, nuint, Foundation.NSError*, IOKit.IOUSBDescriptorHeader*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithTypeLengthIndexLanguageIDError.Value, Native.Library, "descriptorWithType:length:index:languageID:error:"u8), arg_type, arg_length, arg_index, arg_languageID, arg_error);
+            (IOKit.IOUSBDescriptorHeader*)PommeFrameworksDispatch.msg_nint_nint_uint_ptr_nuint_nuint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithTypeLengthIndexLanguageIDError.Value, Native.Library, "descriptorWithType:length:index:languageID:error:"u8), (uint)arg_type, arg_length, arg_index, arg_languageID, arg_error);
         private static class Cache_DescriptorWithTypeLengthError { internal static nint Value; }
         public IOKit.IOUSBDescriptorHeader* DescriptorWithTypeLengthError(IOKit.tIOUSBDescriptorType arg_type, nuint* arg_length, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.tIOUSBDescriptorType, nuint*, Foundation.NSError*, IOKit.IOUSBDescriptorHeader*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithTypeLengthError.Value, Native.Library, "descriptorWithType:length:error:"u8), arg_type, arg_length, arg_error);
+            (IOKit.IOUSBDescriptorHeader*)PommeFrameworksDispatch.msg_nint_nint_uint_ptr_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithTypeLengthError.Value, Native.Library, "descriptorWithType:length:error:"u8), (uint)arg_type, arg_length, arg_error);
         private static class Cache_ConfigurationDescriptorWithIndexError { internal static nint Value; }
         public IOKit.IOUSBConfigurationDescriptor* ConfigurationDescriptorWithIndexError(nuint arg_index, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, IOKit.IOUSBConfigurationDescriptor*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptorWithIndexError.Value, Native.Library, "configurationDescriptorWithIndex:error:"u8), arg_index, arg_error);
+            (IOKit.IOUSBConfigurationDescriptor*)PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptorWithIndexError.Value, Native.Library, "configurationDescriptorWithIndex:error:"u8), arg_index, arg_error);
         private static class Cache_ConfigurationDescriptorWithConfigurationValueError { internal static nint Value; }
         public IOKit.IOUSBConfigurationDescriptor* ConfigurationDescriptorWithConfigurationValueError(nuint arg_configurationValue, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, IOKit.IOUSBConfigurationDescriptor*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptorWithConfigurationValueError.Value, Native.Library, "configurationDescriptorWithConfigurationValue:error:"u8), arg_configurationValue, arg_error);
+            (IOKit.IOUSBConfigurationDescriptor*)PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptorWithConfigurationValueError.Value, Native.Library, "configurationDescriptorWithConfigurationValue:error:"u8), arg_configurationValue, arg_error);
         private static class Cache_StringWithIndexLanguageIDError { internal static nint Value; }
         public Foundation.NSString StringWithIndexLanguageIDError(nuint arg_index, nuint arg_languageID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, Foundation.NSError*, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringWithIndexLanguageIDError.Value, Native.Library, "stringWithIndex:languageID:error:"u8), arg_index, arg_languageID, arg_error);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_StringWithIndexLanguageIDError.Value, Native.Library, "stringWithIndex:languageID:error:"u8), arg_index, arg_languageID, arg_error));
         private static class Cache_StringWithIndexError { internal static nint Value; }
         public Foundation.NSString StringWithIndexError(nuint arg_index, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringWithIndexError.Value, Native.Library, "stringWithIndex:error:"u8), arg_index, arg_error);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_StringWithIndexError.Value, Native.Library, "stringWithIndex:error:"u8), arg_index, arg_error));
         private static class Cache_FrameNumberWithTime { internal static nint Value; }
         public ulong FrameNumberWithTime(ulong* arg_time) =>
-            ((delegate* unmanaged<nint, nint, ulong*, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameNumberWithTime.Value, Native.Library, "frameNumberWithTime:"u8), arg_time);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ulong(Handle, ObjCRuntime.Selector(ref Cache_FrameNumberWithTime.Value, Native.Library, "frameNumberWithTime:"u8), arg_time);
         private static class Cache_CurrentMicroframeWithTimeError { internal static nint Value; }
         public ulong CurrentMicroframeWithTimeError(ulong* arg_time, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ulong*, Foundation.NSError*, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentMicroframeWithTimeError.Value, Native.Library, "currentMicroframeWithTime:error:"u8), arg_time, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_ulong(Handle, ObjCRuntime.Selector(ref Cache_CurrentMicroframeWithTimeError.Value, Native.Library, "currentMicroframeWithTime:error:"u8), arg_time, arg_error);
         private static class Cache_ReferenceMicroframeWithTimeError { internal static nint Value; }
         public ulong ReferenceMicroframeWithTimeError(ulong* arg_time, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ulong*, Foundation.NSError*, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReferenceMicroframeWithTimeError.Value, Native.Library, "referenceMicroframeWithTime:error:"u8), arg_time, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReferenceMicroframeWithTimeError.Value, Native.Library, "referenceMicroframeWithTime:error:"u8), arg_time, arg_error);
         private static class Cache_IoDataWithCapacityError { internal static nint Value; }
         public Foundation.NSMutableData IoDataWithCapacityError(nuint arg_capacity, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, Foundation.NSMutableData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IoDataWithCapacityError.Value, Native.Library, "ioDataWithCapacity:error:"u8), arg_capacity, arg_error);
+            new Foundation.NSMutableData(PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_IoDataWithCapacityError.Value, Native.Library, "ioDataWithCapacity:error:"u8), arg_capacity, arg_error));
         private static class Cache_IoService { internal static nint Value; }
         public uint IoService() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IoService.Value, Native.Library, "ioService"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_IoService.Value, Native.Library, "ioService"u8));
         private static class Cache_Queue { internal static nint Value; }
         public ObjCRuntime.NSObject Queue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8)));
         private static class Cache_DeviceDescriptor { internal static nint Value; }
         public IOKit.IOUSBDeviceDescriptor* DeviceDescriptor() =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceDescriptor*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceDescriptor.Value, Native.Library, "deviceDescriptor"u8));
+            (IOKit.IOUSBDeviceDescriptor*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_DeviceDescriptor.Value, Native.Library, "deviceDescriptor"u8));
         private static class Cache_CapabilityDescriptors { internal static nint Value; }
         public IOKit.IOUSBBOSDescriptor* CapabilityDescriptors() =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBBOSDescriptor*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CapabilityDescriptors.Value, Native.Library, "capabilityDescriptors"u8));
+            (IOKit.IOUSBBOSDescriptor*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CapabilityDescriptors.Value, Native.Library, "capabilityDescriptors"u8));
         private static class Cache_DeviceAddress { internal static nint Value; }
         public nuint DeviceAddress() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceAddress.Value, Native.Library, "deviceAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_DeviceAddress.Value, Native.Library, "deviceAddress"u8));
     }
     public readonly partial struct IOUSBHostDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -126,19 +126,19 @@ public static unsafe partial class IOUSBHost
         public IOUSBHost.IOUSBHostObject AsIOUSBHostObject => new(Handle);
         private static class Cache_CreateMatchingDictionaryWithVendorIDProductIDBcdDeviceDeviceClassDeviceSubclassDeviceProtocolSpeedProductIDArray { internal static nint Value; }
         public static void* CreateMatchingDictionaryWithVendorIDProductIDBcdDeviceDeviceClassDeviceSubclassDeviceProtocolSpeedProductIDArray(Foundation.NSNumber arg_vendorID, Foundation.NSNumber arg_productID, Foundation.NSNumber arg_bcdDevice, Foundation.NSNumber arg_deviceClass, Foundation.NSNumber arg_deviceSubclass, Foundation.NSNumber arg_deviceProtocol, Foundation.NSNumber arg_speed, Foundation.NSArray arg_productIDArray) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSArray, void*>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CreateMatchingDictionaryWithVendorIDProductIDBcdDeviceDeviceClassDeviceSubclassDeviceProtocolSpeedProductIDArray.Value, Native.Library, "createMatchingDictionaryWithVendorID:productID:bcdDevice:deviceClass:deviceSubclass:deviceProtocol:speed:productIDArray:"u8), arg_vendorID, arg_productID, arg_bcdDevice, arg_deviceClass, arg_deviceSubclass, arg_deviceProtocol, arg_speed, arg_productIDArray);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint_ptr(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CreateMatchingDictionaryWithVendorIDProductIDBcdDeviceDeviceClassDeviceSubclassDeviceProtocolSpeedProductIDArray.Value, Native.Library, "createMatchingDictionaryWithVendorID:productID:bcdDevice:deviceClass:deviceSubclass:deviceProtocol:speed:productIDArray:"u8), arg_vendorID.Handle, arg_productID.Handle, arg_bcdDevice.Handle, arg_deviceClass.Handle, arg_deviceSubclass.Handle, arg_deviceProtocol.Handle, arg_speed.Handle, arg_productIDArray.Handle);
         private static class Cache_ConfigureWithValueMatchInterfacesError { internal static nint Value; }
         public bool ConfigureWithValueMatchInterfacesError(nuint arg_value, bool arg_matchInterfaces, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigureWithValueMatchInterfacesError.Value, Native.Library, "configureWithValue:matchInterfaces:error:"u8), arg_value, arg_matchInterfaces, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ConfigureWithValueMatchInterfacesError.Value, Native.Library, "configureWithValue:matchInterfaces:error:"u8), arg_value, arg_matchInterfaces, arg_error);
         private static class Cache_ConfigureWithValueError { internal static nint Value; }
         public bool ConfigureWithValueError(nuint arg_value, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigureWithValueError.Value, Native.Library, "configureWithValue:error:"u8), arg_value, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ConfigureWithValueError.Value, Native.Library, "configureWithValue:error:"u8), arg_value, arg_error);
         private static class Cache_ResetWithError { internal static nint Value; }
         public bool ResetWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetWithError.Value, Native.Library, "resetWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ResetWithError.Value, Native.Library, "resetWithError:"u8), arg_error);
         private static class Cache_ConfigurationDescriptor { internal static nint Value; }
         public IOKit.IOUSBConfigurationDescriptor* ConfigurationDescriptor() =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBConfigurationDescriptor*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptor.Value, Native.Library, "configurationDescriptor"u8));
+            (IOKit.IOUSBConfigurationDescriptor*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptor.Value, Native.Library, "configurationDescriptor"u8));
     }
     public readonly partial struct IOUSBHostInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -149,28 +149,28 @@ public static unsafe partial class IOUSBHost
         public IOUSBHost.IOUSBHostObject AsIOUSBHostObject => new(Handle);
         private static class Cache_CreateMatchingDictionaryWithVendorIDProductIDBcdDeviceInterfaceNumberConfigurationValueInterfaceClassInterfaceSubclassInterfaceProtocolSpeedProductIDArray { internal static nint Value; }
         public static void* CreateMatchingDictionaryWithVendorIDProductIDBcdDeviceInterfaceNumberConfigurationValueInterfaceClassInterfaceSubclassInterfaceProtocolSpeedProductIDArray(Foundation.NSNumber arg_vendorID, Foundation.NSNumber arg_productID, Foundation.NSNumber arg_bcdDevice, Foundation.NSNumber arg_interfaceNumber, Foundation.NSNumber arg_configurationValue, Foundation.NSNumber arg_interfaceClass, Foundation.NSNumber arg_interfaceSubclass, Foundation.NSNumber arg_interfaceProtocol, Foundation.NSNumber arg_speed, Foundation.NSArray arg_productIDArray) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSArray, void*>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CreateMatchingDictionaryWithVendorIDProductIDBcdDeviceInterfaceNumberConfigurationValueInterfaceClassInterfaceSubclassInterfaceProtocolSpeedProductIDArray.Value, Native.Library, "createMatchingDictionaryWithVendorID:productID:bcdDevice:interfaceNumber:configurationValue:interfaceClass:interfaceSubclass:interfaceProtocol:speed:productIDArray:"u8), arg_vendorID, arg_productID, arg_bcdDevice, arg_interfaceNumber, arg_configurationValue, arg_interfaceClass, arg_interfaceSubclass, arg_interfaceProtocol, arg_speed, arg_productIDArray);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint_nint_ptr(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CreateMatchingDictionaryWithVendorIDProductIDBcdDeviceInterfaceNumberConfigurationValueInterfaceClassInterfaceSubclassInterfaceProtocolSpeedProductIDArray.Value, Native.Library, "createMatchingDictionaryWithVendorID:productID:bcdDevice:interfaceNumber:configurationValue:interfaceClass:interfaceSubclass:interfaceProtocol:speed:productIDArray:"u8), arg_vendorID.Handle, arg_productID.Handle, arg_bcdDevice.Handle, arg_interfaceNumber.Handle, arg_configurationValue.Handle, arg_interfaceClass.Handle, arg_interfaceSubclass.Handle, arg_interfaceProtocol.Handle, arg_speed.Handle, arg_productIDArray.Handle);
         private static class Cache_InitWithIOServiceOptionsQueueErrorInterestHandler { internal static nint Value; }
         public IOUSBHostInterface InitWithIOServiceOptionsQueueErrorInterestHandler(uint arg_ioService, IOUSBHost.IOUSBHostObjectInitOptions arg_options, ObjCRuntime.NSObject arg_queue, Foundation.NSError* arg_error, nint arg_interestHandler) =>
-            ((delegate* unmanaged<nint, nint, uint, IOUSBHost.IOUSBHostObjectInitOptions, ObjCRuntime.NSObject, Foundation.NSError*, nint, IOUSBHostInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOServiceOptionsQueueErrorInterestHandler.Value, Native.Library, "initWithIOService:options:queue:error:interestHandler:"u8), arg_ioService, arg_options, arg_queue, arg_error, arg_interestHandler);
+            new IOUSBHostInterface(PommeFrameworksDispatch.msg_nint_nint_uint_ulong_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOServiceOptionsQueueErrorInterestHandler.Value, Native.Library, "initWithIOService:options:queue:error:interestHandler:"u8), arg_ioService, (ulong)arg_options, arg_queue.Handle, arg_error, arg_interestHandler));
         private static class Cache_SetIdleTimeoutError { internal static nint Value; }
         public bool SetIdleTimeoutError(double arg_idleTimeout, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdleTimeoutError.Value, Native.Library, "setIdleTimeout:error:"u8), arg_idleTimeout, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_double_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetIdleTimeoutError.Value, Native.Library, "setIdleTimeout:error:"u8), arg_idleTimeout, arg_error);
         private static class Cache_SelectAlternateSettingError { internal static nint Value; }
         public bool SelectAlternateSettingError(nuint arg_alternateSetting, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectAlternateSettingError.Value, Native.Library, "selectAlternateSetting:error:"u8), arg_alternateSetting, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SelectAlternateSettingError.Value, Native.Library, "selectAlternateSetting:error:"u8), arg_alternateSetting, arg_error);
         private static class Cache_CopyPipeWithAddressError { internal static nint Value; }
         public IOUSBHost.IOUSBHostPipe CopyPipeWithAddressError(nuint arg_address, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, IOUSBHost.IOUSBHostPipe>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyPipeWithAddressError.Value, Native.Library, "copyPipeWithAddress:error:"u8), arg_address, arg_error);
+            new IOUSBHost.IOUSBHostPipe(PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_CopyPipeWithAddressError.Value, Native.Library, "copyPipeWithAddress:error:"u8), arg_address, arg_error));
         private static class Cache_IdleTimeout { internal static nint Value; }
         public double IdleTimeout() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdleTimeout.Value, Native.Library, "idleTimeout"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_IdleTimeout.Value, Native.Library, "idleTimeout"u8));
         private static class Cache_ConfigurationDescriptor { internal static nint Value; }
         public IOKit.IOUSBConfigurationDescriptor* ConfigurationDescriptor() =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBConfigurationDescriptor*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptor.Value, Native.Library, "configurationDescriptor"u8));
+            (IOKit.IOUSBConfigurationDescriptor*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptor.Value, Native.Library, "configurationDescriptor"u8));
         private static class Cache_InterfaceDescriptor { internal static nint Value; }
         public IOKit.IOUSBInterfaceDescriptor* InterfaceDescriptor() =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBInterfaceDescriptor*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterfaceDescriptor.Value, Native.Library, "interfaceDescriptor"u8));
+            (IOKit.IOUSBInterfaceDescriptor*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_InterfaceDescriptor.Value, Native.Library, "interfaceDescriptor"u8));
     }
     public readonly partial struct IOUSBHostPipe(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -181,73 +181,73 @@ public static unsafe partial class IOUSBHost
         public IOUSBHost.IOUSBHostIOSource AsIOUSBHostIOSource => new(Handle);
         private static class Cache_AdjustPipeWithDescriptorsError { internal static nint Value; }
         public bool AdjustPipeWithDescriptorsError(IOUSBHost.IOUSBHostIOSourceDescriptors* arg_descriptors, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostIOSourceDescriptors*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdjustPipeWithDescriptorsError.Value, Native.Library, "adjustPipeWithDescriptors:error:"u8), arg_descriptors, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AdjustPipeWithDescriptorsError.Value, Native.Library, "adjustPipeWithDescriptors:error:"u8), arg_descriptors, arg_error);
         private static class Cache_SetIdleTimeoutError { internal static nint Value; }
         public bool SetIdleTimeoutError(double arg_idleTimeout, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdleTimeoutError.Value, Native.Library, "setIdleTimeout:error:"u8), arg_idleTimeout, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_double_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetIdleTimeoutError.Value, Native.Library, "setIdleTimeout:error:"u8), arg_idleTimeout, arg_error);
         private static class Cache_ClearStallWithError { internal static nint Value; }
         public bool ClearStallWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClearStallWithError.Value, Native.Library, "clearStallWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ClearStallWithError.Value, Native.Library, "clearStallWithError:"u8), arg_error);
         private static class Cache_SendControlRequestDataBytesTransferredCompletionTimeoutError { internal static nint Value; }
         public bool SendControlRequestDataBytesTransferredCompletionTimeoutError(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSMutableData arg_data, nuint* arg_bytesTransferred, double arg_completionTimeout, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSMutableData, nuint*, double, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendControlRequestDataBytesTransferredCompletionTimeoutError.Value, Native.Library, "sendControlRequest:data:bytesTransferred:completionTimeout:error:"u8), arg_request, arg_data, arg_bytesTransferred, arg_completionTimeout, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_nint_ptr_double_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendControlRequestDataBytesTransferredCompletionTimeoutError.Value, Native.Library, "sendControlRequest:data:bytesTransferred:completionTimeout:error:"u8), arg_request, arg_data.Handle, arg_bytesTransferred, arg_completionTimeout, arg_error);
         private static class Cache_SendControlRequestDataBytesTransferredError { internal static nint Value; }
         public bool SendControlRequestDataBytesTransferredError(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSMutableData arg_data, nuint* arg_bytesTransferred, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSMutableData, nuint*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendControlRequestDataBytesTransferredError.Value, Native.Library, "sendControlRequest:data:bytesTransferred:error:"u8), arg_request, arg_data, arg_bytesTransferred, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendControlRequestDataBytesTransferredError.Value, Native.Library, "sendControlRequest:data:bytesTransferred:error:"u8), arg_request, arg_data.Handle, arg_bytesTransferred, arg_error);
         private static class Cache_SendControlRequestError { internal static nint Value; }
         public bool SendControlRequestError(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendControlRequestError.Value, Native.Library, "sendControlRequest:error:"u8), arg_request, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendControlRequestError.Value, Native.Library, "sendControlRequest:error:"u8), arg_request, arg_error);
         private static class Cache_EnqueueControlRequestDataCompletionTimeoutErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueControlRequestDataCompletionTimeoutErrorCompletionHandler(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSMutableData arg_data, double arg_completionTimeout, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSMutableData, double, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueControlRequestDataCompletionTimeoutErrorCompletionHandler.Value, Native.Library, "enqueueControlRequest:data:completionTimeout:error:completionHandler:"u8), arg_request, arg_data, arg_completionTimeout, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_nint_double_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueControlRequestDataCompletionTimeoutErrorCompletionHandler.Value, Native.Library, "enqueueControlRequest:data:completionTimeout:error:completionHandler:"u8), arg_request, arg_data.Handle, arg_completionTimeout, arg_error, arg_completionHandler);
         private static class Cache_EnqueueControlRequestDataErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueControlRequestDataErrorCompletionHandler(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSMutableData arg_data, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSMutableData, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueControlRequestDataErrorCompletionHandler.Value, Native.Library, "enqueueControlRequest:data:error:completionHandler:"u8), arg_request, arg_data, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_nint_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueControlRequestDataErrorCompletionHandler.Value, Native.Library, "enqueueControlRequest:data:error:completionHandler:"u8), arg_request, arg_data.Handle, arg_error, arg_completionHandler);
         private static class Cache_EnqueueControlRequestErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueControlRequestErrorCompletionHandler(IOKit.IOUSBDeviceRequest arg_request, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, IOKit.IOUSBDeviceRequest, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueControlRequestErrorCompletionHandler.Value, Native.Library, "enqueueControlRequest:error:completionHandler:"u8), arg_request, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_IOKit_IOUSBDeviceRequest_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueControlRequestErrorCompletionHandler.Value, Native.Library, "enqueueControlRequest:error:completionHandler:"u8), arg_request, arg_error, arg_completionHandler);
         private static class Cache_AbortWithOptionError { internal static nint Value; }
         public bool AbortWithOptionError(IOUSBHost.IOUSBHostAbortOption arg_option, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostAbortOption, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AbortWithOptionError.Value, Native.Library, "abortWithOption:error:"u8), arg_option, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AbortWithOptionError.Value, Native.Library, "abortWithOption:error:"u8), (ulong)arg_option, arg_error);
         private static class Cache_AbortWithError { internal static nint Value; }
         public bool AbortWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AbortWithError.Value, Native.Library, "abortWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AbortWithError.Value, Native.Library, "abortWithError:"u8), arg_error);
         private static class Cache_SendIORequestWithDataBytesTransferredCompletionTimeoutError { internal static nint Value; }
         public bool SendIORequestWithDataBytesTransferredCompletionTimeoutError(Foundation.NSMutableData arg_data, nuint* arg_bytesTransferred, double arg_completionTimeout, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableData, nuint*, double, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendIORequestWithDataBytesTransferredCompletionTimeoutError.Value, Native.Library, "sendIORequestWithData:bytesTransferred:completionTimeout:error:"u8), arg_data, arg_bytesTransferred, arg_completionTimeout, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_double_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendIORequestWithDataBytesTransferredCompletionTimeoutError.Value, Native.Library, "sendIORequestWithData:bytesTransferred:completionTimeout:error:"u8), arg_data.Handle, arg_bytesTransferred, arg_completionTimeout, arg_error);
         private static class Cache_EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(Foundation.NSMutableData arg_data, double arg_completionTimeout, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableData, double, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler.Value, Native.Library, "enqueueIORequestWithData:completionTimeout:error:completionHandler:"u8), arg_data, arg_completionTimeout, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler.Value, Native.Library, "enqueueIORequestWithData:completionTimeout:error:completionHandler:"u8), arg_data.Handle, arg_completionTimeout, arg_error, arg_completionHandler);
         private static class Cache_SendIORequestWithDataFrameListFrameListCountFirstFrameNumberError { internal static nint Value; }
         public bool SendIORequestWithDataFrameListFrameListCountFirstFrameNumberError(Foundation.NSMutableData arg_data, IOUSBHost.IOUSBHostIsochronousFrame* arg_frameList, nuint arg_frameListCount, ulong arg_firstFrameNumber, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableData, IOUSBHost.IOUSBHostIsochronousFrame*, nuint, ulong, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendIORequestWithDataFrameListFrameListCountFirstFrameNumberError.Value, Native.Library, "sendIORequestWithData:frameList:frameListCount:firstFrameNumber:error:"u8), arg_data, arg_frameList, arg_frameListCount, arg_firstFrameNumber, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nuint_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendIORequestWithDataFrameListFrameListCountFirstFrameNumberError.Value, Native.Library, "sendIORequestWithData:frameList:frameListCount:firstFrameNumber:error:"u8), arg_data.Handle, arg_frameList, arg_frameListCount, arg_firstFrameNumber, arg_error);
         private static class Cache_EnqueueIORequestWithDataFrameListFrameListCountFirstFrameNumberErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueIORequestWithDataFrameListFrameListCountFirstFrameNumberErrorCompletionHandler(Foundation.NSMutableData arg_data, IOUSBHost.IOUSBHostIsochronousFrame* arg_frameList, nuint arg_frameListCount, ulong arg_firstFrameNumber, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableData, IOUSBHost.IOUSBHostIsochronousFrame*, nuint, ulong, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueIORequestWithDataFrameListFrameListCountFirstFrameNumberErrorCompletionHandler.Value, Native.Library, "enqueueIORequestWithData:frameList:frameListCount:firstFrameNumber:error:completionHandler:"u8), arg_data, arg_frameList, arg_frameListCount, arg_firstFrameNumber, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nuint_ulong_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueIORequestWithDataFrameListFrameListCountFirstFrameNumberErrorCompletionHandler.Value, Native.Library, "enqueueIORequestWithData:frameList:frameListCount:firstFrameNumber:error:completionHandler:"u8), arg_data.Handle, arg_frameList, arg_frameListCount, arg_firstFrameNumber, arg_error, arg_completionHandler);
         private static class Cache_SendIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsError { internal static nint Value; }
         public bool SendIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsError(Foundation.NSMutableData arg_data, IOUSBHost.IOUSBHostIsochronousTransaction* arg_transactionList, nuint arg_transactionListCount, ulong arg_firstFrameNumber, IOUSBHost.IOUSBHostIsochronousTransferOptions arg_options, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableData, IOUSBHost.IOUSBHostIsochronousTransaction*, nuint, ulong, IOUSBHost.IOUSBHostIsochronousTransferOptions, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsError.Value, Native.Library, "sendIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:"u8), arg_data, arg_transactionList, arg_transactionListCount, arg_firstFrameNumber, arg_options, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nuint_ulong_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsError.Value, Native.Library, "sendIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:"u8), arg_data.Handle, arg_transactionList, arg_transactionListCount, arg_firstFrameNumber, (uint)arg_options, arg_error);
         private static class Cache_EnqueueIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsErrorCompletionHandler(Foundation.NSMutableData arg_data, IOUSBHost.IOUSBHostIsochronousTransaction* arg_transactionList, nuint arg_transactionListCount, ulong arg_firstFrameNumber, IOUSBHost.IOUSBHostIsochronousTransferOptions arg_options, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableData, IOUSBHost.IOUSBHostIsochronousTransaction*, nuint, ulong, IOUSBHost.IOUSBHostIsochronousTransferOptions, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsErrorCompletionHandler.Value, Native.Library, "enqueueIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:completionHandler:"u8), arg_data, arg_transactionList, arg_transactionListCount, arg_firstFrameNumber, arg_options, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nuint_ulong_uint_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsErrorCompletionHandler.Value, Native.Library, "enqueueIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:completionHandler:"u8), arg_data.Handle, arg_transactionList, arg_transactionListCount, arg_firstFrameNumber, (uint)arg_options, arg_error, arg_completionHandler);
         private static class Cache_EnableStreamsWithError { internal static nint Value; }
         public bool EnableStreamsWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableStreamsWithError.Value, Native.Library, "enableStreamsWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnableStreamsWithError.Value, Native.Library, "enableStreamsWithError:"u8), arg_error);
         private static class Cache_DisableStreamsWithError { internal static nint Value; }
         public bool DisableStreamsWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableStreamsWithError.Value, Native.Library, "disableStreamsWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_DisableStreamsWithError.Value, Native.Library, "disableStreamsWithError:"u8), arg_error);
         private static class Cache_CopyStreamWithStreamIDError { internal static nint Value; }
         public IOUSBHost.IOUSBHostStream CopyStreamWithStreamIDError(nuint arg_streamID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, IOUSBHost.IOUSBHostStream>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyStreamWithStreamIDError.Value, Native.Library, "copyStreamWithStreamID:error:"u8), arg_streamID, arg_error);
+            new IOUSBHost.IOUSBHostStream(PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_CopyStreamWithStreamIDError.Value, Native.Library, "copyStreamWithStreamID:error:"u8), arg_streamID, arg_error));
         private static class Cache_OriginalDescriptors { internal static nint Value; }
         public IOUSBHost.IOUSBHostIOSourceDescriptors* OriginalDescriptors() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostIOSourceDescriptors*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginalDescriptors.Value, Native.Library, "originalDescriptors"u8));
+            (IOUSBHost.IOUSBHostIOSourceDescriptors*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_OriginalDescriptors.Value, Native.Library, "originalDescriptors"u8));
         private static class Cache_Descriptors { internal static nint Value; }
         public IOUSBHost.IOUSBHostIOSourceDescriptors* Descriptors() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostIOSourceDescriptors*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Descriptors.Value, Native.Library, "descriptors"u8));
+            (IOUSBHost.IOUSBHostIOSourceDescriptors*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Descriptors.Value, Native.Library, "descriptors"u8));
         private static class Cache_IdleTimeout { internal static nint Value; }
         public double IdleTimeout() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdleTimeout.Value, Native.Library, "idleTimeout"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_IdleTimeout.Value, Native.Library, "idleTimeout"u8));
     }
     public readonly partial struct IOUSBHostIOSource(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -258,13 +258,13 @@ public static unsafe partial class IOUSBHost
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_HostInterface { internal static nint Value; }
         public IOUSBHost.IOUSBHostInterface HostInterface() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostInterface.Value, Native.Library, "hostInterface"u8));
+            new IOUSBHost.IOUSBHostInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HostInterface.Value, Native.Library, "hostInterface"u8)));
         private static class Cache_DeviceAddress { internal static nint Value; }
         public nuint DeviceAddress() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceAddress.Value, Native.Library, "deviceAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_DeviceAddress.Value, Native.Library, "deviceAddress"u8));
         private static class Cache_EndpointAddress { internal static nint Value; }
         public nuint EndpointAddress() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndpointAddress.Value, Native.Library, "endpointAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_EndpointAddress.Value, Native.Library, "endpointAddress"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
     public partial struct IOUSBHostIOSourceDescriptors
@@ -283,22 +283,22 @@ public static unsafe partial class IOUSBHost
         public IOUSBHost.IOUSBHostIOSource AsIOUSBHostIOSource => new(Handle);
         private static class Cache_AbortWithOptionError { internal static nint Value; }
         public bool AbortWithOptionError(IOUSBHost.IOUSBHostAbortOption arg_option, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostAbortOption, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AbortWithOptionError.Value, Native.Library, "abortWithOption:error:"u8), arg_option, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AbortWithOptionError.Value, Native.Library, "abortWithOption:error:"u8), (ulong)arg_option, arg_error);
         private static class Cache_AbortWithError { internal static nint Value; }
         public bool AbortWithError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AbortWithError.Value, Native.Library, "abortWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AbortWithError.Value, Native.Library, "abortWithError:"u8), arg_error);
         private static class Cache_SendIORequestWithDataBytesTransferredError { internal static nint Value; }
         public bool SendIORequestWithDataBytesTransferredError(Foundation.NSMutableData arg_data, nuint* arg_bytesTransferred, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableData, nuint*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendIORequestWithDataBytesTransferredError.Value, Native.Library, "sendIORequestWithData:bytesTransferred:error:"u8), arg_data, arg_bytesTransferred, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendIORequestWithDataBytesTransferredError.Value, Native.Library, "sendIORequestWithData:bytesTransferred:error:"u8), arg_data.Handle, arg_bytesTransferred, arg_error);
         private static class Cache_EnqueueIORequestWithDataErrorCompletionHandler { internal static nint Value; }
         public bool EnqueueIORequestWithDataErrorCompletionHandler(Foundation.NSMutableData arg_data, Foundation.NSError* arg_error, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableData, Foundation.NSError*, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueIORequestWithDataErrorCompletionHandler.Value, Native.Library, "enqueueIORequestWithData:error:completionHandler:"u8), arg_data, arg_error, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueIORequestWithDataErrorCompletionHandler.Value, Native.Library, "enqueueIORequestWithData:error:completionHandler:"u8), arg_data.Handle, arg_error, arg_completionHandler);
         private static class Cache_HostPipe { internal static nint Value; }
         public IOUSBHost.IOUSBHostPipe HostPipe() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostPipe>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostPipe.Value, Native.Library, "hostPipe"u8));
+            new IOUSBHost.IOUSBHostPipe(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HostPipe.Value, Native.Library, "hostPipe"u8)));
         private static class Cache_StreamID { internal static nint Value; }
         public nuint StreamID() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamID.Value, Native.Library, "streamID"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_StreamID.Value, Native.Library, "streamID"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
     public partial struct IOUSBHostCIMessage
@@ -316,25 +316,25 @@ public static unsafe partial class IOUSBHost
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceError { internal static nint Value; }
         public IOUSBHostCIControllerStateMachine InitWithInterfaceError(IOUSBHost.IOUSBHostControllerInterface arg_interface, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface, Foundation.NSError*, IOUSBHostCIControllerStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceError.Value, Native.Library, "initWithInterface:error:"u8), arg_interface, arg_error);
+            new IOUSBHostCIControllerStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceError.Value, Native.Library, "initWithInterface:error:"u8), arg_interface.Handle, arg_error));
         private static class Cache_InspectCommandError { internal static nint Value; }
         public bool InspectCommandError(IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InspectCommandError.Value, Native.Library, "inspectCommand:error:"u8), arg_command, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_InspectCommandError.Value, Native.Library, "inspectCommand:error:"u8), arg_command, arg_error);
         private static class Cache_RespondToCommandStatusError { internal static nint Value; }
         public bool RespondToCommandStatusError(IOUSBHost.IOUSBHostCIMessage* arg_command, IOUSBHost.IOUSBHostCIMessageStatus arg_status, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, IOUSBHost.IOUSBHostCIMessageStatus, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusError.Value, Native.Library, "respondToCommand:status:error:"u8), arg_command, arg_status, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusError.Value, Native.Library, "respondToCommand:status:error:"u8), arg_command, (uint)arg_status, arg_error);
         private static class Cache_RespondToCommandStatusFrameTimestampError { internal static nint Value; }
         public bool RespondToCommandStatusFrameTimestampError(IOUSBHost.IOUSBHostCIMessage* arg_command, IOUSBHost.IOUSBHostCIMessageStatus arg_status, ulong arg_frame, ulong arg_timestamp, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, IOUSBHost.IOUSBHostCIMessageStatus, ulong, ulong, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusFrameTimestampError.Value, Native.Library, "respondToCommand:status:frame:timestamp:error:"u8), arg_command, arg_status, arg_frame, arg_timestamp, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ulong_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusFrameTimestampError.Value, Native.Library, "respondToCommand:status:frame:timestamp:error:"u8), arg_command, (uint)arg_status, arg_frame, arg_timestamp, arg_error);
         private static class Cache_EnqueueUpdatedFrameTimestampError { internal static nint Value; }
         public bool EnqueueUpdatedFrameTimestampError(ulong arg_frame, ulong arg_timestamp, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ulong, ulong, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueUpdatedFrameTimestampError.Value, Native.Library, "enqueueUpdatedFrame:timestamp:error:"u8), arg_frame, arg_timestamp, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_ulong_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueUpdatedFrameTimestampError.Value, Native.Library, "enqueueUpdatedFrame:timestamp:error:"u8), arg_frame, arg_timestamp, arg_error);
         private static class Cache_ControllerState { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIControllerState ControllerState() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIControllerState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerState.Value, Native.Library, "controllerState"u8));
+            (IOUSBHost.IOUSBHostCIControllerState)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ControllerState.Value, Native.Library, "controllerState"u8));
         private static class Cache_ControllerInterface { internal static nint Value; }
         public IOUSBHost.IOUSBHostControllerInterface ControllerInterface() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerInterface.Value, Native.Library, "controllerInterface"u8));
+            new IOUSBHost.IOUSBHostControllerInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ControllerInterface.Value, Native.Library, "controllerInterface"u8)));
     }
     public readonly partial struct IOUSBHostControllerInterface(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -345,52 +345,52 @@ public static unsafe partial class IOUSBHost
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler { internal static nint Value; }
         public IOUSBHostControllerInterface InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler(Foundation.NSData arg_capabilities, ObjCRuntime.NSObject arg_queue, nuint arg_interruptRateHz, Foundation.NSError* arg_error, nint arg_commandHandler, nint arg_doorbellHandler, void* arg_interestHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, ObjCRuntime.NSObject, nuint, Foundation.NSError*, nint, nint, void*, IOUSBHostControllerInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler.Value, Native.Library, "initWithCapabilities:queue:interruptRateHz:error:commandHandler:doorbellHandler:interestHandler:"u8), arg_capabilities, arg_queue, arg_interruptRateHz, arg_error, arg_commandHandler, arg_doorbellHandler, arg_interestHandler);
+            new IOUSBHostControllerInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_ptr_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler.Value, Native.Library, "initWithCapabilities:queue:interruptRateHz:error:commandHandler:doorbellHandler:interestHandler:"u8), arg_capabilities.Handle, arg_queue.Handle, arg_interruptRateHz, arg_error, arg_commandHandler, arg_doorbellHandler, arg_interestHandler));
         private static class Cache_Destroy { internal static nint Value; }
         public void Destroy() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Destroy.Value, Native.Library, "destroy"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Destroy.Value, Native.Library, "destroy"u8));
         private static class Cache_EnqueueInterruptError { internal static nint Value; }
         public bool EnqueueInterruptError(IOUSBHost.IOUSBHostCIMessage* arg_interrupt, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueInterruptError.Value, Native.Library, "enqueueInterrupt:error:"u8), arg_interrupt, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueInterruptError.Value, Native.Library, "enqueueInterrupt:error:"u8), arg_interrupt, arg_error);
         private static class Cache_EnqueueInterruptExpediteError { internal static nint Value; }
         public bool EnqueueInterruptExpediteError(IOUSBHost.IOUSBHostCIMessage* arg_interrupt, bool arg_expedite, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueInterruptExpediteError.Value, Native.Library, "enqueueInterrupt:expedite:error:"u8), arg_interrupt, arg_expedite, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueInterruptExpediteError.Value, Native.Library, "enqueueInterrupt:expedite:error:"u8), arg_interrupt, arg_expedite, arg_error);
         private static class Cache_EnqueueInterruptsCountError { internal static nint Value; }
         public bool EnqueueInterruptsCountError(IOUSBHost.IOUSBHostCIMessage* arg_interrupts, nuint arg_count, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, nuint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueInterruptsCountError.Value, Native.Library, "enqueueInterrupts:count:error:"u8), arg_interrupts, arg_count, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nuint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueInterruptsCountError.Value, Native.Library, "enqueueInterrupts:count:error:"u8), arg_interrupts, arg_count, arg_error);
         private static class Cache_EnqueueInterruptsCountExpediteError { internal static nint Value; }
         public bool EnqueueInterruptsCountExpediteError(IOUSBHost.IOUSBHostCIMessage* arg_interrupts, nuint arg_count, bool arg_expedite, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, nuint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueInterruptsCountExpediteError.Value, Native.Library, "enqueueInterrupts:count:expedite:error:"u8), arg_interrupts, arg_count, arg_expedite, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_nuint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueInterruptsCountExpediteError.Value, Native.Library, "enqueueInterrupts:count:expedite:error:"u8), arg_interrupts, arg_count, arg_expedite, arg_error);
         private static class Cache_DescriptionForMessage { internal static nint Value; }
         public Foundation.NSString DescriptionForMessage(IOUSBHost.IOUSBHostCIMessage* arg_message) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DescriptionForMessage.Value, Native.Library, "descriptionForMessage:"u8), arg_message);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_DescriptionForMessage.Value, Native.Library, "descriptionForMessage:"u8), arg_message));
         private static class Cache_GetPortStateMachineForCommandError { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIPortStateMachine GetPortStateMachineForCommandError(IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, IOUSBHost.IOUSBHostCIPortStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPortStateMachineForCommandError.Value, Native.Library, "getPortStateMachineForCommand:error:"u8), arg_command, arg_error);
+            new IOUSBHost.IOUSBHostCIPortStateMachine(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_GetPortStateMachineForCommandError.Value, Native.Library, "getPortStateMachineForCommand:error:"u8), arg_command, arg_error));
         private static class Cache_GetPortStateMachineForPortError { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIPortStateMachine GetPortStateMachineForPortError(nuint arg_port, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, IOUSBHost.IOUSBHostCIPortStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetPortStateMachineForPortError.Value, Native.Library, "getPortStateMachineForPort:error:"u8), arg_port, arg_error);
+            new IOUSBHost.IOUSBHostCIPortStateMachine(PommeFrameworksDispatch.msg_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_GetPortStateMachineForPortError.Value, Native.Library, "getPortStateMachineForPort:error:"u8), arg_port, arg_error));
         private static class Cache_CapabilitiesForPort { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIMessage* CapabilitiesForPort(nuint arg_port) =>
-            ((delegate* unmanaged<nint, nint, nuint, IOUSBHost.IOUSBHostCIMessage*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CapabilitiesForPort.Value, Native.Library, "capabilitiesForPort:"u8), arg_port);
+            (IOUSBHost.IOUSBHostCIMessage*)PommeFrameworksDispatch.msg_nint_nint_nuint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CapabilitiesForPort.Value, Native.Library, "capabilitiesForPort:"u8), arg_port);
         private static class Cache_Queue { internal static nint Value; }
         public ObjCRuntime.NSObject Queue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8)));
         private static class Cache_InterruptRateHz { internal static nint Value; }
         public nuint InterruptRateHz() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InterruptRateHz.Value, Native.Library, "interruptRateHz"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InterruptRateHz.Value, Native.Library, "interruptRateHz"u8));
         private static class Cache_SetInterruptRateHz { internal static nint Value; }
         public void SetInterruptRateHz(nuint arg_interruptRateHz) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInterruptRateHz.Value, Native.Library, "setInterruptRateHz:"u8), arg_interruptRateHz);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInterruptRateHz.Value, Native.Library, "setInterruptRateHz:"u8), arg_interruptRateHz);
         private static class Cache_ControllerStateMachine { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIControllerStateMachine ControllerStateMachine() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIControllerStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerStateMachine.Value, Native.Library, "controllerStateMachine"u8));
+            new IOUSBHost.IOUSBHostCIControllerStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ControllerStateMachine.Value, Native.Library, "controllerStateMachine"u8)));
         private static class Cache_Capabilities { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIMessage* Capabilities() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Capabilities.Value, Native.Library, "capabilities"u8));
+            (IOUSBHost.IOUSBHostCIMessage*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Capabilities.Value, Native.Library, "capabilities"u8));
         private static class Cache_Uuid { internal static nint Value; }
         public Foundation.NSUUID Uuid() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Uuid.Value, Native.Library, "uuid"u8));
+            new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Uuid.Value, Native.Library, "uuid"u8)));
     }
     public readonly partial struct IOUSBHostCIPortStateMachine(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -401,52 +401,52 @@ public static unsafe partial class IOUSBHost
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfacePortNumberError { internal static nint Value; }
         public IOUSBHostCIPortStateMachine InitWithInterfacePortNumberError(IOUSBHost.IOUSBHostControllerInterface arg_interface, nuint arg_portNumber, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface, nuint, Foundation.NSError*, IOUSBHostCIPortStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfacePortNumberError.Value, Native.Library, "initWithInterface:portNumber:error:"u8), arg_interface, arg_portNumber, arg_error);
+            new IOUSBHostCIPortStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfacePortNumberError.Value, Native.Library, "initWithInterface:portNumber:error:"u8), arg_interface.Handle, arg_portNumber, arg_error));
         private static class Cache_InspectCommandError { internal static nint Value; }
         public bool InspectCommandError(IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InspectCommandError.Value, Native.Library, "inspectCommand:error:"u8), arg_command, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_InspectCommandError.Value, Native.Library, "inspectCommand:error:"u8), arg_command, arg_error);
         private static class Cache_RespondToCommandStatusError { internal static nint Value; }
         public bool RespondToCommandStatusError(IOUSBHost.IOUSBHostCIMessage* arg_command, IOUSBHost.IOUSBHostCIMessageStatus arg_status, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, IOUSBHost.IOUSBHostCIMessageStatus, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusError.Value, Native.Library, "respondToCommand:status:error:"u8), arg_command, arg_status, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusError.Value, Native.Library, "respondToCommand:status:error:"u8), arg_command, (uint)arg_status, arg_error);
         private static class Cache_UpdateLinkStateSpeedInhibitLinkStateChangeError { internal static nint Value; }
         public bool UpdateLinkStateSpeedInhibitLinkStateChangeError(IOUSBHost.IOUSBHostCILinkState arg_linkState, IOUSBHost.IOUSBHostCIDeviceSpeed arg_speed, bool arg_inhibitLinkStateChange, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCILinkState, IOUSBHost.IOUSBHostCIDeviceSpeed, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateLinkStateSpeedInhibitLinkStateChangeError.Value, Native.Library, "updateLinkState:speed:inhibitLinkStateChange:error:"u8), arg_linkState, arg_speed, arg_inhibitLinkStateChange, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_uint_uint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_UpdateLinkStateSpeedInhibitLinkStateChangeError.Value, Native.Library, "updateLinkState:speed:inhibitLinkStateChange:error:"u8), (uint)arg_linkState, (uint)arg_speed, arg_inhibitLinkStateChange, arg_error);
         private static class Cache_PortNumber { internal static nint Value; }
         public nuint PortNumber() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PortNumber.Value, Native.Library, "portNumber"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_PortNumber.Value, Native.Library, "portNumber"u8));
         private static class Cache_PortState { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIPortState PortState() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIPortState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PortState.Value, Native.Library, "portState"u8));
+            (IOUSBHost.IOUSBHostCIPortState)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PortState.Value, Native.Library, "portState"u8));
         private static class Cache_PortStatus { internal static nint Value; }
         public uint PortStatus() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PortStatus.Value, Native.Library, "portStatus"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PortStatus.Value, Native.Library, "portStatus"u8));
         private static class Cache_ControllerInterface { internal static nint Value; }
         public IOUSBHost.IOUSBHostControllerInterface ControllerInterface() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerInterface.Value, Native.Library, "controllerInterface"u8));
+            new IOUSBHost.IOUSBHostControllerInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ControllerInterface.Value, Native.Library, "controllerInterface"u8)));
         private static class Cache_Powered { internal static nint Value; }
         public bool Powered() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Powered.Value, Native.Library, "powered"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Powered.Value, Native.Library, "powered"u8));
         private static class Cache_SetPowered { internal static nint Value; }
         public void SetPowered(bool arg_powered) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPowered.Value, Native.Library, "setPowered:"u8), arg_powered);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPowered.Value, Native.Library, "setPowered:"u8), arg_powered);
         private static class Cache_Connected { internal static nint Value; }
         public bool Connected() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Connected.Value, Native.Library, "connected"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Connected.Value, Native.Library, "connected"u8));
         private static class Cache_SetConnected { internal static nint Value; }
         public void SetConnected(bool arg_connected) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConnected.Value, Native.Library, "setConnected:"u8), arg_connected);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetConnected.Value, Native.Library, "setConnected:"u8), arg_connected);
         private static class Cache_Overcurrent { internal static nint Value; }
         public bool Overcurrent() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Overcurrent.Value, Native.Library, "overcurrent"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Overcurrent.Value, Native.Library, "overcurrent"u8));
         private static class Cache_SetOvercurrent { internal static nint Value; }
         public void SetOvercurrent(bool arg_overcurrent) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOvercurrent.Value, Native.Library, "setOvercurrent:"u8), arg_overcurrent);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetOvercurrent.Value, Native.Library, "setOvercurrent:"u8), arg_overcurrent);
         private static class Cache_LinkState { internal static nint Value; }
         public IOUSBHost.IOUSBHostCILinkState LinkState() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCILinkState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LinkState.Value, Native.Library, "linkState"u8));
+            (IOUSBHost.IOUSBHostCILinkState)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_LinkState.Value, Native.Library, "linkState"u8));
         private static class Cache_Speed { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIDeviceSpeed Speed() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIDeviceSpeed>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
+            (IOUSBHost.IOUSBHostCIDeviceSpeed)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
     }
     public readonly partial struct IOUSBHostCIDeviceStateMachine(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -457,28 +457,28 @@ public static unsafe partial class IOUSBHost
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceCommandError { internal static nint Value; }
         public IOUSBHostCIDeviceStateMachine InitWithInterfaceCommandError(IOUSBHost.IOUSBHostControllerInterface arg_interface, IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, IOUSBHostCIDeviceStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceCommandError.Value, Native.Library, "initWithInterface:command:error:"u8), arg_interface, arg_command, arg_error);
+            new IOUSBHostCIDeviceStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceCommandError.Value, Native.Library, "initWithInterface:command:error:"u8), arg_interface.Handle, arg_command, arg_error));
         private static class Cache_InspectCommandError { internal static nint Value; }
         public bool InspectCommandError(IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InspectCommandError.Value, Native.Library, "inspectCommand:error:"u8), arg_command, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_InspectCommandError.Value, Native.Library, "inspectCommand:error:"u8), arg_command, arg_error);
         private static class Cache_RespondToCommandStatusError { internal static nint Value; }
         public bool RespondToCommandStatusError(IOUSBHost.IOUSBHostCIMessage* arg_command, IOUSBHost.IOUSBHostCIMessageStatus arg_status, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, IOUSBHost.IOUSBHostCIMessageStatus, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusError.Value, Native.Library, "respondToCommand:status:error:"u8), arg_command, arg_status, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusError.Value, Native.Library, "respondToCommand:status:error:"u8), arg_command, (uint)arg_status, arg_error);
         private static class Cache_RespondToCommandStatusDeviceAddressError { internal static nint Value; }
         public bool RespondToCommandStatusDeviceAddressError(IOUSBHost.IOUSBHostCIMessage* arg_command, IOUSBHost.IOUSBHostCIMessageStatus arg_status, nuint arg_deviceAddress, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, IOUSBHost.IOUSBHostCIMessageStatus, nuint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusDeviceAddressError.Value, Native.Library, "respondToCommand:status:deviceAddress:error:"u8), arg_command, arg_status, arg_deviceAddress, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nuint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusDeviceAddressError.Value, Native.Library, "respondToCommand:status:deviceAddress:error:"u8), arg_command, (uint)arg_status, arg_deviceAddress, arg_error);
         private static class Cache_DeviceState { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIDeviceState DeviceState() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIDeviceState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceState.Value, Native.Library, "deviceState"u8));
+            (IOUSBHost.IOUSBHostCIDeviceState)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_DeviceState.Value, Native.Library, "deviceState"u8));
         private static class Cache_CompleteRoute { internal static nint Value; }
         public nuint CompleteRoute() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteRoute.Value, Native.Library, "completeRoute"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_CompleteRoute.Value, Native.Library, "completeRoute"u8));
         private static class Cache_DeviceAddress { internal static nint Value; }
         public nuint DeviceAddress() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceAddress.Value, Native.Library, "deviceAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_DeviceAddress.Value, Native.Library, "deviceAddress"u8));
         private static class Cache_ControllerInterface { internal static nint Value; }
         public IOUSBHost.IOUSBHostControllerInterface ControllerInterface() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerInterface.Value, Native.Library, "controllerInterface"u8));
+            new IOUSBHost.IOUSBHostControllerInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ControllerInterface.Value, Native.Library, "controllerInterface"u8)));
     }
     public readonly partial struct IOUSBHostCIEndpointStateMachine(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -489,34 +489,34 @@ public static unsafe partial class IOUSBHost
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceCommandError { internal static nint Value; }
         public IOUSBHostCIEndpointStateMachine InitWithInterfaceCommandError(IOUSBHost.IOUSBHostControllerInterface arg_interface, IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, IOUSBHostCIEndpointStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceCommandError.Value, Native.Library, "initWithInterface:command:error:"u8), arg_interface, arg_command, arg_error);
+            new IOUSBHostCIEndpointStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceCommandError.Value, Native.Library, "initWithInterface:command:error:"u8), arg_interface.Handle, arg_command, arg_error));
         private static class Cache_InspectCommandError { internal static nint Value; }
         public bool InspectCommandError(IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InspectCommandError.Value, Native.Library, "inspectCommand:error:"u8), arg_command, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_InspectCommandError.Value, Native.Library, "inspectCommand:error:"u8), arg_command, arg_error);
         private static class Cache_RespondToCommandStatusError { internal static nint Value; }
         public bool RespondToCommandStatusError(IOUSBHost.IOUSBHostCIMessage* arg_command, IOUSBHost.IOUSBHostCIMessageStatus arg_status, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, IOUSBHost.IOUSBHostCIMessageStatus, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusError.Value, Native.Library, "respondToCommand:status:error:"u8), arg_command, arg_status, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RespondToCommandStatusError.Value, Native.Library, "respondToCommand:status:error:"u8), arg_command, (uint)arg_status, arg_error);
         private static class Cache_ProcessDoorbellError { internal static nint Value; }
         public bool ProcessDoorbellError(uint arg_doorbell, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, uint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessDoorbellError.Value, Native.Library, "processDoorbell:error:"u8), arg_doorbell, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ProcessDoorbellError.Value, Native.Library, "processDoorbell:error:"u8), arg_doorbell, arg_error);
         private static class Cache_EnqueueTransferCompletionForMessageStatusTransferLengthError { internal static nint Value; }
         public bool EnqueueTransferCompletionForMessageStatusTransferLengthError(IOUSBHost.IOUSBHostCIMessage* arg_message, IOUSBHost.IOUSBHostCIMessageStatus arg_status, nuint arg_transferLength, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*, IOUSBHost.IOUSBHostCIMessageStatus, nuint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueTransferCompletionForMessageStatusTransferLengthError.Value, Native.Library, "enqueueTransferCompletionForMessage:status:transferLength:error:"u8), arg_message, arg_status, arg_transferLength, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nuint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnqueueTransferCompletionForMessageStatusTransferLengthError.Value, Native.Library, "enqueueTransferCompletionForMessage:status:transferLength:error:"u8), arg_message, (uint)arg_status, arg_transferLength, arg_error);
         private static class Cache_EndpointState { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIEndpointState EndpointState() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIEndpointState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndpointState.Value, Native.Library, "endpointState"u8));
+            (IOUSBHost.IOUSBHostCIEndpointState)PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_EndpointState.Value, Native.Library, "endpointState"u8));
         private static class Cache_DeviceAddress { internal static nint Value; }
         public nuint DeviceAddress() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceAddress.Value, Native.Library, "deviceAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_DeviceAddress.Value, Native.Library, "deviceAddress"u8));
         private static class Cache_EndpointAddress { internal static nint Value; }
         public nuint EndpointAddress() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndpointAddress.Value, Native.Library, "endpointAddress"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_EndpointAddress.Value, Native.Library, "endpointAddress"u8));
         private static class Cache_CurrentTransferMessage { internal static nint Value; }
         public IOUSBHost.IOUSBHostCIMessage* CurrentTransferMessage() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostCIMessage*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentTransferMessage.Value, Native.Library, "currentTransferMessage"u8));
+            (IOUSBHost.IOUSBHostCIMessage*)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CurrentTransferMessage.Value, Native.Library, "currentTransferMessage"u8));
         private static class Cache_ControllerInterface { internal static nint Value; }
         public IOUSBHost.IOUSBHostControllerInterface ControllerInterface() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerInterface.Value, Native.Library, "controllerInterface"u8));
+            new IOUSBHost.IOUSBHostControllerInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ControllerInterface.Value, Native.Library, "controllerInterface"u8)));
     }
     public enum IOUSBHostIsochronousTransferOptions : uint
     {
@@ -782,133 +782,133 @@ public static unsafe partial class IOUSBHost
     public const ulong IOUSBHostCITransferCompletionMessageData1TransferStructurePhase = unchecked((ulong)0);
     private static class Cache_IOUSBGetNextDescriptor { internal static nint Value; }
     public static IOKit.IOUSBDescriptorHeader* IOUSBGetNextDescriptor(IOKit.IOUSBConfigurationDescriptor* arg_configurationDescriptor, IOKit.IOUSBDescriptorHeader* arg_currentDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBConfigurationDescriptor*, IOKit.IOUSBDescriptorHeader*, IOKit.IOUSBDescriptorHeader*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextDescriptor.Value, Native.Library, "IOUSBGetNextDescriptor"))(arg_configurationDescriptor, arg_currentDescriptor);
+        (IOKit.IOUSBDescriptorHeader*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextDescriptor.Value, Native.Library, "IOUSBGetNextDescriptor"), arg_configurationDescriptor, arg_currentDescriptor, "IOUSBGetNextDescriptor");
     private static class Cache_IOUSBGetNextDescriptorWithType { internal static nint Value; }
     public static IOKit.IOUSBDescriptorHeader* IOUSBGetNextDescriptorWithType(IOKit.IOUSBConfigurationDescriptor* arg_configurationDescriptor, IOKit.IOUSBDescriptorHeader* arg_currentDescriptor, byte arg_type) =>
-        ((delegate* unmanaged<IOKit.IOUSBConfigurationDescriptor*, IOKit.IOUSBDescriptorHeader*, byte, IOKit.IOUSBDescriptorHeader*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextDescriptorWithType.Value, Native.Library, "IOUSBGetNextDescriptorWithType"))(arg_configurationDescriptor, arg_currentDescriptor, arg_type);
+        (IOKit.IOUSBDescriptorHeader*)PommeFrameworksDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextDescriptorWithType.Value, Native.Library, "IOUSBGetNextDescriptorWithType"), arg_configurationDescriptor, arg_currentDescriptor, arg_type, "IOUSBGetNextDescriptorWithType");
     private static class Cache_IOUSBGetNextAssociatedDescriptor { internal static nint Value; }
     public static IOKit.IOUSBDescriptorHeader* IOUSBGetNextAssociatedDescriptor(IOKit.IOUSBConfigurationDescriptor* arg_configurationDescriptor, IOKit.IOUSBDescriptorHeader* arg_parentDescriptor, IOKit.IOUSBDescriptorHeader* arg_currentDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBConfigurationDescriptor*, IOKit.IOUSBDescriptorHeader*, IOKit.IOUSBDescriptorHeader*, IOKit.IOUSBDescriptorHeader*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextAssociatedDescriptor.Value, Native.Library, "IOUSBGetNextAssociatedDescriptor"))(arg_configurationDescriptor, arg_parentDescriptor, arg_currentDescriptor);
+        (IOKit.IOUSBDescriptorHeader*)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextAssociatedDescriptor.Value, Native.Library, "IOUSBGetNextAssociatedDescriptor"), arg_configurationDescriptor, arg_parentDescriptor, arg_currentDescriptor, "IOUSBGetNextAssociatedDescriptor");
     private static class Cache_IOUSBGetNextAssociatedDescriptorWithType { internal static nint Value; }
     public static IOKit.IOUSBDescriptorHeader* IOUSBGetNextAssociatedDescriptorWithType(IOKit.IOUSBConfigurationDescriptor* arg_configurationDescriptor, IOKit.IOUSBDescriptorHeader* arg_parentDescriptor, IOKit.IOUSBDescriptorHeader* arg_currentDescriptor, byte arg_type) =>
-        ((delegate* unmanaged<IOKit.IOUSBConfigurationDescriptor*, IOKit.IOUSBDescriptorHeader*, IOKit.IOUSBDescriptorHeader*, byte, IOKit.IOUSBDescriptorHeader*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextAssociatedDescriptorWithType.Value, Native.Library, "IOUSBGetNextAssociatedDescriptorWithType"))(arg_configurationDescriptor, arg_parentDescriptor, arg_currentDescriptor, arg_type);
+        (IOKit.IOUSBDescriptorHeader*)PommeFrameworksDispatch.call_ptr_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextAssociatedDescriptorWithType.Value, Native.Library, "IOUSBGetNextAssociatedDescriptorWithType"), arg_configurationDescriptor, arg_parentDescriptor, arg_currentDescriptor, arg_type, "IOUSBGetNextAssociatedDescriptorWithType");
     private static class Cache_IOUSBGetNextInterfaceAssociationDescriptor { internal static nint Value; }
     public static IOKit.IOUSBInterfaceAssociationDescriptor* IOUSBGetNextInterfaceAssociationDescriptor(IOKit.IOUSBConfigurationDescriptor* arg_configurationDescriptor, IOKit.IOUSBDescriptorHeader* arg_currentDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBConfigurationDescriptor*, IOKit.IOUSBDescriptorHeader*, IOKit.IOUSBInterfaceAssociationDescriptor*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextInterfaceAssociationDescriptor.Value, Native.Library, "IOUSBGetNextInterfaceAssociationDescriptor"))(arg_configurationDescriptor, arg_currentDescriptor);
+        (IOKit.IOUSBInterfaceAssociationDescriptor*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextInterfaceAssociationDescriptor.Value, Native.Library, "IOUSBGetNextInterfaceAssociationDescriptor"), arg_configurationDescriptor, arg_currentDescriptor, "IOUSBGetNextInterfaceAssociationDescriptor");
     private static class Cache_IOUSBGetNextInterfaceDescriptor { internal static nint Value; }
     public static IOKit.IOUSBInterfaceDescriptor* IOUSBGetNextInterfaceDescriptor(IOKit.IOUSBConfigurationDescriptor* arg_configurationDescriptor, IOKit.IOUSBDescriptorHeader* arg_currentDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBConfigurationDescriptor*, IOKit.IOUSBDescriptorHeader*, IOKit.IOUSBInterfaceDescriptor*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextInterfaceDescriptor.Value, Native.Library, "IOUSBGetNextInterfaceDescriptor"))(arg_configurationDescriptor, arg_currentDescriptor);
+        (IOKit.IOUSBInterfaceDescriptor*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextInterfaceDescriptor.Value, Native.Library, "IOUSBGetNextInterfaceDescriptor"), arg_configurationDescriptor, arg_currentDescriptor, "IOUSBGetNextInterfaceDescriptor");
     private static class Cache_IOUSBGetNextEndpointDescriptor { internal static nint Value; }
     public static IOKit.IOUSBEndpointDescriptor* IOUSBGetNextEndpointDescriptor(IOKit.IOUSBConfigurationDescriptor* arg_configurationDescriptor, IOKit.IOUSBInterfaceDescriptor* arg_interfaceDescriptor, IOKit.IOUSBDescriptorHeader* arg_currentDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBConfigurationDescriptor*, IOKit.IOUSBInterfaceDescriptor*, IOKit.IOUSBDescriptorHeader*, IOKit.IOUSBEndpointDescriptor*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextEndpointDescriptor.Value, Native.Library, "IOUSBGetNextEndpointDescriptor"))(arg_configurationDescriptor, arg_interfaceDescriptor, arg_currentDescriptor);
+        (IOKit.IOUSBEndpointDescriptor*)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextEndpointDescriptor.Value, Native.Library, "IOUSBGetNextEndpointDescriptor"), arg_configurationDescriptor, arg_interfaceDescriptor, arg_currentDescriptor, "IOUSBGetNextEndpointDescriptor");
     private static class Cache_IOUSBGetNextCapabilityDescriptor { internal static nint Value; }
     public static IOKit.IOUSBDeviceCapabilityDescriptorHeader* IOUSBGetNextCapabilityDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor, IOKit.IOUSBDeviceCapabilityDescriptorHeader* arg_currentDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, IOKit.IOUSBDeviceCapabilityDescriptorHeader*, IOKit.IOUSBDeviceCapabilityDescriptorHeader*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextCapabilityDescriptor.Value, Native.Library, "IOUSBGetNextCapabilityDescriptor"))(arg_bosDescriptor, arg_currentDescriptor);
+        (IOKit.IOUSBDeviceCapabilityDescriptorHeader*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextCapabilityDescriptor.Value, Native.Library, "IOUSBGetNextCapabilityDescriptor"), arg_bosDescriptor, arg_currentDescriptor, "IOUSBGetNextCapabilityDescriptor");
     private static class Cache_IOUSBGetNextCapabilityDescriptorWithType { internal static nint Value; }
     public static IOKit.IOUSBDeviceCapabilityDescriptorHeader* IOUSBGetNextCapabilityDescriptorWithType(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor, IOKit.IOUSBDeviceCapabilityDescriptorHeader* arg_currentDescriptor, byte arg_type) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, IOKit.IOUSBDeviceCapabilityDescriptorHeader*, byte, IOKit.IOUSBDeviceCapabilityDescriptorHeader*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextCapabilityDescriptorWithType.Value, Native.Library, "IOUSBGetNextCapabilityDescriptorWithType"))(arg_bosDescriptor, arg_currentDescriptor, arg_type);
+        (IOKit.IOUSBDeviceCapabilityDescriptorHeader*)PommeFrameworksDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetNextCapabilityDescriptorWithType.Value, Native.Library, "IOUSBGetNextCapabilityDescriptorWithType"), arg_bosDescriptor, arg_currentDescriptor, arg_type, "IOUSBGetNextCapabilityDescriptorWithType");
     private static class Cache_IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor { internal static nint Value; }
     public static IOKit.IOUSBDeviceCapabilityUSB2Extension* IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, IOKit.IOUSBDeviceCapabilityUSB2Extension*>) ObjCRuntime.Export(ref Cache_IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor.Value, Native.Library, "IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor"))(arg_bosDescriptor);
+        (IOKit.IOUSBDeviceCapabilityUSB2Extension*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor.Value, Native.Library, "IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor"), arg_bosDescriptor, "IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor");
     private static class Cache_IOUSBGetSuperSpeedDeviceCapabilityDescriptor { internal static nint Value; }
     public static IOKit.IOUSBDeviceCapabilitySuperSpeedUSB* IOUSBGetSuperSpeedDeviceCapabilityDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, IOKit.IOUSBDeviceCapabilitySuperSpeedUSB*>) ObjCRuntime.Export(ref Cache_IOUSBGetSuperSpeedDeviceCapabilityDescriptor.Value, Native.Library, "IOUSBGetSuperSpeedDeviceCapabilityDescriptor"))(arg_bosDescriptor);
+        (IOKit.IOUSBDeviceCapabilitySuperSpeedUSB*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetSuperSpeedDeviceCapabilityDescriptor.Value, Native.Library, "IOUSBGetSuperSpeedDeviceCapabilityDescriptor"), arg_bosDescriptor, "IOUSBGetSuperSpeedDeviceCapabilityDescriptor");
     private static class Cache_IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor { internal static nint Value; }
     public static void* IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, void*>) ObjCRuntime.Export(ref Cache_IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor.Value, Native.Library, "IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor"))(arg_bosDescriptor);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor.Value, Native.Library, "IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor"), arg_bosDescriptor, "IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor");
     private static class Cache_IOUSBGetContainerIDDescriptor { internal static nint Value; }
     public static IOKit.IOUSBDeviceCapabilityContainerID* IOUSBGetContainerIDDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, IOKit.IOUSBDeviceCapabilityContainerID*>) ObjCRuntime.Export(ref Cache_IOUSBGetContainerIDDescriptor.Value, Native.Library, "IOUSBGetContainerIDDescriptor"))(arg_bosDescriptor);
+        (IOKit.IOUSBDeviceCapabilityContainerID*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetContainerIDDescriptor.Value, Native.Library, "IOUSBGetContainerIDDescriptor"), arg_bosDescriptor, "IOUSBGetContainerIDDescriptor");
     private static class Cache_IOUSBGetPlatformCapabilityDescriptor { internal static nint Value; }
     public static IOKit.IOUSBPlatformCapabilityDescriptor* IOUSBGetPlatformCapabilityDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, IOKit.IOUSBPlatformCapabilityDescriptor*>) ObjCRuntime.Export(ref Cache_IOUSBGetPlatformCapabilityDescriptor.Value, Native.Library, "IOUSBGetPlatformCapabilityDescriptor"))(arg_bosDescriptor);
+        (IOKit.IOUSBPlatformCapabilityDescriptor*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetPlatformCapabilityDescriptor.Value, Native.Library, "IOUSBGetPlatformCapabilityDescriptor"), arg_bosDescriptor, "IOUSBGetPlatformCapabilityDescriptor");
     private static class Cache_IOUSBGetPlatformCapabilityDescriptorWithUUID { internal static nint Value; }
     public static IOKit.IOUSBPlatformCapabilityDescriptor* IOUSBGetPlatformCapabilityDescriptorWithUUID(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor, byte* arg_uuid) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, byte*, IOKit.IOUSBPlatformCapabilityDescriptor*>) ObjCRuntime.Export(ref Cache_IOUSBGetPlatformCapabilityDescriptorWithUUID.Value, Native.Library, "IOUSBGetPlatformCapabilityDescriptorWithUUID"))(arg_bosDescriptor, arg_uuid);
+        (IOKit.IOUSBPlatformCapabilityDescriptor*)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetPlatformCapabilityDescriptorWithUUID.Value, Native.Library, "IOUSBGetPlatformCapabilityDescriptorWithUUID"), arg_bosDescriptor, arg_uuid, "IOUSBGetPlatformCapabilityDescriptorWithUUID");
     private static class Cache_IOUSBGetBillboardDescriptor { internal static nint Value; }
     public static void* IOUSBGetBillboardDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, void*>) ObjCRuntime.Export(ref Cache_IOUSBGetBillboardDescriptor.Value, Native.Library, "IOUSBGetBillboardDescriptor"))(arg_bosDescriptor);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOUSBGetBillboardDescriptor.Value, Native.Library, "IOUSBGetBillboardDescriptor"), arg_bosDescriptor, "IOUSBGetBillboardDescriptor");
     private static class Cache_IOUSBGetEndpointDirection { internal static nint Value; }
     public static byte IOUSBGetEndpointDirection(IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBEndpointDescriptor*, byte>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointDirection.Value, Native.Library, "IOUSBGetEndpointDirection"))(arg_descriptor);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointDirection.Value, Native.Library, "IOUSBGetEndpointDirection"), arg_descriptor, "IOUSBGetEndpointDirection");
     private static class Cache_IOUSBGetEndpointAddress { internal static nint Value; }
     public static byte IOUSBGetEndpointAddress(IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBEndpointDescriptor*, byte>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointAddress.Value, Native.Library, "IOUSBGetEndpointAddress"))(arg_descriptor);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointAddress.Value, Native.Library, "IOUSBGetEndpointAddress"), arg_descriptor, "IOUSBGetEndpointAddress");
     private static class Cache_IOUSBGetEndpointNumber { internal static nint Value; }
     public static byte IOUSBGetEndpointNumber(IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBEndpointDescriptor*, byte>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointNumber.Value, Native.Library, "IOUSBGetEndpointNumber"))(arg_descriptor);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointNumber.Value, Native.Library, "IOUSBGetEndpointNumber"), arg_descriptor, "IOUSBGetEndpointNumber");
     private static class Cache_IOUSBGetEndpointType { internal static nint Value; }
     public static byte IOUSBGetEndpointType(IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBEndpointDescriptor*, byte>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointType.Value, Native.Library, "IOUSBGetEndpointType"))(arg_descriptor);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointType.Value, Native.Library, "IOUSBGetEndpointType"), arg_descriptor, "IOUSBGetEndpointType");
     private static class Cache_IOUSBGetEndpointUsageType { internal static nint Value; }
     public static byte IOUSBGetEndpointUsageType(IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBEndpointDescriptor*, byte>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointUsageType.Value, Native.Library, "IOUSBGetEndpointUsageType"))(arg_descriptor);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointUsageType.Value, Native.Library, "IOUSBGetEndpointUsageType"), arg_descriptor, "IOUSBGetEndpointUsageType");
     private static class Cache_IOUSBGetEndpointSynchronizationType { internal static nint Value; }
     public static byte IOUSBGetEndpointSynchronizationType(IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBEndpointDescriptor*, byte>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointSynchronizationType.Value, Native.Library, "IOUSBGetEndpointSynchronizationType"))(arg_descriptor);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointSynchronizationType.Value, Native.Library, "IOUSBGetEndpointSynchronizationType"), arg_descriptor, "IOUSBGetEndpointSynchronizationType");
     private static class Cache_IOUSBGetEndpointMaxPacketSize { internal static nint Value; }
     public static ushort IOUSBGetEndpointMaxPacketSize(uint arg_usbDeviceSpeed, IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBEndpointDescriptor*, ushort>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointMaxPacketSize.Value, Native.Library, "IOUSBGetEndpointMaxPacketSize"))(arg_usbDeviceSpeed, arg_descriptor);
+        PommeFrameworksDispatch.call_uint_ptr_ushort(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointMaxPacketSize.Value, Native.Library, "IOUSBGetEndpointMaxPacketSize"), arg_usbDeviceSpeed, arg_descriptor, "IOUSBGetEndpointMaxPacketSize");
     private static class Cache_IOUSBGetEndpointBurstSize { internal static nint Value; }
     public static uint IOUSBGetEndpointBurstSize(uint arg_usbDeviceSpeed, IOKit.IOUSBEndpointDescriptor* arg_descriptor, IOKit.IOUSBSuperSpeedEndpointCompanionDescriptor* arg_companionDescriptor, IOKit.IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor* arg_sspCompanionDescriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBEndpointDescriptor*, IOKit.IOUSBSuperSpeedEndpointCompanionDescriptor*, IOKit.IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor*, uint>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointBurstSize.Value, Native.Library, "IOUSBGetEndpointBurstSize"))(arg_usbDeviceSpeed, arg_descriptor, arg_companionDescriptor, arg_sspCompanionDescriptor);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointBurstSize.Value, Native.Library, "IOUSBGetEndpointBurstSize"), arg_usbDeviceSpeed, arg_descriptor, arg_companionDescriptor, arg_sspCompanionDescriptor, "IOUSBGetEndpointBurstSize");
     private static class Cache_IOUSBGetEndpointMult { internal static nint Value; }
     public static byte IOUSBGetEndpointMult(uint arg_usbDeviceSpeed, IOKit.IOUSBEndpointDescriptor* arg_descriptor, IOKit.IOUSBSuperSpeedEndpointCompanionDescriptor* arg_companionDescriptor, IOKit.IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor* arg_sspCompanionDescriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBEndpointDescriptor*, IOKit.IOUSBSuperSpeedEndpointCompanionDescriptor*, IOKit.IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor*, byte>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointMult.Value, Native.Library, "IOUSBGetEndpointMult"))(arg_usbDeviceSpeed, arg_descriptor, arg_companionDescriptor, arg_sspCompanionDescriptor);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointMult.Value, Native.Library, "IOUSBGetEndpointMult"), arg_usbDeviceSpeed, arg_descriptor, arg_companionDescriptor, arg_sspCompanionDescriptor, "IOUSBGetEndpointMult");
     private static class Cache_IOUSBGetEndpointIntervalEncodedMicroframes { internal static nint Value; }
     public static uint IOUSBGetEndpointIntervalEncodedMicroframes(uint arg_usbDeviceSpeed, IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBEndpointDescriptor*, uint>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointIntervalEncodedMicroframes.Value, Native.Library, "IOUSBGetEndpointIntervalEncodedMicroframes"))(arg_usbDeviceSpeed, arg_descriptor);
+        PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointIntervalEncodedMicroframes.Value, Native.Library, "IOUSBGetEndpointIntervalEncodedMicroframes"), arg_usbDeviceSpeed, arg_descriptor, "IOUSBGetEndpointIntervalEncodedMicroframes");
     private static class Cache_IOUSBGetEndpointIntervalMicroframes { internal static nint Value; }
     public static uint IOUSBGetEndpointIntervalMicroframes(uint arg_usbDeviceSpeed, IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBEndpointDescriptor*, uint>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointIntervalMicroframes.Value, Native.Library, "IOUSBGetEndpointIntervalMicroframes"))(arg_usbDeviceSpeed, arg_descriptor);
+        PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointIntervalMicroframes.Value, Native.Library, "IOUSBGetEndpointIntervalMicroframes"), arg_usbDeviceSpeed, arg_descriptor, "IOUSBGetEndpointIntervalMicroframes");
     private static class Cache_IOUSBGetEndpointIntervalFrames { internal static nint Value; }
     public static uint IOUSBGetEndpointIntervalFrames(uint arg_usbDeviceSpeed, IOKit.IOUSBEndpointDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBEndpointDescriptor*, uint>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointIntervalFrames.Value, Native.Library, "IOUSBGetEndpointIntervalFrames"))(arg_usbDeviceSpeed, arg_descriptor);
+        PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointIntervalFrames.Value, Native.Library, "IOUSBGetEndpointIntervalFrames"), arg_usbDeviceSpeed, arg_descriptor, "IOUSBGetEndpointIntervalFrames");
     private static class Cache_IOUSBGetEndpointMaxStreamsEncoded { internal static nint Value; }
     public static uint IOUSBGetEndpointMaxStreamsEncoded(uint arg_usbDeviceSpeed, IOKit.IOUSBEndpointDescriptor* arg_descriptor, IOKit.IOUSBSuperSpeedEndpointCompanionDescriptor* arg_companionDescriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBEndpointDescriptor*, IOKit.IOUSBSuperSpeedEndpointCompanionDescriptor*, uint>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointMaxStreamsEncoded.Value, Native.Library, "IOUSBGetEndpointMaxStreamsEncoded"))(arg_usbDeviceSpeed, arg_descriptor, arg_companionDescriptor);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointMaxStreamsEncoded.Value, Native.Library, "IOUSBGetEndpointMaxStreamsEncoded"), arg_usbDeviceSpeed, arg_descriptor, arg_companionDescriptor, "IOUSBGetEndpointMaxStreamsEncoded");
     private static class Cache_IOUSBGetEndpointMaxStreams { internal static nint Value; }
     public static uint IOUSBGetEndpointMaxStreams(uint arg_usbDeviceSpeed, IOKit.IOUSBEndpointDescriptor* arg_descriptor, IOKit.IOUSBSuperSpeedEndpointCompanionDescriptor* arg_companionDescriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBEndpointDescriptor*, IOKit.IOUSBSuperSpeedEndpointCompanionDescriptor*, uint>) ObjCRuntime.Export(ref Cache_IOUSBGetEndpointMaxStreams.Value, Native.Library, "IOUSBGetEndpointMaxStreams"))(arg_usbDeviceSpeed, arg_descriptor, arg_companionDescriptor);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_IOUSBGetEndpointMaxStreams.Value, Native.Library, "IOUSBGetEndpointMaxStreams"), arg_usbDeviceSpeed, arg_descriptor, arg_companionDescriptor, "IOUSBGetEndpointMaxStreams");
     private static class Cache_IOUSBGetConfigurationMaxPowerMilliAmps { internal static nint Value; }
     public static uint IOUSBGetConfigurationMaxPowerMilliAmps(uint arg_usbDeviceSpeed, IOKit.IOUSBConfigurationDescriptor* arg_descriptor) =>
-        ((delegate* unmanaged<uint, IOKit.IOUSBConfigurationDescriptor*, uint>) ObjCRuntime.Export(ref Cache_IOUSBGetConfigurationMaxPowerMilliAmps.Value, Native.Library, "IOUSBGetConfigurationMaxPowerMilliAmps"))(arg_usbDeviceSpeed, arg_descriptor);
+        PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IOUSBGetConfigurationMaxPowerMilliAmps.Value, Native.Library, "IOUSBGetConfigurationMaxPowerMilliAmps"), arg_usbDeviceSpeed, arg_descriptor, "IOUSBGetConfigurationMaxPowerMilliAmps");
     private static class Cache_IOUSBHostCIMessageStatusToIOReturn { internal static nint Value; }
     public static int IOUSBHostCIMessageStatusToIOReturn(IOUSBHost.IOUSBHostCIMessageStatus arg_status) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIMessageStatus, int>) ObjCRuntime.Export(ref Cache_IOUSBHostCIMessageStatusToIOReturn.Value, Native.Library, "IOUSBHostCIMessageStatusToIOReturn"))(arg_status);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IOUSBHostCIMessageStatusToIOReturn.Value, Native.Library, "IOUSBHostCIMessageStatusToIOReturn"), (uint)arg_status, "IOUSBHostCIMessageStatusToIOReturn");
     private static class Cache_IOUSBHostCIMessageStatusFromIOReturn { internal static nint Value; }
     public static IOUSBHost.IOUSBHostCIMessageStatus IOUSBHostCIMessageStatusFromIOReturn(int arg_status) =>
-        ((delegate* unmanaged<int, IOUSBHost.IOUSBHostCIMessageStatus>) ObjCRuntime.Export(ref Cache_IOUSBHostCIMessageStatusFromIOReturn.Value, Native.Library, "IOUSBHostCIMessageStatusFromIOReturn"))(arg_status);
+        (IOUSBHost.IOUSBHostCIMessageStatus)PommeFrameworksDispatch.call_int_uint(ObjCRuntime.Export(ref Cache_IOUSBHostCIMessageStatusFromIOReturn.Value, Native.Library, "IOUSBHostCIMessageStatusFromIOReturn"), arg_status, "IOUSBHostCIMessageStatusFromIOReturn");
     private static class Cache_IOUSBHostCILinkStateEnabled { internal static nint Value; }
     public static bool IOUSBHostCILinkStateEnabled(IOUSBHost.IOUSBHostCILinkState arg_linkState) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCILinkState, bool>) ObjCRuntime.Export(ref Cache_IOUSBHostCILinkStateEnabled.Value, Native.Library, "IOUSBHostCILinkStateEnabled"))(arg_linkState);
+        PommeFrameworksDispatch.call_uint_bool(ObjCRuntime.Export(ref Cache_IOUSBHostCILinkStateEnabled.Value, Native.Library, "IOUSBHostCILinkStateEnabled"), (uint)arg_linkState, "IOUSBHostCILinkStateEnabled");
     private static class Cache_IOUSBHostCIMessageTypeToString { internal static nint Value; }
     public static sbyte* IOUSBHostCIMessageTypeToString(IOUSBHost.IOUSBHostCIMessageType arg_type) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIMessageType, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCIMessageTypeToString.Value, Native.Library, "IOUSBHostCIMessageTypeToString"))(arg_type);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCIMessageTypeToString.Value, Native.Library, "IOUSBHostCIMessageTypeToString"), (uint)arg_type, "IOUSBHostCIMessageTypeToString");
     private static class Cache_IOUSBHostCIMessageStatusToString { internal static nint Value; }
     public static sbyte* IOUSBHostCIMessageStatusToString(IOUSBHost.IOUSBHostCIMessageStatus arg_status) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIMessageStatus, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCIMessageStatusToString.Value, Native.Library, "IOUSBHostCIMessageStatusToString"))(arg_status);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCIMessageStatusToString.Value, Native.Library, "IOUSBHostCIMessageStatusToString"), (uint)arg_status, "IOUSBHostCIMessageStatusToString");
     private static class Cache_IOUSBHostCILinkStateToString { internal static nint Value; }
     public static sbyte* IOUSBHostCILinkStateToString(IOUSBHost.IOUSBHostCILinkState arg_linkState) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCILinkState, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCILinkStateToString.Value, Native.Library, "IOUSBHostCILinkStateToString"))(arg_linkState);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCILinkStateToString.Value, Native.Library, "IOUSBHostCILinkStateToString"), (uint)arg_linkState, "IOUSBHostCILinkStateToString");
     private static class Cache_IOUSBHostCIDeviceSpeedToString { internal static nint Value; }
     public static sbyte* IOUSBHostCIDeviceSpeedToString(IOUSBHost.IOUSBHostCIDeviceSpeed arg_speed) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIDeviceSpeed, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCIDeviceSpeedToString.Value, Native.Library, "IOUSBHostCIDeviceSpeedToString"))(arg_speed);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCIDeviceSpeedToString.Value, Native.Library, "IOUSBHostCIDeviceSpeedToString"), (uint)arg_speed, "IOUSBHostCIDeviceSpeedToString");
     private static class Cache_IOUSBHostCIExceptionTypeToString { internal static nint Value; }
     public static sbyte* IOUSBHostCIExceptionTypeToString(IOUSBHost.IOUSBHostCIExceptionType arg_exceptionType) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIExceptionType, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCIExceptionTypeToString.Value, Native.Library, "IOUSBHostCIExceptionTypeToString"))(arg_exceptionType);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCIExceptionTypeToString.Value, Native.Library, "IOUSBHostCIExceptionTypeToString"), (uint)arg_exceptionType, "IOUSBHostCIExceptionTypeToString");
     private static class Cache_IOUSBHostCIControllerStateToString { internal static nint Value; }
     public static sbyte* IOUSBHostCIControllerStateToString(IOUSBHost.IOUSBHostCIControllerState arg_controllerState) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIControllerState, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCIControllerStateToString.Value, Native.Library, "IOUSBHostCIControllerStateToString"))(arg_controllerState);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCIControllerStateToString.Value, Native.Library, "IOUSBHostCIControllerStateToString"), (uint)arg_controllerState, "IOUSBHostCIControllerStateToString");
     private static class Cache_IOUSBHostCIPortStateToString { internal static nint Value; }
     public static sbyte* IOUSBHostCIPortStateToString(IOUSBHost.IOUSBHostCIPortState arg_portState) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIPortState, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCIPortStateToString.Value, Native.Library, "IOUSBHostCIPortStateToString"))(arg_portState);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCIPortStateToString.Value, Native.Library, "IOUSBHostCIPortStateToString"), (uint)arg_portState, "IOUSBHostCIPortStateToString");
     private static class Cache_IOUSBHostCIDeviceStateToString { internal static nint Value; }
     public static sbyte* IOUSBHostCIDeviceStateToString(IOUSBHost.IOUSBHostCIDeviceState arg_deviceState) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIDeviceState, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCIDeviceStateToString.Value, Native.Library, "IOUSBHostCIDeviceStateToString"))(arg_deviceState);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCIDeviceStateToString.Value, Native.Library, "IOUSBHostCIDeviceStateToString"), (uint)arg_deviceState, "IOUSBHostCIDeviceStateToString");
     private static class Cache_IOUSBHostCIEndpointStateToString { internal static nint Value; }
     public static sbyte* IOUSBHostCIEndpointStateToString(IOUSBHost.IOUSBHostCIEndpointState arg_endpointState) =>
-        ((delegate* unmanaged<IOUSBHost.IOUSBHostCIEndpointState, sbyte*>) ObjCRuntime.Export(ref Cache_IOUSBHostCIEndpointStateToString.Value, Native.Library, "IOUSBHostCIEndpointStateToString"))(arg_endpointState);
+        (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOUSBHostCIEndpointStateToString.Value, Native.Library, "IOUSBHostCIEndpointStateToString"), (uint)arg_endpointState, "IOUSBHostCIEndpointStateToString");
     private static class Cache_IOUSBHostVersionNumber { internal static nint Value; }
     public static double IOUSBHostVersionNumber => *(double*)ObjCRuntime.Export(ref Cache_IOUSBHostVersionNumber.Value, Native.Library, "IOUSBHostVersionNumber");
     private static class Cache_IOUSBHostErrorDomain { internal static nint Value; }

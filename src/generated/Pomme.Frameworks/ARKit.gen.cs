@@ -781,118 +781,118 @@ public static unsafe partial class ARKit
     }
     private static class Cache_ar_retain { internal static nint Value; }
     public static void* ar_retain(void* arg_object) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ar_retain.Value, Native.Library, "ar_retain"))(arg_object);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ar_retain.Value, Native.Library, "ar_retain"), arg_object, "ar_retain");
     private static class Cache_ar_release { internal static nint Value; }
     public static void ar_release(void* arg_object) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_ar_release.Value, Native.Library, "ar_release"))(arg_object);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_ar_release.Value, Native.Library, "ar_release"), arg_object, "ar_release");
     private static class Cache_ar_anchor_get_identifier { internal static nint Value; }
     public static void ar_anchor_get_identifier(ObjCRuntime.NSObject arg_anchor, byte* arg_out_identifier) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, byte*, void>) ObjCRuntime.Export(ref Cache_ar_anchor_get_identifier.Value, Native.Library, "ar_anchor_get_identifier"))(arg_anchor, arg_out_identifier);
+        PommeFrameworksDispatch.call_nint_ptr_void(ObjCRuntime.Export(ref Cache_ar_anchor_get_identifier.Value, Native.Library, "ar_anchor_get_identifier"), arg_anchor.Handle, arg_out_identifier, "ar_anchor_get_identifier");
     private static class Cache_ar_anchor_get_timestamp { internal static nint Value; }
     public static double ar_anchor_get_timestamp(ObjCRuntime.NSObject arg_anchor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, double>) ObjCRuntime.Export(ref Cache_ar_anchor_get_timestamp.Value, Native.Library, "ar_anchor_get_timestamp"))(arg_anchor);
+        PommeFrameworksDispatch.call_nint_double(ObjCRuntime.Export(ref Cache_ar_anchor_get_timestamp.Value, Native.Library, "ar_anchor_get_timestamp"), arg_anchor.Handle, "ar_anchor_get_timestamp");
     private static class Cache_ar_trackable_anchor_is_tracked { internal static nint Value; }
     public static bool ar_trackable_anchor_is_tracked(ObjCRuntime.NSObject arg_anchor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_ar_trackable_anchor_is_tracked.Value, Native.Library, "ar_trackable_anchor_is_tracked"))(arg_anchor);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_ar_trackable_anchor_is_tracked.Value, Native.Library, "ar_trackable_anchor_is_tracked"), arg_anchor.Handle, "ar_trackable_anchor_is_tracked");
     private static class Cache_ar_authorization_result_get_authorization_type { internal static nint Value; }
     public static ARKit.ar_authorization_type_t ar_authorization_result_get_authorization_type(ObjCRuntime.NSObject arg_authorization_result) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ARKit.ar_authorization_type_t>) ObjCRuntime.Export(ref Cache_ar_authorization_result_get_authorization_type.Value, Native.Library, "ar_authorization_result_get_authorization_type"))(arg_authorization_result);
+        (ARKit.ar_authorization_type_t)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_ar_authorization_result_get_authorization_type.Value, Native.Library, "ar_authorization_result_get_authorization_type"), arg_authorization_result.Handle, "ar_authorization_result_get_authorization_type");
     private static class Cache_ar_authorization_result_get_status { internal static nint Value; }
     public static ARKit.ar_authorization_status_t ar_authorization_result_get_status(ObjCRuntime.NSObject arg_authorization_result) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ARKit.ar_authorization_status_t>) ObjCRuntime.Export(ref Cache_ar_authorization_result_get_status.Value, Native.Library, "ar_authorization_result_get_status"))(arg_authorization_result);
+        (ARKit.ar_authorization_status_t)PommeFrameworksDispatch.call_nint_long(ObjCRuntime.Export(ref Cache_ar_authorization_result_get_status.Value, Native.Library, "ar_authorization_result_get_status"), arg_authorization_result.Handle, "ar_authorization_result_get_status");
     private static class Cache_ar_authorization_results_get_count { internal static nint Value; }
     public static nuint ar_authorization_results_get_count(ObjCRuntime.NSObject arg_authorization_results) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint>) ObjCRuntime.Export(ref Cache_ar_authorization_results_get_count.Value, Native.Library, "ar_authorization_results_get_count"))(arg_authorization_results);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_ar_authorization_results_get_count.Value, Native.Library, "ar_authorization_results_get_count"), arg_authorization_results.Handle, "ar_authorization_results_get_count");
     private static class Cache_ar_authorization_results_enumerate_results { internal static nint Value; }
     public static void ar_authorization_results_enumerate_results(ObjCRuntime.NSObject arg_authorization_results, nint arg_authorization_results_enumerator) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_ar_authorization_results_enumerate_results.Value, Native.Library, "ar_authorization_results_enumerate_results"))(arg_authorization_results, arg_authorization_results_enumerator);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_ar_authorization_results_enumerate_results.Value, Native.Library, "ar_authorization_results_enumerate_results"), arg_authorization_results.Handle, arg_authorization_results_enumerator, "ar_authorization_results_enumerate_results");
     private static class Cache_ar_authorization_results_enumerate_results_f { internal static nint Value; }
     public static void ar_authorization_results_enumerate_results_f(ObjCRuntime.NSObject arg_authorization_results, void* arg_context, void* arg_authorization_results_enumerator_function) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*, void*, void>) ObjCRuntime.Export(ref Cache_ar_authorization_results_enumerate_results_f.Value, Native.Library, "ar_authorization_results_enumerate_results_f"))(arg_authorization_results, arg_context, arg_authorization_results_enumerator_function);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ar_authorization_results_enumerate_results_f.Value, Native.Library, "ar_authorization_results_enumerate_results_f"), arg_authorization_results.Handle, arg_context, arg_authorization_results_enumerator_function, "ar_authorization_results_enumerate_results_f");
     private static class Cache_ar_data_provider_get_state { internal static nint Value; }
     public static ARKit.ar_data_provider_state_t ar_data_provider_get_state(ObjCRuntime.NSObject arg_data_provider) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ARKit.ar_data_provider_state_t>) ObjCRuntime.Export(ref Cache_ar_data_provider_get_state.Value, Native.Library, "ar_data_provider_get_state"))(arg_data_provider);
+        (ARKit.ar_data_provider_state_t)PommeFrameworksDispatch.call_nint_long(ObjCRuntime.Export(ref Cache_ar_data_provider_get_state.Value, Native.Library, "ar_data_provider_get_state"), arg_data_provider.Handle, "ar_data_provider_get_state");
     private static class Cache_ar_data_provider_get_required_authorization_type { internal static nint Value; }
     public static ARKit.ar_authorization_type_t ar_data_provider_get_required_authorization_type(ObjCRuntime.NSObject arg_data_provider) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ARKit.ar_authorization_type_t>) ObjCRuntime.Export(ref Cache_ar_data_provider_get_required_authorization_type.Value, Native.Library, "ar_data_provider_get_required_authorization_type"))(arg_data_provider);
+        (ARKit.ar_authorization_type_t)PommeFrameworksDispatch.call_nint_ulong(ObjCRuntime.Export(ref Cache_ar_data_provider_get_required_authorization_type.Value, Native.Library, "ar_data_provider_get_required_authorization_type"), arg_data_provider.Handle, "ar_data_provider_get_required_authorization_type");
     private static class Cache_ar_data_providers_create { internal static nint Value; }
     public static ObjCRuntime.NSObject ar_data_providers_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_ar_data_providers_create.Value, Native.Library, "ar_data_providers_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_ar_data_providers_create.Value, Native.Library, "ar_data_providers_create"), "ar_data_providers_create"));
     private static class Cache_ar_data_providers_add_data_provider { internal static nint Value; }
     public static void ar_data_providers_add_data_provider(ObjCRuntime.NSObject arg_data_providers, ObjCRuntime.NSObject arg_data_provider_to_add) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_ar_data_providers_add_data_provider.Value, Native.Library, "ar_data_providers_add_data_provider"))(arg_data_providers, arg_data_provider_to_add);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_ar_data_providers_add_data_provider.Value, Native.Library, "ar_data_providers_add_data_provider"), arg_data_providers.Handle, arg_data_provider_to_add.Handle, "ar_data_providers_add_data_provider");
     private static class Cache_ar_data_providers_add_data_providers { internal static nint Value; }
     public static void ar_data_providers_add_data_providers(ObjCRuntime.NSObject arg_data_providers, ObjCRuntime.NSObject arg_data_providers_to_add) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_ar_data_providers_add_data_providers.Value, Native.Library, "ar_data_providers_add_data_providers"))(arg_data_providers, arg_data_providers_to_add);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_ar_data_providers_add_data_providers.Value, Native.Library, "ar_data_providers_add_data_providers"), arg_data_providers.Handle, arg_data_providers_to_add.Handle, "ar_data_providers_add_data_providers");
     private static class Cache_ar_data_providers_remove_data_provider { internal static nint Value; }
     public static void ar_data_providers_remove_data_provider(ObjCRuntime.NSObject arg_data_providers, ObjCRuntime.NSObject arg_data_provider_to_remove) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_ar_data_providers_remove_data_provider.Value, Native.Library, "ar_data_providers_remove_data_provider"))(arg_data_providers, arg_data_provider_to_remove);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_ar_data_providers_remove_data_provider.Value, Native.Library, "ar_data_providers_remove_data_provider"), arg_data_providers.Handle, arg_data_provider_to_remove.Handle, "ar_data_providers_remove_data_provider");
     private static class Cache_ar_data_providers_remove_data_providers { internal static nint Value; }
     public static void ar_data_providers_remove_data_providers(ObjCRuntime.NSObject arg_data_providers, ObjCRuntime.NSObject arg_data_providers_to_remove) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_ar_data_providers_remove_data_providers.Value, Native.Library, "ar_data_providers_remove_data_providers"))(arg_data_providers, arg_data_providers_to_remove);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_ar_data_providers_remove_data_providers.Value, Native.Library, "ar_data_providers_remove_data_providers"), arg_data_providers.Handle, arg_data_providers_to_remove.Handle, "ar_data_providers_remove_data_providers");
     private static class Cache_ar_data_providers_get_count { internal static nint Value; }
     public static nuint ar_data_providers_get_count(ObjCRuntime.NSObject arg_data_providers) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nuint>) ObjCRuntime.Export(ref Cache_ar_data_providers_get_count.Value, Native.Library, "ar_data_providers_get_count"))(arg_data_providers);
+        PommeFrameworksDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_ar_data_providers_get_count.Value, Native.Library, "ar_data_providers_get_count"), arg_data_providers.Handle, "ar_data_providers_get_count");
     private static class Cache_ar_data_providers_enumerate_data_providers { internal static nint Value; }
     public static void ar_data_providers_enumerate_data_providers(ObjCRuntime.NSObject arg_data_providers, nint arg_data_providers_enumerator) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_ar_data_providers_enumerate_data_providers.Value, Native.Library, "ar_data_providers_enumerate_data_providers"))(arg_data_providers, arg_data_providers_enumerator);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_ar_data_providers_enumerate_data_providers.Value, Native.Library, "ar_data_providers_enumerate_data_providers"), arg_data_providers.Handle, arg_data_providers_enumerator, "ar_data_providers_enumerate_data_providers");
     private static class Cache_ar_data_providers_enumerate_data_providers_f { internal static nint Value; }
     public static void ar_data_providers_enumerate_data_providers_f(ObjCRuntime.NSObject arg_data_providers, void* arg_context, void* arg_data_providers_enumerator_function) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*, void*, void>) ObjCRuntime.Export(ref Cache_ar_data_providers_enumerate_data_providers_f.Value, Native.Library, "ar_data_providers_enumerate_data_providers_f"))(arg_data_providers, arg_context, arg_data_providers_enumerator_function);
+        PommeFrameworksDispatch.call_nint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ar_data_providers_enumerate_data_providers_f.Value, Native.Library, "ar_data_providers_enumerate_data_providers_f"), arg_data_providers.Handle, arg_context, arg_data_providers_enumerator_function, "ar_data_providers_enumerate_data_providers_f");
     private static class Cache_ar_error_get_error_code { internal static nint Value; }
     public static long ar_error_get_error_code(ObjCRuntime.NSObject arg_error) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, long>) ObjCRuntime.Export(ref Cache_ar_error_get_error_code.Value, Native.Library, "ar_error_get_error_code"))(arg_error);
+        PommeFrameworksDispatch.call_nint_long(ObjCRuntime.Export(ref Cache_ar_error_get_error_code.Value, Native.Library, "ar_error_get_error_code"), arg_error.Handle, "ar_error_get_error_code");
     private static class Cache_ar_error_copy_cf_error { internal static nint Value; }
     public static void* ar_error_copy_cf_error(ObjCRuntime.NSObject arg_error) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void*>) ObjCRuntime.Export(ref Cache_ar_error_copy_cf_error.Value, Native.Library, "ar_error_copy_cf_error"))(arg_error);
+        PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_ar_error_copy_cf_error.Value, Native.Library, "ar_error_copy_cf_error"), arg_error.Handle, "ar_error_copy_cf_error");
     private static class Cache_ar_session_create_with_device { internal static nint Value; }
     public static ObjCRuntime.NSObject ar_session_create_with_device(ObjCRuntime.NSObject arg_device) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_ar_session_create_with_device.Value, Native.Library, "ar_session_create_with_device"))(arg_device);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_ar_session_create_with_device.Value, Native.Library, "ar_session_create_with_device"), arg_device.Handle, "ar_session_create_with_device"));
     private static class Cache_ar_session_set_data_provider_state_change_handler { internal static nint Value; }
     public static void ar_session_set_data_provider_state_change_handler(ObjCRuntime.NSObject arg_session, ObjCRuntime.NSObject arg_queue, nint arg_data_provider_state_change_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, nint, void>) ObjCRuntime.Export(ref Cache_ar_session_set_data_provider_state_change_handler.Value, Native.Library, "ar_session_set_data_provider_state_change_handler"))(arg_session, arg_queue, arg_data_provider_state_change_handler);
+        PommeFrameworksDispatch.call_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_ar_session_set_data_provider_state_change_handler.Value, Native.Library, "ar_session_set_data_provider_state_change_handler"), arg_session.Handle, arg_queue.Handle, arg_data_provider_state_change_handler, "ar_session_set_data_provider_state_change_handler");
     private static class Cache_ar_session_set_data_provider_state_change_handler_f { internal static nint Value; }
     public static void ar_session_set_data_provider_state_change_handler_f(ObjCRuntime.NSObject arg_session, ObjCRuntime.NSObject arg_queue, void* arg_context, void* arg_data_provider_state_change_handler_function) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void*, void*, void>) ObjCRuntime.Export(ref Cache_ar_session_set_data_provider_state_change_handler_f.Value, Native.Library, "ar_session_set_data_provider_state_change_handler_f"))(arg_session, arg_queue, arg_context, arg_data_provider_state_change_handler_function);
+        PommeFrameworksDispatch.call_nint_nint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ar_session_set_data_provider_state_change_handler_f.Value, Native.Library, "ar_session_set_data_provider_state_change_handler_f"), arg_session.Handle, arg_queue.Handle, arg_context, arg_data_provider_state_change_handler_function, "ar_session_set_data_provider_state_change_handler_f");
     private static class Cache_ar_session_run { internal static nint Value; }
     public static void ar_session_run(ObjCRuntime.NSObject arg_session, ObjCRuntime.NSObject arg_data_providers) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_ar_session_run.Value, Native.Library, "ar_session_run"))(arg_session, arg_data_providers);
+        PommeFrameworksDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_ar_session_run.Value, Native.Library, "ar_session_run"), arg_session.Handle, arg_data_providers.Handle, "ar_session_run");
     private static class Cache_ar_session_stop { internal static nint Value; }
     public static void ar_session_stop(ObjCRuntime.NSObject arg_session) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_ar_session_stop.Value, Native.Library, "ar_session_stop"))(arg_session);
+        PommeFrameworksDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_ar_session_stop.Value, Native.Library, "ar_session_stop"), arg_session.Handle, "ar_session_stop");
     private static class Cache_ar_session_copy_data_providers { internal static nint Value; }
     public static ObjCRuntime.NSObject ar_session_copy_data_providers(ObjCRuntime.NSObject arg_session) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_ar_session_copy_data_providers.Value, Native.Library, "ar_session_copy_data_providers"))(arg_session);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_ar_session_copy_data_providers.Value, Native.Library, "ar_session_copy_data_providers"), arg_session.Handle, "ar_session_copy_data_providers"));
     private static class Cache_ar_world_tracking_configuration_create { internal static nint Value; }
     public static ObjCRuntime.NSObject ar_world_tracking_configuration_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_ar_world_tracking_configuration_create.Value, Native.Library, "ar_world_tracking_configuration_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_ar_world_tracking_configuration_create.Value, Native.Library, "ar_world_tracking_configuration_create"), "ar_world_tracking_configuration_create"));
     private static class Cache_ar_world_tracking_provider_create { internal static nint Value; }
     public static ObjCRuntime.NSObject ar_world_tracking_provider_create(ObjCRuntime.NSObject arg_world_tracking_configuration) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_create.Value, Native.Library, "ar_world_tracking_provider_create"))(arg_world_tracking_configuration);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_create.Value, Native.Library, "ar_world_tracking_provider_create"), arg_world_tracking_configuration.Handle, "ar_world_tracking_provider_create"));
     private static class Cache_ar_world_tracking_provider_is_supported { internal static nint Value; }
     public static bool ar_world_tracking_provider_is_supported() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_is_supported.Value, Native.Library, "ar_world_tracking_provider_is_supported"))();
+        PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_is_supported.Value, Native.Library, "ar_world_tracking_provider_is_supported"), "ar_world_tracking_provider_is_supported");
     private static class Cache_ar_device_anchor_create { internal static nint Value; }
     public static ObjCRuntime.NSObject ar_device_anchor_create() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_ar_device_anchor_create.Value, Native.Library, "ar_device_anchor_create"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_ar_device_anchor_create.Value, Native.Library, "ar_device_anchor_create"), "ar_device_anchor_create"));
     private static class Cache_ar_device_anchor_get_identifier { internal static nint Value; }
     public static void ar_device_anchor_get_identifier(ObjCRuntime.NSObject arg_anchor, byte* arg_out_identifier) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, byte*, void>) ObjCRuntime.Export(ref Cache_ar_device_anchor_get_identifier.Value, Native.Library, "ar_device_anchor_get_identifier"))(arg_anchor, arg_out_identifier);
+        PommeFrameworksDispatch.call_nint_ptr_void(ObjCRuntime.Export(ref Cache_ar_device_anchor_get_identifier.Value, Native.Library, "ar_device_anchor_get_identifier"), arg_anchor.Handle, arg_out_identifier, "ar_device_anchor_get_identifier");
     private static class Cache_ar_device_anchor_get_timestamp { internal static nint Value; }
     public static double ar_device_anchor_get_timestamp(ObjCRuntime.NSObject arg_anchor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, double>) ObjCRuntime.Export(ref Cache_ar_device_anchor_get_timestamp.Value, Native.Library, "ar_device_anchor_get_timestamp"))(arg_anchor);
+        PommeFrameworksDispatch.call_nint_double(ObjCRuntime.Export(ref Cache_ar_device_anchor_get_timestamp.Value, Native.Library, "ar_device_anchor_get_timestamp"), arg_anchor.Handle, "ar_device_anchor_get_timestamp");
     private static class Cache_ar_device_anchor_is_tracked { internal static nint Value; }
     public static bool ar_device_anchor_is_tracked(ObjCRuntime.NSObject arg_anchor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_ar_device_anchor_is_tracked.Value, Native.Library, "ar_device_anchor_is_tracked"))(arg_anchor);
+        PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_ar_device_anchor_is_tracked.Value, Native.Library, "ar_device_anchor_is_tracked"), arg_anchor.Handle, "ar_device_anchor_is_tracked");
     private static class Cache_ar_device_anchor_get_tracking_state { internal static nint Value; }
     public static ARKit.ar_device_anchor_tracking_state_t ar_device_anchor_get_tracking_state(ObjCRuntime.NSObject arg_anchor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ARKit.ar_device_anchor_tracking_state_t>) ObjCRuntime.Export(ref Cache_ar_device_anchor_get_tracking_state.Value, Native.Library, "ar_device_anchor_get_tracking_state"))(arg_anchor);
+        (ARKit.ar_device_anchor_tracking_state_t)PommeFrameworksDispatch.call_nint_long(ObjCRuntime.Export(ref Cache_ar_device_anchor_get_tracking_state.Value, Native.Library, "ar_device_anchor_get_tracking_state"), arg_anchor.Handle, "ar_device_anchor_get_tracking_state");
     private static class Cache_ar_world_tracking_provider_query_device_anchor_at_timestamp { internal static nint Value; }
     public static ARKit.ar_device_anchor_query_status_t ar_world_tracking_provider_query_device_anchor_at_timestamp(ObjCRuntime.NSObject arg_world_tracking_provider, double arg_timestamp, ObjCRuntime.NSObject arg_device_anchor) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, double, ObjCRuntime.NSObject, ARKit.ar_device_anchor_query_status_t>) ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_query_device_anchor_at_timestamp.Value, Native.Library, "ar_world_tracking_provider_query_device_anchor_at_timestamp"))(arg_world_tracking_provider, arg_timestamp, arg_device_anchor);
+        (ARKit.ar_device_anchor_query_status_t)PommeFrameworksDispatch.call_nint_double_nint_long(ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_query_device_anchor_at_timestamp.Value, Native.Library, "ar_world_tracking_provider_query_device_anchor_at_timestamp"), arg_world_tracking_provider.Handle, arg_timestamp, arg_device_anchor.Handle, "ar_world_tracking_provider_query_device_anchor_at_timestamp");
     private static class Cache_ar_world_tracking_provider_get_required_authorization_type { internal static nint Value; }
     public static ARKit.ar_authorization_type_t ar_world_tracking_provider_get_required_authorization_type() =>
-        ((delegate* unmanaged<ARKit.ar_authorization_type_t>) ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_get_required_authorization_type.Value, Native.Library, "ar_world_tracking_provider_get_required_authorization_type"))();
+        (ARKit.ar_authorization_type_t)PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_get_required_authorization_type.Value, Native.Library, "ar_world_tracking_provider_get_required_authorization_type"), "ar_world_tracking_provider_get_required_authorization_type");
     private static class Cache_ar_error_domain { internal static nint Value; }
     public static void* ar_error_domain => *(void**)ObjCRuntime.Export(ref Cache_ar_error_domain.Value, Native.Library, "ar_error_domain");
 }

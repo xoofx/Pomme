@@ -15,10 +15,10 @@ public static unsafe partial class AppTrackingTransparency
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RequestTrackingAuthorizationWithCompletionHandler { internal static nint Value; }
         public static void RequestTrackingAuthorizationWithCompletionHandler(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestTrackingAuthorizationWithCompletionHandler.Value, Native.Library, "requestTrackingAuthorizationWithCompletionHandler:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestTrackingAuthorizationWithCompletionHandler.Value, Native.Library, "requestTrackingAuthorizationWithCompletionHandler:"u8), arg_completion);
         private static class Cache_TrackingAuthorizationStatus { internal static nint Value; }
         public static AppTrackingTransparency.ATTrackingManagerAuthorizationStatus TrackingAuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, AppTrackingTransparency.ATTrackingManagerAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackingAuthorizationStatus.Value, Native.Library, "trackingAuthorizationStatus"u8));
+            (AppTrackingTransparency.ATTrackingManagerAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackingAuthorizationStatus.Value, Native.Library, "trackingAuthorizationStatus"u8));
     }
     public enum ATTrackingManagerAuthorizationStatus : ulong
     {

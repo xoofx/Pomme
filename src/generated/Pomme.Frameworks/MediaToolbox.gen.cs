@@ -24,23 +24,23 @@ public static unsafe partial class MediaToolbox
     public const int kMTAudioProcessingTapCallbacksVersion_0 = unchecked((int)0);
     private static class Cache_MTAudioProcessingTapGetTypeID { internal static nint Value; }
     public static ulong MTAudioProcessingTapGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetTypeID.Value, Native.Library, "MTAudioProcessingTapGetTypeID"))();
+        PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetTypeID.Value, Native.Library, "MTAudioProcessingTapGetTypeID"), "MTAudioProcessingTapGetTypeID");
     private static class Cache_MTAudioProcessingTapCreate { internal static nint Value; }
     public static int MTAudioProcessingTapCreate(void* arg_allocator, MediaToolbox.MTAudioProcessingTapCallbacks* arg_callbacks, uint arg_flags, void** arg_tapOut) =>
-        ((delegate* unmanaged<void*, MediaToolbox.MTAudioProcessingTapCallbacks*, uint, void**, int>) ObjCRuntime.Export(ref Cache_MTAudioProcessingTapCreate.Value, Native.Library, "MTAudioProcessingTapCreate"))(arg_allocator, arg_callbacks, arg_flags, arg_tapOut);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_MTAudioProcessingTapCreate.Value, Native.Library, "MTAudioProcessingTapCreate"), arg_allocator, arg_callbacks, arg_flags, arg_tapOut, "MTAudioProcessingTapCreate");
     private static class Cache_MTAudioProcessingTapGetStorage { internal static nint Value; }
     public static void* MTAudioProcessingTapGetStorage(void* arg_tap) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetStorage.Value, Native.Library, "MTAudioProcessingTapGetStorage"))(arg_tap);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetStorage.Value, Native.Library, "MTAudioProcessingTapGetStorage"), arg_tap, "MTAudioProcessingTapGetStorage");
     private static class Cache_MTAudioProcessingTapGetSourceAudio { internal static nint Value; }
     public static int MTAudioProcessingTapGetSourceAudio(void* arg_tap, long arg_numberFrames, CoreAudioTypes.AudioBufferList* arg_bufferListInOut, uint* arg_flagsOut, CoreMedia.CMTimeRange* arg_timeRangeOut, long* arg_numberFramesOut) =>
-        ((delegate* unmanaged<void*, long, CoreAudioTypes.AudioBufferList*, uint*, CoreMedia.CMTimeRange*, long*, int>) ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetSourceAudio.Value, Native.Library, "MTAudioProcessingTapGetSourceAudio"))(arg_tap, arg_numberFrames, arg_bufferListInOut, arg_flagsOut, arg_timeRangeOut, arg_numberFramesOut);
+        PommeFrameworksDispatch.call_ptr_long_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetSourceAudio.Value, Native.Library, "MTAudioProcessingTapGetSourceAudio"), arg_tap, arg_numberFrames, arg_bufferListInOut, arg_flagsOut, arg_timeRangeOut, arg_numberFramesOut, "MTAudioProcessingTapGetSourceAudio");
     private static class Cache_MTRegisterProfessionalVideoWorkflowFormatReaders { internal static nint Value; }
     public static void MTRegisterProfessionalVideoWorkflowFormatReaders() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_MTRegisterProfessionalVideoWorkflowFormatReaders.Value, Native.Library, "MTRegisterProfessionalVideoWorkflowFormatReaders"))();
+        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_MTRegisterProfessionalVideoWorkflowFormatReaders.Value, Native.Library, "MTRegisterProfessionalVideoWorkflowFormatReaders"), "MTRegisterProfessionalVideoWorkflowFormatReaders");
     private static class Cache_MTCopyLocalizedNameForMediaType { internal static nint Value; }
     public static void* MTCopyLocalizedNameForMediaType(uint arg_mediaType) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_MTCopyLocalizedNameForMediaType.Value, Native.Library, "MTCopyLocalizedNameForMediaType"))(arg_mediaType);
+        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_MTCopyLocalizedNameForMediaType.Value, Native.Library, "MTCopyLocalizedNameForMediaType"), arg_mediaType, "MTCopyLocalizedNameForMediaType");
     private static class Cache_MTCopyLocalizedNameForMediaSubType { internal static nint Value; }
     public static void* MTCopyLocalizedNameForMediaSubType(uint arg_mediaType, uint arg_mediaSubType) =>
-        ((delegate* unmanaged<uint, uint, void*>) ObjCRuntime.Export(ref Cache_MTCopyLocalizedNameForMediaSubType.Value, Native.Library, "MTCopyLocalizedNameForMediaSubType"))(arg_mediaType, arg_mediaSubType);
+        PommeFrameworksDispatch.call_uint_uint_ptr(ObjCRuntime.Export(ref Cache_MTCopyLocalizedNameForMediaSubType.Value, Native.Library, "MTCopyLocalizedNameForMediaSubType"), arg_mediaType, arg_mediaSubType, "MTCopyLocalizedNameForMediaSubType");
 }

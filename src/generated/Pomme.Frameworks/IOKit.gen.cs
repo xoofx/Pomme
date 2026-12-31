@@ -1882,301 +1882,301 @@ public static unsafe partial class IOKit
     public const uint kIOUSB30RetimerDepthLimit = unchecked((uint)4);
     private static class Cache_IOMainPort { internal static nint Value; }
     public static int IOMainPort(uint arg_bootstrapPort, uint* arg_mainPort) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOMainPort.Value, Native.Library, "IOMainPort"))(arg_bootstrapPort, arg_mainPort);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOMainPort.Value, Native.Library, "IOMainPort"), arg_bootstrapPort, arg_mainPort, "IOMainPort");
     private static class Cache_IOMasterPort { internal static nint Value; }
     public static int IOMasterPort(uint arg_bootstrapPort, uint* arg_mainPort) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOMasterPort.Value, Native.Library, "IOMasterPort"))(arg_bootstrapPort, arg_mainPort);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOMasterPort.Value, Native.Library, "IOMasterPort"), arg_bootstrapPort, arg_mainPort, "IOMasterPort");
     private static class Cache_IONotificationPortCreate { internal static nint Value; }
     public static void* IONotificationPortCreate(uint arg_mainPort) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_IONotificationPortCreate.Value, Native.Library, "IONotificationPortCreate"))(arg_mainPort);
+        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IONotificationPortCreate.Value, Native.Library, "IONotificationPortCreate"), arg_mainPort, "IONotificationPortCreate");
     private static class Cache_IONotificationPortDestroy { internal static nint Value; }
     public static void IONotificationPortDestroy(void* arg_notify) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_IONotificationPortDestroy.Value, Native.Library, "IONotificationPortDestroy"))(arg_notify);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_IONotificationPortDestroy.Value, Native.Library, "IONotificationPortDestroy"), arg_notify, "IONotificationPortDestroy");
     private static class Cache_IONotificationPortGetRunLoopSource { internal static nint Value; }
     public static void* IONotificationPortGetRunLoopSource(void* arg_notify) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_IONotificationPortGetRunLoopSource.Value, Native.Library, "IONotificationPortGetRunLoopSource"))(arg_notify);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IONotificationPortGetRunLoopSource.Value, Native.Library, "IONotificationPortGetRunLoopSource"), arg_notify, "IONotificationPortGetRunLoopSource");
     private static class Cache_IONotificationPortGetMachPort { internal static nint Value; }
     public static uint IONotificationPortGetMachPort(void* arg_notify) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_IONotificationPortGetMachPort.Value, Native.Library, "IONotificationPortGetMachPort"))(arg_notify);
+        PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_IONotificationPortGetMachPort.Value, Native.Library, "IONotificationPortGetMachPort"), arg_notify, "IONotificationPortGetMachPort");
     private static class Cache_IONotificationPortSetImportanceReceiver { internal static nint Value; }
     public static int IONotificationPortSetImportanceReceiver(void* arg_notify) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_IONotificationPortSetImportanceReceiver.Value, Native.Library, "IONotificationPortSetImportanceReceiver"))(arg_notify);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_IONotificationPortSetImportanceReceiver.Value, Native.Library, "IONotificationPortSetImportanceReceiver"), arg_notify, "IONotificationPortSetImportanceReceiver");
     private static class Cache_IONotificationPortSetDispatchQueue { internal static nint Value; }
     public static void IONotificationPortSetDispatchQueue(void* arg_notify, ObjCRuntime.NSObject arg_queue) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_IONotificationPortSetDispatchQueue.Value, Native.Library, "IONotificationPortSetDispatchQueue"))(arg_notify, arg_queue);
+        PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_IONotificationPortSetDispatchQueue.Value, Native.Library, "IONotificationPortSetDispatchQueue"), arg_notify, arg_queue.Handle, "IONotificationPortSetDispatchQueue");
     private static class Cache_IODispatchCalloutFromMessage { internal static nint Value; }
     public static void IODispatchCalloutFromMessage(void* arg_unused, void* arg_msg, void* arg_reference) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_IODispatchCalloutFromMessage.Value, Native.Library, "IODispatchCalloutFromMessage"))(arg_unused, arg_msg, arg_reference);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_IODispatchCalloutFromMessage.Value, Native.Library, "IODispatchCalloutFromMessage"), arg_unused, arg_msg, arg_reference, "IODispatchCalloutFromMessage");
     private static class Cache_IOCreateReceivePort { internal static nint Value; }
     public static int IOCreateReceivePort(uint arg_msgType, uint* arg_recvPort) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOCreateReceivePort.Value, Native.Library, "IOCreateReceivePort"))(arg_msgType, arg_recvPort);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOCreateReceivePort.Value, Native.Library, "IOCreateReceivePort"), arg_msgType, arg_recvPort, "IOCreateReceivePort");
     private static class Cache_IOObjectRelease { internal static nint Value; }
     public static int IOObjectRelease(uint arg_object) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_IOObjectRelease.Value, Native.Library, "IOObjectRelease"))(arg_object);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IOObjectRelease.Value, Native.Library, "IOObjectRelease"), arg_object, "IOObjectRelease");
     private static class Cache_IOObjectRetain { internal static nint Value; }
     public static int IOObjectRetain(uint arg_object) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_IOObjectRetain.Value, Native.Library, "IOObjectRetain"))(arg_object);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IOObjectRetain.Value, Native.Library, "IOObjectRetain"), arg_object, "IOObjectRetain");
     private static class Cache_IOObjectGetClass { internal static nint Value; }
     public static int IOObjectGetClass(uint arg_object, sbyte* arg_className) =>
-        ((delegate* unmanaged<uint, sbyte*, int>) ObjCRuntime.Export(ref Cache_IOObjectGetClass.Value, Native.Library, "IOObjectGetClass"))(arg_object, arg_className);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOObjectGetClass.Value, Native.Library, "IOObjectGetClass"), arg_object, arg_className, "IOObjectGetClass");
     private static class Cache_IOObjectCopyClass { internal static nint Value; }
     public static void* IOObjectCopyClass(uint arg_object) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_IOObjectCopyClass.Value, Native.Library, "IOObjectCopyClass"))(arg_object);
+        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopyClass.Value, Native.Library, "IOObjectCopyClass"), arg_object, "IOObjectCopyClass");
     private static class Cache_IOObjectCopySuperclassForClass { internal static nint Value; }
     public static void* IOObjectCopySuperclassForClass(void* arg_classname) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_IOObjectCopySuperclassForClass.Value, Native.Library, "IOObjectCopySuperclassForClass"))(arg_classname);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopySuperclassForClass.Value, Native.Library, "IOObjectCopySuperclassForClass"), arg_classname, "IOObjectCopySuperclassForClass");
     private static class Cache_IOObjectCopyBundleIdentifierForClass { internal static nint Value; }
     public static void* IOObjectCopyBundleIdentifierForClass(void* arg_classname) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_IOObjectCopyBundleIdentifierForClass.Value, Native.Library, "IOObjectCopyBundleIdentifierForClass"))(arg_classname);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopyBundleIdentifierForClass.Value, Native.Library, "IOObjectCopyBundleIdentifierForClass"), arg_classname, "IOObjectCopyBundleIdentifierForClass");
     private static class Cache_IOObjectConformsTo { internal static nint Value; }
     public static int IOObjectConformsTo(uint arg_object, sbyte* arg_className) =>
-        ((delegate* unmanaged<uint, sbyte*, int>) ObjCRuntime.Export(ref Cache_IOObjectConformsTo.Value, Native.Library, "IOObjectConformsTo"))(arg_object, arg_className);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOObjectConformsTo.Value, Native.Library, "IOObjectConformsTo"), arg_object, arg_className, "IOObjectConformsTo");
     private static class Cache_IOObjectIsEqualTo { internal static nint Value; }
     public static int IOObjectIsEqualTo(uint arg_object, uint arg_anObject) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_IOObjectIsEqualTo.Value, Native.Library, "IOObjectIsEqualTo"))(arg_object, arg_anObject);
+        PommeFrameworksDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_IOObjectIsEqualTo.Value, Native.Library, "IOObjectIsEqualTo"), arg_object, arg_anObject, "IOObjectIsEqualTo");
     private static class Cache_IOObjectGetKernelRetainCount { internal static nint Value; }
     public static uint IOObjectGetKernelRetainCount(uint arg_object) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_IOObjectGetKernelRetainCount.Value, Native.Library, "IOObjectGetKernelRetainCount"))(arg_object);
+        PommeFrameworksDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_IOObjectGetKernelRetainCount.Value, Native.Library, "IOObjectGetKernelRetainCount"), arg_object, "IOObjectGetKernelRetainCount");
     private static class Cache_IOObjectGetUserRetainCount { internal static nint Value; }
     public static uint IOObjectGetUserRetainCount(uint arg_object) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_IOObjectGetUserRetainCount.Value, Native.Library, "IOObjectGetUserRetainCount"))(arg_object);
+        PommeFrameworksDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_IOObjectGetUserRetainCount.Value, Native.Library, "IOObjectGetUserRetainCount"), arg_object, "IOObjectGetUserRetainCount");
     private static class Cache_IOObjectGetRetainCount { internal static nint Value; }
     public static uint IOObjectGetRetainCount(uint arg_object) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_IOObjectGetRetainCount.Value, Native.Library, "IOObjectGetRetainCount"))(arg_object);
+        PommeFrameworksDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_IOObjectGetRetainCount.Value, Native.Library, "IOObjectGetRetainCount"), arg_object, "IOObjectGetRetainCount");
     private static class Cache_IOIteratorNext { internal static nint Value; }
     public static uint IOIteratorNext(uint arg_iterator) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_IOIteratorNext.Value, Native.Library, "IOIteratorNext"))(arg_iterator);
+        PommeFrameworksDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_IOIteratorNext.Value, Native.Library, "IOIteratorNext"), arg_iterator, "IOIteratorNext");
     private static class Cache_IOIteratorReset { internal static nint Value; }
     public static void IOIteratorReset(uint arg_iterator) =>
-        ((delegate* unmanaged<uint, void>) ObjCRuntime.Export(ref Cache_IOIteratorReset.Value, Native.Library, "IOIteratorReset"))(arg_iterator);
+        PommeFrameworksDispatch.call_uint_void(ObjCRuntime.Export(ref Cache_IOIteratorReset.Value, Native.Library, "IOIteratorReset"), arg_iterator, "IOIteratorReset");
     private static class Cache_IOIteratorIsValid { internal static nint Value; }
     public static int IOIteratorIsValid(uint arg_iterator) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_IOIteratorIsValid.Value, Native.Library, "IOIteratorIsValid"))(arg_iterator);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IOIteratorIsValid.Value, Native.Library, "IOIteratorIsValid"), arg_iterator, "IOIteratorIsValid");
     private static class Cache_IOServiceGetMatchingService { internal static nint Value; }
     public static uint IOServiceGetMatchingService(uint arg_mainPort, void* arg_matching) =>
-        ((delegate* unmanaged<uint, void*, uint>) ObjCRuntime.Export(ref Cache_IOServiceGetMatchingService.Value, Native.Library, "IOServiceGetMatchingService"))(arg_mainPort, arg_matching);
+        PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IOServiceGetMatchingService.Value, Native.Library, "IOServiceGetMatchingService"), arg_mainPort, arg_matching, "IOServiceGetMatchingService");
     private static class Cache_IOServiceGetMatchingServices { internal static nint Value; }
     public static int IOServiceGetMatchingServices(uint arg_mainPort, void* arg_matching, uint* arg_existing) =>
-        ((delegate* unmanaged<uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_IOServiceGetMatchingServices.Value, Native.Library, "IOServiceGetMatchingServices"))(arg_mainPort, arg_matching, arg_existing);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceGetMatchingServices.Value, Native.Library, "IOServiceGetMatchingServices"), arg_mainPort, arg_matching, arg_existing, "IOServiceGetMatchingServices");
     private static class Cache_IOServiceAddNotification { internal static nint Value; }
     public static int IOServiceAddNotification(uint arg_mainPort, sbyte* arg_notificationType, void* arg_matching, uint arg_wakePort, ulong arg_reference, uint* arg_notification) =>
-        ((delegate* unmanaged<uint, sbyte*, void*, uint, ulong, uint*, int>) ObjCRuntime.Export(ref Cache_IOServiceAddNotification.Value, Native.Library, "IOServiceAddNotification"))(arg_mainPort, arg_notificationType, arg_matching, arg_wakePort, arg_reference, arg_notification);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_uint_ulong_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceAddNotification.Value, Native.Library, "IOServiceAddNotification"), arg_mainPort, arg_notificationType, arg_matching, arg_wakePort, arg_reference, arg_notification, "IOServiceAddNotification");
     private static class Cache_IOServiceAddMatchingNotification { internal static nint Value; }
     public static int IOServiceAddMatchingNotification(void* arg_notifyPort, sbyte* arg_notificationType, void* arg_matching, void* arg_callback, void* arg_refCon, uint* arg_notification) =>
-        ((delegate* unmanaged<void*, sbyte*, void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_IOServiceAddMatchingNotification.Value, Native.Library, "IOServiceAddMatchingNotification"))(arg_notifyPort, arg_notificationType, arg_matching, arg_callback, arg_refCon, arg_notification);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceAddMatchingNotification.Value, Native.Library, "IOServiceAddMatchingNotification"), arg_notifyPort, arg_notificationType, arg_matching, arg_callback, arg_refCon, arg_notification, "IOServiceAddMatchingNotification");
     private static class Cache_IOServiceAddInterestNotification { internal static nint Value; }
     public static int IOServiceAddInterestNotification(void* arg_notifyPort, uint arg_service, sbyte* arg_interestType, void* arg_callback, void* arg_refCon, uint* arg_notification) =>
-        ((delegate* unmanaged<void*, uint, sbyte*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_IOServiceAddInterestNotification.Value, Native.Library, "IOServiceAddInterestNotification"))(arg_notifyPort, arg_service, arg_interestType, arg_callback, arg_refCon, arg_notification);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceAddInterestNotification.Value, Native.Library, "IOServiceAddInterestNotification"), arg_notifyPort, arg_service, arg_interestType, arg_callback, arg_refCon, arg_notification, "IOServiceAddInterestNotification");
     private static class Cache_IOServiceMatchPropertyTable { internal static nint Value; }
     public static int IOServiceMatchPropertyTable(uint arg_service, void* arg_matching, int* arg_matches) =>
-        ((delegate* unmanaged<uint, void*, int*, int>) ObjCRuntime.Export(ref Cache_IOServiceMatchPropertyTable.Value, Native.Library, "IOServiceMatchPropertyTable"))(arg_service, arg_matching, arg_matches);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceMatchPropertyTable.Value, Native.Library, "IOServiceMatchPropertyTable"), arg_service, arg_matching, arg_matches, "IOServiceMatchPropertyTable");
     private static class Cache_IOServiceGetBusyState { internal static nint Value; }
     public static int IOServiceGetBusyState(uint arg_service, uint* arg_busyState) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOServiceGetBusyState.Value, Native.Library, "IOServiceGetBusyState"))(arg_service, arg_busyState);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceGetBusyState.Value, Native.Library, "IOServiceGetBusyState"), arg_service, arg_busyState, "IOServiceGetBusyState");
     private static class Cache_IOServiceWaitQuiet { internal static nint Value; }
     public static int IOServiceWaitQuiet(uint arg_service, void* arg_waitTime) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_IOServiceWaitQuiet.Value, Native.Library, "IOServiceWaitQuiet"))(arg_service, arg_waitTime);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceWaitQuiet.Value, Native.Library, "IOServiceWaitQuiet"), arg_service, arg_waitTime, "IOServiceWaitQuiet");
     private static class Cache_IOKitGetBusyState { internal static nint Value; }
     public static int IOKitGetBusyState(uint arg_mainPort, uint* arg_busyState) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOKitGetBusyState.Value, Native.Library, "IOKitGetBusyState"))(arg_mainPort, arg_busyState);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOKitGetBusyState.Value, Native.Library, "IOKitGetBusyState"), arg_mainPort, arg_busyState, "IOKitGetBusyState");
     private static class Cache_IOKitWaitQuiet { internal static nint Value; }
     public static int IOKitWaitQuiet(uint arg_mainPort, void* arg_waitTime) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_IOKitWaitQuiet.Value, Native.Library, "IOKitWaitQuiet"))(arg_mainPort, arg_waitTime);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOKitWaitQuiet.Value, Native.Library, "IOKitWaitQuiet"), arg_mainPort, arg_waitTime, "IOKitWaitQuiet");
     private static class Cache_IOServiceOpen { internal static nint Value; }
     public static int IOServiceOpen(uint arg_service, uint arg_owningTask, uint arg_type, uint* arg_connect) =>
-        ((delegate* unmanaged<uint, uint, uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOServiceOpen.Value, Native.Library, "IOServiceOpen"))(arg_service, arg_owningTask, arg_type, arg_connect);
+        PommeFrameworksDispatch.call_uint_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceOpen.Value, Native.Library, "IOServiceOpen"), arg_service, arg_owningTask, arg_type, arg_connect, "IOServiceOpen");
     private static class Cache_IOServiceRequestProbe { internal static nint Value; }
     public static int IOServiceRequestProbe(uint arg_service, uint arg_options) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_IOServiceRequestProbe.Value, Native.Library, "IOServiceRequestProbe"))(arg_service, arg_options);
+        PommeFrameworksDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_IOServiceRequestProbe.Value, Native.Library, "IOServiceRequestProbe"), arg_service, arg_options, "IOServiceRequestProbe");
     private static class Cache_IOServiceAuthorize { internal static nint Value; }
     public static int IOServiceAuthorize(uint arg_service, uint arg_options) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_IOServiceAuthorize.Value, Native.Library, "IOServiceAuthorize"))(arg_service, arg_options);
+        PommeFrameworksDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_IOServiceAuthorize.Value, Native.Library, "IOServiceAuthorize"), arg_service, arg_options, "IOServiceAuthorize");
     private static class Cache_IOServiceOpenAsFileDescriptor { internal static nint Value; }
     public static int IOServiceOpenAsFileDescriptor(uint arg_service, int arg_oflag) =>
-        ((delegate* unmanaged<uint, int, int>) ObjCRuntime.Export(ref Cache_IOServiceOpenAsFileDescriptor.Value, Native.Library, "IOServiceOpenAsFileDescriptor"))(arg_service, arg_oflag);
+        PommeFrameworksDispatch.call_uint_int_int(ObjCRuntime.Export(ref Cache_IOServiceOpenAsFileDescriptor.Value, Native.Library, "IOServiceOpenAsFileDescriptor"), arg_service, arg_oflag, "IOServiceOpenAsFileDescriptor");
     private static class Cache_IOServiceClose { internal static nint Value; }
     public static int IOServiceClose(uint arg_connect) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_IOServiceClose.Value, Native.Library, "IOServiceClose"))(arg_connect);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IOServiceClose.Value, Native.Library, "IOServiceClose"), arg_connect, "IOServiceClose");
     private static class Cache_IOConnectAddRef { internal static nint Value; }
     public static int IOConnectAddRef(uint arg_connect) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_IOConnectAddRef.Value, Native.Library, "IOConnectAddRef"))(arg_connect);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IOConnectAddRef.Value, Native.Library, "IOConnectAddRef"), arg_connect, "IOConnectAddRef");
     private static class Cache_IOConnectRelease { internal static nint Value; }
     public static int IOConnectRelease(uint arg_connect) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_IOConnectRelease.Value, Native.Library, "IOConnectRelease"))(arg_connect);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IOConnectRelease.Value, Native.Library, "IOConnectRelease"), arg_connect, "IOConnectRelease");
     private static class Cache_IOConnectGetService { internal static nint Value; }
     public static int IOConnectGetService(uint arg_connect, uint* arg_service) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOConnectGetService.Value, Native.Library, "IOConnectGetService"))(arg_connect, arg_service);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectGetService.Value, Native.Library, "IOConnectGetService"), arg_connect, arg_service, "IOConnectGetService");
     private static class Cache_IOConnectSetNotificationPort { internal static nint Value; }
     public static int IOConnectSetNotificationPort(uint arg_connect, uint arg_type, uint arg_port, ulong arg_reference) =>
-        ((delegate* unmanaged<uint, uint, uint, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectSetNotificationPort.Value, Native.Library, "IOConnectSetNotificationPort"))(arg_connect, arg_type, arg_port, arg_reference);
+        PommeFrameworksDispatch.call_uint_uint_uint_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectSetNotificationPort.Value, Native.Library, "IOConnectSetNotificationPort"), arg_connect, arg_type, arg_port, arg_reference, "IOConnectSetNotificationPort");
     private static class Cache_IOConnectMapMemory { internal static nint Value; }
     public static int IOConnectMapMemory(uint arg_connect, uint arg_memoryType, uint arg_intoTask, ulong* arg_atAddress, ulong* arg_ofSize, uint arg_options) =>
-        ((delegate* unmanaged<uint, uint, uint, ulong*, ulong*, uint, int>) ObjCRuntime.Export(ref Cache_IOConnectMapMemory.Value, Native.Library, "IOConnectMapMemory"))(arg_connect, arg_memoryType, arg_intoTask, arg_atAddress, arg_ofSize, arg_options);
+        PommeFrameworksDispatch.call_uint_uint_uint_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_IOConnectMapMemory.Value, Native.Library, "IOConnectMapMemory"), arg_connect, arg_memoryType, arg_intoTask, arg_atAddress, arg_ofSize, arg_options, "IOConnectMapMemory");
     private static class Cache_IOConnectMapMemory64 { internal static nint Value; }
     public static int IOConnectMapMemory64(uint arg_connect, uint arg_memoryType, uint arg_intoTask, ulong* arg_atAddress, ulong* arg_ofSize, uint arg_options) =>
-        ((delegate* unmanaged<uint, uint, uint, ulong*, ulong*, uint, int>) ObjCRuntime.Export(ref Cache_IOConnectMapMemory64.Value, Native.Library, "IOConnectMapMemory64"))(arg_connect, arg_memoryType, arg_intoTask, arg_atAddress, arg_ofSize, arg_options);
+        PommeFrameworksDispatch.call_uint_uint_uint_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_IOConnectMapMemory64.Value, Native.Library, "IOConnectMapMemory64"), arg_connect, arg_memoryType, arg_intoTask, arg_atAddress, arg_ofSize, arg_options, "IOConnectMapMemory64");
     private static class Cache_IOConnectUnmapMemory { internal static nint Value; }
     public static int IOConnectUnmapMemory(uint arg_connect, uint arg_memoryType, uint arg_fromTask, ulong arg_atAddress) =>
-        ((delegate* unmanaged<uint, uint, uint, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectUnmapMemory.Value, Native.Library, "IOConnectUnmapMemory"))(arg_connect, arg_memoryType, arg_fromTask, arg_atAddress);
+        PommeFrameworksDispatch.call_uint_uint_uint_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectUnmapMemory.Value, Native.Library, "IOConnectUnmapMemory"), arg_connect, arg_memoryType, arg_fromTask, arg_atAddress, "IOConnectUnmapMemory");
     private static class Cache_IOConnectUnmapMemory64 { internal static nint Value; }
     public static int IOConnectUnmapMemory64(uint arg_connect, uint arg_memoryType, uint arg_fromTask, ulong arg_atAddress) =>
-        ((delegate* unmanaged<uint, uint, uint, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectUnmapMemory64.Value, Native.Library, "IOConnectUnmapMemory64"))(arg_connect, arg_memoryType, arg_fromTask, arg_atAddress);
+        PommeFrameworksDispatch.call_uint_uint_uint_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectUnmapMemory64.Value, Native.Library, "IOConnectUnmapMemory64"), arg_connect, arg_memoryType, arg_fromTask, arg_atAddress, "IOConnectUnmapMemory64");
     private static class Cache_IOConnectSetCFProperties { internal static nint Value; }
     public static int IOConnectSetCFProperties(uint arg_connect, void* arg_properties) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_IOConnectSetCFProperties.Value, Native.Library, "IOConnectSetCFProperties"))(arg_connect, arg_properties);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectSetCFProperties.Value, Native.Library, "IOConnectSetCFProperties"), arg_connect, arg_properties, "IOConnectSetCFProperties");
     private static class Cache_IOConnectSetCFProperty { internal static nint Value; }
     public static int IOConnectSetCFProperty(uint arg_connect, void* arg_propertyName, void* arg_property) =>
-        ((delegate* unmanaged<uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_IOConnectSetCFProperty.Value, Native.Library, "IOConnectSetCFProperty"))(arg_connect, arg_propertyName, arg_property);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectSetCFProperty.Value, Native.Library, "IOConnectSetCFProperty"), arg_connect, arg_propertyName, arg_property, "IOConnectSetCFProperty");
     private static class Cache_IOConnectCallMethod { internal static nint Value; }
     public static int IOConnectCallMethod(uint arg_connection, uint arg_selector, ulong* arg_input, uint arg_inputCnt, void* arg_inputStruct, nuint arg_inputStructCnt, ulong* arg_output, uint* arg_outputCnt, void* arg_outputStruct, nuint* arg_outputStructCnt) =>
-        ((delegate* unmanaged<uint, uint, ulong*, uint, void*, nuint, ulong*, uint*, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_IOConnectCallMethod.Value, Native.Library, "IOConnectCallMethod"))(arg_connection, arg_selector, arg_input, arg_inputCnt, arg_inputStruct, arg_inputStructCnt, arg_output, arg_outputCnt, arg_outputStruct, arg_outputStructCnt);
+        PommeFrameworksDispatch.call_uint_uint_ptr_uint_ptr_nuint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectCallMethod.Value, Native.Library, "IOConnectCallMethod"), arg_connection, arg_selector, arg_input, arg_inputCnt, arg_inputStruct, arg_inputStructCnt, arg_output, arg_outputCnt, arg_outputStruct, arg_outputStructCnt, "IOConnectCallMethod");
     private static class Cache_IOConnectCallAsyncMethod { internal static nint Value; }
     public static int IOConnectCallAsyncMethod(uint arg_connection, uint arg_selector, uint arg_wake_port, ulong* arg_reference, uint arg_referenceCnt, ulong* arg_input, uint arg_inputCnt, void* arg_inputStruct, nuint arg_inputStructCnt, ulong* arg_output, uint* arg_outputCnt, void* arg_outputStruct, nuint* arg_outputStructCnt) =>
-        ((delegate* unmanaged<uint, uint, uint, ulong*, uint, ulong*, uint, void*, nuint, ulong*, uint*, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_IOConnectCallAsyncMethod.Value, Native.Library, "IOConnectCallAsyncMethod"))(arg_connection, arg_selector, arg_wake_port, arg_reference, arg_referenceCnt, arg_input, arg_inputCnt, arg_inputStruct, arg_inputStructCnt, arg_output, arg_outputCnt, arg_outputStruct, arg_outputStructCnt);
+        PommeFrameworksDispatch.call_uint_uint_uint_ptr_uint_ptr_uint_ptr_nuint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectCallAsyncMethod.Value, Native.Library, "IOConnectCallAsyncMethod"), arg_connection, arg_selector, arg_wake_port, arg_reference, arg_referenceCnt, arg_input, arg_inputCnt, arg_inputStruct, arg_inputStructCnt, arg_output, arg_outputCnt, arg_outputStruct, arg_outputStructCnt, "IOConnectCallAsyncMethod");
     private static class Cache_IOConnectCallStructMethod { internal static nint Value; }
     public static int IOConnectCallStructMethod(uint arg_connection, uint arg_selector, void* arg_inputStruct, nuint arg_inputStructCnt, void* arg_outputStruct, nuint* arg_outputStructCnt) =>
-        ((delegate* unmanaged<uint, uint, void*, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_IOConnectCallStructMethod.Value, Native.Library, "IOConnectCallStructMethod"))(arg_connection, arg_selector, arg_inputStruct, arg_inputStructCnt, arg_outputStruct, arg_outputStructCnt);
+        PommeFrameworksDispatch.call_uint_uint_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectCallStructMethod.Value, Native.Library, "IOConnectCallStructMethod"), arg_connection, arg_selector, arg_inputStruct, arg_inputStructCnt, arg_outputStruct, arg_outputStructCnt, "IOConnectCallStructMethod");
     private static class Cache_IOConnectCallAsyncStructMethod { internal static nint Value; }
     public static int IOConnectCallAsyncStructMethod(uint arg_connection, uint arg_selector, uint arg_wake_port, ulong* arg_reference, uint arg_referenceCnt, void* arg_inputStruct, nuint arg_inputStructCnt, void* arg_outputStruct, nuint* arg_outputStructCnt) =>
-        ((delegate* unmanaged<uint, uint, uint, ulong*, uint, void*, nuint, void*, nuint*, int>) ObjCRuntime.Export(ref Cache_IOConnectCallAsyncStructMethod.Value, Native.Library, "IOConnectCallAsyncStructMethod"))(arg_connection, arg_selector, arg_wake_port, arg_reference, arg_referenceCnt, arg_inputStruct, arg_inputStructCnt, arg_outputStruct, arg_outputStructCnt);
+        PommeFrameworksDispatch.call_uint_uint_uint_ptr_uint_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectCallAsyncStructMethod.Value, Native.Library, "IOConnectCallAsyncStructMethod"), arg_connection, arg_selector, arg_wake_port, arg_reference, arg_referenceCnt, arg_inputStruct, arg_inputStructCnt, arg_outputStruct, arg_outputStructCnt, "IOConnectCallAsyncStructMethod");
     private static class Cache_IOConnectCallScalarMethod { internal static nint Value; }
     public static int IOConnectCallScalarMethod(uint arg_connection, uint arg_selector, ulong* arg_input, uint arg_inputCnt, ulong* arg_output, uint* arg_outputCnt) =>
-        ((delegate* unmanaged<uint, uint, ulong*, uint, ulong*, uint*, int>) ObjCRuntime.Export(ref Cache_IOConnectCallScalarMethod.Value, Native.Library, "IOConnectCallScalarMethod"))(arg_connection, arg_selector, arg_input, arg_inputCnt, arg_output, arg_outputCnt);
+        PommeFrameworksDispatch.call_uint_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectCallScalarMethod.Value, Native.Library, "IOConnectCallScalarMethod"), arg_connection, arg_selector, arg_input, arg_inputCnt, arg_output, arg_outputCnt, "IOConnectCallScalarMethod");
     private static class Cache_IOConnectCallAsyncScalarMethod { internal static nint Value; }
     public static int IOConnectCallAsyncScalarMethod(uint arg_connection, uint arg_selector, uint arg_wake_port, ulong* arg_reference, uint arg_referenceCnt, ulong* arg_input, uint arg_inputCnt, ulong* arg_output, uint* arg_outputCnt) =>
-        ((delegate* unmanaged<uint, uint, uint, ulong*, uint, ulong*, uint, ulong*, uint*, int>) ObjCRuntime.Export(ref Cache_IOConnectCallAsyncScalarMethod.Value, Native.Library, "IOConnectCallAsyncScalarMethod"))(arg_connection, arg_selector, arg_wake_port, arg_reference, arg_referenceCnt, arg_input, arg_inputCnt, arg_output, arg_outputCnt);
+        PommeFrameworksDispatch.call_uint_uint_uint_ptr_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectCallAsyncScalarMethod.Value, Native.Library, "IOConnectCallAsyncScalarMethod"), arg_connection, arg_selector, arg_wake_port, arg_reference, arg_referenceCnt, arg_input, arg_inputCnt, arg_output, arg_outputCnt, "IOConnectCallAsyncScalarMethod");
     private static class Cache_IOConnectTrap0 { internal static nint Value; }
     public static int IOConnectTrap0(uint arg_connect, uint arg_index) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_IOConnectTrap0.Value, Native.Library, "IOConnectTrap0"))(arg_connect, arg_index);
+        PommeFrameworksDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_IOConnectTrap0.Value, Native.Library, "IOConnectTrap0"), arg_connect, arg_index, "IOConnectTrap0");
     private static class Cache_IOConnectTrap1 { internal static nint Value; }
     public static int IOConnectTrap1(uint arg_connect, uint arg_index, ulong arg_p1) =>
-        ((delegate* unmanaged<uint, uint, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectTrap1.Value, Native.Library, "IOConnectTrap1"))(arg_connect, arg_index, arg_p1);
+        PommeFrameworksDispatch.call_uint_uint_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectTrap1.Value, Native.Library, "IOConnectTrap1"), arg_connect, arg_index, arg_p1, "IOConnectTrap1");
     private static class Cache_IOConnectTrap2 { internal static nint Value; }
     public static int IOConnectTrap2(uint arg_connect, uint arg_index, ulong arg_p1, ulong arg_p2) =>
-        ((delegate* unmanaged<uint, uint, ulong, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectTrap2.Value, Native.Library, "IOConnectTrap2"))(arg_connect, arg_index, arg_p1, arg_p2);
+        PommeFrameworksDispatch.call_uint_uint_ulong_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectTrap2.Value, Native.Library, "IOConnectTrap2"), arg_connect, arg_index, arg_p1, arg_p2, "IOConnectTrap2");
     private static class Cache_IOConnectTrap3 { internal static nint Value; }
     public static int IOConnectTrap3(uint arg_connect, uint arg_index, ulong arg_p1, ulong arg_p2, ulong arg_p3) =>
-        ((delegate* unmanaged<uint, uint, ulong, ulong, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectTrap3.Value, Native.Library, "IOConnectTrap3"))(arg_connect, arg_index, arg_p1, arg_p2, arg_p3);
+        PommeFrameworksDispatch.call_uint_uint_ulong_ulong_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectTrap3.Value, Native.Library, "IOConnectTrap3"), arg_connect, arg_index, arg_p1, arg_p2, arg_p3, "IOConnectTrap3");
     private static class Cache_IOConnectTrap4 { internal static nint Value; }
     public static int IOConnectTrap4(uint arg_connect, uint arg_index, ulong arg_p1, ulong arg_p2, ulong arg_p3, ulong arg_p4) =>
-        ((delegate* unmanaged<uint, uint, ulong, ulong, ulong, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectTrap4.Value, Native.Library, "IOConnectTrap4"))(arg_connect, arg_index, arg_p1, arg_p2, arg_p3, arg_p4);
+        PommeFrameworksDispatch.call_uint_uint_ulong_ulong_ulong_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectTrap4.Value, Native.Library, "IOConnectTrap4"), arg_connect, arg_index, arg_p1, arg_p2, arg_p3, arg_p4, "IOConnectTrap4");
     private static class Cache_IOConnectTrap5 { internal static nint Value; }
     public static int IOConnectTrap5(uint arg_connect, uint arg_index, ulong arg_p1, ulong arg_p2, ulong arg_p3, ulong arg_p4, ulong arg_p5) =>
-        ((delegate* unmanaged<uint, uint, ulong, ulong, ulong, ulong, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectTrap5.Value, Native.Library, "IOConnectTrap5"))(arg_connect, arg_index, arg_p1, arg_p2, arg_p3, arg_p4, arg_p5);
+        PommeFrameworksDispatch.call_uint_uint_ulong_ulong_ulong_ulong_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectTrap5.Value, Native.Library, "IOConnectTrap5"), arg_connect, arg_index, arg_p1, arg_p2, arg_p3, arg_p4, arg_p5, "IOConnectTrap5");
     private static class Cache_IOConnectTrap6 { internal static nint Value; }
     public static int IOConnectTrap6(uint arg_connect, uint arg_index, ulong arg_p1, ulong arg_p2, ulong arg_p3, ulong arg_p4, ulong arg_p5, ulong arg_p6) =>
-        ((delegate* unmanaged<uint, uint, ulong, ulong, ulong, ulong, ulong, ulong, int>) ObjCRuntime.Export(ref Cache_IOConnectTrap6.Value, Native.Library, "IOConnectTrap6"))(arg_connect, arg_index, arg_p1, arg_p2, arg_p3, arg_p4, arg_p5, arg_p6);
+        PommeFrameworksDispatch.call_uint_uint_ulong_ulong_ulong_ulong_ulong_ulong_int(ObjCRuntime.Export(ref Cache_IOConnectTrap6.Value, Native.Library, "IOConnectTrap6"), arg_connect, arg_index, arg_p1, arg_p2, arg_p3, arg_p4, arg_p5, arg_p6, "IOConnectTrap6");
     private static class Cache_IOConnectAddClient { internal static nint Value; }
     public static int IOConnectAddClient(uint arg_connect, uint arg_client) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_IOConnectAddClient.Value, Native.Library, "IOConnectAddClient"))(arg_connect, arg_client);
+        PommeFrameworksDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_IOConnectAddClient.Value, Native.Library, "IOConnectAddClient"), arg_connect, arg_client, "IOConnectAddClient");
     private static class Cache_IORegistryGetRootEntry { internal static nint Value; }
     public static uint IORegistryGetRootEntry(uint arg_mainPort) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_IORegistryGetRootEntry.Value, Native.Library, "IORegistryGetRootEntry"))(arg_mainPort);
+        PommeFrameworksDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_IORegistryGetRootEntry.Value, Native.Library, "IORegistryGetRootEntry"), arg_mainPort, "IORegistryGetRootEntry");
     private static class Cache_IORegistryEntryFromPath { internal static nint Value; }
     public static uint IORegistryEntryFromPath(uint arg_mainPort, sbyte* arg_path) =>
-        ((delegate* unmanaged<uint, sbyte*, uint>) ObjCRuntime.Export(ref Cache_IORegistryEntryFromPath.Value, Native.Library, "IORegistryEntryFromPath"))(arg_mainPort, arg_path);
+        PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IORegistryEntryFromPath.Value, Native.Library, "IORegistryEntryFromPath"), arg_mainPort, arg_path, "IORegistryEntryFromPath");
     private static class Cache_IORegistryEntryCopyFromPath { internal static nint Value; }
     public static uint IORegistryEntryCopyFromPath(uint arg_mainPort, void* arg_path) =>
-        ((delegate* unmanaged<uint, void*, uint>) ObjCRuntime.Export(ref Cache_IORegistryEntryCopyFromPath.Value, Native.Library, "IORegistryEntryCopyFromPath"))(arg_mainPort, arg_path);
+        PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IORegistryEntryCopyFromPath.Value, Native.Library, "IORegistryEntryCopyFromPath"), arg_mainPort, arg_path, "IORegistryEntryCopyFromPath");
     private static class Cache_IORegistryCreateIterator { internal static nint Value; }
     public static int IORegistryCreateIterator(uint arg_mainPort, sbyte* arg_plane, uint arg_options, uint* arg_iterator) =>
-        ((delegate* unmanaged<uint, sbyte*, uint, uint*, int>) ObjCRuntime.Export(ref Cache_IORegistryCreateIterator.Value, Native.Library, "IORegistryCreateIterator"))(arg_mainPort, arg_plane, arg_options, arg_iterator);
+        PommeFrameworksDispatch.call_uint_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryCreateIterator.Value, Native.Library, "IORegistryCreateIterator"), arg_mainPort, arg_plane, arg_options, arg_iterator, "IORegistryCreateIterator");
     private static class Cache_IORegistryEntryCreateIterator { internal static nint Value; }
     public static int IORegistryEntryCreateIterator(uint arg_entry, sbyte* arg_plane, uint arg_options, uint* arg_iterator) =>
-        ((delegate* unmanaged<uint, sbyte*, uint, uint*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryCreateIterator.Value, Native.Library, "IORegistryEntryCreateIterator"))(arg_entry, arg_plane, arg_options, arg_iterator);
+        PommeFrameworksDispatch.call_uint_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryCreateIterator.Value, Native.Library, "IORegistryEntryCreateIterator"), arg_entry, arg_plane, arg_options, arg_iterator, "IORegistryEntryCreateIterator");
     private static class Cache_IORegistryIteratorEnterEntry { internal static nint Value; }
     public static int IORegistryIteratorEnterEntry(uint arg_iterator) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_IORegistryIteratorEnterEntry.Value, Native.Library, "IORegistryIteratorEnterEntry"))(arg_iterator);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IORegistryIteratorEnterEntry.Value, Native.Library, "IORegistryIteratorEnterEntry"), arg_iterator, "IORegistryIteratorEnterEntry");
     private static class Cache_IORegistryIteratorExitEntry { internal static nint Value; }
     public static int IORegistryIteratorExitEntry(uint arg_iterator) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_IORegistryIteratorExitEntry.Value, Native.Library, "IORegistryIteratorExitEntry"))(arg_iterator);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IORegistryIteratorExitEntry.Value, Native.Library, "IORegistryIteratorExitEntry"), arg_iterator, "IORegistryIteratorExitEntry");
     private static class Cache_IORegistryEntryGetName { internal static nint Value; }
     public static int IORegistryEntryGetName(uint arg_entry, sbyte* arg_name) =>
-        ((delegate* unmanaged<uint, sbyte*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetName.Value, Native.Library, "IORegistryEntryGetName"))(arg_entry, arg_name);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetName.Value, Native.Library, "IORegistryEntryGetName"), arg_entry, arg_name, "IORegistryEntryGetName");
     private static class Cache_IORegistryEntryGetNameInPlane { internal static nint Value; }
     public static int IORegistryEntryGetNameInPlane(uint arg_entry, sbyte* arg_plane, sbyte* arg_name) =>
-        ((delegate* unmanaged<uint, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetNameInPlane.Value, Native.Library, "IORegistryEntryGetNameInPlane"))(arg_entry, arg_plane, arg_name);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetNameInPlane.Value, Native.Library, "IORegistryEntryGetNameInPlane"), arg_entry, arg_plane, arg_name, "IORegistryEntryGetNameInPlane");
     private static class Cache_IORegistryEntryGetLocationInPlane { internal static nint Value; }
     public static int IORegistryEntryGetLocationInPlane(uint arg_entry, sbyte* arg_plane, sbyte* arg_location) =>
-        ((delegate* unmanaged<uint, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetLocationInPlane.Value, Native.Library, "IORegistryEntryGetLocationInPlane"))(arg_entry, arg_plane, arg_location);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetLocationInPlane.Value, Native.Library, "IORegistryEntryGetLocationInPlane"), arg_entry, arg_plane, arg_location, "IORegistryEntryGetLocationInPlane");
     private static class Cache_IORegistryEntryGetPath { internal static nint Value; }
     public static int IORegistryEntryGetPath(uint arg_entry, sbyte* arg_plane, sbyte* arg_path) =>
-        ((delegate* unmanaged<uint, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetPath.Value, Native.Library, "IORegistryEntryGetPath"))(arg_entry, arg_plane, arg_path);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetPath.Value, Native.Library, "IORegistryEntryGetPath"), arg_entry, arg_plane, arg_path, "IORegistryEntryGetPath");
     private static class Cache_IORegistryEntryCopyPath { internal static nint Value; }
     public static void* IORegistryEntryCopyPath(uint arg_entry, sbyte* arg_plane) =>
-        ((delegate* unmanaged<uint, sbyte*, void*>) ObjCRuntime.Export(ref Cache_IORegistryEntryCopyPath.Value, Native.Library, "IORegistryEntryCopyPath"))(arg_entry, arg_plane);
+        PommeFrameworksDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntryCopyPath.Value, Native.Library, "IORegistryEntryCopyPath"), arg_entry, arg_plane, "IORegistryEntryCopyPath");
     private static class Cache_IORegistryEntryGetRegistryEntryID { internal static nint Value; }
     public static int IORegistryEntryGetRegistryEntryID(uint arg_entry, ulong* arg_entryID) =>
-        ((delegate* unmanaged<uint, ulong*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetRegistryEntryID.Value, Native.Library, "IORegistryEntryGetRegistryEntryID"))(arg_entry, arg_entryID);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetRegistryEntryID.Value, Native.Library, "IORegistryEntryGetRegistryEntryID"), arg_entry, arg_entryID, "IORegistryEntryGetRegistryEntryID");
     private static class Cache_IORegistryEntryCreateCFProperties { internal static nint Value; }
     public static int IORegistryEntryCreateCFProperties(uint arg_entry, void** arg_properties, void* arg_allocator, uint arg_options) =>
-        ((delegate* unmanaged<uint, void**, void*, uint, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryCreateCFProperties.Value, Native.Library, "IORegistryEntryCreateCFProperties"))(arg_entry, arg_properties, arg_allocator, arg_options);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_IORegistryEntryCreateCFProperties.Value, Native.Library, "IORegistryEntryCreateCFProperties"), arg_entry, arg_properties, arg_allocator, arg_options, "IORegistryEntryCreateCFProperties");
     private static class Cache_IORegistryEntryCreateCFProperty { internal static nint Value; }
     public static void* IORegistryEntryCreateCFProperty(uint arg_entry, void* arg_key, void* arg_allocator, uint arg_options) =>
-        ((delegate* unmanaged<uint, void*, void*, uint, void*>) ObjCRuntime.Export(ref Cache_IORegistryEntryCreateCFProperty.Value, Native.Library, "IORegistryEntryCreateCFProperty"))(arg_entry, arg_key, arg_allocator, arg_options);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntryCreateCFProperty.Value, Native.Library, "IORegistryEntryCreateCFProperty"), arg_entry, arg_key, arg_allocator, arg_options, "IORegistryEntryCreateCFProperty");
     private static class Cache_IORegistryEntrySearchCFProperty { internal static nint Value; }
     public static void* IORegistryEntrySearchCFProperty(uint arg_entry, sbyte* arg_plane, void* arg_key, void* arg_allocator, uint arg_options) =>
-        ((delegate* unmanaged<uint, sbyte*, void*, void*, uint, void*>) ObjCRuntime.Export(ref Cache_IORegistryEntrySearchCFProperty.Value, Native.Library, "IORegistryEntrySearchCFProperty"))(arg_entry, arg_plane, arg_key, arg_allocator, arg_options);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntrySearchCFProperty.Value, Native.Library, "IORegistryEntrySearchCFProperty"), arg_entry, arg_plane, arg_key, arg_allocator, arg_options, "IORegistryEntrySearchCFProperty");
     private static class Cache_IORegistryEntryGetProperty { internal static nint Value; }
     public static int IORegistryEntryGetProperty(uint arg_entry, sbyte* arg_propertyName, sbyte* arg_buffer, uint* arg_size) =>
-        ((delegate* unmanaged<uint, sbyte*, sbyte*, uint*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetProperty.Value, Native.Library, "IORegistryEntryGetProperty"))(arg_entry, arg_propertyName, arg_buffer, arg_size);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetProperty.Value, Native.Library, "IORegistryEntryGetProperty"), arg_entry, arg_propertyName, arg_buffer, arg_size, "IORegistryEntryGetProperty");
     private static class Cache_IORegistryEntrySetCFProperties { internal static nint Value; }
     public static int IORegistryEntrySetCFProperties(uint arg_entry, void* arg_properties) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntrySetCFProperties.Value, Native.Library, "IORegistryEntrySetCFProperties"))(arg_entry, arg_properties);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntrySetCFProperties.Value, Native.Library, "IORegistryEntrySetCFProperties"), arg_entry, arg_properties, "IORegistryEntrySetCFProperties");
     private static class Cache_IORegistryEntrySetCFProperty { internal static nint Value; }
     public static int IORegistryEntrySetCFProperty(uint arg_entry, void* arg_propertyName, void* arg_property) =>
-        ((delegate* unmanaged<uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntrySetCFProperty.Value, Native.Library, "IORegistryEntrySetCFProperty"))(arg_entry, arg_propertyName, arg_property);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntrySetCFProperty.Value, Native.Library, "IORegistryEntrySetCFProperty"), arg_entry, arg_propertyName, arg_property, "IORegistryEntrySetCFProperty");
     private static class Cache_IORegistryEntryGetChildIterator { internal static nint Value; }
     public static int IORegistryEntryGetChildIterator(uint arg_entry, sbyte* arg_plane, uint* arg_iterator) =>
-        ((delegate* unmanaged<uint, sbyte*, uint*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetChildIterator.Value, Native.Library, "IORegistryEntryGetChildIterator"))(arg_entry, arg_plane, arg_iterator);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetChildIterator.Value, Native.Library, "IORegistryEntryGetChildIterator"), arg_entry, arg_plane, arg_iterator, "IORegistryEntryGetChildIterator");
     private static class Cache_IORegistryEntryGetChildEntry { internal static nint Value; }
     public static int IORegistryEntryGetChildEntry(uint arg_entry, sbyte* arg_plane, uint* arg_child) =>
-        ((delegate* unmanaged<uint, sbyte*, uint*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetChildEntry.Value, Native.Library, "IORegistryEntryGetChildEntry"))(arg_entry, arg_plane, arg_child);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetChildEntry.Value, Native.Library, "IORegistryEntryGetChildEntry"), arg_entry, arg_plane, arg_child, "IORegistryEntryGetChildEntry");
     private static class Cache_IORegistryEntryGetParentIterator { internal static nint Value; }
     public static int IORegistryEntryGetParentIterator(uint arg_entry, sbyte* arg_plane, uint* arg_iterator) =>
-        ((delegate* unmanaged<uint, sbyte*, uint*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetParentIterator.Value, Native.Library, "IORegistryEntryGetParentIterator"))(arg_entry, arg_plane, arg_iterator);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetParentIterator.Value, Native.Library, "IORegistryEntryGetParentIterator"), arg_entry, arg_plane, arg_iterator, "IORegistryEntryGetParentIterator");
     private static class Cache_IORegistryEntryGetParentEntry { internal static nint Value; }
     public static int IORegistryEntryGetParentEntry(uint arg_entry, sbyte* arg_plane, uint* arg_parent) =>
-        ((delegate* unmanaged<uint, sbyte*, uint*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryGetParentEntry.Value, Native.Library, "IORegistryEntryGetParentEntry"))(arg_entry, arg_plane, arg_parent);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetParentEntry.Value, Native.Library, "IORegistryEntryGetParentEntry"), arg_entry, arg_plane, arg_parent, "IORegistryEntryGetParentEntry");
     private static class Cache_IORegistryEntryInPlane { internal static nint Value; }
     public static int IORegistryEntryInPlane(uint arg_entry, sbyte* arg_plane) =>
-        ((delegate* unmanaged<uint, sbyte*, int>) ObjCRuntime.Export(ref Cache_IORegistryEntryInPlane.Value, Native.Library, "IORegistryEntryInPlane"))(arg_entry, arg_plane);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryInPlane.Value, Native.Library, "IORegistryEntryInPlane"), arg_entry, arg_plane, "IORegistryEntryInPlane");
     private static class Cache_IOServiceMatching { internal static nint Value; }
     public static void* IOServiceMatching(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, void*>) ObjCRuntime.Export(ref Cache_IOServiceMatching.Value, Native.Library, "IOServiceMatching"))(arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOServiceMatching.Value, Native.Library, "IOServiceMatching"), arg_name, "IOServiceMatching");
     private static class Cache_IOServiceNameMatching { internal static nint Value; }
     public static void* IOServiceNameMatching(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, void*>) ObjCRuntime.Export(ref Cache_IOServiceNameMatching.Value, Native.Library, "IOServiceNameMatching"))(arg_name);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOServiceNameMatching.Value, Native.Library, "IOServiceNameMatching"), arg_name, "IOServiceNameMatching");
     private static class Cache_IOBSDNameMatching { internal static nint Value; }
     public static void* IOBSDNameMatching(uint arg_mainPort, uint arg_options, sbyte* arg_bsdName) =>
-        ((delegate* unmanaged<uint, uint, sbyte*, void*>) ObjCRuntime.Export(ref Cache_IOBSDNameMatching.Value, Native.Library, "IOBSDNameMatching"))(arg_mainPort, arg_options, arg_bsdName);
+        PommeFrameworksDispatch.call_uint_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IOBSDNameMatching.Value, Native.Library, "IOBSDNameMatching"), arg_mainPort, arg_options, arg_bsdName, "IOBSDNameMatching");
     private static class Cache_IOOpenFirmwarePathMatching { internal static nint Value; }
     public static void* IOOpenFirmwarePathMatching(uint arg_mainPort, uint arg_options, sbyte* arg_path) =>
-        ((delegate* unmanaged<uint, uint, sbyte*, void*>) ObjCRuntime.Export(ref Cache_IOOpenFirmwarePathMatching.Value, Native.Library, "IOOpenFirmwarePathMatching"))(arg_mainPort, arg_options, arg_path);
+        PommeFrameworksDispatch.call_uint_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IOOpenFirmwarePathMatching.Value, Native.Library, "IOOpenFirmwarePathMatching"), arg_mainPort, arg_options, arg_path, "IOOpenFirmwarePathMatching");
     private static class Cache_IORegistryEntryIDMatching { internal static nint Value; }
     public static void* IORegistryEntryIDMatching(ulong arg_entryID) =>
-        ((delegate* unmanaged<ulong, void*>) ObjCRuntime.Export(ref Cache_IORegistryEntryIDMatching.Value, Native.Library, "IORegistryEntryIDMatching"))(arg_entryID);
+        PommeFrameworksDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntryIDMatching.Value, Native.Library, "IORegistryEntryIDMatching"), arg_entryID, "IORegistryEntryIDMatching");
     private static class Cache_IOServiceOFPathToBSDName { internal static nint Value; }
     public static int IOServiceOFPathToBSDName(uint arg_mainPort, sbyte* arg_openFirmwarePath, sbyte* arg_bsdName) =>
-        ((delegate* unmanaged<uint, sbyte*, sbyte*, int>) ObjCRuntime.Export(ref Cache_IOServiceOFPathToBSDName.Value, Native.Library, "IOServiceOFPathToBSDName"))(arg_mainPort, arg_openFirmwarePath, arg_bsdName);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceOFPathToBSDName.Value, Native.Library, "IOServiceOFPathToBSDName"), arg_mainPort, arg_openFirmwarePath, arg_bsdName, "IOServiceOFPathToBSDName");
     private static class Cache_OSGetNotificationFromMessage { internal static nint Value; }
     public static int OSGetNotificationFromMessage(void* arg_msg, uint arg_index, uint* arg_type, ulong* arg_reference, void** arg_content, ulong* arg_size) =>
-        ((delegate* unmanaged<void*, uint, uint*, ulong*, void**, ulong*, int>) ObjCRuntime.Export(ref Cache_OSGetNotificationFromMessage.Value, Native.Library, "OSGetNotificationFromMessage"))(arg_msg, arg_index, arg_type, arg_reference, arg_content, arg_size);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSGetNotificationFromMessage.Value, Native.Library, "OSGetNotificationFromMessage"), arg_msg, arg_index, arg_type, arg_reference, arg_content, arg_size, "OSGetNotificationFromMessage");
     private static class Cache_IOCatalogueSendData { internal static nint Value; }
     public static int IOCatalogueSendData(uint arg_mainPort, uint arg_flag, sbyte* arg_buffer, uint arg_size) =>
-        ((delegate* unmanaged<uint, uint, sbyte*, uint, int>) ObjCRuntime.Export(ref Cache_IOCatalogueSendData.Value, Native.Library, "IOCatalogueSendData"))(arg_mainPort, arg_flag, arg_buffer, arg_size);
+        PommeFrameworksDispatch.call_uint_uint_ptr_uint_int(ObjCRuntime.Export(ref Cache_IOCatalogueSendData.Value, Native.Library, "IOCatalogueSendData"), arg_mainPort, arg_flag, arg_buffer, arg_size, "IOCatalogueSendData");
     private static class Cache_IOCatalogueTerminate { internal static nint Value; }
     public static int IOCatalogueTerminate(uint arg_mainPort, uint arg_flag, sbyte* arg_description) =>
-        ((delegate* unmanaged<uint, uint, sbyte*, int>) ObjCRuntime.Export(ref Cache_IOCatalogueTerminate.Value, Native.Library, "IOCatalogueTerminate"))(arg_mainPort, arg_flag, arg_description);
+        PommeFrameworksDispatch.call_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOCatalogueTerminate.Value, Native.Library, "IOCatalogueTerminate"), arg_mainPort, arg_flag, arg_description, "IOCatalogueTerminate");
     private static class Cache_IOCatalogueGetData { internal static nint Value; }
     public static int IOCatalogueGetData(uint arg_mainPort, uint arg_flag, sbyte** arg_buffer, uint* arg_size) =>
-        ((delegate* unmanaged<uint, uint, sbyte**, uint*, int>) ObjCRuntime.Export(ref Cache_IOCatalogueGetData.Value, Native.Library, "IOCatalogueGetData"))(arg_mainPort, arg_flag, arg_buffer, arg_size);
+        PommeFrameworksDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOCatalogueGetData.Value, Native.Library, "IOCatalogueGetData"), arg_mainPort, arg_flag, arg_buffer, arg_size, "IOCatalogueGetData");
     private static class Cache_IOCatalogueModuleLoaded { internal static nint Value; }
     public static int IOCatalogueModuleLoaded(uint arg_mainPort, sbyte* arg_name) =>
-        ((delegate* unmanaged<uint, sbyte*, int>) ObjCRuntime.Export(ref Cache_IOCatalogueModuleLoaded.Value, Native.Library, "IOCatalogueModuleLoaded"))(arg_mainPort, arg_name);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOCatalogueModuleLoaded.Value, Native.Library, "IOCatalogueModuleLoaded"), arg_mainPort, arg_name, "IOCatalogueModuleLoaded");
     private static class Cache_IOCatalogueReset { internal static nint Value; }
     public static int IOCatalogueReset(uint arg_mainPort, uint arg_flag) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_IOCatalogueReset.Value, Native.Library, "IOCatalogueReset"))(arg_mainPort, arg_flag);
+        PommeFrameworksDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_IOCatalogueReset.Value, Native.Library, "IOCatalogueReset"), arg_mainPort, arg_flag, "IOCatalogueReset");
     private static class Cache_kIOMainPortDefault { internal static nint Value; }
     public static uint kIOMainPortDefault => *(uint*)ObjCRuntime.Export(ref Cache_kIOMainPortDefault.Value, Native.Library, "kIOMainPortDefault");
     private static class Cache_kIOMasterPortDefault { internal static nint Value; }

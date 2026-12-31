@@ -15,13 +15,13 @@ public static unsafe partial class DeviceCheck
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GenerateTokenWithCompletionHandler { internal static nint Value; }
         public void GenerateTokenWithCompletionHandler(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GenerateTokenWithCompletionHandler.Value, Native.Library, "generateTokenWithCompletionHandler:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GenerateTokenWithCompletionHandler.Value, Native.Library, "generateTokenWithCompletionHandler:"u8), arg_completion);
         private static class Cache_CurrentDevice { internal static nint Value; }
         public static DeviceCheck.DCDevice CurrentDevice() =>
-            ((delegate* unmanaged<nint, nint, DeviceCheck.DCDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentDevice.Value, Native.Library, "currentDevice"u8));
+            new DeviceCheck.DCDevice(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentDevice.Value, Native.Library, "currentDevice"u8)));
         private static class Cache_IsSupported { internal static nint Value; }
         public bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
     }
     public readonly partial struct DCAppAttestService(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -32,19 +32,19 @@ public static unsafe partial class DeviceCheck
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GenerateKeyWithCompletionHandler { internal static nint Value; }
         public void GenerateKeyWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GenerateKeyWithCompletionHandler.Value, Native.Library, "generateKeyWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GenerateKeyWithCompletionHandler.Value, Native.Library, "generateKeyWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_AttestKeyClientDataHashCompletionHandler { internal static nint Value; }
         public void AttestKeyClientDataHashCompletionHandler(Foundation.NSString arg_keyId, Foundation.NSData arg_clientDataHash, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttestKeyClientDataHashCompletionHandler.Value, Native.Library, "attestKey:clientDataHash:completionHandler:"u8), arg_keyId, arg_clientDataHash, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AttestKeyClientDataHashCompletionHandler.Value, Native.Library, "attestKey:clientDataHash:completionHandler:"u8), arg_keyId.Handle, arg_clientDataHash.Handle, arg_completionHandler);
         private static class Cache_GenerateAssertionClientDataHashCompletionHandler { internal static nint Value; }
         public void GenerateAssertionClientDataHashCompletionHandler(Foundation.NSString arg_keyId, Foundation.NSData arg_clientDataHash, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GenerateAssertionClientDataHashCompletionHandler.Value, Native.Library, "generateAssertion:clientDataHash:completionHandler:"u8), arg_keyId, arg_clientDataHash, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GenerateAssertionClientDataHashCompletionHandler.Value, Native.Library, "generateAssertion:clientDataHash:completionHandler:"u8), arg_keyId.Handle, arg_clientDataHash.Handle, arg_completionHandler);
         private static class Cache_SharedService { internal static nint Value; }
         public static DeviceCheck.DCAppAttestService SharedService() =>
-            ((delegate* unmanaged<nint, nint, DeviceCheck.DCAppAttestService>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedService.Value, Native.Library, "sharedService"u8));
+            new DeviceCheck.DCAppAttestService(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedService.Value, Native.Library, "sharedService"u8)));
         private static class Cache_IsSupported { internal static nint Value; }
         public bool IsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
     }
     public enum DCError : long
     {

@@ -147,62 +147,62 @@ public static unsafe partial class ForceFeedback
     public const uint kFFAPINonRelRev = unchecked((uint)0);
     private static class Cache_FFCreateDevice { internal static nint Value; }
     public static int FFCreateDevice(uint arg_hidDevice, void** arg_pDeviceReference) =>
-        ((delegate* unmanaged<uint, void**, int>) ObjCRuntime.Export(ref Cache_FFCreateDevice.Value, Native.Library, "FFCreateDevice"))(arg_hidDevice, arg_pDeviceReference);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_FFCreateDevice.Value, Native.Library, "FFCreateDevice"), arg_hidDevice, arg_pDeviceReference, "FFCreateDevice");
     private static class Cache_FFReleaseDevice { internal static nint Value; }
     public static int FFReleaseDevice(void* arg_deviceReference) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_FFReleaseDevice.Value, Native.Library, "FFReleaseDevice"))(arg_deviceReference);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FFReleaseDevice.Value, Native.Library, "FFReleaseDevice"), arg_deviceReference, "FFReleaseDevice");
     private static class Cache_FFIsForceFeedback { internal static nint Value; }
     public static int FFIsForceFeedback(uint arg_hidDevice) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_FFIsForceFeedback.Value, Native.Library, "FFIsForceFeedback"))(arg_hidDevice);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_FFIsForceFeedback.Value, Native.Library, "FFIsForceFeedback"), arg_hidDevice, "FFIsForceFeedback");
     private static class Cache_FFDeviceCreateEffect { internal static nint Value; }
     public static int FFDeviceCreateEffect(void* arg_deviceReference, void* arg_uuidRef, ForceFeedback.FFEFFECT* arg_pEffectDefinition, void** arg_pEffectReference) =>
-        ((delegate* unmanaged<void*, void*, ForceFeedback.FFEFFECT*, void**, int>) ObjCRuntime.Export(ref Cache_FFDeviceCreateEffect.Value, Native.Library, "FFDeviceCreateEffect"))(arg_deviceReference, arg_uuidRef, arg_pEffectDefinition, arg_pEffectReference);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FFDeviceCreateEffect.Value, Native.Library, "FFDeviceCreateEffect"), arg_deviceReference, arg_uuidRef, arg_pEffectDefinition, arg_pEffectReference, "FFDeviceCreateEffect");
     private static class Cache_FFDeviceReleaseEffect { internal static nint Value; }
     public static int FFDeviceReleaseEffect(void* arg_deviceReference, void* arg_effectReference) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_FFDeviceReleaseEffect.Value, Native.Library, "FFDeviceReleaseEffect"))(arg_deviceReference, arg_effectReference);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FFDeviceReleaseEffect.Value, Native.Library, "FFDeviceReleaseEffect"), arg_deviceReference, arg_effectReference, "FFDeviceReleaseEffect");
     private static class Cache_FFDeviceEscape { internal static nint Value; }
     public static int FFDeviceEscape(void* arg_deviceReference, ForceFeedback.FFEFFESCAPE* arg_pFFEffectEscape) =>
-        ((delegate* unmanaged<void*, ForceFeedback.FFEFFESCAPE*, int>) ObjCRuntime.Export(ref Cache_FFDeviceEscape.Value, Native.Library, "FFDeviceEscape"))(arg_deviceReference, arg_pFFEffectEscape);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FFDeviceEscape.Value, Native.Library, "FFDeviceEscape"), arg_deviceReference, arg_pFFEffectEscape, "FFDeviceEscape");
     private static class Cache_FFDeviceGetForceFeedbackState { internal static nint Value; }
     public static int FFDeviceGetForceFeedbackState(void* arg_deviceReference, uint* arg_pFFState) =>
-        ((delegate* unmanaged<void*, uint*, int>) ObjCRuntime.Export(ref Cache_FFDeviceGetForceFeedbackState.Value, Native.Library, "FFDeviceGetForceFeedbackState"))(arg_deviceReference, arg_pFFState);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FFDeviceGetForceFeedbackState.Value, Native.Library, "FFDeviceGetForceFeedbackState"), arg_deviceReference, arg_pFFState, "FFDeviceGetForceFeedbackState");
     private static class Cache_FFDeviceSendForceFeedbackCommand { internal static nint Value; }
     public static int FFDeviceSendForceFeedbackCommand(void* arg_deviceReference, uint arg_flags) =>
-        ((delegate* unmanaged<void*, uint, int>) ObjCRuntime.Export(ref Cache_FFDeviceSendForceFeedbackCommand.Value, Native.Library, "FFDeviceSendForceFeedbackCommand"))(arg_deviceReference, arg_flags);
+        PommeFrameworksDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_FFDeviceSendForceFeedbackCommand.Value, Native.Library, "FFDeviceSendForceFeedbackCommand"), arg_deviceReference, arg_flags, "FFDeviceSendForceFeedbackCommand");
     private static class Cache_FFDeviceSetForceFeedbackProperty { internal static nint Value; }
     public static int FFDeviceSetForceFeedbackProperty(void* arg_deviceReference, uint arg_property, void* arg_pValue) =>
-        ((delegate* unmanaged<void*, uint, void*, int>) ObjCRuntime.Export(ref Cache_FFDeviceSetForceFeedbackProperty.Value, Native.Library, "FFDeviceSetForceFeedbackProperty"))(arg_deviceReference, arg_property, arg_pValue);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_FFDeviceSetForceFeedbackProperty.Value, Native.Library, "FFDeviceSetForceFeedbackProperty"), arg_deviceReference, arg_property, arg_pValue, "FFDeviceSetForceFeedbackProperty");
     private static class Cache_FFDeviceGetForceFeedbackProperty { internal static nint Value; }
     public static int FFDeviceGetForceFeedbackProperty(void* arg_deviceReference, uint arg_property, void* arg_pValue, ulong arg_valueSize) =>
-        ((delegate* unmanaged<void*, uint, void*, ulong, int>) ObjCRuntime.Export(ref Cache_FFDeviceGetForceFeedbackProperty.Value, Native.Library, "FFDeviceGetForceFeedbackProperty"))(arg_deviceReference, arg_property, arg_pValue, arg_valueSize);
+        PommeFrameworksDispatch.call_ptr_uint_ptr_ulong_int(ObjCRuntime.Export(ref Cache_FFDeviceGetForceFeedbackProperty.Value, Native.Library, "FFDeviceGetForceFeedbackProperty"), arg_deviceReference, arg_property, arg_pValue, arg_valueSize, "FFDeviceGetForceFeedbackProperty");
     private static class Cache_FFDeviceSetCooperativeLevel { internal static nint Value; }
     public static int FFDeviceSetCooperativeLevel(void* arg_deviceReference, void* arg_taskIdentifier, uint arg_flags) =>
-        ((delegate* unmanaged<void*, void*, uint, int>) ObjCRuntime.Export(ref Cache_FFDeviceSetCooperativeLevel.Value, Native.Library, "FFDeviceSetCooperativeLevel"))(arg_deviceReference, arg_taskIdentifier, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FFDeviceSetCooperativeLevel.Value, Native.Library, "FFDeviceSetCooperativeLevel"), arg_deviceReference, arg_taskIdentifier, arg_flags, "FFDeviceSetCooperativeLevel");
     private static class Cache_FFDeviceGetForceFeedbackCapabilities { internal static nint Value; }
     public static int FFDeviceGetForceFeedbackCapabilities(void* arg_deviceReference, void* arg_pFFCapabilities) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_FFDeviceGetForceFeedbackCapabilities.Value, Native.Library, "FFDeviceGetForceFeedbackCapabilities"))(arg_deviceReference, arg_pFFCapabilities);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FFDeviceGetForceFeedbackCapabilities.Value, Native.Library, "FFDeviceGetForceFeedbackCapabilities"), arg_deviceReference, arg_pFFCapabilities, "FFDeviceGetForceFeedbackCapabilities");
     private static class Cache_FFEffectDownload { internal static nint Value; }
     public static int FFEffectDownload(void* arg_effectReference) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_FFEffectDownload.Value, Native.Library, "FFEffectDownload"))(arg_effectReference);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FFEffectDownload.Value, Native.Library, "FFEffectDownload"), arg_effectReference, "FFEffectDownload");
     private static class Cache_FFEffectEscape { internal static nint Value; }
     public static int FFEffectEscape(void* arg_effectReference, ForceFeedback.FFEFFESCAPE* arg_pFFEffectEscape) =>
-        ((delegate* unmanaged<void*, ForceFeedback.FFEFFESCAPE*, int>) ObjCRuntime.Export(ref Cache_FFEffectEscape.Value, Native.Library, "FFEffectEscape"))(arg_effectReference, arg_pFFEffectEscape);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FFEffectEscape.Value, Native.Library, "FFEffectEscape"), arg_effectReference, arg_pFFEffectEscape, "FFEffectEscape");
     private static class Cache_FFEffectGetEffectStatus { internal static nint Value; }
     public static int FFEffectGetEffectStatus(void* arg_effectReference, uint* arg_pFlags) =>
-        ((delegate* unmanaged<void*, uint*, int>) ObjCRuntime.Export(ref Cache_FFEffectGetEffectStatus.Value, Native.Library, "FFEffectGetEffectStatus"))(arg_effectReference, arg_pFlags);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FFEffectGetEffectStatus.Value, Native.Library, "FFEffectGetEffectStatus"), arg_effectReference, arg_pFlags, "FFEffectGetEffectStatus");
     private static class Cache_FFEffectGetParameters { internal static nint Value; }
     public static int FFEffectGetParameters(void* arg_effectReference, ForceFeedback.FFEFFECT* arg_pFFEffect, uint arg_flags) =>
-        ((delegate* unmanaged<void*, ForceFeedback.FFEFFECT*, uint, int>) ObjCRuntime.Export(ref Cache_FFEffectGetParameters.Value, Native.Library, "FFEffectGetParameters"))(arg_effectReference, arg_pFFEffect, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FFEffectGetParameters.Value, Native.Library, "FFEffectGetParameters"), arg_effectReference, arg_pFFEffect, arg_flags, "FFEffectGetParameters");
     private static class Cache_FFEffectSetParameters { internal static nint Value; }
     public static int FFEffectSetParameters(void* arg_effectReference, ForceFeedback.FFEFFECT* arg_pFFEffect, uint arg_flags) =>
-        ((delegate* unmanaged<void*, ForceFeedback.FFEFFECT*, uint, int>) ObjCRuntime.Export(ref Cache_FFEffectSetParameters.Value, Native.Library, "FFEffectSetParameters"))(arg_effectReference, arg_pFFEffect, arg_flags);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FFEffectSetParameters.Value, Native.Library, "FFEffectSetParameters"), arg_effectReference, arg_pFFEffect, arg_flags, "FFEffectSetParameters");
     private static class Cache_FFEffectStart { internal static nint Value; }
     public static int FFEffectStart(void* arg_effectReference, uint arg_iterations, uint arg_flags) =>
-        ((delegate* unmanaged<void*, uint, uint, int>) ObjCRuntime.Export(ref Cache_FFEffectStart.Value, Native.Library, "FFEffectStart"))(arg_effectReference, arg_iterations, arg_flags);
+        PommeFrameworksDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_FFEffectStart.Value, Native.Library, "FFEffectStart"), arg_effectReference, arg_iterations, arg_flags, "FFEffectStart");
     private static class Cache_FFEffectStop { internal static nint Value; }
     public static int FFEffectStop(void* arg_effectReference) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_FFEffectStop.Value, Native.Library, "FFEffectStop"))(arg_effectReference);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FFEffectStop.Value, Native.Library, "FFEffectStop"), arg_effectReference, "FFEffectStop");
     private static class Cache_FFEffectUnload { internal static nint Value; }
     public static int FFEffectUnload(void* arg_effectReference) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_FFEffectUnload.Value, Native.Library, "FFEffectUnload"))(arg_effectReference);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FFEffectUnload.Value, Native.Library, "FFEffectUnload"), arg_effectReference, "FFEffectUnload");
 }

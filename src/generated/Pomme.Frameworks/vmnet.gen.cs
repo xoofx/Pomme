@@ -40,97 +40,97 @@ public static unsafe partial class vmnet
     }
     private static class Cache_vmnet_start_interface { internal static nint Value; }
     public static void* vmnet_start_interface(ObjCRuntime.NSObject arg_interface_desc, ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, ObjCRuntime.NSObject, nint, void*>) ObjCRuntime.Export(ref Cache_vmnet_start_interface.Value, Native.Library, "vmnet_start_interface"))(arg_interface_desc, arg_queue, arg_handler);
+        PommeFrameworksDispatch.call_nint_nint_nint_ptr(ObjCRuntime.Export(ref Cache_vmnet_start_interface.Value, Native.Library, "vmnet_start_interface"), arg_interface_desc.Handle, arg_queue.Handle, arg_handler, "vmnet_start_interface");
     private static class Cache_vmnet_interface_set_event_callback { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_interface_set_event_callback(void* arg_interface, vmnet.interface_event_t arg_event_mask, ObjCRuntime.NSObject arg_queue, nint arg_callback) =>
-        ((delegate* unmanaged<void*, vmnet.interface_event_t, ObjCRuntime.NSObject, nint, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_interface_set_event_callback.Value, Native.Library, "vmnet_interface_set_event_callback"))(arg_interface, arg_event_mask, arg_queue, arg_callback);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_uint_nint_nint_uint(ObjCRuntime.Export(ref Cache_vmnet_interface_set_event_callback.Value, Native.Library, "vmnet_interface_set_event_callback"), arg_interface, (uint)arg_event_mask, arg_queue.Handle, arg_callback, "vmnet_interface_set_event_callback");
     private static class Cache_vmnet_write { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_write(void* arg_interface, vmnet.vmpktdesc* arg_packets, int* arg_pktcnt) =>
-        ((delegate* unmanaged<void*, vmnet.vmpktdesc*, int*, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_write.Value, Native.Library, "vmnet_write"))(arg_interface, arg_packets, arg_pktcnt);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_vmnet_write.Value, Native.Library, "vmnet_write"), arg_interface, arg_packets, arg_pktcnt, "vmnet_write");
     private static class Cache_vmnet_read { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_read(void* arg_interface, vmnet.vmpktdesc* arg_packets, int* arg_pktcnt) =>
-        ((delegate* unmanaged<void*, vmnet.vmpktdesc*, int*, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_read.Value, Native.Library, "vmnet_read"))(arg_interface, arg_packets, arg_pktcnt);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_vmnet_read.Value, Native.Library, "vmnet_read"), arg_interface, arg_packets, arg_pktcnt, "vmnet_read");
     private static class Cache_vmnet_stop_interface { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_stop_interface(void* arg_interface, ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, nint, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_stop_interface.Value, Native.Library, "vmnet_stop_interface"))(arg_interface, arg_queue, arg_handler);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_nint_nint_uint(ObjCRuntime.Export(ref Cache_vmnet_stop_interface.Value, Native.Library, "vmnet_stop_interface"), arg_interface, arg_queue.Handle, arg_handler, "vmnet_stop_interface");
     private static class Cache_vmnet_interface_remove_port_forwarding_rule { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_interface_remove_port_forwarding_rule(void* arg_interface, byte arg_protocol, ushort arg_external_port, nint arg_handler) =>
-        ((delegate* unmanaged<void*, byte, ushort, nint, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_interface_remove_port_forwarding_rule.Value, Native.Library, "vmnet_interface_remove_port_forwarding_rule"))(arg_interface, arg_protocol, arg_external_port, arg_handler);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_byte_ushort_nint_uint(ObjCRuntime.Export(ref Cache_vmnet_interface_remove_port_forwarding_rule.Value, Native.Library, "vmnet_interface_remove_port_forwarding_rule"), arg_interface, arg_protocol, arg_external_port, arg_handler, "vmnet_interface_remove_port_forwarding_rule");
     private static class Cache_vmnet_port_forwarding_rule_get_details { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_port_forwarding_rule_get_details(ObjCRuntime.NSObject arg_rule, byte* arg_protocol, ushort* arg_external_port, void* arg_internal_address, ushort* arg_internal_port) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, byte*, ushort*, void*, ushort*, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_port_forwarding_rule_get_details.Value, Native.Library, "vmnet_port_forwarding_rule_get_details"))(arg_rule, arg_protocol, arg_external_port, arg_internal_address, arg_internal_port);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_nint_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_vmnet_port_forwarding_rule_get_details.Value, Native.Library, "vmnet_port_forwarding_rule_get_details"), arg_rule.Handle, arg_protocol, arg_external_port, arg_internal_address, arg_internal_port, "vmnet_port_forwarding_rule_get_details");
     private static class Cache_vmnet_interface_get_port_forwarding_rules { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_interface_get_port_forwarding_rules(void* arg_interface, nint arg_handler) =>
-        ((delegate* unmanaged<void*, nint, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_interface_get_port_forwarding_rules.Value, Native.Library, "vmnet_interface_get_port_forwarding_rules"))(arg_interface, arg_handler);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_nint_uint(ObjCRuntime.Export(ref Cache_vmnet_interface_get_port_forwarding_rules.Value, Native.Library, "vmnet_interface_get_port_forwarding_rules"), arg_interface, arg_handler, "vmnet_interface_get_port_forwarding_rules");
     private static class Cache_vmnet_interface_add_ip_port_forwarding_rule { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_interface_add_ip_port_forwarding_rule(void* arg_interface, byte arg_protocol, ushort arg_external_port, byte arg_address_family, void* arg_internal_address, ushort arg_internal_port, nint arg_handler) =>
-        ((delegate* unmanaged<void*, byte, ushort, byte, void*, ushort, nint, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_interface_add_ip_port_forwarding_rule.Value, Native.Library, "vmnet_interface_add_ip_port_forwarding_rule"))(arg_interface, arg_protocol, arg_external_port, arg_address_family, arg_internal_address, arg_internal_port, arg_handler);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_byte_ushort_byte_ptr_ushort_nint_uint(ObjCRuntime.Export(ref Cache_vmnet_interface_add_ip_port_forwarding_rule.Value, Native.Library, "vmnet_interface_add_ip_port_forwarding_rule"), arg_interface, arg_protocol, arg_external_port, arg_address_family, arg_internal_address, arg_internal_port, arg_handler, "vmnet_interface_add_ip_port_forwarding_rule");
     private static class Cache_vmnet_interface_remove_ip_port_forwarding_rule { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_interface_remove_ip_port_forwarding_rule(void* arg_interface, byte arg_protocol, ushort arg_external_port, byte arg_address_family, nint arg_handler) =>
-        ((delegate* unmanaged<void*, byte, ushort, byte, nint, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_interface_remove_ip_port_forwarding_rule.Value, Native.Library, "vmnet_interface_remove_ip_port_forwarding_rule"))(arg_interface, arg_protocol, arg_external_port, arg_address_family, arg_handler);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_byte_ushort_byte_nint_uint(ObjCRuntime.Export(ref Cache_vmnet_interface_remove_ip_port_forwarding_rule.Value, Native.Library, "vmnet_interface_remove_ip_port_forwarding_rule"), arg_interface, arg_protocol, arg_external_port, arg_address_family, arg_handler, "vmnet_interface_remove_ip_port_forwarding_rule");
     private static class Cache_vmnet_ip_port_forwarding_rule_get_details { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_ip_port_forwarding_rule_get_details(ObjCRuntime.NSObject arg_rule, byte* arg_protocol, ushort* arg_external_port, byte arg_address_family, void* arg_internal_address, ushort* arg_internal_port) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, byte*, ushort*, byte, void*, ushort*, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_ip_port_forwarding_rule_get_details.Value, Native.Library, "vmnet_ip_port_forwarding_rule_get_details"))(arg_rule, arg_protocol, arg_external_port, arg_address_family, arg_internal_address, arg_internal_port);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_nint_ptr_ptr_byte_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_vmnet_ip_port_forwarding_rule_get_details.Value, Native.Library, "vmnet_ip_port_forwarding_rule_get_details"), arg_rule.Handle, arg_protocol, arg_external_port, arg_address_family, arg_internal_address, arg_internal_port, "vmnet_ip_port_forwarding_rule_get_details");
     private static class Cache_vmnet_interface_get_ip_port_forwarding_rules { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_interface_get_ip_port_forwarding_rules(void* arg_interface, byte arg_address_family, nint arg_handler) =>
-        ((delegate* unmanaged<void*, byte, nint, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_interface_get_ip_port_forwarding_rules.Value, Native.Library, "vmnet_interface_get_ip_port_forwarding_rules"))(arg_interface, arg_address_family, arg_handler);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_byte_nint_uint(ObjCRuntime.Export(ref Cache_vmnet_interface_get_ip_port_forwarding_rules.Value, Native.Library, "vmnet_interface_get_ip_port_forwarding_rules"), arg_interface, arg_address_family, arg_handler, "vmnet_interface_get_ip_port_forwarding_rules");
     private static class Cache_vmnet_copy_shared_interface_list { internal static nint Value; }
     public static ObjCRuntime.NSObject vmnet_copy_shared_interface_list() =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_vmnet_copy_shared_interface_list.Value, Native.Library, "vmnet_copy_shared_interface_list"))();
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_vmnet_copy_shared_interface_list.Value, Native.Library, "vmnet_copy_shared_interface_list"), "vmnet_copy_shared_interface_list"));
     private static class Cache_vmnet_network_configuration_create { internal static nint Value; }
     public static void* vmnet_network_configuration_create(vmnet.operating_modes_t arg_mode, vmnet.vmnet_return_t* arg_status) =>
-        ((delegate* unmanaged<vmnet.operating_modes_t, vmnet.vmnet_return_t*, void*>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_create.Value, Native.Library, "vmnet_network_configuration_create"))(arg_mode, arg_status);
+        PommeFrameworksDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_create.Value, Native.Library, "vmnet_network_configuration_create"), (uint)arg_mode, arg_status, "vmnet_network_configuration_create");
     private static class Cache_vmnet_network_create { internal static nint Value; }
     public static void* vmnet_network_create(void* arg_configuration, vmnet.vmnet_return_t* arg_status) =>
-        ((delegate* unmanaged<void*, vmnet.vmnet_return_t*, void*>) ObjCRuntime.Export(ref Cache_vmnet_network_create.Value, Native.Library, "vmnet_network_create"))(arg_configuration, arg_status);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_vmnet_network_create.Value, Native.Library, "vmnet_network_create"), arg_configuration, arg_status, "vmnet_network_create");
     private static class Cache_vmnet_network_get_ipv4_subnet { internal static nint Value; }
     public static void vmnet_network_get_ipv4_subnet(void* arg_network, void* arg_subnet, void* arg_mask) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_vmnet_network_get_ipv4_subnet.Value, Native.Library, "vmnet_network_get_ipv4_subnet"))(arg_network, arg_subnet, arg_mask);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_vmnet_network_get_ipv4_subnet.Value, Native.Library, "vmnet_network_get_ipv4_subnet"), arg_network, arg_subnet, arg_mask, "vmnet_network_get_ipv4_subnet");
     private static class Cache_vmnet_network_get_ipv6_prefix { internal static nint Value; }
     public static void vmnet_network_get_ipv6_prefix(void* arg_network, void* arg_prefix, byte* arg_prefix_len) =>
-        ((delegate* unmanaged<void*, void*, byte*, void>) ObjCRuntime.Export(ref Cache_vmnet_network_get_ipv6_prefix.Value, Native.Library, "vmnet_network_get_ipv6_prefix"))(arg_network, arg_prefix, arg_prefix_len);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_vmnet_network_get_ipv6_prefix.Value, Native.Library, "vmnet_network_get_ipv6_prefix"), arg_network, arg_prefix, arg_prefix_len, "vmnet_network_get_ipv6_prefix");
     private static class Cache_vmnet_network_copy_serialization { internal static nint Value; }
     public static ObjCRuntime.NSObject vmnet_network_copy_serialization(void* arg_network, vmnet.vmnet_return_t* arg_status) =>
-        ((delegate* unmanaged<void*, vmnet.vmnet_return_t*, ObjCRuntime.NSObject>) ObjCRuntime.Export(ref Cache_vmnet_network_copy_serialization.Value, Native.Library, "vmnet_network_copy_serialization"))(arg_network, arg_status);
+        new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_ptr_ptr_nint(ObjCRuntime.Export(ref Cache_vmnet_network_copy_serialization.Value, Native.Library, "vmnet_network_copy_serialization"), arg_network, arg_status, "vmnet_network_copy_serialization"));
     private static class Cache_vmnet_network_create_with_serialization { internal static nint Value; }
     public static void* vmnet_network_create_with_serialization(ObjCRuntime.NSObject arg_network, vmnet.vmnet_return_t* arg_status) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, vmnet.vmnet_return_t*, void*>) ObjCRuntime.Export(ref Cache_vmnet_network_create_with_serialization.Value, Native.Library, "vmnet_network_create_with_serialization"))(arg_network, arg_status);
+        PommeFrameworksDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_vmnet_network_create_with_serialization.Value, Native.Library, "vmnet_network_create_with_serialization"), arg_network.Handle, arg_status, "vmnet_network_create_with_serialization");
     private static class Cache_vmnet_interface_start_with_network { internal static nint Value; }
     public static void* vmnet_interface_start_with_network(void* arg_network, ObjCRuntime.NSObject arg_interface_desc, ObjCRuntime.NSObject arg_queue, nint arg_start_block) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.NSObject, ObjCRuntime.NSObject, nint, void*>) ObjCRuntime.Export(ref Cache_vmnet_interface_start_with_network.Value, Native.Library, "vmnet_interface_start_with_network"))(arg_network, arg_interface_desc, arg_queue, arg_start_block);
+        PommeFrameworksDispatch.call_ptr_nint_nint_nint_ptr(ObjCRuntime.Export(ref Cache_vmnet_interface_start_with_network.Value, Native.Library, "vmnet_interface_start_with_network"), arg_network, arg_interface_desc.Handle, arg_queue.Handle, arg_start_block, "vmnet_interface_start_with_network");
     private static class Cache_vmnet_network_configuration_set_external_interface { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_network_configuration_set_external_interface(void* arg_config, sbyte* arg_interface_name) =>
-        ((delegate* unmanaged<void*, sbyte*, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_set_external_interface.Value, Native.Library, "vmnet_network_configuration_set_external_interface"))(arg_config, arg_interface_name);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_set_external_interface.Value, Native.Library, "vmnet_network_configuration_set_external_interface"), arg_config, arg_interface_name, "vmnet_network_configuration_set_external_interface");
     private static class Cache_vmnet_network_configuration_disable_nat44 { internal static nint Value; }
     public static void vmnet_network_configuration_disable_nat44(void* arg_config) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_nat44.Value, Native.Library, "vmnet_network_configuration_disable_nat44"))(arg_config);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_nat44.Value, Native.Library, "vmnet_network_configuration_disable_nat44"), arg_config, "vmnet_network_configuration_disable_nat44");
     private static class Cache_vmnet_network_configuration_disable_nat66 { internal static nint Value; }
     public static void vmnet_network_configuration_disable_nat66(void* arg_config) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_nat66.Value, Native.Library, "vmnet_network_configuration_disable_nat66"))(arg_config);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_nat66.Value, Native.Library, "vmnet_network_configuration_disable_nat66"), arg_config, "vmnet_network_configuration_disable_nat66");
     private static class Cache_vmnet_network_configuration_disable_dhcp { internal static nint Value; }
     public static void vmnet_network_configuration_disable_dhcp(void* arg_config) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_dhcp.Value, Native.Library, "vmnet_network_configuration_disable_dhcp"))(arg_config);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_dhcp.Value, Native.Library, "vmnet_network_configuration_disable_dhcp"), arg_config, "vmnet_network_configuration_disable_dhcp");
     private static class Cache_vmnet_network_configuration_disable_dns_proxy { internal static nint Value; }
     public static void vmnet_network_configuration_disable_dns_proxy(void* arg_config) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_dns_proxy.Value, Native.Library, "vmnet_network_configuration_disable_dns_proxy"))(arg_config);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_dns_proxy.Value, Native.Library, "vmnet_network_configuration_disable_dns_proxy"), arg_config, "vmnet_network_configuration_disable_dns_proxy");
     private static class Cache_vmnet_network_configuration_disable_router_advertisement { internal static nint Value; }
     public static void vmnet_network_configuration_disable_router_advertisement(void* arg_config) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_router_advertisement.Value, Native.Library, "vmnet_network_configuration_disable_router_advertisement"))(arg_config);
+        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_disable_router_advertisement.Value, Native.Library, "vmnet_network_configuration_disable_router_advertisement"), arg_config, "vmnet_network_configuration_disable_router_advertisement");
     private static class Cache_vmnet_network_configuration_set_ipv4_subnet { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_network_configuration_set_ipv4_subnet(void* arg_config, void* arg_subnet_addr, void* arg_subnet_mask) =>
-        ((delegate* unmanaged<void*, void*, void*, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_set_ipv4_subnet.Value, Native.Library, "vmnet_network_configuration_set_ipv4_subnet"))(arg_config, arg_subnet_addr, arg_subnet_mask);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_set_ipv4_subnet.Value, Native.Library, "vmnet_network_configuration_set_ipv4_subnet"), arg_config, arg_subnet_addr, arg_subnet_mask, "vmnet_network_configuration_set_ipv4_subnet");
     private static class Cache_vmnet_network_configuration_set_ipv6_prefix { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_network_configuration_set_ipv6_prefix(void* arg_config, void* arg_prefix, byte arg_len) =>
-        ((delegate* unmanaged<void*, void*, byte, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_set_ipv6_prefix.Value, Native.Library, "vmnet_network_configuration_set_ipv6_prefix"))(arg_config, arg_prefix, arg_len);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_ptr_byte_uint(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_set_ipv6_prefix.Value, Native.Library, "vmnet_network_configuration_set_ipv6_prefix"), arg_config, arg_prefix, arg_len, "vmnet_network_configuration_set_ipv6_prefix");
     private static class Cache_vmnet_network_configuration_add_port_forwarding_rule { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_network_configuration_add_port_forwarding_rule(void* arg_config, byte arg_protocol, byte arg_address_family, ushort arg_internal_port, ushort arg_external_port, void* arg_internal_address) =>
-        ((delegate* unmanaged<void*, byte, byte, ushort, ushort, void*, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_add_port_forwarding_rule.Value, Native.Library, "vmnet_network_configuration_add_port_forwarding_rule"))(arg_config, arg_protocol, arg_address_family, arg_internal_port, arg_external_port, arg_internal_address);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_byte_byte_ushort_ushort_ptr_uint(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_add_port_forwarding_rule.Value, Native.Library, "vmnet_network_configuration_add_port_forwarding_rule"), arg_config, arg_protocol, arg_address_family, arg_internal_port, arg_external_port, arg_internal_address, "vmnet_network_configuration_add_port_forwarding_rule");
     private static class Cache_vmnet_network_configuration_add_dhcp_reservation { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_network_configuration_add_dhcp_reservation(void* arg_config, void* arg_client, void* arg_reservation) =>
-        ((delegate* unmanaged<void*, void*, void*, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_add_dhcp_reservation.Value, Native.Library, "vmnet_network_configuration_add_dhcp_reservation"))(arg_config, arg_client, arg_reservation);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_add_dhcp_reservation.Value, Native.Library, "vmnet_network_configuration_add_dhcp_reservation"), arg_config, arg_client, arg_reservation, "vmnet_network_configuration_add_dhcp_reservation");
     private static class Cache_vmnet_network_configuration_set_mtu { internal static nint Value; }
     public static vmnet.vmnet_return_t vmnet_network_configuration_set_mtu(void* arg_config, uint arg_mtu) =>
-        ((delegate* unmanaged<void*, uint, vmnet.vmnet_return_t>) ObjCRuntime.Export(ref Cache_vmnet_network_configuration_set_mtu.Value, Native.Library, "vmnet_network_configuration_set_mtu"))(arg_config, arg_mtu);
+        (vmnet.vmnet_return_t)PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_vmnet_network_configuration_set_mtu.Value, Native.Library, "vmnet_network_configuration_set_mtu"), arg_config, arg_mtu, "vmnet_network_configuration_set_mtu");
     private static class Cache_vmnet_operation_mode_key { internal static nint Value; }
     public static sbyte* vmnet_operation_mode_key => *(sbyte**)ObjCRuntime.Export(ref Cache_vmnet_operation_mode_key.Value, Native.Library, "vmnet_operation_mode_key");
     private static class Cache_vmnet_shared_interface_name_key { internal static nint Value; }

@@ -23,7 +23,7 @@ public static unsafe partial class _LocationEssentials
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Level { internal static nint Value; }
         public nint Level() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
     }
     public readonly partial struct CLLocationSourceInformation(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -36,13 +36,13 @@ public static unsafe partial class _LocationEssentials
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSoftwareSimulationStateAndExternalAccessoryState { internal static nint Value; }
         public CLLocationSourceInformation InitWithSoftwareSimulationStateAndExternalAccessoryState(bool arg_isSoftware, bool arg_isAccessory) =>
-            ((delegate* unmanaged<nint, nint, bool, bool, CLLocationSourceInformation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSoftwareSimulationStateAndExternalAccessoryState.Value, Native.Library, "initWithSoftwareSimulationState:andExternalAccessoryState:"u8), arg_isSoftware, arg_isAccessory);
+            new CLLocationSourceInformation(PommeAppKitDispatch.msg_nint_nint_bool_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSoftwareSimulationStateAndExternalAccessoryState.Value, Native.Library, "initWithSoftwareSimulationState:andExternalAccessoryState:"u8), arg_isSoftware, arg_isAccessory));
         private static class Cache_IsSimulatedBySoftware { internal static nint Value; }
         public bool IsSimulatedBySoftware() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSimulatedBySoftware.Value, Native.Library, "isSimulatedBySoftware"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSimulatedBySoftware.Value, Native.Library, "isSimulatedBySoftware"u8));
         private static class Cache_IsProducedByAccessory { internal static nint Value; }
         public bool IsProducedByAccessory() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsProducedByAccessory.Value, Native.Library, "isProducedByAccessory"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsProducedByAccessory.Value, Native.Library, "isProducedByAccessory"u8));
     }
     public readonly partial struct CLLocation(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -55,68 +55,68 @@ public static unsafe partial class _LocationEssentials
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithLatitudeLongitude { internal static nint Value; }
         public CLLocation InitWithLatitudeLongitude(double arg_latitude, double arg_longitude) =>
-            ((delegate* unmanaged<nint, nint, double, double, CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLatitudeLongitude.Value, Native.Library, "initWithLatitude:longitude:"u8), arg_latitude, arg_longitude);
+            new CLLocation(PommeAppKitDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLatitudeLongitude.Value, Native.Library, "initWithLatitude:longitude:"u8), arg_latitude, arg_longitude));
         private static class Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp { internal static nint Value; }
         public CLLocation InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp(_LocationEssentials.CLLocationCoordinate2D arg_coordinate, double arg_altitude, double arg_hAccuracy, double arg_vAccuracy, Foundation.NSDate arg_timestamp) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, double, double, Foundation.NSDate, CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:timestamp:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_timestamp);
+            new CLLocation(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:timestamp:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_timestamp.Handle));
         private static class Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp { internal static nint Value; }
         public CLLocation InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp(_LocationEssentials.CLLocationCoordinate2D arg_coordinate, double arg_altitude, double arg_hAccuracy, double arg_vAccuracy, double arg_course, double arg_speed, Foundation.NSDate arg_timestamp) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, double, double, double, double, Foundation.NSDate, CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:speed:timestamp:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_course, arg_speed, arg_timestamp);
+            new CLLocation(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:speed:timestamp:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_course, arg_speed, arg_timestamp.Handle));
         private static class Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp { internal static nint Value; }
         public CLLocation InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp(_LocationEssentials.CLLocationCoordinate2D arg_coordinate, double arg_altitude, double arg_hAccuracy, double arg_vAccuracy, double arg_course, double arg_courseAccuracy, double arg_speed, double arg_speedAccuracy, Foundation.NSDate arg_timestamp) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, double, double, double, double, double, double, Foundation.NSDate, CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_course, arg_courseAccuracy, arg_speed, arg_speedAccuracy, arg_timestamp);
+            new CLLocation(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_course, arg_courseAccuracy, arg_speed, arg_speedAccuracy, arg_timestamp.Handle));
         private static class Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo { internal static nint Value; }
         public CLLocation InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo(_LocationEssentials.CLLocationCoordinate2D arg_coordinate, double arg_altitude, double arg_hAccuracy, double arg_vAccuracy, double arg_course, double arg_courseAccuracy, double arg_speed, double arg_speedAccuracy, Foundation.NSDate arg_timestamp, _LocationEssentials.CLLocationSourceInformation arg_sourceInfo) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, double, double, double, double, double, double, Foundation.NSDate, _LocationEssentials.CLLocationSourceInformation, CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:sourceInfo:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_course, arg_courseAccuracy, arg_speed, arg_speedAccuracy, arg_timestamp, arg_sourceInfo);
+            new CLLocation(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:sourceInfo:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_course, arg_courseAccuracy, arg_speed, arg_speedAccuracy, arg_timestamp.Handle, arg_sourceInfo.Handle));
         private static class Cache_GetDistanceFrom { internal static nint Value; }
         public double GetDistanceFrom(_LocationEssentials.CLLocation arg_location) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDistanceFrom.Value, Native.Library, "getDistanceFrom:"u8), arg_location);
+            PommeAppKitDispatch.msg_nint_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_GetDistanceFrom.Value, Native.Library, "getDistanceFrom:"u8), arg_location.Handle);
         private static class Cache_DistanceFromLocation { internal static nint Value; }
         public double DistanceFromLocation(_LocationEssentials.CLLocation arg_location) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceFromLocation.Value, Native.Library, "distanceFromLocation:"u8), arg_location);
+            PommeAppKitDispatch.msg_nint_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DistanceFromLocation.Value, Native.Library, "distanceFromLocation:"u8), arg_location.Handle);
         private static class Cache_Coordinate { internal static nint Value; }
         public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
+            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_Altitude { internal static nint Value; }
         public double Altitude() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Altitude.Value, Native.Library, "altitude"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Altitude.Value, Native.Library, "altitude"u8));
         private static class Cache_EllipsoidalAltitude { internal static nint Value; }
         public double EllipsoidalAltitude() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EllipsoidalAltitude.Value, Native.Library, "ellipsoidalAltitude"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EllipsoidalAltitude.Value, Native.Library, "ellipsoidalAltitude"u8));
         private static class Cache_HorizontalAccuracy { internal static nint Value; }
         public double HorizontalAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HorizontalAccuracy.Value, Native.Library, "horizontalAccuracy"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_HorizontalAccuracy.Value, Native.Library, "horizontalAccuracy"u8));
         private static class Cache_VerticalAccuracy { internal static nint Value; }
         public double VerticalAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VerticalAccuracy.Value, Native.Library, "verticalAccuracy"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_VerticalAccuracy.Value, Native.Library, "verticalAccuracy"u8));
         private static class Cache_Course { internal static nint Value; }
         public double Course() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Course.Value, Native.Library, "course"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Course.Value, Native.Library, "course"u8));
         private static class Cache_CourseAccuracy { internal static nint Value; }
         public double CourseAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CourseAccuracy.Value, Native.Library, "courseAccuracy"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CourseAccuracy.Value, Native.Library, "courseAccuracy"u8));
         private static class Cache_Speed { internal static nint Value; }
         public double Speed() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
         private static class Cache_SpeedAccuracy { internal static nint Value; }
         public double SpeedAccuracy() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeedAccuracy.Value, Native.Library, "speedAccuracy"u8));
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SpeedAccuracy.Value, Native.Library, "speedAccuracy"u8));
         private static class Cache_Timestamp { internal static nint Value; }
         public Foundation.NSDate Timestamp() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
+            new Foundation.NSDate(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8)));
         private static class Cache_Floor { internal static nint Value; }
         public _LocationEssentials.CLFloor Floor() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLFloor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Floor.Value, Native.Library, "floor"u8));
+            new _LocationEssentials.CLFloor(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Floor.Value, Native.Library, "floor"u8)));
         private static class Cache_SourceInformation { internal static nint Value; }
         public _LocationEssentials.CLLocationSourceInformation SourceInformation() =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationSourceInformation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceInformation.Value, Native.Library, "sourceInformation"u8));
+            new _LocationEssentials.CLLocationSourceInformation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceInformation.Value, Native.Library, "sourceInformation"u8)));
     }
     private static class Cache_CLLocationCoordinate2DIsValid { internal static nint Value; }
     public static bool CLLocationCoordinate2DIsValid(_LocationEssentials.CLLocationCoordinate2D arg_coord) =>
-        ((delegate* unmanaged<_LocationEssentials.CLLocationCoordinate2D, bool>) ObjCRuntime.Export(ref Cache_CLLocationCoordinate2DIsValid.Value, Native.Library, "CLLocationCoordinate2DIsValid"))(arg_coord);
+        PommeAppKitDispatch.call__LocationEssentials_CLLocationCoordinate2D_bool(ObjCRuntime.Export(ref Cache_CLLocationCoordinate2DIsValid.Value, Native.Library, "CLLocationCoordinate2DIsValid"), arg_coord, "CLLocationCoordinate2DIsValid");
     private static class Cache_CLLocationCoordinate2DMake { internal static nint Value; }
     public static _LocationEssentials.CLLocationCoordinate2D CLLocationCoordinate2DMake(double arg_latitude, double arg_longitude) =>
-        ((delegate* unmanaged<double, double, _LocationEssentials.CLLocationCoordinate2D>) ObjCRuntime.Export(ref Cache_CLLocationCoordinate2DMake.Value, Native.Library, "CLLocationCoordinate2DMake"))(arg_latitude, arg_longitude);
+        PommeAppKitDispatch.call_double_double__LocationEssentials_CLLocationCoordinate2D(ObjCRuntime.Export(ref Cache_CLLocationCoordinate2DMake.Value, Native.Library, "CLLocationCoordinate2DMake"), arg_latitude, arg_longitude, "CLLocationCoordinate2DMake");
     private static class Cache_kCLDistanceFilterNone { internal static nint Value; }
     public static double kCLDistanceFilterNone => *(double*)ObjCRuntime.Export(ref Cache_kCLDistanceFilterNone.Value, Native.Library, "kCLDistanceFilterNone");
     private static class Cache_kCLLocationAccuracyBestForNavigation { internal static nint Value; }

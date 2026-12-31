@@ -25,19 +25,19 @@ public static unsafe partial class CoreMIDI
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithChannelEnabledProfilesDisabledProfiles { internal static nint Value; }
         public MIDICIProfileState InitWithChannelEnabledProfilesDisabledProfiles(byte arg_midiChannelNum, Foundation.NSArray arg_enabled, Foundation.NSArray arg_disabled) =>
-            ((delegate* unmanaged<nint, nint, byte, Foundation.NSArray, Foundation.NSArray, MIDICIProfileState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelEnabledProfilesDisabledProfiles.Value, Native.Library, "initWithChannel:enabledProfiles:disabledProfiles:"u8), arg_midiChannelNum, arg_enabled, arg_disabled);
+            new MIDICIProfileState(PommeAppKitDispatch.msg_nint_nint_byte_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelEnabledProfilesDisabledProfiles.Value, Native.Library, "initWithChannel:enabledProfiles:disabledProfiles:"u8), arg_midiChannelNum, arg_enabled.Handle, arg_disabled.Handle));
         private static class Cache_InitWithEnabledProfilesDisabledProfiles { internal static nint Value; }
         public MIDICIProfileState InitWithEnabledProfilesDisabledProfiles(Foundation.NSArray arg_enabled, Foundation.NSArray arg_disabled) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, MIDICIProfileState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnabledProfilesDisabledProfiles.Value, Native.Library, "initWithEnabledProfiles:disabledProfiles:"u8), arg_enabled, arg_disabled);
+            new MIDICIProfileState(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnabledProfilesDisabledProfiles.Value, Native.Library, "initWithEnabledProfiles:disabledProfiles:"u8), arg_enabled.Handle, arg_disabled.Handle));
         private static class Cache_MidiChannel { internal static nint Value; }
         public byte MidiChannel() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MidiChannel.Value, Native.Library, "midiChannel"u8));
+            PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_MidiChannel.Value, Native.Library, "midiChannel"u8));
         private static class Cache_EnabledProfiles { internal static nint Value; }
         public Foundation.NSArray EnabledProfiles() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnabledProfiles.Value, Native.Library, "enabledProfiles"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EnabledProfiles.Value, Native.Library, "enabledProfiles"u8)));
         private static class Cache_DisabledProfiles { internal static nint Value; }
         public Foundation.NSArray DisabledProfiles() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisabledProfiles.Value, Native.Library, "disabledProfiles"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisabledProfiles.Value, Native.Library, "disabledProfiles"u8)));
     }
     public readonly partial struct MIDICIProfile(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -49,16 +49,16 @@ public static unsafe partial class CoreMIDI
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithData { internal static nint Value; }
         public MIDICIProfile InitWithData(Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, MIDICIProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithData.Value, Native.Library, "initWithData:"u8), arg_data);
+            new MIDICIProfile(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithData.Value, Native.Library, "initWithData:"u8), arg_data.Handle));
         private static class Cache_InitWithDataName { internal static nint Value; }
         public MIDICIProfile InitWithDataName(Foundation.NSData arg_data, Foundation.NSString arg_inName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, MIDICIProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataName.Value, Native.Library, "initWithData:name:"u8), arg_data, arg_inName);
+            new MIDICIProfile(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataName.Value, Native.Library, "initWithData:name:"u8), arg_data.Handle, arg_inName.Handle));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_ProfileID { internal static nint Value; }
         public Foundation.NSData ProfileID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfileID.Value, Native.Library, "profileID"u8));
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProfileID.Value, Native.Library, "profileID"u8)));
     }
     [StructLayout(LayoutKind.Explicit, Size = 272, Pack = 4)]
     public partial struct MIDIPacketList
@@ -289,31 +289,31 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_HostWithNameAddressPort { internal static nint Value; }
         public static MIDINetworkHost HostWithNameAddressPort(Foundation.NSString arg_name, Foundation.NSString arg_address, nuint arg_port) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, nuint, MIDINetworkHost>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostWithNameAddressPort.Value, Native.Library, "hostWithName:address:port:"u8), arg_name, arg_address, arg_port);
+            new MIDINetworkHost(PommeAppKitDispatch.msg_nint_nint_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostWithNameAddressPort.Value, Native.Library, "hostWithName:address:port:"u8), arg_name.Handle, arg_address.Handle, arg_port));
         private static class Cache_HostWithNameNetService { internal static nint Value; }
         public static MIDINetworkHost HostWithNameNetService(Foundation.NSString arg_name, Foundation.NSNetService arg_netService) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSNetService, MIDINetworkHost>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostWithNameNetService.Value, Native.Library, "hostWithName:netService:"u8), arg_name, arg_netService);
+            new MIDINetworkHost(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostWithNameNetService.Value, Native.Library, "hostWithName:netService:"u8), arg_name.Handle, arg_netService.Handle));
         private static class Cache_HostWithNameNetServiceNameNetServiceDomain { internal static nint Value; }
         public static MIDINetworkHost HostWithNameNetServiceNameNetServiceDomain(Foundation.NSString arg_name, Foundation.NSString arg_netServiceName, Foundation.NSString arg_netServiceDomain) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, MIDINetworkHost>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostWithNameNetServiceNameNetServiceDomain.Value, Native.Library, "hostWithName:netServiceName:netServiceDomain:"u8), arg_name, arg_netServiceName, arg_netServiceDomain);
+            new MIDINetworkHost(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostWithNameNetServiceNameNetServiceDomain.Value, Native.Library, "hostWithName:netServiceName:netServiceDomain:"u8), arg_name.Handle, arg_netServiceName.Handle, arg_netServiceDomain.Handle));
         private static class Cache_HasSameAddressAs { internal static nint Value; }
         public bool HasSameAddressAs(CoreMIDI.MIDINetworkHost arg_other) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkHost, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasSameAddressAs.Value, Native.Library, "hasSameAddressAs:"u8), arg_other);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasSameAddressAs.Value, Native.Library, "hasSameAddressAs:"u8), arg_other.Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Address { internal static nint Value; }
         public Foundation.NSString Address() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8)));
         private static class Cache_Port { internal static nint Value; }
         public nuint Port() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Port.Value, Native.Library, "port"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Port.Value, Native.Library, "port"u8));
         private static class Cache_NetServiceName { internal static nint Value; }
         public Foundation.NSString NetServiceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetServiceName.Value, Native.Library, "netServiceName"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetServiceName.Value, Native.Library, "netServiceName"u8)));
         private static class Cache_NetServiceDomain { internal static nint Value; }
         public Foundation.NSString NetServiceDomain() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetServiceDomain.Value, Native.Library, "netServiceDomain"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetServiceDomain.Value, Native.Library, "netServiceDomain"u8)));
     }
     public readonly partial struct MIDINetworkConnection(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -324,10 +324,10 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ConnectionWithHost { internal static nint Value; }
         public static MIDINetworkConnection ConnectionWithHost(CoreMIDI.MIDINetworkHost arg_host) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkHost, MIDINetworkConnection>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConnectionWithHost.Value, Native.Library, "connectionWithHost:"u8), arg_host);
+            new MIDINetworkConnection(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConnectionWithHost.Value, Native.Library, "connectionWithHost:"u8), arg_host.Handle));
         private static class Cache_Host { internal static nint Value; }
         public CoreMIDI.MIDINetworkHost Host() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkHost>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Host.Value, Native.Library, "host"u8));
+            new CoreMIDI.MIDINetworkHost(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Host.Value, Native.Library, "host"u8)));
     }
     public readonly partial struct MIDINetworkSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -338,52 +338,52 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultSession { internal static nint Value; }
         public static CoreMIDI.MIDINetworkSession DefaultSession() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSession.Value, Native.Library, "defaultSession"u8));
+            new CoreMIDI.MIDINetworkSession(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSession.Value, Native.Library, "defaultSession"u8)));
         private static class Cache_Contacts { internal static nint Value; }
         public Foundation.NSSet Contacts() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Contacts.Value, Native.Library, "contacts"u8));
+            new Foundation.NSSet(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Contacts.Value, Native.Library, "contacts"u8)));
         private static class Cache_AddContact { internal static nint Value; }
         public bool AddContact(CoreMIDI.MIDINetworkHost arg_contact) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkHost, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddContact.Value, Native.Library, "addContact:"u8), arg_contact);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AddContact.Value, Native.Library, "addContact:"u8), arg_contact.Handle);
         private static class Cache_RemoveContact { internal static nint Value; }
         public bool RemoveContact(CoreMIDI.MIDINetworkHost arg_contact) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkHost, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveContact.Value, Native.Library, "removeContact:"u8), arg_contact);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveContact.Value, Native.Library, "removeContact:"u8), arg_contact.Handle);
         private static class Cache_Connections { internal static nint Value; }
         public Foundation.NSSet Connections() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Connections.Value, Native.Library, "connections"u8));
+            new Foundation.NSSet(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Connections.Value, Native.Library, "connections"u8)));
         private static class Cache_AddConnection { internal static nint Value; }
         public bool AddConnection(CoreMIDI.MIDINetworkConnection arg_connection) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkConnection, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddConnection.Value, Native.Library, "addConnection:"u8), arg_connection);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AddConnection.Value, Native.Library, "addConnection:"u8), arg_connection.Handle);
         private static class Cache_RemoveConnection { internal static nint Value; }
         public bool RemoveConnection(CoreMIDI.MIDINetworkConnection arg_connection) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkConnection, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveConnection.Value, Native.Library, "removeConnection:"u8), arg_connection);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveConnection.Value, Native.Library, "removeConnection:"u8), arg_connection.Handle);
         private static class Cache_SourceEndpoint { internal static nint Value; }
         public uint SourceEndpoint() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceEndpoint.Value, Native.Library, "sourceEndpoint"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_SourceEndpoint.Value, Native.Library, "sourceEndpoint"u8));
         private static class Cache_DestinationEndpoint { internal static nint Value; }
         public uint DestinationEndpoint() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationEndpoint.Value, Native.Library, "destinationEndpoint"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_DestinationEndpoint.Value, Native.Library, "destinationEndpoint"u8));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
+            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
         private static class Cache_NetworkPort { internal static nint Value; }
         public nuint NetworkPort() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkPort.Value, Native.Library, "networkPort"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_NetworkPort.Value, Native.Library, "networkPort"u8));
         private static class Cache_NetworkName { internal static nint Value; }
         public Foundation.NSString NetworkName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkName.Value, Native.Library, "networkName"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkName.Value, Native.Library, "networkName"u8)));
         private static class Cache_LocalName { internal static nint Value; }
         public Foundation.NSString LocalName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalName.Value, Native.Library, "localName"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalName.Value, Native.Library, "localName"u8)));
         private static class Cache_ConnectionPolicy { internal static nint Value; }
         public CoreMIDI.MIDINetworkConnectionPolicy ConnectionPolicy() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkConnectionPolicy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectionPolicy.Value, Native.Library, "connectionPolicy"u8));
+            (CoreMIDI.MIDINetworkConnectionPolicy)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ConnectionPolicy.Value, Native.Library, "connectionPolicy"u8));
         private static class Cache_SetConnectionPolicy { internal static nint Value; }
         public void SetConnectionPolicy(CoreMIDI.MIDINetworkConnectionPolicy arg_connectionPolicy) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDINetworkConnectionPolicy, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionPolicy.Value, Native.Library, "setConnectionPolicy:"u8), arg_connectionPolicy);
+            PommeAppKitDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionPolicy.Value, Native.Library, "setConnectionPolicy:"u8), (ulong)arg_connectionPolicy);
     }
     public readonly partial struct MIDI2DeviceInfo(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -394,19 +394,19 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithManufacturerIDFamilyModelNumberRevisionLevel { internal static nint Value; }
         public MIDI2DeviceInfo InitWithManufacturerIDFamilyModelNumberRevisionLevel(CoreMIDI.MIDI2DeviceManufacturer arg_manufacturerID, ushort arg_family, ushort arg_modelNumber, CoreMIDI.MIDI2DeviceRevisionLevel arg_revisionLevel) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceManufacturer, ushort, ushort, CoreMIDI.MIDI2DeviceRevisionLevel, MIDI2DeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithManufacturerIDFamilyModelNumberRevisionLevel.Value, Native.Library, "initWithManufacturerID:family:modelNumber:revisionLevel:"u8), arg_manufacturerID, arg_family, arg_modelNumber, arg_revisionLevel);
+            new MIDI2DeviceInfo(PommeAppKitDispatch.msg_nint_nint_CoreMIDI_MIDI2DeviceManufacturer_ushort_ushort_CoreMIDI_MIDI2DeviceRevisionLevel_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithManufacturerIDFamilyModelNumberRevisionLevel.Value, Native.Library, "initWithManufacturerID:family:modelNumber:revisionLevel:"u8), arg_manufacturerID, arg_family, arg_modelNumber, arg_revisionLevel));
         private static class Cache_ManufacturerID { internal static nint Value; }
         public CoreMIDI.MIDI2DeviceManufacturer ManufacturerID() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceManufacturer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerID.Value, Native.Library, "manufacturerID"u8));
+            PommeAppKitDispatch.msg_nint_nint_CoreMIDI_MIDI2DeviceManufacturer(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerID.Value, Native.Library, "manufacturerID"u8));
         private static class Cache_Family { internal static nint Value; }
         public ushort Family() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Family.Value, Native.Library, "family"u8));
+            PommeAppKitDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_Family.Value, Native.Library, "family"u8));
         private static class Cache_ModelNumber { internal static nint Value; }
         public ushort ModelNumber() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModelNumber.Value, Native.Library, "modelNumber"u8));
+            PommeAppKitDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_ModelNumber.Value, Native.Library, "modelNumber"u8));
         private static class Cache_RevisionLevel { internal static nint Value; }
         public CoreMIDI.MIDI2DeviceRevisionLevel RevisionLevel() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceRevisionLevel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RevisionLevel.Value, Native.Library, "revisionLevel"u8));
+            PommeAppKitDispatch.msg_nint_nint_CoreMIDI_MIDI2DeviceRevisionLevel(Handle, ObjCRuntime.Selector(ref Cache_RevisionLevel.Value, Native.Library, "revisionLevel"u8));
     }
     public readonly partial struct MIDIUMPEndpoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -417,43 +417,43 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_MIDIProtocol { internal static nint Value; }
         public CoreMIDI.MIDIProtocolID MIDIProtocol() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIProtocolID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MIDIProtocol.Value, Native.Library, "MIDIProtocol"u8));
+            (CoreMIDI.MIDIProtocolID)PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_MIDIProtocol.Value, Native.Library, "MIDIProtocol"u8));
         private static class Cache_SupportedMIDIProtocols { internal static nint Value; }
         public CoreMIDI.MIDIUMPProtocolOptions SupportedMIDIProtocols() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIUMPProtocolOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedMIDIProtocols.Value, Native.Library, "supportedMIDIProtocols"u8));
+            (CoreMIDI.MIDIUMPProtocolOptions)PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_SupportedMIDIProtocols.Value, Native.Library, "supportedMIDIProtocols"u8));
         private static class Cache_MIDIDestination { internal static nint Value; }
         public uint MIDIDestination() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MIDIDestination.Value, Native.Library, "MIDIDestination"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_MIDIDestination.Value, Native.Library, "MIDIDestination"u8));
         private static class Cache_MIDISource { internal static nint Value; }
         public uint MIDISource() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MIDISource.Value, Native.Library, "MIDISource"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_MIDISource.Value, Native.Library, "MIDISource"u8));
         private static class Cache_DeviceInfo { internal static nint Value; }
         public CoreMIDI.MIDI2DeviceInfo DeviceInfo() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8));
+            new CoreMIDI.MIDI2DeviceInfo(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8)));
         private static class Cache_ProductInstanceID { internal static nint Value; }
         public Foundation.NSString ProductInstanceID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductInstanceID.Value, Native.Library, "productInstanceID"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProductInstanceID.Value, Native.Library, "productInstanceID"u8)));
         private static class Cache_HasStaticFunctionBlocks { internal static nint Value; }
         public bool HasStaticFunctionBlocks() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasStaticFunctionBlocks.Value, Native.Library, "hasStaticFunctionBlocks"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasStaticFunctionBlocks.Value, Native.Library, "hasStaticFunctionBlocks"u8));
         private static class Cache_HasJRTSReceiveCapability { internal static nint Value; }
         public bool HasJRTSReceiveCapability() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasJRTSReceiveCapability.Value, Native.Library, "hasJRTSReceiveCapability"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasJRTSReceiveCapability.Value, Native.Library, "hasJRTSReceiveCapability"u8));
         private static class Cache_HasJRTSTransmitCapability { internal static nint Value; }
         public bool HasJRTSTransmitCapability() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasJRTSTransmitCapability.Value, Native.Library, "hasJRTSTransmitCapability"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasJRTSTransmitCapability.Value, Native.Library, "hasJRTSTransmitCapability"u8));
         private static class Cache_EndpointType { internal static nint Value; }
         public CoreMIDI.MIDIUMPCIObjectBackingType EndpointType() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIUMPCIObjectBackingType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndpointType.Value, Native.Library, "endpointType"u8));
+            (CoreMIDI.MIDIUMPCIObjectBackingType)PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_EndpointType.Value, Native.Library, "endpointType"u8));
         private static class Cache_FunctionBlocks { internal static nint Value; }
         public Foundation.NSArray FunctionBlocks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FunctionBlocks.Value, Native.Library, "functionBlocks"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FunctionBlocks.Value, Native.Library, "functionBlocks"u8)));
         private static class Cache_SetFunctionBlocks { internal static nint Value; }
         public void SetFunctionBlocks(Foundation.NSArray arg_functionBlocks) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFunctionBlocks.Value, Native.Library, "setFunctionBlocks:"u8), arg_functionBlocks);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFunctionBlocks.Value, Native.Library, "setFunctionBlocks:"u8), arg_functionBlocks.Handle);
     }
     public readonly partial struct MIDIUMPFunctionBlock(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -464,37 +464,37 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_FunctionBlockID { internal static nint Value; }
         public byte FunctionBlockID() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FunctionBlockID.Value, Native.Library, "functionBlockID"u8));
+            PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_FunctionBlockID.Value, Native.Library, "functionBlockID"u8));
         private static class Cache_Direction { internal static nint Value; }
         public CoreMIDI.MIDIUMPFunctionBlockDirection Direction() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIUMPFunctionBlockDirection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
+            (CoreMIDI.MIDIUMPFunctionBlockDirection)PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
         private static class Cache_FirstGroup { internal static nint Value; }
         public byte FirstGroup() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FirstGroup.Value, Native.Library, "firstGroup"u8));
+            PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_FirstGroup.Value, Native.Library, "firstGroup"u8));
         private static class Cache_TotalGroupsSpanned { internal static nint Value; }
         public byte TotalGroupsSpanned() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalGroupsSpanned.Value, Native.Library, "totalGroupsSpanned"u8));
+            PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_TotalGroupsSpanned.Value, Native.Library, "totalGroupsSpanned"u8));
         private static class Cache_MaxSysEx8Streams { internal static nint Value; }
         public byte MaxSysEx8Streams() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxSysEx8Streams.Value, Native.Library, "maxSysEx8Streams"u8));
+            PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_MaxSysEx8Streams.Value, Native.Library, "maxSysEx8Streams"u8));
         private static class Cache_MIDI1Info { internal static nint Value; }
         public CoreMIDI.MIDIUMPFunctionBlockMIDI1Info MIDI1Info() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIUMPFunctionBlockMIDI1Info>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MIDI1Info.Value, Native.Library, "MIDI1Info"u8));
+            (CoreMIDI.MIDIUMPFunctionBlockMIDI1Info)PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_MIDI1Info.Value, Native.Library, "MIDI1Info"u8));
         private static class Cache_UIHint { internal static nint Value; }
         public CoreMIDI.MIDIUMPFunctionBlockUIHint UIHint() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIUMPFunctionBlockUIHint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UIHint.Value, Native.Library, "UIHint"u8));
+            (CoreMIDI.MIDIUMPFunctionBlockUIHint)PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_UIHint.Value, Native.Library, "UIHint"u8));
         private static class Cache_UMPEndpoint { internal static nint Value; }
         public CoreMIDI.MIDIUMPEndpoint UMPEndpoint() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIUMPEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UMPEndpoint.Value, Native.Library, "UMPEndpoint"u8));
+            new CoreMIDI.MIDIUMPEndpoint(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UMPEndpoint.Value, Native.Library, "UMPEndpoint"u8)));
         private static class Cache_MidiCIDevice { internal static nint Value; }
         public CoreMIDI.MIDICIDevice MidiCIDevice() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MidiCIDevice.Value, Native.Library, "midiCIDevice"u8));
+            new CoreMIDI.MIDICIDevice(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MidiCIDevice.Value, Native.Library, "midiCIDevice"u8)));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
     }
     public readonly partial struct MIDICIDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -505,34 +505,34 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DeviceInfo { internal static nint Value; }
         public CoreMIDI.MIDI2DeviceInfo DeviceInfo() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8));
+            new CoreMIDI.MIDI2DeviceInfo(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8)));
         private static class Cache_MUID { internal static nint Value; }
         public uint MUID() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MUID.Value, Native.Library, "MUID"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_MUID.Value, Native.Library, "MUID"u8));
         private static class Cache_SupportsProtocolNegotiation { internal static nint Value; }
         public bool SupportsProtocolNegotiation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsProtocolNegotiation.Value, Native.Library, "supportsProtocolNegotiation"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsProtocolNegotiation.Value, Native.Library, "supportsProtocolNegotiation"u8));
         private static class Cache_SupportsProfileConfiguration { internal static nint Value; }
         public bool SupportsProfileConfiguration() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsProfileConfiguration.Value, Native.Library, "supportsProfileConfiguration"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsProfileConfiguration.Value, Native.Library, "supportsProfileConfiguration"u8));
         private static class Cache_SupportsPropertyExchange { internal static nint Value; }
         public bool SupportsPropertyExchange() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsPropertyExchange.Value, Native.Library, "supportsPropertyExchange"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsPropertyExchange.Value, Native.Library, "supportsPropertyExchange"u8));
         private static class Cache_SupportsProcessInquiry { internal static nint Value; }
         public bool SupportsProcessInquiry() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsProcessInquiry.Value, Native.Library, "supportsProcessInquiry"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsProcessInquiry.Value, Native.Library, "supportsProcessInquiry"u8));
         private static class Cache_MaxSysExSize { internal static nint Value; }
         public nuint MaxSysExSize() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxSysExSize.Value, Native.Library, "maxSysExSize"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaxSysExSize.Value, Native.Library, "maxSysExSize"u8));
         private static class Cache_MaxPropertyExchangeRequests { internal static nint Value; }
         public nuint MaxPropertyExchangeRequests() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxPropertyExchangeRequests.Value, Native.Library, "maxPropertyExchangeRequests"u8));
+            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaxPropertyExchangeRequests.Value, Native.Library, "maxPropertyExchangeRequests"u8));
         private static class Cache_DeviceType { internal static nint Value; }
         public CoreMIDI.MIDICIDeviceType DeviceType() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDeviceType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceType.Value, Native.Library, "deviceType"u8));
+            (CoreMIDI.MIDICIDeviceType)PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_DeviceType.Value, Native.Library, "deviceType"u8));
         private static class Cache_Profiles { internal static nint Value; }
         public Foundation.NSArray Profiles() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Profiles.Value, Native.Library, "profiles"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Profiles.Value, Native.Library, "profiles"u8)));
     }
     public readonly partial struct MIDIUMPCIProfile(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -543,28 +543,28 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetProfileStateEnabledChannelCountError { internal static nint Value; }
         public bool SetProfileStateEnabledChannelCountError(bool arg_isEnabled, ushort arg_enabledChannelCount, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, bool, ushort, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProfileStateEnabledChannelCountError.Value, Native.Library, "setProfileState:enabledChannelCount:error:"u8), arg_isEnabled, arg_enabledChannelCount, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_bool_ushort_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetProfileStateEnabledChannelCountError.Value, Native.Library, "setProfileState:enabledChannelCount:error:"u8), arg_isEnabled, arg_enabledChannelCount, arg_error);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_ProfileType { internal static nint Value; }
         public CoreMIDI.MIDICIProfileType ProfileType() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfileType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfileType.Value, Native.Library, "profileType"u8));
+            (CoreMIDI.MIDICIProfileType)PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_ProfileType.Value, Native.Library, "profileType"u8));
         private static class Cache_GroupOffset { internal static nint Value; }
         public byte GroupOffset() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GroupOffset.Value, Native.Library, "groupOffset"u8));
+            PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_GroupOffset.Value, Native.Library, "groupOffset"u8));
         private static class Cache_FirstChannel { internal static nint Value; }
         public byte FirstChannel() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FirstChannel.Value, Native.Library, "firstChannel"u8));
+            PommeAppKitDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_FirstChannel.Value, Native.Library, "firstChannel"u8));
         private static class Cache_EnabledChannelCount { internal static nint Value; }
         public ushort EnabledChannelCount() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnabledChannelCount.Value, Native.Library, "enabledChannelCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_EnabledChannelCount.Value, Native.Library, "enabledChannelCount"u8));
         private static class Cache_TotalChannelCount { internal static nint Value; }
         public ushort TotalChannelCount() =>
-            ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalChannelCount.Value, Native.Library, "totalChannelCount"u8));
+            PommeAppKitDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_TotalChannelCount.Value, Native.Library, "totalChannelCount"u8));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
     }
     public readonly partial struct MIDIUMPEndpointManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -575,10 +575,10 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedInstance { internal static nint Value; }
         public static CoreMIDI.MIDIUMPEndpointManager SharedInstance() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIUMPEndpointManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8));
+            new CoreMIDI.MIDIUMPEndpointManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8)));
         private static class Cache_UMPEndpoints { internal static nint Value; }
         public Foundation.NSArray UMPEndpoints() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UMPEndpoints.Value, Native.Library, "UMPEndpoints"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UMPEndpoints.Value, Native.Library, "UMPEndpoints"u8)));
     }
     public readonly partial struct MIDIUMPMutableEndpoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -589,25 +589,25 @@ public static unsafe partial class CoreMIDI
         public CoreMIDI.MIDIUMPEndpoint AsMIDIUMPEndpoint => new(Handle);
         private static class Cache_InitWithNameDeviceInfoProductInstanceIDMIDIProtocolDestinationCallback { internal static nint Value; }
         public MIDIUMPMutableEndpoint InitWithNameDeviceInfoProductInstanceIDMIDIProtocolDestinationCallback(Foundation.NSString arg_name, CoreMIDI.MIDI2DeviceInfo arg_deviceInfo, Foundation.NSString arg_productInstanceID, CoreMIDI.MIDIProtocolID arg_MIDIProtocol, nint arg_destinationCallback) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreMIDI.MIDI2DeviceInfo, Foundation.NSString, CoreMIDI.MIDIProtocolID, nint, MIDIUMPMutableEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameDeviceInfoProductInstanceIDMIDIProtocolDestinationCallback.Value, Native.Library, "initWithName:deviceInfo:productInstanceID:MIDIProtocol:destinationCallback:"u8), arg_name, arg_deviceInfo, arg_productInstanceID, arg_MIDIProtocol, arg_destinationCallback);
+            new MIDIUMPMutableEndpoint(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_int_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameDeviceInfoProductInstanceIDMIDIProtocolDestinationCallback.Value, Native.Library, "initWithName:deviceInfo:productInstanceID:MIDIProtocol:destinationCallback:"u8), arg_name.Handle, arg_deviceInfo.Handle, arg_productInstanceID.Handle, (int)arg_MIDIProtocol, arg_destinationCallback));
         private static class Cache_SetNameError { internal static nint Value; }
         public bool SetNameError(Foundation.NSString arg_name, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNameError.Value, Native.Library, "setName:error:"u8), arg_name, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetNameError.Value, Native.Library, "setName:error:"u8), arg_name.Handle, arg_error);
         private static class Cache_RegisterFunctionBlocksMarkAsStaticError { internal static nint Value; }
         public bool RegisterFunctionBlocksMarkAsStaticError(Foundation.NSArray arg_functionBlocks, bool arg_markAsStatic, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterFunctionBlocksMarkAsStaticError.Value, Native.Library, "registerFunctionBlocks:markAsStatic:error:"u8), arg_functionBlocks, arg_markAsStatic, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RegisterFunctionBlocksMarkAsStaticError.Value, Native.Library, "registerFunctionBlocks:markAsStatic:error:"u8), arg_functionBlocks.Handle, arg_markAsStatic, arg_error);
         private static class Cache_SetEnabledError { internal static nint Value; }
         public bool SetEnabledError(bool arg_isEnabled, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledError.Value, Native.Library, "setEnabled:error:"u8), arg_isEnabled, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledError.Value, Native.Library, "setEnabled:error:"u8), arg_isEnabled, arg_error);
         private static class Cache_MutableFunctionBlocks { internal static nint Value; }
         public Foundation.NSArray MutableFunctionBlocks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MutableFunctionBlocks.Value, Native.Library, "mutableFunctionBlocks"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MutableFunctionBlocks.Value, Native.Library, "mutableFunctionBlocks"u8)));
         private static class Cache_SetMutableFunctionBlocks { internal static nint Value; }
         public void SetMutableFunctionBlocks(Foundation.NSArray arg_mutableFunctionBlocks) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMutableFunctionBlocks.Value, Native.Library, "setMutableFunctionBlocks:"u8), arg_mutableFunctionBlocks);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMutableFunctionBlocks.Value, Native.Library, "setMutableFunctionBlocks:"u8), arg_mutableFunctionBlocks.Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
     }
     public readonly partial struct MIDIUMPMutableFunctionBlock(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -618,19 +618,19 @@ public static unsafe partial class CoreMIDI
         public CoreMIDI.MIDIUMPFunctionBlock AsMIDIUMPFunctionBlock => new(Handle);
         private static class Cache_InitWithNameDirectionFirstGroupTotalGroupsSpannedMaxSysEx8StreamsMIDI1InfoUIHintIsEnabled { internal static nint Value; }
         public MIDIUMPMutableFunctionBlock InitWithNameDirectionFirstGroupTotalGroupsSpannedMaxSysEx8StreamsMIDI1InfoUIHintIsEnabled(Foundation.NSString arg_name, CoreMIDI.MIDIUMPFunctionBlockDirection arg_direction, byte arg_firstGroup, byte arg_totalGroupsSpanned, byte arg_maxSysEx8Streams, CoreMIDI.MIDIUMPFunctionBlockMIDI1Info arg_MIDI1Info, CoreMIDI.MIDIUMPFunctionBlockUIHint arg_UIHint, bool arg_isEnabled) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreMIDI.MIDIUMPFunctionBlockDirection, byte, byte, byte, CoreMIDI.MIDIUMPFunctionBlockMIDI1Info, CoreMIDI.MIDIUMPFunctionBlockUIHint, bool, MIDIUMPMutableFunctionBlock>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameDirectionFirstGroupTotalGroupsSpannedMaxSysEx8StreamsMIDI1InfoUIHintIsEnabled.Value, Native.Library, "initWithName:direction:firstGroup:totalGroupsSpanned:maxSysEx8Streams:MIDI1Info:UIHint:isEnabled:"u8), arg_name, arg_direction, arg_firstGroup, arg_totalGroupsSpanned, arg_maxSysEx8Streams, arg_MIDI1Info, arg_UIHint, arg_isEnabled);
+            new MIDIUMPMutableFunctionBlock(PommeAppKitDispatch.msg_nint_nint_nint_int_byte_byte_byte_int_int_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameDirectionFirstGroupTotalGroupsSpannedMaxSysEx8StreamsMIDI1InfoUIHintIsEnabled.Value, Native.Library, "initWithName:direction:firstGroup:totalGroupsSpanned:maxSysEx8Streams:MIDI1Info:UIHint:isEnabled:"u8), arg_name.Handle, (int)arg_direction, arg_firstGroup, arg_totalGroupsSpanned, arg_maxSysEx8Streams, (int)arg_MIDI1Info, (int)arg_UIHint, arg_isEnabled));
         private static class Cache_SetEnabledError { internal static nint Value; }
         public bool SetEnabledError(bool arg_isEnabled, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledError.Value, Native.Library, "setEnabled:error:"u8), arg_isEnabled, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledError.Value, Native.Library, "setEnabled:error:"u8), arg_isEnabled, arg_error);
         private static class Cache_SetNameError { internal static nint Value; }
         public bool SetNameError(Foundation.NSString arg_name, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNameError.Value, Native.Library, "setName:error:"u8), arg_name, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetNameError.Value, Native.Library, "setName:error:"u8), arg_name.Handle, arg_error);
         private static class Cache_ReconfigureWithFirstGroupDirectionMIDI1InfoUIHintError { internal static nint Value; }
         public bool ReconfigureWithFirstGroupDirectionMIDI1InfoUIHintError(byte arg_firstGroup, CoreMIDI.MIDIUMPFunctionBlockDirection arg_direction, CoreMIDI.MIDIUMPFunctionBlockMIDI1Info arg_MIDI1Info, CoreMIDI.MIDIUMPFunctionBlockUIHint arg_UIHint, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, byte, CoreMIDI.MIDIUMPFunctionBlockDirection, CoreMIDI.MIDIUMPFunctionBlockMIDI1Info, CoreMIDI.MIDIUMPFunctionBlockUIHint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReconfigureWithFirstGroupDirectionMIDI1InfoUIHintError.Value, Native.Library, "reconfigureWithFirstGroup:direction:MIDI1Info:UIHint:error:"u8), arg_firstGroup, arg_direction, arg_MIDI1Info, arg_UIHint, arg_error);
+            PommeAppKitDispatch.msg_nint_nint_byte_int_int_int_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ReconfigureWithFirstGroupDirectionMIDI1InfoUIHintError.Value, Native.Library, "reconfigureWithFirstGroup:direction:MIDI1Info:UIHint:error:"u8), arg_firstGroup, (int)arg_direction, (int)arg_MIDI1Info, (int)arg_UIHint, arg_error);
         private static class Cache_UMPEndpoint { internal static nint Value; }
         public CoreMIDI.MIDIUMPMutableEndpoint UMPEndpoint() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIUMPMutableEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UMPEndpoint.Value, Native.Library, "UMPEndpoint"u8));
+            new CoreMIDI.MIDIUMPMutableEndpoint(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UMPEndpoint.Value, Native.Library, "UMPEndpoint"u8)));
     }
     public readonly partial struct MIDICIDeviceManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -641,10 +641,10 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedInstance { internal static nint Value; }
         public static CoreMIDI.MIDICIDeviceManager SharedInstance() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDeviceManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8));
+            new CoreMIDI.MIDICIDeviceManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8)));
         private static class Cache_DiscoveredCIDevices { internal static nint Value; }
         public Foundation.NSArray DiscoveredCIDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoveredCIDevices.Value, Native.Library, "discoveredCIDevices"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiscoveredCIDevices.Value, Native.Library, "discoveredCIDevices"u8)));
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
     public partial struct MIDICIDeviceIdentification
@@ -675,22 +675,22 @@ public static unsafe partial class CoreMIDI
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithDestinationManufacturerFamilyModelRevision { internal static nint Value; }
         public MIDICIDeviceInfo InitWithDestinationManufacturerFamilyModelRevision(uint arg_midiDestination, Foundation.NSData arg_manufacturer, Foundation.NSData arg_family, Foundation.NSData arg_modelNumber, Foundation.NSData arg_revisionLevel) =>
-            ((delegate* unmanaged<nint, nint, uint, Foundation.NSData, Foundation.NSData, Foundation.NSData, Foundation.NSData, MIDICIDeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationManufacturerFamilyModelRevision.Value, Native.Library, "initWithDestination:manufacturer:family:model:revision:"u8), arg_midiDestination, arg_manufacturer, arg_family, arg_modelNumber, arg_revisionLevel);
+            new MIDICIDeviceInfo(PommeAppKitDispatch.msg_nint_nint_uint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationManufacturerFamilyModelRevision.Value, Native.Library, "initWithDestination:manufacturer:family:model:revision:"u8), arg_midiDestination, arg_manufacturer.Handle, arg_family.Handle, arg_modelNumber.Handle, arg_revisionLevel.Handle));
         private static class Cache_ManufacturerID { internal static nint Value; }
         public Foundation.NSData ManufacturerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerID.Value, Native.Library, "manufacturerID"u8));
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerID.Value, Native.Library, "manufacturerID"u8)));
         private static class Cache_Family { internal static nint Value; }
         public Foundation.NSData Family() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Family.Value, Native.Library, "family"u8));
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Family.Value, Native.Library, "family"u8)));
         private static class Cache_ModelNumber { internal static nint Value; }
         public Foundation.NSData ModelNumber() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModelNumber.Value, Native.Library, "modelNumber"u8));
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModelNumber.Value, Native.Library, "modelNumber"u8)));
         private static class Cache_RevisionLevel { internal static nint Value; }
         public Foundation.NSData RevisionLevel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RevisionLevel.Value, Native.Library, "revisionLevel"u8));
+            new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RevisionLevel.Value, Native.Library, "revisionLevel"u8)));
         private static class Cache_MidiDestination { internal static nint Value; }
         public uint MidiDestination() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MidiDestination.Value, Native.Library, "midiDestination"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_MidiDestination.Value, Native.Library, "midiDestination"u8));
     }
     public readonly partial struct MIDICIDiscoveredNode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -702,19 +702,19 @@ public static unsafe partial class CoreMIDI
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Destination { internal static nint Value; }
         public uint Destination() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Destination.Value, Native.Library, "destination"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Destination.Value, Native.Library, "destination"u8));
         private static class Cache_DeviceInfo { internal static nint Value; }
         public CoreMIDI.MIDICIDeviceInfo DeviceInfo() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8));
+            new CoreMIDI.MIDICIDeviceInfo(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8)));
         private static class Cache_SupportsProfiles { internal static nint Value; }
         public bool SupportsProfiles() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsProfiles.Value, Native.Library, "supportsProfiles"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsProfiles.Value, Native.Library, "supportsProfiles"u8));
         private static class Cache_SupportsProperties { internal static nint Value; }
         public bool SupportsProperties() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsProperties.Value, Native.Library, "supportsProperties"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsProperties.Value, Native.Library, "supportsProperties"u8));
         private static class Cache_MaximumSysExSize { internal static nint Value; }
         public Foundation.NSNumber MaximumSysExSize() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumSysExSize.Value, Native.Library, "maximumSysExSize"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumSysExSize.Value, Native.Library, "maximumSysExSize"u8)));
     }
     public readonly partial struct MIDICISession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -725,49 +725,49 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler { internal static nint Value; }
         public MIDICISession InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler(CoreMIDI.MIDICIDiscoveredNode arg_discoveredNode, nint arg_handler, nint arg_disconnectHandler) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDiscoveredNode, nint, nint, MIDICISession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler.Value, Native.Library, "initWithDiscoveredNode:dataReadyHandler:disconnectHandler:"u8), arg_discoveredNode, arg_handler, arg_disconnectHandler);
+            new MIDICISession(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler.Value, Native.Library, "initWithDiscoveredNode:dataReadyHandler:disconnectHandler:"u8), arg_discoveredNode.Handle, arg_handler, arg_disconnectHandler));
         private static class Cache_ProfileStateForChannel { internal static nint Value; }
         public CoreMIDI.MIDICIProfileState ProfileStateForChannel(byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, CoreMIDI.MIDICIProfileState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfileStateForChannel.Value, Native.Library, "profileStateForChannel:"u8), arg_channel);
+            new CoreMIDI.MIDICIProfileState(PommeAppKitDispatch.msg_nint_nint_byte_nint(Handle, ObjCRuntime.Selector(ref Cache_ProfileStateForChannel.Value, Native.Library, "profileStateForChannel:"u8), arg_channel));
         private static class Cache_EnableProfileOnChannelError { internal static nint Value; }
         public bool EnableProfileOnChannelError(CoreMIDI.MIDICIProfile arg_profile, byte arg_channel, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableProfileOnChannelError.Value, Native.Library, "enableProfile:onChannel:error:"u8), arg_profile, arg_channel, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_byte_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EnableProfileOnChannelError.Value, Native.Library, "enableProfile:onChannel:error:"u8), arg_profile.Handle, arg_channel, arg_outError);
         private static class Cache_DisableProfileOnChannelError { internal static nint Value; }
         public bool DisableProfileOnChannelError(CoreMIDI.MIDICIProfile arg_profile, byte arg_channel, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisableProfileOnChannelError.Value, Native.Library, "disableProfile:onChannel:error:"u8), arg_profile, arg_channel, arg_outError);
+            PommeAppKitDispatch.msg_nint_nint_nint_byte_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_DisableProfileOnChannelError.Value, Native.Library, "disableProfile:onChannel:error:"u8), arg_profile.Handle, arg_channel, arg_outError);
         private static class Cache_SendProfileOnChannelProfileData { internal static nint Value; }
         public bool SendProfileOnChannelProfileData(CoreMIDI.MIDICIProfile arg_profile, byte arg_channel, Foundation.NSData arg_profileSpecificData) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, Foundation.NSData, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendProfileOnChannelProfileData.Value, Native.Library, "sendProfile:onChannel:profileData:"u8), arg_profile, arg_channel, arg_profileSpecificData);
+            PommeAppKitDispatch.msg_nint_nint_nint_byte_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SendProfileOnChannelProfileData.Value, Native.Library, "sendProfile:onChannel:profileData:"u8), arg_profile.Handle, arg_channel, arg_profileSpecificData.Handle);
         private static class Cache_MidiDestination { internal static nint Value; }
         public uint MidiDestination() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MidiDestination.Value, Native.Library, "midiDestination"u8));
+            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_MidiDestination.Value, Native.Library, "midiDestination"u8));
         private static class Cache_SupportsProfileCapability { internal static nint Value; }
         public bool SupportsProfileCapability() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsProfileCapability.Value, Native.Library, "supportsProfileCapability"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsProfileCapability.Value, Native.Library, "supportsProfileCapability"u8));
         private static class Cache_SupportsPropertyCapability { internal static nint Value; }
         public bool SupportsPropertyCapability() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsPropertyCapability.Value, Native.Library, "supportsPropertyCapability"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsPropertyCapability.Value, Native.Library, "supportsPropertyCapability"u8));
         private static class Cache_DeviceInfo { internal static nint Value; }
         public CoreMIDI.MIDICIDeviceInfo DeviceInfo() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8));
+            new CoreMIDI.MIDICIDeviceInfo(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8)));
         private static class Cache_MaxSysExSize { internal static nint Value; }
         public Foundation.NSNumber MaxSysExSize() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxSysExSize.Value, Native.Library, "maxSysExSize"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaxSysExSize.Value, Native.Library, "maxSysExSize"u8)));
         private static class Cache_MaxPropertyRequests { internal static nint Value; }
         public Foundation.NSNumber MaxPropertyRequests() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxPropertyRequests.Value, Native.Library, "maxPropertyRequests"u8));
+            new Foundation.NSNumber(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaxPropertyRequests.Value, Native.Library, "maxPropertyRequests"u8)));
         private static class Cache_ProfileChangedCallback { internal static nint Value; }
         public nint ProfileChangedCallback() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfileChangedCallback.Value, Native.Library, "profileChangedCallback"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProfileChangedCallback.Value, Native.Library, "profileChangedCallback"u8));
         private static class Cache_SetProfileChangedCallback { internal static nint Value; }
         public void SetProfileChangedCallback(nint arg_profileChangedCallback) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProfileChangedCallback.Value, Native.Library, "setProfileChangedCallback:"u8), arg_profileChangedCallback);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProfileChangedCallback.Value, Native.Library, "setProfileChangedCallback:"u8), arg_profileChangedCallback);
         private static class Cache_ProfileSpecificDataHandler { internal static nint Value; }
         public nint ProfileSpecificDataHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfileSpecificDataHandler.Value, Native.Library, "profileSpecificDataHandler"u8));
+            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProfileSpecificDataHandler.Value, Native.Library, "profileSpecificDataHandler"u8));
         private static class Cache_SetProfileSpecificDataHandler { internal static nint Value; }
         public void SetProfileSpecificDataHandler(nint arg_profileSpecificDataHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProfileSpecificDataHandler.Value, Native.Library, "setProfileSpecificDataHandler:"u8), arg_profileSpecificDataHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProfileSpecificDataHandler.Value, Native.Library, "setProfileSpecificDataHandler:"u8), arg_profileSpecificDataHandler);
     }
     public readonly partial struct MIDICIDiscoveryManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -778,10 +778,10 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedInstance { internal static nint Value; }
         public static CoreMIDI.MIDICIDiscoveryManager SharedInstance() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDiscoveryManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8));
+            new CoreMIDI.MIDICIDiscoveryManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8)));
         private static class Cache_DiscoverWithHandler { internal static nint Value; }
         public void DiscoverWithHandler(nint arg_completedHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoverWithHandler.Value, Native.Library, "discoverWithHandler:"u8), arg_completedHandler);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DiscoverWithHandler.Value, Native.Library, "discoverWithHandler:"u8), arg_completedHandler);
     }
     public readonly partial struct MIDICIProfileResponderDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -792,20 +792,20 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ConnectInitiatorWithDeviceInfo { internal static nint Value; }
         public bool ConnectInitiatorWithDeviceInfo(Foundation.NSNumber arg_initiatorMUID, CoreMIDI.MIDICIDeviceInfo arg_deviceInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, CoreMIDI.MIDICIDeviceInfo, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectInitiatorWithDeviceInfo.Value, Native.Library, "connectInitiator:withDeviceInfo:"u8), arg_initiatorMUID, arg_deviceInfo);
+            PommeAppKitDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ConnectInitiatorWithDeviceInfo.Value, Native.Library, "connectInitiator:withDeviceInfo:"u8), arg_initiatorMUID.Handle, arg_deviceInfo.Handle);
         private static class Cache_InitiatorDisconnected { internal static nint Value; }
         public void InitiatorDisconnected(Foundation.NSNumber arg_initiatorMUID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitiatorDisconnected.Value, Native.Library, "initiatorDisconnected:"u8), arg_initiatorMUID);
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InitiatorDisconnected.Value, Native.Library, "initiatorDisconnected:"u8), arg_initiatorMUID.Handle);
         private static class Cache_WillSetProfileOnChannelEnabled { internal static nint Value; }
         public bool CanInvoke_WillSetProfileOnChannelEnabled() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WillSetProfileOnChannelEnabled.Value, Native.Library, "willSetProfile:onChannel:enabled:"u8)));
         public bool WillSetProfileOnChannelEnabled(CoreMIDI.MIDICIProfile arg_aProfile, byte arg_channel, bool arg_shouldEnable) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, bool, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WillSetProfileOnChannelEnabled.Value, Native.Library, "willSetProfile:onChannel:enabled:"u8), arg_aProfile, arg_channel, arg_shouldEnable);
+            PommeAppKitDispatch.msg_nint_nint_nint_byte_bool_bool(Handle, ObjCRuntime.Selector(ref Cache_WillSetProfileOnChannelEnabled.Value, Native.Library, "willSetProfile:onChannel:enabled:"u8), arg_aProfile.Handle, arg_channel, arg_shouldEnable);
         private static class Cache_HandleDataForProfileOnChannelData { internal static nint Value; }
         public bool CanInvoke_HandleDataForProfileOnChannelData() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleDataForProfileOnChannelData.Value, Native.Library, "handleDataForProfile:onChannel:data:"u8)));
         public void HandleDataForProfileOnChannelData(CoreMIDI.MIDICIProfile arg_aProfile, byte arg_channel, Foundation.NSData arg_inData) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleDataForProfileOnChannelData.Value, Native.Library, "handleDataForProfile:onChannel:data:"u8), arg_aProfile, arg_channel, arg_inData);
+            PommeAppKitDispatch.msg_nint_nint_nint_byte_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleDataForProfileOnChannelData.Value, Native.Library, "handleDataForProfile:onChannel:data:"u8), arg_aProfile.Handle, arg_channel, arg_inData.Handle);
     }
     public readonly partial struct MIDICIResponder(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -816,28 +816,28 @@ public static unsafe partial class CoreMIDI
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties { internal static nint Value; }
         public MIDICIResponder InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties(CoreMIDI.MIDICIDeviceInfo arg_deviceInfo, CoreMIDI.MIDICIProfileResponderDelegateProtocol arg_delegate, Foundation.NSArray arg_profileList, bool arg_propertiesSupported) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDeviceInfo, CoreMIDI.MIDICIProfileResponderDelegateProtocol, Foundation.NSArray, bool, MIDICIResponder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties.Value, Native.Library, "initWithDeviceInfo:profileDelegate:profileStates:supportProperties:"u8), arg_deviceInfo, arg_delegate, arg_profileList, arg_propertiesSupported);
+            new MIDICIResponder(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties.Value, Native.Library, "initWithDeviceInfo:profileDelegate:profileStates:supportProperties:"u8), arg_deviceInfo.Handle, arg_delegate.Handle, arg_profileList.Handle, arg_propertiesSupported));
         private static class Cache_NotifyProfileOnChannelIsEnabled { internal static nint Value; }
         public bool NotifyProfileOnChannelIsEnabled(CoreMIDI.MIDICIProfile arg_aProfile, byte arg_channel, bool arg_enabledState) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, bool, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotifyProfileOnChannelIsEnabled.Value, Native.Library, "notifyProfile:onChannel:isEnabled:"u8), arg_aProfile, arg_channel, arg_enabledState);
+            PommeAppKitDispatch.msg_nint_nint_nint_byte_bool_bool(Handle, ObjCRuntime.Selector(ref Cache_NotifyProfileOnChannelIsEnabled.Value, Native.Library, "notifyProfile:onChannel:isEnabled:"u8), arg_aProfile.Handle, arg_channel, arg_enabledState);
         private static class Cache_SendProfileOnChannelProfileData { internal static nint Value; }
         public bool SendProfileOnChannelProfileData(CoreMIDI.MIDICIProfile arg_aProfile, byte arg_channel, Foundation.NSData arg_profileSpecificData) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, Foundation.NSData, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendProfileOnChannelProfileData.Value, Native.Library, "sendProfile:onChannel:profileData:"u8), arg_aProfile, arg_channel, arg_profileSpecificData);
+            PommeAppKitDispatch.msg_nint_nint_nint_byte_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SendProfileOnChannelProfileData.Value, Native.Library, "sendProfile:onChannel:profileData:"u8), arg_aProfile.Handle, arg_channel, arg_profileSpecificData.Handle);
         private static class Cache_Start { internal static nint Value; }
         public bool Start() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
+            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_Initiators { internal static nint Value; }
         public Foundation.NSArray Initiators() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Initiators.Value, Native.Library, "initiators"u8));
+            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Initiators.Value, Native.Library, "initiators"u8)));
         private static class Cache_ProfileDelegate { internal static nint Value; }
         public CoreMIDI.MIDICIProfileResponderDelegateProtocol ProfileDelegate() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfileResponderDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfileDelegate.Value, Native.Library, "profileDelegate"u8));
+            new CoreMIDI.MIDICIProfileResponderDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProfileDelegate.Value, Native.Library, "profileDelegate"u8)));
         private static class Cache_DeviceInfo { internal static nint Value; }
         public CoreMIDI.MIDICIDeviceInfo DeviceInfo() =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8));
+            new CoreMIDI.MIDICIDeviceInfo(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8)));
     }
     public enum MIDIProtocolID : int
     {
@@ -1114,289 +1114,289 @@ public static unsafe partial class CoreMIDI
     public const uint kMIDIThruConnection_MaxEndpoints = unchecked((uint)8);
     private static class Cache_MIDIClientCreate { internal static nint Value; }
     public static int MIDIClientCreate(void* arg_name, void* arg_notifyProc, void* arg_notifyRefCon, uint* arg_outClient) =>
-        ((delegate* unmanaged<void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIClientCreate.Value, Native.Library, "MIDIClientCreate"))(arg_name, arg_notifyProc, arg_notifyRefCon, arg_outClient);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIClientCreate.Value, Native.Library, "MIDIClientCreate"), arg_name, arg_notifyProc, arg_notifyRefCon, arg_outClient, "MIDIClientCreate");
     private static class Cache_MIDIClientCreateWithBlock { internal static nint Value; }
     public static int MIDIClientCreateWithBlock(void* arg_name, uint* arg_outClient, nint arg_notifyBlock) =>
-        ((delegate* unmanaged<void*, uint*, nint, int>) ObjCRuntime.Export(ref Cache_MIDIClientCreateWithBlock.Value, Native.Library, "MIDIClientCreateWithBlock"))(arg_name, arg_outClient, arg_notifyBlock);
+        PommeAppKitDispatch.call_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIClientCreateWithBlock.Value, Native.Library, "MIDIClientCreateWithBlock"), arg_name, arg_outClient, arg_notifyBlock, "MIDIClientCreateWithBlock");
     private static class Cache_MIDIClientDispose { internal static nint Value; }
     public static int MIDIClientDispose(uint arg_client) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDIClientDispose.Value, Native.Library, "MIDIClientDispose"))(arg_client);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIClientDispose.Value, Native.Library, "MIDIClientDispose"), arg_client, "MIDIClientDispose");
     private static class Cache_MIDIInputPortCreateWithProtocol { internal static nint Value; }
     public static int MIDIInputPortCreateWithProtocol(uint arg_client, void* arg_portName, CoreMIDI.MIDIProtocolID arg_protocol, uint* arg_outPort, nint arg_receiveBlock) =>
-        ((delegate* unmanaged<uint, void*, CoreMIDI.MIDIProtocolID, uint*, nint, int>) ObjCRuntime.Export(ref Cache_MIDIInputPortCreateWithProtocol.Value, Native.Library, "MIDIInputPortCreateWithProtocol"))(arg_client, arg_portName, arg_protocol, arg_outPort, arg_receiveBlock);
+        PommeAppKitDispatch.call_uint_ptr_int_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIInputPortCreateWithProtocol.Value, Native.Library, "MIDIInputPortCreateWithProtocol"), arg_client, arg_portName, (int)arg_protocol, arg_outPort, arg_receiveBlock, "MIDIInputPortCreateWithProtocol");
     private static class Cache_MIDIInputPortCreate { internal static nint Value; }
     public static int MIDIInputPortCreate(uint arg_client, void* arg_portName, void* arg_readProc, void* arg_refCon, uint* arg_outPort) =>
-        ((delegate* unmanaged<uint, void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIInputPortCreate.Value, Native.Library, "MIDIInputPortCreate"))(arg_client, arg_portName, arg_readProc, arg_refCon, arg_outPort);
+        PommeAppKitDispatch.call_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIInputPortCreate.Value, Native.Library, "MIDIInputPortCreate"), arg_client, arg_portName, arg_readProc, arg_refCon, arg_outPort, "MIDIInputPortCreate");
     private static class Cache_MIDIInputPortCreateWithBlock { internal static nint Value; }
     public static int MIDIInputPortCreateWithBlock(uint arg_client, void* arg_portName, uint* arg_outPort, nint arg_readBlock) =>
-        ((delegate* unmanaged<uint, void*, uint*, nint, int>) ObjCRuntime.Export(ref Cache_MIDIInputPortCreateWithBlock.Value, Native.Library, "MIDIInputPortCreateWithBlock"))(arg_client, arg_portName, arg_outPort, arg_readBlock);
+        PommeAppKitDispatch.call_uint_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIInputPortCreateWithBlock.Value, Native.Library, "MIDIInputPortCreateWithBlock"), arg_client, arg_portName, arg_outPort, arg_readBlock, "MIDIInputPortCreateWithBlock");
     private static class Cache_MIDIOutputPortCreate { internal static nint Value; }
     public static int MIDIOutputPortCreate(uint arg_client, void* arg_portName, uint* arg_outPort) =>
-        ((delegate* unmanaged<uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIOutputPortCreate.Value, Native.Library, "MIDIOutputPortCreate"))(arg_client, arg_portName, arg_outPort);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIOutputPortCreate.Value, Native.Library, "MIDIOutputPortCreate"), arg_client, arg_portName, arg_outPort, "MIDIOutputPortCreate");
     private static class Cache_MIDIPortDispose { internal static nint Value; }
     public static int MIDIPortDispose(uint arg_port) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDIPortDispose.Value, Native.Library, "MIDIPortDispose"))(arg_port);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIPortDispose.Value, Native.Library, "MIDIPortDispose"), arg_port, "MIDIPortDispose");
     private static class Cache_MIDIPortConnectSource { internal static nint Value; }
     public static int MIDIPortConnectSource(uint arg_port, uint arg_source, void* arg_connRefCon) =>
-        ((delegate* unmanaged<uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_MIDIPortConnectSource.Value, Native.Library, "MIDIPortConnectSource"))(arg_port, arg_source, arg_connRefCon);
+        PommeAppKitDispatch.call_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIPortConnectSource.Value, Native.Library, "MIDIPortConnectSource"), arg_port, arg_source, arg_connRefCon, "MIDIPortConnectSource");
     private static class Cache_MIDIPortDisconnectSource { internal static nint Value; }
     public static int MIDIPortDisconnectSource(uint arg_port, uint arg_source) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_MIDIPortDisconnectSource.Value, Native.Library, "MIDIPortDisconnectSource"))(arg_port, arg_source);
+        PommeAppKitDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_MIDIPortDisconnectSource.Value, Native.Library, "MIDIPortDisconnectSource"), arg_port, arg_source, "MIDIPortDisconnectSource");
     private static class Cache_MIDIGetNumberOfDevices { internal static nint Value; }
     public static ulong MIDIGetNumberOfDevices() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_MIDIGetNumberOfDevices.Value, Native.Library, "MIDIGetNumberOfDevices"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MIDIGetNumberOfDevices.Value, Native.Library, "MIDIGetNumberOfDevices"), "MIDIGetNumberOfDevices");
     private static class Cache_MIDIGetDevice { internal static nint Value; }
     public static uint MIDIGetDevice(ulong arg_deviceIndex0) =>
-        ((delegate* unmanaged<ulong, uint>) ObjCRuntime.Export(ref Cache_MIDIGetDevice.Value, Native.Library, "MIDIGetDevice"))(arg_deviceIndex0);
+        PommeAppKitDispatch.call_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIGetDevice.Value, Native.Library, "MIDIGetDevice"), arg_deviceIndex0, "MIDIGetDevice");
     private static class Cache_MIDIDeviceGetNumberOfEntities { internal static nint Value; }
     public static ulong MIDIDeviceGetNumberOfEntities(uint arg_device) =>
-        ((delegate* unmanaged<uint, ulong>) ObjCRuntime.Export(ref Cache_MIDIDeviceGetNumberOfEntities.Value, Native.Library, "MIDIDeviceGetNumberOfEntities"))(arg_device);
+        PommeAppKitDispatch.call_uint_ulong(ObjCRuntime.Export(ref Cache_MIDIDeviceGetNumberOfEntities.Value, Native.Library, "MIDIDeviceGetNumberOfEntities"), arg_device, "MIDIDeviceGetNumberOfEntities");
     private static class Cache_MIDIDeviceGetEntity { internal static nint Value; }
     public static uint MIDIDeviceGetEntity(uint arg_device, ulong arg_entityIndex0) =>
-        ((delegate* unmanaged<uint, ulong, uint>) ObjCRuntime.Export(ref Cache_MIDIDeviceGetEntity.Value, Native.Library, "MIDIDeviceGetEntity"))(arg_device, arg_entityIndex0);
+        PommeAppKitDispatch.call_uint_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIDeviceGetEntity.Value, Native.Library, "MIDIDeviceGetEntity"), arg_device, arg_entityIndex0, "MIDIDeviceGetEntity");
     private static class Cache_MIDIEntityGetNumberOfSources { internal static nint Value; }
     public static ulong MIDIEntityGetNumberOfSources(uint arg_entity) =>
-        ((delegate* unmanaged<uint, ulong>) ObjCRuntime.Export(ref Cache_MIDIEntityGetNumberOfSources.Value, Native.Library, "MIDIEntityGetNumberOfSources"))(arg_entity);
+        PommeAppKitDispatch.call_uint_ulong(ObjCRuntime.Export(ref Cache_MIDIEntityGetNumberOfSources.Value, Native.Library, "MIDIEntityGetNumberOfSources"), arg_entity, "MIDIEntityGetNumberOfSources");
     private static class Cache_MIDIEntityGetSource { internal static nint Value; }
     public static uint MIDIEntityGetSource(uint arg_entity, ulong arg_sourceIndex0) =>
-        ((delegate* unmanaged<uint, ulong, uint>) ObjCRuntime.Export(ref Cache_MIDIEntityGetSource.Value, Native.Library, "MIDIEntityGetSource"))(arg_entity, arg_sourceIndex0);
+        PommeAppKitDispatch.call_uint_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIEntityGetSource.Value, Native.Library, "MIDIEntityGetSource"), arg_entity, arg_sourceIndex0, "MIDIEntityGetSource");
     private static class Cache_MIDIEntityGetNumberOfDestinations { internal static nint Value; }
     public static ulong MIDIEntityGetNumberOfDestinations(uint arg_entity) =>
-        ((delegate* unmanaged<uint, ulong>) ObjCRuntime.Export(ref Cache_MIDIEntityGetNumberOfDestinations.Value, Native.Library, "MIDIEntityGetNumberOfDestinations"))(arg_entity);
+        PommeAppKitDispatch.call_uint_ulong(ObjCRuntime.Export(ref Cache_MIDIEntityGetNumberOfDestinations.Value, Native.Library, "MIDIEntityGetNumberOfDestinations"), arg_entity, "MIDIEntityGetNumberOfDestinations");
     private static class Cache_MIDIEntityGetDestination { internal static nint Value; }
     public static uint MIDIEntityGetDestination(uint arg_entity, ulong arg_destIndex0) =>
-        ((delegate* unmanaged<uint, ulong, uint>) ObjCRuntime.Export(ref Cache_MIDIEntityGetDestination.Value, Native.Library, "MIDIEntityGetDestination"))(arg_entity, arg_destIndex0);
+        PommeAppKitDispatch.call_uint_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIEntityGetDestination.Value, Native.Library, "MIDIEntityGetDestination"), arg_entity, arg_destIndex0, "MIDIEntityGetDestination");
     private static class Cache_MIDIEntityGetDevice { internal static nint Value; }
     public static int MIDIEntityGetDevice(uint arg_inEntity, uint* arg_outDevice) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIEntityGetDevice.Value, Native.Library, "MIDIEntityGetDevice"))(arg_inEntity, arg_outDevice);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIEntityGetDevice.Value, Native.Library, "MIDIEntityGetDevice"), arg_inEntity, arg_outDevice, "MIDIEntityGetDevice");
     private static class Cache_MIDIGetNumberOfSources { internal static nint Value; }
     public static ulong MIDIGetNumberOfSources() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_MIDIGetNumberOfSources.Value, Native.Library, "MIDIGetNumberOfSources"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MIDIGetNumberOfSources.Value, Native.Library, "MIDIGetNumberOfSources"), "MIDIGetNumberOfSources");
     private static class Cache_MIDIGetSource { internal static nint Value; }
     public static uint MIDIGetSource(ulong arg_sourceIndex0) =>
-        ((delegate* unmanaged<ulong, uint>) ObjCRuntime.Export(ref Cache_MIDIGetSource.Value, Native.Library, "MIDIGetSource"))(arg_sourceIndex0);
+        PommeAppKitDispatch.call_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIGetSource.Value, Native.Library, "MIDIGetSource"), arg_sourceIndex0, "MIDIGetSource");
     private static class Cache_MIDIGetNumberOfDestinations { internal static nint Value; }
     public static ulong MIDIGetNumberOfDestinations() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_MIDIGetNumberOfDestinations.Value, Native.Library, "MIDIGetNumberOfDestinations"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MIDIGetNumberOfDestinations.Value, Native.Library, "MIDIGetNumberOfDestinations"), "MIDIGetNumberOfDestinations");
     private static class Cache_MIDIGetDestination { internal static nint Value; }
     public static uint MIDIGetDestination(ulong arg_destIndex0) =>
-        ((delegate* unmanaged<ulong, uint>) ObjCRuntime.Export(ref Cache_MIDIGetDestination.Value, Native.Library, "MIDIGetDestination"))(arg_destIndex0);
+        PommeAppKitDispatch.call_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIGetDestination.Value, Native.Library, "MIDIGetDestination"), arg_destIndex0, "MIDIGetDestination");
     private static class Cache_MIDIEndpointGetEntity { internal static nint Value; }
     public static int MIDIEndpointGetEntity(uint arg_inEndpoint, uint* arg_outEntity) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIEndpointGetEntity.Value, Native.Library, "MIDIEndpointGetEntity"))(arg_inEndpoint, arg_outEntity);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIEndpointGetEntity.Value, Native.Library, "MIDIEndpointGetEntity"), arg_inEndpoint, arg_outEntity, "MIDIEndpointGetEntity");
     private static class Cache_MIDIDestinationCreateWithProtocol { internal static nint Value; }
     public static int MIDIDestinationCreateWithProtocol(uint arg_client, void* arg_name, CoreMIDI.MIDIProtocolID arg_protocol, uint* arg_outDest, nint arg_readBlock) =>
-        ((delegate* unmanaged<uint, void*, CoreMIDI.MIDIProtocolID, uint*, nint, int>) ObjCRuntime.Export(ref Cache_MIDIDestinationCreateWithProtocol.Value, Native.Library, "MIDIDestinationCreateWithProtocol"))(arg_client, arg_name, arg_protocol, arg_outDest, arg_readBlock);
+        PommeAppKitDispatch.call_uint_ptr_int_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIDestinationCreateWithProtocol.Value, Native.Library, "MIDIDestinationCreateWithProtocol"), arg_client, arg_name, (int)arg_protocol, arg_outDest, arg_readBlock, "MIDIDestinationCreateWithProtocol");
     private static class Cache_MIDIDestinationCreate { internal static nint Value; }
     public static int MIDIDestinationCreate(uint arg_client, void* arg_name, void* arg_readProc, void* arg_refCon, uint* arg_outDest) =>
-        ((delegate* unmanaged<uint, void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIDestinationCreate.Value, Native.Library, "MIDIDestinationCreate"))(arg_client, arg_name, arg_readProc, arg_refCon, arg_outDest);
+        PommeAppKitDispatch.call_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIDestinationCreate.Value, Native.Library, "MIDIDestinationCreate"), arg_client, arg_name, arg_readProc, arg_refCon, arg_outDest, "MIDIDestinationCreate");
     private static class Cache_MIDIDestinationCreateWithBlock { internal static nint Value; }
     public static int MIDIDestinationCreateWithBlock(uint arg_client, void* arg_name, uint* arg_outDest, nint arg_readBlock) =>
-        ((delegate* unmanaged<uint, void*, uint*, nint, int>) ObjCRuntime.Export(ref Cache_MIDIDestinationCreateWithBlock.Value, Native.Library, "MIDIDestinationCreateWithBlock"))(arg_client, arg_name, arg_outDest, arg_readBlock);
+        PommeAppKitDispatch.call_uint_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIDestinationCreateWithBlock.Value, Native.Library, "MIDIDestinationCreateWithBlock"), arg_client, arg_name, arg_outDest, arg_readBlock, "MIDIDestinationCreateWithBlock");
     private static class Cache_MIDISourceCreateWithProtocol { internal static nint Value; }
     public static int MIDISourceCreateWithProtocol(uint arg_client, void* arg_name, CoreMIDI.MIDIProtocolID arg_protocol, uint* arg_outSrc) =>
-        ((delegate* unmanaged<uint, void*, CoreMIDI.MIDIProtocolID, uint*, int>) ObjCRuntime.Export(ref Cache_MIDISourceCreateWithProtocol.Value, Native.Library, "MIDISourceCreateWithProtocol"))(arg_client, arg_name, arg_protocol, arg_outSrc);
+        PommeAppKitDispatch.call_uint_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_MIDISourceCreateWithProtocol.Value, Native.Library, "MIDISourceCreateWithProtocol"), arg_client, arg_name, (int)arg_protocol, arg_outSrc, "MIDISourceCreateWithProtocol");
     private static class Cache_MIDISourceCreate { internal static nint Value; }
     public static int MIDISourceCreate(uint arg_client, void* arg_name, uint* arg_outSrc) =>
-        ((delegate* unmanaged<uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDISourceCreate.Value, Native.Library, "MIDISourceCreate"))(arg_client, arg_name, arg_outSrc);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDISourceCreate.Value, Native.Library, "MIDISourceCreate"), arg_client, arg_name, arg_outSrc, "MIDISourceCreate");
     private static class Cache_MIDIEndpointDispose { internal static nint Value; }
     public static int MIDIEndpointDispose(uint arg_endpt) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDIEndpointDispose.Value, Native.Library, "MIDIEndpointDispose"))(arg_endpt);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIEndpointDispose.Value, Native.Library, "MIDIEndpointDispose"), arg_endpt, "MIDIEndpointDispose");
     private static class Cache_MIDIGetNumberOfExternalDevices { internal static nint Value; }
     public static ulong MIDIGetNumberOfExternalDevices() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_MIDIGetNumberOfExternalDevices.Value, Native.Library, "MIDIGetNumberOfExternalDevices"))();
+        PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MIDIGetNumberOfExternalDevices.Value, Native.Library, "MIDIGetNumberOfExternalDevices"), "MIDIGetNumberOfExternalDevices");
     private static class Cache_MIDIGetExternalDevice { internal static nint Value; }
     public static uint MIDIGetExternalDevice(ulong arg_deviceIndex0) =>
-        ((delegate* unmanaged<ulong, uint>) ObjCRuntime.Export(ref Cache_MIDIGetExternalDevice.Value, Native.Library, "MIDIGetExternalDevice"))(arg_deviceIndex0);
+        PommeAppKitDispatch.call_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIGetExternalDevice.Value, Native.Library, "MIDIGetExternalDevice"), arg_deviceIndex0, "MIDIGetExternalDevice");
     private static class Cache_MIDIObjectGetIntegerProperty { internal static nint Value; }
     public static int MIDIObjectGetIntegerProperty(uint arg_obj, void* arg_propertyID, int* arg_outValue) =>
-        ((delegate* unmanaged<uint, void*, int*, int>) ObjCRuntime.Export(ref Cache_MIDIObjectGetIntegerProperty.Value, Native.Library, "MIDIObjectGetIntegerProperty"))(arg_obj, arg_propertyID, arg_outValue);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetIntegerProperty.Value, Native.Library, "MIDIObjectGetIntegerProperty"), arg_obj, arg_propertyID, arg_outValue, "MIDIObjectGetIntegerProperty");
     private static class Cache_MIDIObjectSetIntegerProperty { internal static nint Value; }
     public static int MIDIObjectSetIntegerProperty(uint arg_obj, void* arg_propertyID, int arg_value) =>
-        ((delegate* unmanaged<uint, void*, int, int>) ObjCRuntime.Export(ref Cache_MIDIObjectSetIntegerProperty.Value, Native.Library, "MIDIObjectSetIntegerProperty"))(arg_obj, arg_propertyID, arg_value);
+        PommeAppKitDispatch.call_uint_ptr_int_int(ObjCRuntime.Export(ref Cache_MIDIObjectSetIntegerProperty.Value, Native.Library, "MIDIObjectSetIntegerProperty"), arg_obj, arg_propertyID, arg_value, "MIDIObjectSetIntegerProperty");
     private static class Cache_MIDIObjectGetStringProperty { internal static nint Value; }
     public static int MIDIObjectGetStringProperty(uint arg_obj, void* arg_propertyID, void** arg_str) =>
-        ((delegate* unmanaged<uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_MIDIObjectGetStringProperty.Value, Native.Library, "MIDIObjectGetStringProperty"))(arg_obj, arg_propertyID, arg_str);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetStringProperty.Value, Native.Library, "MIDIObjectGetStringProperty"), arg_obj, arg_propertyID, arg_str, "MIDIObjectGetStringProperty");
     private static class Cache_MIDIObjectSetStringProperty { internal static nint Value; }
     public static int MIDIObjectSetStringProperty(uint arg_obj, void* arg_propertyID, void* arg_str) =>
-        ((delegate* unmanaged<uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_MIDIObjectSetStringProperty.Value, Native.Library, "MIDIObjectSetStringProperty"))(arg_obj, arg_propertyID, arg_str);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectSetStringProperty.Value, Native.Library, "MIDIObjectSetStringProperty"), arg_obj, arg_propertyID, arg_str, "MIDIObjectSetStringProperty");
     private static class Cache_MIDIObjectGetDataProperty { internal static nint Value; }
     public static int MIDIObjectGetDataProperty(uint arg_obj, void* arg_propertyID, void** arg_outData) =>
-        ((delegate* unmanaged<uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_MIDIObjectGetDataProperty.Value, Native.Library, "MIDIObjectGetDataProperty"))(arg_obj, arg_propertyID, arg_outData);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetDataProperty.Value, Native.Library, "MIDIObjectGetDataProperty"), arg_obj, arg_propertyID, arg_outData, "MIDIObjectGetDataProperty");
     private static class Cache_MIDIObjectSetDataProperty { internal static nint Value; }
     public static int MIDIObjectSetDataProperty(uint arg_obj, void* arg_propertyID, void* arg_data) =>
-        ((delegate* unmanaged<uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_MIDIObjectSetDataProperty.Value, Native.Library, "MIDIObjectSetDataProperty"))(arg_obj, arg_propertyID, arg_data);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectSetDataProperty.Value, Native.Library, "MIDIObjectSetDataProperty"), arg_obj, arg_propertyID, arg_data, "MIDIObjectSetDataProperty");
     private static class Cache_MIDIObjectGetDictionaryProperty { internal static nint Value; }
     public static int MIDIObjectGetDictionaryProperty(uint arg_obj, void* arg_propertyID, void** arg_outDict) =>
-        ((delegate* unmanaged<uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_MIDIObjectGetDictionaryProperty.Value, Native.Library, "MIDIObjectGetDictionaryProperty"))(arg_obj, arg_propertyID, arg_outDict);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetDictionaryProperty.Value, Native.Library, "MIDIObjectGetDictionaryProperty"), arg_obj, arg_propertyID, arg_outDict, "MIDIObjectGetDictionaryProperty");
     private static class Cache_MIDIObjectSetDictionaryProperty { internal static nint Value; }
     public static int MIDIObjectSetDictionaryProperty(uint arg_obj, void* arg_propertyID, void* arg_dict) =>
-        ((delegate* unmanaged<uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_MIDIObjectSetDictionaryProperty.Value, Native.Library, "MIDIObjectSetDictionaryProperty"))(arg_obj, arg_propertyID, arg_dict);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectSetDictionaryProperty.Value, Native.Library, "MIDIObjectSetDictionaryProperty"), arg_obj, arg_propertyID, arg_dict, "MIDIObjectSetDictionaryProperty");
     private static class Cache_MIDIObjectGetProperties { internal static nint Value; }
     public static int MIDIObjectGetProperties(uint arg_obj, void** arg_outProperties, byte arg_deep) =>
-        ((delegate* unmanaged<uint, void**, byte, int>) ObjCRuntime.Export(ref Cache_MIDIObjectGetProperties.Value, Native.Library, "MIDIObjectGetProperties"))(arg_obj, arg_outProperties, arg_deep);
+        PommeAppKitDispatch.call_uint_ptr_byte_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetProperties.Value, Native.Library, "MIDIObjectGetProperties"), arg_obj, arg_outProperties, arg_deep, "MIDIObjectGetProperties");
     private static class Cache_MIDIObjectRemoveProperty { internal static nint Value; }
     public static int MIDIObjectRemoveProperty(uint arg_obj, void* arg_propertyID) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_MIDIObjectRemoveProperty.Value, Native.Library, "MIDIObjectRemoveProperty"))(arg_obj, arg_propertyID);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectRemoveProperty.Value, Native.Library, "MIDIObjectRemoveProperty"), arg_obj, arg_propertyID, "MIDIObjectRemoveProperty");
     private static class Cache_MIDIObjectFindByUniqueID { internal static nint Value; }
     public static int MIDIObjectFindByUniqueID(int arg_inUniqueID, uint* arg_outObject, CoreMIDI.MIDIObjectType* arg_outObjectType) =>
-        ((delegate* unmanaged<int, uint*, CoreMIDI.MIDIObjectType*, int>) ObjCRuntime.Export(ref Cache_MIDIObjectFindByUniqueID.Value, Native.Library, "MIDIObjectFindByUniqueID"))(arg_inUniqueID, arg_outObject, arg_outObjectType);
+        PommeAppKitDispatch.call_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectFindByUniqueID.Value, Native.Library, "MIDIObjectFindByUniqueID"), arg_inUniqueID, arg_outObject, arg_outObjectType, "MIDIObjectFindByUniqueID");
     private static class Cache_MIDISendEventList { internal static nint Value; }
     public static int MIDISendEventList(uint arg_port, uint arg_dest, CoreMIDI.MIDIEventList* arg_evtlist) =>
-        ((delegate* unmanaged<uint, uint, CoreMIDI.MIDIEventList*, int>) ObjCRuntime.Export(ref Cache_MIDISendEventList.Value, Native.Library, "MIDISendEventList"))(arg_port, arg_dest, arg_evtlist);
+        PommeAppKitDispatch.call_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDISendEventList.Value, Native.Library, "MIDISendEventList"), arg_port, arg_dest, arg_evtlist, "MIDISendEventList");
     private static class Cache_MIDISend { internal static nint Value; }
     public static int MIDISend(uint arg_port, uint arg_dest, CoreMIDI.MIDIPacketList* arg_pktlist) =>
-        ((delegate* unmanaged<uint, uint, CoreMIDI.MIDIPacketList*, int>) ObjCRuntime.Export(ref Cache_MIDISend.Value, Native.Library, "MIDISend"))(arg_port, arg_dest, arg_pktlist);
+        PommeAppKitDispatch.call_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDISend.Value, Native.Library, "MIDISend"), arg_port, arg_dest, arg_pktlist, "MIDISend");
     private static class Cache_MIDISendSysex { internal static nint Value; }
     public static int MIDISendSysex(CoreMIDI.MIDISysexSendRequest* arg_request) =>
-        ((delegate* unmanaged<CoreMIDI.MIDISysexSendRequest*, int>) ObjCRuntime.Export(ref Cache_MIDISendSysex.Value, Native.Library, "MIDISendSysex"))(arg_request);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDISendSysex.Value, Native.Library, "MIDISendSysex"), arg_request, "MIDISendSysex");
     private static class Cache_MIDISendUMPSysex { internal static nint Value; }
     public static int MIDISendUMPSysex(CoreMIDI.MIDISysexSendRequestUMP* arg_umpRequest) =>
-        ((delegate* unmanaged<CoreMIDI.MIDISysexSendRequestUMP*, int>) ObjCRuntime.Export(ref Cache_MIDISendUMPSysex.Value, Native.Library, "MIDISendUMPSysex"))(arg_umpRequest);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDISendUMPSysex.Value, Native.Library, "MIDISendUMPSysex"), arg_umpRequest, "MIDISendUMPSysex");
     private static class Cache_MIDISendUMPSysex8 { internal static nint Value; }
     public static int MIDISendUMPSysex8(CoreMIDI.MIDISysexSendRequestUMP* arg_umpRequest) =>
-        ((delegate* unmanaged<CoreMIDI.MIDISysexSendRequestUMP*, int>) ObjCRuntime.Export(ref Cache_MIDISendUMPSysex8.Value, Native.Library, "MIDISendUMPSysex8"))(arg_umpRequest);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDISendUMPSysex8.Value, Native.Library, "MIDISendUMPSysex8"), arg_umpRequest, "MIDISendUMPSysex8");
     private static class Cache_MIDIEventPacketSysexBytesForGroup { internal static nint Value; }
     public static int MIDIEventPacketSysexBytesForGroup(CoreMIDI.MIDIEventPacket* arg_pkt, byte arg_groupIndex, void** arg_outData) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIEventPacket*, byte, void**, int>) ObjCRuntime.Export(ref Cache_MIDIEventPacketSysexBytesForGroup.Value, Native.Library, "MIDIEventPacketSysexBytesForGroup"))(arg_pkt, arg_groupIndex, arg_outData);
+        PommeAppKitDispatch.call_ptr_byte_ptr_int(ObjCRuntime.Export(ref Cache_MIDIEventPacketSysexBytesForGroup.Value, Native.Library, "MIDIEventPacketSysexBytesForGroup"), arg_pkt, arg_groupIndex, arg_outData, "MIDIEventPacketSysexBytesForGroup");
     private static class Cache_MIDIReceivedEventList { internal static nint Value; }
     public static int MIDIReceivedEventList(uint arg_src, CoreMIDI.MIDIEventList* arg_evtlist) =>
-        ((delegate* unmanaged<uint, CoreMIDI.MIDIEventList*, int>) ObjCRuntime.Export(ref Cache_MIDIReceivedEventList.Value, Native.Library, "MIDIReceivedEventList"))(arg_src, arg_evtlist);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIReceivedEventList.Value, Native.Library, "MIDIReceivedEventList"), arg_src, arg_evtlist, "MIDIReceivedEventList");
     private static class Cache_MIDIReceived { internal static nint Value; }
     public static int MIDIReceived(uint arg_src, CoreMIDI.MIDIPacketList* arg_pktlist) =>
-        ((delegate* unmanaged<uint, CoreMIDI.MIDIPacketList*, int>) ObjCRuntime.Export(ref Cache_MIDIReceived.Value, Native.Library, "MIDIReceived"))(arg_src, arg_pktlist);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIReceived.Value, Native.Library, "MIDIReceived"), arg_src, arg_pktlist, "MIDIReceived");
     private static class Cache_MIDIFlushOutput { internal static nint Value; }
     public static int MIDIFlushOutput(uint arg_dest) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDIFlushOutput.Value, Native.Library, "MIDIFlushOutput"))(arg_dest);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIFlushOutput.Value, Native.Library, "MIDIFlushOutput"), arg_dest, "MIDIFlushOutput");
     private static class Cache_MIDIRestart { internal static nint Value; }
     public static int MIDIRestart() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_MIDIRestart.Value, Native.Library, "MIDIRestart"))();
+        PommeAppKitDispatch.call_int(ObjCRuntime.Export(ref Cache_MIDIRestart.Value, Native.Library, "MIDIRestart"), "MIDIRestart");
     private static class Cache_MIDIEventListInit { internal static nint Value; }
     public static CoreMIDI.MIDIEventPacket* MIDIEventListInit(CoreMIDI.MIDIEventList* arg_evtlist, CoreMIDI.MIDIProtocolID arg_protocol) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIEventList*, CoreMIDI.MIDIProtocolID, CoreMIDI.MIDIEventPacket*>) ObjCRuntime.Export(ref Cache_MIDIEventListInit.Value, Native.Library, "MIDIEventListInit"))(arg_evtlist, arg_protocol);
+        (CoreMIDI.MIDIEventPacket*)PommeAppKitDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_MIDIEventListInit.Value, Native.Library, "MIDIEventListInit"), arg_evtlist, (int)arg_protocol, "MIDIEventListInit");
     private static class Cache_MIDIEventListAdd { internal static nint Value; }
     public static CoreMIDI.MIDIEventPacket* MIDIEventListAdd(CoreMIDI.MIDIEventList* arg_evtlist, ulong arg_listSize, CoreMIDI.MIDIEventPacket* arg_curPacket, ulong arg_time, ulong arg_wordCount, uint* arg_words) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIEventList*, ulong, CoreMIDI.MIDIEventPacket*, ulong, ulong, uint*, CoreMIDI.MIDIEventPacket*>) ObjCRuntime.Export(ref Cache_MIDIEventListAdd.Value, Native.Library, "MIDIEventListAdd"))(arg_evtlist, arg_listSize, arg_curPacket, arg_time, arg_wordCount, arg_words);
+        (CoreMIDI.MIDIEventPacket*)PommeAppKitDispatch.call_ptr_ulong_ptr_ulong_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_MIDIEventListAdd.Value, Native.Library, "MIDIEventListAdd"), arg_evtlist, arg_listSize, arg_curPacket, arg_time, arg_wordCount, arg_words, "MIDIEventListAdd");
     private static class Cache_MIDIPacketListInit { internal static nint Value; }
     public static CoreMIDI.MIDIPacket* MIDIPacketListInit(CoreMIDI.MIDIPacketList* arg_pktlist) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIPacketList*, CoreMIDI.MIDIPacket*>) ObjCRuntime.Export(ref Cache_MIDIPacketListInit.Value, Native.Library, "MIDIPacketListInit"))(arg_pktlist);
+        (CoreMIDI.MIDIPacket*)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MIDIPacketListInit.Value, Native.Library, "MIDIPacketListInit"), arg_pktlist, "MIDIPacketListInit");
     private static class Cache_MIDIPacketListAdd { internal static nint Value; }
     public static CoreMIDI.MIDIPacket* MIDIPacketListAdd(CoreMIDI.MIDIPacketList* arg_pktlist, ulong arg_listSize, CoreMIDI.MIDIPacket* arg_curPacket, ulong arg_time, ulong arg_nData, byte* arg_data) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIPacketList*, ulong, CoreMIDI.MIDIPacket*, ulong, ulong, byte*, CoreMIDI.MIDIPacket*>) ObjCRuntime.Export(ref Cache_MIDIPacketListAdd.Value, Native.Library, "MIDIPacketListAdd"))(arg_pktlist, arg_listSize, arg_curPacket, arg_time, arg_nData, arg_data);
+        (CoreMIDI.MIDIPacket*)PommeAppKitDispatch.call_ptr_ulong_ptr_ulong_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_MIDIPacketListAdd.Value, Native.Library, "MIDIPacketListAdd"), arg_pktlist, arg_listSize, arg_curPacket, arg_time, arg_nData, arg_data, "MIDIPacketListAdd");
     private static class Cache_MIDISetupCreate { internal static nint Value; }
     public static int MIDISetupCreate(uint* arg_outSetup) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_MIDISetupCreate.Value, Native.Library, "MIDISetupCreate"))(arg_outSetup);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetupCreate.Value, Native.Library, "MIDISetupCreate"), arg_outSetup, "MIDISetupCreate");
     private static class Cache_MIDISetupDispose { internal static nint Value; }
     public static int MIDISetupDispose(uint arg_setup) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDISetupDispose.Value, Native.Library, "MIDISetupDispose"))(arg_setup);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDISetupDispose.Value, Native.Library, "MIDISetupDispose"), arg_setup, "MIDISetupDispose");
     private static class Cache_MIDISetupInstall { internal static nint Value; }
     public static int MIDISetupInstall(uint arg_setup) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDISetupInstall.Value, Native.Library, "MIDISetupInstall"))(arg_setup);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDISetupInstall.Value, Native.Library, "MIDISetupInstall"), arg_setup, "MIDISetupInstall");
     private static class Cache_MIDISetupGetCurrent { internal static nint Value; }
     public static int MIDISetupGetCurrent(uint* arg_outSetup) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_MIDISetupGetCurrent.Value, Native.Library, "MIDISetupGetCurrent"))(arg_outSetup);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetupGetCurrent.Value, Native.Library, "MIDISetupGetCurrent"), arg_outSetup, "MIDISetupGetCurrent");
     private static class Cache_MIDISetupToData { internal static nint Value; }
     public static int MIDISetupToData(uint arg_setup, void** arg_outData) =>
-        ((delegate* unmanaged<uint, void**, int>) ObjCRuntime.Export(ref Cache_MIDISetupToData.Value, Native.Library, "MIDISetupToData"))(arg_setup, arg_outData);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetupToData.Value, Native.Library, "MIDISetupToData"), arg_setup, arg_outData, "MIDISetupToData");
     private static class Cache_MIDISetupFromData { internal static nint Value; }
     public static int MIDISetupFromData(void* arg_data, uint* arg_outSetup) =>
-        ((delegate* unmanaged<void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDISetupFromData.Value, Native.Library, "MIDISetupFromData"))(arg_data, arg_outSetup);
+        PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetupFromData.Value, Native.Library, "MIDISetupFromData"), arg_data, arg_outSetup, "MIDISetupFromData");
     private static class Cache_MIDIDeviceNewEntity { internal static nint Value; }
     public static int MIDIDeviceNewEntity(uint arg_device, void* arg_name, CoreMIDI.MIDIProtocolID arg_protocol, byte arg_embedded, ulong arg_numSourceEndpoints, ulong arg_numDestinationEndpoints, uint* arg_newEntity) =>
-        ((delegate* unmanaged<uint, void*, CoreMIDI.MIDIProtocolID, byte, ulong, ulong, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIDeviceNewEntity.Value, Native.Library, "MIDIDeviceNewEntity"))(arg_device, arg_name, arg_protocol, arg_embedded, arg_numSourceEndpoints, arg_numDestinationEndpoints, arg_newEntity);
+        PommeAppKitDispatch.call_uint_ptr_int_byte_ulong_ulong_ptr_int(ObjCRuntime.Export(ref Cache_MIDIDeviceNewEntity.Value, Native.Library, "MIDIDeviceNewEntity"), arg_device, arg_name, (int)arg_protocol, arg_embedded, arg_numSourceEndpoints, arg_numDestinationEndpoints, arg_newEntity, "MIDIDeviceNewEntity");
     private static class Cache_MIDIDeviceAddEntity { internal static nint Value; }
     public static int MIDIDeviceAddEntity(uint arg_device, void* arg_name, byte arg_embedded, ulong arg_numSourceEndpoints, ulong arg_numDestinationEndpoints, uint* arg_newEntity) =>
-        ((delegate* unmanaged<uint, void*, byte, ulong, ulong, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIDeviceAddEntity.Value, Native.Library, "MIDIDeviceAddEntity"))(arg_device, arg_name, arg_embedded, arg_numSourceEndpoints, arg_numDestinationEndpoints, arg_newEntity);
+        PommeAppKitDispatch.call_uint_ptr_byte_ulong_ulong_ptr_int(ObjCRuntime.Export(ref Cache_MIDIDeviceAddEntity.Value, Native.Library, "MIDIDeviceAddEntity"), arg_device, arg_name, arg_embedded, arg_numSourceEndpoints, arg_numDestinationEndpoints, arg_newEntity, "MIDIDeviceAddEntity");
     private static class Cache_MIDIDeviceRemoveEntity { internal static nint Value; }
     public static int MIDIDeviceRemoveEntity(uint arg_device, uint arg_entity) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_MIDIDeviceRemoveEntity.Value, Native.Library, "MIDIDeviceRemoveEntity"))(arg_device, arg_entity);
+        PommeAppKitDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_MIDIDeviceRemoveEntity.Value, Native.Library, "MIDIDeviceRemoveEntity"), arg_device, arg_entity, "MIDIDeviceRemoveEntity");
     private static class Cache_MIDIEntityAddOrRemoveEndpoints { internal static nint Value; }
     public static int MIDIEntityAddOrRemoveEndpoints(uint arg_entity, ulong arg_numSourceEndpoints, ulong arg_numDestinationEndpoints) =>
-        ((delegate* unmanaged<uint, ulong, ulong, int>) ObjCRuntime.Export(ref Cache_MIDIEntityAddOrRemoveEndpoints.Value, Native.Library, "MIDIEntityAddOrRemoveEndpoints"))(arg_entity, arg_numSourceEndpoints, arg_numDestinationEndpoints);
+        PommeAppKitDispatch.call_uint_ulong_ulong_int(ObjCRuntime.Export(ref Cache_MIDIEntityAddOrRemoveEndpoints.Value, Native.Library, "MIDIEntityAddOrRemoveEndpoints"), arg_entity, arg_numSourceEndpoints, arg_numDestinationEndpoints, "MIDIEntityAddOrRemoveEndpoints");
     private static class Cache_MIDISetupAddDevice { internal static nint Value; }
     public static int MIDISetupAddDevice(uint arg_device) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDISetupAddDevice.Value, Native.Library, "MIDISetupAddDevice"))(arg_device);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDISetupAddDevice.Value, Native.Library, "MIDISetupAddDevice"), arg_device, "MIDISetupAddDevice");
     private static class Cache_MIDISetupRemoveDevice { internal static nint Value; }
     public static int MIDISetupRemoveDevice(uint arg_device) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDISetupRemoveDevice.Value, Native.Library, "MIDISetupRemoveDevice"))(arg_device);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDISetupRemoveDevice.Value, Native.Library, "MIDISetupRemoveDevice"), arg_device, "MIDISetupRemoveDevice");
     private static class Cache_MIDISetupAddExternalDevice { internal static nint Value; }
     public static int MIDISetupAddExternalDevice(uint arg_device) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDISetupAddExternalDevice.Value, Native.Library, "MIDISetupAddExternalDevice"))(arg_device);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDISetupAddExternalDevice.Value, Native.Library, "MIDISetupAddExternalDevice"), arg_device, "MIDISetupAddExternalDevice");
     private static class Cache_MIDISetupRemoveExternalDevice { internal static nint Value; }
     public static int MIDISetupRemoveExternalDevice(uint arg_device) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDISetupRemoveExternalDevice.Value, Native.Library, "MIDISetupRemoveExternalDevice"))(arg_device);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDISetupRemoveExternalDevice.Value, Native.Library, "MIDISetupRemoveExternalDevice"), arg_device, "MIDISetupRemoveExternalDevice");
     private static class Cache_MIDIGetSerialPortOwner { internal static nint Value; }
     public static int MIDIGetSerialPortOwner(void* arg_portName, void** arg_outDriverName) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_MIDIGetSerialPortOwner.Value, Native.Library, "MIDIGetSerialPortOwner"))(arg_portName, arg_outDriverName);
+        PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIGetSerialPortOwner.Value, Native.Library, "MIDIGetSerialPortOwner"), arg_portName, arg_outDriverName, "MIDIGetSerialPortOwner");
     private static class Cache_MIDISetSerialPortOwner { internal static nint Value; }
     public static int MIDISetSerialPortOwner(void* arg_portName, void* arg_driverName) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_MIDISetSerialPortOwner.Value, Native.Library, "MIDISetSerialPortOwner"))(arg_portName, arg_driverName);
+        PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetSerialPortOwner.Value, Native.Library, "MIDISetSerialPortOwner"), arg_portName, arg_driverName, "MIDISetSerialPortOwner");
     private static class Cache_MIDIGetSerialPortDrivers { internal static nint Value; }
     public static int MIDIGetSerialPortDrivers(void** arg_outDriverNames) =>
-        ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_MIDIGetSerialPortDrivers.Value, Native.Library, "MIDIGetSerialPortDrivers"))(arg_outDriverNames);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDIGetSerialPortDrivers.Value, Native.Library, "MIDIGetSerialPortDrivers"), arg_outDriverNames, "MIDIGetSerialPortDrivers");
     private static class Cache_MIDIExternalDeviceCreate { internal static nint Value; }
     public static int MIDIExternalDeviceCreate(void* arg_name, void* arg_manufacturer, void* arg_model, uint* arg_outDevice) =>
-        ((delegate* unmanaged<void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIExternalDeviceCreate.Value, Native.Library, "MIDIExternalDeviceCreate"))(arg_name, arg_manufacturer, arg_model, arg_outDevice);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIExternalDeviceCreate.Value, Native.Library, "MIDIExternalDeviceCreate"), arg_name, arg_manufacturer, arg_model, arg_outDevice, "MIDIExternalDeviceCreate");
     private static class Cache_MIDIThruConnectionParamsInitialize { internal static nint Value; }
     public static void MIDIThruConnectionParamsInitialize(CoreMIDI.MIDIThruConnectionParams* arg_inConnectionParams) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIThruConnectionParams*, void>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionParamsInitialize.Value, Native.Library, "MIDIThruConnectionParamsInitialize"))(arg_inConnectionParams);
+        PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MIDIThruConnectionParamsInitialize.Value, Native.Library, "MIDIThruConnectionParamsInitialize"), arg_inConnectionParams, "MIDIThruConnectionParamsInitialize");
     private static class Cache_MIDIThruConnectionCreate { internal static nint Value; }
     public static int MIDIThruConnectionCreate(void* arg_inPersistentOwnerID, void* arg_inConnectionParams, uint* arg_outConnection) =>
-        ((delegate* unmanaged<void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionCreate.Value, Native.Library, "MIDIThruConnectionCreate"))(arg_inPersistentOwnerID, arg_inConnectionParams, arg_outConnection);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionCreate.Value, Native.Library, "MIDIThruConnectionCreate"), arg_inPersistentOwnerID, arg_inConnectionParams, arg_outConnection, "MIDIThruConnectionCreate");
     private static class Cache_MIDIThruConnectionDispose { internal static nint Value; }
     public static int MIDIThruConnectionDispose(uint arg_connection) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionDispose.Value, Native.Library, "MIDIThruConnectionDispose"))(arg_connection);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionDispose.Value, Native.Library, "MIDIThruConnectionDispose"), arg_connection, "MIDIThruConnectionDispose");
     private static class Cache_MIDIThruConnectionGetParams { internal static nint Value; }
     public static int MIDIThruConnectionGetParams(uint arg_connection, void** arg_outConnectionParams) =>
-        ((delegate* unmanaged<uint, void**, int>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionGetParams.Value, Native.Library, "MIDIThruConnectionGetParams"))(arg_connection, arg_outConnectionParams);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionGetParams.Value, Native.Library, "MIDIThruConnectionGetParams"), arg_connection, arg_outConnectionParams, "MIDIThruConnectionGetParams");
     private static class Cache_MIDIThruConnectionSetParams { internal static nint Value; }
     public static int MIDIThruConnectionSetParams(uint arg_connection, void* arg_inConnectionParams) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionSetParams.Value, Native.Library, "MIDIThruConnectionSetParams"))(arg_connection, arg_inConnectionParams);
+        PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionSetParams.Value, Native.Library, "MIDIThruConnectionSetParams"), arg_connection, arg_inConnectionParams, "MIDIThruConnectionSetParams");
     private static class Cache_MIDIThruConnectionFind { internal static nint Value; }
     public static int MIDIThruConnectionFind(void* arg_inPersistentOwnerID, void** arg_outConnectionList) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionFind.Value, Native.Library, "MIDIThruConnectionFind"))(arg_inPersistentOwnerID, arg_outConnectionList);
+        PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionFind.Value, Native.Library, "MIDIThruConnectionFind"), arg_inPersistentOwnerID, arg_outConnectionList, "MIDIThruConnectionFind");
     private static class Cache_MIDIDeviceCreate { internal static nint Value; }
     public static int MIDIDeviceCreate(CoreMIDI.MIDIDriverInterface** arg_owner, void* arg_name, void* arg_manufacturer, void* arg_model, uint* arg_outDevice) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIDriverInterface**, void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIDeviceCreate.Value, Native.Library, "MIDIDeviceCreate"))(arg_owner, arg_name, arg_manufacturer, arg_model, arg_outDevice);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIDeviceCreate.Value, Native.Library, "MIDIDeviceCreate"), arg_owner, arg_name, arg_manufacturer, arg_model, arg_outDevice, "MIDIDeviceCreate");
     private static class Cache_MIDIDeviceDispose { internal static nint Value; }
     public static int MIDIDeviceDispose(uint arg_device) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDIDeviceDispose.Value, Native.Library, "MIDIDeviceDispose"))(arg_device);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIDeviceDispose.Value, Native.Library, "MIDIDeviceDispose"), arg_device, "MIDIDeviceDispose");
     private static class Cache_MIDIDeviceListGetNumberOfDevices { internal static nint Value; }
     public static ulong MIDIDeviceListGetNumberOfDevices(uint arg_devList) =>
-        ((delegate* unmanaged<uint, ulong>) ObjCRuntime.Export(ref Cache_MIDIDeviceListGetNumberOfDevices.Value, Native.Library, "MIDIDeviceListGetNumberOfDevices"))(arg_devList);
+        PommeAppKitDispatch.call_uint_ulong(ObjCRuntime.Export(ref Cache_MIDIDeviceListGetNumberOfDevices.Value, Native.Library, "MIDIDeviceListGetNumberOfDevices"), arg_devList, "MIDIDeviceListGetNumberOfDevices");
     private static class Cache_MIDIDeviceListGetDevice { internal static nint Value; }
     public static uint MIDIDeviceListGetDevice(uint arg_devList, ulong arg_index0) =>
-        ((delegate* unmanaged<uint, ulong, uint>) ObjCRuntime.Export(ref Cache_MIDIDeviceListGetDevice.Value, Native.Library, "MIDIDeviceListGetDevice"))(arg_devList, arg_index0);
+        PommeAppKitDispatch.call_uint_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIDeviceListGetDevice.Value, Native.Library, "MIDIDeviceListGetDevice"), arg_devList, arg_index0, "MIDIDeviceListGetDevice");
     private static class Cache_MIDIDeviceListAddDevice { internal static nint Value; }
     public static int MIDIDeviceListAddDevice(uint arg_devList, uint arg_dev) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_MIDIDeviceListAddDevice.Value, Native.Library, "MIDIDeviceListAddDevice"))(arg_devList, arg_dev);
+        PommeAppKitDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_MIDIDeviceListAddDevice.Value, Native.Library, "MIDIDeviceListAddDevice"), arg_devList, arg_dev, "MIDIDeviceListAddDevice");
     private static class Cache_MIDIDeviceListDispose { internal static nint Value; }
     public static int MIDIDeviceListDispose(uint arg_devList) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDIDeviceListDispose.Value, Native.Library, "MIDIDeviceListDispose"))(arg_devList);
+        PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIDeviceListDispose.Value, Native.Library, "MIDIDeviceListDispose"), arg_devList, "MIDIDeviceListDispose");
     private static class Cache_MIDIEndpointSetRefCons { internal static nint Value; }
     public static int MIDIEndpointSetRefCons(uint arg_endpt, void* arg_ref1, void* arg_ref2) =>
-        ((delegate* unmanaged<uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_MIDIEndpointSetRefCons.Value, Native.Library, "MIDIEndpointSetRefCons"))(arg_endpt, arg_ref1, arg_ref2);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIEndpointSetRefCons.Value, Native.Library, "MIDIEndpointSetRefCons"), arg_endpt, arg_ref1, arg_ref2, "MIDIEndpointSetRefCons");
     private static class Cache_MIDIEndpointGetRefCons { internal static nint Value; }
     public static int MIDIEndpointGetRefCons(uint arg_endpt, void** arg_ref1, void** arg_ref2) =>
-        ((delegate* unmanaged<uint, void**, void**, int>) ObjCRuntime.Export(ref Cache_MIDIEndpointGetRefCons.Value, Native.Library, "MIDIEndpointGetRefCons"))(arg_endpt, arg_ref1, arg_ref2);
+        PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIEndpointGetRefCons.Value, Native.Library, "MIDIEndpointGetRefCons"), arg_endpt, arg_ref1, arg_ref2, "MIDIEndpointGetRefCons");
     private static class Cache_MIDIGetDriverIORunLoop { internal static nint Value; }
     public static void* MIDIGetDriverIORunLoop() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_MIDIGetDriverIORunLoop.Value, Native.Library, "MIDIGetDriverIORunLoop"))();
+        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MIDIGetDriverIORunLoop.Value, Native.Library, "MIDIGetDriverIORunLoop"), "MIDIGetDriverIORunLoop");
     private static class Cache_MIDIGetDriverDeviceList { internal static nint Value; }
     public static uint MIDIGetDriverDeviceList(CoreMIDI.MIDIDriverInterface** arg_driver) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIDriverInterface**, uint>) ObjCRuntime.Export(ref Cache_MIDIGetDriverDeviceList.Value, Native.Library, "MIDIGetDriverDeviceList"))(arg_driver);
+        PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_MIDIGetDriverDeviceList.Value, Native.Library, "MIDIGetDriverDeviceList"), arg_driver, "MIDIGetDriverDeviceList");
     private static class Cache_MIDIDriverEnableMonitoring { internal static nint Value; }
     public static int MIDIDriverEnableMonitoring(CoreMIDI.MIDIDriverInterface** arg_driver, byte arg_enabled) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIDriverInterface**, byte, int>) ObjCRuntime.Export(ref Cache_MIDIDriverEnableMonitoring.Value, Native.Library, "MIDIDriverEnableMonitoring"))(arg_driver, arg_enabled);
+        PommeAppKitDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_MIDIDriverEnableMonitoring.Value, Native.Library, "MIDIDriverEnableMonitoring"), arg_driver, arg_enabled, "MIDIDriverEnableMonitoring");
     private static class Cache_MIDIEventListForEachEvent { internal static nint Value; }
     public static void MIDIEventListForEachEvent(CoreMIDI.MIDIEventList* arg_evtlist, void* arg_visitor, void* arg_visitorContext) =>
-        ((delegate* unmanaged<CoreMIDI.MIDIEventList*, void*, void*, void>) ObjCRuntime.Export(ref Cache_MIDIEventListForEachEvent.Value, Native.Library, "MIDIEventListForEachEvent"))(arg_evtlist, arg_visitor, arg_visitorContext);
+        PommeAppKitDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_MIDIEventListForEachEvent.Value, Native.Library, "MIDIEventListForEachEvent"), arg_evtlist, arg_visitor, arg_visitorContext, "MIDIEventListForEachEvent");
     private static class Cache_MIDIBluetoothDriverActivateAllConnections { internal static nint Value; }
     public static int MIDIBluetoothDriverActivateAllConnections() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_MIDIBluetoothDriverActivateAllConnections.Value, Native.Library, "MIDIBluetoothDriverActivateAllConnections"))();
+        PommeAppKitDispatch.call_int(ObjCRuntime.Export(ref Cache_MIDIBluetoothDriverActivateAllConnections.Value, Native.Library, "MIDIBluetoothDriverActivateAllConnections"), "MIDIBluetoothDriverActivateAllConnections");
     private static class Cache_MIDIBluetoothDriverDisconnect { internal static nint Value; }
     public static int MIDIBluetoothDriverDisconnect(void* arg_uuid) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_MIDIBluetoothDriverDisconnect.Value, Native.Library, "MIDIBluetoothDriverDisconnect"))(arg_uuid);
+        PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDIBluetoothDriverDisconnect.Value, Native.Library, "MIDIBluetoothDriverDisconnect"), arg_uuid, "MIDIBluetoothDriverDisconnect");
     private static class Cache_kMIDIPropertyName { internal static nint Value; }
     public static void* kMIDIPropertyName => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyName.Value, Native.Library, "kMIDIPropertyName");
     private static class Cache_kMIDIPropertyManufacturer { internal static nint Value; }

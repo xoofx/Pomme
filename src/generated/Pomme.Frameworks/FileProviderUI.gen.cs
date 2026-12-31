@@ -15,13 +15,13 @@ public static unsafe partial class FileProviderUI
         public Foundation.NSExtensionContext AsNSExtensionContext => new(Handle);
         private static class Cache_CompleteRequest { internal static nint Value; }
         public void CompleteRequest() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequest.Value, Native.Library, "completeRequest"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequest.Value, Native.Library, "completeRequest"u8));
         private static class Cache_CancelRequestWithError { internal static nint Value; }
         public void CancelRequestWithError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelRequestWithError.Value, Native.Library, "cancelRequestWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelRequestWithError.Value, Native.Library, "cancelRequestWithError:"u8), arg_error.Handle);
         private static class Cache_DomainIdentifier { internal static nint Value; }
         public Foundation.NSString DomainIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DomainIdentifier.Value, Native.Library, "domainIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DomainIdentifier.Value, Native.Library, "domainIdentifier"u8)));
     }
     public readonly partial struct FPUIActionExtensionViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -32,13 +32,13 @@ public static unsafe partial class FileProviderUI
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_PrepareForError { internal static nint Value; }
         public void PrepareForError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareForError.Value, Native.Library, "prepareForError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareForError.Value, Native.Library, "prepareForError:"u8), arg_error.Handle);
         private static class Cache_PrepareForActionWithIdentifierItemIdentifiers { internal static nint Value; }
         public void PrepareForActionWithIdentifierItemIdentifiers(Foundation.NSString arg_actionIdentifier, Foundation.NSArray arg_itemIdentifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareForActionWithIdentifierItemIdentifiers.Value, Native.Library, "prepareForActionWithIdentifier:itemIdentifiers:"u8), arg_actionIdentifier, arg_itemIdentifiers);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PrepareForActionWithIdentifierItemIdentifiers.Value, Native.Library, "prepareForActionWithIdentifier:itemIdentifiers:"u8), arg_actionIdentifier.Handle, arg_itemIdentifiers.Handle);
         private static class Cache_ExtensionContext { internal static nint Value; }
         public FileProviderUI.FPUIActionExtensionContext ExtensionContext() =>
-            ((delegate* unmanaged<nint, nint, FileProviderUI.FPUIActionExtensionContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtensionContext.Value, Native.Library, "extensionContext"u8));
+            new FileProviderUI.FPUIActionExtensionContext(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExtensionContext.Value, Native.Library, "extensionContext"u8)));
     }
     public enum FPUIExtensionErrorCode : ulong
     {

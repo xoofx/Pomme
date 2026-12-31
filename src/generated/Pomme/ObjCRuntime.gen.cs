@@ -31,66 +31,66 @@ public static unsafe partial class ObjCRuntime
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSObject"u8);
         private static class Cache_IsEqual { internal static nint Value; }
         public bool IsEqual(ObjCRuntime.ObjCObject arg_object) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_object);
+            PommeDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_object.Handle);
         private static class Cache_Class { internal static nint Value; }
         public ObjCRuntime.ObjCClass Class() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Class.Value, Native.Library, "class"u8));
+            new ObjCRuntime.ObjCClass(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Class.Value, Native.Library, "class"u8)));
         private static class Cache_Self { internal static nint Value; }
         public NSObjectProtocol Self() =>
-            ((delegate* unmanaged<nint, nint, NSObjectProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Self.Value, Native.Library, "self"u8));
+            new NSObjectProtocol(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Self.Value, Native.Library, "self"u8)));
         private static class Cache_PerformSelector { internal static nint Value; }
         public ObjCRuntime.ObjCObject PerformSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformSelector.Value, Native.Library, "performSelector:"u8), arg_aSelector);
+            new ObjCRuntime.ObjCObject(PommeDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PerformSelector.Value, Native.Library, "performSelector:"u8), arg_aSelector.Handle));
         private static class Cache_PerformSelectorWithObject { internal static nint Value; }
         public ObjCRuntime.ObjCObject PerformSelectorWithObject(ObjCRuntime.ObjCSelector arg_aSelector, ObjCRuntime.ObjCObject arg_object) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformSelectorWithObject.Value, Native.Library, "performSelector:withObject:"u8), arg_aSelector, arg_object);
+            new ObjCRuntime.ObjCObject(PommeDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PerformSelectorWithObject.Value, Native.Library, "performSelector:withObject:"u8), arg_aSelector.Handle, arg_object.Handle));
         private static class Cache_PerformSelectorWithObjectWithObject { internal static nint Value; }
         public ObjCRuntime.ObjCObject PerformSelectorWithObjectWithObject(ObjCRuntime.ObjCSelector arg_aSelector, ObjCRuntime.ObjCObject arg_object1, ObjCRuntime.ObjCObject arg_object2) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformSelectorWithObjectWithObject.Value, Native.Library, "performSelector:withObject:withObject:"u8), arg_aSelector, arg_object1, arg_object2);
+            new ObjCRuntime.ObjCObject(PommeDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PerformSelectorWithObjectWithObject.Value, Native.Library, "performSelector:withObject:withObject:"u8), arg_aSelector.Handle, arg_object1.Handle, arg_object2.Handle));
         private static class Cache_IsProxy { internal static nint Value; }
         public bool IsProxy() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsProxy.Value, Native.Library, "isProxy"u8));
+            PommeDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsProxy.Value, Native.Library, "isProxy"u8));
         private static class Cache_IsKindOfClass { internal static nint Value; }
         public bool IsKindOfClass(ObjCRuntime.ObjCClass arg_aClass) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsKindOfClass.Value, Native.Library, "isKindOfClass:"u8), arg_aClass);
+            PommeDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsKindOfClass.Value, Native.Library, "isKindOfClass:"u8), arg_aClass.Handle);
         private static class Cache_IsMemberOfClass { internal static nint Value; }
         public bool IsMemberOfClass(ObjCRuntime.ObjCClass arg_aClass) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMemberOfClass.Value, Native.Library, "isMemberOfClass:"u8), arg_aClass);
+            PommeDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMemberOfClass.Value, Native.Library, "isMemberOfClass:"u8), arg_aClass.Handle);
         private static class Cache_ConformsToProtocol { internal static nint Value; }
         public bool ConformsToProtocol(ObjCRuntime.ObjCProtocol arg_aProtocol) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCProtocol, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConformsToProtocol.Value, Native.Library, "conformsToProtocol:"u8), arg_aProtocol);
+            PommeDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ConformsToProtocol.Value, Native.Library, "conformsToProtocol:"u8), arg_aProtocol.Handle);
         private static class Cache_RespondsToSelector { internal static nint Value; }
         public bool RespondsToSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondsToSelector.Value, Native.Library, "respondsToSelector:"u8), arg_aSelector);
+            PommeDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RespondsToSelector.Value, Native.Library, "respondsToSelector:"u8), arg_aSelector.Handle);
         private static class Cache_Retain { internal static nint Value; }
         public NSObjectProtocol Retain() =>
-            ((delegate* unmanaged<nint, nint, NSObjectProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Retain.Value, Native.Library, "retain"u8));
+            new NSObjectProtocol(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Retain.Value, Native.Library, "retain"u8)));
         private static class Cache_Release { internal static nint Value; }
         public void Release() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Release.Value, Native.Library, "release"u8));
+            PommeDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Release.Value, Native.Library, "release"u8));
         private static class Cache_Autorelease { internal static nint Value; }
         public NSObjectProtocol Autorelease() =>
-            ((delegate* unmanaged<nint, nint, NSObjectProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Autorelease.Value, Native.Library, "autorelease"u8));
+            new NSObjectProtocol(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Autorelease.Value, Native.Library, "autorelease"u8)));
         private static class Cache_RetainCount { internal static nint Value; }
         public nuint RetainCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RetainCount.Value, Native.Library, "retainCount"u8));
+            PommeDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_RetainCount.Value, Native.Library, "retainCount"u8));
         private static class Cache_Zone { internal static nint Value; }
         public void* Zone() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Zone.Value, Native.Library, "zone"u8));
+            PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Zone.Value, Native.Library, "zone"u8));
         private static class Cache_Hash { internal static nint Value; }
         public nuint Hash() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Hash.Value, Native.Library, "hash"u8));
+            PommeDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Hash.Value, Native.Library, "hash"u8));
         private static class Cache_Superclass { internal static nint Value; }
         public ObjCRuntime.ObjCClass Superclass() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Superclass.Value, Native.Library, "superclass"u8));
+            new ObjCRuntime.ObjCClass(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Superclass.Value, Native.Library, "superclass"u8)));
         private static class Cache_Description { internal static nint Value; }
         public Foundation.NSString Description() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8));
+            new Foundation.NSString(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
         private static class Cache_DebugDescription { internal static nint Value; }
         public bool CanInvoke_DebugDescription() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DebugDescription.Value, Native.Library, "debugDescription"u8)));
         public Foundation.NSString DebugDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DebugDescription.Value, Native.Library, "debugDescription"u8));
+            new Foundation.NSString(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DebugDescription.Value, Native.Library, "debugDescription"u8)));
     }
     public readonly partial struct NSObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -101,91 +101,91 @@ public static unsafe partial class ObjCRuntime
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Load { internal static nint Value; }
         public static void Load() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Load.Value, Native.Library, "load"u8));
+            PommeDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Load.Value, Native.Library, "load"u8));
         private static class Cache_Initialize { internal static nint Value; }
         public static void Initialize() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Initialize.Value, Native.Library, "initialize"u8));
+            PommeDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Initialize.Value, Native.Library, "initialize"u8));
         private static class Cache_Init { internal static nint Value; }
         public NSObject Init() =>
-            ((delegate* unmanaged<nint, nint, NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new NSObject(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_New { internal static nint Value; }
         public static NSObject New() =>
-            ((delegate* unmanaged<nint, nint, NSObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
+            new NSObject(PommeDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         private static class Cache_AllocWithZone { internal static nint Value; }
         public static NSObject AllocWithZone(void* arg_zone) =>
-            ((delegate* unmanaged<nint, nint, void*, NSObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllocWithZone.Value, Native.Library, "allocWithZone:"u8), arg_zone);
+            new NSObject(PommeDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllocWithZone.Value, Native.Library, "allocWithZone:"u8), arg_zone));
         private static class Cache_Alloc { internal static nint Value; }
         public static NSObject Alloc() =>
-            ((delegate* unmanaged<nint, nint, NSObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Alloc.Value, Native.Library, "alloc"u8));
+            new NSObject(PommeDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Alloc.Value, Native.Library, "alloc"u8)));
         private static class Cache_Dealloc { internal static nint Value; }
         public void Dealloc() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dealloc.Value, Native.Library, "dealloc"u8));
+            PommeDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Dealloc.Value, Native.Library, "dealloc"u8));
         private static class Cache_InstanceFinalize { internal static nint Value; }
         public void InstanceFinalize() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceFinalize.Value, Native.Library, "finalize"u8));
+            PommeDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceFinalize.Value, Native.Library, "finalize"u8));
         private static class Cache_Copy { internal static nint Value; }
         public ObjCRuntime.ObjCObject Copy() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Copy.Value, Native.Library, "copy"u8));
+            new ObjCRuntime.ObjCObject(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Copy.Value, Native.Library, "copy"u8)));
         private static class Cache_MutableCopy { internal static nint Value; }
         public ObjCRuntime.ObjCObject MutableCopy() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MutableCopy.Value, Native.Library, "mutableCopy"u8));
+            new ObjCRuntime.ObjCObject(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MutableCopy.Value, Native.Library, "mutableCopy"u8)));
         private static class Cache_CopyWithZone { internal static nint Value; }
         public static ObjCRuntime.ObjCObject CopyWithZone(void* arg_zone) =>
-            ((delegate* unmanaged<nint, nint, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CopyWithZone.Value, Native.Library, "copyWithZone:"u8), arg_zone);
+            new ObjCRuntime.ObjCObject(PommeDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CopyWithZone.Value, Native.Library, "copyWithZone:"u8), arg_zone));
         private static class Cache_MutableCopyWithZone { internal static nint Value; }
         public static ObjCRuntime.ObjCObject MutableCopyWithZone(void* arg_zone) =>
-            ((delegate* unmanaged<nint, nint, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MutableCopyWithZone.Value, Native.Library, "mutableCopyWithZone:"u8), arg_zone);
+            new ObjCRuntime.ObjCObject(PommeDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MutableCopyWithZone.Value, Native.Library, "mutableCopyWithZone:"u8), arg_zone));
         private static class Cache_InstancesRespondToSelector { internal static nint Value; }
         public static bool InstancesRespondToSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstancesRespondToSelector.Value, Native.Library, "instancesRespondToSelector:"u8), arg_aSelector);
+            PommeDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstancesRespondToSelector.Value, Native.Library, "instancesRespondToSelector:"u8), arg_aSelector.Handle);
         private static class Cache_ConformsToProtocol { internal static nint Value; }
         public static bool ConformsToProtocol(ObjCRuntime.ObjCProtocol arg_protocol) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConformsToProtocol.Value, Native.Library, "conformsToProtocol:"u8), arg_protocol);
+            PommeDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConformsToProtocol.Value, Native.Library, "conformsToProtocol:"u8), arg_protocol.Handle);
         private static class Cache_MethodForSelector { internal static nint Value; }
         public void* MethodForSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MethodForSelector.Value, Native.Library, "methodForSelector:"u8), arg_aSelector);
+            PommeDispatch.msg_nint_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MethodForSelector.Value, Native.Library, "methodForSelector:"u8), arg_aSelector.Handle);
         private static class Cache_InstanceMethodForSelector { internal static nint Value; }
         public static void* InstanceMethodForSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, void*>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstanceMethodForSelector.Value, Native.Library, "instanceMethodForSelector:"u8), arg_aSelector);
+            PommeDispatch.msg_nint_nint_nint_ptr(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstanceMethodForSelector.Value, Native.Library, "instanceMethodForSelector:"u8), arg_aSelector.Handle);
         private static class Cache_DoesNotRecognizeSelector { internal static nint Value; }
         public void DoesNotRecognizeSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DoesNotRecognizeSelector.Value, Native.Library, "doesNotRecognizeSelector:"u8), arg_aSelector);
+            PommeDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DoesNotRecognizeSelector.Value, Native.Library, "doesNotRecognizeSelector:"u8), arg_aSelector.Handle);
         private static class Cache_ForwardingTargetForSelector { internal static nint Value; }
         public ObjCRuntime.ObjCObject ForwardingTargetForSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ForwardingTargetForSelector.Value, Native.Library, "forwardingTargetForSelector:"u8), arg_aSelector);
+            new ObjCRuntime.ObjCObject(PommeDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ForwardingTargetForSelector.Value, Native.Library, "forwardingTargetForSelector:"u8), arg_aSelector.Handle));
         private static class Cache_ForwardInvocation { internal static nint Value; }
         public void ForwardInvocation(Foundation.NSInvocation arg_anInvocation) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSInvocation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ForwardInvocation.Value, Native.Library, "forwardInvocation:"u8), arg_anInvocation);
+            PommeDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ForwardInvocation.Value, Native.Library, "forwardInvocation:"u8), arg_anInvocation.Handle);
         private static class Cache_MethodSignatureForSelector { internal static nint Value; }
         public Foundation.NSMethodSignature MethodSignatureForSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, Foundation.NSMethodSignature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MethodSignatureForSelector.Value, Native.Library, "methodSignatureForSelector:"u8), arg_aSelector);
+            new Foundation.NSMethodSignature(PommeDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MethodSignatureForSelector.Value, Native.Library, "methodSignatureForSelector:"u8), arg_aSelector.Handle));
         private static class Cache_InstanceMethodSignatureForSelector { internal static nint Value; }
         public static Foundation.NSMethodSignature InstanceMethodSignatureForSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, Foundation.NSMethodSignature>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstanceMethodSignatureForSelector.Value, Native.Library, "instanceMethodSignatureForSelector:"u8), arg_aSelector);
+            new Foundation.NSMethodSignature(PommeDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstanceMethodSignatureForSelector.Value, Native.Library, "instanceMethodSignatureForSelector:"u8), arg_aSelector.Handle));
         private static class Cache_IsSubclassOfClass { internal static nint Value; }
         public static bool IsSubclassOfClass(ObjCRuntime.ObjCClass arg_aClass) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSubclassOfClass.Value, Native.Library, "isSubclassOfClass:"u8), arg_aClass);
+            PommeDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSubclassOfClass.Value, Native.Library, "isSubclassOfClass:"u8), arg_aClass.Handle);
         private static class Cache_ResolveClassMethod { internal static nint Value; }
         public static bool ResolveClassMethod(ObjCRuntime.ObjCSelector arg_sel) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResolveClassMethod.Value, Native.Library, "resolveClassMethod:"u8), arg_sel);
+            PommeDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResolveClassMethod.Value, Native.Library, "resolveClassMethod:"u8), arg_sel.Handle);
         private static class Cache_ResolveInstanceMethod { internal static nint Value; }
         public static bool ResolveInstanceMethod(ObjCRuntime.ObjCSelector arg_sel) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResolveInstanceMethod.Value, Native.Library, "resolveInstanceMethod:"u8), arg_sel);
+            PommeDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResolveInstanceMethod.Value, Native.Library, "resolveInstanceMethod:"u8), arg_sel.Handle);
         private static class Cache_Hash { internal static nint Value; }
         public static nuint Hash() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Hash.Value, Native.Library, "hash"u8));
+            PommeDispatch.msg_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Hash.Value, Native.Library, "hash"u8));
         private static class Cache_Superclass { internal static nint Value; }
         public static ObjCRuntime.ObjCClass Superclass() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Superclass.Value, Native.Library, "superclass"u8));
+            new ObjCRuntime.ObjCClass(PommeDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Superclass.Value, Native.Library, "superclass"u8)));
         private static class Cache_Class { internal static nint Value; }
         public static ObjCRuntime.ObjCClass Class() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Class.Value, Native.Library, "class"u8));
+            new ObjCRuntime.ObjCClass(PommeDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Class.Value, Native.Library, "class"u8)));
         private static class Cache_Description { internal static nint Value; }
         public static Foundation.NSString Description() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8));
+            new Foundation.NSString(PommeDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
         private static class Cache_DebugDescription { internal static nint Value; }
         public static Foundation.NSString DebugDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DebugDescription.Value, Native.Library, "debugDescription"u8));
+            new Foundation.NSString(PommeDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DebugDescription.Value, Native.Library, "debugDescription"u8)));
     }
     public enum objc_AssociationPolicy : ulong
     {
@@ -197,356 +197,356 @@ public static unsafe partial class ObjCRuntime
     }
     private static class Cache_sel_getName { internal static nint Value; }
     public static sbyte* sel_getName(ObjCRuntime.ObjCSelector arg_sel) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCSelector, sbyte*>) ObjCRuntime.Export(ref Cache_sel_getName.Value, Native.Library, "sel_getName"))(arg_sel);
+        (sbyte*)PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_sel_getName.Value, Native.Library, "sel_getName"), arg_sel.Handle, "sel_getName");
     private static class Cache_sel_registerName { internal static nint Value; }
     public static ObjCRuntime.ObjCSelector sel_registerName(sbyte* arg_str) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCSelector>) ObjCRuntime.Export(ref Cache_sel_registerName.Value, Native.Library, "sel_registerName"))(arg_str);
+        new ObjCRuntime.ObjCSelector(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_sel_registerName.Value, Native.Library, "sel_registerName"), arg_str, "sel_registerName"));
     private static class Cache_object_getClassName { internal static nint Value; }
     public static sbyte* object_getClassName(ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, sbyte*>) ObjCRuntime.Export(ref Cache_object_getClassName.Value, Native.Library, "object_getClassName"))(arg_obj);
+        (sbyte*)PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_object_getClassName.Value, Native.Library, "object_getClassName"), arg_obj.Handle, "object_getClassName");
     private static class Cache_object_getIndexedIvars { internal static nint Value; }
     public static void* object_getIndexedIvars(ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*>) ObjCRuntime.Export(ref Cache_object_getIndexedIvars.Value, Native.Library, "object_getIndexedIvars"))(arg_obj);
+        PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_object_getIndexedIvars.Value, Native.Library, "object_getIndexedIvars"), arg_obj.Handle, "object_getIndexedIvars");
     private static class Cache_sel_isMapped { internal static nint Value; }
     public static bool sel_isMapped(ObjCRuntime.ObjCSelector arg_sel) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.Export(ref Cache_sel_isMapped.Value, Native.Library, "sel_isMapped"))(arg_sel);
+        PommeDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_sel_isMapped.Value, Native.Library, "sel_isMapped"), arg_sel.Handle, "sel_isMapped");
     private static class Cache_sel_getUid { internal static nint Value; }
     public static ObjCRuntime.ObjCSelector sel_getUid(sbyte* arg_str) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCSelector>) ObjCRuntime.Export(ref Cache_sel_getUid.Value, Native.Library, "sel_getUid"))(arg_str);
+        new ObjCRuntime.ObjCSelector(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_sel_getUid.Value, Native.Library, "sel_getUid"), arg_str, "sel_getUid"));
     private static class Cache_object_copy { internal static nint Value; }
     public static ObjCRuntime.ObjCObject object_copy(ObjCRuntime.ObjCObject arg_obj, nuint arg_size) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_object_copy.Value, Native.Library, "object_copy"))(arg_obj, arg_size);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_nint_nuint_nint(ObjCRuntime.Export(ref Cache_object_copy.Value, Native.Library, "object_copy"), arg_obj.Handle, arg_size, "object_copy"));
     private static class Cache_object_dispose { internal static nint Value; }
     public static ObjCRuntime.ObjCObject object_dispose(ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_object_dispose.Value, Native.Library, "object_dispose"))(arg_obj);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_object_dispose.Value, Native.Library, "object_dispose"), arg_obj.Handle, "object_dispose"));
     private static class Cache_object_getClass { internal static nint Value; }
     public static ObjCRuntime.ObjCClass object_getClass(ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_object_getClass.Value, Native.Library, "object_getClass"))(arg_obj);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_object_getClass.Value, Native.Library, "object_getClass"), arg_obj.Handle, "object_getClass"));
     private static class Cache_object_setClass { internal static nint Value; }
     public static ObjCRuntime.ObjCClass object_setClass(ObjCRuntime.ObjCObject arg_obj, ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, ObjCRuntime.ObjCClass, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_object_setClass.Value, Native.Library, "object_setClass"))(arg_obj, arg_cls);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_object_setClass.Value, Native.Library, "object_setClass"), arg_obj.Handle, arg_cls.Handle, "object_setClass"));
     private static class Cache_object_isClass { internal static nint Value; }
     public static bool object_isClass(ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, bool>) ObjCRuntime.Export(ref Cache_object_isClass.Value, Native.Library, "object_isClass"))(arg_obj);
+        PommeDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_object_isClass.Value, Native.Library, "object_isClass"), arg_obj.Handle, "object_isClass");
     private static class Cache_object_getIvar { internal static nint Value; }
     public static ObjCRuntime.ObjCObject object_getIvar(ObjCRuntime.ObjCObject arg_obj, void* arg_ivar) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_object_getIvar.Value, Native.Library, "object_getIvar"))(arg_obj, arg_ivar);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_nint_ptr_nint(ObjCRuntime.Export(ref Cache_object_getIvar.Value, Native.Library, "object_getIvar"), arg_obj.Handle, arg_ivar, "object_getIvar"));
     private static class Cache_object_setIvar { internal static nint Value; }
     public static void object_setIvar(ObjCRuntime.ObjCObject arg_obj, void* arg_ivar, ObjCRuntime.ObjCObject arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*, ObjCRuntime.ObjCObject, void>) ObjCRuntime.Export(ref Cache_object_setIvar.Value, Native.Library, "object_setIvar"))(arg_obj, arg_ivar, arg_value);
+        PommeDispatch.call_nint_ptr_nint_void(ObjCRuntime.Export(ref Cache_object_setIvar.Value, Native.Library, "object_setIvar"), arg_obj.Handle, arg_ivar, arg_value.Handle, "object_setIvar");
     private static class Cache_object_setIvarWithStrongDefault { internal static nint Value; }
     public static void object_setIvarWithStrongDefault(ObjCRuntime.ObjCObject arg_obj, void* arg_ivar, ObjCRuntime.ObjCObject arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*, ObjCRuntime.ObjCObject, void>) ObjCRuntime.Export(ref Cache_object_setIvarWithStrongDefault.Value, Native.Library, "object_setIvarWithStrongDefault"))(arg_obj, arg_ivar, arg_value);
+        PommeDispatch.call_nint_ptr_nint_void(ObjCRuntime.Export(ref Cache_object_setIvarWithStrongDefault.Value, Native.Library, "object_setIvarWithStrongDefault"), arg_obj.Handle, arg_ivar, arg_value.Handle, "object_setIvarWithStrongDefault");
     private static class Cache_object_setInstanceVariable { internal static nint Value; }
     public static void* object_setInstanceVariable(ObjCRuntime.ObjCObject arg_obj, sbyte* arg_name, void* arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, sbyte*, void*, void*>) ObjCRuntime.Export(ref Cache_object_setInstanceVariable.Value, Native.Library, "object_setInstanceVariable"))(arg_obj, arg_name, arg_value);
+        PommeDispatch.call_nint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_object_setInstanceVariable.Value, Native.Library, "object_setInstanceVariable"), arg_obj.Handle, arg_name, arg_value, "object_setInstanceVariable");
     private static class Cache_object_setInstanceVariableWithStrongDefault { internal static nint Value; }
     public static void* object_setInstanceVariableWithStrongDefault(ObjCRuntime.ObjCObject arg_obj, sbyte* arg_name, void* arg_value) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, sbyte*, void*, void*>) ObjCRuntime.Export(ref Cache_object_setInstanceVariableWithStrongDefault.Value, Native.Library, "object_setInstanceVariableWithStrongDefault"))(arg_obj, arg_name, arg_value);
+        PommeDispatch.call_nint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_object_setInstanceVariableWithStrongDefault.Value, Native.Library, "object_setInstanceVariableWithStrongDefault"), arg_obj.Handle, arg_name, arg_value, "object_setInstanceVariableWithStrongDefault");
     private static class Cache_object_getInstanceVariable { internal static nint Value; }
     public static void* object_getInstanceVariable(ObjCRuntime.ObjCObject arg_obj, sbyte* arg_name, void** arg_outValue) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, sbyte*, void**, void*>) ObjCRuntime.Export(ref Cache_object_getInstanceVariable.Value, Native.Library, "object_getInstanceVariable"))(arg_obj, arg_name, arg_outValue);
+        PommeDispatch.call_nint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_object_getInstanceVariable.Value, Native.Library, "object_getInstanceVariable"), arg_obj.Handle, arg_name, arg_outValue, "object_getInstanceVariable");
     private static class Cache_objc_getClass { internal static nint Value; }
     public static ObjCRuntime.ObjCObject objc_getClass(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_objc_getClass.Value, Native.Library, "objc_getClass"))(arg_name);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_objc_getClass.Value, Native.Library, "objc_getClass"), arg_name, "objc_getClass"));
     private static class Cache_objc_getMetaClass { internal static nint Value; }
     public static ObjCRuntime.ObjCObject objc_getMetaClass(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_objc_getMetaClass.Value, Native.Library, "objc_getMetaClass"))(arg_name);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_objc_getMetaClass.Value, Native.Library, "objc_getMetaClass"), arg_name, "objc_getMetaClass"));
     private static class Cache_objc_lookUpClass { internal static nint Value; }
     public static ObjCRuntime.ObjCClass objc_lookUpClass(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_objc_lookUpClass.Value, Native.Library, "objc_lookUpClass"))(arg_name);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_objc_lookUpClass.Value, Native.Library, "objc_lookUpClass"), arg_name, "objc_lookUpClass"));
     private static class Cache_objc_getRequiredClass { internal static nint Value; }
     public static ObjCRuntime.ObjCClass objc_getRequiredClass(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_objc_getRequiredClass.Value, Native.Library, "objc_getRequiredClass"))(arg_name);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_objc_getRequiredClass.Value, Native.Library, "objc_getRequiredClass"), arg_name, "objc_getRequiredClass"));
     private static class Cache_objc_getClassList { internal static nint Value; }
     public static int objc_getClassList(ObjCRuntime.ObjCClass* arg_buffer, int arg_bufferCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass*, int, int>) ObjCRuntime.Export(ref Cache_objc_getClassList.Value, Native.Library, "objc_getClassList"))(arg_buffer, arg_bufferCount);
+        PommeDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_objc_getClassList.Value, Native.Library, "objc_getClassList"), arg_buffer, arg_bufferCount, "objc_getClassList");
     private static class Cache_objc_copyClassList { internal static nint Value; }
     public static ObjCRuntime.ObjCClass* objc_copyClassList(uint* arg_outCount) =>
-        ((delegate* unmanaged<uint*, ObjCRuntime.ObjCClass*>) ObjCRuntime.Export(ref Cache_objc_copyClassList.Value, Native.Library, "objc_copyClassList"))(arg_outCount);
+        (ObjCRuntime.ObjCClass*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_objc_copyClassList.Value, Native.Library, "objc_copyClassList"), arg_outCount, "objc_copyClassList");
     private static class Cache_objc_enumerateClasses { internal static nint Value; }
     public static void objc_enumerateClasses(void* arg_image, sbyte* arg_namePrefix, ObjCRuntime.ObjCProtocol arg_conformingTo, ObjCRuntime.ObjCClass arg_subclassing, nint arg_block) =>
-        ((delegate* unmanaged<void*, sbyte*, ObjCRuntime.ObjCProtocol, ObjCRuntime.ObjCClass, nint, void>) ObjCRuntime.Export(ref Cache_objc_enumerateClasses.Value, Native.Library, "objc_enumerateClasses"))(arg_image, arg_namePrefix, arg_conformingTo, arg_subclassing, arg_block);
+        PommeDispatch.call_ptr_ptr_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_objc_enumerateClasses.Value, Native.Library, "objc_enumerateClasses"), arg_image, arg_namePrefix, arg_conformingTo.Handle, arg_subclassing.Handle, arg_block, "objc_enumerateClasses");
     private static class Cache_class_getName { internal static nint Value; }
     public static sbyte* class_getName(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*>) ObjCRuntime.Export(ref Cache_class_getName.Value, Native.Library, "class_getName"))(arg_cls);
+        (sbyte*)PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_class_getName.Value, Native.Library, "class_getName"), arg_cls.Handle, "class_getName");
     private static class Cache_class_isMetaClass { internal static nint Value; }
     public static bool class_isMetaClass(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, bool>) ObjCRuntime.Export(ref Cache_class_isMetaClass.Value, Native.Library, "class_isMetaClass"))(arg_cls);
+        PommeDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_class_isMetaClass.Value, Native.Library, "class_isMetaClass"), arg_cls.Handle, "class_isMetaClass");
     private static class Cache_class_getSuperclass { internal static nint Value; }
     public static ObjCRuntime.ObjCClass class_getSuperclass(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_class_getSuperclass.Value, Native.Library, "class_getSuperclass"))(arg_cls);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_class_getSuperclass.Value, Native.Library, "class_getSuperclass"), arg_cls.Handle, "class_getSuperclass"));
     private static class Cache_class_setSuperclass { internal static nint Value; }
     public static ObjCRuntime.ObjCClass class_setSuperclass(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCClass arg_newSuper) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCClass, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_class_setSuperclass.Value, Native.Library, "class_setSuperclass"))(arg_cls, arg_newSuper);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_class_setSuperclass.Value, Native.Library, "class_setSuperclass"), arg_cls.Handle, arg_newSuper.Handle, "class_setSuperclass"));
     private static class Cache_class_getVersion { internal static nint Value; }
     public static int class_getVersion(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, int>) ObjCRuntime.Export(ref Cache_class_getVersion.Value, Native.Library, "class_getVersion"))(arg_cls);
+        PommeDispatch.call_nint_int(ObjCRuntime.Export(ref Cache_class_getVersion.Value, Native.Library, "class_getVersion"), arg_cls.Handle, "class_getVersion");
     private static class Cache_class_setVersion { internal static nint Value; }
     public static void class_setVersion(ObjCRuntime.ObjCClass arg_cls, int arg_version) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, int, void>) ObjCRuntime.Export(ref Cache_class_setVersion.Value, Native.Library, "class_setVersion"))(arg_cls, arg_version);
+        PommeDispatch.call_nint_int_void(ObjCRuntime.Export(ref Cache_class_setVersion.Value, Native.Library, "class_setVersion"), arg_cls.Handle, arg_version, "class_setVersion");
     private static class Cache_class_getInstanceSize { internal static nint Value; }
     public static nuint class_getInstanceSize(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, nuint>) ObjCRuntime.Export(ref Cache_class_getInstanceSize.Value, Native.Library, "class_getInstanceSize"))(arg_cls);
+        PommeDispatch.call_nint_nuint(ObjCRuntime.Export(ref Cache_class_getInstanceSize.Value, Native.Library, "class_getInstanceSize"), arg_cls.Handle, "class_getInstanceSize");
     private static class Cache_class_getInstanceVariable { internal static nint Value; }
     public static void* class_getInstanceVariable(ObjCRuntime.ObjCClass arg_cls, sbyte* arg_name) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*, void*>) ObjCRuntime.Export(ref Cache_class_getInstanceVariable.Value, Native.Library, "class_getInstanceVariable"))(arg_cls, arg_name);
+        PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_class_getInstanceVariable.Value, Native.Library, "class_getInstanceVariable"), arg_cls.Handle, arg_name, "class_getInstanceVariable");
     private static class Cache_class_getClassVariable { internal static nint Value; }
     public static void* class_getClassVariable(ObjCRuntime.ObjCClass arg_cls, sbyte* arg_name) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*, void*>) ObjCRuntime.Export(ref Cache_class_getClassVariable.Value, Native.Library, "class_getClassVariable"))(arg_cls, arg_name);
+        PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_class_getClassVariable.Value, Native.Library, "class_getClassVariable"), arg_cls.Handle, arg_name, "class_getClassVariable");
     private static class Cache_class_copyIvarList { internal static nint Value; }
     public static void** class_copyIvarList(ObjCRuntime.ObjCClass arg_cls, uint* arg_outCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, uint*, void**>) ObjCRuntime.Export(ref Cache_class_copyIvarList.Value, Native.Library, "class_copyIvarList"))(arg_cls, arg_outCount);
+        (void**)PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_class_copyIvarList.Value, Native.Library, "class_copyIvarList"), arg_cls.Handle, arg_outCount, "class_copyIvarList");
     private static class Cache_class_getInstanceMethod { internal static nint Value; }
     public static void* class_getInstanceMethod(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_name) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, void*>) ObjCRuntime.Export(ref Cache_class_getInstanceMethod.Value, Native.Library, "class_getInstanceMethod"))(arg_cls, arg_name);
+        PommeDispatch.call_nint_nint_ptr(ObjCRuntime.Export(ref Cache_class_getInstanceMethod.Value, Native.Library, "class_getInstanceMethod"), arg_cls.Handle, arg_name.Handle, "class_getInstanceMethod");
     private static class Cache_class_getClassMethod { internal static nint Value; }
     public static void* class_getClassMethod(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_name) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, void*>) ObjCRuntime.Export(ref Cache_class_getClassMethod.Value, Native.Library, "class_getClassMethod"))(arg_cls, arg_name);
+        PommeDispatch.call_nint_nint_ptr(ObjCRuntime.Export(ref Cache_class_getClassMethod.Value, Native.Library, "class_getClassMethod"), arg_cls.Handle, arg_name.Handle, "class_getClassMethod");
     private static class Cache_class_getMethodImplementation { internal static nint Value; }
     public static void* class_getMethodImplementation(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_name) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, void*>) ObjCRuntime.Export(ref Cache_class_getMethodImplementation.Value, Native.Library, "class_getMethodImplementation"))(arg_cls, arg_name);
+        PommeDispatch.call_nint_nint_ptr(ObjCRuntime.Export(ref Cache_class_getMethodImplementation.Value, Native.Library, "class_getMethodImplementation"), arg_cls.Handle, arg_name.Handle, "class_getMethodImplementation");
     private static class Cache_class_respondsToSelector { internal static nint Value; }
     public static bool class_respondsToSelector(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_sel) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.Export(ref Cache_class_respondsToSelector.Value, Native.Library, "class_respondsToSelector"))(arg_cls, arg_sel);
+        PommeDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_class_respondsToSelector.Value, Native.Library, "class_respondsToSelector"), arg_cls.Handle, arg_sel.Handle, "class_respondsToSelector");
     private static class Cache_class_copyMethodList { internal static nint Value; }
     public static void** class_copyMethodList(ObjCRuntime.ObjCClass arg_cls, uint* arg_outCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, uint*, void**>) ObjCRuntime.Export(ref Cache_class_copyMethodList.Value, Native.Library, "class_copyMethodList"))(arg_cls, arg_outCount);
+        (void**)PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_class_copyMethodList.Value, Native.Library, "class_copyMethodList"), arg_cls.Handle, arg_outCount, "class_copyMethodList");
     private static class Cache_class_conformsToProtocol { internal static nint Value; }
     public static bool class_conformsToProtocol(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCProtocol arg_protocol) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCProtocol, bool>) ObjCRuntime.Export(ref Cache_class_conformsToProtocol.Value, Native.Library, "class_conformsToProtocol"))(arg_cls, arg_protocol);
+        PommeDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_class_conformsToProtocol.Value, Native.Library, "class_conformsToProtocol"), arg_cls.Handle, arg_protocol.Handle, "class_conformsToProtocol");
     private static class Cache_class_copyProtocolList { internal static nint Value; }
     public static ObjCRuntime.ObjCProtocol* class_copyProtocolList(ObjCRuntime.ObjCClass arg_cls, uint* arg_outCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, uint*, ObjCRuntime.ObjCProtocol*>) ObjCRuntime.Export(ref Cache_class_copyProtocolList.Value, Native.Library, "class_copyProtocolList"))(arg_cls, arg_outCount);
+        (ObjCRuntime.ObjCProtocol*)PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_class_copyProtocolList.Value, Native.Library, "class_copyProtocolList"), arg_cls.Handle, arg_outCount, "class_copyProtocolList");
     private static class Cache_class_getProperty { internal static nint Value; }
     public static void* class_getProperty(ObjCRuntime.ObjCClass arg_cls, sbyte* arg_name) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*, void*>) ObjCRuntime.Export(ref Cache_class_getProperty.Value, Native.Library, "class_getProperty"))(arg_cls, arg_name);
+        PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_class_getProperty.Value, Native.Library, "class_getProperty"), arg_cls.Handle, arg_name, "class_getProperty");
     private static class Cache_class_copyPropertyList { internal static nint Value; }
     public static void** class_copyPropertyList(ObjCRuntime.ObjCClass arg_cls, uint* arg_outCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, uint*, void**>) ObjCRuntime.Export(ref Cache_class_copyPropertyList.Value, Native.Library, "class_copyPropertyList"))(arg_cls, arg_outCount);
+        (void**)PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_class_copyPropertyList.Value, Native.Library, "class_copyPropertyList"), arg_cls.Handle, arg_outCount, "class_copyPropertyList");
     private static class Cache_class_getIvarLayout { internal static nint Value; }
     public static byte* class_getIvarLayout(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, byte*>) ObjCRuntime.Export(ref Cache_class_getIvarLayout.Value, Native.Library, "class_getIvarLayout"))(arg_cls);
+        (byte*)PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_class_getIvarLayout.Value, Native.Library, "class_getIvarLayout"), arg_cls.Handle, "class_getIvarLayout");
     private static class Cache_class_getWeakIvarLayout { internal static nint Value; }
     public static byte* class_getWeakIvarLayout(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, byte*>) ObjCRuntime.Export(ref Cache_class_getWeakIvarLayout.Value, Native.Library, "class_getWeakIvarLayout"))(arg_cls);
+        (byte*)PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_class_getWeakIvarLayout.Value, Native.Library, "class_getWeakIvarLayout"), arg_cls.Handle, "class_getWeakIvarLayout");
     private static class Cache_class_addMethod { internal static nint Value; }
     public static bool class_addMethod(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_name, void* arg_imp, sbyte* arg_types) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, void*, sbyte*, bool>) ObjCRuntime.Export(ref Cache_class_addMethod.Value, Native.Library, "class_addMethod"))(arg_cls, arg_name, arg_imp, arg_types);
+        PommeDispatch.call_nint_nint_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_class_addMethod.Value, Native.Library, "class_addMethod"), arg_cls.Handle, arg_name.Handle, arg_imp, arg_types, "class_addMethod");
     private static class Cache_class_replaceMethod { internal static nint Value; }
     public static void* class_replaceMethod(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_name, void* arg_imp, sbyte* arg_types) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, void*, sbyte*, void*>) ObjCRuntime.Export(ref Cache_class_replaceMethod.Value, Native.Library, "class_replaceMethod"))(arg_cls, arg_name, arg_imp, arg_types);
+        PommeDispatch.call_nint_nint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_class_replaceMethod.Value, Native.Library, "class_replaceMethod"), arg_cls.Handle, arg_name.Handle, arg_imp, arg_types, "class_replaceMethod");
     private static class Cache_class_addIvar { internal static nint Value; }
     public static bool class_addIvar(ObjCRuntime.ObjCClass arg_cls, sbyte* arg_name, nuint arg_size, byte arg_alignment, sbyte* arg_types) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*, nuint, byte, sbyte*, bool>) ObjCRuntime.Export(ref Cache_class_addIvar.Value, Native.Library, "class_addIvar"))(arg_cls, arg_name, arg_size, arg_alignment, arg_types);
+        PommeDispatch.call_nint_ptr_nuint_byte_ptr_bool(ObjCRuntime.Export(ref Cache_class_addIvar.Value, Native.Library, "class_addIvar"), arg_cls.Handle, arg_name, arg_size, arg_alignment, arg_types, "class_addIvar");
     private static class Cache_class_addProtocol { internal static nint Value; }
     public static bool class_addProtocol(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCProtocol arg_protocol) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCProtocol, bool>) ObjCRuntime.Export(ref Cache_class_addProtocol.Value, Native.Library, "class_addProtocol"))(arg_cls, arg_protocol);
+        PommeDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_class_addProtocol.Value, Native.Library, "class_addProtocol"), arg_cls.Handle, arg_protocol.Handle, "class_addProtocol");
     private static class Cache_class_addProperty { internal static nint Value; }
     public static bool class_addProperty(ObjCRuntime.ObjCClass arg_cls, sbyte* arg_name, ObjCRuntime.objc_property_attribute_t* arg_attributes, uint arg_attributeCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*, ObjCRuntime.objc_property_attribute_t*, uint, bool>) ObjCRuntime.Export(ref Cache_class_addProperty.Value, Native.Library, "class_addProperty"))(arg_cls, arg_name, arg_attributes, arg_attributeCount);
+        PommeDispatch.call_nint_ptr_ptr_uint_bool(ObjCRuntime.Export(ref Cache_class_addProperty.Value, Native.Library, "class_addProperty"), arg_cls.Handle, arg_name, arg_attributes, arg_attributeCount, "class_addProperty");
     private static class Cache_class_replaceProperty { internal static nint Value; }
     public static void class_replaceProperty(ObjCRuntime.ObjCClass arg_cls, sbyte* arg_name, ObjCRuntime.objc_property_attribute_t* arg_attributes, uint arg_attributeCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*, ObjCRuntime.objc_property_attribute_t*, uint, void>) ObjCRuntime.Export(ref Cache_class_replaceProperty.Value, Native.Library, "class_replaceProperty"))(arg_cls, arg_name, arg_attributes, arg_attributeCount);
+        PommeDispatch.call_nint_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_class_replaceProperty.Value, Native.Library, "class_replaceProperty"), arg_cls.Handle, arg_name, arg_attributes, arg_attributeCount, "class_replaceProperty");
     private static class Cache_class_setIvarLayout { internal static nint Value; }
     public static void class_setIvarLayout(ObjCRuntime.ObjCClass arg_cls, byte* arg_layout) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, byte*, void>) ObjCRuntime.Export(ref Cache_class_setIvarLayout.Value, Native.Library, "class_setIvarLayout"))(arg_cls, arg_layout);
+        PommeDispatch.call_nint_ptr_void(ObjCRuntime.Export(ref Cache_class_setIvarLayout.Value, Native.Library, "class_setIvarLayout"), arg_cls.Handle, arg_layout, "class_setIvarLayout");
     private static class Cache_class_setWeakIvarLayout { internal static nint Value; }
     public static void class_setWeakIvarLayout(ObjCRuntime.ObjCClass arg_cls, byte* arg_layout) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, byte*, void>) ObjCRuntime.Export(ref Cache_class_setWeakIvarLayout.Value, Native.Library, "class_setWeakIvarLayout"))(arg_cls, arg_layout);
+        PommeDispatch.call_nint_ptr_void(ObjCRuntime.Export(ref Cache_class_setWeakIvarLayout.Value, Native.Library, "class_setWeakIvarLayout"), arg_cls.Handle, arg_layout, "class_setWeakIvarLayout");
     private static class Cache_objc_getFutureClass { internal static nint Value; }
     public static ObjCRuntime.ObjCClass objc_getFutureClass(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_objc_getFutureClass.Value, Native.Library, "objc_getFutureClass"))(arg_name);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_objc_getFutureClass.Value, Native.Library, "objc_getFutureClass"), arg_name, "objc_getFutureClass"));
     private static class Cache_class_createInstance { internal static nint Value; }
     public static ObjCRuntime.ObjCObject class_createInstance(ObjCRuntime.ObjCClass arg_cls, nuint arg_extraBytes) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_class_createInstance.Value, Native.Library, "class_createInstance"))(arg_cls, arg_extraBytes);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_nint_nuint_nint(ObjCRuntime.Export(ref Cache_class_createInstance.Value, Native.Library, "class_createInstance"), arg_cls.Handle, arg_extraBytes, "class_createInstance"));
     private static class Cache_objc_constructInstance { internal static nint Value; }
     public static ObjCRuntime.ObjCObject objc_constructInstance(ObjCRuntime.ObjCClass arg_cls, void* arg_bytes) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_objc_constructInstance.Value, Native.Library, "objc_constructInstance"))(arg_cls, arg_bytes);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_nint_ptr_nint(ObjCRuntime.Export(ref Cache_objc_constructInstance.Value, Native.Library, "objc_constructInstance"), arg_cls.Handle, arg_bytes, "objc_constructInstance"));
     private static class Cache_objc_destructInstance { internal static nint Value; }
     public static void* objc_destructInstance(ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*>) ObjCRuntime.Export(ref Cache_objc_destructInstance.Value, Native.Library, "objc_destructInstance"))(arg_obj);
+        PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_objc_destructInstance.Value, Native.Library, "objc_destructInstance"), arg_obj.Handle, "objc_destructInstance");
     private static class Cache_objc_allocateClassPair { internal static nint Value; }
     public static ObjCRuntime.ObjCClass objc_allocateClassPair(ObjCRuntime.ObjCClass arg_superclass, sbyte* arg_name, nuint arg_extraBytes) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*, nuint, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_objc_allocateClassPair.Value, Native.Library, "objc_allocateClassPair"))(arg_superclass, arg_name, arg_extraBytes);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_nint_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_objc_allocateClassPair.Value, Native.Library, "objc_allocateClassPair"), arg_superclass.Handle, arg_name, arg_extraBytes, "objc_allocateClassPair"));
     private static class Cache_objc_registerClassPair { internal static nint Value; }
     public static void objc_registerClassPair(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, void>) ObjCRuntime.Export(ref Cache_objc_registerClassPair.Value, Native.Library, "objc_registerClassPair"))(arg_cls);
+        PommeDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_objc_registerClassPair.Value, Native.Library, "objc_registerClassPair"), arg_cls.Handle, "objc_registerClassPair");
     private static class Cache_objc_duplicateClass { internal static nint Value; }
     public static ObjCRuntime.ObjCClass objc_duplicateClass(ObjCRuntime.ObjCClass arg_original, sbyte* arg_name, nuint arg_extraBytes) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*, nuint, ObjCRuntime.ObjCClass>) ObjCRuntime.Export(ref Cache_objc_duplicateClass.Value, Native.Library, "objc_duplicateClass"))(arg_original, arg_name, arg_extraBytes);
+        new ObjCRuntime.ObjCClass(PommeDispatch.call_nint_ptr_nuint_nint(ObjCRuntime.Export(ref Cache_objc_duplicateClass.Value, Native.Library, "objc_duplicateClass"), arg_original.Handle, arg_name, arg_extraBytes, "objc_duplicateClass"));
     private static class Cache_objc_disposeClassPair { internal static nint Value; }
     public static void objc_disposeClassPair(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, void>) ObjCRuntime.Export(ref Cache_objc_disposeClassPair.Value, Native.Library, "objc_disposeClassPair"))(arg_cls);
+        PommeDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_objc_disposeClassPair.Value, Native.Library, "objc_disposeClassPair"), arg_cls.Handle, "objc_disposeClassPair");
     private static class Cache_method_getName { internal static nint Value; }
     public static ObjCRuntime.ObjCSelector method_getName(void* arg_m) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.ObjCSelector>) ObjCRuntime.Export(ref Cache_method_getName.Value, Native.Library, "method_getName"))(arg_m);
+        new ObjCRuntime.ObjCSelector(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_method_getName.Value, Native.Library, "method_getName"), arg_m, "method_getName"));
     private static class Cache_method_getImplementation { internal static nint Value; }
     public static void* method_getImplementation(void* arg_m) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_method_getImplementation.Value, Native.Library, "method_getImplementation"))(arg_m);
+        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_method_getImplementation.Value, Native.Library, "method_getImplementation"), arg_m, "method_getImplementation");
     private static class Cache_method_getTypeEncoding { internal static nint Value; }
     public static sbyte* method_getTypeEncoding(void* arg_m) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_method_getTypeEncoding.Value, Native.Library, "method_getTypeEncoding"))(arg_m);
+        (sbyte*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_method_getTypeEncoding.Value, Native.Library, "method_getTypeEncoding"), arg_m, "method_getTypeEncoding");
     private static class Cache_method_getNumberOfArguments { internal static nint Value; }
     public static uint method_getNumberOfArguments(void* arg_m) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_method_getNumberOfArguments.Value, Native.Library, "method_getNumberOfArguments"))(arg_m);
+        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_method_getNumberOfArguments.Value, Native.Library, "method_getNumberOfArguments"), arg_m, "method_getNumberOfArguments");
     private static class Cache_method_copyReturnType { internal static nint Value; }
     public static sbyte* method_copyReturnType(void* arg_m) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_method_copyReturnType.Value, Native.Library, "method_copyReturnType"))(arg_m);
+        (sbyte*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_method_copyReturnType.Value, Native.Library, "method_copyReturnType"), arg_m, "method_copyReturnType");
     private static class Cache_method_copyArgumentType { internal static nint Value; }
     public static sbyte* method_copyArgumentType(void* arg_m, uint arg_index) =>
-        ((delegate* unmanaged<void*, uint, sbyte*>) ObjCRuntime.Export(ref Cache_method_copyArgumentType.Value, Native.Library, "method_copyArgumentType"))(arg_m, arg_index);
+        (sbyte*)PommeDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_method_copyArgumentType.Value, Native.Library, "method_copyArgumentType"), arg_m, arg_index, "method_copyArgumentType");
     private static class Cache_method_getReturnType { internal static nint Value; }
     public static void method_getReturnType(void* arg_m, sbyte* arg_dst, nuint arg_dst_len) =>
-        ((delegate* unmanaged<void*, sbyte*, nuint, void>) ObjCRuntime.Export(ref Cache_method_getReturnType.Value, Native.Library, "method_getReturnType"))(arg_m, arg_dst, arg_dst_len);
+        PommeDispatch.call_ptr_ptr_nuint_void(ObjCRuntime.Export(ref Cache_method_getReturnType.Value, Native.Library, "method_getReturnType"), arg_m, arg_dst, arg_dst_len, "method_getReturnType");
     private static class Cache_method_getArgumentType { internal static nint Value; }
     public static void method_getArgumentType(void* arg_m, uint arg_index, sbyte* arg_dst, nuint arg_dst_len) =>
-        ((delegate* unmanaged<void*, uint, sbyte*, nuint, void>) ObjCRuntime.Export(ref Cache_method_getArgumentType.Value, Native.Library, "method_getArgumentType"))(arg_m, arg_index, arg_dst, arg_dst_len);
+        PommeDispatch.call_ptr_uint_ptr_nuint_void(ObjCRuntime.Export(ref Cache_method_getArgumentType.Value, Native.Library, "method_getArgumentType"), arg_m, arg_index, arg_dst, arg_dst_len, "method_getArgumentType");
     private static class Cache_method_getDescription { internal static nint Value; }
     public static ObjCRuntime.objc_method_description* method_getDescription(void* arg_m) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.objc_method_description*>) ObjCRuntime.Export(ref Cache_method_getDescription.Value, Native.Library, "method_getDescription"))(arg_m);
+        (ObjCRuntime.objc_method_description*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_method_getDescription.Value, Native.Library, "method_getDescription"), arg_m, "method_getDescription");
     private static class Cache_method_setImplementation { internal static nint Value; }
     public static void* method_setImplementation(void* arg_m, void* arg_imp) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_method_setImplementation.Value, Native.Library, "method_setImplementation"))(arg_m, arg_imp);
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_method_setImplementation.Value, Native.Library, "method_setImplementation"), arg_m, arg_imp, "method_setImplementation");
     private static class Cache_method_exchangeImplementations { internal static nint Value; }
     public static void method_exchangeImplementations(void* arg_m1, void* arg_m2) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_method_exchangeImplementations.Value, Native.Library, "method_exchangeImplementations"))(arg_m1, arg_m2);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_method_exchangeImplementations.Value, Native.Library, "method_exchangeImplementations"), arg_m1, arg_m2, "method_exchangeImplementations");
     private static class Cache_ivar_getName { internal static nint Value; }
     public static sbyte* ivar_getName(void* arg_v) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_ivar_getName.Value, Native.Library, "ivar_getName"))(arg_v);
+        (sbyte*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ivar_getName.Value, Native.Library, "ivar_getName"), arg_v, "ivar_getName");
     private static class Cache_ivar_getTypeEncoding { internal static nint Value; }
     public static sbyte* ivar_getTypeEncoding(void* arg_v) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_ivar_getTypeEncoding.Value, Native.Library, "ivar_getTypeEncoding"))(arg_v);
+        (sbyte*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ivar_getTypeEncoding.Value, Native.Library, "ivar_getTypeEncoding"), arg_v, "ivar_getTypeEncoding");
     private static class Cache_ivar_getOffset { internal static nint Value; }
     public static long ivar_getOffset(void* arg_v) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_ivar_getOffset.Value, Native.Library, "ivar_getOffset"))(arg_v);
+        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_ivar_getOffset.Value, Native.Library, "ivar_getOffset"), arg_v, "ivar_getOffset");
     private static class Cache_property_getName { internal static nint Value; }
     public static sbyte* property_getName(void* arg_property) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_property_getName.Value, Native.Library, "property_getName"))(arg_property);
+        (sbyte*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_property_getName.Value, Native.Library, "property_getName"), arg_property, "property_getName");
     private static class Cache_property_getAttributes { internal static nint Value; }
     public static sbyte* property_getAttributes(void* arg_property) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_property_getAttributes.Value, Native.Library, "property_getAttributes"))(arg_property);
+        (sbyte*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_property_getAttributes.Value, Native.Library, "property_getAttributes"), arg_property, "property_getAttributes");
     private static class Cache_property_copyAttributeList { internal static nint Value; }
     public static ObjCRuntime.objc_property_attribute_t* property_copyAttributeList(void* arg_property, uint* arg_outCount) =>
-        ((delegate* unmanaged<void*, uint*, ObjCRuntime.objc_property_attribute_t*>) ObjCRuntime.Export(ref Cache_property_copyAttributeList.Value, Native.Library, "property_copyAttributeList"))(arg_property, arg_outCount);
+        (ObjCRuntime.objc_property_attribute_t*)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_property_copyAttributeList.Value, Native.Library, "property_copyAttributeList"), arg_property, arg_outCount, "property_copyAttributeList");
     private static class Cache_property_copyAttributeValue { internal static nint Value; }
     public static sbyte* property_copyAttributeValue(void* arg_property, sbyte* arg_attributeName) =>
-        ((delegate* unmanaged<void*, sbyte*, sbyte*>) ObjCRuntime.Export(ref Cache_property_copyAttributeValue.Value, Native.Library, "property_copyAttributeValue"))(arg_property, arg_attributeName);
+        (sbyte*)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_property_copyAttributeValue.Value, Native.Library, "property_copyAttributeValue"), arg_property, arg_attributeName, "property_copyAttributeValue");
     private static class Cache_objc_getProtocol { internal static nint Value; }
     public static ObjCRuntime.ObjCProtocol objc_getProtocol(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCProtocol>) ObjCRuntime.Export(ref Cache_objc_getProtocol.Value, Native.Library, "objc_getProtocol"))(arg_name);
+        new ObjCRuntime.ObjCProtocol(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_objc_getProtocol.Value, Native.Library, "objc_getProtocol"), arg_name, "objc_getProtocol"));
     private static class Cache_objc_copyProtocolList { internal static nint Value; }
     public static ObjCRuntime.ObjCProtocol* objc_copyProtocolList(uint* arg_outCount) =>
-        ((delegate* unmanaged<uint*, ObjCRuntime.ObjCProtocol*>) ObjCRuntime.Export(ref Cache_objc_copyProtocolList.Value, Native.Library, "objc_copyProtocolList"))(arg_outCount);
+        (ObjCRuntime.ObjCProtocol*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_objc_copyProtocolList.Value, Native.Library, "objc_copyProtocolList"), arg_outCount, "objc_copyProtocolList");
     private static class Cache_protocol_conformsToProtocol { internal static nint Value; }
     public static bool protocol_conformsToProtocol(ObjCRuntime.ObjCProtocol arg_proto, ObjCRuntime.ObjCProtocol arg_other) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, ObjCRuntime.ObjCProtocol, bool>) ObjCRuntime.Export(ref Cache_protocol_conformsToProtocol.Value, Native.Library, "protocol_conformsToProtocol"))(arg_proto, arg_other);
+        PommeDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_protocol_conformsToProtocol.Value, Native.Library, "protocol_conformsToProtocol"), arg_proto.Handle, arg_other.Handle, "protocol_conformsToProtocol");
     private static class Cache_protocol_isEqual { internal static nint Value; }
     public static bool protocol_isEqual(ObjCRuntime.ObjCProtocol arg_proto, ObjCRuntime.ObjCProtocol arg_other) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, ObjCRuntime.ObjCProtocol, bool>) ObjCRuntime.Export(ref Cache_protocol_isEqual.Value, Native.Library, "protocol_isEqual"))(arg_proto, arg_other);
+        PommeDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_protocol_isEqual.Value, Native.Library, "protocol_isEqual"), arg_proto.Handle, arg_other.Handle, "protocol_isEqual");
     private static class Cache_protocol_getName { internal static nint Value; }
     public static sbyte* protocol_getName(ObjCRuntime.ObjCProtocol arg_proto) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, sbyte*>) ObjCRuntime.Export(ref Cache_protocol_getName.Value, Native.Library, "protocol_getName"))(arg_proto);
+        (sbyte*)PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_protocol_getName.Value, Native.Library, "protocol_getName"), arg_proto.Handle, "protocol_getName");
     private static class Cache_protocol_getMethodDescription { internal static nint Value; }
     public static ObjCRuntime.objc_method_description protocol_getMethodDescription(ObjCRuntime.ObjCProtocol arg_proto, ObjCRuntime.ObjCSelector arg_aSel, bool arg_isRequiredMethod, bool arg_isInstanceMethod) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, ObjCRuntime.ObjCSelector, bool, bool, ObjCRuntime.objc_method_description>) ObjCRuntime.Export(ref Cache_protocol_getMethodDescription.Value, Native.Library, "protocol_getMethodDescription"))(arg_proto, arg_aSel, arg_isRequiredMethod, arg_isInstanceMethod);
+        PommeDispatch.call_nint_nint_bool_bool_ObjCRuntime_objc_method_description(ObjCRuntime.Export(ref Cache_protocol_getMethodDescription.Value, Native.Library, "protocol_getMethodDescription"), arg_proto.Handle, arg_aSel.Handle, arg_isRequiredMethod, arg_isInstanceMethod, "protocol_getMethodDescription");
     private static class Cache_protocol_copyMethodDescriptionList { internal static nint Value; }
     public static ObjCRuntime.objc_method_description* protocol_copyMethodDescriptionList(ObjCRuntime.ObjCProtocol arg_proto, bool arg_isRequiredMethod, bool arg_isInstanceMethod, uint* arg_outCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, bool, bool, uint*, ObjCRuntime.objc_method_description*>) ObjCRuntime.Export(ref Cache_protocol_copyMethodDescriptionList.Value, Native.Library, "protocol_copyMethodDescriptionList"))(arg_proto, arg_isRequiredMethod, arg_isInstanceMethod, arg_outCount);
+        (ObjCRuntime.objc_method_description*)PommeDispatch.call_nint_bool_bool_ptr_ptr(ObjCRuntime.Export(ref Cache_protocol_copyMethodDescriptionList.Value, Native.Library, "protocol_copyMethodDescriptionList"), arg_proto.Handle, arg_isRequiredMethod, arg_isInstanceMethod, arg_outCount, "protocol_copyMethodDescriptionList");
     private static class Cache_protocol_getProperty { internal static nint Value; }
     public static void* protocol_getProperty(ObjCRuntime.ObjCProtocol arg_proto, sbyte* arg_name, bool arg_isRequiredProperty, bool arg_isInstanceProperty) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, sbyte*, bool, bool, void*>) ObjCRuntime.Export(ref Cache_protocol_getProperty.Value, Native.Library, "protocol_getProperty"))(arg_proto, arg_name, arg_isRequiredProperty, arg_isInstanceProperty);
+        PommeDispatch.call_nint_ptr_bool_bool_ptr(ObjCRuntime.Export(ref Cache_protocol_getProperty.Value, Native.Library, "protocol_getProperty"), arg_proto.Handle, arg_name, arg_isRequiredProperty, arg_isInstanceProperty, "protocol_getProperty");
     private static class Cache_protocol_copyPropertyList { internal static nint Value; }
     public static void** protocol_copyPropertyList(ObjCRuntime.ObjCProtocol arg_proto, uint* arg_outCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, uint*, void**>) ObjCRuntime.Export(ref Cache_protocol_copyPropertyList.Value, Native.Library, "protocol_copyPropertyList"))(arg_proto, arg_outCount);
+        (void**)PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_protocol_copyPropertyList.Value, Native.Library, "protocol_copyPropertyList"), arg_proto.Handle, arg_outCount, "protocol_copyPropertyList");
     private static class Cache_protocol_copyPropertyList2 { internal static nint Value; }
     public static void** protocol_copyPropertyList2(ObjCRuntime.ObjCProtocol arg_proto, uint* arg_outCount, bool arg_isRequiredProperty, bool arg_isInstanceProperty) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, uint*, bool, bool, void**>) ObjCRuntime.Export(ref Cache_protocol_copyPropertyList2.Value, Native.Library, "protocol_copyPropertyList2"))(arg_proto, arg_outCount, arg_isRequiredProperty, arg_isInstanceProperty);
+        (void**)PommeDispatch.call_nint_ptr_bool_bool_ptr(ObjCRuntime.Export(ref Cache_protocol_copyPropertyList2.Value, Native.Library, "protocol_copyPropertyList2"), arg_proto.Handle, arg_outCount, arg_isRequiredProperty, arg_isInstanceProperty, "protocol_copyPropertyList2");
     private static class Cache_protocol_copyProtocolList { internal static nint Value; }
     public static ObjCRuntime.ObjCProtocol* protocol_copyProtocolList(ObjCRuntime.ObjCProtocol arg_proto, uint* arg_outCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, uint*, ObjCRuntime.ObjCProtocol*>) ObjCRuntime.Export(ref Cache_protocol_copyProtocolList.Value, Native.Library, "protocol_copyProtocolList"))(arg_proto, arg_outCount);
+        (ObjCRuntime.ObjCProtocol*)PommeDispatch.call_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_protocol_copyProtocolList.Value, Native.Library, "protocol_copyProtocolList"), arg_proto.Handle, arg_outCount, "protocol_copyProtocolList");
     private static class Cache_objc_allocateProtocol { internal static nint Value; }
     public static ObjCRuntime.ObjCProtocol objc_allocateProtocol(sbyte* arg_name) =>
-        ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCProtocol>) ObjCRuntime.Export(ref Cache_objc_allocateProtocol.Value, Native.Library, "objc_allocateProtocol"))(arg_name);
+        new ObjCRuntime.ObjCProtocol(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_objc_allocateProtocol.Value, Native.Library, "objc_allocateProtocol"), arg_name, "objc_allocateProtocol"));
     private static class Cache_objc_registerProtocol { internal static nint Value; }
     public static void objc_registerProtocol(ObjCRuntime.ObjCProtocol arg_proto) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, void>) ObjCRuntime.Export(ref Cache_objc_registerProtocol.Value, Native.Library, "objc_registerProtocol"))(arg_proto);
+        PommeDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_objc_registerProtocol.Value, Native.Library, "objc_registerProtocol"), arg_proto.Handle, "objc_registerProtocol");
     private static class Cache_protocol_addMethodDescription { internal static nint Value; }
     public static void protocol_addMethodDescription(ObjCRuntime.ObjCProtocol arg_proto, ObjCRuntime.ObjCSelector arg_name, sbyte* arg_types, bool arg_isRequiredMethod, bool arg_isInstanceMethod) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, ObjCRuntime.ObjCSelector, sbyte*, bool, bool, void>) ObjCRuntime.Export(ref Cache_protocol_addMethodDescription.Value, Native.Library, "protocol_addMethodDescription"))(arg_proto, arg_name, arg_types, arg_isRequiredMethod, arg_isInstanceMethod);
+        PommeDispatch.call_nint_nint_ptr_bool_bool_void(ObjCRuntime.Export(ref Cache_protocol_addMethodDescription.Value, Native.Library, "protocol_addMethodDescription"), arg_proto.Handle, arg_name.Handle, arg_types, arg_isRequiredMethod, arg_isInstanceMethod, "protocol_addMethodDescription");
     private static class Cache_protocol_addProtocol { internal static nint Value; }
     public static void protocol_addProtocol(ObjCRuntime.ObjCProtocol arg_proto, ObjCRuntime.ObjCProtocol arg_addition) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, ObjCRuntime.ObjCProtocol, void>) ObjCRuntime.Export(ref Cache_protocol_addProtocol.Value, Native.Library, "protocol_addProtocol"))(arg_proto, arg_addition);
+        PommeDispatch.call_nint_nint_void(ObjCRuntime.Export(ref Cache_protocol_addProtocol.Value, Native.Library, "protocol_addProtocol"), arg_proto.Handle, arg_addition.Handle, "protocol_addProtocol");
     private static class Cache_protocol_addProperty { internal static nint Value; }
     public static void protocol_addProperty(ObjCRuntime.ObjCProtocol arg_proto, sbyte* arg_name, ObjCRuntime.objc_property_attribute_t* arg_attributes, uint arg_attributeCount, bool arg_isRequiredProperty, bool arg_isInstanceProperty) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, sbyte*, ObjCRuntime.objc_property_attribute_t*, uint, bool, bool, void>) ObjCRuntime.Export(ref Cache_protocol_addProperty.Value, Native.Library, "protocol_addProperty"))(arg_proto, arg_name, arg_attributes, arg_attributeCount, arg_isRequiredProperty, arg_isInstanceProperty);
+        PommeDispatch.call_nint_ptr_ptr_uint_bool_bool_void(ObjCRuntime.Export(ref Cache_protocol_addProperty.Value, Native.Library, "protocol_addProperty"), arg_proto.Handle, arg_name, arg_attributes, arg_attributeCount, arg_isRequiredProperty, arg_isInstanceProperty, "protocol_addProperty");
     private static class Cache_objc_copyImageNames { internal static nint Value; }
     public static sbyte** objc_copyImageNames(uint* arg_outCount) =>
-        ((delegate* unmanaged<uint*, sbyte**>) ObjCRuntime.Export(ref Cache_objc_copyImageNames.Value, Native.Library, "objc_copyImageNames"))(arg_outCount);
+        (sbyte**)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_objc_copyImageNames.Value, Native.Library, "objc_copyImageNames"), arg_outCount, "objc_copyImageNames");
     private static class Cache_class_getImageName { internal static nint Value; }
     public static sbyte* class_getImageName(ObjCRuntime.ObjCClass arg_cls) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, sbyte*>) ObjCRuntime.Export(ref Cache_class_getImageName.Value, Native.Library, "class_getImageName"))(arg_cls);
+        (sbyte*)PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_class_getImageName.Value, Native.Library, "class_getImageName"), arg_cls.Handle, "class_getImageName");
     private static class Cache_objc_copyClassNamesForImage { internal static nint Value; }
     public static sbyte** objc_copyClassNamesForImage(sbyte* arg_image, uint* arg_outCount) =>
-        ((delegate* unmanaged<sbyte*, uint*, sbyte**>) ObjCRuntime.Export(ref Cache_objc_copyClassNamesForImage.Value, Native.Library, "objc_copyClassNamesForImage"))(arg_image, arg_outCount);
+        (sbyte**)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_objc_copyClassNamesForImage.Value, Native.Library, "objc_copyClassNamesForImage"), arg_image, arg_outCount, "objc_copyClassNamesForImage");
     private static class Cache_sel_isEqual { internal static nint Value; }
     public static bool sel_isEqual(ObjCRuntime.ObjCSelector arg_lhs, ObjCRuntime.ObjCSelector arg_rhs) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCSelector, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.Export(ref Cache_sel_isEqual.Value, Native.Library, "sel_isEqual"))(arg_lhs, arg_rhs);
+        PommeDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_sel_isEqual.Value, Native.Library, "sel_isEqual"), arg_lhs.Handle, arg_rhs.Handle, "sel_isEqual");
     private static class Cache_objc_enumerationMutation { internal static nint Value; }
     public static void objc_enumerationMutation(ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void>) ObjCRuntime.Export(ref Cache_objc_enumerationMutation.Value, Native.Library, "objc_enumerationMutation"))(arg_obj);
+        PommeDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_objc_enumerationMutation.Value, Native.Library, "objc_enumerationMutation"), arg_obj.Handle, "objc_enumerationMutation");
     private static class Cache_objc_setEnumerationMutationHandler { internal static nint Value; }
     public static void objc_setEnumerationMutationHandler(void* arg_handler) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_objc_setEnumerationMutationHandler.Value, Native.Library, "objc_setEnumerationMutationHandler"))(arg_handler);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_objc_setEnumerationMutationHandler.Value, Native.Library, "objc_setEnumerationMutationHandler"), arg_handler, "objc_setEnumerationMutationHandler");
     private static class Cache_objc_setForwardHandler { internal static nint Value; }
     public static void objc_setForwardHandler(void* arg_fwd, void* arg_fwd_stret) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_objc_setForwardHandler.Value, Native.Library, "objc_setForwardHandler"))(arg_fwd, arg_fwd_stret);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_objc_setForwardHandler.Value, Native.Library, "objc_setForwardHandler"), arg_fwd, arg_fwd_stret, "objc_setForwardHandler");
     private static class Cache_imp_implementationWithBlock { internal static nint Value; }
     public static void* imp_implementationWithBlock(ObjCRuntime.ObjCObject arg_block) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*>) ObjCRuntime.Export(ref Cache_imp_implementationWithBlock.Value, Native.Library, "imp_implementationWithBlock"))(arg_block);
+        PommeDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_imp_implementationWithBlock.Value, Native.Library, "imp_implementationWithBlock"), arg_block.Handle, "imp_implementationWithBlock");
     private static class Cache_imp_getBlock { internal static nint Value; }
     public static ObjCRuntime.ObjCObject imp_getBlock(void* arg_anImp) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_imp_getBlock.Value, Native.Library, "imp_getBlock"))(arg_anImp);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_imp_getBlock.Value, Native.Library, "imp_getBlock"), arg_anImp, "imp_getBlock"));
     private static class Cache_imp_removeBlock { internal static nint Value; }
     public static bool imp_removeBlock(void* arg_anImp) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_imp_removeBlock.Value, Native.Library, "imp_removeBlock"))(arg_anImp);
+        PommeDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_imp_removeBlock.Value, Native.Library, "imp_removeBlock"), arg_anImp, "imp_removeBlock");
     private static class Cache_objc_loadWeak { internal static nint Value; }
     public static ObjCRuntime.ObjCObject objc_loadWeak(ObjCRuntime.ObjCObject* arg_location) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_objc_loadWeak.Value, Native.Library, "objc_loadWeak"))(arg_location);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_objc_loadWeak.Value, Native.Library, "objc_loadWeak"), arg_location, "objc_loadWeak"));
     private static class Cache_objc_storeWeak { internal static nint Value; }
     public static ObjCRuntime.ObjCObject objc_storeWeak(ObjCRuntime.ObjCObject* arg_location, ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject*, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_objc_storeWeak.Value, Native.Library, "objc_storeWeak"))(arg_location, arg_obj);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_ptr_nint_nint(ObjCRuntime.Export(ref Cache_objc_storeWeak.Value, Native.Library, "objc_storeWeak"), arg_location, arg_obj.Handle, "objc_storeWeak"));
     private static class Cache_objc_setAssociatedObject { internal static nint Value; }
     public static void objc_setAssociatedObject(ObjCRuntime.ObjCObject arg_object, void* arg_key, ObjCRuntime.ObjCObject arg_value, ObjCRuntime.objc_AssociationPolicy arg_policy) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*, ObjCRuntime.ObjCObject, ObjCRuntime.objc_AssociationPolicy, void>) ObjCRuntime.Export(ref Cache_objc_setAssociatedObject.Value, Native.Library, "objc_setAssociatedObject"))(arg_object, arg_key, arg_value, arg_policy);
+        PommeDispatch.call_nint_ptr_nint_ulong_void(ObjCRuntime.Export(ref Cache_objc_setAssociatedObject.Value, Native.Library, "objc_setAssociatedObject"), arg_object.Handle, arg_key, arg_value.Handle, (ulong)arg_policy, "objc_setAssociatedObject");
     private static class Cache_objc_getAssociatedObject { internal static nint Value; }
     public static ObjCRuntime.ObjCObject objc_getAssociatedObject(ObjCRuntime.ObjCObject arg_object, void* arg_key) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_objc_getAssociatedObject.Value, Native.Library, "objc_getAssociatedObject"))(arg_object, arg_key);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_nint_ptr_nint(ObjCRuntime.Export(ref Cache_objc_getAssociatedObject.Value, Native.Library, "objc_getAssociatedObject"), arg_object.Handle, arg_key, "objc_getAssociatedObject"));
     private static class Cache_objc_removeAssociatedObjects { internal static nint Value; }
     public static void objc_removeAssociatedObjects(ObjCRuntime.ObjCObject arg_object) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void>) ObjCRuntime.Export(ref Cache_objc_removeAssociatedObjects.Value, Native.Library, "objc_removeAssociatedObjects"))(arg_object);
+        PommeDispatch.call_nint_void(ObjCRuntime.Export(ref Cache_objc_removeAssociatedObjects.Value, Native.Library, "objc_removeAssociatedObjects"), arg_object.Handle, "objc_removeAssociatedObjects");
     private static class Cache_objc_setHook_getImageName { internal static nint Value; }
     public static void objc_setHook_getImageName(void* arg_newValue, void** arg_outOldValue) =>
-        ((delegate* unmanaged<void*, void**, void>) ObjCRuntime.Export(ref Cache_objc_setHook_getImageName.Value, Native.Library, "objc_setHook_getImageName"))(arg_newValue, arg_outOldValue);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_objc_setHook_getImageName.Value, Native.Library, "objc_setHook_getImageName"), arg_newValue, arg_outOldValue, "objc_setHook_getImageName");
     private static class Cache_objc_setHook_getClass { internal static nint Value; }
     public static void objc_setHook_getClass(void* arg_newValue, void** arg_outOldValue) =>
-        ((delegate* unmanaged<void*, void**, void>) ObjCRuntime.Export(ref Cache_objc_setHook_getClass.Value, Native.Library, "objc_setHook_getClass"))(arg_newValue, arg_outOldValue);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_objc_setHook_getClass.Value, Native.Library, "objc_setHook_getClass"), arg_newValue, arg_outOldValue, "objc_setHook_getClass");
     private static class Cache_objc_addLoadImageFunc { internal static nint Value; }
     public static void objc_addLoadImageFunc(void* arg_func) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_objc_addLoadImageFunc.Value, Native.Library, "objc_addLoadImageFunc"))(arg_func);
+        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_objc_addLoadImageFunc.Value, Native.Library, "objc_addLoadImageFunc"), arg_func, "objc_addLoadImageFunc");
     private static class Cache_objc_setHook_lazyClassNamer { internal static nint Value; }
     public static void objc_setHook_lazyClassNamer(void* arg_newValue, void** arg_oldOutValue) =>
-        ((delegate* unmanaged<void*, void**, void>) ObjCRuntime.Export(ref Cache_objc_setHook_lazyClassNamer.Value, Native.Library, "objc_setHook_lazyClassNamer"))(arg_newValue, arg_oldOutValue);
+        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_objc_setHook_lazyClassNamer.Value, Native.Library, "objc_setHook_lazyClassNamer"), arg_newValue, arg_oldOutValue, "objc_setHook_lazyClassNamer");
     private static class Cache_class_lookupMethod { internal static nint Value; }
     public static void* class_lookupMethod(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_sel) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, void*>) ObjCRuntime.Export(ref Cache_class_lookupMethod.Value, Native.Library, "class_lookupMethod"))(arg_cls, arg_sel);
+        PommeDispatch.call_nint_nint_ptr(ObjCRuntime.Export(ref Cache_class_lookupMethod.Value, Native.Library, "class_lookupMethod"), arg_cls.Handle, arg_sel.Handle, "class_lookupMethod");
     private static class Cache_class_respondsToMethod { internal static nint Value; }
     public static bool class_respondsToMethod(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_sel) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.Export(ref Cache_class_respondsToMethod.Value, Native.Library, "class_respondsToMethod"))(arg_cls, arg_sel);
+        PommeDispatch.call_nint_nint_bool(ObjCRuntime.Export(ref Cache_class_respondsToMethod.Value, Native.Library, "class_respondsToMethod"), arg_cls.Handle, arg_sel.Handle, "class_respondsToMethod");
     private static class Cache_object_copyFromZone { internal static nint Value; }
     public static ObjCRuntime.ObjCObject object_copyFromZone(ObjCRuntime.ObjCObject arg_anObject, nuint arg_nBytes, void* arg_zone) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, nuint, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_object_copyFromZone.Value, Native.Library, "object_copyFromZone"))(arg_anObject, arg_nBytes, arg_zone);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_nint_nuint_ptr_nint(ObjCRuntime.Export(ref Cache_object_copyFromZone.Value, Native.Library, "object_copyFromZone"), arg_anObject.Handle, arg_nBytes, arg_zone, "object_copyFromZone"));
     private static class Cache_class_createInstanceFromZone { internal static nint Value; }
     public static ObjCRuntime.ObjCObject class_createInstanceFromZone(ObjCRuntime.ObjCClass arg0, nuint arg_idxIvars, void* arg_zone) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, nuint, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_class_createInstanceFromZone.Value, Native.Library, "class_createInstanceFromZone"))(arg0, arg_idxIvars, arg_zone);
+        new ObjCRuntime.ObjCObject(PommeDispatch.call_nint_nuint_ptr_nint(ObjCRuntime.Export(ref Cache_class_createInstanceFromZone.Value, Native.Library, "class_createInstanceFromZone"), arg0.Handle, arg_idxIvars, arg_zone, "class_createInstanceFromZone"));
 }

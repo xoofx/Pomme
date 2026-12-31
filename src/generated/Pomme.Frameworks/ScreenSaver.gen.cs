@@ -15,43 +15,43 @@ public static unsafe partial class ScreenSaver
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_BackingStoreType { internal static nint Value; }
         public static AppKit.NSBackingStoreType BackingStoreType() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSBackingStoreType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BackingStoreType.Value, Native.Library, "backingStoreType"u8));
+            (AppKit.NSBackingStoreType)PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BackingStoreType.Value, Native.Library, "backingStoreType"u8));
         private static class Cache_PerformGammaFade { internal static nint Value; }
         public static bool PerformGammaFade() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PerformGammaFade.Value, Native.Library, "performGammaFade"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PerformGammaFade.Value, Native.Library, "performGammaFade"u8));
         private static class Cache_InitWithFrameIsPreview { internal static nint Value; }
         public ScreenSaverView InitWithFrameIsPreview(CoreFoundation.CGRect arg_frame, bool arg_isPreview) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, bool, ScreenSaverView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameIsPreview.Value, Native.Library, "initWithFrame:isPreview:"u8), arg_frame, arg_isPreview);
+            new ScreenSaverView(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameIsPreview.Value, Native.Library, "initWithFrame:isPreview:"u8), arg_frame, arg_isPreview));
         private static class Cache_StartAnimation { internal static nint Value; }
         public void StartAnimation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartAnimation.Value, Native.Library, "startAnimation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartAnimation.Value, Native.Library, "startAnimation"u8));
         private static class Cache_StopAnimation { internal static nint Value; }
         public void StopAnimation() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopAnimation.Value, Native.Library, "stopAnimation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopAnimation.Value, Native.Library, "stopAnimation"u8));
         private static class Cache_DrawRect { internal static nint Value; }
         public void DrawRect(CoreFoundation.CGRect arg_rect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DrawRect.Value, Native.Library, "drawRect:"u8), arg_rect);
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_DrawRect.Value, Native.Library, "drawRect:"u8), arg_rect);
         private static class Cache_AnimateOneFrame { internal static nint Value; }
         public void AnimateOneFrame() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnimateOneFrame.Value, Native.Library, "animateOneFrame"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AnimateOneFrame.Value, Native.Library, "animateOneFrame"u8));
         private static class Cache_AnimationTimeInterval { internal static nint Value; }
         public double AnimationTimeInterval() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnimationTimeInterval.Value, Native.Library, "animationTimeInterval"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AnimationTimeInterval.Value, Native.Library, "animationTimeInterval"u8));
         private static class Cache_SetAnimationTimeInterval { internal static nint Value; }
         public void SetAnimationTimeInterval(double arg_animationTimeInterval) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAnimationTimeInterval.Value, Native.Library, "setAnimationTimeInterval:"u8), arg_animationTimeInterval);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnimationTimeInterval.Value, Native.Library, "setAnimationTimeInterval:"u8), arg_animationTimeInterval);
         private static class Cache_IsAnimating { internal static nint Value; }
         public bool IsAnimating() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAnimating.Value, Native.Library, "isAnimating"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAnimating.Value, Native.Library, "isAnimating"u8));
         private static class Cache_HasConfigureSheet { internal static nint Value; }
         public bool HasConfigureSheet() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasConfigureSheet.Value, Native.Library, "hasConfigureSheet"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasConfigureSheet.Value, Native.Library, "hasConfigureSheet"u8));
         private static class Cache_ConfigureSheet { internal static nint Value; }
         public AppKit.NSWindow ConfigureSheet() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigureSheet.Value, Native.Library, "configureSheet"u8));
+            new AppKit.NSWindow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConfigureSheet.Value, Native.Library, "configureSheet"u8)));
         private static class Cache_IsPreview { internal static nint Value; }
         public bool IsPreview() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPreview.Value, Native.Library, "isPreview"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPreview.Value, Native.Library, "isPreview"u8));
     }
     public readonly partial struct ScreenSaverDefaults(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -62,6 +62,6 @@ public static unsafe partial class ScreenSaver
         public Foundation.NSUserDefaults AsNSUserDefaults => new(Handle);
         private static class Cache_DefaultsForModuleWithName { internal static nint Value; }
         public static ScreenSaverDefaults DefaultsForModuleWithName(Foundation.NSString arg_inModuleName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ScreenSaverDefaults>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultsForModuleWithName.Value, Native.Library, "defaultsForModuleWithName:"u8), arg_inModuleName);
+            new ScreenSaverDefaults(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultsForModuleWithName.Value, Native.Library, "defaultsForModuleWithName:"u8), arg_inModuleName.Handle));
     }
 }

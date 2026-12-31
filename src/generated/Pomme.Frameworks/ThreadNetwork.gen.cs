@@ -16,37 +16,37 @@ public static unsafe partial class ThreadNetwork
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_NetworkName { internal static nint Value; }
         public Foundation.NSString NetworkName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkName.Value, Native.Library, "networkName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkName.Value, Native.Library, "networkName"u8)));
         private static class Cache_ExtendedPANID { internal static nint Value; }
         public Foundation.NSData ExtendedPANID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtendedPANID.Value, Native.Library, "extendedPANID"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExtendedPANID.Value, Native.Library, "extendedPANID"u8)));
         private static class Cache_BorderAgentID { internal static nint Value; }
         public Foundation.NSData BorderAgentID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BorderAgentID.Value, Native.Library, "borderAgentID"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BorderAgentID.Value, Native.Library, "borderAgentID"u8)));
         private static class Cache_ActiveOperationalDataSet { internal static nint Value; }
         public Foundation.NSData ActiveOperationalDataSet() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveOperationalDataSet.Value, Native.Library, "activeOperationalDataSet"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActiveOperationalDataSet.Value, Native.Library, "activeOperationalDataSet"u8)));
         private static class Cache_NetworkKey { internal static nint Value; }
         public Foundation.NSData NetworkKey() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkKey.Value, Native.Library, "networkKey"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NetworkKey.Value, Native.Library, "networkKey"u8)));
         private static class Cache_PSKC { internal static nint Value; }
         public Foundation.NSData PSKC() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PSKC.Value, Native.Library, "PSKC"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PSKC.Value, Native.Library, "PSKC"u8)));
         private static class Cache_Channel { internal static nint Value; }
         public byte Channel() =>
-            ((delegate* unmanaged<nint, nint, byte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Channel.Value, Native.Library, "channel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_Channel.Value, Native.Library, "channel"u8));
         private static class Cache_SetChannel { internal static nint Value; }
         public void SetChannel(byte arg_channel) =>
-            ((delegate* unmanaged<nint, nint, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetChannel.Value, Native.Library, "setChannel:"u8), arg_channel);
+            PommeFrameworksDispatch.msg_nint_nint_byte_void(Handle, ObjCRuntime.Selector(ref Cache_SetChannel.Value, Native.Library, "setChannel:"u8), arg_channel);
         private static class Cache_PanID { internal static nint Value; }
         public Foundation.NSData PanID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PanID.Value, Native.Library, "panID"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PanID.Value, Native.Library, "panID"u8)));
         private static class Cache_CreationDate { internal static nint Value; }
         public Foundation.NSDate CreationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8)));
         private static class Cache_LastModificationDate { internal static nint Value; }
         public Foundation.NSDate LastModificationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastModificationDate.Value, Native.Library, "lastModificationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastModificationDate.Value, Native.Library, "lastModificationDate"u8)));
     }
     public readonly partial struct THClient(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -57,33 +57,33 @@ public static unsafe partial class ThreadNetwork
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public THClient Init() =>
-            ((delegate* unmanaged<nint, nint, THClient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new THClient(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_RetrieveAllCredentials { internal static nint Value; }
         public void RetrieveAllCredentials(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RetrieveAllCredentials.Value, Native.Library, "retrieveAllCredentials:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RetrieveAllCredentials.Value, Native.Library, "retrieveAllCredentials:"u8), arg_completion);
         private static class Cache_RetrieveAllActiveCredentials { internal static nint Value; }
         public void RetrieveAllActiveCredentials(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RetrieveAllActiveCredentials.Value, Native.Library, "retrieveAllActiveCredentials:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RetrieveAllActiveCredentials.Value, Native.Library, "retrieveAllActiveCredentials:"u8), arg_completion);
         private static class Cache_DeleteCredentialsForBorderAgentCompletion { internal static nint Value; }
         public void DeleteCredentialsForBorderAgentCompletion(Foundation.NSData arg_borderAgentID, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteCredentialsForBorderAgentCompletion.Value, Native.Library, "deleteCredentialsForBorderAgent:completion:"u8), arg_borderAgentID, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteCredentialsForBorderAgentCompletion.Value, Native.Library, "deleteCredentialsForBorderAgent:completion:"u8), arg_borderAgentID.Handle, arg_completion);
         private static class Cache_RetrieveCredentialsForBorderAgentCompletion { internal static nint Value; }
         public void RetrieveCredentialsForBorderAgentCompletion(Foundation.NSData arg_borderAgentID, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RetrieveCredentialsForBorderAgentCompletion.Value, Native.Library, "retrieveCredentialsForBorderAgent:completion:"u8), arg_borderAgentID, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RetrieveCredentialsForBorderAgentCompletion.Value, Native.Library, "retrieveCredentialsForBorderAgent:completion:"u8), arg_borderAgentID.Handle, arg_completion);
         private static class Cache_StoreCredentialsForBorderAgentActiveOperationalDataSetCompletion { internal static nint Value; }
         public void StoreCredentialsForBorderAgentActiveOperationalDataSetCompletion(Foundation.NSData arg_borderAgentID, Foundation.NSData arg_activeOperationalDataSet, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StoreCredentialsForBorderAgentActiveOperationalDataSetCompletion.Value, Native.Library, "storeCredentialsForBorderAgent:activeOperationalDataSet:completion:"u8), arg_borderAgentID, arg_activeOperationalDataSet, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StoreCredentialsForBorderAgentActiveOperationalDataSetCompletion.Value, Native.Library, "storeCredentialsForBorderAgent:activeOperationalDataSet:completion:"u8), arg_borderAgentID.Handle, arg_activeOperationalDataSet.Handle, arg_completion);
         private static class Cache_RetrievePreferredCredentials { internal static nint Value; }
         public void RetrievePreferredCredentials(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RetrievePreferredCredentials.Value, Native.Library, "retrievePreferredCredentials:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RetrievePreferredCredentials.Value, Native.Library, "retrievePreferredCredentials:"u8), arg_completion);
         private static class Cache_RetrieveCredentialsForExtendedPANIDCompletion { internal static nint Value; }
         public void RetrieveCredentialsForExtendedPANIDCompletion(Foundation.NSData arg_extendedPANID, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RetrieveCredentialsForExtendedPANIDCompletion.Value, Native.Library, "retrieveCredentialsForExtendedPANID:completion:"u8), arg_extendedPANID, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RetrieveCredentialsForExtendedPANIDCompletion.Value, Native.Library, "retrieveCredentialsForExtendedPANID:completion:"u8), arg_extendedPANID.Handle, arg_completion);
         private static class Cache_CheckPreferredNetworkForActiveOperationalDatasetCompletion { internal static nint Value; }
         public void CheckPreferredNetworkForActiveOperationalDatasetCompletion(Foundation.NSData arg_activeOperationalDataSet, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CheckPreferredNetworkForActiveOperationalDatasetCompletion.Value, Native.Library, "checkPreferredNetworkForActiveOperationalDataset:completion:"u8), arg_activeOperationalDataSet, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CheckPreferredNetworkForActiveOperationalDatasetCompletion.Value, Native.Library, "checkPreferredNetworkForActiveOperationalDataset:completion:"u8), arg_activeOperationalDataSet.Handle, arg_completion);
         private static class Cache_IsPreferredNetworkAvailableWithCompletion { internal static nint Value; }
         public void IsPreferredNetworkAvailableWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPreferredNetworkAvailableWithCompletion.Value, Native.Library, "isPreferredNetworkAvailableWithCompletion:"u8), arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_IsPreferredNetworkAvailableWithCompletion.Value, Native.Library, "isPreferredNetworkAvailableWithCompletion:"u8), arg_completion);
     }
 }

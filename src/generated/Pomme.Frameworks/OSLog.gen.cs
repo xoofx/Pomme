@@ -16,13 +16,13 @@ public static unsafe partial class OSLog
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ComposedMessage { internal static nint Value; }
         public Foundation.NSString ComposedMessage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComposedMessage.Value, Native.Library, "composedMessage"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ComposedMessage.Value, Native.Library, "composedMessage"u8)));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_StoreCategory { internal static nint Value; }
         public OSLog.OSLogEntryStoreCategory StoreCategory() =>
-            ((delegate* unmanaged<nint, nint, OSLog.OSLogEntryStoreCategory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StoreCategory.Value, Native.Library, "storeCategory"u8));
+            (OSLog.OSLogEntryStoreCategory)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_StoreCategory.Value, Native.Library, "storeCategory"u8));
     }
     public readonly partial struct OSLogEntryFromProcessProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -32,19 +32,19 @@ public static unsafe partial class OSLog
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OSLogEntryFromProcess"u8);
         private static class Cache_ActivityIdentifier { internal static nint Value; }
         public ulong ActivityIdentifier() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityIdentifier.Value, Native.Library, "activityIdentifier"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ActivityIdentifier.Value, Native.Library, "activityIdentifier"u8));
         private static class Cache_Process { internal static nint Value; }
         public Foundation.NSString Process() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Process.Value, Native.Library, "process"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Process.Value, Native.Library, "process"u8)));
         private static class Cache_ProcessIdentifier { internal static nint Value; }
         public int ProcessIdentifier() =>
-            ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessIdentifier.Value, Native.Library, "processIdentifier"u8));
+            PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_ProcessIdentifier.Value, Native.Library, "processIdentifier"u8));
         private static class Cache_Sender { internal static nint Value; }
         public Foundation.NSString Sender() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8)));
         private static class Cache_ThreadIdentifier { internal static nint Value; }
         public ulong ThreadIdentifier() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ThreadIdentifier.Value, Native.Library, "threadIdentifier"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ThreadIdentifier.Value, Native.Library, "threadIdentifier"u8));
     }
     public readonly partial struct OSLogEntryWithPayloadProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -54,16 +54,16 @@ public static unsafe partial class OSLog
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OSLogEntryWithPayload"u8);
         private static class Cache_Category { internal static nint Value; }
         public Foundation.NSString Category() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8)));
         private static class Cache_Components { internal static nint Value; }
         public Foundation.NSArray Components() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Components.Value, Native.Library, "components"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Components.Value, Native.Library, "components"u8)));
         private static class Cache_FormatString { internal static nint Value; }
         public Foundation.NSString FormatString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FormatString.Value, Native.Library, "formatString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FormatString.Value, Native.Library, "formatString"u8)));
         private static class Cache_Subsystem { internal static nint Value; }
         public Foundation.NSString Subsystem() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subsystem.Value, Native.Library, "subsystem"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subsystem.Value, Native.Library, "subsystem"u8)));
     }
     public readonly partial struct OSLogMessageComponent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -75,31 +75,31 @@ public static unsafe partial class OSLog
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FormatSubstring { internal static nint Value; }
         public Foundation.NSString FormatSubstring() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FormatSubstring.Value, Native.Library, "formatSubstring"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FormatSubstring.Value, Native.Library, "formatSubstring"u8)));
         private static class Cache_Placeholder { internal static nint Value; }
         public Foundation.NSString Placeholder() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Placeholder.Value, Native.Library, "placeholder"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Placeholder.Value, Native.Library, "placeholder"u8)));
         private static class Cache_ArgumentCategory { internal static nint Value; }
         public OSLog.OSLogMessageComponentArgumentCategory ArgumentCategory() =>
-            ((delegate* unmanaged<nint, nint, OSLog.OSLogMessageComponentArgumentCategory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArgumentCategory.Value, Native.Library, "argumentCategory"u8));
+            (OSLog.OSLogMessageComponentArgumentCategory)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ArgumentCategory.Value, Native.Library, "argumentCategory"u8));
         private static class Cache_ArgumentDataValue { internal static nint Value; }
         public Foundation.NSData ArgumentDataValue() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArgumentDataValue.Value, Native.Library, "argumentDataValue"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ArgumentDataValue.Value, Native.Library, "argumentDataValue"u8)));
         private static class Cache_ArgumentDoubleValue { internal static nint Value; }
         public double ArgumentDoubleValue() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArgumentDoubleValue.Value, Native.Library, "argumentDoubleValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ArgumentDoubleValue.Value, Native.Library, "argumentDoubleValue"u8));
         private static class Cache_ArgumentInt64Value { internal static nint Value; }
         public long ArgumentInt64Value() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArgumentInt64Value.Value, Native.Library, "argumentInt64Value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ArgumentInt64Value.Value, Native.Library, "argumentInt64Value"u8));
         private static class Cache_ArgumentNumberValue { internal static nint Value; }
         public Foundation.NSNumber ArgumentNumberValue() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArgumentNumberValue.Value, Native.Library, "argumentNumberValue"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ArgumentNumberValue.Value, Native.Library, "argumentNumberValue"u8)));
         private static class Cache_ArgumentStringValue { internal static nint Value; }
         public Foundation.NSString ArgumentStringValue() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArgumentStringValue.Value, Native.Library, "argumentStringValue"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ArgumentStringValue.Value, Native.Library, "argumentStringValue"u8)));
         private static class Cache_ArgumentUInt64Value { internal static nint Value; }
         public ulong ArgumentUInt64Value() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArgumentUInt64Value.Value, Native.Library, "argumentUInt64Value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ArgumentUInt64Value.Value, Native.Library, "argumentUInt64Value"u8));
     }
     public readonly partial struct OSLogEntryActivity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -111,7 +111,7 @@ public static unsafe partial class OSLog
         public OSLog.OSLogEntryFromProcessProtocol AsOSLogEntryFromProcessProtocol => new(Handle);
         private static class Cache_ParentActivityIdentifier { internal static nint Value; }
         public ulong ParentActivityIdentifier() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParentActivityIdentifier.Value, Native.Library, "parentActivityIdentifier"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ParentActivityIdentifier.Value, Native.Library, "parentActivityIdentifier"u8));
     }
     public readonly partial struct OSLogEntryBoundary(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -132,7 +132,7 @@ public static unsafe partial class OSLog
         public OSLog.OSLogEntryWithPayloadProtocol AsOSLogEntryWithPayloadProtocol => new(Handle);
         private static class Cache_Level { internal static nint Value; }
         public OSLog.OSLogEntryLogLevel Level() =>
-            ((delegate* unmanaged<nint, nint, OSLog.OSLogEntryLogLevel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
+            (OSLog.OSLogEntryLogLevel)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
     }
     public readonly partial struct OSLogEntrySignpost(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -145,13 +145,13 @@ public static unsafe partial class OSLog
         public OSLog.OSLogEntryWithPayloadProtocol AsOSLogEntryWithPayloadProtocol => new(Handle);
         private static class Cache_SignpostIdentifier { internal static nint Value; }
         public ulong SignpostIdentifier() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignpostIdentifier.Value, Native.Library, "signpostIdentifier"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_SignpostIdentifier.Value, Native.Library, "signpostIdentifier"u8));
         private static class Cache_SignpostName { internal static nint Value; }
         public Foundation.NSString SignpostName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignpostName.Value, Native.Library, "signpostName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SignpostName.Value, Native.Library, "signpostName"u8)));
         private static class Cache_SignpostType { internal static nint Value; }
         public OSLog.OSLogEntrySignpostType SignpostType() =>
-            ((delegate* unmanaged<nint, nint, OSLog.OSLogEntrySignpostType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignpostType.Value, Native.Library, "signpostType"u8));
+            (OSLog.OSLogEntrySignpostType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SignpostType.Value, Native.Library, "signpostType"u8));
     }
     public readonly partial struct OSLogEnumerator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -178,31 +178,31 @@ public static unsafe partial class OSLog
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LocalStoreAndReturnError { internal static nint Value; }
         public static OSLogStore LocalStoreAndReturnError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, OSLogStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalStoreAndReturnError.Value, Native.Library, "localStoreAndReturnError:"u8), arg_error);
+            new OSLogStore(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalStoreAndReturnError.Value, Native.Library, "localStoreAndReturnError:"u8), arg_error));
         private static class Cache_StoreWithScopeError { internal static nint Value; }
         public static OSLogStore StoreWithScopeError(OSLog.OSLogStoreScope arg_scope, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, OSLog.OSLogStoreScope, Foundation.NSError*, OSLogStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StoreWithScopeError.Value, Native.Library, "storeWithScope:error:"u8), arg_scope, arg_error);
+            new OSLogStore(PommeFrameworksDispatch.msg_nint_nint_long_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StoreWithScopeError.Value, Native.Library, "storeWithScope:error:"u8), (long)arg_scope, arg_error));
         private static class Cache_StoreWithURLError { internal static nint Value; }
         public static OSLogStore StoreWithURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, OSLogStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StoreWithURLError.Value, Native.Library, "storeWithURL:error:"u8), arg_url, arg_error);
+            new OSLogStore(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StoreWithURLError.Value, Native.Library, "storeWithURL:error:"u8), arg_url.Handle, arg_error));
         private static class Cache_Init { internal static nint Value; }
         public OSLogStore Init() =>
-            ((delegate* unmanaged<nint, nint, OSLogStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new OSLogStore(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_EntriesEnumeratorWithOptionsPositionPredicateError { internal static nint Value; }
         public OSLog.OSLogEnumerator EntriesEnumeratorWithOptionsPositionPredicateError(OSLog.OSLogEnumeratorOptions arg_options, OSLog.OSLogPosition arg_position, Foundation.NSPredicate arg_predicate, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, OSLog.OSLogEnumeratorOptions, OSLog.OSLogPosition, Foundation.NSPredicate, Foundation.NSError*, OSLog.OSLogEnumerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntriesEnumeratorWithOptionsPositionPredicateError.Value, Native.Library, "entriesEnumeratorWithOptions:position:predicate:error:"u8), arg_options, arg_position, arg_predicate, arg_error);
+            new OSLog.OSLogEnumerator(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_EntriesEnumeratorWithOptionsPositionPredicateError.Value, Native.Library, "entriesEnumeratorWithOptions:position:predicate:error:"u8), (ulong)arg_options, arg_position.Handle, arg_predicate.Handle, arg_error));
         private static class Cache_EntriesEnumeratorAndReturnError { internal static nint Value; }
         public OSLog.OSLogEnumerator EntriesEnumeratorAndReturnError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, OSLog.OSLogEnumerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntriesEnumeratorAndReturnError.Value, Native.Library, "entriesEnumeratorAndReturnError:"u8), arg_error);
+            new OSLog.OSLogEnumerator(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_EntriesEnumeratorAndReturnError.Value, Native.Library, "entriesEnumeratorAndReturnError:"u8), arg_error));
         private static class Cache_PositionWithDate { internal static nint Value; }
         public OSLog.OSLogPosition PositionWithDate(Foundation.NSDate arg_date) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate, OSLog.OSLogPosition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PositionWithDate.Value, Native.Library, "positionWithDate:"u8), arg_date);
+            new OSLog.OSLogPosition(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PositionWithDate.Value, Native.Library, "positionWithDate:"u8), arg_date.Handle));
         private static class Cache_PositionWithTimeIntervalSinceEnd { internal static nint Value; }
         public OSLog.OSLogPosition PositionWithTimeIntervalSinceEnd(double arg_seconds) =>
-            ((delegate* unmanaged<nint, nint, double, OSLog.OSLogPosition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PositionWithTimeIntervalSinceEnd.Value, Native.Library, "positionWithTimeIntervalSinceEnd:"u8), arg_seconds);
+            new OSLog.OSLogPosition(PommeFrameworksDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_PositionWithTimeIntervalSinceEnd.Value, Native.Library, "positionWithTimeIntervalSinceEnd:"u8), arg_seconds));
         private static class Cache_PositionWithTimeIntervalSinceLatestBoot { internal static nint Value; }
         public OSLog.OSLogPosition PositionWithTimeIntervalSinceLatestBoot(double arg_seconds) =>
-            ((delegate* unmanaged<nint, nint, double, OSLog.OSLogPosition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PositionWithTimeIntervalSinceLatestBoot.Value, Native.Library, "positionWithTimeIntervalSinceLatestBoot:"u8), arg_seconds);
+            new OSLog.OSLogPosition(PommeFrameworksDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_PositionWithTimeIntervalSinceLatestBoot.Value, Native.Library, "positionWithTimeIntervalSinceLatestBoot:"u8), arg_seconds));
     }
     public enum OSLogEntryStoreCategory : long
     {

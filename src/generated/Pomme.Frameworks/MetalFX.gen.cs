@@ -16,112 +16,112 @@ public static unsafe partial class MetalFX
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_NewTemporalScalerWithDevice { internal static nint Value; }
         public MetalFX.MTLFXTemporalScalerProtocol NewTemporalScalerWithDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalFX.MTLFXTemporalScalerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewTemporalScalerWithDevice.Value, Native.Library, "newTemporalScalerWithDevice:"u8), arg_device);
+            new MetalFX.MTLFXTemporalScalerProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewTemporalScalerWithDevice.Value, Native.Library, "newTemporalScalerWithDevice:"u8), arg_device.Handle));
         private static class Cache_NewTemporalScalerWithDeviceCompiler { internal static nint Value; }
         public MetalFX.MTL4FXTemporalScalerProtocol NewTemporalScalerWithDeviceCompiler(Metal.MTLDeviceProtocol arg_device, Metal.MTL4CompilerProtocol arg_compiler) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, Metal.MTL4CompilerProtocol, MetalFX.MTL4FXTemporalScalerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewTemporalScalerWithDeviceCompiler.Value, Native.Library, "newTemporalScalerWithDevice:compiler:"u8), arg_device, arg_compiler);
+            new MetalFX.MTL4FXTemporalScalerProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewTemporalScalerWithDeviceCompiler.Value, Native.Library, "newTemporalScalerWithDevice:compiler:"u8), arg_device.Handle, arg_compiler.Handle));
         private static class Cache_SupportedInputContentMinScaleForDevice { internal static nint Value; }
         public static float SupportedInputContentMinScaleForDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, float>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInputContentMinScaleForDevice.Value, Native.Library, "supportedInputContentMinScaleForDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_float(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInputContentMinScaleForDevice.Value, Native.Library, "supportedInputContentMinScaleForDevice:"u8), arg_device.Handle);
         private static class Cache_SupportedInputContentMaxScaleForDevice { internal static nint Value; }
         public static float SupportedInputContentMaxScaleForDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, float>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInputContentMaxScaleForDevice.Value, Native.Library, "supportedInputContentMaxScaleForDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_float(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInputContentMaxScaleForDevice.Value, Native.Library, "supportedInputContentMaxScaleForDevice:"u8), arg_device.Handle);
         private static class Cache_SupportsDevice { internal static nint Value; }
         public static bool SupportsDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDevice.Value, Native.Library, "supportsDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDevice.Value, Native.Library, "supportsDevice:"u8), arg_device.Handle);
         private static class Cache_SupportsMetal4FX { internal static nint Value; }
         public static bool SupportsMetal4FX(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMetal4FX.Value, Native.Library, "supportsMetal4FX:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMetal4FX.Value, Native.Library, "supportsMetal4FX:"u8), arg_device.Handle);
         private static class Cache_ColorTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ColorTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
         private static class Cache_SetColorTextureFormat { internal static nint Value; }
         public void SetColorTextureFormat(Metal.MTLPixelFormat arg_colorTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorTextureFormat.Value, Native.Library, "setColorTextureFormat:"u8), arg_colorTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorTextureFormat.Value, Native.Library, "setColorTextureFormat:"u8), (ulong)arg_colorTextureFormat);
         private static class Cache_DepthTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DepthTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
         private static class Cache_SetDepthTextureFormat { internal static nint Value; }
         public void SetDepthTextureFormat(Metal.MTLPixelFormat arg_depthTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTextureFormat.Value, Native.Library, "setDepthTextureFormat:"u8), arg_depthTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTextureFormat.Value, Native.Library, "setDepthTextureFormat:"u8), (ulong)arg_depthTextureFormat);
         private static class Cache_MotionTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat MotionTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
         private static class Cache_SetMotionTextureFormat { internal static nint Value; }
         public void SetMotionTextureFormat(Metal.MTLPixelFormat arg_motionTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTextureFormat.Value, Native.Library, "setMotionTextureFormat:"u8), arg_motionTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTextureFormat.Value, Native.Library, "setMotionTextureFormat:"u8), (ulong)arg_motionTextureFormat);
         private static class Cache_OutputTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat OutputTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
         private static class Cache_SetOutputTextureFormat { internal static nint Value; }
         public void SetOutputTextureFormat(Metal.MTLPixelFormat arg_outputTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTextureFormat.Value, Native.Library, "setOutputTextureFormat:"u8), arg_outputTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTextureFormat.Value, Native.Library, "setOutputTextureFormat:"u8), (ulong)arg_outputTextureFormat);
         private static class Cache_InputWidth { internal static nint Value; }
         public nuint InputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
         private static class Cache_SetInputWidth { internal static nint Value; }
         public void SetInputWidth(nuint arg_inputWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputWidth.Value, Native.Library, "setInputWidth:"u8), arg_inputWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputWidth.Value, Native.Library, "setInputWidth:"u8), arg_inputWidth);
         private static class Cache_InputHeight { internal static nint Value; }
         public nuint InputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
         private static class Cache_SetInputHeight { internal static nint Value; }
         public void SetInputHeight(nuint arg_inputHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputHeight.Value, Native.Library, "setInputHeight:"u8), arg_inputHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputHeight.Value, Native.Library, "setInputHeight:"u8), arg_inputHeight);
         private static class Cache_OutputWidth { internal static nint Value; }
         public nuint OutputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
         private static class Cache_SetOutputWidth { internal static nint Value; }
         public void SetOutputWidth(nuint arg_outputWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputWidth.Value, Native.Library, "setOutputWidth:"u8), arg_outputWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputWidth.Value, Native.Library, "setOutputWidth:"u8), arg_outputWidth);
         private static class Cache_OutputHeight { internal static nint Value; }
         public nuint OutputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
         private static class Cache_SetOutputHeight { internal static nint Value; }
         public void SetOutputHeight(nuint arg_outputHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputHeight.Value, Native.Library, "setOutputHeight:"u8), arg_outputHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputHeight.Value, Native.Library, "setOutputHeight:"u8), arg_outputHeight);
         private static class Cache_IsAutoExposureEnabled { internal static nint Value; }
         public bool IsAutoExposureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoExposureEnabled.Value, Native.Library, "isAutoExposureEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAutoExposureEnabled.Value, Native.Library, "isAutoExposureEnabled"u8));
         private static class Cache_SetAutoExposureEnabled { internal static nint Value; }
         public void SetAutoExposureEnabled(bool arg_autoExposureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoExposureEnabled.Value, Native.Library, "setAutoExposureEnabled:"u8), arg_autoExposureEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoExposureEnabled.Value, Native.Library, "setAutoExposureEnabled:"u8), arg_autoExposureEnabled);
         private static class Cache_RequiresSynchronousInitialization { internal static nint Value; }
         public bool RequiresSynchronousInitialization() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiresSynchronousInitialization.Value, Native.Library, "requiresSynchronousInitialization"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequiresSynchronousInitialization.Value, Native.Library, "requiresSynchronousInitialization"u8));
         private static class Cache_SetRequiresSynchronousInitialization { internal static nint Value; }
         public void SetRequiresSynchronousInitialization(bool arg_requiresSynchronousInitialization) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresSynchronousInitialization.Value, Native.Library, "setRequiresSynchronousInitialization:"u8), arg_requiresSynchronousInitialization);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresSynchronousInitialization.Value, Native.Library, "setRequiresSynchronousInitialization:"u8), arg_requiresSynchronousInitialization);
         private static class Cache_IsInputContentPropertiesEnabled { internal static nint Value; }
         public bool IsInputContentPropertiesEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInputContentPropertiesEnabled.Value, Native.Library, "isInputContentPropertiesEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsInputContentPropertiesEnabled.Value, Native.Library, "isInputContentPropertiesEnabled"u8));
         private static class Cache_SetInputContentPropertiesEnabled { internal static nint Value; }
         public void SetInputContentPropertiesEnabled(bool arg_inputContentPropertiesEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentPropertiesEnabled.Value, Native.Library, "setInputContentPropertiesEnabled:"u8), arg_inputContentPropertiesEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentPropertiesEnabled.Value, Native.Library, "setInputContentPropertiesEnabled:"u8), arg_inputContentPropertiesEnabled);
         private static class Cache_InputContentMinScale { internal static nint Value; }
         public float InputContentMinScale() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentMinScale.Value, Native.Library, "inputContentMinScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InputContentMinScale.Value, Native.Library, "inputContentMinScale"u8));
         private static class Cache_SetInputContentMinScale { internal static nint Value; }
         public void SetInputContentMinScale(float arg_inputContentMinScale) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentMinScale.Value, Native.Library, "setInputContentMinScale:"u8), arg_inputContentMinScale);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentMinScale.Value, Native.Library, "setInputContentMinScale:"u8), arg_inputContentMinScale);
         private static class Cache_InputContentMaxScale { internal static nint Value; }
         public float InputContentMaxScale() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentMaxScale.Value, Native.Library, "inputContentMaxScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InputContentMaxScale.Value, Native.Library, "inputContentMaxScale"u8));
         private static class Cache_SetInputContentMaxScale { internal static nint Value; }
         public void SetInputContentMaxScale(float arg_inputContentMaxScale) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentMaxScale.Value, Native.Library, "setInputContentMaxScale:"u8), arg_inputContentMaxScale);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentMaxScale.Value, Native.Library, "setInputContentMaxScale:"u8), arg_inputContentMaxScale);
         private static class Cache_IsReactiveMaskTextureEnabled { internal static nint Value; }
         public bool IsReactiveMaskTextureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsReactiveMaskTextureEnabled.Value, Native.Library, "isReactiveMaskTextureEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsReactiveMaskTextureEnabled.Value, Native.Library, "isReactiveMaskTextureEnabled"u8));
         private static class Cache_SetReactiveMaskTextureEnabled { internal static nint Value; }
         public void SetReactiveMaskTextureEnabled(bool arg_reactiveMaskTextureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTextureEnabled.Value, Native.Library, "setReactiveMaskTextureEnabled:"u8), arg_reactiveMaskTextureEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTextureEnabled.Value, Native.Library, "setReactiveMaskTextureEnabled:"u8), arg_reactiveMaskTextureEnabled);
         private static class Cache_ReactiveMaskTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ReactiveMaskTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTextureFormat.Value, Native.Library, "reactiveMaskTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTextureFormat.Value, Native.Library, "reactiveMaskTextureFormat"u8));
         private static class Cache_SetReactiveMaskTextureFormat { internal static nint Value; }
         public void SetReactiveMaskTextureFormat(Metal.MTLPixelFormat arg_reactiveMaskTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTextureFormat.Value, Native.Library, "setReactiveMaskTextureFormat:"u8), arg_reactiveMaskTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTextureFormat.Value, Native.Library, "setReactiveMaskTextureFormat:"u8), (ulong)arg_reactiveMaskTextureFormat);
     }
     public readonly partial struct MTLFXTemporalScalerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -132,7 +132,7 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXTemporalScalerBaseProtocol AsMTLFXTemporalScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTLCommandBufferProtocol arg_commandBuffer) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer.Handle);
     }
     public readonly partial struct MTL4FXTemporalScalerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -143,7 +143,7 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXTemporalScalerBaseProtocol AsMTLFXTemporalScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTL4CommandBufferProtocol arg_commandBuffer) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTL4CommandBufferProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer.Handle);
     }
     public readonly partial struct MTLFXFrameInterpolatableScalerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -162,148 +162,148 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXFrameInterpolatableScalerProtocol AsMTLFXFrameInterpolatableScalerProtocol => new(Handle);
         private static class Cache_ColorTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ColorTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureUsage.Value, Native.Library, "colorTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureUsage.Value, Native.Library, "colorTextureUsage"u8));
         private static class Cache_DepthTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage DepthTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureUsage.Value, Native.Library, "depthTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureUsage.Value, Native.Library, "depthTextureUsage"u8));
         private static class Cache_MotionTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage MotionTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureUsage.Value, Native.Library, "motionTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureUsage.Value, Native.Library, "motionTextureUsage"u8));
         private static class Cache_ReactiveTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ReactiveTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactiveTextureUsage.Value, Native.Library, "reactiveTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReactiveTextureUsage.Value, Native.Library, "reactiveTextureUsage"u8));
         private static class Cache_OutputTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage OutputTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureUsage.Value, Native.Library, "outputTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureUsage.Value, Native.Library, "outputTextureUsage"u8));
         private static class Cache_InputContentWidth { internal static nint Value; }
         public nuint InputContentWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentWidth.Value, Native.Library, "inputContentWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputContentWidth.Value, Native.Library, "inputContentWidth"u8));
         private static class Cache_SetInputContentWidth { internal static nint Value; }
         public void SetInputContentWidth(nuint arg_inputContentWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentWidth.Value, Native.Library, "setInputContentWidth:"u8), arg_inputContentWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentWidth.Value, Native.Library, "setInputContentWidth:"u8), arg_inputContentWidth);
         private static class Cache_InputContentHeight { internal static nint Value; }
         public nuint InputContentHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentHeight.Value, Native.Library, "inputContentHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputContentHeight.Value, Native.Library, "inputContentHeight"u8));
         private static class Cache_SetInputContentHeight { internal static nint Value; }
         public void SetInputContentHeight(nuint arg_inputContentHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentHeight.Value, Native.Library, "setInputContentHeight:"u8), arg_inputContentHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentHeight.Value, Native.Library, "setInputContentHeight:"u8), arg_inputContentHeight);
         private static class Cache_ColorTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol ColorTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTexture.Value, Native.Library, "colorTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ColorTexture.Value, Native.Library, "colorTexture"u8)));
         private static class Cache_SetColorTexture { internal static nint Value; }
         public void SetColorTexture(Metal.MTLTextureProtocol arg_colorTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorTexture.Value, Native.Library, "setColorTexture:"u8), arg_colorTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorTexture.Value, Native.Library, "setColorTexture:"u8), arg_colorTexture.Handle);
         private static class Cache_DepthTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol DepthTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTexture.Value, Native.Library, "depthTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DepthTexture.Value, Native.Library, "depthTexture"u8)));
         private static class Cache_SetDepthTexture { internal static nint Value; }
         public void SetDepthTexture(Metal.MTLTextureProtocol arg_depthTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTexture.Value, Native.Library, "setDepthTexture:"u8), arg_depthTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTexture.Value, Native.Library, "setDepthTexture:"u8), arg_depthTexture.Handle);
         private static class Cache_MotionTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol MotionTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTexture.Value, Native.Library, "motionTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MotionTexture.Value, Native.Library, "motionTexture"u8)));
         private static class Cache_SetMotionTexture { internal static nint Value; }
         public void SetMotionTexture(Metal.MTLTextureProtocol arg_motionTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTexture.Value, Native.Library, "setMotionTexture:"u8), arg_motionTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTexture.Value, Native.Library, "setMotionTexture:"u8), arg_motionTexture.Handle);
         private static class Cache_OutputTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol OutputTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTexture.Value, Native.Library, "outputTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputTexture.Value, Native.Library, "outputTexture"u8)));
         private static class Cache_SetOutputTexture { internal static nint Value; }
         public void SetOutputTexture(Metal.MTLTextureProtocol arg_outputTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTexture.Value, Native.Library, "setOutputTexture:"u8), arg_outputTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTexture.Value, Native.Library, "setOutputTexture:"u8), arg_outputTexture.Handle);
         private static class Cache_ExposureTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol ExposureTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExposureTexture.Value, Native.Library, "exposureTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExposureTexture.Value, Native.Library, "exposureTexture"u8)));
         private static class Cache_SetExposureTexture { internal static nint Value; }
         public void SetExposureTexture(Metal.MTLTextureProtocol arg_exposureTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExposureTexture.Value, Native.Library, "setExposureTexture:"u8), arg_exposureTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExposureTexture.Value, Native.Library, "setExposureTexture:"u8), arg_exposureTexture.Handle);
         private static class Cache_ReactiveMaskTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol ReactiveMaskTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTexture.Value, Native.Library, "reactiveMaskTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTexture.Value, Native.Library, "reactiveMaskTexture"u8)));
         private static class Cache_SetReactiveMaskTexture { internal static nint Value; }
         public void SetReactiveMaskTexture(Metal.MTLTextureProtocol arg_reactiveMaskTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTexture.Value, Native.Library, "setReactiveMaskTexture:"u8), arg_reactiveMaskTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTexture.Value, Native.Library, "setReactiveMaskTexture:"u8), arg_reactiveMaskTexture.Handle);
         private static class Cache_PreExposure { internal static nint Value; }
         public float PreExposure() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreExposure.Value, Native.Library, "preExposure"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PreExposure.Value, Native.Library, "preExposure"u8));
         private static class Cache_SetPreExposure { internal static nint Value; }
         public void SetPreExposure(float arg_preExposure) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreExposure.Value, Native.Library, "setPreExposure:"u8), arg_preExposure);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreExposure.Value, Native.Library, "setPreExposure:"u8), arg_preExposure);
         private static class Cache_JitterOffsetX { internal static nint Value; }
         public float JitterOffsetX() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetX.Value, Native.Library, "jitterOffsetX"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetX.Value, Native.Library, "jitterOffsetX"u8));
         private static class Cache_SetJitterOffsetX { internal static nint Value; }
         public void SetJitterOffsetX(float arg_jitterOffsetX) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetX.Value, Native.Library, "setJitterOffsetX:"u8), arg_jitterOffsetX);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetX.Value, Native.Library, "setJitterOffsetX:"u8), arg_jitterOffsetX);
         private static class Cache_JitterOffsetY { internal static nint Value; }
         public float JitterOffsetY() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetY.Value, Native.Library, "jitterOffsetY"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetY.Value, Native.Library, "jitterOffsetY"u8));
         private static class Cache_SetJitterOffsetY { internal static nint Value; }
         public void SetJitterOffsetY(float arg_jitterOffsetY) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetY.Value, Native.Library, "setJitterOffsetY:"u8), arg_jitterOffsetY);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetY.Value, Native.Library, "setJitterOffsetY:"u8), arg_jitterOffsetY);
         private static class Cache_MotionVectorScaleX { internal static nint Value; }
         public float MotionVectorScaleX() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleX.Value, Native.Library, "motionVectorScaleX"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleX.Value, Native.Library, "motionVectorScaleX"u8));
         private static class Cache_SetMotionVectorScaleX { internal static nint Value; }
         public void SetMotionVectorScaleX(float arg_motionVectorScaleX) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleX.Value, Native.Library, "setMotionVectorScaleX:"u8), arg_motionVectorScaleX);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleX.Value, Native.Library, "setMotionVectorScaleX:"u8), arg_motionVectorScaleX);
         private static class Cache_MotionVectorScaleY { internal static nint Value; }
         public float MotionVectorScaleY() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleY.Value, Native.Library, "motionVectorScaleY"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleY.Value, Native.Library, "motionVectorScaleY"u8));
         private static class Cache_SetMotionVectorScaleY { internal static nint Value; }
         public void SetMotionVectorScaleY(float arg_motionVectorScaleY) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleY.Value, Native.Library, "setMotionVectorScaleY:"u8), arg_motionVectorScaleY);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleY.Value, Native.Library, "setMotionVectorScaleY:"u8), arg_motionVectorScaleY);
         private static class Cache_Reset { internal static nint Value; }
         public bool Reset() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
         private static class Cache_SetReset { internal static nint Value; }
         public void SetReset(bool arg_reset) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReset.Value, Native.Library, "setReset:"u8), arg_reset);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetReset.Value, Native.Library, "setReset:"u8), arg_reset);
         private static class Cache_IsDepthReversed { internal static nint Value; }
         public bool IsDepthReversed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDepthReversed.Value, Native.Library, "isDepthReversed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDepthReversed.Value, Native.Library, "isDepthReversed"u8));
         private static class Cache_SetDepthReversed { internal static nint Value; }
         public void SetDepthReversed(bool arg_depthReversed) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthReversed.Value, Native.Library, "setDepthReversed:"u8), arg_depthReversed);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthReversed.Value, Native.Library, "setDepthReversed:"u8), arg_depthReversed);
         private static class Cache_ColorTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ColorTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
         private static class Cache_DepthTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DepthTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
         private static class Cache_MotionTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat MotionTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
         private static class Cache_ReactiveMaskTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ReactiveMaskTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTextureFormat.Value, Native.Library, "reactiveMaskTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTextureFormat.Value, Native.Library, "reactiveMaskTextureFormat"u8));
         private static class Cache_OutputTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat OutputTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
         private static class Cache_InputWidth { internal static nint Value; }
         public nuint InputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
         private static class Cache_InputHeight { internal static nint Value; }
         public nuint InputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
         private static class Cache_OutputWidth { internal static nint Value; }
         public nuint OutputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
         private static class Cache_OutputHeight { internal static nint Value; }
         public nuint OutputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
         private static class Cache_InputContentMinScale { internal static nint Value; }
         public float InputContentMinScale() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentMinScale.Value, Native.Library, "inputContentMinScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InputContentMinScale.Value, Native.Library, "inputContentMinScale"u8));
         private static class Cache_InputContentMaxScale { internal static nint Value; }
         public float InputContentMaxScale() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentMaxScale.Value, Native.Library, "inputContentMaxScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InputContentMaxScale.Value, Native.Library, "inputContentMaxScale"u8));
         private static class Cache_Fence { internal static nint Value; }
         public Metal.MTLFenceProtocol Fence() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fence.Value, Native.Library, "fence"u8));
+            new Metal.MTLFenceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Fence.Value, Native.Library, "fence"u8)));
         private static class Cache_SetFence { internal static nint Value; }
         public void SetFence(Metal.MTLFenceProtocol arg_fence) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFence.Value, Native.Library, "setFence:"u8), arg_fence);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFence.Value, Native.Library, "setFence:"u8), arg_fence.Handle);
     }
     public readonly partial struct MTLFXTemporalDenoisedScalerDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -315,154 +315,154 @@ public static unsafe partial class MetalFX
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_NewTemporalDenoisedScalerWithDevice { internal static nint Value; }
         public MetalFX.MTLFXTemporalDenoisedScalerProtocol NewTemporalDenoisedScalerWithDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalFX.MTLFXTemporalDenoisedScalerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewTemporalDenoisedScalerWithDevice.Value, Native.Library, "newTemporalDenoisedScalerWithDevice:"u8), arg_device);
+            new MetalFX.MTLFXTemporalDenoisedScalerProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewTemporalDenoisedScalerWithDevice.Value, Native.Library, "newTemporalDenoisedScalerWithDevice:"u8), arg_device.Handle));
         private static class Cache_NewTemporalDenoisedScalerWithDeviceCompiler { internal static nint Value; }
         public MetalFX.MTL4FXTemporalDenoisedScalerProtocol NewTemporalDenoisedScalerWithDeviceCompiler(Metal.MTLDeviceProtocol arg_device, Metal.MTL4CompilerProtocol arg_compiler) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, Metal.MTL4CompilerProtocol, MetalFX.MTL4FXTemporalDenoisedScalerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewTemporalDenoisedScalerWithDeviceCompiler.Value, Native.Library, "newTemporalDenoisedScalerWithDevice:compiler:"u8), arg_device, arg_compiler);
+            new MetalFX.MTL4FXTemporalDenoisedScalerProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewTemporalDenoisedScalerWithDeviceCompiler.Value, Native.Library, "newTemporalDenoisedScalerWithDevice:compiler:"u8), arg_device.Handle, arg_compiler.Handle));
         private static class Cache_SupportedInputContentMinScaleForDevice { internal static nint Value; }
         public static float SupportedInputContentMinScaleForDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, float>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInputContentMinScaleForDevice.Value, Native.Library, "supportedInputContentMinScaleForDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_float(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInputContentMinScaleForDevice.Value, Native.Library, "supportedInputContentMinScaleForDevice:"u8), arg_device.Handle);
         private static class Cache_SupportedInputContentMaxScaleForDevice { internal static nint Value; }
         public static float SupportedInputContentMaxScaleForDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, float>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInputContentMaxScaleForDevice.Value, Native.Library, "supportedInputContentMaxScaleForDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_float(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedInputContentMaxScaleForDevice.Value, Native.Library, "supportedInputContentMaxScaleForDevice:"u8), arg_device.Handle);
         private static class Cache_SupportsMetal4FX { internal static nint Value; }
         public static bool SupportsMetal4FX(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMetal4FX.Value, Native.Library, "supportsMetal4FX:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMetal4FX.Value, Native.Library, "supportsMetal4FX:"u8), arg_device.Handle);
         private static class Cache_SupportsDevice { internal static nint Value; }
         public static bool SupportsDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDevice.Value, Native.Library, "supportsDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDevice.Value, Native.Library, "supportsDevice:"u8), arg_device.Handle);
         private static class Cache_ColorTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ColorTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
         private static class Cache_SetColorTextureFormat { internal static nint Value; }
         public void SetColorTextureFormat(Metal.MTLPixelFormat arg_colorTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorTextureFormat.Value, Native.Library, "setColorTextureFormat:"u8), arg_colorTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorTextureFormat.Value, Native.Library, "setColorTextureFormat:"u8), (ulong)arg_colorTextureFormat);
         private static class Cache_DepthTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DepthTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
         private static class Cache_SetDepthTextureFormat { internal static nint Value; }
         public void SetDepthTextureFormat(Metal.MTLPixelFormat arg_depthTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTextureFormat.Value, Native.Library, "setDepthTextureFormat:"u8), arg_depthTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTextureFormat.Value, Native.Library, "setDepthTextureFormat:"u8), (ulong)arg_depthTextureFormat);
         private static class Cache_MotionTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat MotionTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
         private static class Cache_SetMotionTextureFormat { internal static nint Value; }
         public void SetMotionTextureFormat(Metal.MTLPixelFormat arg_motionTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTextureFormat.Value, Native.Library, "setMotionTextureFormat:"u8), arg_motionTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTextureFormat.Value, Native.Library, "setMotionTextureFormat:"u8), (ulong)arg_motionTextureFormat);
         private static class Cache_DiffuseAlbedoTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DiffuseAlbedoTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiffuseAlbedoTextureFormat.Value, Native.Library, "diffuseAlbedoTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DiffuseAlbedoTextureFormat.Value, Native.Library, "diffuseAlbedoTextureFormat"u8));
         private static class Cache_SetDiffuseAlbedoTextureFormat { internal static nint Value; }
         public void SetDiffuseAlbedoTextureFormat(Metal.MTLPixelFormat arg_diffuseAlbedoTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDiffuseAlbedoTextureFormat.Value, Native.Library, "setDiffuseAlbedoTextureFormat:"u8), arg_diffuseAlbedoTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetDiffuseAlbedoTextureFormat.Value, Native.Library, "setDiffuseAlbedoTextureFormat:"u8), (ulong)arg_diffuseAlbedoTextureFormat);
         private static class Cache_SpecularAlbedoTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat SpecularAlbedoTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecularAlbedoTextureFormat.Value, Native.Library, "specularAlbedoTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_SpecularAlbedoTextureFormat.Value, Native.Library, "specularAlbedoTextureFormat"u8));
         private static class Cache_SetSpecularAlbedoTextureFormat { internal static nint Value; }
         public void SetSpecularAlbedoTextureFormat(Metal.MTLPixelFormat arg_specularAlbedoTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularAlbedoTextureFormat.Value, Native.Library, "setSpecularAlbedoTextureFormat:"u8), arg_specularAlbedoTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularAlbedoTextureFormat.Value, Native.Library, "setSpecularAlbedoTextureFormat:"u8), (ulong)arg_specularAlbedoTextureFormat);
         private static class Cache_NormalTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat NormalTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NormalTextureFormat.Value, Native.Library, "normalTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_NormalTextureFormat.Value, Native.Library, "normalTextureFormat"u8));
         private static class Cache_SetNormalTextureFormat { internal static nint Value; }
         public void SetNormalTextureFormat(Metal.MTLPixelFormat arg_normalTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNormalTextureFormat.Value, Native.Library, "setNormalTextureFormat:"u8), arg_normalTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetNormalTextureFormat.Value, Native.Library, "setNormalTextureFormat:"u8), (ulong)arg_normalTextureFormat);
         private static class Cache_RoughnessTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat RoughnessTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoughnessTextureFormat.Value, Native.Library, "roughnessTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_RoughnessTextureFormat.Value, Native.Library, "roughnessTextureFormat"u8));
         private static class Cache_SetRoughnessTextureFormat { internal static nint Value; }
         public void SetRoughnessTextureFormat(Metal.MTLPixelFormat arg_roughnessTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRoughnessTextureFormat.Value, Native.Library, "setRoughnessTextureFormat:"u8), arg_roughnessTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetRoughnessTextureFormat.Value, Native.Library, "setRoughnessTextureFormat:"u8), (ulong)arg_roughnessTextureFormat);
         private static class Cache_SpecularHitDistanceTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat SpecularHitDistanceTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecularHitDistanceTextureFormat.Value, Native.Library, "specularHitDistanceTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_SpecularHitDistanceTextureFormat.Value, Native.Library, "specularHitDistanceTextureFormat"u8));
         private static class Cache_SetSpecularHitDistanceTextureFormat { internal static nint Value; }
         public void SetSpecularHitDistanceTextureFormat(Metal.MTLPixelFormat arg_specularHitDistanceTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularHitDistanceTextureFormat.Value, Native.Library, "setSpecularHitDistanceTextureFormat:"u8), arg_specularHitDistanceTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularHitDistanceTextureFormat.Value, Native.Library, "setSpecularHitDistanceTextureFormat:"u8), (ulong)arg_specularHitDistanceTextureFormat);
         private static class Cache_DenoiseStrengthMaskTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DenoiseStrengthMaskTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DenoiseStrengthMaskTextureFormat.Value, Native.Library, "denoiseStrengthMaskTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DenoiseStrengthMaskTextureFormat.Value, Native.Library, "denoiseStrengthMaskTextureFormat"u8));
         private static class Cache_SetDenoiseStrengthMaskTextureFormat { internal static nint Value; }
         public void SetDenoiseStrengthMaskTextureFormat(Metal.MTLPixelFormat arg_denoiseStrengthMaskTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDenoiseStrengthMaskTextureFormat.Value, Native.Library, "setDenoiseStrengthMaskTextureFormat:"u8), arg_denoiseStrengthMaskTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetDenoiseStrengthMaskTextureFormat.Value, Native.Library, "setDenoiseStrengthMaskTextureFormat:"u8), (ulong)arg_denoiseStrengthMaskTextureFormat);
         private static class Cache_TransparencyOverlayTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat TransparencyOverlayTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransparencyOverlayTextureFormat.Value, Native.Library, "transparencyOverlayTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_TransparencyOverlayTextureFormat.Value, Native.Library, "transparencyOverlayTextureFormat"u8));
         private static class Cache_SetTransparencyOverlayTextureFormat { internal static nint Value; }
         public void SetTransparencyOverlayTextureFormat(Metal.MTLPixelFormat arg_transparencyOverlayTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTransparencyOverlayTextureFormat.Value, Native.Library, "setTransparencyOverlayTextureFormat:"u8), arg_transparencyOverlayTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransparencyOverlayTextureFormat.Value, Native.Library, "setTransparencyOverlayTextureFormat:"u8), (ulong)arg_transparencyOverlayTextureFormat);
         private static class Cache_OutputTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat OutputTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
         private static class Cache_SetOutputTextureFormat { internal static nint Value; }
         public void SetOutputTextureFormat(Metal.MTLPixelFormat arg_outputTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTextureFormat.Value, Native.Library, "setOutputTextureFormat:"u8), arg_outputTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTextureFormat.Value, Native.Library, "setOutputTextureFormat:"u8), (ulong)arg_outputTextureFormat);
         private static class Cache_InputWidth { internal static nint Value; }
         public nuint InputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
         private static class Cache_SetInputWidth { internal static nint Value; }
         public void SetInputWidth(nuint arg_inputWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputWidth.Value, Native.Library, "setInputWidth:"u8), arg_inputWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputWidth.Value, Native.Library, "setInputWidth:"u8), arg_inputWidth);
         private static class Cache_InputHeight { internal static nint Value; }
         public nuint InputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
         private static class Cache_SetInputHeight { internal static nint Value; }
         public void SetInputHeight(nuint arg_inputHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputHeight.Value, Native.Library, "setInputHeight:"u8), arg_inputHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputHeight.Value, Native.Library, "setInputHeight:"u8), arg_inputHeight);
         private static class Cache_OutputWidth { internal static nint Value; }
         public nuint OutputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
         private static class Cache_SetOutputWidth { internal static nint Value; }
         public void SetOutputWidth(nuint arg_outputWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputWidth.Value, Native.Library, "setOutputWidth:"u8), arg_outputWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputWidth.Value, Native.Library, "setOutputWidth:"u8), arg_outputWidth);
         private static class Cache_OutputHeight { internal static nint Value; }
         public nuint OutputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
         private static class Cache_SetOutputHeight { internal static nint Value; }
         public void SetOutputHeight(nuint arg_outputHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputHeight.Value, Native.Library, "setOutputHeight:"u8), arg_outputHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputHeight.Value, Native.Library, "setOutputHeight:"u8), arg_outputHeight);
         private static class Cache_RequiresSynchronousInitialization { internal static nint Value; }
         public bool RequiresSynchronousInitialization() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiresSynchronousInitialization.Value, Native.Library, "requiresSynchronousInitialization"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequiresSynchronousInitialization.Value, Native.Library, "requiresSynchronousInitialization"u8));
         private static class Cache_SetRequiresSynchronousInitialization { internal static nint Value; }
         public void SetRequiresSynchronousInitialization(bool arg_requiresSynchronousInitialization) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresSynchronousInitialization.Value, Native.Library, "setRequiresSynchronousInitialization:"u8), arg_requiresSynchronousInitialization);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresSynchronousInitialization.Value, Native.Library, "setRequiresSynchronousInitialization:"u8), arg_requiresSynchronousInitialization);
         private static class Cache_IsAutoExposureEnabled { internal static nint Value; }
         public bool IsAutoExposureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoExposureEnabled.Value, Native.Library, "isAutoExposureEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAutoExposureEnabled.Value, Native.Library, "isAutoExposureEnabled"u8));
         private static class Cache_SetAutoExposureEnabled { internal static nint Value; }
         public void SetAutoExposureEnabled(bool arg_autoExposureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoExposureEnabled.Value, Native.Library, "setAutoExposureEnabled:"u8), arg_autoExposureEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoExposureEnabled.Value, Native.Library, "setAutoExposureEnabled:"u8), arg_autoExposureEnabled);
         private static class Cache_IsReactiveMaskTextureEnabled { internal static nint Value; }
         public bool IsReactiveMaskTextureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsReactiveMaskTextureEnabled.Value, Native.Library, "isReactiveMaskTextureEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsReactiveMaskTextureEnabled.Value, Native.Library, "isReactiveMaskTextureEnabled"u8));
         private static class Cache_SetReactiveMaskTextureEnabled { internal static nint Value; }
         public void SetReactiveMaskTextureEnabled(bool arg_reactiveMaskTextureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTextureEnabled.Value, Native.Library, "setReactiveMaskTextureEnabled:"u8), arg_reactiveMaskTextureEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTextureEnabled.Value, Native.Library, "setReactiveMaskTextureEnabled:"u8), arg_reactiveMaskTextureEnabled);
         private static class Cache_ReactiveMaskTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ReactiveMaskTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTextureFormat.Value, Native.Library, "reactiveMaskTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTextureFormat.Value, Native.Library, "reactiveMaskTextureFormat"u8));
         private static class Cache_SetReactiveMaskTextureFormat { internal static nint Value; }
         public void SetReactiveMaskTextureFormat(Metal.MTLPixelFormat arg_reactiveMaskTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTextureFormat.Value, Native.Library, "setReactiveMaskTextureFormat:"u8), arg_reactiveMaskTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTextureFormat.Value, Native.Library, "setReactiveMaskTextureFormat:"u8), (ulong)arg_reactiveMaskTextureFormat);
         private static class Cache_IsSpecularHitDistanceTextureEnabled { internal static nint Value; }
         public bool IsSpecularHitDistanceTextureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSpecularHitDistanceTextureEnabled.Value, Native.Library, "isSpecularHitDistanceTextureEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSpecularHitDistanceTextureEnabled.Value, Native.Library, "isSpecularHitDistanceTextureEnabled"u8));
         private static class Cache_SetSpecularHitDistanceTextureEnabled { internal static nint Value; }
         public void SetSpecularHitDistanceTextureEnabled(bool arg_specularHitDistanceTextureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularHitDistanceTextureEnabled.Value, Native.Library, "setSpecularHitDistanceTextureEnabled:"u8), arg_specularHitDistanceTextureEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularHitDistanceTextureEnabled.Value, Native.Library, "setSpecularHitDistanceTextureEnabled:"u8), arg_specularHitDistanceTextureEnabled);
         private static class Cache_IsDenoiseStrengthMaskTextureEnabled { internal static nint Value; }
         public bool IsDenoiseStrengthMaskTextureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDenoiseStrengthMaskTextureEnabled.Value, Native.Library, "isDenoiseStrengthMaskTextureEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDenoiseStrengthMaskTextureEnabled.Value, Native.Library, "isDenoiseStrengthMaskTextureEnabled"u8));
         private static class Cache_SetDenoiseStrengthMaskTextureEnabled { internal static nint Value; }
         public void SetDenoiseStrengthMaskTextureEnabled(bool arg_denoiseStrengthMaskTextureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDenoiseStrengthMaskTextureEnabled.Value, Native.Library, "setDenoiseStrengthMaskTextureEnabled:"u8), arg_denoiseStrengthMaskTextureEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDenoiseStrengthMaskTextureEnabled.Value, Native.Library, "setDenoiseStrengthMaskTextureEnabled:"u8), arg_denoiseStrengthMaskTextureEnabled);
         private static class Cache_IsTransparencyOverlayTextureEnabled { internal static nint Value; }
         public bool IsTransparencyOverlayTextureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsTransparencyOverlayTextureEnabled.Value, Native.Library, "isTransparencyOverlayTextureEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsTransparencyOverlayTextureEnabled.Value, Native.Library, "isTransparencyOverlayTextureEnabled"u8));
         private static class Cache_SetTransparencyOverlayTextureEnabled { internal static nint Value; }
         public void SetTransparencyOverlayTextureEnabled(bool arg_transparencyOverlayTextureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTransparencyOverlayTextureEnabled.Value, Native.Library, "setTransparencyOverlayTextureEnabled:"u8), arg_transparencyOverlayTextureEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransparencyOverlayTextureEnabled.Value, Native.Library, "setTransparencyOverlayTextureEnabled:"u8), arg_transparencyOverlayTextureEnabled);
     }
     public readonly partial struct MTLFXTemporalDenoisedScalerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -473,7 +473,7 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXTemporalDenoisedScalerBaseProtocol AsMTLFXTemporalDenoisedScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTLCommandBufferProtocol arg_commandBuffer) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer.Handle);
     }
     public readonly partial struct MTL4FXTemporalDenoisedScalerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -484,7 +484,7 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXTemporalDenoisedScalerBaseProtocol AsMTLFXTemporalDenoisedScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTL4CommandBufferProtocol arg_commandBuffer) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTL4CommandBufferProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer.Handle);
     }
     public readonly partial struct MTLFXTemporalDenoisedScalerBaseProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -495,220 +495,220 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXFrameInterpolatableScalerProtocol AsMTLFXFrameInterpolatableScalerProtocol => new(Handle);
         private static class Cache_ColorTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ColorTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureUsage.Value, Native.Library, "colorTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureUsage.Value, Native.Library, "colorTextureUsage"u8));
         private static class Cache_DepthTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage DepthTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureUsage.Value, Native.Library, "depthTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureUsage.Value, Native.Library, "depthTextureUsage"u8));
         private static class Cache_MotionTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage MotionTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureUsage.Value, Native.Library, "motionTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureUsage.Value, Native.Library, "motionTextureUsage"u8));
         private static class Cache_ReactiveTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ReactiveTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactiveTextureUsage.Value, Native.Library, "reactiveTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReactiveTextureUsage.Value, Native.Library, "reactiveTextureUsage"u8));
         private static class Cache_DiffuseAlbedoTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage DiffuseAlbedoTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiffuseAlbedoTextureUsage.Value, Native.Library, "diffuseAlbedoTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DiffuseAlbedoTextureUsage.Value, Native.Library, "diffuseAlbedoTextureUsage"u8));
         private static class Cache_SpecularAlbedoTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage SpecularAlbedoTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecularAlbedoTextureUsage.Value, Native.Library, "specularAlbedoTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_SpecularAlbedoTextureUsage.Value, Native.Library, "specularAlbedoTextureUsage"u8));
         private static class Cache_NormalTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage NormalTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NormalTextureUsage.Value, Native.Library, "normalTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_NormalTextureUsage.Value, Native.Library, "normalTextureUsage"u8));
         private static class Cache_RoughnessTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage RoughnessTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoughnessTextureUsage.Value, Native.Library, "roughnessTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_RoughnessTextureUsage.Value, Native.Library, "roughnessTextureUsage"u8));
         private static class Cache_SpecularHitDistanceTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage SpecularHitDistanceTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecularHitDistanceTextureUsage.Value, Native.Library, "specularHitDistanceTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_SpecularHitDistanceTextureUsage.Value, Native.Library, "specularHitDistanceTextureUsage"u8));
         private static class Cache_DenoiseStrengthMaskTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage DenoiseStrengthMaskTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DenoiseStrengthMaskTextureUsage.Value, Native.Library, "denoiseStrengthMaskTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DenoiseStrengthMaskTextureUsage.Value, Native.Library, "denoiseStrengthMaskTextureUsage"u8));
         private static class Cache_TransparencyOverlayTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage TransparencyOverlayTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransparencyOverlayTextureUsage.Value, Native.Library, "transparencyOverlayTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_TransparencyOverlayTextureUsage.Value, Native.Library, "transparencyOverlayTextureUsage"u8));
         private static class Cache_OutputTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage OutputTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureUsage.Value, Native.Library, "outputTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureUsage.Value, Native.Library, "outputTextureUsage"u8));
         private static class Cache_ColorTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol ColorTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTexture.Value, Native.Library, "colorTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ColorTexture.Value, Native.Library, "colorTexture"u8)));
         private static class Cache_SetColorTexture { internal static nint Value; }
         public void SetColorTexture(Metal.MTLTextureProtocol arg_colorTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorTexture.Value, Native.Library, "setColorTexture:"u8), arg_colorTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorTexture.Value, Native.Library, "setColorTexture:"u8), arg_colorTexture.Handle);
         private static class Cache_DepthTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol DepthTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTexture.Value, Native.Library, "depthTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DepthTexture.Value, Native.Library, "depthTexture"u8)));
         private static class Cache_SetDepthTexture { internal static nint Value; }
         public void SetDepthTexture(Metal.MTLTextureProtocol arg_depthTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTexture.Value, Native.Library, "setDepthTexture:"u8), arg_depthTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTexture.Value, Native.Library, "setDepthTexture:"u8), arg_depthTexture.Handle);
         private static class Cache_MotionTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol MotionTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTexture.Value, Native.Library, "motionTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MotionTexture.Value, Native.Library, "motionTexture"u8)));
         private static class Cache_SetMotionTexture { internal static nint Value; }
         public void SetMotionTexture(Metal.MTLTextureProtocol arg_motionTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTexture.Value, Native.Library, "setMotionTexture:"u8), arg_motionTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTexture.Value, Native.Library, "setMotionTexture:"u8), arg_motionTexture.Handle);
         private static class Cache_DiffuseAlbedoTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol DiffuseAlbedoTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiffuseAlbedoTexture.Value, Native.Library, "diffuseAlbedoTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DiffuseAlbedoTexture.Value, Native.Library, "diffuseAlbedoTexture"u8)));
         private static class Cache_SetDiffuseAlbedoTexture { internal static nint Value; }
         public void SetDiffuseAlbedoTexture(Metal.MTLTextureProtocol arg_diffuseAlbedoTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDiffuseAlbedoTexture.Value, Native.Library, "setDiffuseAlbedoTexture:"u8), arg_diffuseAlbedoTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDiffuseAlbedoTexture.Value, Native.Library, "setDiffuseAlbedoTexture:"u8), arg_diffuseAlbedoTexture.Handle);
         private static class Cache_SpecularAlbedoTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol SpecularAlbedoTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecularAlbedoTexture.Value, Native.Library, "specularAlbedoTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpecularAlbedoTexture.Value, Native.Library, "specularAlbedoTexture"u8)));
         private static class Cache_SetSpecularAlbedoTexture { internal static nint Value; }
         public void SetSpecularAlbedoTexture(Metal.MTLTextureProtocol arg_specularAlbedoTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularAlbedoTexture.Value, Native.Library, "setSpecularAlbedoTexture:"u8), arg_specularAlbedoTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularAlbedoTexture.Value, Native.Library, "setSpecularAlbedoTexture:"u8), arg_specularAlbedoTexture.Handle);
         private static class Cache_NormalTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol NormalTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NormalTexture.Value, Native.Library, "normalTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NormalTexture.Value, Native.Library, "normalTexture"u8)));
         private static class Cache_SetNormalTexture { internal static nint Value; }
         public void SetNormalTexture(Metal.MTLTextureProtocol arg_normalTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNormalTexture.Value, Native.Library, "setNormalTexture:"u8), arg_normalTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNormalTexture.Value, Native.Library, "setNormalTexture:"u8), arg_normalTexture.Handle);
         private static class Cache_RoughnessTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol RoughnessTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoughnessTexture.Value, Native.Library, "roughnessTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RoughnessTexture.Value, Native.Library, "roughnessTexture"u8)));
         private static class Cache_SetRoughnessTexture { internal static nint Value; }
         public void SetRoughnessTexture(Metal.MTLTextureProtocol arg_roughnessTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRoughnessTexture.Value, Native.Library, "setRoughnessTexture:"u8), arg_roughnessTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRoughnessTexture.Value, Native.Library, "setRoughnessTexture:"u8), arg_roughnessTexture.Handle);
         private static class Cache_SpecularHitDistanceTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol SpecularHitDistanceTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecularHitDistanceTexture.Value, Native.Library, "specularHitDistanceTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpecularHitDistanceTexture.Value, Native.Library, "specularHitDistanceTexture"u8)));
         private static class Cache_SetSpecularHitDistanceTexture { internal static nint Value; }
         public void SetSpecularHitDistanceTexture(Metal.MTLTextureProtocol arg_specularHitDistanceTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularHitDistanceTexture.Value, Native.Library, "setSpecularHitDistanceTexture:"u8), arg_specularHitDistanceTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpecularHitDistanceTexture.Value, Native.Library, "setSpecularHitDistanceTexture:"u8), arg_specularHitDistanceTexture.Handle);
         private static class Cache_DenoiseStrengthMaskTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol DenoiseStrengthMaskTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DenoiseStrengthMaskTexture.Value, Native.Library, "denoiseStrengthMaskTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DenoiseStrengthMaskTexture.Value, Native.Library, "denoiseStrengthMaskTexture"u8)));
         private static class Cache_SetDenoiseStrengthMaskTexture { internal static nint Value; }
         public void SetDenoiseStrengthMaskTexture(Metal.MTLTextureProtocol arg_denoiseStrengthMaskTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDenoiseStrengthMaskTexture.Value, Native.Library, "setDenoiseStrengthMaskTexture:"u8), arg_denoiseStrengthMaskTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDenoiseStrengthMaskTexture.Value, Native.Library, "setDenoiseStrengthMaskTexture:"u8), arg_denoiseStrengthMaskTexture.Handle);
         private static class Cache_TransparencyOverlayTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol TransparencyOverlayTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransparencyOverlayTexture.Value, Native.Library, "transparencyOverlayTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TransparencyOverlayTexture.Value, Native.Library, "transparencyOverlayTexture"u8)));
         private static class Cache_SetTransparencyOverlayTexture { internal static nint Value; }
         public void SetTransparencyOverlayTexture(Metal.MTLTextureProtocol arg_transparencyOverlayTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTransparencyOverlayTexture.Value, Native.Library, "setTransparencyOverlayTexture:"u8), arg_transparencyOverlayTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransparencyOverlayTexture.Value, Native.Library, "setTransparencyOverlayTexture:"u8), arg_transparencyOverlayTexture.Handle);
         private static class Cache_OutputTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol OutputTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTexture.Value, Native.Library, "outputTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputTexture.Value, Native.Library, "outputTexture"u8)));
         private static class Cache_SetOutputTexture { internal static nint Value; }
         public void SetOutputTexture(Metal.MTLTextureProtocol arg_outputTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTexture.Value, Native.Library, "setOutputTexture:"u8), arg_outputTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTexture.Value, Native.Library, "setOutputTexture:"u8), arg_outputTexture.Handle);
         private static class Cache_ExposureTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol ExposureTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExposureTexture.Value, Native.Library, "exposureTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExposureTexture.Value, Native.Library, "exposureTexture"u8)));
         private static class Cache_SetExposureTexture { internal static nint Value; }
         public void SetExposureTexture(Metal.MTLTextureProtocol arg_exposureTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExposureTexture.Value, Native.Library, "setExposureTexture:"u8), arg_exposureTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetExposureTexture.Value, Native.Library, "setExposureTexture:"u8), arg_exposureTexture.Handle);
         private static class Cache_PreExposure { internal static nint Value; }
         public float PreExposure() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreExposure.Value, Native.Library, "preExposure"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PreExposure.Value, Native.Library, "preExposure"u8));
         private static class Cache_SetPreExposure { internal static nint Value; }
         public void SetPreExposure(float arg_preExposure) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreExposure.Value, Native.Library, "setPreExposure:"u8), arg_preExposure);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreExposure.Value, Native.Library, "setPreExposure:"u8), arg_preExposure);
         private static class Cache_ReactiveMaskTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol ReactiveMaskTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTexture.Value, Native.Library, "reactiveMaskTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTexture.Value, Native.Library, "reactiveMaskTexture"u8)));
         private static class Cache_SetReactiveMaskTexture { internal static nint Value; }
         public void SetReactiveMaskTexture(Metal.MTLTextureProtocol arg_reactiveMaskTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTexture.Value, Native.Library, "setReactiveMaskTexture:"u8), arg_reactiveMaskTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetReactiveMaskTexture.Value, Native.Library, "setReactiveMaskTexture:"u8), arg_reactiveMaskTexture.Handle);
         private static class Cache_JitterOffsetX { internal static nint Value; }
         public float JitterOffsetX() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetX.Value, Native.Library, "jitterOffsetX"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetX.Value, Native.Library, "jitterOffsetX"u8));
         private static class Cache_SetJitterOffsetX { internal static nint Value; }
         public void SetJitterOffsetX(float arg_jitterOffsetX) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetX.Value, Native.Library, "setJitterOffsetX:"u8), arg_jitterOffsetX);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetX.Value, Native.Library, "setJitterOffsetX:"u8), arg_jitterOffsetX);
         private static class Cache_JitterOffsetY { internal static nint Value; }
         public float JitterOffsetY() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetY.Value, Native.Library, "jitterOffsetY"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetY.Value, Native.Library, "jitterOffsetY"u8));
         private static class Cache_SetJitterOffsetY { internal static nint Value; }
         public void SetJitterOffsetY(float arg_jitterOffsetY) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetY.Value, Native.Library, "setJitterOffsetY:"u8), arg_jitterOffsetY);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetY.Value, Native.Library, "setJitterOffsetY:"u8), arg_jitterOffsetY);
         private static class Cache_MotionVectorScaleX { internal static nint Value; }
         public float MotionVectorScaleX() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleX.Value, Native.Library, "motionVectorScaleX"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleX.Value, Native.Library, "motionVectorScaleX"u8));
         private static class Cache_SetMotionVectorScaleX { internal static nint Value; }
         public void SetMotionVectorScaleX(float arg_motionVectorScaleX) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleX.Value, Native.Library, "setMotionVectorScaleX:"u8), arg_motionVectorScaleX);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleX.Value, Native.Library, "setMotionVectorScaleX:"u8), arg_motionVectorScaleX);
         private static class Cache_MotionVectorScaleY { internal static nint Value; }
         public float MotionVectorScaleY() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleY.Value, Native.Library, "motionVectorScaleY"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleY.Value, Native.Library, "motionVectorScaleY"u8));
         private static class Cache_SetMotionVectorScaleY { internal static nint Value; }
         public void SetMotionVectorScaleY(float arg_motionVectorScaleY) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleY.Value, Native.Library, "setMotionVectorScaleY:"u8), arg_motionVectorScaleY);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleY.Value, Native.Library, "setMotionVectorScaleY:"u8), arg_motionVectorScaleY);
         private static class Cache_ShouldResetHistory { internal static nint Value; }
         public bool ShouldResetHistory() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldResetHistory.Value, Native.Library, "shouldResetHistory"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldResetHistory.Value, Native.Library, "shouldResetHistory"u8));
         private static class Cache_SetShouldResetHistory { internal static nint Value; }
         public void SetShouldResetHistory(bool arg_shouldResetHistory) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldResetHistory.Value, Native.Library, "setShouldResetHistory:"u8), arg_shouldResetHistory);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldResetHistory.Value, Native.Library, "setShouldResetHistory:"u8), arg_shouldResetHistory);
         private static class Cache_IsDepthReversed { internal static nint Value; }
         public bool IsDepthReversed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDepthReversed.Value, Native.Library, "isDepthReversed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDepthReversed.Value, Native.Library, "isDepthReversed"u8));
         private static class Cache_SetDepthReversed { internal static nint Value; }
         public void SetDepthReversed(bool arg_depthReversed) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthReversed.Value, Native.Library, "setDepthReversed:"u8), arg_depthReversed);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthReversed.Value, Native.Library, "setDepthReversed:"u8), arg_depthReversed);
         private static class Cache_ColorTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ColorTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
         private static class Cache_DepthTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DepthTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
         private static class Cache_MotionTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat MotionTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
         private static class Cache_DiffuseAlbedoTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DiffuseAlbedoTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiffuseAlbedoTextureFormat.Value, Native.Library, "diffuseAlbedoTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DiffuseAlbedoTextureFormat.Value, Native.Library, "diffuseAlbedoTextureFormat"u8));
         private static class Cache_SpecularAlbedoTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat SpecularAlbedoTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecularAlbedoTextureFormat.Value, Native.Library, "specularAlbedoTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_SpecularAlbedoTextureFormat.Value, Native.Library, "specularAlbedoTextureFormat"u8));
         private static class Cache_NormalTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat NormalTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NormalTextureFormat.Value, Native.Library, "normalTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_NormalTextureFormat.Value, Native.Library, "normalTextureFormat"u8));
         private static class Cache_RoughnessTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat RoughnessTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoughnessTextureFormat.Value, Native.Library, "roughnessTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_RoughnessTextureFormat.Value, Native.Library, "roughnessTextureFormat"u8));
         private static class Cache_SpecularHitDistanceTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat SpecularHitDistanceTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpecularHitDistanceTextureFormat.Value, Native.Library, "specularHitDistanceTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_SpecularHitDistanceTextureFormat.Value, Native.Library, "specularHitDistanceTextureFormat"u8));
         private static class Cache_DenoiseStrengthMaskTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DenoiseStrengthMaskTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DenoiseStrengthMaskTextureFormat.Value, Native.Library, "denoiseStrengthMaskTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DenoiseStrengthMaskTextureFormat.Value, Native.Library, "denoiseStrengthMaskTextureFormat"u8));
         private static class Cache_TransparencyOverlayTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat TransparencyOverlayTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransparencyOverlayTextureFormat.Value, Native.Library, "transparencyOverlayTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_TransparencyOverlayTextureFormat.Value, Native.Library, "transparencyOverlayTextureFormat"u8));
         private static class Cache_ReactiveMaskTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ReactiveMaskTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTextureFormat.Value, Native.Library, "reactiveMaskTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReactiveMaskTextureFormat.Value, Native.Library, "reactiveMaskTextureFormat"u8));
         private static class Cache_OutputTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat OutputTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
         private static class Cache_InputWidth { internal static nint Value; }
         public nuint InputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
         private static class Cache_InputHeight { internal static nint Value; }
         public nuint InputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
         private static class Cache_OutputWidth { internal static nint Value; }
         public nuint OutputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
         private static class Cache_OutputHeight { internal static nint Value; }
         public nuint OutputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
         private static class Cache_InputContentMinScale { internal static nint Value; }
         public float InputContentMinScale() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentMinScale.Value, Native.Library, "inputContentMinScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InputContentMinScale.Value, Native.Library, "inputContentMinScale"u8));
         private static class Cache_InputContentMaxScale { internal static nint Value; }
         public float InputContentMaxScale() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentMaxScale.Value, Native.Library, "inputContentMaxScale"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InputContentMaxScale.Value, Native.Library, "inputContentMaxScale"u8));
         private static class Cache_Fence { internal static nint Value; }
         public Metal.MTLFenceProtocol Fence() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fence.Value, Native.Library, "fence"u8));
+            new Metal.MTLFenceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Fence.Value, Native.Library, "fence"u8)));
         private static class Cache_SetFence { internal static nint Value; }
         public void SetFence(Metal.MTLFenceProtocol arg_fence) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFence.Value, Native.Library, "setFence:"u8), arg_fence);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFence.Value, Native.Library, "setFence:"u8), arg_fence.Handle);
     }
     public readonly partial struct MTLFXSpatialScalerDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -720,58 +720,58 @@ public static unsafe partial class MetalFX
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_NewSpatialScalerWithDevice { internal static nint Value; }
         public MetalFX.MTLFXSpatialScalerProtocol NewSpatialScalerWithDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalFX.MTLFXSpatialScalerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewSpatialScalerWithDevice.Value, Native.Library, "newSpatialScalerWithDevice:"u8), arg_device);
+            new MetalFX.MTLFXSpatialScalerProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewSpatialScalerWithDevice.Value, Native.Library, "newSpatialScalerWithDevice:"u8), arg_device.Handle));
         private static class Cache_NewSpatialScalerWithDeviceCompiler { internal static nint Value; }
         public MetalFX.MTL4FXSpatialScalerProtocol NewSpatialScalerWithDeviceCompiler(Metal.MTLDeviceProtocol arg_device, Metal.MTL4CompilerProtocol arg_compiler) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, Metal.MTL4CompilerProtocol, MetalFX.MTL4FXSpatialScalerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewSpatialScalerWithDeviceCompiler.Value, Native.Library, "newSpatialScalerWithDevice:compiler:"u8), arg_device, arg_compiler);
+            new MetalFX.MTL4FXSpatialScalerProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewSpatialScalerWithDeviceCompiler.Value, Native.Library, "newSpatialScalerWithDevice:compiler:"u8), arg_device.Handle, arg_compiler.Handle));
         private static class Cache_SupportsMetal4FX { internal static nint Value; }
         public static bool SupportsMetal4FX(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMetal4FX.Value, Native.Library, "supportsMetal4FX:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMetal4FX.Value, Native.Library, "supportsMetal4FX:"u8), arg_device.Handle);
         private static class Cache_SupportsDevice { internal static nint Value; }
         public static bool SupportsDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDevice.Value, Native.Library, "supportsDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDevice.Value, Native.Library, "supportsDevice:"u8), arg_device.Handle);
         private static class Cache_ColorTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ColorTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
         private static class Cache_SetColorTextureFormat { internal static nint Value; }
         public void SetColorTextureFormat(Metal.MTLPixelFormat arg_colorTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorTextureFormat.Value, Native.Library, "setColorTextureFormat:"u8), arg_colorTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorTextureFormat.Value, Native.Library, "setColorTextureFormat:"u8), (ulong)arg_colorTextureFormat);
         private static class Cache_OutputTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat OutputTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
         private static class Cache_SetOutputTextureFormat { internal static nint Value; }
         public void SetOutputTextureFormat(Metal.MTLPixelFormat arg_outputTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTextureFormat.Value, Native.Library, "setOutputTextureFormat:"u8), arg_outputTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTextureFormat.Value, Native.Library, "setOutputTextureFormat:"u8), (ulong)arg_outputTextureFormat);
         private static class Cache_InputWidth { internal static nint Value; }
         public nuint InputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
         private static class Cache_SetInputWidth { internal static nint Value; }
         public void SetInputWidth(nuint arg_inputWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputWidth.Value, Native.Library, "setInputWidth:"u8), arg_inputWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputWidth.Value, Native.Library, "setInputWidth:"u8), arg_inputWidth);
         private static class Cache_InputHeight { internal static nint Value; }
         public nuint InputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
         private static class Cache_SetInputHeight { internal static nint Value; }
         public void SetInputHeight(nuint arg_inputHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputHeight.Value, Native.Library, "setInputHeight:"u8), arg_inputHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputHeight.Value, Native.Library, "setInputHeight:"u8), arg_inputHeight);
         private static class Cache_OutputWidth { internal static nint Value; }
         public nuint OutputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
         private static class Cache_SetOutputWidth { internal static nint Value; }
         public void SetOutputWidth(nuint arg_outputWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputWidth.Value, Native.Library, "setOutputWidth:"u8), arg_outputWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputWidth.Value, Native.Library, "setOutputWidth:"u8), arg_outputWidth);
         private static class Cache_OutputHeight { internal static nint Value; }
         public nuint OutputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
         private static class Cache_SetOutputHeight { internal static nint Value; }
         public void SetOutputHeight(nuint arg_outputHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputHeight.Value, Native.Library, "setOutputHeight:"u8), arg_outputHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputHeight.Value, Native.Library, "setOutputHeight:"u8), arg_outputHeight);
         private static class Cache_ColorProcessingMode { internal static nint Value; }
         public MetalFX.MTLFXSpatialScalerColorProcessingMode ColorProcessingMode() =>
-            ((delegate* unmanaged<nint, nint, MetalFX.MTLFXSpatialScalerColorProcessingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorProcessingMode.Value, Native.Library, "colorProcessingMode"u8));
+            (MetalFX.MTLFXSpatialScalerColorProcessingMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ColorProcessingMode.Value, Native.Library, "colorProcessingMode"u8));
         private static class Cache_SetColorProcessingMode { internal static nint Value; }
         public void SetColorProcessingMode(MetalFX.MTLFXSpatialScalerColorProcessingMode arg_colorProcessingMode) =>
-            ((delegate* unmanaged<nint, nint, MetalFX.MTLFXSpatialScalerColorProcessingMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorProcessingMode.Value, Native.Library, "setColorProcessingMode:"u8), arg_colorProcessingMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorProcessingMode.Value, Native.Library, "setColorProcessingMode:"u8), (long)arg_colorProcessingMode);
     }
     public readonly partial struct MTLFXSpatialScalerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -782,7 +782,7 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXSpatialScalerBaseProtocol AsMTLFXSpatialScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTLCommandBufferProtocol arg_commandBuffer) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer.Handle);
     }
     public readonly partial struct MTL4FXSpatialScalerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -793,7 +793,7 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXSpatialScalerBaseProtocol AsMTLFXSpatialScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTL4CommandBufferProtocol arg_commandBuffer) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTL4CommandBufferProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer.Handle);
     }
     public readonly partial struct MTLFXSpatialScalerBaseProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -804,61 +804,61 @@ public static unsafe partial class MetalFX
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ColorTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ColorTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureUsage.Value, Native.Library, "colorTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureUsage.Value, Native.Library, "colorTextureUsage"u8));
         private static class Cache_OutputTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage OutputTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureUsage.Value, Native.Library, "outputTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureUsage.Value, Native.Library, "outputTextureUsage"u8));
         private static class Cache_InputContentWidth { internal static nint Value; }
         public nuint InputContentWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentWidth.Value, Native.Library, "inputContentWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputContentWidth.Value, Native.Library, "inputContentWidth"u8));
         private static class Cache_SetInputContentWidth { internal static nint Value; }
         public void SetInputContentWidth(nuint arg_inputContentWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentWidth.Value, Native.Library, "setInputContentWidth:"u8), arg_inputContentWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentWidth.Value, Native.Library, "setInputContentWidth:"u8), arg_inputContentWidth);
         private static class Cache_InputContentHeight { internal static nint Value; }
         public nuint InputContentHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputContentHeight.Value, Native.Library, "inputContentHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputContentHeight.Value, Native.Library, "inputContentHeight"u8));
         private static class Cache_SetInputContentHeight { internal static nint Value; }
         public void SetInputContentHeight(nuint arg_inputContentHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentHeight.Value, Native.Library, "setInputContentHeight:"u8), arg_inputContentHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputContentHeight.Value, Native.Library, "setInputContentHeight:"u8), arg_inputContentHeight);
         private static class Cache_ColorTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol ColorTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTexture.Value, Native.Library, "colorTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ColorTexture.Value, Native.Library, "colorTexture"u8)));
         private static class Cache_SetColorTexture { internal static nint Value; }
         public void SetColorTexture(Metal.MTLTextureProtocol arg_colorTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorTexture.Value, Native.Library, "setColorTexture:"u8), arg_colorTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorTexture.Value, Native.Library, "setColorTexture:"u8), arg_colorTexture.Handle);
         private static class Cache_OutputTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol OutputTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTexture.Value, Native.Library, "outputTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputTexture.Value, Native.Library, "outputTexture"u8)));
         private static class Cache_SetOutputTexture { internal static nint Value; }
         public void SetOutputTexture(Metal.MTLTextureProtocol arg_outputTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTexture.Value, Native.Library, "setOutputTexture:"u8), arg_outputTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTexture.Value, Native.Library, "setOutputTexture:"u8), arg_outputTexture.Handle);
         private static class Cache_ColorTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ColorTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
         private static class Cache_OutputTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat OutputTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
         private static class Cache_InputWidth { internal static nint Value; }
         public nuint InputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
         private static class Cache_InputHeight { internal static nint Value; }
         public nuint InputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
         private static class Cache_OutputWidth { internal static nint Value; }
         public nuint OutputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
         private static class Cache_OutputHeight { internal static nint Value; }
         public nuint OutputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
         private static class Cache_ColorProcessingMode { internal static nint Value; }
         public MetalFX.MTLFXSpatialScalerColorProcessingMode ColorProcessingMode() =>
-            ((delegate* unmanaged<nint, nint, MetalFX.MTLFXSpatialScalerColorProcessingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorProcessingMode.Value, Native.Library, "colorProcessingMode"u8));
+            (MetalFX.MTLFXSpatialScalerColorProcessingMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ColorProcessingMode.Value, Native.Library, "colorProcessingMode"u8));
         private static class Cache_Fence { internal static nint Value; }
         public Metal.MTLFenceProtocol Fence() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fence.Value, Native.Library, "fence"u8));
+            new Metal.MTLFenceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Fence.Value, Native.Library, "fence"u8)));
         private static class Cache_SetFence { internal static nint Value; }
         public void SetFence(Metal.MTLFenceProtocol arg_fence) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFence.Value, Native.Library, "setFence:"u8), arg_fence);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFence.Value, Native.Library, "setFence:"u8), arg_fence.Handle);
     }
     public readonly partial struct MTLFXFrameInterpolatorDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -870,76 +870,76 @@ public static unsafe partial class MetalFX
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_NewFrameInterpolatorWithDevice { internal static nint Value; }
         public MetalFX.MTLFXFrameInterpolatorProtocol NewFrameInterpolatorWithDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalFX.MTLFXFrameInterpolatorProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewFrameInterpolatorWithDevice.Value, Native.Library, "newFrameInterpolatorWithDevice:"u8), arg_device);
+            new MetalFX.MTLFXFrameInterpolatorProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewFrameInterpolatorWithDevice.Value, Native.Library, "newFrameInterpolatorWithDevice:"u8), arg_device.Handle));
         private static class Cache_NewFrameInterpolatorWithDeviceCompiler { internal static nint Value; }
         public MetalFX.MTL4FXFrameInterpolatorProtocol NewFrameInterpolatorWithDeviceCompiler(Metal.MTLDeviceProtocol arg_device, Metal.MTL4CompilerProtocol arg_compiler) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, Metal.MTL4CompilerProtocol, MetalFX.MTL4FXFrameInterpolatorProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewFrameInterpolatorWithDeviceCompiler.Value, Native.Library, "newFrameInterpolatorWithDevice:compiler:"u8), arg_device, arg_compiler);
+            new MetalFX.MTL4FXFrameInterpolatorProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewFrameInterpolatorWithDeviceCompiler.Value, Native.Library, "newFrameInterpolatorWithDevice:compiler:"u8), arg_device.Handle, arg_compiler.Handle));
         private static class Cache_SupportsMetal4FX { internal static nint Value; }
         public static bool SupportsMetal4FX(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMetal4FX.Value, Native.Library, "supportsMetal4FX:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsMetal4FX.Value, Native.Library, "supportsMetal4FX:"u8), arg_device.Handle);
         private static class Cache_SupportsDevice { internal static nint Value; }
         public static bool SupportsDevice(Metal.MTLDeviceProtocol arg_device) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDevice.Value, Native.Library, "supportsDevice:"u8), arg_device);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDevice.Value, Native.Library, "supportsDevice:"u8), arg_device.Handle);
         private static class Cache_ColorTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ColorTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
         private static class Cache_SetColorTextureFormat { internal static nint Value; }
         public void SetColorTextureFormat(Metal.MTLPixelFormat arg_colorTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorTextureFormat.Value, Native.Library, "setColorTextureFormat:"u8), arg_colorTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorTextureFormat.Value, Native.Library, "setColorTextureFormat:"u8), (ulong)arg_colorTextureFormat);
         private static class Cache_OutputTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat OutputTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
         private static class Cache_SetOutputTextureFormat { internal static nint Value; }
         public void SetOutputTextureFormat(Metal.MTLPixelFormat arg_outputTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTextureFormat.Value, Native.Library, "setOutputTextureFormat:"u8), arg_outputTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTextureFormat.Value, Native.Library, "setOutputTextureFormat:"u8), (ulong)arg_outputTextureFormat);
         private static class Cache_DepthTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DepthTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
         private static class Cache_SetDepthTextureFormat { internal static nint Value; }
         public void SetDepthTextureFormat(Metal.MTLPixelFormat arg_depthTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTextureFormat.Value, Native.Library, "setDepthTextureFormat:"u8), arg_depthTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTextureFormat.Value, Native.Library, "setDepthTextureFormat:"u8), (ulong)arg_depthTextureFormat);
         private static class Cache_MotionTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat MotionTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
         private static class Cache_SetMotionTextureFormat { internal static nint Value; }
         public void SetMotionTextureFormat(Metal.MTLPixelFormat arg_motionTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTextureFormat.Value, Native.Library, "setMotionTextureFormat:"u8), arg_motionTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTextureFormat.Value, Native.Library, "setMotionTextureFormat:"u8), (ulong)arg_motionTextureFormat);
         private static class Cache_UiTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat UiTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UiTextureFormat.Value, Native.Library, "uiTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_UiTextureFormat.Value, Native.Library, "uiTextureFormat"u8));
         private static class Cache_SetUITextureFormat { internal static nint Value; }
         public void SetUITextureFormat(Metal.MTLPixelFormat arg_uiTextureFormat) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUITextureFormat.Value, Native.Library, "setUITextureFormat:"u8), arg_uiTextureFormat);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetUITextureFormat.Value, Native.Library, "setUITextureFormat:"u8), (ulong)arg_uiTextureFormat);
         private static class Cache_Scaler { internal static nint Value; }
         public MetalFX.MTLFXFrameInterpolatableScalerProtocol Scaler() =>
-            ((delegate* unmanaged<nint, nint, MetalFX.MTLFXFrameInterpolatableScalerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scaler.Value, Native.Library, "scaler"u8));
+            new MetalFX.MTLFXFrameInterpolatableScalerProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Scaler.Value, Native.Library, "scaler"u8)));
         private static class Cache_SetScaler { internal static nint Value; }
         public void SetScaler(MetalFX.MTLFXFrameInterpolatableScalerProtocol arg_scaler) =>
-            ((delegate* unmanaged<nint, nint, MetalFX.MTLFXFrameInterpolatableScalerProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScaler.Value, Native.Library, "setScaler:"u8), arg_scaler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScaler.Value, Native.Library, "setScaler:"u8), arg_scaler.Handle);
         private static class Cache_InputWidth { internal static nint Value; }
         public nuint InputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
         private static class Cache_SetInputWidth { internal static nint Value; }
         public void SetInputWidth(nuint arg_inputWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputWidth.Value, Native.Library, "setInputWidth:"u8), arg_inputWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputWidth.Value, Native.Library, "setInputWidth:"u8), arg_inputWidth);
         private static class Cache_InputHeight { internal static nint Value; }
         public nuint InputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
         private static class Cache_SetInputHeight { internal static nint Value; }
         public void SetInputHeight(nuint arg_inputHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputHeight.Value, Native.Library, "setInputHeight:"u8), arg_inputHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputHeight.Value, Native.Library, "setInputHeight:"u8), arg_inputHeight);
         private static class Cache_OutputWidth { internal static nint Value; }
         public nuint OutputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
         private static class Cache_SetOutputWidth { internal static nint Value; }
         public void SetOutputWidth(nuint arg_outputWidth) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputWidth.Value, Native.Library, "setOutputWidth:"u8), arg_outputWidth);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputWidth.Value, Native.Library, "setOutputWidth:"u8), arg_outputWidth);
         private static class Cache_OutputHeight { internal static nint Value; }
         public nuint OutputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
         private static class Cache_SetOutputHeight { internal static nint Value; }
         public void SetOutputHeight(nuint arg_outputHeight) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputHeight.Value, Native.Library, "setOutputHeight:"u8), arg_outputHeight);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputHeight.Value, Native.Library, "setOutputHeight:"u8), arg_outputHeight);
     }
     public readonly partial struct MTLFXFrameInterpolatorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -950,7 +950,7 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXFrameInterpolatorBaseProtocol AsMTLFXFrameInterpolatorBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTLCommandBufferProtocol arg_commandBuffer) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer.Handle);
     }
     public readonly partial struct MTL4FXFrameInterpolatorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -961,7 +961,7 @@ public static unsafe partial class MetalFX
         public MetalFX.MTLFXFrameInterpolatorBaseProtocol AsMTLFXFrameInterpolatorBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTL4CommandBufferProtocol arg_commandBuffer) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTL4CommandBufferProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBuffer.Value, Native.Library, "encodeToCommandBuffer:"u8), arg_commandBuffer.Handle);
     }
     public readonly partial struct MTLFXFrameInterpolatorBaseProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -972,160 +972,160 @@ public static unsafe partial class MetalFX
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ColorTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ColorTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureUsage.Value, Native.Library, "colorTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureUsage.Value, Native.Library, "colorTextureUsage"u8));
         private static class Cache_OutputTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage OutputTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureUsage.Value, Native.Library, "outputTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureUsage.Value, Native.Library, "outputTextureUsage"u8));
         private static class Cache_DepthTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage DepthTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureUsage.Value, Native.Library, "depthTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureUsage.Value, Native.Library, "depthTextureUsage"u8));
         private static class Cache_MotionTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage MotionTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureUsage.Value, Native.Library, "motionTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureUsage.Value, Native.Library, "motionTextureUsage"u8));
         private static class Cache_UiTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage UiTextureUsage() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UiTextureUsage.Value, Native.Library, "uiTextureUsage"u8));
+            (Metal.MTLTextureUsage)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_UiTextureUsage.Value, Native.Library, "uiTextureUsage"u8));
         private static class Cache_ColorTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat ColorTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ColorTextureFormat.Value, Native.Library, "colorTextureFormat"u8));
         private static class Cache_DepthTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat DepthTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DepthTextureFormat.Value, Native.Library, "depthTextureFormat"u8));
         private static class Cache_MotionTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat MotionTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MotionTextureFormat.Value, Native.Library, "motionTextureFormat"u8));
         private static class Cache_OutputTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat OutputTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_OutputTextureFormat.Value, Native.Library, "outputTextureFormat"u8));
         private static class Cache_InputWidth { internal static nint Value; }
         public nuint InputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputWidth.Value, Native.Library, "inputWidth"u8));
         private static class Cache_InputHeight { internal static nint Value; }
         public nuint InputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputHeight.Value, Native.Library, "inputHeight"u8));
         private static class Cache_OutputWidth { internal static nint Value; }
         public nuint OutputWidth() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputWidth.Value, Native.Library, "outputWidth"u8));
         private static class Cache_OutputHeight { internal static nint Value; }
         public nuint OutputHeight() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OutputHeight.Value, Native.Library, "outputHeight"u8));
         private static class Cache_UiTextureFormat { internal static nint Value; }
         public Metal.MTLPixelFormat UiTextureFormat() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLPixelFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UiTextureFormat.Value, Native.Library, "uiTextureFormat"u8));
+            (Metal.MTLPixelFormat)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_UiTextureFormat.Value, Native.Library, "uiTextureFormat"u8));
         private static class Cache_ColorTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol ColorTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ColorTexture.Value, Native.Library, "colorTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ColorTexture.Value, Native.Library, "colorTexture"u8)));
         private static class Cache_SetColorTexture { internal static nint Value; }
         public void SetColorTexture(Metal.MTLTextureProtocol arg_colorTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetColorTexture.Value, Native.Library, "setColorTexture:"u8), arg_colorTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorTexture.Value, Native.Library, "setColorTexture:"u8), arg_colorTexture.Handle);
         private static class Cache_PrevColorTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol PrevColorTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrevColorTexture.Value, Native.Library, "prevColorTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PrevColorTexture.Value, Native.Library, "prevColorTexture"u8)));
         private static class Cache_SetPrevColorTexture { internal static nint Value; }
         public void SetPrevColorTexture(Metal.MTLTextureProtocol arg_prevColorTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrevColorTexture.Value, Native.Library, "setPrevColorTexture:"u8), arg_prevColorTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPrevColorTexture.Value, Native.Library, "setPrevColorTexture:"u8), arg_prevColorTexture.Handle);
         private static class Cache_DepthTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol DepthTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthTexture.Value, Native.Library, "depthTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DepthTexture.Value, Native.Library, "depthTexture"u8)));
         private static class Cache_SetDepthTexture { internal static nint Value; }
         public void SetDepthTexture(Metal.MTLTextureProtocol arg_depthTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTexture.Value, Native.Library, "setDepthTexture:"u8), arg_depthTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthTexture.Value, Native.Library, "setDepthTexture:"u8), arg_depthTexture.Handle);
         private static class Cache_MotionTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol MotionTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionTexture.Value, Native.Library, "motionTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MotionTexture.Value, Native.Library, "motionTexture"u8)));
         private static class Cache_SetMotionTexture { internal static nint Value; }
         public void SetMotionTexture(Metal.MTLTextureProtocol arg_motionTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTexture.Value, Native.Library, "setMotionTexture:"u8), arg_motionTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionTexture.Value, Native.Library, "setMotionTexture:"u8), arg_motionTexture.Handle);
         private static class Cache_MotionVectorScaleX { internal static nint Value; }
         public float MotionVectorScaleX() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleX.Value, Native.Library, "motionVectorScaleX"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleX.Value, Native.Library, "motionVectorScaleX"u8));
         private static class Cache_SetMotionVectorScaleX { internal static nint Value; }
         public void SetMotionVectorScaleX(float arg_motionVectorScaleX) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleX.Value, Native.Library, "setMotionVectorScaleX:"u8), arg_motionVectorScaleX);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleX.Value, Native.Library, "setMotionVectorScaleX:"u8), arg_motionVectorScaleX);
         private static class Cache_MotionVectorScaleY { internal static nint Value; }
         public float MotionVectorScaleY() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleY.Value, Native.Library, "motionVectorScaleY"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MotionVectorScaleY.Value, Native.Library, "motionVectorScaleY"u8));
         private static class Cache_SetMotionVectorScaleY { internal static nint Value; }
         public void SetMotionVectorScaleY(float arg_motionVectorScaleY) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleY.Value, Native.Library, "setMotionVectorScaleY:"u8), arg_motionVectorScaleY);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMotionVectorScaleY.Value, Native.Library, "setMotionVectorScaleY:"u8), arg_motionVectorScaleY);
         private static class Cache_DeltaTime { internal static nint Value; }
         public float DeltaTime() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeltaTime.Value, Native.Library, "deltaTime"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_DeltaTime.Value, Native.Library, "deltaTime"u8));
         private static class Cache_SetDeltaTime { internal static nint Value; }
         public void SetDeltaTime(float arg_deltaTime) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDeltaTime.Value, Native.Library, "setDeltaTime:"u8), arg_deltaTime);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetDeltaTime.Value, Native.Library, "setDeltaTime:"u8), arg_deltaTime);
         private static class Cache_NearPlane { internal static nint Value; }
         public float NearPlane() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NearPlane.Value, Native.Library, "nearPlane"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_NearPlane.Value, Native.Library, "nearPlane"u8));
         private static class Cache_SetNearPlane { internal static nint Value; }
         public void SetNearPlane(float arg_nearPlane) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNearPlane.Value, Native.Library, "setNearPlane:"u8), arg_nearPlane);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetNearPlane.Value, Native.Library, "setNearPlane:"u8), arg_nearPlane);
         private static class Cache_FarPlane { internal static nint Value; }
         public float FarPlane() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FarPlane.Value, Native.Library, "farPlane"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FarPlane.Value, Native.Library, "farPlane"u8));
         private static class Cache_SetFarPlane { internal static nint Value; }
         public void SetFarPlane(float arg_farPlane) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFarPlane.Value, Native.Library, "setFarPlane:"u8), arg_farPlane);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFarPlane.Value, Native.Library, "setFarPlane:"u8), arg_farPlane);
         private static class Cache_FieldOfView { internal static nint Value; }
         public float FieldOfView() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FieldOfView.Value, Native.Library, "fieldOfView"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_FieldOfView.Value, Native.Library, "fieldOfView"u8));
         private static class Cache_SetFieldOfView { internal static nint Value; }
         public void SetFieldOfView(float arg_fieldOfView) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFieldOfView.Value, Native.Library, "setFieldOfView:"u8), arg_fieldOfView);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetFieldOfView.Value, Native.Library, "setFieldOfView:"u8), arg_fieldOfView);
         private static class Cache_AspectRatio { internal static nint Value; }
         public float AspectRatio() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AspectRatio.Value, Native.Library, "aspectRatio"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_AspectRatio.Value, Native.Library, "aspectRatio"u8));
         private static class Cache_SetAspectRatio { internal static nint Value; }
         public void SetAspectRatio(float arg_aspectRatio) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAspectRatio.Value, Native.Library, "setAspectRatio:"u8), arg_aspectRatio);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetAspectRatio.Value, Native.Library, "setAspectRatio:"u8), arg_aspectRatio);
         private static class Cache_UiTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol UiTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UiTexture.Value, Native.Library, "uiTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UiTexture.Value, Native.Library, "uiTexture"u8)));
         private static class Cache_SetUITexture { internal static nint Value; }
         public void SetUITexture(Metal.MTLTextureProtocol arg_uiTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUITexture.Value, Native.Library, "setUITexture:"u8), arg_uiTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetUITexture.Value, Native.Library, "setUITexture:"u8), arg_uiTexture.Handle);
         private static class Cache_JitterOffsetX { internal static nint Value; }
         public float JitterOffsetX() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetX.Value, Native.Library, "jitterOffsetX"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetX.Value, Native.Library, "jitterOffsetX"u8));
         private static class Cache_SetJitterOffsetX { internal static nint Value; }
         public void SetJitterOffsetX(float arg_jitterOffsetX) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetX.Value, Native.Library, "setJitterOffsetX:"u8), arg_jitterOffsetX);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetX.Value, Native.Library, "setJitterOffsetX:"u8), arg_jitterOffsetX);
         private static class Cache_JitterOffsetY { internal static nint Value; }
         public float JitterOffsetY() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetY.Value, Native.Library, "jitterOffsetY"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_JitterOffsetY.Value, Native.Library, "jitterOffsetY"u8));
         private static class Cache_SetJitterOffsetY { internal static nint Value; }
         public void SetJitterOffsetY(float arg_jitterOffsetY) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetY.Value, Native.Library, "setJitterOffsetY:"u8), arg_jitterOffsetY);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetJitterOffsetY.Value, Native.Library, "setJitterOffsetY:"u8), arg_jitterOffsetY);
         private static class Cache_IsUITextureComposited { internal static nint Value; }
         public bool IsUITextureComposited() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUITextureComposited.Value, Native.Library, "isUITextureComposited"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUITextureComposited.Value, Native.Library, "isUITextureComposited"u8));
         private static class Cache_SetIsUITextureComposited { internal static nint Value; }
         public void SetIsUITextureComposited(bool arg_uiTextureComposited) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIsUITextureComposited.Value, Native.Library, "setIsUITextureComposited:"u8), arg_uiTextureComposited);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetIsUITextureComposited.Value, Native.Library, "setIsUITextureComposited:"u8), arg_uiTextureComposited);
         private static class Cache_ShouldResetHistory { internal static nint Value; }
         public bool ShouldResetHistory() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldResetHistory.Value, Native.Library, "shouldResetHistory"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldResetHistory.Value, Native.Library, "shouldResetHistory"u8));
         private static class Cache_SetShouldResetHistory { internal static nint Value; }
         public void SetShouldResetHistory(bool arg_shouldResetHistory) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldResetHistory.Value, Native.Library, "setShouldResetHistory:"u8), arg_shouldResetHistory);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldResetHistory.Value, Native.Library, "setShouldResetHistory:"u8), arg_shouldResetHistory);
         private static class Cache_OutputTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol OutputTexture() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputTexture.Value, Native.Library, "outputTexture"u8));
+            new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputTexture.Value, Native.Library, "outputTexture"u8)));
         private static class Cache_SetOutputTexture { internal static nint Value; }
         public void SetOutputTexture(Metal.MTLTextureProtocol arg_outputTexture) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTexture.Value, Native.Library, "setOutputTexture:"u8), arg_outputTexture);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputTexture.Value, Native.Library, "setOutputTexture:"u8), arg_outputTexture.Handle);
         private static class Cache_Fence { internal static nint Value; }
         public Metal.MTLFenceProtocol Fence() =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Fence.Value, Native.Library, "fence"u8));
+            new Metal.MTLFenceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Fence.Value, Native.Library, "fence"u8)));
         private static class Cache_SetFence { internal static nint Value; }
         public void SetFence(Metal.MTLFenceProtocol arg_fence) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFence.Value, Native.Library, "setFence:"u8), arg_fence);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFence.Value, Native.Library, "setFence:"u8), arg_fence.Handle);
         private static class Cache_IsDepthReversed { internal static nint Value; }
         public bool IsDepthReversed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDepthReversed.Value, Native.Library, "isDepthReversed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDepthReversed.Value, Native.Library, "isDepthReversed"u8));
         private static class Cache_SetDepthReversed { internal static nint Value; }
         public void SetDepthReversed(bool arg_depthReversed) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthReversed.Value, Native.Library, "setDepthReversed:"u8), arg_depthReversed);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDepthReversed.Value, Native.Library, "setDepthReversed:"u8), arg_depthReversed);
     }
     public enum MTLFXSpatialScalerColorProcessingMode : long
     {

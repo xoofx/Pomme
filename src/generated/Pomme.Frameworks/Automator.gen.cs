@@ -15,85 +15,85 @@ public static unsafe partial class Automator
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDefinitionFromArchive { internal static nint Value; }
         public AMAction InitWithDefinitionFromArchive(Foundation.NSDictionary arg_dict, bool arg_archived) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, bool, AMAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDefinitionFromArchive.Value, Native.Library, "initWithDefinition:fromArchive:"u8), arg_dict, arg_archived);
+            new AMAction(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDefinitionFromArchive.Value, Native.Library, "initWithDefinition:fromArchive:"u8), arg_dict.Handle, arg_archived));
         private static class Cache_InitWithContentsOfURLError { internal static nint Value; }
         public AMAction InitWithContentsOfURLError(Foundation.NSURL arg_fileURL, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, AMAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_fileURL, arg_outError);
+            new AMAction(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_fileURL.Handle, arg_outError));
         private static class Cache_RunWithInputFromActionError { internal static nint Value; }
         public ObjCRuntime.ObjCObject RunWithInputFromActionError(ObjCRuntime.ObjCObject arg_input, Automator.AMAction arg_anAction, Foundation.NSDictionary* arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Automator.AMAction, Foundation.NSDictionary*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunWithInputFromActionError.Value, Native.Library, "runWithInput:fromAction:error:"u8), arg_input, arg_anAction, arg_errorInfo);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RunWithInputFromActionError.Value, Native.Library, "runWithInput:fromAction:error:"u8), arg_input.Handle, arg_anAction.Handle, arg_errorInfo));
         private static class Cache_RunWithInputError { internal static nint Value; }
         public ObjCRuntime.ObjCObject RunWithInputError(ObjCRuntime.ObjCObject arg_input, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSError*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunWithInputError.Value, Native.Library, "runWithInput:error:"u8), arg_input, arg_error);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RunWithInputError.Value, Native.Library, "runWithInput:error:"u8), arg_input.Handle, arg_error));
         private static class Cache_RunAsynchronouslyWithInput { internal static nint Value; }
         public void RunAsynchronouslyWithInput(ObjCRuntime.ObjCObject arg_input) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunAsynchronouslyWithInput.Value, Native.Library, "runAsynchronouslyWithInput:"u8), arg_input);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunAsynchronouslyWithInput.Value, Native.Library, "runAsynchronouslyWithInput:"u8), arg_input.Handle);
         private static class Cache_WillFinishRunning { internal static nint Value; }
         public void WillFinishRunning() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WillFinishRunning.Value, Native.Library, "willFinishRunning"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WillFinishRunning.Value, Native.Library, "willFinishRunning"u8));
         private static class Cache_DidFinishRunningWithError { internal static nint Value; }
         public void DidFinishRunningWithError(Foundation.NSDictionary arg_errorInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidFinishRunningWithError.Value, Native.Library, "didFinishRunningWithError:"u8), arg_errorInfo);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidFinishRunningWithError.Value, Native.Library, "didFinishRunningWithError:"u8), arg_errorInfo.Handle);
         private static class Cache_FinishRunningWithError { internal static nint Value; }
         public void FinishRunningWithError(Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishRunningWithError.Value, Native.Library, "finishRunningWithError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishRunningWithError.Value, Native.Library, "finishRunningWithError:"u8), arg_error.Handle);
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
         private static class Cache_WriteToDictionary { internal static nint Value; }
         public void WriteToDictionary(Foundation.NSMutableDictionary arg_dictionary) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteToDictionary.Value, Native.Library, "writeToDictionary:"u8), arg_dictionary);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WriteToDictionary.Value, Native.Library, "writeToDictionary:"u8), arg_dictionary.Handle);
         private static class Cache_Opened { internal static nint Value; }
         public void Opened() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Opened.Value, Native.Library, "opened"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Opened.Value, Native.Library, "opened"u8));
         private static class Cache_Activated { internal static nint Value; }
         public void Activated() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Activated.Value, Native.Library, "activated"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Activated.Value, Native.Library, "activated"u8));
         private static class Cache_Closed { internal static nint Value; }
         public void Closed() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Closed.Value, Native.Library, "closed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Closed.Value, Native.Library, "closed"u8));
         private static class Cache_UpdateParameters { internal static nint Value; }
         public void UpdateParameters() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateParameters.Value, Native.Library, "updateParameters"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateParameters.Value, Native.Library, "updateParameters"u8));
         private static class Cache_ParametersUpdated { internal static nint Value; }
         public void ParametersUpdated() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParametersUpdated.Value, Native.Library, "parametersUpdated"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ParametersUpdated.Value, Native.Library, "parametersUpdated"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_IgnoresInput { internal static nint Value; }
         public bool IgnoresInput() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IgnoresInput.Value, Native.Library, "ignoresInput"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IgnoresInput.Value, Native.Library, "ignoresInput"u8));
         private static class Cache_SelectedInputType { internal static nint Value; }
         public Foundation.NSString SelectedInputType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedInputType.Value, Native.Library, "selectedInputType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectedInputType.Value, Native.Library, "selectedInputType"u8)));
         private static class Cache_SetSelectedInputType { internal static nint Value; }
         public void SetSelectedInputType(Foundation.NSString arg_selectedInputType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedInputType.Value, Native.Library, "setSelectedInputType:"u8), arg_selectedInputType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedInputType.Value, Native.Library, "setSelectedInputType:"u8), arg_selectedInputType.Handle);
         private static class Cache_SelectedOutputType { internal static nint Value; }
         public Foundation.NSString SelectedOutputType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedOutputType.Value, Native.Library, "selectedOutputType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectedOutputType.Value, Native.Library, "selectedOutputType"u8)));
         private static class Cache_SetSelectedOutputType { internal static nint Value; }
         public void SetSelectedOutputType(Foundation.NSString arg_selectedOutputType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedOutputType.Value, Native.Library, "setSelectedOutputType:"u8), arg_selectedOutputType);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedOutputType.Value, Native.Library, "setSelectedOutputType:"u8), arg_selectedOutputType.Handle);
         private static class Cache_ProgressValue { internal static nint Value; }
         public double ProgressValue() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProgressValue.Value, Native.Library, "progressValue"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ProgressValue.Value, Native.Library, "progressValue"u8));
         private static class Cache_SetProgressValue { internal static nint Value; }
         public void SetProgressValue(double arg_progressValue) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProgressValue.Value, Native.Library, "setProgressValue:"u8), arg_progressValue);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetProgressValue.Value, Native.Library, "setProgressValue:"u8), arg_progressValue);
         private static class Cache_Output { internal static nint Value; }
         public ObjCRuntime.ObjCObject Output() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Output.Value, Native.Library, "output"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Output.Value, Native.Library, "output"u8)));
         private static class Cache_SetOutput { internal static nint Value; }
         public void SetOutput(ObjCRuntime.ObjCObject arg_output) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutput.Value, Native.Library, "setOutput:"u8), arg_output);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutput.Value, Native.Library, "setOutput:"u8), arg_output.Handle);
         private static class Cache_IsStopped { internal static nint Value; }
         public bool IsStopped() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStopped.Value, Native.Library, "isStopped"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsStopped.Value, Native.Library, "isStopped"u8));
     }
     public readonly partial struct AMBundleAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -106,22 +106,22 @@ public static unsafe partial class Automator
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AwakeFromBundle { internal static nint Value; }
         public void AwakeFromBundle() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AwakeFromBundle.Value, Native.Library, "awakeFromBundle"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AwakeFromBundle.Value, Native.Library, "awakeFromBundle"u8));
         private static class Cache_HasView { internal static nint Value; }
         public bool HasView() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasView.Value, Native.Library, "hasView"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasView.Value, Native.Library, "hasView"u8));
         private static class Cache_View { internal static nint Value; }
         public AppKit.NSView View() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_View.Value, Native.Library, "view"u8));
+            new AppKit.NSView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_View.Value, Native.Library, "view"u8)));
         private static class Cache_Bundle { internal static nint Value; }
         public Foundation.NSBundle Bundle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSBundle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bundle.Value, Native.Library, "bundle"u8));
+            new Foundation.NSBundle(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Bundle.Value, Native.Library, "bundle"u8)));
         private static class Cache_Parameters { internal static nint Value; }
         public Foundation.NSMutableDictionary Parameters() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Parameters.Value, Native.Library, "parameters"u8));
+            new Foundation.NSMutableDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Parameters.Value, Native.Library, "parameters"u8)));
         private static class Cache_SetParameters { internal static nint Value; }
         public void SetParameters(Foundation.NSMutableDictionary arg_parameters) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSMutableDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParameters.Value, Native.Library, "setParameters:"u8), arg_parameters);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParameters.Value, Native.Library, "setParameters:"u8), arg_parameters.Handle);
     }
     public readonly partial struct AMAppleScriptAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -132,10 +132,10 @@ public static unsafe partial class Automator
         public Automator.AMBundleAction AsAMBundleAction => new(Handle);
         private static class Cache_Script { internal static nint Value; }
         public OSAKit.OSAScript Script() =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSAScript>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Script.Value, Native.Library, "script"u8));
+            new OSAKit.OSAScript(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Script.Value, Native.Library, "script"u8)));
         private static class Cache_SetScript { internal static nint Value; }
         public void SetScript(OSAKit.OSAScript arg_script) =>
-            ((delegate* unmanaged<nint, nint, OSAKit.OSAScript, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScript.Value, Native.Library, "setScript:"u8), arg_script);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScript.Value, Native.Library, "setScript:"u8), arg_script.Handle);
     }
     public readonly partial struct AMShellScriptAction(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -146,13 +146,13 @@ public static unsafe partial class Automator
         public Automator.AMBundleAction AsAMBundleAction => new(Handle);
         private static class Cache_RemapLineEndings { internal static nint Value; }
         public bool RemapLineEndings() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemapLineEndings.Value, Native.Library, "remapLineEndings"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RemapLineEndings.Value, Native.Library, "remapLineEndings"u8));
         private static class Cache_InputFieldSeparator { internal static nint Value; }
         public Foundation.NSString InputFieldSeparator() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputFieldSeparator.Value, Native.Library, "inputFieldSeparator"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputFieldSeparator.Value, Native.Library, "inputFieldSeparator"u8)));
         private static class Cache_OutputFieldSeparator { internal static nint Value; }
         public Foundation.NSString OutputFieldSeparator() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputFieldSeparator.Value, Native.Library, "outputFieldSeparator"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputFieldSeparator.Value, Native.Library, "outputFieldSeparator"u8)));
     }
     public readonly partial struct AMWorkflow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -164,49 +164,49 @@ public static unsafe partial class Automator
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RunWorkflowAtURLWithInputError { internal static nint Value; }
         public static ObjCRuntime.ObjCObject RunWorkflowAtURLWithInputError(Foundation.NSURL arg_fileURL, ObjCRuntime.ObjCObject arg_input, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, ObjCRuntime.ObjCObject, Foundation.NSError*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunWorkflowAtURLWithInputError.Value, Native.Library, "runWorkflowAtURL:withInput:error:"u8), arg_fileURL, arg_input, arg_error);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunWorkflowAtURLWithInputError.Value, Native.Library, "runWorkflowAtURL:withInput:error:"u8), arg_fileURL.Handle, arg_input.Handle, arg_error));
         private static class Cache_Init { internal static nint Value; }
         public AMWorkflow Init() =>
-            ((delegate* unmanaged<nint, nint, AMWorkflow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new AMWorkflow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithContentsOfURLError { internal static nint Value; }
         public AMWorkflow InitWithContentsOfURLError(Foundation.NSURL arg_fileURL, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, AMWorkflow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_fileURL, arg_outError);
+            new AMWorkflow(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), arg_fileURL.Handle, arg_outError));
         private static class Cache_WriteToURLError { internal static nint Value; }
         public bool WriteToURLError(Foundation.NSURL arg_fileURL, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLError.Value, Native.Library, "writeToURL:error:"u8), arg_fileURL, arg_outError);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLError.Value, Native.Library, "writeToURL:error:"u8), arg_fileURL.Handle, arg_outError);
         private static class Cache_SetValueForVariableWithName { internal static nint Value; }
         public bool SetValueForVariableWithName(ObjCRuntime.ObjCObject arg_value, Foundation.NSString arg_variableName) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForVariableWithName.Value, Native.Library, "setValue:forVariableWithName:"u8), arg_value, arg_variableName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SetValueForVariableWithName.Value, Native.Library, "setValue:forVariableWithName:"u8), arg_value.Handle, arg_variableName.Handle);
         private static class Cache_ValueForVariableWithName { internal static nint Value; }
         public ObjCRuntime.ObjCObject ValueForVariableWithName(Foundation.NSString arg_variableName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForVariableWithName.Value, Native.Library, "valueForVariableWithName:"u8), arg_variableName);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueForVariableWithName.Value, Native.Library, "valueForVariableWithName:"u8), arg_variableName.Handle));
         private static class Cache_AddAction { internal static nint Value; }
         public void AddAction(Automator.AMAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddAction.Value, Native.Library, "addAction:"u8), arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAction.Value, Native.Library, "addAction:"u8), arg_action.Handle);
         private static class Cache_RemoveAction { internal static nint Value; }
         public void RemoveAction(Automator.AMAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAction.Value, Native.Library, "removeAction:"u8), arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAction.Value, Native.Library, "removeAction:"u8), arg_action.Handle);
         private static class Cache_InsertActionAtIndex { internal static nint Value; }
         public void InsertActionAtIndex(Automator.AMAction arg_action, nuint arg_index) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMAction, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertActionAtIndex.Value, Native.Library, "insertAction:atIndex:"u8), arg_action, arg_index);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertActionAtIndex.Value, Native.Library, "insertAction:atIndex:"u8), arg_action.Handle, arg_index);
         private static class Cache_MoveActionAtIndexToIndex { internal static nint Value; }
         public void MoveActionAtIndexToIndex(nuint arg_startIndex, nuint arg_endIndex) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MoveActionAtIndexToIndex.Value, Native.Library, "moveActionAtIndex:toIndex:"u8), arg_startIndex, arg_endIndex);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_MoveActionAtIndexToIndex.Value, Native.Library, "moveActionAtIndex:toIndex:"u8), arg_startIndex, arg_endIndex);
         private static class Cache_FileURL { internal static nint Value; }
         public Foundation.NSURL FileURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileURL.Value, Native.Library, "fileURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FileURL.Value, Native.Library, "fileURL"u8)));
         private static class Cache_Actions { internal static nint Value; }
         public Foundation.NSArray Actions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Actions.Value, Native.Library, "actions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Actions.Value, Native.Library, "actions"u8)));
         private static class Cache_Input { internal static nint Value; }
         public ObjCRuntime.ObjCObject Input() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Input.Value, Native.Library, "input"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Input.Value, Native.Library, "input"u8)));
         private static class Cache_SetInput { internal static nint Value; }
         public void SetInput(ObjCRuntime.ObjCObject arg_input) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInput.Value, Native.Library, "setInput:"u8), arg_input);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInput.Value, Native.Library, "setInput:"u8), arg_input.Handle);
         private static class Cache_Output { internal static nint Value; }
         public ObjCRuntime.ObjCObject Output() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Output.Value, Native.Library, "output"u8));
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Output.Value, Native.Library, "output"u8)));
     }
     public readonly partial struct AMWorkflowController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -217,46 +217,46 @@ public static unsafe partial class Automator
         public AppKit.NSController AsNSController => new(Handle);
         private static class Cache_Run { internal static nint Value; }
         public void Run(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Run.Value, Native.Library, "run:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Run.Value, Native.Library, "run:"u8), arg_sender.Handle);
         private static class Cache_Stop { internal static nint Value; }
         public void Stop(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop:"u8), arg_sender.Handle);
         private static class Cache_Pause { internal static nint Value; }
         public void Pause(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause:"u8), arg_sender.Handle);
         private static class Cache_Step { internal static nint Value; }
         public void Step(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Step.Value, Native.Library, "step:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Step.Value, Native.Library, "step:"u8), arg_sender.Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset:"u8), arg_sender.Handle);
         private static class Cache_Workflow { internal static nint Value; }
         public Automator.AMWorkflow Workflow() =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Workflow.Value, Native.Library, "workflow"u8));
+            new Automator.AMWorkflow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Workflow.Value, Native.Library, "workflow"u8)));
         private static class Cache_SetWorkflow { internal static nint Value; }
         public void SetWorkflow(Automator.AMWorkflow arg_workflow) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWorkflow.Value, Native.Library, "setWorkflow:"u8), arg_workflow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWorkflow.Value, Native.Library, "setWorkflow:"u8), arg_workflow.Handle);
         private static class Cache_WorkflowView { internal static nint Value; }
         public Automator.AMWorkflowView WorkflowView() =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowView.Value, Native.Library, "workflowView"u8));
+            new Automator.AMWorkflowView(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkflowView.Value, Native.Library, "workflowView"u8)));
         private static class Cache_SetWorkflowView { internal static nint Value; }
         public void SetWorkflowView(Automator.AMWorkflowView arg_workflowView) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWorkflowView.Value, Native.Library, "setWorkflowView:"u8), arg_workflowView);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWorkflowView.Value, Native.Library, "setWorkflowView:"u8), arg_workflowView.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public Automator.AMWorkflowControllerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Automator.AMWorkflowControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Automator.AMWorkflowControllerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_CanRun { internal static nint Value; }
         public bool CanRun() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanRun.Value, Native.Library, "canRun"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanRun.Value, Native.Library, "canRun"u8));
         private static class Cache_IsRunning { internal static nint Value; }
         public bool IsRunning() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRunning.Value, Native.Library, "isRunning"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRunning.Value, Native.Library, "isRunning"u8));
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
     }
     public readonly partial struct AMWorkflowView(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -267,16 +267,16 @@ public static unsafe partial class Automator
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_IsEditable { internal static nint Value; }
         public bool IsEditable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEditable.Value, Native.Library, "isEditable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEditable.Value, Native.Library, "isEditable"u8));
         private static class Cache_SetEditable { internal static nint Value; }
         public void SetEditable(bool arg_editable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEditable.Value, Native.Library, "setEditable:"u8), arg_editable);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEditable.Value, Native.Library, "setEditable:"u8), arg_editable);
         private static class Cache_WorkflowController { internal static nint Value; }
         public Automator.AMWorkflowController WorkflowController() =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowController.Value, Native.Library, "workflowController"u8));
+            new Automator.AMWorkflowController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WorkflowController.Value, Native.Library, "workflowController"u8)));
         private static class Cache_SetWorkflowController { internal static nint Value; }
         public void SetWorkflowController(Automator.AMWorkflowController arg_workflowController) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWorkflowController.Value, Native.Library, "setWorkflowController:"u8), arg_workflowController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetWorkflowController.Value, Native.Library, "setWorkflowController:"u8), arg_workflowController.Handle);
     }
     public readonly partial struct AMWorkflowControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -289,37 +289,37 @@ public static unsafe partial class Automator
         public bool CanInvoke_WorkflowControllerWillRun() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRun.Value, Native.Library, "workflowControllerWillRun:"u8)));
         public void WorkflowControllerWillRun(Automator.AMWorkflowController arg_controller) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRun.Value, Native.Library, "workflowControllerWillRun:"u8), arg_controller);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRun.Value, Native.Library, "workflowControllerWillRun:"u8), arg_controller.Handle);
         private static class Cache_WorkflowControllerWillStop { internal static nint Value; }
         public bool CanInvoke_WorkflowControllerWillStop() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerWillStop.Value, Native.Library, "workflowControllerWillStop:"u8)));
         public void WorkflowControllerWillStop(Automator.AMWorkflowController arg_controller) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillStop.Value, Native.Library, "workflowControllerWillStop:"u8), arg_controller);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillStop.Value, Native.Library, "workflowControllerWillStop:"u8), arg_controller.Handle);
         private static class Cache_WorkflowControllerDidRun { internal static nint Value; }
         public bool CanInvoke_WorkflowControllerDidRun() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRun.Value, Native.Library, "workflowControllerDidRun:"u8)));
         public void WorkflowControllerDidRun(Automator.AMWorkflowController arg_controller) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRun.Value, Native.Library, "workflowControllerDidRun:"u8), arg_controller);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRun.Value, Native.Library, "workflowControllerDidRun:"u8), arg_controller.Handle);
         private static class Cache_WorkflowControllerDidStop { internal static nint Value; }
         public bool CanInvoke_WorkflowControllerDidStop() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerDidStop.Value, Native.Library, "workflowControllerDidStop:"u8)));
         public void WorkflowControllerDidStop(Automator.AMWorkflowController arg_controller) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidStop.Value, Native.Library, "workflowControllerDidStop:"u8), arg_controller);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidStop.Value, Native.Library, "workflowControllerDidStop:"u8), arg_controller.Handle);
         private static class Cache_WorkflowControllerWillRunAction { internal static nint Value; }
         public bool CanInvoke_WorkflowControllerWillRunAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRunAction.Value, Native.Library, "workflowController:willRunAction:"u8)));
         public void WorkflowControllerWillRunAction(Automator.AMWorkflowController arg_controller, Automator.AMAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Automator.AMAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRunAction.Value, Native.Library, "workflowController:willRunAction:"u8), arg_controller, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRunAction.Value, Native.Library, "workflowController:willRunAction:"u8), arg_controller.Handle, arg_action.Handle);
         private static class Cache_WorkflowControllerDidRunAction { internal static nint Value; }
         public bool CanInvoke_WorkflowControllerDidRunAction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRunAction.Value, Native.Library, "workflowController:didRunAction:"u8)));
         public void WorkflowControllerDidRunAction(Automator.AMWorkflowController arg_controller, Automator.AMAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Automator.AMAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRunAction.Value, Native.Library, "workflowController:didRunAction:"u8), arg_controller, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRunAction.Value, Native.Library, "workflowController:didRunAction:"u8), arg_controller.Handle, arg_action.Handle);
         private static class Cache_WorkflowControllerDidError { internal static nint Value; }
         public bool CanInvoke_WorkflowControllerDidError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerDidError.Value, Native.Library, "workflowController:didError:"u8)));
         public void WorkflowControllerDidError(Automator.AMWorkflowController arg_controller, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidError.Value, Native.Library, "workflowController:didError:"u8), arg_controller, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidError.Value, Native.Library, "workflowController:didError:"u8), arg_controller.Handle, arg_error.Handle);
     }
     public readonly partial struct AMWorkspace(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -330,10 +330,10 @@ public static unsafe partial class Automator
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RunWorkflowAtPathWithInputError { internal static nint Value; }
         public ObjCRuntime.ObjCObject RunWorkflowAtPathWithInputError(Foundation.NSString arg_path, ObjCRuntime.ObjCObject arg_input, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject, Foundation.NSError*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunWorkflowAtPathWithInputError.Value, Native.Library, "runWorkflowAtPath:withInput:error:"u8), arg_path, arg_input, arg_error);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RunWorkflowAtPathWithInputError.Value, Native.Library, "runWorkflowAtPath:withInput:error:"u8), arg_path.Handle, arg_input.Handle, arg_error));
         private static class Cache_SharedWorkspace { internal static nint Value; }
         public static Automator.AMWorkspace SharedWorkspace() =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkspace>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedWorkspace.Value, Native.Library, "sharedWorkspace"u8));
+            new Automator.AMWorkspace(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedWorkspace.Value, Native.Library, "sharedWorkspace"u8)));
     }
     public enum AMLogLevel : ulong
     {
@@ -388,24 +388,24 @@ public static unsafe partial class Automator
         public ObjCRuntime.NSObject Receiver => new(Handle);
         private static class Cache_WorkflowControllerWillRun { internal static nint Value; }
         public void WorkflowControllerWillRun(Automator.AMWorkflowController arg_controller) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRun.Value, Native.Library, "workflowControllerWillRun:"u8), arg_controller);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRun.Value, Native.Library, "workflowControllerWillRun:"u8), arg_controller.Handle);
         private static class Cache_WorkflowControllerWillStop { internal static nint Value; }
         public void WorkflowControllerWillStop(Automator.AMWorkflowController arg_controller) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillStop.Value, Native.Library, "workflowControllerWillStop:"u8), arg_controller);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillStop.Value, Native.Library, "workflowControllerWillStop:"u8), arg_controller.Handle);
         private static class Cache_WorkflowControllerDidRun { internal static nint Value; }
         public void WorkflowControllerDidRun(Automator.AMWorkflowController arg_controller) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRun.Value, Native.Library, "workflowControllerDidRun:"u8), arg_controller);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRun.Value, Native.Library, "workflowControllerDidRun:"u8), arg_controller.Handle);
         private static class Cache_WorkflowControllerDidStop { internal static nint Value; }
         public void WorkflowControllerDidStop(Automator.AMWorkflowController arg_controller) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidStop.Value, Native.Library, "workflowControllerDidStop:"u8), arg_controller);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidStop.Value, Native.Library, "workflowControllerDidStop:"u8), arg_controller.Handle);
         private static class Cache_WorkflowControllerWillRunAction { internal static nint Value; }
         public void WorkflowControllerWillRunAction(Automator.AMWorkflowController arg_controller, Automator.AMAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Automator.AMAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRunAction.Value, Native.Library, "workflowController:willRunAction:"u8), arg_controller, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRunAction.Value, Native.Library, "workflowController:willRunAction:"u8), arg_controller.Handle, arg_action.Handle);
         private static class Cache_WorkflowControllerDidRunAction { internal static nint Value; }
         public void WorkflowControllerDidRunAction(Automator.AMWorkflowController arg_controller, Automator.AMAction arg_action) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Automator.AMAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRunAction.Value, Native.Library, "workflowController:didRunAction:"u8), arg_controller, arg_action);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRunAction.Value, Native.Library, "workflowController:didRunAction:"u8), arg_controller.Handle, arg_action.Handle);
         private static class Cache_WorkflowControllerDidError { internal static nint Value; }
         public void WorkflowControllerDidError(Automator.AMWorkflowController arg_controller, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidError.Value, Native.Library, "workflowController:didError:"u8), arg_controller, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidError.Value, Native.Library, "workflowController:didError:"u8), arg_controller.Handle, arg_error.Handle);
     }
 }

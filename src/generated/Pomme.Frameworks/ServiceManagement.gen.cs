@@ -15,34 +15,34 @@ public static unsafe partial class ServiceManagement
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoginItemServiceWithIdentifier { internal static nint Value; }
         public static SMAppService LoginItemServiceWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SMAppService>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoginItemServiceWithIdentifier.Value, Native.Library, "loginItemServiceWithIdentifier:"u8), arg_identifier);
+            new SMAppService(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoginItemServiceWithIdentifier.Value, Native.Library, "loginItemServiceWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_AgentServiceWithPlistName { internal static nint Value; }
         public static SMAppService AgentServiceWithPlistName(Foundation.NSString arg_plistName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SMAppService>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AgentServiceWithPlistName.Value, Native.Library, "agentServiceWithPlistName:"u8), arg_plistName);
+            new SMAppService(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AgentServiceWithPlistName.Value, Native.Library, "agentServiceWithPlistName:"u8), arg_plistName.Handle));
         private static class Cache_DaemonServiceWithPlistName { internal static nint Value; }
         public static SMAppService DaemonServiceWithPlistName(Foundation.NSString arg_plistName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, SMAppService>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DaemonServiceWithPlistName.Value, Native.Library, "daemonServiceWithPlistName:"u8), arg_plistName);
+            new SMAppService(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DaemonServiceWithPlistName.Value, Native.Library, "daemonServiceWithPlistName:"u8), arg_plistName.Handle));
         private static class Cache_RegisterAndReturnError { internal static nint Value; }
         public bool RegisterAndReturnError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterAndReturnError.Value, Native.Library, "registerAndReturnError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RegisterAndReturnError.Value, Native.Library, "registerAndReturnError:"u8), arg_error);
         private static class Cache_UnregisterAndReturnError { internal static nint Value; }
         public bool UnregisterAndReturnError(Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnregisterAndReturnError.Value, Native.Library, "unregisterAndReturnError:"u8), arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_UnregisterAndReturnError.Value, Native.Library, "unregisterAndReturnError:"u8), arg_error);
         private static class Cache_UnregisterWithCompletionHandler { internal static nint Value; }
         public void UnregisterWithCompletionHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnregisterWithCompletionHandler.Value, Native.Library, "unregisterWithCompletionHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnregisterWithCompletionHandler.Value, Native.Library, "unregisterWithCompletionHandler:"u8), arg_handler);
         private static class Cache_StatusForLegacyURL { internal static nint Value; }
         public static ServiceManagement.SMAppServiceStatus StatusForLegacyURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, ServiceManagement.SMAppServiceStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StatusForLegacyURL.Value, Native.Library, "statusForLegacyURL:"u8), arg_url);
+            (ServiceManagement.SMAppServiceStatus)PommeFrameworksDispatch.msg_nint_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StatusForLegacyURL.Value, Native.Library, "statusForLegacyURL:"u8), arg_url.Handle);
         private static class Cache_OpenSystemSettingsLoginItems { internal static nint Value; }
         public static void OpenSystemSettingsLoginItems() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenSystemSettingsLoginItems.Value, Native.Library, "openSystemSettingsLoginItems"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenSystemSettingsLoginItems.Value, Native.Library, "openSystemSettingsLoginItems"u8));
         private static class Cache_MainAppService { internal static nint Value; }
         public static ServiceManagement.SMAppService MainAppService() =>
-            ((delegate* unmanaged<nint, nint, ServiceManagement.SMAppService>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MainAppService.Value, Native.Library, "mainAppService"u8));
+            new ServiceManagement.SMAppService(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MainAppService.Value, Native.Library, "mainAppService"u8)));
         private static class Cache_Status { internal static nint Value; }
         public ServiceManagement.SMAppServiceStatus Status() =>
-            ((delegate* unmanaged<nint, nint, ServiceManagement.SMAppServiceStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (ServiceManagement.SMAppServiceStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
     }
     public enum SMAppServiceStatus : long
     {
@@ -64,22 +64,22 @@ public static unsafe partial class ServiceManagement
     public const uint kSMErrorAlreadyRegistered = unchecked((uint)12);
     private static class Cache_SMLoginItemSetEnabled { internal static nint Value; }
     public static byte SMLoginItemSetEnabled(void* arg_identifier, byte arg_enabled) =>
-        ((delegate* unmanaged<void*, byte, byte>) ObjCRuntime.Export(ref Cache_SMLoginItemSetEnabled.Value, Native.Library, "SMLoginItemSetEnabled"))(arg_identifier, arg_enabled);
+        PommeFrameworksDispatch.call_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SMLoginItemSetEnabled.Value, Native.Library, "SMLoginItemSetEnabled"), arg_identifier, arg_enabled, "SMLoginItemSetEnabled");
     private static class Cache_SMJobCopyDictionary { internal static nint Value; }
     public static void* SMJobCopyDictionary(void* arg_domain, void* arg_jobLabel) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_SMJobCopyDictionary.Value, Native.Library, "SMJobCopyDictionary"))(arg_domain, arg_jobLabel);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SMJobCopyDictionary.Value, Native.Library, "SMJobCopyDictionary"), arg_domain, arg_jobLabel, "SMJobCopyDictionary");
     private static class Cache_SMCopyAllJobDictionaries { internal static nint Value; }
     public static void* SMCopyAllJobDictionaries(void* arg_domain) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_SMCopyAllJobDictionaries.Value, Native.Library, "SMCopyAllJobDictionaries"))(arg_domain);
+        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SMCopyAllJobDictionaries.Value, Native.Library, "SMCopyAllJobDictionaries"), arg_domain, "SMCopyAllJobDictionaries");
     private static class Cache_SMJobSubmit { internal static nint Value; }
     public static byte SMJobSubmit(void* arg_domain, void* arg_job, void* arg_auth, void** arg_outError) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_SMJobSubmit.Value, Native.Library, "SMJobSubmit"))(arg_domain, arg_job, arg_auth, arg_outError);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SMJobSubmit.Value, Native.Library, "SMJobSubmit"), arg_domain, arg_job, arg_auth, arg_outError, "SMJobSubmit");
     private static class Cache_SMJobRemove { internal static nint Value; }
     public static byte SMJobRemove(void* arg_domain, void* arg_jobLabel, void* arg_auth, byte arg_wait, void** arg_outError) =>
-        ((delegate* unmanaged<void*, void*, void*, byte, void**, byte>) ObjCRuntime.Export(ref Cache_SMJobRemove.Value, Native.Library, "SMJobRemove"))(arg_domain, arg_jobLabel, arg_auth, arg_wait, arg_outError);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_byte_ptr_byte(ObjCRuntime.Export(ref Cache_SMJobRemove.Value, Native.Library, "SMJobRemove"), arg_domain, arg_jobLabel, arg_auth, arg_wait, arg_outError, "SMJobRemove");
     private static class Cache_SMJobBless { internal static nint Value; }
     public static byte SMJobBless(void* arg_domain, void* arg_executableLabel, void* arg_auth, void** arg_outError) =>
-        ((delegate* unmanaged<void*, void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_SMJobBless.Value, Native.Library, "SMJobBless"))(arg_domain, arg_executableLabel, arg_auth, arg_outError);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SMJobBless.Value, Native.Library, "SMJobBless"), arg_domain, arg_executableLabel, arg_auth, arg_outError, "SMJobBless");
     private static class Cache_kSMErrorDomainIPC { internal static nint Value; }
     public static void* kSMErrorDomainIPC => *(void**)ObjCRuntime.Export(ref Cache_kSMErrorDomainIPC.Value, Native.Library, "kSMErrorDomainIPC");
     private static class Cache_kSMErrorDomainFramework { internal static nint Value; }

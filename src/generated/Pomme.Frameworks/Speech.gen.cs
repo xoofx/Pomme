@@ -17,22 +17,22 @@ public static unsafe partial class Speech
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithLanguageModel { internal static nint Value; }
         public SFSpeechLanguageModelConfiguration InitWithLanguageModel(Foundation.NSURL arg_languageModel) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SFSpeechLanguageModelConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageModel.Value, Native.Library, "initWithLanguageModel:"u8), arg_languageModel);
+            new SFSpeechLanguageModelConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageModel.Value, Native.Library, "initWithLanguageModel:"u8), arg_languageModel.Handle));
         private static class Cache_InitWithLanguageModelVocabulary { internal static nint Value; }
         public SFSpeechLanguageModelConfiguration InitWithLanguageModelVocabulary(Foundation.NSURL arg_languageModel, Foundation.NSURL arg_vocabulary) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURL, SFSpeechLanguageModelConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageModelVocabulary.Value, Native.Library, "initWithLanguageModel:vocabulary:"u8), arg_languageModel, arg_vocabulary);
+            new SFSpeechLanguageModelConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageModelVocabulary.Value, Native.Library, "initWithLanguageModel:vocabulary:"u8), arg_languageModel.Handle, arg_vocabulary.Handle));
         private static class Cache_InitWithLanguageModelVocabularyWeight { internal static nint Value; }
         public SFSpeechLanguageModelConfiguration InitWithLanguageModelVocabularyWeight(Foundation.NSURL arg_languageModel, Foundation.NSURL arg_vocabulary, Foundation.NSNumber arg_weight) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURL, Foundation.NSNumber, SFSpeechLanguageModelConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageModelVocabularyWeight.Value, Native.Library, "initWithLanguageModel:vocabulary:weight:"u8), arg_languageModel, arg_vocabulary, arg_weight);
+            new SFSpeechLanguageModelConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageModelVocabularyWeight.Value, Native.Library, "initWithLanguageModel:vocabulary:weight:"u8), arg_languageModel.Handle, arg_vocabulary.Handle, arg_weight.Handle));
         private static class Cache_LanguageModel { internal static nint Value; }
         public Foundation.NSURL LanguageModel() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LanguageModel.Value, Native.Library, "languageModel"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LanguageModel.Value, Native.Library, "languageModel"u8)));
         private static class Cache_Vocabulary { internal static nint Value; }
         public Foundation.NSURL Vocabulary() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Vocabulary.Value, Native.Library, "vocabulary"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Vocabulary.Value, Native.Library, "vocabulary"u8)));
         private static class Cache_Weight { internal static nint Value; }
         public Foundation.NSNumber Weight() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Weight.Value, Native.Library, "weight"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Weight.Value, Native.Library, "weight"u8)));
     }
     public readonly partial struct SFSpeechLanguageModel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -43,16 +43,16 @@ public static unsafe partial class Speech
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PrepareCustomLanguageModelForUrlClientIdentifierConfigurationCompletion { internal static nint Value; }
         public static void PrepareCustomLanguageModelForUrlClientIdentifierConfigurationCompletion(Foundation.NSURL arg_asset, Foundation.NSString arg_clientIdentifier, Speech.SFSpeechLanguageModelConfiguration arg_configuration, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, Speech.SFSpeechLanguageModelConfiguration, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrepareCustomLanguageModelForUrlClientIdentifierConfigurationCompletion.Value, Native.Library, "prepareCustomLanguageModelForUrl:clientIdentifier:configuration:completion:"u8), arg_asset, arg_clientIdentifier, arg_configuration, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrepareCustomLanguageModelForUrlClientIdentifierConfigurationCompletion.Value, Native.Library, "prepareCustomLanguageModelForUrl:clientIdentifier:configuration:completion:"u8), arg_asset.Handle, arg_clientIdentifier.Handle, arg_configuration.Handle, arg_completion);
         private static class Cache_PrepareCustomLanguageModelForUrlClientIdentifierConfigurationIgnoresCacheCompletion { internal static nint Value; }
         public static void PrepareCustomLanguageModelForUrlClientIdentifierConfigurationIgnoresCacheCompletion(Foundation.NSURL arg_asset, Foundation.NSString arg_clientIdentifier, Speech.SFSpeechLanguageModelConfiguration arg_configuration, bool arg_ignoresCache, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, Speech.SFSpeechLanguageModelConfiguration, bool, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrepareCustomLanguageModelForUrlClientIdentifierConfigurationIgnoresCacheCompletion.Value, Native.Library, "prepareCustomLanguageModelForUrl:clientIdentifier:configuration:ignoresCache:completion:"u8), arg_asset, arg_clientIdentifier, arg_configuration, arg_ignoresCache, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_bool_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrepareCustomLanguageModelForUrlClientIdentifierConfigurationIgnoresCacheCompletion.Value, Native.Library, "prepareCustomLanguageModelForUrl:clientIdentifier:configuration:ignoresCache:completion:"u8), arg_asset.Handle, arg_clientIdentifier.Handle, arg_configuration.Handle, arg_ignoresCache, arg_completion);
         private static class Cache_PrepareCustomLanguageModelForUrlConfigurationCompletion { internal static nint Value; }
         public static void PrepareCustomLanguageModelForUrlConfigurationCompletion(Foundation.NSURL arg_asset, Speech.SFSpeechLanguageModelConfiguration arg_configuration, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Speech.SFSpeechLanguageModelConfiguration, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrepareCustomLanguageModelForUrlConfigurationCompletion.Value, Native.Library, "prepareCustomLanguageModelForUrl:configuration:completion:"u8), arg_asset, arg_configuration, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrepareCustomLanguageModelForUrlConfigurationCompletion.Value, Native.Library, "prepareCustomLanguageModelForUrl:configuration:completion:"u8), arg_asset.Handle, arg_configuration.Handle, arg_completion);
         private static class Cache_PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletion { internal static nint Value; }
         public static void PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletion(Foundation.NSURL arg_asset, Speech.SFSpeechLanguageModelConfiguration arg_configuration, bool arg_ignoresCache, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Speech.SFSpeechLanguageModelConfiguration, bool, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletion.Value, Native.Library, "prepareCustomLanguageModelForUrl:configuration:ignoresCache:completion:"u8), arg_asset, arg_configuration, arg_ignoresCache, arg_completion);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletion.Value, Native.Library, "prepareCustomLanguageModelForUrl:configuration:ignoresCache:completion:"u8), arg_asset.Handle, arg_configuration.Handle, arg_ignoresCache, arg_completion);
     }
     public readonly partial struct SFSpeechRecognitionMetadata(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -65,19 +65,19 @@ public static unsafe partial class Speech
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SpeakingRate { internal static nint Value; }
         public double SpeakingRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeakingRate.Value, Native.Library, "speakingRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SpeakingRate.Value, Native.Library, "speakingRate"u8));
         private static class Cache_AveragePauseDuration { internal static nint Value; }
         public double AveragePauseDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AveragePauseDuration.Value, Native.Library, "averagePauseDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AveragePauseDuration.Value, Native.Library, "averagePauseDuration"u8));
         private static class Cache_SpeechStartTimestamp { internal static nint Value; }
         public double SpeechStartTimestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechStartTimestamp.Value, Native.Library, "speechStartTimestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SpeechStartTimestamp.Value, Native.Library, "speechStartTimestamp"u8));
         private static class Cache_SpeechDuration { internal static nint Value; }
         public double SpeechDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechDuration.Value, Native.Library, "speechDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SpeechDuration.Value, Native.Library, "speechDuration"u8));
         private static class Cache_VoiceAnalytics { internal static nint Value; }
         public Speech.SFVoiceAnalytics VoiceAnalytics() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFVoiceAnalytics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceAnalytics.Value, Native.Library, "voiceAnalytics"u8));
+            new Speech.SFVoiceAnalytics(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VoiceAnalytics.Value, Native.Library, "voiceAnalytics"u8)));
     }
     public readonly partial struct SFVoiceAnalytics(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -90,16 +90,16 @@ public static unsafe partial class Speech
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Jitter { internal static nint Value; }
         public Speech.SFAcousticFeature Jitter() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFAcousticFeature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Jitter.Value, Native.Library, "jitter"u8));
+            new Speech.SFAcousticFeature(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Jitter.Value, Native.Library, "jitter"u8)));
         private static class Cache_Shimmer { internal static nint Value; }
         public Speech.SFAcousticFeature Shimmer() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFAcousticFeature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Shimmer.Value, Native.Library, "shimmer"u8));
+            new Speech.SFAcousticFeature(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Shimmer.Value, Native.Library, "shimmer"u8)));
         private static class Cache_Pitch { internal static nint Value; }
         public Speech.SFAcousticFeature Pitch() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFAcousticFeature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pitch.Value, Native.Library, "pitch"u8));
+            new Speech.SFAcousticFeature(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Pitch.Value, Native.Library, "pitch"u8)));
         private static class Cache_Voicing { internal static nint Value; }
         public Speech.SFAcousticFeature Voicing() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFAcousticFeature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Voicing.Value, Native.Library, "voicing"u8));
+            new Speech.SFAcousticFeature(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Voicing.Value, Native.Library, "voicing"u8)));
     }
     public readonly partial struct SFAcousticFeature(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -112,10 +112,10 @@ public static unsafe partial class Speech
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AcousticFeatureValuePerFrame { internal static nint Value; }
         public Foundation.NSArray AcousticFeatureValuePerFrame() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcousticFeatureValuePerFrame.Value, Native.Library, "acousticFeatureValuePerFrame"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AcousticFeatureValuePerFrame.Value, Native.Library, "acousticFeatureValuePerFrame"u8)));
         private static class Cache_FrameDuration { internal static nint Value; }
         public double FrameDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameDuration.Value, Native.Library, "frameDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_FrameDuration.Value, Native.Library, "frameDuration"u8));
     }
     public readonly partial struct SFSpeechRecognitionRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -126,46 +126,46 @@ public static unsafe partial class Speech
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TaskHint { internal static nint Value; }
         public Speech.SFSpeechRecognitionTaskHint TaskHint() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTaskHint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TaskHint.Value, Native.Library, "taskHint"u8));
+            (Speech.SFSpeechRecognitionTaskHint)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TaskHint.Value, Native.Library, "taskHint"u8));
         private static class Cache_SetTaskHint { internal static nint Value; }
         public void SetTaskHint(Speech.SFSpeechRecognitionTaskHint arg_taskHint) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTaskHint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTaskHint.Value, Native.Library, "setTaskHint:"u8), arg_taskHint);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetTaskHint.Value, Native.Library, "setTaskHint:"u8), (long)arg_taskHint);
         private static class Cache_ShouldReportPartialResults { internal static nint Value; }
         public bool ShouldReportPartialResults() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldReportPartialResults.Value, Native.Library, "shouldReportPartialResults"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldReportPartialResults.Value, Native.Library, "shouldReportPartialResults"u8));
         private static class Cache_SetShouldReportPartialResults { internal static nint Value; }
         public void SetShouldReportPartialResults(bool arg_shouldReportPartialResults) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldReportPartialResults.Value, Native.Library, "setShouldReportPartialResults:"u8), arg_shouldReportPartialResults);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldReportPartialResults.Value, Native.Library, "setShouldReportPartialResults:"u8), arg_shouldReportPartialResults);
         private static class Cache_ContextualStrings { internal static nint Value; }
         public Foundation.NSArray ContextualStrings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContextualStrings.Value, Native.Library, "contextualStrings"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContextualStrings.Value, Native.Library, "contextualStrings"u8)));
         private static class Cache_SetContextualStrings { internal static nint Value; }
         public void SetContextualStrings(Foundation.NSArray arg_contextualStrings) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContextualStrings.Value, Native.Library, "setContextualStrings:"u8), arg_contextualStrings);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContextualStrings.Value, Native.Library, "setContextualStrings:"u8), arg_contextualStrings.Handle);
         private static class Cache_InteractionIdentifier { internal static nint Value; }
         public Foundation.NSString InteractionIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InteractionIdentifier.Value, Native.Library, "interactionIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InteractionIdentifier.Value, Native.Library, "interactionIdentifier"u8)));
         private static class Cache_SetInteractionIdentifier { internal static nint Value; }
         public void SetInteractionIdentifier(Foundation.NSString arg_interactionIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInteractionIdentifier.Value, Native.Library, "setInteractionIdentifier:"u8), arg_interactionIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInteractionIdentifier.Value, Native.Library, "setInteractionIdentifier:"u8), arg_interactionIdentifier.Handle);
         private static class Cache_RequiresOnDeviceRecognition { internal static nint Value; }
         public bool RequiresOnDeviceRecognition() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiresOnDeviceRecognition.Value, Native.Library, "requiresOnDeviceRecognition"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RequiresOnDeviceRecognition.Value, Native.Library, "requiresOnDeviceRecognition"u8));
         private static class Cache_SetRequiresOnDeviceRecognition { internal static nint Value; }
         public void SetRequiresOnDeviceRecognition(bool arg_requiresOnDeviceRecognition) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresOnDeviceRecognition.Value, Native.Library, "setRequiresOnDeviceRecognition:"u8), arg_requiresOnDeviceRecognition);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresOnDeviceRecognition.Value, Native.Library, "setRequiresOnDeviceRecognition:"u8), arg_requiresOnDeviceRecognition);
         private static class Cache_AddsPunctuation { internal static nint Value; }
         public bool AddsPunctuation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddsPunctuation.Value, Native.Library, "addsPunctuation"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AddsPunctuation.Value, Native.Library, "addsPunctuation"u8));
         private static class Cache_SetAddsPunctuation { internal static nint Value; }
         public void SetAddsPunctuation(bool arg_addsPunctuation) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAddsPunctuation.Value, Native.Library, "setAddsPunctuation:"u8), arg_addsPunctuation);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAddsPunctuation.Value, Native.Library, "setAddsPunctuation:"u8), arg_addsPunctuation);
         private static class Cache_CustomizedLanguageModel { internal static nint Value; }
         public Speech.SFSpeechLanguageModelConfiguration CustomizedLanguageModel() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechLanguageModelConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomizedLanguageModel.Value, Native.Library, "customizedLanguageModel"u8));
+            new Speech.SFSpeechLanguageModelConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CustomizedLanguageModel.Value, Native.Library, "customizedLanguageModel"u8)));
         private static class Cache_SetCustomizedLanguageModel { internal static nint Value; }
         public void SetCustomizedLanguageModel(Speech.SFSpeechLanguageModelConfiguration arg_customizedLanguageModel) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechLanguageModelConfiguration, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomizedLanguageModel.Value, Native.Library, "setCustomizedLanguageModel:"u8), arg_customizedLanguageModel);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCustomizedLanguageModel.Value, Native.Library, "setCustomizedLanguageModel:"u8), arg_customizedLanguageModel.Handle);
     }
     public readonly partial struct SFSpeechURLRecognitionRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -176,10 +176,10 @@ public static unsafe partial class Speech
         public Speech.SFSpeechRecognitionRequest AsSFSpeechRecognitionRequest => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
         public SFSpeechURLRecognitionRequest InitWithURL(Foundation.NSURL arg_URL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, SFSpeechURLRecognitionRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL);
+            new SFSpeechURLRecognitionRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL.Handle));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
     }
     public readonly partial struct SFSpeechAudioBufferRecognitionRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -190,16 +190,16 @@ public static unsafe partial class Speech
         public Speech.SFSpeechRecognitionRequest AsSFSpeechRecognitionRequest => new(Handle);
         private static class Cache_AppendAudioPCMBuffer { internal static nint Value; }
         public void AppendAudioPCMBuffer(AVFAudio.AVAudioPCMBuffer arg_audioPCMBuffer) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppendAudioPCMBuffer.Value, Native.Library, "appendAudioPCMBuffer:"u8), arg_audioPCMBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AppendAudioPCMBuffer.Value, Native.Library, "appendAudioPCMBuffer:"u8), arg_audioPCMBuffer.Handle);
         private static class Cache_AppendAudioSampleBuffer { internal static nint Value; }
         public void AppendAudioSampleBuffer(void* arg_sampleBuffer) =>
-            ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppendAudioSampleBuffer.Value, Native.Library, "appendAudioSampleBuffer:"u8), arg_sampleBuffer);
+            PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_AppendAudioSampleBuffer.Value, Native.Library, "appendAudioSampleBuffer:"u8), arg_sampleBuffer);
         private static class Cache_EndAudio { internal static nint Value; }
         public void EndAudio() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndAudio.Value, Native.Library, "endAudio"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndAudio.Value, Native.Library, "endAudio"u8));
         private static class Cache_NativeAudioFormat { internal static nint Value; }
         public AVFAudio.AVAudioFormat NativeAudioFormat() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NativeAudioFormat.Value, Native.Library, "nativeAudioFormat"u8));
+            new AVFAudio.AVAudioFormat(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NativeAudioFormat.Value, Native.Library, "nativeAudioFormat"u8)));
     }
     public readonly partial struct SFSpeechRecognitionResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -212,16 +212,16 @@ public static unsafe partial class Speech
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BestTranscription { internal static nint Value; }
         public Speech.SFTranscription BestTranscription() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFTranscription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BestTranscription.Value, Native.Library, "bestTranscription"u8));
+            new Speech.SFTranscription(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BestTranscription.Value, Native.Library, "bestTranscription"u8)));
         private static class Cache_Transcriptions { internal static nint Value; }
         public Foundation.NSArray Transcriptions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Transcriptions.Value, Native.Library, "transcriptions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Transcriptions.Value, Native.Library, "transcriptions"u8)));
         private static class Cache_IsFinal { internal static nint Value; }
         public bool IsFinal() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFinal.Value, Native.Library, "isFinal"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsFinal.Value, Native.Library, "isFinal"u8));
         private static class Cache_SpeechRecognitionMetadata { internal static nint Value; }
         public Speech.SFSpeechRecognitionMetadata SpeechRecognitionMetadata() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionMetadata.Value, Native.Library, "speechRecognitionMetadata"u8));
+            new Speech.SFSpeechRecognitionMetadata(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionMetadata.Value, Native.Library, "speechRecognitionMetadata"u8)));
     }
     public readonly partial struct SFTranscription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -234,16 +234,16 @@ public static unsafe partial class Speech
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FormattedString { internal static nint Value; }
         public Foundation.NSString FormattedString() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FormattedString.Value, Native.Library, "formattedString"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FormattedString.Value, Native.Library, "formattedString"u8)));
         private static class Cache_Segments { internal static nint Value; }
         public Foundation.NSArray Segments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Segments.Value, Native.Library, "segments"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Segments.Value, Native.Library, "segments"u8)));
         private static class Cache_SpeakingRate { internal static nint Value; }
         public double SpeakingRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeakingRate.Value, Native.Library, "speakingRate"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SpeakingRate.Value, Native.Library, "speakingRate"u8));
         private static class Cache_AveragePauseDuration { internal static nint Value; }
         public double AveragePauseDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AveragePauseDuration.Value, Native.Library, "averagePauseDuration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AveragePauseDuration.Value, Native.Library, "averagePauseDuration"u8));
     }
     public readonly partial struct SFTranscriptionSegment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -256,25 +256,25 @@ public static unsafe partial class Speech
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Substring { internal static nint Value; }
         public Foundation.NSString Substring() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Substring.Value, Native.Library, "substring"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Substring.Value, Native.Library, "substring"u8)));
         private static class Cache_SubstringRange { internal static nint Value; }
         public Foundation.NSRange SubstringRange() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubstringRange.Value, Native.Library, "substringRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_SubstringRange.Value, Native.Library, "substringRange"u8));
         private static class Cache_Timestamp { internal static nint Value; }
         public double Timestamp() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_Confidence { internal static nint Value; }
         public float Confidence() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Confidence.Value, Native.Library, "confidence"u8));
         private static class Cache_AlternativeSubstrings { internal static nint Value; }
         public Foundation.NSArray AlternativeSubstrings() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlternativeSubstrings.Value, Native.Library, "alternativeSubstrings"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AlternativeSubstrings.Value, Native.Library, "alternativeSubstrings"u8)));
         private static class Cache_VoiceAnalytics { internal static nint Value; }
         public Speech.SFVoiceAnalytics VoiceAnalytics() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFVoiceAnalytics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceAnalytics.Value, Native.Library, "voiceAnalytics"u8));
+            new Speech.SFVoiceAnalytics(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VoiceAnalytics.Value, Native.Library, "voiceAnalytics"u8)));
     }
     public readonly partial struct SFSpeechRecognitionTask(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -285,22 +285,22 @@ public static unsafe partial class Speech
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Finish { internal static nint Value; }
         public void Finish() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Finish.Value, Native.Library, "finish"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Finish.Value, Native.Library, "finish"u8));
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
         private static class Cache_State { internal static nint Value; }
         public Speech.SFSpeechRecognitionTaskState State() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTaskState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (Speech.SFSpeechRecognitionTaskState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_IsFinishing { internal static nint Value; }
         public bool IsFinishing() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFinishing.Value, Native.Library, "isFinishing"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsFinishing.Value, Native.Library, "isFinishing"u8));
         private static class Cache_IsCancelled { internal static nint Value; }
         public bool IsCancelled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCancelled.Value, Native.Library, "isCancelled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCancelled.Value, Native.Library, "isCancelled"u8));
         private static class Cache_Error { internal static nint Value; }
         public Foundation.NSError Error() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8));
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Error.Value, Native.Library, "error"u8)));
     }
     public readonly partial struct SFSpeechRecognitionTaskDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -313,37 +313,37 @@ public static unsafe partial class Speech
         public bool CanInvoke_SpeechRecognitionDidDetectSpeech() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionDidDetectSpeech.Value, Native.Library, "speechRecognitionDidDetectSpeech:"u8)));
         public void SpeechRecognitionDidDetectSpeech(Speech.SFSpeechRecognitionTask arg_task) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionDidDetectSpeech.Value, Native.Library, "speechRecognitionDidDetectSpeech:"u8), arg_task);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionDidDetectSpeech.Value, Native.Library, "speechRecognitionDidDetectSpeech:"u8), arg_task.Handle);
         private static class Cache_SpeechRecognitionTaskDidHypothesizeTranscription { internal static nint Value; }
         public bool CanInvoke_SpeechRecognitionTaskDidHypothesizeTranscription() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidHypothesizeTranscription.Value, Native.Library, "speechRecognitionTask:didHypothesizeTranscription:"u8)));
         public void SpeechRecognitionTaskDidHypothesizeTranscription(Speech.SFSpeechRecognitionTask arg_task, Speech.SFTranscription arg_transcription) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, Speech.SFTranscription, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidHypothesizeTranscription.Value, Native.Library, "speechRecognitionTask:didHypothesizeTranscription:"u8), arg_task, arg_transcription);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidHypothesizeTranscription.Value, Native.Library, "speechRecognitionTask:didHypothesizeTranscription:"u8), arg_task.Handle, arg_transcription.Handle);
         private static class Cache_SpeechRecognitionTaskDidFinishRecognition { internal static nint Value; }
         public bool CanInvoke_SpeechRecognitionTaskDidFinishRecognition() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishRecognition.Value, Native.Library, "speechRecognitionTask:didFinishRecognition:"u8)));
         public void SpeechRecognitionTaskDidFinishRecognition(Speech.SFSpeechRecognitionTask arg_task, Speech.SFSpeechRecognitionResult arg_recognitionResult) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, Speech.SFSpeechRecognitionResult, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishRecognition.Value, Native.Library, "speechRecognitionTask:didFinishRecognition:"u8), arg_task, arg_recognitionResult);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishRecognition.Value, Native.Library, "speechRecognitionTask:didFinishRecognition:"u8), arg_task.Handle, arg_recognitionResult.Handle);
         private static class Cache_SpeechRecognitionTaskFinishedReadingAudio { internal static nint Value; }
         public bool CanInvoke_SpeechRecognitionTaskFinishedReadingAudio() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskFinishedReadingAudio.Value, Native.Library, "speechRecognitionTaskFinishedReadingAudio:"u8)));
         public void SpeechRecognitionTaskFinishedReadingAudio(Speech.SFSpeechRecognitionTask arg_task) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskFinishedReadingAudio.Value, Native.Library, "speechRecognitionTaskFinishedReadingAudio:"u8), arg_task);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskFinishedReadingAudio.Value, Native.Library, "speechRecognitionTaskFinishedReadingAudio:"u8), arg_task.Handle);
         private static class Cache_SpeechRecognitionTaskWasCancelled { internal static nint Value; }
         public bool CanInvoke_SpeechRecognitionTaskWasCancelled() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskWasCancelled.Value, Native.Library, "speechRecognitionTaskWasCancelled:"u8)));
         public void SpeechRecognitionTaskWasCancelled(Speech.SFSpeechRecognitionTask arg_task) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskWasCancelled.Value, Native.Library, "speechRecognitionTaskWasCancelled:"u8), arg_task);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskWasCancelled.Value, Native.Library, "speechRecognitionTaskWasCancelled:"u8), arg_task.Handle);
         private static class Cache_SpeechRecognitionTaskDidFinishSuccessfully { internal static nint Value; }
         public bool CanInvoke_SpeechRecognitionTaskDidFinishSuccessfully() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishSuccessfully.Value, Native.Library, "speechRecognitionTask:didFinishSuccessfully:"u8)));
         public void SpeechRecognitionTaskDidFinishSuccessfully(Speech.SFSpeechRecognitionTask arg_task, bool arg_successfully) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishSuccessfully.Value, Native.Library, "speechRecognitionTask:didFinishSuccessfully:"u8), arg_task, arg_successfully);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishSuccessfully.Value, Native.Library, "speechRecognitionTask:didFinishSuccessfully:"u8), arg_task.Handle, arg_successfully);
         private static class Cache_SpeechRecognitionTaskDidProcessAudioDuration { internal static nint Value; }
         public bool CanInvoke_SpeechRecognitionTaskDidProcessAudioDuration() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidProcessAudioDuration.Value, Native.Library, "speechRecognitionTask:didProcessAudioDuration:"u8)));
         public void SpeechRecognitionTaskDidProcessAudioDuration(Speech.SFSpeechRecognitionTask arg_task, double arg_duration) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidProcessAudioDuration.Value, Native.Library, "speechRecognitionTask:didProcessAudioDuration:"u8), arg_task, arg_duration);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidProcessAudioDuration.Value, Native.Library, "speechRecognitionTask:didProcessAudioDuration:"u8), arg_task.Handle, arg_duration);
     }
     public readonly partial struct SFSpeechRecognizer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -354,55 +354,55 @@ public static unsafe partial class Speech
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SupportedLocales { internal static nint Value; }
         public static Foundation.NSSet SupportedLocales() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedLocales.Value, Native.Library, "supportedLocales"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedLocales.Value, Native.Library, "supportedLocales"u8)));
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static Speech.SFSpeechRecognizerAuthorizationStatus AuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognizerAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
+            (Speech.SFSpeechRecognizerAuthorizationStatus)PommeFrameworksDispatch.msg_nint_nint_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
         private static class Cache_RequestAuthorization { internal static nint Value; }
         public static void RequestAuthorization(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorization.Value, Native.Library, "requestAuthorization:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorization.Value, Native.Library, "requestAuthorization:"u8), arg_handler);
         private static class Cache_Init { internal static nint Value; }
         public SFSpeechRecognizer Init() =>
-            ((delegate* unmanaged<nint, nint, SFSpeechRecognizer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new SFSpeechRecognizer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithLocale { internal static nint Value; }
         public SFSpeechRecognizer InitWithLocale(Foundation.NSLocale arg_locale) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSLocale, SFSpeechRecognizer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocale.Value, Native.Library, "initWithLocale:"u8), arg_locale);
+            new SFSpeechRecognizer(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocale.Value, Native.Library, "initWithLocale:"u8), arg_locale.Handle));
         private static class Cache_RecognitionTaskWithRequestResultHandler { internal static nint Value; }
         public Speech.SFSpeechRecognitionTask RecognitionTaskWithRequestResultHandler(Speech.SFSpeechRecognitionRequest arg_request, nint arg_resultHandler) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionRequest, nint, Speech.SFSpeechRecognitionTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecognitionTaskWithRequestResultHandler.Value, Native.Library, "recognitionTaskWithRequest:resultHandler:"u8), arg_request, arg_resultHandler);
+            new Speech.SFSpeechRecognitionTask(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecognitionTaskWithRequestResultHandler.Value, Native.Library, "recognitionTaskWithRequest:resultHandler:"u8), arg_request.Handle, arg_resultHandler));
         private static class Cache_RecognitionTaskWithRequestDelegate { internal static nint Value; }
         public Speech.SFSpeechRecognitionTask RecognitionTaskWithRequestDelegate(Speech.SFSpeechRecognitionRequest arg_request, Speech.SFSpeechRecognitionTaskDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionRequest, Speech.SFSpeechRecognitionTaskDelegateProtocol, Speech.SFSpeechRecognitionTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecognitionTaskWithRequestDelegate.Value, Native.Library, "recognitionTaskWithRequest:delegate:"u8), arg_request, arg_delegate);
+            new Speech.SFSpeechRecognitionTask(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecognitionTaskWithRequestDelegate.Value, Native.Library, "recognitionTaskWithRequest:delegate:"u8), arg_request.Handle, arg_delegate.Handle));
         private static class Cache_IsAvailable { internal static nint Value; }
         public bool IsAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
         private static class Cache_Locale { internal static nint Value; }
         public Foundation.NSLocale Locale() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSLocale>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Locale.Value, Native.Library, "locale"u8));
+            new Foundation.NSLocale(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Locale.Value, Native.Library, "locale"u8)));
         private static class Cache_SupportsOnDeviceRecognition { internal static nint Value; }
         public bool SupportsOnDeviceRecognition() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsOnDeviceRecognition.Value, Native.Library, "supportsOnDeviceRecognition"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsOnDeviceRecognition.Value, Native.Library, "supportsOnDeviceRecognition"u8));
         private static class Cache_SetSupportsOnDeviceRecognition { internal static nint Value; }
         public void SetSupportsOnDeviceRecognition(bool arg_supportsOnDeviceRecognition) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsOnDeviceRecognition.Value, Native.Library, "setSupportsOnDeviceRecognition:"u8), arg_supportsOnDeviceRecognition);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsOnDeviceRecognition.Value, Native.Library, "setSupportsOnDeviceRecognition:"u8), arg_supportsOnDeviceRecognition);
         private static class Cache_Delegate { internal static nint Value; }
         public Speech.SFSpeechRecognizerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognizerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new Speech.SFSpeechRecognizerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(Speech.SFSpeechRecognizerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognizerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_DefaultTaskHint { internal static nint Value; }
         public Speech.SFSpeechRecognitionTaskHint DefaultTaskHint() =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTaskHint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultTaskHint.Value, Native.Library, "defaultTaskHint"u8));
+            (Speech.SFSpeechRecognitionTaskHint)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DefaultTaskHint.Value, Native.Library, "defaultTaskHint"u8));
         private static class Cache_SetDefaultTaskHint { internal static nint Value; }
         public void SetDefaultTaskHint(Speech.SFSpeechRecognitionTaskHint arg_defaultTaskHint) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTaskHint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultTaskHint.Value, Native.Library, "setDefaultTaskHint:"u8), arg_defaultTaskHint);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultTaskHint.Value, Native.Library, "setDefaultTaskHint:"u8), (long)arg_defaultTaskHint);
         private static class Cache_Queue { internal static nint Value; }
         public Foundation.NSOperationQueue Queue() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8));
+            new Foundation.NSOperationQueue(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Queue.Value, Native.Library, "queue"u8)));
         private static class Cache_SetQueue { internal static nint Value; }
         public void SetQueue(Foundation.NSOperationQueue arg_queue) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSOperationQueue, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetQueue.Value, Native.Library, "setQueue:"u8), arg_queue);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetQueue.Value, Native.Library, "setQueue:"u8), arg_queue.Handle);
     }
     public readonly partial struct SFSpeechRecognizerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -415,7 +415,7 @@ public static unsafe partial class Speech
         public bool CanInvoke_SpeechRecognizerAvailabilityDidChange() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognizerAvailabilityDidChange.Value, Native.Library, "speechRecognizer:availabilityDidChange:"u8)));
         public void SpeechRecognizerAvailabilityDidChange(Speech.SFSpeechRecognizer arg_speechRecognizer, bool arg_available) =>
-            ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognizer, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognizerAvailabilityDidChange.Value, Native.Library, "speechRecognizer:availabilityDidChange:"u8), arg_speechRecognizer, arg_available);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognizerAvailabilityDidChange.Value, Native.Library, "speechRecognizer:availabilityDidChange:"u8), arg_speechRecognizer.Handle, arg_available);
     }
     public enum SFSpeechErrorCode : long
     {

@@ -15,7 +15,7 @@ public static unsafe partial class ScreenTime
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EnforcesChildRestrictions { internal static nint Value; }
         public bool EnforcesChildRestrictions() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnforcesChildRestrictions.Value, Native.Library, "enforcesChildRestrictions"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnforcesChildRestrictions.Value, Native.Library, "enforcesChildRestrictions"u8));
     }
     public readonly partial struct STScreenTimeConfigurationObserver(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -26,16 +26,16 @@ public static unsafe partial class ScreenTime
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithUpdateQueue { internal static nint Value; }
         public STScreenTimeConfigurationObserver InitWithUpdateQueue(ObjCRuntime.NSObject arg_updateQueue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, STScreenTimeConfigurationObserver>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpdateQueue.Value, Native.Library, "initWithUpdateQueue:"u8), arg_updateQueue);
+            new STScreenTimeConfigurationObserver(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpdateQueue.Value, Native.Library, "initWithUpdateQueue:"u8), arg_updateQueue.Handle));
         private static class Cache_StartObserving { internal static nint Value; }
         public void StartObserving() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartObserving.Value, Native.Library, "startObserving"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartObserving.Value, Native.Library, "startObserving"u8));
         private static class Cache_StopObserving { internal static nint Value; }
         public void StopObserving() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopObserving.Value, Native.Library, "stopObserving"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopObserving.Value, Native.Library, "stopObserving"u8));
         private static class Cache_Configuration { internal static nint Value; }
         public ScreenTime.STScreenTimeConfiguration Configuration() =>
-            ((delegate* unmanaged<nint, nint, ScreenTime.STScreenTimeConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
+            new ScreenTime.STScreenTimeConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
     }
     public readonly partial struct STWebHistory(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -46,28 +46,28 @@ public static unsafe partial class ScreenTime
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBundleIdentifierProfileIdentifierError { internal static nint Value; }
         public STWebHistory InitWithBundleIdentifierProfileIdentifierError(Foundation.NSString arg_bundleIdentifier, Foundation.NSString arg_profileIdentifier, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSError*, STWebHistory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifierProfileIdentifierError.Value, Native.Library, "initWithBundleIdentifier:profileIdentifier:error:"u8), arg_bundleIdentifier, arg_profileIdentifier, arg_error);
+            new STWebHistory(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifierProfileIdentifierError.Value, Native.Library, "initWithBundleIdentifier:profileIdentifier:error:"u8), arg_bundleIdentifier.Handle, arg_profileIdentifier.Handle, arg_error));
         private static class Cache_InitWithProfileIdentifier { internal static nint Value; }
         public STWebHistory InitWithProfileIdentifier(Foundation.NSString arg_profileIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, STWebHistory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProfileIdentifier.Value, Native.Library, "initWithProfileIdentifier:"u8), arg_profileIdentifier);
+            new STWebHistory(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithProfileIdentifier.Value, Native.Library, "initWithProfileIdentifier:"u8), arg_profileIdentifier.Handle));
         private static class Cache_InitWithBundleIdentifierError { internal static nint Value; }
         public STWebHistory InitWithBundleIdentifierError(Foundation.NSString arg_bundleIdentifier, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, STWebHistory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifierError.Value, Native.Library, "initWithBundleIdentifier:error:"u8), arg_bundleIdentifier, arg_error);
+            new STWebHistory(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifierError.Value, Native.Library, "initWithBundleIdentifier:error:"u8), arg_bundleIdentifier.Handle, arg_error));
         private static class Cache_FetchHistoryDuringIntervalCompletionHandler { internal static nint Value; }
         public void FetchHistoryDuringIntervalCompletionHandler(Foundation.NSDateInterval arg_interval, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateInterval, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchHistoryDuringIntervalCompletionHandler.Value, Native.Library, "fetchHistoryDuringInterval:completionHandler:"u8), arg_interval, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FetchHistoryDuringIntervalCompletionHandler.Value, Native.Library, "fetchHistoryDuringInterval:completionHandler:"u8), arg_interval.Handle, arg_completionHandler);
         private static class Cache_FetchAllHistoryWithCompletionHandler { internal static nint Value; }
         public void FetchAllHistoryWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchAllHistoryWithCompletionHandler.Value, Native.Library, "fetchAllHistoryWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FetchAllHistoryWithCompletionHandler.Value, Native.Library, "fetchAllHistoryWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_DeleteHistoryForURL { internal static nint Value; }
         public void DeleteHistoryForURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteHistoryForURL.Value, Native.Library, "deleteHistoryForURL:"u8), arg_url);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteHistoryForURL.Value, Native.Library, "deleteHistoryForURL:"u8), arg_url.Handle);
         private static class Cache_DeleteHistoryDuringInterval { internal static nint Value; }
         public void DeleteHistoryDuringInterval(Foundation.NSDateInterval arg_interval) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDateInterval, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteHistoryDuringInterval.Value, Native.Library, "deleteHistoryDuringInterval:"u8), arg_interval);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteHistoryDuringInterval.Value, Native.Library, "deleteHistoryDuringInterval:"u8), arg_interval.Handle);
         private static class Cache_DeleteAllHistory { internal static nint Value; }
         public void DeleteAllHistory() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteAllHistory.Value, Native.Library, "deleteAllHistory"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteAllHistory.Value, Native.Library, "deleteAllHistory"u8));
     }
     public readonly partial struct STWebpageController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -78,39 +78,39 @@ public static unsafe partial class ScreenTime
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_SetBundleIdentifierError { internal static nint Value; }
         public bool SetBundleIdentifierError(Foundation.NSString arg_bundleIdentifier, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBundleIdentifierError.Value, Native.Library, "setBundleIdentifier:error:"u8), arg_bundleIdentifier, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetBundleIdentifierError.Value, Native.Library, "setBundleIdentifier:error:"u8), arg_bundleIdentifier.Handle, arg_error);
         private static class Cache_SuppressUsageRecording { internal static nint Value; }
         public bool SuppressUsageRecording() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SuppressUsageRecording.Value, Native.Library, "suppressUsageRecording"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SuppressUsageRecording.Value, Native.Library, "suppressUsageRecording"u8));
         private static class Cache_SetSuppressUsageRecording { internal static nint Value; }
         public void SetSuppressUsageRecording(bool arg_suppressUsageRecording) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSuppressUsageRecording.Value, Native.Library, "setSuppressUsageRecording:"u8), arg_suppressUsageRecording);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetSuppressUsageRecording.Value, Native.Library, "setSuppressUsageRecording:"u8), arg_suppressUsageRecording);
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_SetURL { internal static nint Value; }
         public void SetURL(Foundation.NSURL arg_URL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetURL.Value, Native.Library, "setURL:"u8), arg_URL);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetURL.Value, Native.Library, "setURL:"u8), arg_URL.Handle);
         private static class Cache_URLIsPlayingVideo { internal static nint Value; }
         public bool URLIsPlayingVideo() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLIsPlayingVideo.Value, Native.Library, "URLIsPlayingVideo"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_URLIsPlayingVideo.Value, Native.Library, "URLIsPlayingVideo"u8));
         private static class Cache_SetURLIsPlayingVideo { internal static nint Value; }
         public void SetURLIsPlayingVideo(bool arg_URLIsPlayingVideo) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetURLIsPlayingVideo.Value, Native.Library, "setURLIsPlayingVideo:"u8), arg_URLIsPlayingVideo);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetURLIsPlayingVideo.Value, Native.Library, "setURLIsPlayingVideo:"u8), arg_URLIsPlayingVideo);
         private static class Cache_URLIsPictureInPicture { internal static nint Value; }
         public bool URLIsPictureInPicture() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLIsPictureInPicture.Value, Native.Library, "URLIsPictureInPicture"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_URLIsPictureInPicture.Value, Native.Library, "URLIsPictureInPicture"u8));
         private static class Cache_SetURLIsPictureInPicture { internal static nint Value; }
         public void SetURLIsPictureInPicture(bool arg_URLIsPictureInPicture) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetURLIsPictureInPicture.Value, Native.Library, "setURLIsPictureInPicture:"u8), arg_URLIsPictureInPicture);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetURLIsPictureInPicture.Value, Native.Library, "setURLIsPictureInPicture:"u8), arg_URLIsPictureInPicture);
         private static class Cache_URLIsBlocked { internal static nint Value; }
         public bool URLIsBlocked() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLIsBlocked.Value, Native.Library, "URLIsBlocked"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_URLIsBlocked.Value, Native.Library, "URLIsBlocked"u8));
         private static class Cache_ProfileIdentifier { internal static nint Value; }
         public Foundation.NSString ProfileIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfileIdentifier.Value, Native.Library, "profileIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProfileIdentifier.Value, Native.Library, "profileIdentifier"u8)));
         private static class Cache_SetProfileIdentifier { internal static nint Value; }
         public void SetProfileIdentifier(Foundation.NSString arg_profileIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProfileIdentifier.Value, Native.Library, "setProfileIdentifier:"u8), arg_profileIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProfileIdentifier.Value, Native.Library, "setProfileIdentifier:"u8), arg_profileIdentifier.Handle);
     }
 }

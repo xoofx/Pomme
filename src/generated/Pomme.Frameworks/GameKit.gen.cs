@@ -16,10 +16,10 @@ public static unsafe partial class GameKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PlayerID { internal static nint Value; }
         public Foundation.NSString PlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8)));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
     }
     public readonly partial struct GKPlayer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -30,40 +30,40 @@ public static unsafe partial class GameKit
         public GameKit.GKBasePlayer AsGKBasePlayer => new(Handle);
         private static class Cache_ScopedIDsArePersistent { internal static nint Value; }
         public bool ScopedIDsArePersistent() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScopedIDsArePersistent.Value, Native.Library, "scopedIDsArePersistent"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ScopedIDsArePersistent.Value, Native.Library, "scopedIDsArePersistent"u8));
         private static class Cache_AnonymousGuestPlayerWithIdentifier { internal static nint Value; }
         public static GKPlayer AnonymousGuestPlayerWithIdentifier(Foundation.NSString arg_guestIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GKPlayer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnonymousGuestPlayerWithIdentifier.Value, Native.Library, "anonymousGuestPlayerWithIdentifier:"u8), arg_guestIdentifier);
+            new GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnonymousGuestPlayerWithIdentifier.Value, Native.Library, "anonymousGuestPlayerWithIdentifier:"u8), arg_guestIdentifier.Handle));
         private static class Cache_GamePlayerID { internal static nint Value; }
         public Foundation.NSString GamePlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GamePlayerID.Value, Native.Library, "gamePlayerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GamePlayerID.Value, Native.Library, "gamePlayerID"u8)));
         private static class Cache_TeamPlayerID { internal static nint Value; }
         public Foundation.NSString TeamPlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TeamPlayerID.Value, Native.Library, "teamPlayerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TeamPlayerID.Value, Native.Library, "teamPlayerID"u8)));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
         private static class Cache_Alias { internal static nint Value; }
         public Foundation.NSString Alias() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Alias.Value, Native.Library, "alias"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Alias.Value, Native.Library, "alias"u8)));
         private static class Cache_GuestIdentifier { internal static nint Value; }
         public Foundation.NSString GuestIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GuestIdentifier.Value, Native.Library, "guestIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GuestIdentifier.Value, Native.Library, "guestIdentifier"u8)));
         private static class Cache_IsInvitable { internal static nint Value; }
         public bool IsInvitable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInvitable.Value, Native.Library, "isInvitable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsInvitable.Value, Native.Library, "isInvitable"u8));
         private static class Cache_LoadPhotoForSizeWithCompletionHandler { internal static nint Value; }
         public void LoadPhotoForSizeWithCompletionHandler(GameKit.GKPhotoSize arg_size, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPhotoSize, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadPhotoForSizeWithCompletionHandler.Value, Native.Library, "loadPhotoForSize:withCompletionHandler:"u8), arg_size, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadPhotoForSizeWithCompletionHandler.Value, Native.Library, "loadPhotoForSize:withCompletionHandler:"u8), (long)arg_size, arg_completionHandler);
         private static class Cache_LoadPlayersForIdentifiersWithCompletionHandler { internal static nint Value; }
         public static void LoadPlayersForIdentifiersWithCompletionHandler(Foundation.NSArray arg_identifiers, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadPlayersForIdentifiersWithCompletionHandler.Value, Native.Library, "loadPlayersForIdentifiers:withCompletionHandler:"u8), arg_identifiers, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadPlayersForIdentifiersWithCompletionHandler.Value, Native.Library, "loadPlayersForIdentifiers:withCompletionHandler:"u8), arg_identifiers.Handle, arg_completionHandler);
         private static class Cache_IsFriend { internal static nint Value; }
         public bool IsFriend() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFriend.Value, Native.Library, "isFriend"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsFriend.Value, Native.Library, "isFriend"u8));
         private static class Cache_PlayerID { internal static nint Value; }
         public Foundation.NSString PlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8)));
     }
     public readonly partial struct GKLeaderboard(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -74,124 +74,124 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadLeaderboardsWithIDsCompletionHandler { internal static nint Value; }
         public static void LoadLeaderboardsWithIDsCompletionHandler(Foundation.NSArray arg_leaderboardIDs, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithIDsCompletionHandler.Value, Native.Library, "loadLeaderboardsWithIDs:completionHandler:"u8), arg_leaderboardIDs, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithIDsCompletionHandler.Value, Native.Library, "loadLeaderboardsWithIDs:completionHandler:"u8), arg_leaderboardIDs.Handle, arg_completionHandler);
         private static class Cache_LoadPreviousOccurrenceWithCompletionHandler { internal static nint Value; }
         public void LoadPreviousOccurrenceWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadPreviousOccurrenceWithCompletionHandler.Value, Native.Library, "loadPreviousOccurrenceWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadPreviousOccurrenceWithCompletionHandler.Value, Native.Library, "loadPreviousOccurrenceWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SubmitScoreContextPlayerLeaderboardIDsCompletionHandler { internal static nint Value; }
         public static void SubmitScoreContextPlayerLeaderboardIDsCompletionHandler(nint arg_score, nuint arg_context, GameKit.GKPlayer arg_player, Foundation.NSArray arg_leaderboardIDs, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, nuint, GameKit.GKPlayer, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SubmitScoreContextPlayerLeaderboardIDsCompletionHandler.Value, Native.Library, "submitScore:context:player:leaderboardIDs:completionHandler:"u8), arg_score, arg_context, arg_player, arg_leaderboardIDs, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SubmitScoreContextPlayerLeaderboardIDsCompletionHandler.Value, Native.Library, "submitScore:context:player:leaderboardIDs:completionHandler:"u8), arg_score, arg_context, arg_player.Handle, arg_leaderboardIDs.Handle, arg_completionHandler);
         private static class Cache_SubmitScoreContextPlayerCompletionHandler { internal static nint Value; }
         public void SubmitScoreContextPlayerCompletionHandler(nint arg_score, nuint arg_context, GameKit.GKPlayer arg_player, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, nuint, GameKit.GKPlayer, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmitScoreContextPlayerCompletionHandler.Value, Native.Library, "submitScore:context:player:completionHandler:"u8), arg_score, arg_context, arg_player, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SubmitScoreContextPlayerCompletionHandler.Value, Native.Library, "submitScore:context:player:completionHandler:"u8), arg_score, arg_context, arg_player.Handle, arg_completionHandler);
         private static class Cache_LoadEntriesForPlayerScopeTimeScopeRangeCompletionHandler { internal static nint Value; }
         public void LoadEntriesForPlayerScopeTimeScopeRangeCompletionHandler(GameKit.GKLeaderboardPlayerScope arg_playerScope, GameKit.GKLeaderboardTimeScope arg_timeScope, Foundation.NSRange arg_range, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardPlayerScope, GameKit.GKLeaderboardTimeScope, Foundation.NSRange, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadEntriesForPlayerScopeTimeScopeRangeCompletionHandler.Value, Native.Library, "loadEntriesForPlayerScope:timeScope:range:completionHandler:"u8), arg_playerScope, arg_timeScope, arg_range, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_long_Foundation_NSRange_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadEntriesForPlayerScopeTimeScopeRangeCompletionHandler.Value, Native.Library, "loadEntriesForPlayerScope:timeScope:range:completionHandler:"u8), (long)arg_playerScope, (long)arg_timeScope, arg_range, arg_completionHandler);
         private static class Cache_LoadEntriesForPlayersTimeScopeCompletionHandler { internal static nint Value; }
         public void LoadEntriesForPlayersTimeScopeCompletionHandler(Foundation.NSArray arg_players, GameKit.GKLeaderboardTimeScope arg_timeScope, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, GameKit.GKLeaderboardTimeScope, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadEntriesForPlayersTimeScopeCompletionHandler.Value, Native.Library, "loadEntriesForPlayers:timeScope:completionHandler:"u8), arg_players, arg_timeScope, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadEntriesForPlayersTimeScopeCompletionHandler.Value, Native.Library, "loadEntriesForPlayers:timeScope:completionHandler:"u8), arg_players.Handle, (long)arg_timeScope, arg_completionHandler);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_GroupIdentifier { internal static nint Value; }
         public Foundation.NSString GroupIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8)));
         private static class Cache_BaseLeaderboardID { internal static nint Value; }
         public Foundation.NSString BaseLeaderboardID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BaseLeaderboardID.Value, Native.Library, "baseLeaderboardID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BaseLeaderboardID.Value, Native.Library, "baseLeaderboardID"u8)));
         private static class Cache_Type { internal static nint Value; }
         public GameKit.GKLeaderboardType Type() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
+            (GameKit.GKLeaderboardType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_NextStartDate { internal static nint Value; }
         public Foundation.NSDate NextStartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextStartDate.Value, Native.Library, "nextStartDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextStartDate.Value, Native.Library, "nextStartDate"u8)));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_LeaderboardDescription { internal static nint Value; }
         public Foundation.NSString LeaderboardDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardDescription.Value, Native.Library, "leaderboardDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardDescription.Value, Native.Library, "leaderboardDescription"u8)));
         private static class Cache_ReleaseState { internal static nint Value; }
         public GameKit.GKReleaseState ReleaseState() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKReleaseState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseState.Value, Native.Library, "releaseState"u8));
+            (GameKit.GKReleaseState)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReleaseState.Value, Native.Library, "releaseState"u8));
         private static class Cache_ActivityIdentifier { internal static nint Value; }
         public Foundation.NSString ActivityIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityIdentifier.Value, Native.Library, "activityIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActivityIdentifier.Value, Native.Library, "activityIdentifier"u8)));
         private static class Cache_ActivityProperties { internal static nint Value; }
         public Foundation.NSDictionary ActivityProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityProperties.Value, Native.Library, "activityProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActivityProperties.Value, Native.Library, "activityProperties"u8)));
         private static class Cache_IsHidden { internal static nint Value; }
         public bool IsHidden() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
         private static class Cache_InitWithPlayerIDs { internal static nint Value; }
         public GKLeaderboard InitWithPlayerIDs(Foundation.NSArray arg_playerIDs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, GKLeaderboard>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayerIDs.Value, Native.Library, "initWithPlayerIDs:"u8), arg_playerIDs);
+            new GKLeaderboard(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayerIDs.Value, Native.Library, "initWithPlayerIDs:"u8), arg_playerIDs.Handle));
         private static class Cache_LoadCategoriesWithCompletionHandler { internal static nint Value; }
         public static void LoadCategoriesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadCategoriesWithCompletionHandler.Value, Native.Library, "loadCategoriesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadCategoriesWithCompletionHandler.Value, Native.Library, "loadCategoriesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SetDefaultLeaderboardWithCompletionHandler { internal static nint Value; }
         public static void SetDefaultLeaderboardWithCompletionHandler(Foundation.NSString arg_leaderboardIdentifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLeaderboardWithCompletionHandler.Value, Native.Library, "setDefaultLeaderboard:withCompletionHandler:"u8), arg_leaderboardIdentifier, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLeaderboardWithCompletionHandler.Value, Native.Library, "setDefaultLeaderboard:withCompletionHandler:"u8), arg_leaderboardIdentifier.Handle, arg_completionHandler);
         private static class Cache_Init { internal static nint Value; }
         public GKLeaderboard Init() =>
-            ((delegate* unmanaged<nint, nint, GKLeaderboard>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
+            new GKLeaderboard(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithPlayers { internal static nint Value; }
         public GKLeaderboard InitWithPlayers(Foundation.NSArray arg_players) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, GKLeaderboard>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayers.Value, Native.Library, "initWithPlayers:"u8), arg_players);
+            new GKLeaderboard(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayers.Value, Native.Library, "initWithPlayers:"u8), arg_players.Handle));
         private static class Cache_LoadScoresWithCompletionHandler { internal static nint Value; }
         public void LoadScoresWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadScoresWithCompletionHandler.Value, Native.Library, "loadScoresWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadScoresWithCompletionHandler.Value, Native.Library, "loadScoresWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadLeaderboardsWithCompletionHandler { internal static nint Value; }
         public static void LoadLeaderboardsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithCompletionHandler.Value, Native.Library, "loadLeaderboardsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithCompletionHandler.Value, Native.Library, "loadLeaderboardsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Category { internal static nint Value; }
         public Foundation.NSString Category() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8)));
         private static class Cache_SetCategory { internal static nint Value; }
         public void SetCategory(Foundation.NSString arg_category) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category.Handle);
         private static class Cache_TimeScope { internal static nint Value; }
         public GameKit.GKLeaderboardTimeScope TimeScope() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardTimeScope>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeScope.Value, Native.Library, "timeScope"u8));
+            (GameKit.GKLeaderboardTimeScope)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TimeScope.Value, Native.Library, "timeScope"u8));
         private static class Cache_SetTimeScope { internal static nint Value; }
         public void SetTimeScope(GameKit.GKLeaderboardTimeScope arg_timeScope) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardTimeScope, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimeScope.Value, Native.Library, "setTimeScope:"u8), arg_timeScope);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimeScope.Value, Native.Library, "setTimeScope:"u8), (long)arg_timeScope);
         private static class Cache_PlayerScope { internal static nint Value; }
         public GameKit.GKLeaderboardPlayerScope PlayerScope() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardPlayerScope>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerScope.Value, Native.Library, "playerScope"u8));
+            (GameKit.GKLeaderboardPlayerScope)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PlayerScope.Value, Native.Library, "playerScope"u8));
         private static class Cache_SetPlayerScope { internal static nint Value; }
         public void SetPlayerScope(GameKit.GKLeaderboardPlayerScope arg_playerScope) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardPlayerScope, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerScope.Value, Native.Library, "setPlayerScope:"u8), arg_playerScope);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerScope.Value, Native.Library, "setPlayerScope:"u8), (long)arg_playerScope);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_SetIdentifier { internal static nint Value; }
         public void SetIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifier.Value, Native.Library, "setIdentifier:"u8), arg_identifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifier.Value, Native.Library, "setIdentifier:"u8), arg_identifier.Handle);
         private static class Cache_Range { internal static nint Value; }
         public Foundation.NSRange Range() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Range.Value, Native.Library, "range"u8));
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange(Handle, ObjCRuntime.Selector(ref Cache_Range.Value, Native.Library, "range"u8));
         private static class Cache_SetRange { internal static nint Value; }
         public void SetRange(Foundation.NSRange arg_range) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRange.Value, Native.Library, "setRange:"u8), arg_range);
+            PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetRange.Value, Native.Library, "setRange:"u8), arg_range);
         private static class Cache_Scores { internal static nint Value; }
         public Foundation.NSArray Scores() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Scores.Value, Native.Library, "scores"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Scores.Value, Native.Library, "scores"u8)));
         private static class Cache_MaxRange { internal static nint Value; }
         public nuint MaxRange() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxRange.Value, Native.Library, "maxRange"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaxRange.Value, Native.Library, "maxRange"u8));
         private static class Cache_LocalPlayerScore { internal static nint Value; }
         public GameKit.GKScore LocalPlayerScore() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKScore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerScore.Value, Native.Library, "localPlayerScore"u8));
+            new GameKit.GKScore(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerScore.Value, Native.Library, "localPlayerScore"u8)));
         private static class Cache_IsLoading { internal static nint Value; }
         public bool IsLoading() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLoading.Value, Native.Library, "isLoading"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLoading.Value, Native.Library, "isLoading"u8));
         private static class Cache_LoadImageWithCompletionHandler { internal static nint Value; }
         public void LoadImageWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
     }
     public readonly partial struct GKLeaderboardEntry(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -202,28 +202,28 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Player { internal static nint Value; }
         public GameKit.GKPlayer Player() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8));
+            new GameKit.GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8)));
         private static class Cache_Rank { internal static nint Value; }
         public nint Rank() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rank.Value, Native.Library, "rank"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Rank.Value, Native.Library, "rank"u8));
         private static class Cache_Score { internal static nint Value; }
         public nint Score() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Score.Value, Native.Library, "score"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Score.Value, Native.Library, "score"u8));
         private static class Cache_FormattedScore { internal static nint Value; }
         public Foundation.NSString FormattedScore() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FormattedScore.Value, Native.Library, "formattedScore"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FormattedScore.Value, Native.Library, "formattedScore"u8)));
         private static class Cache_Context { internal static nint Value; }
         public nuint Context() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler { internal static nint Value; }
         public AppKit.NSViewController ChallengeComposeControllerWithMessagePlayersCompletionHandler(Foundation.NSString arg_message, Foundation.NSArray arg_players, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler.Value, Native.Library, "challengeComposeControllerWithMessage:players:completionHandler:"u8), arg_message, arg_players, arg_completionHandler);
+            new AppKit.NSViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler.Value, Native.Library, "challengeComposeControllerWithMessage:players:completionHandler:"u8), arg_message.Handle, arg_players.Handle, arg_completionHandler));
         private static class Cache_ChallengeComposeControllerWithMessagePlayersCompletion { internal static nint Value; }
         public AppKit.NSViewController ChallengeComposeControllerWithMessagePlayersCompletion(Foundation.NSString arg_message, Foundation.NSArray arg_players, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletion.Value, Native.Library, "challengeComposeControllerWithMessage:players:completion:"u8), arg_message, arg_players, arg_completionHandler);
+            new AppKit.NSViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletion.Value, Native.Library, "challengeComposeControllerWithMessage:players:completion:"u8), arg_message.Handle, arg_players.Handle, arg_completionHandler));
     }
     public readonly partial struct GKScore(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -236,82 +236,82 @@ public static unsafe partial class GameKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithLeaderboardIdentifier { internal static nint Value; }
         public GKScore InitWithLeaderboardIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GKScore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardIdentifier.Value, Native.Library, "initWithLeaderboardIdentifier:"u8), arg_identifier);
+            new GKScore(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardIdentifier.Value, Native.Library, "initWithLeaderboardIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_InitWithLeaderboardIdentifierPlayer { internal static nint Value; }
         public GKScore InitWithLeaderboardIdentifierPlayer(Foundation.NSString arg_identifier, GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameKit.GKPlayer, GKScore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardIdentifierPlayer.Value, Native.Library, "initWithLeaderboardIdentifier:player:"u8), arg_identifier, arg_player);
+            new GKScore(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardIdentifierPlayer.Value, Native.Library, "initWithLeaderboardIdentifier:player:"u8), arg_identifier.Handle, arg_player.Handle));
         private static class Cache_ReportScoresWithCompletionHandler { internal static nint Value; }
         public static void ReportScoresWithCompletionHandler(Foundation.NSArray arg_scores, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportScoresWithCompletionHandler.Value, Native.Library, "reportScores:withCompletionHandler:"u8), arg_scores, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportScoresWithCompletionHandler.Value, Native.Library, "reportScores:withCompletionHandler:"u8), arg_scores.Handle, arg_completionHandler);
         private static class Cache_Value { internal static nint Value; }
         public long Value() =>
-            ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(long arg_value) =>
-            ((delegate* unmanaged<nint, nint, long, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
         private static class Cache_FormattedValue { internal static nint Value; }
         public Foundation.NSString FormattedValue() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FormattedValue.Value, Native.Library, "formattedValue"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FormattedValue.Value, Native.Library, "formattedValue"u8)));
         private static class Cache_LeaderboardIdentifier { internal static nint Value; }
         public Foundation.NSString LeaderboardIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardIdentifier.Value, Native.Library, "leaderboardIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardIdentifier.Value, Native.Library, "leaderboardIdentifier"u8)));
         private static class Cache_SetLeaderboardIdentifier { internal static nint Value; }
         public void SetLeaderboardIdentifier(Foundation.NSString arg_leaderboardIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardIdentifier.Value, Native.Library, "setLeaderboardIdentifier:"u8), arg_leaderboardIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardIdentifier.Value, Native.Library, "setLeaderboardIdentifier:"u8), arg_leaderboardIdentifier.Handle);
         private static class Cache_Context { internal static nint Value; }
         public ulong Context() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8));
+            PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8));
         private static class Cache_SetContext { internal static nint Value; }
         public void SetContext(ulong arg_context) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContext.Value, Native.Library, "setContext:"u8), arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetContext.Value, Native.Library, "setContext:"u8), arg_context);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8)));
         private static class Cache_Player { internal static nint Value; }
         public GameKit.GKPlayer Player() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8));
+            new GameKit.GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8)));
         private static class Cache_Rank { internal static nint Value; }
         public nint Rank() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rank.Value, Native.Library, "rank"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Rank.Value, Native.Library, "rank"u8));
         private static class Cache_ShouldSetDefaultLeaderboard { internal static nint Value; }
         public bool ShouldSetDefaultLeaderboard() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldSetDefaultLeaderboard.Value, Native.Library, "shouldSetDefaultLeaderboard"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldSetDefaultLeaderboard.Value, Native.Library, "shouldSetDefaultLeaderboard"u8));
         private static class Cache_SetShouldSetDefaultLeaderboard { internal static nint Value; }
         public void SetShouldSetDefaultLeaderboard(bool arg_shouldSetDefaultLeaderboard) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShouldSetDefaultLeaderboard.Value, Native.Library, "setShouldSetDefaultLeaderboard:"u8), arg_shouldSetDefaultLeaderboard);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldSetDefaultLeaderboard.Value, Native.Library, "setShouldSetDefaultLeaderboard:"u8), arg_shouldSetDefaultLeaderboard);
         private static class Cache_ReportScoreWithCompletionHandler { internal static nint Value; }
         public void ReportScoreWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportScoreWithCompletionHandler.Value, Native.Library, "reportScoreWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReportScoreWithCompletionHandler.Value, Native.Library, "reportScoreWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_InitWithCategory { internal static nint Value; }
         public GKScore InitWithCategory(Foundation.NSString arg_category) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GKScore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCategory.Value, Native.Library, "initWithCategory:"u8), arg_category);
+            new GKScore(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCategory.Value, Native.Library, "initWithCategory:"u8), arg_category.Handle));
         private static class Cache_Category { internal static nint Value; }
         public Foundation.NSString Category() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8)));
         private static class Cache_SetCategory { internal static nint Value; }
         public void SetCategory(Foundation.NSString arg_category) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category.Handle);
         private static class Cache_InitWithLeaderboardIdentifierForPlayer { internal static nint Value; }
         public GKScore InitWithLeaderboardIdentifierForPlayer(Foundation.NSString arg_identifier, Foundation.NSString arg_playerID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, GKScore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardIdentifierForPlayer.Value, Native.Library, "initWithLeaderboardIdentifier:forPlayer:"u8), arg_identifier, arg_playerID);
+            new GKScore(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardIdentifierForPlayer.Value, Native.Library, "initWithLeaderboardIdentifier:forPlayer:"u8), arg_identifier.Handle, arg_playerID.Handle));
         private static class Cache_PlayerID { internal static nint Value; }
         public Foundation.NSString PlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8)));
         private static class Cache_ReportScoresWithEligibleChallengesWithCompletionHandler { internal static nint Value; }
         public static void ReportScoresWithEligibleChallengesWithCompletionHandler(Foundation.NSArray arg_scores, Foundation.NSArray arg_challenges, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportScoresWithEligibleChallengesWithCompletionHandler.Value, Native.Library, "reportScores:withEligibleChallenges:withCompletionHandler:"u8), arg_scores, arg_challenges, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportScoresWithEligibleChallengesWithCompletionHandler.Value, Native.Library, "reportScores:withEligibleChallenges:withCompletionHandler:"u8), arg_scores.Handle, arg_challenges.Handle, arg_completionHandler);
         private static class Cache_ReportLeaderboardScoresWithEligibleChallengesWithCompletionHandler { internal static nint Value; }
         public static void ReportLeaderboardScoresWithEligibleChallengesWithCompletionHandler(Foundation.NSArray arg_scores, Foundation.NSArray arg_challenges, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportLeaderboardScoresWithEligibleChallengesWithCompletionHandler.Value, Native.Library, "reportLeaderboardScores:withEligibleChallenges:withCompletionHandler:"u8), arg_scores, arg_challenges, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportLeaderboardScoresWithEligibleChallengesWithCompletionHandler.Value, Native.Library, "reportLeaderboardScores:withEligibleChallenges:withCompletionHandler:"u8), arg_scores.Handle, arg_challenges.Handle, arg_completionHandler);
         private static class Cache_IssueChallengeToPlayersMessage { internal static nint Value; }
         public void IssueChallengeToPlayersMessage(Foundation.NSArray arg_playerIDs, Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssueChallengeToPlayersMessage.Value, Native.Library, "issueChallengeToPlayers:message:"u8), arg_playerIDs, arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_IssueChallengeToPlayersMessage.Value, Native.Library, "issueChallengeToPlayers:message:"u8), arg_playerIDs.Handle, arg_message.Handle);
         private static class Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler { internal static nint Value; }
         public AppKit.NSViewController ChallengeComposeControllerWithMessagePlayersCompletionHandler(Foundation.NSString arg_message, Foundation.NSArray arg_players, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler.Value, Native.Library, "challengeComposeControllerWithMessage:players:completionHandler:"u8), arg_message, arg_players, arg_completionHandler);
+            new AppKit.NSViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler.Value, Native.Library, "challengeComposeControllerWithMessage:players:completionHandler:"u8), arg_message.Handle, arg_players.Handle, arg_completionHandler));
         private static class Cache_ChallengeComposeControllerWithMessagePlayersCompletion { internal static nint Value; }
         public AppKit.NSViewController ChallengeComposeControllerWithMessagePlayersCompletion(Foundation.NSString arg_message, Foundation.NSArray arg_players, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletion.Value, Native.Library, "challengeComposeControllerWithMessage:players:completion:"u8), arg_message, arg_players, arg_completionHandler);
+            new AppKit.NSViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletion.Value, Native.Library, "challengeComposeControllerWithMessage:players:completion:"u8), arg_message.Handle, arg_players.Handle, arg_completionHandler));
     }
     public readonly partial struct GKAchievement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -324,76 +324,76 @@ public static unsafe partial class GameKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_LoadAchievementsWithCompletionHandler { internal static nint Value; }
         public static void LoadAchievementsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAchievementsWithCompletionHandler.Value, Native.Library, "loadAchievementsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAchievementsWithCompletionHandler.Value, Native.Library, "loadAchievementsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_ResetAchievementsWithCompletionHandler { internal static nint Value; }
         public static void ResetAchievementsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResetAchievementsWithCompletionHandler.Value, Native.Library, "resetAchievementsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResetAchievementsWithCompletionHandler.Value, Native.Library, "resetAchievementsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public GKAchievement InitWithIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GKAchievement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier);
+            new GKAchievement(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier.Handle));
         private static class Cache_InitWithIdentifierPlayer { internal static nint Value; }
         public GKAchievement InitWithIdentifierPlayer(Foundation.NSString arg_identifier, GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameKit.GKPlayer, GKAchievement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierPlayer.Value, Native.Library, "initWithIdentifier:player:"u8), arg_identifier, arg_player);
+            new GKAchievement(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierPlayer.Value, Native.Library, "initWithIdentifier:player:"u8), arg_identifier.Handle, arg_player.Handle));
         private static class Cache_ReportAchievementsWithCompletionHandler { internal static nint Value; }
         public static void ReportAchievementsWithCompletionHandler(Foundation.NSArray arg_achievements, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportAchievementsWithCompletionHandler.Value, Native.Library, "reportAchievements:withCompletionHandler:"u8), arg_achievements, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportAchievementsWithCompletionHandler.Value, Native.Library, "reportAchievements:withCompletionHandler:"u8), arg_achievements.Handle, arg_completionHandler);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_SetIdentifier { internal static nint Value; }
         public void SetIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifier.Value, Native.Library, "setIdentifier:"u8), arg_identifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifier.Value, Native.Library, "setIdentifier:"u8), arg_identifier.Handle);
         private static class Cache_PercentComplete { internal static nint Value; }
         public double PercentComplete() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PercentComplete.Value, Native.Library, "percentComplete"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PercentComplete.Value, Native.Library, "percentComplete"u8));
         private static class Cache_SetPercentComplete { internal static nint Value; }
         public void SetPercentComplete(double arg_percentComplete) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPercentComplete.Value, Native.Library, "setPercentComplete:"u8), arg_percentComplete);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetPercentComplete.Value, Native.Library, "setPercentComplete:"u8), arg_percentComplete);
         private static class Cache_IsCompleted { internal static nint Value; }
         public bool IsCompleted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompleted.Value, Native.Library, "isCompleted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCompleted.Value, Native.Library, "isCompleted"u8));
         private static class Cache_LastReportedDate { internal static nint Value; }
         public Foundation.NSDate LastReportedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastReportedDate.Value, Native.Library, "lastReportedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastReportedDate.Value, Native.Library, "lastReportedDate"u8)));
         private static class Cache_ShowsCompletionBanner { internal static nint Value; }
         public bool ShowsCompletionBanner() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsCompletionBanner.Value, Native.Library, "showsCompletionBanner"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowsCompletionBanner.Value, Native.Library, "showsCompletionBanner"u8));
         private static class Cache_SetShowsCompletionBanner { internal static nint Value; }
         public void SetShowsCompletionBanner(bool arg_showsCompletionBanner) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsCompletionBanner.Value, Native.Library, "setShowsCompletionBanner:"u8), arg_showsCompletionBanner);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowsCompletionBanner.Value, Native.Library, "setShowsCompletionBanner:"u8), arg_showsCompletionBanner);
         private static class Cache_Player { internal static nint Value; }
         public GameKit.GKPlayer Player() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8));
+            new GameKit.GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8)));
         private static class Cache_ReportAchievementWithCompletionHandler { internal static nint Value; }
         public void ReportAchievementWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportAchievementWithCompletionHandler.Value, Native.Library, "reportAchievementWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReportAchievementWithCompletionHandler.Value, Native.Library, "reportAchievementWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_IsHidden { internal static nint Value; }
         public bool IsHidden() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
         private static class Cache_InitWithIdentifierForPlayer { internal static nint Value; }
         public GKAchievement InitWithIdentifierForPlayer(Foundation.NSString arg_identifier, Foundation.NSString arg_playerID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, GKAchievement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierForPlayer.Value, Native.Library, "initWithIdentifier:forPlayer:"u8), arg_identifier, arg_playerID);
+            new GKAchievement(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierForPlayer.Value, Native.Library, "initWithIdentifier:forPlayer:"u8), arg_identifier.Handle, arg_playerID.Handle));
         private static class Cache_PlayerID { internal static nint Value; }
         public Foundation.NSString PlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8)));
         private static class Cache_SelectChallengeablePlayersWithCompletionHandler { internal static nint Value; }
         public void SelectChallengeablePlayersWithCompletionHandler(Foundation.NSArray arg_players, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectChallengeablePlayersWithCompletionHandler.Value, Native.Library, "selectChallengeablePlayers:withCompletionHandler:"u8), arg_players, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SelectChallengeablePlayersWithCompletionHandler.Value, Native.Library, "selectChallengeablePlayers:withCompletionHandler:"u8), arg_players.Handle, arg_completionHandler);
         private static class Cache_ReportAchievementsWithEligibleChallengesWithCompletionHandler { internal static nint Value; }
         public static void ReportAchievementsWithEligibleChallengesWithCompletionHandler(Foundation.NSArray arg_achievements, Foundation.NSArray arg_challenges, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportAchievementsWithEligibleChallengesWithCompletionHandler.Value, Native.Library, "reportAchievements:withEligibleChallenges:withCompletionHandler:"u8), arg_achievements, arg_challenges, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReportAchievementsWithEligibleChallengesWithCompletionHandler.Value, Native.Library, "reportAchievements:withEligibleChallenges:withCompletionHandler:"u8), arg_achievements.Handle, arg_challenges.Handle, arg_completionHandler);
         private static class Cache_IssueChallengeToPlayersMessage { internal static nint Value; }
         public void IssueChallengeToPlayersMessage(Foundation.NSArray arg_playerIDs, Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssueChallengeToPlayersMessage.Value, Native.Library, "issueChallengeToPlayers:message:"u8), arg_playerIDs, arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_IssueChallengeToPlayersMessage.Value, Native.Library, "issueChallengeToPlayers:message:"u8), arg_playerIDs.Handle, arg_message.Handle);
         private static class Cache_SelectChallengeablePlayerIDsWithCompletionHandler { internal static nint Value; }
         public void SelectChallengeablePlayerIDsWithCompletionHandler(Foundation.NSArray arg_playerIDs, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectChallengeablePlayerIDsWithCompletionHandler.Value, Native.Library, "selectChallengeablePlayerIDs:withCompletionHandler:"u8), arg_playerIDs, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SelectChallengeablePlayerIDsWithCompletionHandler.Value, Native.Library, "selectChallengeablePlayerIDs:withCompletionHandler:"u8), arg_playerIDs.Handle, arg_completionHandler);
         private static class Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler { internal static nint Value; }
         public AppKit.NSViewController ChallengeComposeControllerWithMessagePlayersCompletionHandler(Foundation.NSString arg_message, Foundation.NSArray arg_players, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler.Value, Native.Library, "challengeComposeControllerWithMessage:players:completionHandler:"u8), arg_message, arg_players, arg_completionHandler);
+            new AppKit.NSViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletionHandler.Value, Native.Library, "challengeComposeControllerWithMessage:players:completionHandler:"u8), arg_message.Handle, arg_players.Handle, arg_completionHandler));
         private static class Cache_ChallengeComposeControllerWithMessagePlayersCompletion { internal static nint Value; }
         public AppKit.NSViewController ChallengeComposeControllerWithMessagePlayersCompletion(Foundation.NSString arg_message, Foundation.NSArray arg_players, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletion.Value, Native.Library, "challengeComposeControllerWithMessage:players:completion:"u8), arg_message, arg_players, arg_completionHandler);
+            new AppKit.NSViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletion.Value, Native.Library, "challengeComposeControllerWithMessage:players:completion:"u8), arg_message.Handle, arg_players.Handle, arg_completionHandler));
     }
     public readonly partial struct GKViewControllerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -411,19 +411,19 @@ public static unsafe partial class GameKit
         public AppKit.NSResponder AsNSResponder => new(Handle);
         private static class Cache_PresentViewController { internal static nint Value; }
         public bool PresentViewController(AppKit.NSViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSViewController, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentViewController.Value, Native.Library, "presentViewController:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PresentViewController.Value, Native.Library, "presentViewController:"u8), arg_viewController.Handle);
         private static class Cache_Dismiss { internal static nint Value; }
         public void Dismiss(ObjCRuntime.ObjCObject arg_sender) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dismiss.Value, Native.Library, "dismiss:"u8), arg_sender);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Dismiss.Value, Native.Library, "dismiss:"u8), arg_sender.Handle);
         private static class Cache_ParentWindow { internal static nint Value; }
         public AppKit.NSWindow ParentWindow() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParentWindow.Value, Native.Library, "parentWindow"u8));
+            new AppKit.NSWindow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParentWindow.Value, Native.Library, "parentWindow"u8)));
         private static class Cache_SetParentWindow { internal static nint Value; }
         public void SetParentWindow(AppKit.NSWindow arg_parentWindow) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParentWindow.Value, Native.Library, "setParentWindow:"u8), arg_parentWindow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParentWindow.Value, Native.Library, "setParentWindow:"u8), arg_parentWindow.Handle);
         private static class Cache_SharedDialogController { internal static nint Value; }
         public static GameKit.GKDialogController SharedDialogController() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKDialogController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedDialogController.Value, Native.Library, "sharedDialogController"u8));
+            new GameKit.GKDialogController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedDialogController.Value, Native.Library, "sharedDialogController"u8)));
     }
     public readonly partial struct GKGameCenterViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -435,52 +435,52 @@ public static unsafe partial class GameKit
         public GameKit.GKViewControllerProtocol AsGKViewControllerProtocol => new(Handle);
         private static class Cache_GameCenterDelegate { internal static nint Value; }
         public GameKit.GKGameCenterControllerDelegateProtocol GameCenterDelegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameCenterControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GameCenterDelegate.Value, Native.Library, "gameCenterDelegate"u8));
+            new GameKit.GKGameCenterControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GameCenterDelegate.Value, Native.Library, "gameCenterDelegate"u8)));
         private static class Cache_SetGameCenterDelegate { internal static nint Value; }
         public void SetGameCenterDelegate(GameKit.GKGameCenterControllerDelegateProtocol arg_gameCenterDelegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameCenterControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGameCenterDelegate.Value, Native.Library, "setGameCenterDelegate:"u8), arg_gameCenterDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGameCenterDelegate.Value, Native.Library, "setGameCenterDelegate:"u8), arg_gameCenterDelegate.Handle);
         private static class Cache_InitWithState { internal static nint Value; }
         public GKGameCenterViewController InitWithState(GameKit.GKGameCenterViewControllerState arg_state) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameCenterViewControllerState, GKGameCenterViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithState.Value, Native.Library, "initWithState:"u8), arg_state);
+            new GKGameCenterViewController(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithState.Value, Native.Library, "initWithState:"u8), (long)arg_state));
         private static class Cache_InitWithLeaderboardIDPlayerScopeTimeScope { internal static nint Value; }
         public GKGameCenterViewController InitWithLeaderboardIDPlayerScopeTimeScope(Foundation.NSString arg_leaderboardID, GameKit.GKLeaderboardPlayerScope arg_playerScope, GameKit.GKLeaderboardTimeScope arg_timeScope) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameKit.GKLeaderboardPlayerScope, GameKit.GKLeaderboardTimeScope, GKGameCenterViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardIDPlayerScopeTimeScope.Value, Native.Library, "initWithLeaderboardID:playerScope:timeScope:"u8), arg_leaderboardID, arg_playerScope, arg_timeScope);
+            new GKGameCenterViewController(PommeFrameworksDispatch.msg_nint_nint_nint_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardIDPlayerScopeTimeScope.Value, Native.Library, "initWithLeaderboardID:playerScope:timeScope:"u8), arg_leaderboardID.Handle, (long)arg_playerScope, (long)arg_timeScope));
         private static class Cache_InitWithLeaderboardPlayerScope { internal static nint Value; }
         public GKGameCenterViewController InitWithLeaderboardPlayerScope(GameKit.GKLeaderboard arg_leaderboard, GameKit.GKLeaderboardPlayerScope arg_playerScope) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboard, GameKit.GKLeaderboardPlayerScope, GKGameCenterViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardPlayerScope.Value, Native.Library, "initWithLeaderboard:playerScope:"u8), arg_leaderboard, arg_playerScope);
+            new GKGameCenterViewController(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardPlayerScope.Value, Native.Library, "initWithLeaderboard:playerScope:"u8), arg_leaderboard.Handle, (long)arg_playerScope));
         private static class Cache_InitWithLeaderboardSetID { internal static nint Value; }
         public GKGameCenterViewController InitWithLeaderboardSetID(Foundation.NSString arg_leaderboardSetID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GKGameCenterViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardSetID.Value, Native.Library, "initWithLeaderboardSetID:"u8), arg_leaderboardSetID);
+            new GKGameCenterViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLeaderboardSetID.Value, Native.Library, "initWithLeaderboardSetID:"u8), arg_leaderboardSetID.Handle));
         private static class Cache_InitWithAchievementID { internal static nint Value; }
         public GKGameCenterViewController InitWithAchievementID(Foundation.NSString arg_achievementID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GKGameCenterViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAchievementID.Value, Native.Library, "initWithAchievementID:"u8), arg_achievementID);
+            new GKGameCenterViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAchievementID.Value, Native.Library, "initWithAchievementID:"u8), arg_achievementID.Handle));
         private static class Cache_InitWithPlayer { internal static nint Value; }
         public GKGameCenterViewController InitWithPlayer(GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GKGameCenterViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayer.Value, Native.Library, "initWithPlayer:"u8), arg_player);
+            new GKGameCenterViewController(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayer.Value, Native.Library, "initWithPlayer:"u8), arg_player.Handle));
         private static class Cache_ViewState { internal static nint Value; }
         public GameKit.GKGameCenterViewControllerState ViewState() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameCenterViewControllerState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ViewState.Value, Native.Library, "viewState"u8));
+            (GameKit.GKGameCenterViewControllerState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_ViewState.Value, Native.Library, "viewState"u8));
         private static class Cache_SetViewState { internal static nint Value; }
         public void SetViewState(GameKit.GKGameCenterViewControllerState arg_viewState) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameCenterViewControllerState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetViewState.Value, Native.Library, "setViewState:"u8), arg_viewState);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetViewState.Value, Native.Library, "setViewState:"u8), (long)arg_viewState);
         private static class Cache_LeaderboardTimeScope { internal static nint Value; }
         public GameKit.GKLeaderboardTimeScope LeaderboardTimeScope() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardTimeScope>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardTimeScope.Value, Native.Library, "leaderboardTimeScope"u8));
+            (GameKit.GKLeaderboardTimeScope)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardTimeScope.Value, Native.Library, "leaderboardTimeScope"u8));
         private static class Cache_SetLeaderboardTimeScope { internal static nint Value; }
         public void SetLeaderboardTimeScope(GameKit.GKLeaderboardTimeScope arg_leaderboardTimeScope) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardTimeScope, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardTimeScope.Value, Native.Library, "setLeaderboardTimeScope:"u8), arg_leaderboardTimeScope);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardTimeScope.Value, Native.Library, "setLeaderboardTimeScope:"u8), (long)arg_leaderboardTimeScope);
         private static class Cache_LeaderboardIdentifier { internal static nint Value; }
         public Foundation.NSString LeaderboardIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardIdentifier.Value, Native.Library, "leaderboardIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardIdentifier.Value, Native.Library, "leaderboardIdentifier"u8)));
         private static class Cache_SetLeaderboardIdentifier { internal static nint Value; }
         public void SetLeaderboardIdentifier(Foundation.NSString arg_leaderboardIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardIdentifier.Value, Native.Library, "setLeaderboardIdentifier:"u8), arg_leaderboardIdentifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardIdentifier.Value, Native.Library, "setLeaderboardIdentifier:"u8), arg_leaderboardIdentifier.Handle);
         private static class Cache_LeaderboardCategory { internal static nint Value; }
         public Foundation.NSString LeaderboardCategory() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardCategory.Value, Native.Library, "leaderboardCategory"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardCategory.Value, Native.Library, "leaderboardCategory"u8)));
         private static class Cache_SetLeaderboardCategory { internal static nint Value; }
         public void SetLeaderboardCategory(Foundation.NSString arg_leaderboardCategory) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardCategory.Value, Native.Library, "setLeaderboardCategory:"u8), arg_leaderboardCategory);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardCategory.Value, Native.Library, "setLeaderboardCategory:"u8), arg_leaderboardCategory.Handle);
     }
     public readonly partial struct GKGameCenterControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -491,7 +491,7 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GameCenterViewControllerDidFinish { internal static nint Value; }
         public void GameCenterViewControllerDidFinish(GameKit.GKGameCenterViewController arg_gameCenterViewController) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameCenterViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GameCenterViewControllerDidFinish.Value, Native.Library, "gameCenterViewControllerDidFinish:"u8), arg_gameCenterViewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GameCenterViewControllerDidFinish.Value, Native.Library, "gameCenterViewControllerDidFinish:"u8), arg_gameCenterViewController.Handle);
     }
     public readonly partial struct GKAccessPoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -502,79 +502,79 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TriggerAccessPointWithHandler { internal static nint Value; }
         public void TriggerAccessPointWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithHandler.Value, Native.Library, "triggerAccessPointWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithHandler.Value, Native.Library, "triggerAccessPointWithHandler:"u8), arg_handler);
         private static class Cache_TriggerAccessPointWithStateHandler { internal static nint Value; }
         public void TriggerAccessPointWithStateHandler(GameKit.GKGameCenterViewControllerState arg_state, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameCenterViewControllerState, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithStateHandler.Value, Native.Library, "triggerAccessPointWithState:handler:"u8), arg_state, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithStateHandler.Value, Native.Library, "triggerAccessPointWithState:handler:"u8), (long)arg_state, arg_handler);
         private static class Cache_TriggerAccessPointWithAchievementIDHandler { internal static nint Value; }
         public void TriggerAccessPointWithAchievementIDHandler(Foundation.NSString arg_achievementID, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithAchievementIDHandler.Value, Native.Library, "triggerAccessPointWithAchievementID:handler:"u8), arg_achievementID, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithAchievementIDHandler.Value, Native.Library, "triggerAccessPointWithAchievementID:handler:"u8), arg_achievementID.Handle, arg_handler);
         private static class Cache_TriggerAccessPointWithLeaderboardSetIDHandler { internal static nint Value; }
         public void TriggerAccessPointWithLeaderboardSetIDHandler(Foundation.NSString arg_leaderboardSetID, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithLeaderboardSetIDHandler.Value, Native.Library, "triggerAccessPointWithLeaderboardSetID:handler:"u8), arg_leaderboardSetID, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithLeaderboardSetIDHandler.Value, Native.Library, "triggerAccessPointWithLeaderboardSetID:handler:"u8), arg_leaderboardSetID.Handle, arg_handler);
         private static class Cache_TriggerAccessPointWithLeaderboardIDPlayerScopeTimeScopeHandler { internal static nint Value; }
         public void TriggerAccessPointWithLeaderboardIDPlayerScopeTimeScopeHandler(Foundation.NSString arg_leaderboardID, GameKit.GKLeaderboardPlayerScope arg_playerScope, GameKit.GKLeaderboardTimeScope arg_timeScope, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameKit.GKLeaderboardPlayerScope, GameKit.GKLeaderboardTimeScope, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithLeaderboardIDPlayerScopeTimeScopeHandler.Value, Native.Library, "triggerAccessPointWithLeaderboardID:playerScope:timeScope:handler:"u8), arg_leaderboardID, arg_playerScope, arg_timeScope, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithLeaderboardIDPlayerScopeTimeScopeHandler.Value, Native.Library, "triggerAccessPointWithLeaderboardID:playerScope:timeScope:handler:"u8), arg_leaderboardID.Handle, (long)arg_playerScope, (long)arg_timeScope, arg_handler);
         private static class Cache_TriggerAccessPointWithPlayerHandler { internal static nint Value; }
         public void TriggerAccessPointWithPlayerHandler(GameKit.GKPlayer arg_player, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithPlayerHandler.Value, Native.Library, "triggerAccessPointWithPlayer:handler:"u8), arg_player, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithPlayerHandler.Value, Native.Library, "triggerAccessPointWithPlayer:handler:"u8), arg_player.Handle, arg_handler);
         private static class Cache_TriggerAccessPointForPlayTogetherWithHandler { internal static nint Value; }
         public void TriggerAccessPointForPlayTogetherWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointForPlayTogetherWithHandler.Value, Native.Library, "triggerAccessPointForPlayTogetherWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointForPlayTogetherWithHandler.Value, Native.Library, "triggerAccessPointForPlayTogetherWithHandler:"u8), arg_handler);
         private static class Cache_TriggerAccessPointForChallengesWithHandler { internal static nint Value; }
         public void TriggerAccessPointForChallengesWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointForChallengesWithHandler.Value, Native.Library, "triggerAccessPointForChallengesWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointForChallengesWithHandler.Value, Native.Library, "triggerAccessPointForChallengesWithHandler:"u8), arg_handler);
         private static class Cache_TriggerAccessPointWithChallengeDefinitionIDHandler { internal static nint Value; }
         public void TriggerAccessPointWithChallengeDefinitionIDHandler(Foundation.NSString arg_challengeDefinitionID, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithChallengeDefinitionIDHandler.Value, Native.Library, "triggerAccessPointWithChallengeDefinitionID:handler:"u8), arg_challengeDefinitionID, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithChallengeDefinitionIDHandler.Value, Native.Library, "triggerAccessPointWithChallengeDefinitionID:handler:"u8), arg_challengeDefinitionID.Handle, arg_handler);
         private static class Cache_TriggerAccessPointWithGameActivityDefinitionIDHandler { internal static nint Value; }
         public void TriggerAccessPointWithGameActivityDefinitionIDHandler(Foundation.NSString arg_gameActivityDefinitionID, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithGameActivityDefinitionIDHandler.Value, Native.Library, "triggerAccessPointWithGameActivityDefinitionID:handler:"u8), arg_gameActivityDefinitionID, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithGameActivityDefinitionIDHandler.Value, Native.Library, "triggerAccessPointWithGameActivityDefinitionID:handler:"u8), arg_gameActivityDefinitionID.Handle, arg_handler);
         private static class Cache_TriggerAccessPointWithGameActivityHandler { internal static nint Value; }
         public void TriggerAccessPointWithGameActivityHandler(GameKit.GKGameActivity arg_gameActivity, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameActivity, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithGameActivityHandler.Value, Native.Library, "triggerAccessPointWithGameActivity:handler:"u8), arg_gameActivity, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointWithGameActivityHandler.Value, Native.Library, "triggerAccessPointWithGameActivity:handler:"u8), arg_gameActivity.Handle, arg_handler);
         private static class Cache_TriggerAccessPointForFriendingWithHandler { internal static nint Value; }
         public void TriggerAccessPointForFriendingWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointForFriendingWithHandler.Value, Native.Library, "triggerAccessPointForFriendingWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointForFriendingWithHandler.Value, Native.Library, "triggerAccessPointForFriendingWithHandler:"u8), arg_handler);
         private static class Cache_TriggerAccessPointForArcadeWithHandler { internal static nint Value; }
         public void TriggerAccessPointForArcadeWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointForArcadeWithHandler.Value, Native.Library, "triggerAccessPointForArcadeWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TriggerAccessPointForArcadeWithHandler.Value, Native.Library, "triggerAccessPointForArcadeWithHandler:"u8), arg_handler);
         private static class Cache_Shared { internal static nint Value; }
         public static GameKit.GKAccessPoint Shared() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAccessPoint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Shared.Value, Native.Library, "shared"u8));
+            new GameKit.GKAccessPoint(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Shared.Value, Native.Library, "shared"u8)));
         private static class Cache_IsActive { internal static nint Value; }
         public bool IsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
         private static class Cache_SetActive { internal static nint Value; }
         public void SetActive(bool arg_active) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActive.Value, Native.Library, "setActive:"u8), arg_active);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetActive.Value, Native.Library, "setActive:"u8), arg_active);
         private static class Cache_IsVisible { internal static nint Value; }
         public bool IsVisible() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVisible.Value, Native.Library, "isVisible"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsVisible.Value, Native.Library, "isVisible"u8));
         private static class Cache_IsPresentingGameCenter { internal static nint Value; }
         public bool IsPresentingGameCenter() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPresentingGameCenter.Value, Native.Library, "isPresentingGameCenter"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPresentingGameCenter.Value, Native.Library, "isPresentingGameCenter"u8));
         private static class Cache_ShowHighlights { internal static nint Value; }
         public bool ShowHighlights() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowHighlights.Value, Native.Library, "showHighlights"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowHighlights.Value, Native.Library, "showHighlights"u8));
         private static class Cache_SetShowHighlights { internal static nint Value; }
         public void SetShowHighlights(bool arg_showHighlights) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowHighlights.Value, Native.Library, "setShowHighlights:"u8), arg_showHighlights);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowHighlights.Value, Native.Library, "setShowHighlights:"u8), arg_showHighlights);
         private static class Cache_Location { internal static nint Value; }
         public GameKit.GKAccessPointLocation Location() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAccessPointLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
+            (GameKit.GKAccessPointLocation)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
         private static class Cache_SetLocation { internal static nint Value; }
         public void SetLocation(GameKit.GKAccessPointLocation arg_location) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAccessPointLocation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocation.Value, Native.Library, "setLocation:"u8), arg_location);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocation.Value, Native.Library, "setLocation:"u8), (long)arg_location);
         private static class Cache_FrameInScreenCoordinates { internal static nint Value; }
         public CoreFoundation.CGRect FrameInScreenCoordinates() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameInScreenCoordinates.Value, Native.Library, "frameInScreenCoordinates"u8));
+            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_FrameInScreenCoordinates.Value, Native.Library, "frameInScreenCoordinates"u8));
         private static class Cache_ParentWindow { internal static nint Value; }
         public AppKit.NSWindow ParentWindow() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParentWindow.Value, Native.Library, "parentWindow"u8));
+            new AppKit.NSWindow(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParentWindow.Value, Native.Library, "parentWindow"u8)));
         private static class Cache_SetParentWindow { internal static nint Value; }
         public void SetParentWindow(AppKit.NSWindow arg_parentWindow) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParentWindow.Value, Native.Library, "setParentWindow:"u8), arg_parentWindow);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetParentWindow.Value, Native.Library, "setParentWindow:"u8), arg_parentWindow.Handle);
     }
     public readonly partial struct GKGameActivity(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -585,109 +585,109 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartWithDefinitionPartyCodeError { internal static nint Value; }
         public static GameKit.GKGameActivity StartWithDefinitionPartyCodeError(GameKit.GKGameActivityDefinition arg_activityDefinition, Foundation.NSString arg_partyCode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameActivityDefinition, Foundation.NSString, Foundation.NSError*, GameKit.GKGameActivity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartWithDefinitionPartyCodeError.Value, Native.Library, "startWithDefinition:partyCode:error:"u8), arg_activityDefinition, arg_partyCode, arg_error);
+            new GameKit.GKGameActivity(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartWithDefinitionPartyCodeError.Value, Native.Library, "startWithDefinition:partyCode:error:"u8), arg_activityDefinition.Handle, arg_partyCode.Handle, arg_error));
         private static class Cache_StartWithDefinitionError { internal static nint Value; }
         public static GameKit.GKGameActivity StartWithDefinitionError(GameKit.GKGameActivityDefinition arg_activityDefinition, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameActivityDefinition, Foundation.NSError*, GameKit.GKGameActivity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartWithDefinitionError.Value, Native.Library, "startWithDefinition:error:"u8), arg_activityDefinition, arg_error);
+            new GameKit.GKGameActivity(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartWithDefinitionError.Value, Native.Library, "startWithDefinition:error:"u8), arg_activityDefinition.Handle, arg_error));
         private static class Cache_IsValidPartyCode { internal static nint Value; }
         public static bool IsValidPartyCode(Foundation.NSString arg_partyCode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsValidPartyCode.Value, Native.Library, "isValidPartyCode:"u8), arg_partyCode);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsValidPartyCode.Value, Native.Library, "isValidPartyCode:"u8), arg_partyCode.Handle);
         private static class Cache_InitWithDefinition { internal static nint Value; }
         public GKGameActivity InitWithDefinition(GameKit.GKGameActivityDefinition arg_activityDefinition) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameActivityDefinition, GKGameActivity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDefinition.Value, Native.Library, "initWithDefinition:"u8), arg_activityDefinition);
+            new GKGameActivity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDefinition.Value, Native.Library, "initWithDefinition:"u8), arg_activityDefinition.Handle));
         private static class Cache_Start { internal static nint Value; }
         public void Start() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
         private static class Cache_Pause { internal static nint Value; }
         public void Pause() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Pause.Value, Native.Library, "pause"u8));
         private static class Cache_Resume { internal static nint Value; }
         public void Resume() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Resume.Value, Native.Library, "resume"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Resume.Value, Native.Library, "resume"u8));
         private static class Cache_End { internal static nint Value; }
         public void End() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
         private static class Cache_SetScoreOnLeaderboardToScoreContext { internal static nint Value; }
         public void SetScoreOnLeaderboardToScoreContext(GameKit.GKLeaderboard arg_leaderboard, nint arg_score, nuint arg_context) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboard, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScoreOnLeaderboardToScoreContext.Value, Native.Library, "setScoreOnLeaderboard:toScore:context:"u8), arg_leaderboard, arg_score, arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScoreOnLeaderboardToScoreContext.Value, Native.Library, "setScoreOnLeaderboard:toScore:context:"u8), arg_leaderboard.Handle, arg_score, arg_context);
         private static class Cache_SetScoreOnLeaderboardToScore { internal static nint Value; }
         public void SetScoreOnLeaderboardToScore(GameKit.GKLeaderboard arg_leaderboard, nint arg_score) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboard, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetScoreOnLeaderboardToScore.Value, Native.Library, "setScoreOnLeaderboard:toScore:"u8), arg_leaderboard, arg_score);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScoreOnLeaderboardToScore.Value, Native.Library, "setScoreOnLeaderboard:toScore:"u8), arg_leaderboard.Handle, arg_score);
         private static class Cache_GetScoreOnLeaderboard { internal static nint Value; }
         public GameKit.GKLeaderboardScore GetScoreOnLeaderboard(GameKit.GKLeaderboard arg_leaderboard) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboard, GameKit.GKLeaderboardScore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetScoreOnLeaderboard.Value, Native.Library, "getScoreOnLeaderboard:"u8), arg_leaderboard);
+            new GameKit.GKLeaderboardScore(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetScoreOnLeaderboard.Value, Native.Library, "getScoreOnLeaderboard:"u8), arg_leaderboard.Handle));
         private static class Cache_RemoveScoresFromLeaderboards { internal static nint Value; }
         public void RemoveScoresFromLeaderboards(Foundation.NSArray arg_leaderboards) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveScoresFromLeaderboards.Value, Native.Library, "removeScoresFromLeaderboards:"u8), arg_leaderboards);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveScoresFromLeaderboards.Value, Native.Library, "removeScoresFromLeaderboards:"u8), arg_leaderboards.Handle);
         private static class Cache_SetProgressOnAchievementToPercentComplete { internal static nint Value; }
         public void SetProgressOnAchievementToPercentComplete(GameKit.GKAchievement arg_achievement, double arg_percentComplete) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAchievement, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProgressOnAchievementToPercentComplete.Value, Native.Library, "setProgressOnAchievement:toPercentComplete:"u8), arg_achievement, arg_percentComplete);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetProgressOnAchievementToPercentComplete.Value, Native.Library, "setProgressOnAchievement:toPercentComplete:"u8), arg_achievement.Handle, arg_percentComplete);
         private static class Cache_SetAchievementCompleted { internal static nint Value; }
         public void SetAchievementCompleted(GameKit.GKAchievement arg_achievement) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAchievement, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAchievementCompleted.Value, Native.Library, "setAchievementCompleted:"u8), arg_achievement);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAchievementCompleted.Value, Native.Library, "setAchievementCompleted:"u8), arg_achievement.Handle);
         private static class Cache_GetProgressOnAchievement { internal static nint Value; }
         public double GetProgressOnAchievement(GameKit.GKAchievement arg_achievement) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAchievement, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetProgressOnAchievement.Value, Native.Library, "getProgressOnAchievement:"u8), arg_achievement);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_GetProgressOnAchievement.Value, Native.Library, "getProgressOnAchievement:"u8), arg_achievement.Handle);
         private static class Cache_RemoveAchievements { internal static nint Value; }
         public void RemoveAchievements(Foundation.NSArray arg_achievements) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAchievements.Value, Native.Library, "removeAchievements:"u8), arg_achievements);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAchievements.Value, Native.Library, "removeAchievements:"u8), arg_achievements.Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_ActivityDefinition { internal static nint Value; }
         public GameKit.GKGameActivityDefinition ActivityDefinition() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameActivityDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityDefinition.Value, Native.Library, "activityDefinition"u8));
+            new GameKit.GKGameActivityDefinition(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActivityDefinition.Value, Native.Library, "activityDefinition"u8)));
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_SetProperties { internal static nint Value; }
         public void SetProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties.Handle);
         private static class Cache_State { internal static nint Value; }
         public GameKit.GKGameActivityState State() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameActivityState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (GameKit.GKGameActivityState)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_PartyCode { internal static nint Value; }
         public Foundation.NSString PartyCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PartyCode.Value, Native.Library, "partyCode"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PartyCode.Value, Native.Library, "partyCode"u8)));
         private static class Cache_PartyURL { internal static nint Value; }
         public Foundation.NSURL PartyURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PartyURL.Value, Native.Library, "partyURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PartyURL.Value, Native.Library, "partyURL"u8)));
         private static class Cache_CreationDate { internal static nint Value; }
         public Foundation.NSDate CreationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8)));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8)));
         private static class Cache_LastResumeDate { internal static nint Value; }
         public Foundation.NSDate LastResumeDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastResumeDate.Value, Native.Library, "lastResumeDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastResumeDate.Value, Native.Library, "lastResumeDate"u8)));
         private static class Cache_EndDate { internal static nint Value; }
         public Foundation.NSDate EndDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_Achievements { internal static nint Value; }
         public Foundation.NSSet Achievements() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Achievements.Value, Native.Library, "achievements"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Achievements.Value, Native.Library, "achievements"u8)));
         private static class Cache_LeaderboardScores { internal static nint Value; }
         public Foundation.NSSet LeaderboardScores() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardScores.Value, Native.Library, "leaderboardScores"u8));
+            new Foundation.NSSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardScores.Value, Native.Library, "leaderboardScores"u8)));
         private static class Cache_ValidPartyCodeAlphabet { internal static nint Value; }
         public static Foundation.NSArray ValidPartyCodeAlphabet() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidPartyCodeAlphabet.Value, Native.Library, "validPartyCodeAlphabet"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValidPartyCodeAlphabet.Value, Native.Library, "validPartyCodeAlphabet"u8)));
         private static class Cache_MakeMatchRequest { internal static nint Value; }
         public GameKit.GKMatchRequest MakeMatchRequest() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeMatchRequest.Value, Native.Library, "makeMatchRequest"u8));
+            new GameKit.GKMatchRequest(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MakeMatchRequest.Value, Native.Library, "makeMatchRequest"u8)));
         private static class Cache_FindMatchWithCompletionHandler { internal static nint Value; }
         public void FindMatchWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FindMatchWithCompletionHandler.Value, Native.Library, "findMatchWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FindMatchWithCompletionHandler.Value, Native.Library, "findMatchWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_FindPlayersForHostedMatchWithCompletionHandler { internal static nint Value; }
         public void FindPlayersForHostedMatchWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FindPlayersForHostedMatchWithCompletionHandler.Value, Native.Library, "findPlayersForHostedMatchWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FindPlayersForHostedMatchWithCompletionHandler.Value, Native.Library, "findPlayersForHostedMatchWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_CheckPendingGameActivityExistenceWithCompletionHandler { internal static nint Value; }
         public static void CheckPendingGameActivityExistenceWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckPendingGameActivityExistenceWithCompletionHandler.Value, Native.Library, "checkPendingGameActivityExistenceWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckPendingGameActivityExistenceWithCompletionHandler.Value, Native.Library, "checkPendingGameActivityExistenceWithCompletionHandler:"u8), arg_completionHandler);
     }
     public readonly partial struct GKGameActivityDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -698,55 +698,55 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadAchievementDescriptionsWithCompletionHandler { internal static nint Value; }
         public void LoadAchievementDescriptionsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadAchievementDescriptionsWithCompletionHandler.Value, Native.Library, "loadAchievementDescriptionsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadAchievementDescriptionsWithCompletionHandler.Value, Native.Library, "loadAchievementDescriptionsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadLeaderboardsWithCompletionHandler { internal static nint Value; }
         public void LoadLeaderboardsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithCompletionHandler.Value, Native.Library, "loadLeaderboardsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithCompletionHandler.Value, Native.Library, "loadLeaderboardsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadImageWithCompletionHandler { internal static nint Value; }
         public void LoadImageWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_GroupIdentifier { internal static nint Value; }
         public Foundation.NSString GroupIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_Details { internal static nint Value; }
         public Foundation.NSString Details() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Details.Value, Native.Library, "details"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Details.Value, Native.Library, "details"u8)));
         private static class Cache_DefaultProperties { internal static nint Value; }
         public Foundation.NSDictionary DefaultProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultProperties.Value, Native.Library, "defaultProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DefaultProperties.Value, Native.Library, "defaultProperties"u8)));
         private static class Cache_FallbackURL { internal static nint Value; }
         public Foundation.NSURL FallbackURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FallbackURL.Value, Native.Library, "fallbackURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FallbackURL.Value, Native.Library, "fallbackURL"u8)));
         private static class Cache_SupportsPartyCode { internal static nint Value; }
         public bool SupportsPartyCode() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsPartyCode.Value, Native.Library, "supportsPartyCode"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsPartyCode.Value, Native.Library, "supportsPartyCode"u8));
         private static class Cache_MaxPlayers { internal static nint Value; }
         public Foundation.NSNumber MaxPlayers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxPlayers.Value, Native.Library, "maxPlayers"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaxPlayers.Value, Native.Library, "maxPlayers"u8)));
         private static class Cache_MinPlayers { internal static nint Value; }
         public Foundation.NSNumber MinPlayers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinPlayers.Value, Native.Library, "minPlayers"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinPlayers.Value, Native.Library, "minPlayers"u8)));
         private static class Cache_SupportsUnlimitedPlayers { internal static nint Value; }
         public bool SupportsUnlimitedPlayers() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsUnlimitedPlayers.Value, Native.Library, "supportsUnlimitedPlayers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsUnlimitedPlayers.Value, Native.Library, "supportsUnlimitedPlayers"u8));
         private static class Cache_PlayStyle { internal static nint Value; }
         public GameKit.GKGameActivityPlayStyle PlayStyle() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameActivityPlayStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayStyle.Value, Native.Library, "playStyle"u8));
+            (GameKit.GKGameActivityPlayStyle)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PlayStyle.Value, Native.Library, "playStyle"u8));
         private static class Cache_ReleaseState { internal static nint Value; }
         public GameKit.GKReleaseState ReleaseState() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKReleaseState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseState.Value, Native.Library, "releaseState"u8));
+            (GameKit.GKReleaseState)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReleaseState.Value, Native.Library, "releaseState"u8));
         private static class Cache_LoadGameActivityDefinitionsWithCompletionHandler { internal static nint Value; }
         public static void LoadGameActivityDefinitionsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadGameActivityDefinitionsWithCompletionHandler.Value, Native.Library, "loadGameActivityDefinitionsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadGameActivityDefinitionsWithCompletionHandler.Value, Native.Library, "loadGameActivityDefinitionsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadGameActivityDefinitionsWithIDsCompletionHandler { internal static nint Value; }
         public static void LoadGameActivityDefinitionsWithIDsCompletionHandler(Foundation.NSArray arg_activityDefinitionIDs, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadGameActivityDefinitionsWithIDsCompletionHandler.Value, Native.Library, "loadGameActivityDefinitionsWithIDs:completionHandler:"u8), arg_activityDefinitionIDs, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadGameActivityDefinitionsWithIDsCompletionHandler.Value, Native.Library, "loadGameActivityDefinitionsWithIDs:completionHandler:"u8), arg_activityDefinitionIDs.Handle, arg_completionHandler);
     }
     public readonly partial struct GKAchievementDescription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -759,55 +759,55 @@ public static unsafe partial class GameKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_LoadAchievementDescriptionsWithCompletionHandler { internal static nint Value; }
         public static void LoadAchievementDescriptionsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAchievementDescriptionsWithCompletionHandler.Value, Native.Library, "loadAchievementDescriptionsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAchievementDescriptionsWithCompletionHandler.Value, Native.Library, "loadAchievementDescriptionsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_GroupIdentifier { internal static nint Value; }
         public Foundation.NSString GroupIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_AchievedDescription { internal static nint Value; }
         public Foundation.NSString AchievedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AchievedDescription.Value, Native.Library, "achievedDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AchievedDescription.Value, Native.Library, "achievedDescription"u8)));
         private static class Cache_UnachievedDescription { internal static nint Value; }
         public Foundation.NSString UnachievedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnachievedDescription.Value, Native.Library, "unachievedDescription"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UnachievedDescription.Value, Native.Library, "unachievedDescription"u8)));
         private static class Cache_MaximumPoints { internal static nint Value; }
         public nint MaximumPoints() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumPoints.Value, Native.Library, "maximumPoints"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaximumPoints.Value, Native.Library, "maximumPoints"u8));
         private static class Cache_IsHidden { internal static nint Value; }
         public bool IsHidden() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
         private static class Cache_IsReplayable { internal static nint Value; }
         public bool IsReplayable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsReplayable.Value, Native.Library, "isReplayable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsReplayable.Value, Native.Library, "isReplayable"u8));
         private static class Cache_RarityPercent { internal static nint Value; }
         public Foundation.NSNumber RarityPercent() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RarityPercent.Value, Native.Library, "rarityPercent"u8));
+            new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RarityPercent.Value, Native.Library, "rarityPercent"u8)));
         private static class Cache_ReleaseState { internal static nint Value; }
         public GameKit.GKReleaseState ReleaseState() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKReleaseState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseState.Value, Native.Library, "releaseState"u8));
+            (GameKit.GKReleaseState)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReleaseState.Value, Native.Library, "releaseState"u8));
         private static class Cache_ActivityIdentifier { internal static nint Value; }
         public Foundation.NSString ActivityIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityIdentifier.Value, Native.Library, "activityIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActivityIdentifier.Value, Native.Library, "activityIdentifier"u8)));
         private static class Cache_ActivityProperties { internal static nint Value; }
         public Foundation.NSDictionary ActivityProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityProperties.Value, Native.Library, "activityProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActivityProperties.Value, Native.Library, "activityProperties"u8)));
         private static class Cache_LoadImageWithCompletionHandler { internal static nint Value; }
         public void LoadImageWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_IncompleteAchievementImage { internal static nint Value; }
         public static AppKit.NSImage IncompleteAchievementImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IncompleteAchievementImage.Value, Native.Library, "incompleteAchievementImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IncompleteAchievementImage.Value, Native.Library, "incompleteAchievementImage"u8)));
         private static class Cache_PlaceholderCompletedAchievementImage { internal static nint Value; }
         public static AppKit.NSImage PlaceholderCompletedAchievementImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlaceholderCompletedAchievementImage.Value, Native.Library, "placeholderCompletedAchievementImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlaceholderCompletedAchievementImage.Value, Native.Library, "placeholderCompletedAchievementImage"u8)));
         private static class Cache_Image { internal static nint Value; }
         public AppKit.NSImage Image() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8)));
     }
     public readonly partial struct GKLeaderboardScore(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -818,28 +818,28 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Player { internal static nint Value; }
         public GameKit.GKPlayer Player() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8));
+            new GameKit.GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8)));
         private static class Cache_SetPlayer { internal static nint Value; }
         public void SetPlayer(GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayer.Value, Native.Library, "setPlayer:"u8), arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayer.Value, Native.Library, "setPlayer:"u8), arg_player.Handle);
         private static class Cache_Value { internal static nint Value; }
         public nint Value() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(nint arg_value) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValue.Value, Native.Library, "setValue:"u8), arg_value);
         private static class Cache_Context { internal static nint Value; }
         public nuint Context() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8));
         private static class Cache_SetContext { internal static nint Value; }
         public void SetContext(nuint arg_context) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContext.Value, Native.Library, "setContext:"u8), arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContext.Value, Native.Library, "setContext:"u8), arg_context);
         private static class Cache_LeaderboardID { internal static nint Value; }
         public Foundation.NSString LeaderboardID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardID.Value, Native.Library, "leaderboardID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardID.Value, Native.Library, "leaderboardID"u8)));
         private static class Cache_SetLeaderboardID { internal static nint Value; }
         public void SetLeaderboardID(Foundation.NSString arg_leaderboardID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardID.Value, Native.Library, "setLeaderboardID:"u8), arg_leaderboardID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardID.Value, Native.Library, "setLeaderboardID:"u8), arg_leaderboardID.Handle);
     }
     public readonly partial struct GKAchievementViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -850,10 +850,10 @@ public static unsafe partial class GameKit
         public GameKit.GKGameCenterViewController AsGKGameCenterViewController => new(Handle);
         private static class Cache_AchievementDelegate { internal static nint Value; }
         public GameKit.GKAchievementViewControllerDelegateProtocol AchievementDelegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAchievementViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AchievementDelegate.Value, Native.Library, "achievementDelegate"u8));
+            new GameKit.GKAchievementViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AchievementDelegate.Value, Native.Library, "achievementDelegate"u8)));
         private static class Cache_SetAchievementDelegate { internal static nint Value; }
         public void SetAchievementDelegate(GameKit.GKAchievementViewControllerDelegateProtocol arg_achievementDelegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAchievementViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAchievementDelegate.Value, Native.Library, "setAchievementDelegate:"u8), arg_achievementDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAchievementDelegate.Value, Native.Library, "setAchievementDelegate:"u8), arg_achievementDelegate.Handle);
     }
     public readonly partial struct GKAchievementViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -864,7 +864,7 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AchievementViewControllerDidFinish { internal static nint Value; }
         public void AchievementViewControllerDidFinish(GameKit.GKAchievementViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAchievementViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AchievementViewControllerDidFinish.Value, Native.Library, "achievementViewControllerDidFinish:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AchievementViewControllerDidFinish.Value, Native.Library, "achievementViewControllerDidFinish:"u8), arg_viewController.Handle);
     }
     public readonly partial struct GKChallenge(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -877,34 +877,34 @@ public static unsafe partial class GameKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_LoadReceivedChallengesWithCompletionHandler { internal static nint Value; }
         public static void LoadReceivedChallengesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadReceivedChallengesWithCompletionHandler.Value, Native.Library, "loadReceivedChallengesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadReceivedChallengesWithCompletionHandler.Value, Native.Library, "loadReceivedChallengesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Decline { internal static nint Value; }
         public void Decline() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Decline.Value, Native.Library, "decline"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Decline.Value, Native.Library, "decline"u8));
         private static class Cache_IssuingPlayer { internal static nint Value; }
         public GameKit.GKPlayer IssuingPlayer() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssuingPlayer.Value, Native.Library, "issuingPlayer"u8));
+            new GameKit.GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IssuingPlayer.Value, Native.Library, "issuingPlayer"u8)));
         private static class Cache_ReceivingPlayer { internal static nint Value; }
         public GameKit.GKPlayer ReceivingPlayer() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReceivingPlayer.Value, Native.Library, "receivingPlayer"u8));
+            new GameKit.GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReceivingPlayer.Value, Native.Library, "receivingPlayer"u8)));
         private static class Cache_State { internal static nint Value; }
         public GameKit.GKChallengeState State() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallengeState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
+            (GameKit.GKChallengeState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
         private static class Cache_IssueDate { internal static nint Value; }
         public Foundation.NSDate IssueDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssueDate.Value, Native.Library, "issueDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IssueDate.Value, Native.Library, "issueDate"u8)));
         private static class Cache_CompletionDate { internal static nint Value; }
         public Foundation.NSDate CompletionDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompletionDate.Value, Native.Library, "completionDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompletionDate.Value, Native.Library, "completionDate"u8)));
         private static class Cache_Message { internal static nint Value; }
         public Foundation.NSString Message() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8)));
         private static class Cache_IssuingPlayerID { internal static nint Value; }
         public Foundation.NSString IssuingPlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssuingPlayerID.Value, Native.Library, "issuingPlayerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IssuingPlayerID.Value, Native.Library, "issuingPlayerID"u8)));
         private static class Cache_ReceivingPlayerID { internal static nint Value; }
         public Foundation.NSString ReceivingPlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReceivingPlayerID.Value, Native.Library, "receivingPlayerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReceivingPlayerID.Value, Native.Library, "receivingPlayerID"u8)));
     }
     public readonly partial struct GKScoreChallenge(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -915,10 +915,10 @@ public static unsafe partial class GameKit
         public GameKit.GKChallenge AsGKChallenge => new(Handle);
         private static class Cache_Score { internal static nint Value; }
         public GameKit.GKScore Score() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKScore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Score.Value, Native.Library, "score"u8));
+            new GameKit.GKScore(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Score.Value, Native.Library, "score"u8)));
         private static class Cache_LeaderboardEntry { internal static nint Value; }
         public GameKit.GKLeaderboardEntry LeaderboardEntry() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardEntry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardEntry.Value, Native.Library, "leaderboardEntry"u8));
+            new GameKit.GKLeaderboardEntry(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardEntry.Value, Native.Library, "leaderboardEntry"u8)));
     }
     public readonly partial struct GKAchievementChallenge(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -929,7 +929,7 @@ public static unsafe partial class GameKit
         public GameKit.GKChallenge AsGKChallenge => new(Handle);
         private static class Cache_Achievement { internal static nint Value; }
         public GameKit.GKAchievement Achievement() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKAchievement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Achievement.Value, Native.Library, "achievement"u8));
+            new GameKit.GKAchievement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Achievement.Value, Native.Library, "achievement"u8)));
     }
     public readonly partial struct GKChallengeDefinition(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -940,37 +940,37 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadImageWithCompletionHandler { internal static nint Value; }
         public void LoadImageWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_GroupIdentifier { internal static nint Value; }
         public Foundation.NSString GroupIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_Details { internal static nint Value; }
         public Foundation.NSString Details() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Details.Value, Native.Library, "details"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Details.Value, Native.Library, "details"u8)));
         private static class Cache_DurationOptions { internal static nint Value; }
         public Foundation.NSArray DurationOptions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DurationOptions.Value, Native.Library, "durationOptions"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DurationOptions.Value, Native.Library, "durationOptions"u8)));
         private static class Cache_IsRepeatable { internal static nint Value; }
         public bool IsRepeatable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRepeatable.Value, Native.Library, "isRepeatable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRepeatable.Value, Native.Library, "isRepeatable"u8));
         private static class Cache_Leaderboard { internal static nint Value; }
         public GameKit.GKLeaderboard Leaderboard() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboard>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Leaderboard.Value, Native.Library, "leaderboard"u8));
+            new GameKit.GKLeaderboard(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Leaderboard.Value, Native.Library, "leaderboard"u8)));
         private static class Cache_ReleaseState { internal static nint Value; }
         public GameKit.GKReleaseState ReleaseState() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKReleaseState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseState.Value, Native.Library, "releaseState"u8));
+            (GameKit.GKReleaseState)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_ReleaseState.Value, Native.Library, "releaseState"u8));
         private static class Cache_LoadChallengeDefinitionsWithCompletionHandler { internal static nint Value; }
         public static void LoadChallengeDefinitionsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadChallengeDefinitionsWithCompletionHandler.Value, Native.Library, "loadChallengeDefinitionsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadChallengeDefinitionsWithCompletionHandler.Value, Native.Library, "loadChallengeDefinitionsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_HasActiveChallengesWithCompletionHandler { internal static nint Value; }
         public void HasActiveChallengesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasActiveChallengesWithCompletionHandler.Value, Native.Library, "hasActiveChallengesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HasActiveChallengesWithCompletionHandler.Value, Native.Library, "hasActiveChallengesWithCompletionHandler:"u8), arg_completionHandler);
     }
     public readonly partial struct GKChallengeEventHandlerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -983,37 +983,37 @@ public static unsafe partial class GameKit
         public bool CanInvoke_LocalPlayerDidSelectChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocalPlayerDidSelectChallenge.Value, Native.Library, "localPlayerDidSelectChallenge:"u8)));
         public void LocalPlayerDidSelectChallenge(GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidSelectChallenge.Value, Native.Library, "localPlayerDidSelectChallenge:"u8), arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidSelectChallenge.Value, Native.Library, "localPlayerDidSelectChallenge:"u8), arg_challenge.Handle);
         private static class Cache_ShouldShowBannerForLocallyReceivedChallenge { internal static nint Value; }
         public bool CanInvoke_ShouldShowBannerForLocallyReceivedChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyReceivedChallenge.Value, Native.Library, "shouldShowBannerForLocallyReceivedChallenge:"u8)));
         public bool ShouldShowBannerForLocallyReceivedChallenge(GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyReceivedChallenge.Value, Native.Library, "shouldShowBannerForLocallyReceivedChallenge:"u8), arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyReceivedChallenge.Value, Native.Library, "shouldShowBannerForLocallyReceivedChallenge:"u8), arg_challenge.Handle);
         private static class Cache_LocalPlayerDidReceiveChallenge { internal static nint Value; }
         public bool CanInvoke_LocalPlayerDidReceiveChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocalPlayerDidReceiveChallenge.Value, Native.Library, "localPlayerDidReceiveChallenge:"u8)));
         public void LocalPlayerDidReceiveChallenge(GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidReceiveChallenge.Value, Native.Library, "localPlayerDidReceiveChallenge:"u8), arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidReceiveChallenge.Value, Native.Library, "localPlayerDidReceiveChallenge:"u8), arg_challenge.Handle);
         private static class Cache_ShouldShowBannerForLocallyCompletedChallenge { internal static nint Value; }
         public bool CanInvoke_ShouldShowBannerForLocallyCompletedChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyCompletedChallenge.Value, Native.Library, "shouldShowBannerForLocallyCompletedChallenge:"u8)));
         public bool ShouldShowBannerForLocallyCompletedChallenge(GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyCompletedChallenge.Value, Native.Library, "shouldShowBannerForLocallyCompletedChallenge:"u8), arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyCompletedChallenge.Value, Native.Library, "shouldShowBannerForLocallyCompletedChallenge:"u8), arg_challenge.Handle);
         private static class Cache_LocalPlayerDidCompleteChallenge { internal static nint Value; }
         public bool CanInvoke_LocalPlayerDidCompleteChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocalPlayerDidCompleteChallenge.Value, Native.Library, "localPlayerDidCompleteChallenge:"u8)));
         public void LocalPlayerDidCompleteChallenge(GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidCompleteChallenge.Value, Native.Library, "localPlayerDidCompleteChallenge:"u8), arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidCompleteChallenge.Value, Native.Library, "localPlayerDidCompleteChallenge:"u8), arg_challenge.Handle);
         private static class Cache_ShouldShowBannerForRemotelyCompletedChallenge { internal static nint Value; }
         public bool CanInvoke_ShouldShowBannerForRemotelyCompletedChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldShowBannerForRemotelyCompletedChallenge.Value, Native.Library, "shouldShowBannerForRemotelyCompletedChallenge:"u8)));
         public bool ShouldShowBannerForRemotelyCompletedChallenge(GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForRemotelyCompletedChallenge.Value, Native.Library, "shouldShowBannerForRemotelyCompletedChallenge:"u8), arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForRemotelyCompletedChallenge.Value, Native.Library, "shouldShowBannerForRemotelyCompletedChallenge:"u8), arg_challenge.Handle);
         private static class Cache_RemotePlayerDidCompleteChallenge { internal static nint Value; }
         public bool CanInvoke_RemotePlayerDidCompleteChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RemotePlayerDidCompleteChallenge.Value, Native.Library, "remotePlayerDidCompleteChallenge:"u8)));
         public void RemotePlayerDidCompleteChallenge(GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemotePlayerDidCompleteChallenge.Value, Native.Library, "remotePlayerDidCompleteChallenge:"u8), arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemotePlayerDidCompleteChallenge.Value, Native.Library, "remotePlayerDidCompleteChallenge:"u8), arg_challenge.Handle);
     }
     public readonly partial struct GKChallengeEventHandler(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1024,13 +1024,13 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ChallengeEventHandler { internal static nint Value; }
         public static GameKit.GKChallengeEventHandler ChallengeEventHandler() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallengeEventHandler>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChallengeEventHandler.Value, Native.Library, "challengeEventHandler"u8));
+            new GameKit.GKChallengeEventHandler(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChallengeEventHandler.Value, Native.Library, "challengeEventHandler"u8)));
         private static class Cache_Delegate { internal static nint Value; }
         public GameKit.GKChallengeEventHandlerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallengeEventHandlerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new GameKit.GKChallengeEventHandlerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(GameKit.GKChallengeEventHandlerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallengeEventHandlerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct GKChallengesViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1042,10 +1042,10 @@ public static unsafe partial class GameKit
         public GameKit.GKViewControllerProtocol AsGKViewControllerProtocol => new(Handle);
         private static class Cache_ChallengeDelegate { internal static nint Value; }
         public GameKit.GKChallengesViewControllerDelegateProtocol ChallengeDelegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallengesViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeDelegate.Value, Native.Library, "challengeDelegate"u8));
+            new GameKit.GKChallengesViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChallengeDelegate.Value, Native.Library, "challengeDelegate"u8)));
         private static class Cache_SetChallengeDelegate { internal static nint Value; }
         public void SetChallengeDelegate(GameKit.GKChallengesViewControllerDelegateProtocol arg_challengeDelegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallengesViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetChallengeDelegate.Value, Native.Library, "setChallengeDelegate:"u8), arg_challengeDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetChallengeDelegate.Value, Native.Library, "setChallengeDelegate:"u8), arg_challengeDelegate.Handle);
     }
     public readonly partial struct GKChallengesViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1055,7 +1055,7 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKChallengesViewControllerDelegate"u8);
         private static class Cache_ChallengesViewControllerDidFinish { internal static nint Value; }
         public void ChallengesViewControllerDidFinish(GameKit.GKChallengesViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKChallengesViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengesViewControllerDidFinish.Value, Native.Library, "challengesViewControllerDidFinish:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ChallengesViewControllerDidFinish.Value, Native.Library, "challengesViewControllerDidFinish:"u8), arg_viewController.Handle);
     }
     public readonly partial struct GKCloudPlayer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1066,7 +1066,7 @@ public static unsafe partial class GameKit
         public GameKit.GKBasePlayer AsGKBasePlayer => new(Handle);
         private static class Cache_GetCurrentSignedInPlayerForContainerCompletionHandler { internal static nint Value; }
         public static void GetCurrentSignedInPlayerForContainerCompletionHandler(Foundation.NSString arg_containerName, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetCurrentSignedInPlayerForContainerCompletionHandler.Value, Native.Library, "getCurrentSignedInPlayerForContainer:completionHandler:"u8), arg_containerName, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetCurrentSignedInPlayerForContainerCompletionHandler.Value, Native.Library, "getCurrentSignedInPlayerForContainer:completionHandler:"u8), arg_containerName.Handle, arg_handler);
     }
     public readonly partial struct GKChallengeListenerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1079,22 +1079,22 @@ public static unsafe partial class GameKit
         public bool CanInvoke_PlayerWantsToPlayChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayChallenge.Value, Native.Library, "player:wantsToPlayChallenge:"u8)));
         public void PlayerWantsToPlayChallenge(GameKit.GKPlayer arg_player, GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayChallenge.Value, Native.Library, "player:wantsToPlayChallenge:"u8), arg_player, arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayChallenge.Value, Native.Library, "player:wantsToPlayChallenge:"u8), arg_player.Handle, arg_challenge.Handle);
         private static class Cache_PlayerDidReceiveChallenge { internal static nint Value; }
         public bool CanInvoke_PlayerDidReceiveChallenge() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidReceiveChallenge.Value, Native.Library, "player:didReceiveChallenge:"u8)));
         public void PlayerDidReceiveChallenge(GameKit.GKPlayer arg_player, GameKit.GKChallenge arg_challenge) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidReceiveChallenge.Value, Native.Library, "player:didReceiveChallenge:"u8), arg_player, arg_challenge);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidReceiveChallenge.Value, Native.Library, "player:didReceiveChallenge:"u8), arg_player.Handle, arg_challenge.Handle);
         private static class Cache_PlayerDidCompleteChallengeIssuedByFriend { internal static nint Value; }
         public bool CanInvoke_PlayerDidCompleteChallengeIssuedByFriend() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidCompleteChallengeIssuedByFriend.Value, Native.Library, "player:didCompleteChallenge:issuedByFriend:"u8)));
         public void PlayerDidCompleteChallengeIssuedByFriend(GameKit.GKPlayer arg_player, GameKit.GKChallenge arg_challenge, GameKit.GKPlayer arg_friendPlayer) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKChallenge, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidCompleteChallengeIssuedByFriend.Value, Native.Library, "player:didCompleteChallenge:issuedByFriend:"u8), arg_player, arg_challenge, arg_friendPlayer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidCompleteChallengeIssuedByFriend.Value, Native.Library, "player:didCompleteChallenge:issuedByFriend:"u8), arg_player.Handle, arg_challenge.Handle, arg_friendPlayer.Handle);
         private static class Cache_PlayerIssuedChallengeWasCompletedByFriend { internal static nint Value; }
         public bool CanInvoke_PlayerIssuedChallengeWasCompletedByFriend() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerIssuedChallengeWasCompletedByFriend.Value, Native.Library, "player:issuedChallengeWasCompleted:byFriend:"u8)));
         public void PlayerIssuedChallengeWasCompletedByFriend(GameKit.GKPlayer arg_player, GameKit.GKChallenge arg_challenge, GameKit.GKPlayer arg_friendPlayer) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKChallenge, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerIssuedChallengeWasCompletedByFriend.Value, Native.Library, "player:issuedChallengeWasCompleted:byFriend:"u8), arg_player, arg_challenge, arg_friendPlayer);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerIssuedChallengeWasCompletedByFriend.Value, Native.Library, "player:issuedChallengeWasCompleted:byFriend:"u8), arg_player.Handle, arg_challenge.Handle, arg_friendPlayer.Handle);
     }
     public readonly partial struct GKFriendRequestComposeViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1106,25 +1106,25 @@ public static unsafe partial class GameKit
         public GameKit.GKViewControllerProtocol AsGKViewControllerProtocol => new(Handle);
         private static class Cache_MaxNumberOfRecipients { internal static nint Value; }
         public static nuint MaxNumberOfRecipients() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaxNumberOfRecipients.Value, Native.Library, "maxNumberOfRecipients"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaxNumberOfRecipients.Value, Native.Library, "maxNumberOfRecipients"u8));
         private static class Cache_SetMessage { internal static nint Value; }
         public void SetMessage(Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMessage.Value, Native.Library, "setMessage:"u8), arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMessage.Value, Native.Library, "setMessage:"u8), arg_message.Handle);
         private static class Cache_AddRecipientPlayers { internal static nint Value; }
         public void AddRecipientPlayers(Foundation.NSArray arg_players) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRecipientPlayers.Value, Native.Library, "addRecipientPlayers:"u8), arg_players);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddRecipientPlayers.Value, Native.Library, "addRecipientPlayers:"u8), arg_players.Handle);
         private static class Cache_AddRecipientsWithPlayerIDs { internal static nint Value; }
         public void AddRecipientsWithPlayerIDs(Foundation.NSArray arg_playerIDs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRecipientsWithPlayerIDs.Value, Native.Library, "addRecipientsWithPlayerIDs:"u8), arg_playerIDs);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddRecipientsWithPlayerIDs.Value, Native.Library, "addRecipientsWithPlayerIDs:"u8), arg_playerIDs.Handle);
         private static class Cache_AddRecipientsWithEmailAddresses { internal static nint Value; }
         public void AddRecipientsWithEmailAddresses(Foundation.NSArray arg_emailAddresses) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRecipientsWithEmailAddresses.Value, Native.Library, "addRecipientsWithEmailAddresses:"u8), arg_emailAddresses);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddRecipientsWithEmailAddresses.Value, Native.Library, "addRecipientsWithEmailAddresses:"u8), arg_emailAddresses.Handle);
         private static class Cache_ComposeViewDelegate { internal static nint Value; }
         public GameKit.GKFriendRequestComposeViewControllerDelegateProtocol ComposeViewDelegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKFriendRequestComposeViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComposeViewDelegate.Value, Native.Library, "composeViewDelegate"u8));
+            new GameKit.GKFriendRequestComposeViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ComposeViewDelegate.Value, Native.Library, "composeViewDelegate"u8)));
         private static class Cache_SetComposeViewDelegate { internal static nint Value; }
         public void SetComposeViewDelegate(GameKit.GKFriendRequestComposeViewControllerDelegateProtocol arg_composeViewDelegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKFriendRequestComposeViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetComposeViewDelegate.Value, Native.Library, "setComposeViewDelegate:"u8), arg_composeViewDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetComposeViewDelegate.Value, Native.Library, "setComposeViewDelegate:"u8), arg_composeViewDelegate.Handle);
     }
     public readonly partial struct GKFriendRequestComposeViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1134,7 +1134,7 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKFriendRequestComposeViewControllerDelegate"u8);
         private static class Cache_FriendRequestComposeViewControllerDidFinish { internal static nint Value; }
         public void FriendRequestComposeViewControllerDidFinish(GameKit.GKFriendRequestComposeViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKFriendRequestComposeViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FriendRequestComposeViewControllerDidFinish.Value, Native.Library, "friendRequestComposeViewControllerDidFinish:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FriendRequestComposeViewControllerDidFinish.Value, Native.Library, "friendRequestComposeViewControllerDidFinish:"u8), arg_viewController.Handle);
     }
     public readonly partial struct GKMatchRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1145,91 +1145,91 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MaxPlayersAllowedForMatchOfType { internal static nint Value; }
         public static nuint MaxPlayersAllowedForMatchOfType(GameKit.GKMatchType arg_matchType) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchType, nuint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaxPlayersAllowedForMatchOfType.Value, Native.Library, "maxPlayersAllowedForMatchOfType:"u8), arg_matchType);
+            PommeFrameworksDispatch.msg_nint_nint_ulong_nuint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaxPlayersAllowedForMatchOfType.Value, Native.Library, "maxPlayersAllowedForMatchOfType:"u8), (ulong)arg_matchType);
         private static class Cache_MinPlayers { internal static nint Value; }
         public nuint MinPlayers() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinPlayers.Value, Native.Library, "minPlayers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MinPlayers.Value, Native.Library, "minPlayers"u8));
         private static class Cache_SetMinPlayers { internal static nint Value; }
         public void SetMinPlayers(nuint arg_minPlayers) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMinPlayers.Value, Native.Library, "setMinPlayers:"u8), arg_minPlayers);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinPlayers.Value, Native.Library, "setMinPlayers:"u8), arg_minPlayers);
         private static class Cache_MaxPlayers { internal static nint Value; }
         public nuint MaxPlayers() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxPlayers.Value, Native.Library, "maxPlayers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaxPlayers.Value, Native.Library, "maxPlayers"u8));
         private static class Cache_SetMaxPlayers { internal static nint Value; }
         public void SetMaxPlayers(nuint arg_maxPlayers) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaxPlayers.Value, Native.Library, "setMaxPlayers:"u8), arg_maxPlayers);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaxPlayers.Value, Native.Library, "setMaxPlayers:"u8), arg_maxPlayers);
         private static class Cache_PlayerGroup { internal static nint Value; }
         public nuint PlayerGroup() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerGroup.Value, Native.Library, "playerGroup"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_PlayerGroup.Value, Native.Library, "playerGroup"u8));
         private static class Cache_SetPlayerGroup { internal static nint Value; }
         public void SetPlayerGroup(nuint arg_playerGroup) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerGroup.Value, Native.Library, "setPlayerGroup:"u8), arg_playerGroup);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerGroup.Value, Native.Library, "setPlayerGroup:"u8), arg_playerGroup);
         private static class Cache_PlayerAttributes { internal static nint Value; }
         public uint PlayerAttributes() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerAttributes.Value, Native.Library, "playerAttributes"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PlayerAttributes.Value, Native.Library, "playerAttributes"u8));
         private static class Cache_SetPlayerAttributes { internal static nint Value; }
         public void SetPlayerAttributes(uint arg_playerAttributes) =>
-            ((delegate* unmanaged<nint, nint, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerAttributes.Value, Native.Library, "setPlayerAttributes:"u8), arg_playerAttributes);
+            PommeFrameworksDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerAttributes.Value, Native.Library, "setPlayerAttributes:"u8), arg_playerAttributes);
         private static class Cache_Recipients { internal static nint Value; }
         public Foundation.NSArray Recipients() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Recipients.Value, Native.Library, "recipients"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Recipients.Value, Native.Library, "recipients"u8)));
         private static class Cache_SetRecipients { internal static nint Value; }
         public void SetRecipients(Foundation.NSArray arg_recipients) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRecipients.Value, Native.Library, "setRecipients:"u8), arg_recipients);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRecipients.Value, Native.Library, "setRecipients:"u8), arg_recipients.Handle);
         private static class Cache_InviteMessage { internal static nint Value; }
         public Foundation.NSString InviteMessage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InviteMessage.Value, Native.Library, "inviteMessage"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InviteMessage.Value, Native.Library, "inviteMessage"u8)));
         private static class Cache_SetInviteMessage { internal static nint Value; }
         public void SetInviteMessage(Foundation.NSString arg_inviteMessage) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInviteMessage.Value, Native.Library, "setInviteMessage:"u8), arg_inviteMessage);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInviteMessage.Value, Native.Library, "setInviteMessage:"u8), arg_inviteMessage.Handle);
         private static class Cache_DefaultNumberOfPlayers { internal static nint Value; }
         public nuint DefaultNumberOfPlayers() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultNumberOfPlayers.Value, Native.Library, "defaultNumberOfPlayers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_DefaultNumberOfPlayers.Value, Native.Library, "defaultNumberOfPlayers"u8));
         private static class Cache_SetDefaultNumberOfPlayers { internal static nint Value; }
         public void SetDefaultNumberOfPlayers(nuint arg_defaultNumberOfPlayers) =>
-            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultNumberOfPlayers.Value, Native.Library, "setDefaultNumberOfPlayers:"u8), arg_defaultNumberOfPlayers);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultNumberOfPlayers.Value, Native.Library, "setDefaultNumberOfPlayers:"u8), arg_defaultNumberOfPlayers);
         private static class Cache_RestrictToAutomatch { internal static nint Value; }
         public bool RestrictToAutomatch() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RestrictToAutomatch.Value, Native.Library, "restrictToAutomatch"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RestrictToAutomatch.Value, Native.Library, "restrictToAutomatch"u8));
         private static class Cache_SetRestrictToAutomatch { internal static nint Value; }
         public void SetRestrictToAutomatch(bool arg_restrictToAutomatch) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRestrictToAutomatch.Value, Native.Library, "setRestrictToAutomatch:"u8), arg_restrictToAutomatch);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRestrictToAutomatch.Value, Native.Library, "setRestrictToAutomatch:"u8), arg_restrictToAutomatch);
         private static class Cache_RecipientResponseHandler { internal static nint Value; }
         public nint RecipientResponseHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecipientResponseHandler.Value, Native.Library, "recipientResponseHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecipientResponseHandler.Value, Native.Library, "recipientResponseHandler"u8));
         private static class Cache_SetRecipientResponseHandler { internal static nint Value; }
         public void SetRecipientResponseHandler(nint arg_recipientResponseHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRecipientResponseHandler.Value, Native.Library, "setRecipientResponseHandler:"u8), arg_recipientResponseHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRecipientResponseHandler.Value, Native.Library, "setRecipientResponseHandler:"u8), arg_recipientResponseHandler);
         private static class Cache_InviteeResponseHandler { internal static nint Value; }
         public nint InviteeResponseHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InviteeResponseHandler.Value, Native.Library, "inviteeResponseHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InviteeResponseHandler.Value, Native.Library, "inviteeResponseHandler"u8));
         private static class Cache_SetInviteeResponseHandler { internal static nint Value; }
         public void SetInviteeResponseHandler(nint arg_inviteeResponseHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInviteeResponseHandler.Value, Native.Library, "setInviteeResponseHandler:"u8), arg_inviteeResponseHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInviteeResponseHandler.Value, Native.Library, "setInviteeResponseHandler:"u8), arg_inviteeResponseHandler);
         private static class Cache_PlayersToInvite { internal static nint Value; }
         public Foundation.NSArray PlayersToInvite() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayersToInvite.Value, Native.Library, "playersToInvite"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayersToInvite.Value, Native.Library, "playersToInvite"u8)));
         private static class Cache_SetPlayersToInvite { internal static nint Value; }
         public void SetPlayersToInvite(Foundation.NSArray arg_playersToInvite) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayersToInvite.Value, Native.Library, "setPlayersToInvite:"u8), arg_playersToInvite);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayersToInvite.Value, Native.Library, "setPlayersToInvite:"u8), arg_playersToInvite.Handle);
         private static class Cache_QueueName { internal static nint Value; }
         public Foundation.NSString QueueName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueueName.Value, Native.Library, "queueName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_QueueName.Value, Native.Library, "queueName"u8)));
         private static class Cache_SetQueueName { internal static nint Value; }
         public void SetQueueName(Foundation.NSString arg_queueName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetQueueName.Value, Native.Library, "setQueueName:"u8), arg_queueName);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetQueueName.Value, Native.Library, "setQueueName:"u8), arg_queueName.Handle);
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_SetProperties { internal static nint Value; }
         public void SetProperties(Foundation.NSDictionary arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties.Handle);
         private static class Cache_RecipientProperties { internal static nint Value; }
         public Foundation.NSDictionary RecipientProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecipientProperties.Value, Native.Library, "recipientProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecipientProperties.Value, Native.Library, "recipientProperties"u8)));
         private static class Cache_SetRecipientProperties { internal static nint Value; }
         public void SetRecipientProperties(Foundation.NSDictionary arg_recipientProperties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRecipientProperties.Value, Native.Library, "setRecipientProperties:"u8), arg_recipientProperties);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRecipientProperties.Value, Native.Library, "setRecipientProperties:"u8), arg_recipientProperties.Handle);
     }
     public readonly partial struct GKMatch(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1240,49 +1240,49 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SendDataToPlayersDataModeError { internal static nint Value; }
         public bool SendDataToPlayersDataModeError(Foundation.NSData arg_data, Foundation.NSArray arg_players, GameKit.GKMatchSendDataMode arg_mode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray, GameKit.GKMatchSendDataMode, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDataToPlayersDataModeError.Value, Native.Library, "sendData:toPlayers:dataMode:error:"u8), arg_data, arg_players, arg_mode, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDataToPlayersDataModeError.Value, Native.Library, "sendData:toPlayers:dataMode:error:"u8), arg_data.Handle, arg_players.Handle, (long)arg_mode, arg_error);
         private static class Cache_SendDataToAllPlayersWithDataModeError { internal static nint Value; }
         public bool SendDataToAllPlayersWithDataModeError(Foundation.NSData arg_data, GameKit.GKMatchSendDataMode arg_mode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, GameKit.GKMatchSendDataMode, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDataToAllPlayersWithDataModeError.Value, Native.Library, "sendDataToAllPlayers:withDataMode:error:"u8), arg_data, arg_mode, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDataToAllPlayersWithDataModeError.Value, Native.Library, "sendDataToAllPlayers:withDataMode:error:"u8), arg_data.Handle, (long)arg_mode, arg_error);
         private static class Cache_Disconnect { internal static nint Value; }
         public void Disconnect() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Disconnect.Value, Native.Library, "disconnect"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Disconnect.Value, Native.Library, "disconnect"u8));
         private static class Cache_ChooseBestHostingPlayerWithCompletionHandler { internal static nint Value; }
         public void ChooseBestHostingPlayerWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChooseBestHostingPlayerWithCompletionHandler.Value, Native.Library, "chooseBestHostingPlayerWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ChooseBestHostingPlayerWithCompletionHandler.Value, Native.Library, "chooseBestHostingPlayerWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RematchWithCompletionHandler { internal static nint Value; }
         public void RematchWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RematchWithCompletionHandler.Value, Native.Library, "rematchWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RematchWithCompletionHandler.Value, Native.Library, "rematchWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_VoiceChatWithName { internal static nint Value; }
         public GameKit.GKVoiceChat VoiceChatWithName(Foundation.NSString arg_name) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, GameKit.GKVoiceChat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatWithName.Value, Native.Library, "voiceChatWithName:"u8), arg_name);
+            new GameKit.GKVoiceChat(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatWithName.Value, Native.Library, "voiceChatWithName:"u8), arg_name.Handle));
         private static class Cache_Players { internal static nint Value; }
         public Foundation.NSArray Players() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8)));
         private static class Cache_Delegate { internal static nint Value; }
         public GameKit.GKMatchDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new GameKit.GKMatchDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(GameKit.GKMatchDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_ExpectedPlayerCount { internal static nint Value; }
         public nuint ExpectedPlayerCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExpectedPlayerCount.Value, Native.Library, "expectedPlayerCount"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ExpectedPlayerCount.Value, Native.Library, "expectedPlayerCount"u8));
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_PlayerProperties { internal static nint Value; }
         public Foundation.NSDictionary PlayerProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerProperties.Value, Native.Library, "playerProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerProperties.Value, Native.Library, "playerProperties"u8)));
         private static class Cache_ChooseBestHostPlayerWithCompletionHandler { internal static nint Value; }
         public void ChooseBestHostPlayerWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChooseBestHostPlayerWithCompletionHandler.Value, Native.Library, "chooseBestHostPlayerWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ChooseBestHostPlayerWithCompletionHandler.Value, Native.Library, "chooseBestHostPlayerWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SendDataToPlayersWithDataModeError { internal static nint Value; }
         public bool SendDataToPlayersWithDataModeError(Foundation.NSData arg_data, Foundation.NSArray arg_playerIDs, GameKit.GKMatchSendDataMode arg_mode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray, GameKit.GKMatchSendDataMode, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDataToPlayersWithDataModeError.Value, Native.Library, "sendData:toPlayers:withDataMode:error:"u8), arg_data, arg_playerIDs, arg_mode, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDataToPlayersWithDataModeError.Value, Native.Library, "sendData:toPlayers:withDataMode:error:"u8), arg_data.Handle, arg_playerIDs.Handle, (long)arg_mode, arg_error);
         private static class Cache_PlayerIDs { internal static nint Value; }
         public Foundation.NSArray PlayerIDs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerIDs.Value, Native.Library, "playerIDs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerIDs.Value, Native.Library, "playerIDs"u8)));
     }
     public readonly partial struct GKMatchDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1295,42 +1295,42 @@ public static unsafe partial class GameKit
         public bool CanInvoke_MatchDidReceiveDataFromRemotePlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromRemotePlayer.Value, Native.Library, "match:didReceiveData:fromRemotePlayer:"u8)));
         public void MatchDidReceiveDataFromRemotePlayer(GameKit.GKMatch arg_match, Foundation.NSData arg_data, GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSData, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromRemotePlayer.Value, Native.Library, "match:didReceiveData:fromRemotePlayer:"u8), arg_match, arg_data, arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromRemotePlayer.Value, Native.Library, "match:didReceiveData:fromRemotePlayer:"u8), arg_match.Handle, arg_data.Handle, arg_player.Handle);
         private static class Cache_MatchDidReceiveDataForRecipientFromRemotePlayer { internal static nint Value; }
         public bool CanInvoke_MatchDidReceiveDataForRecipientFromRemotePlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataForRecipientFromRemotePlayer.Value, Native.Library, "match:didReceiveData:forRecipient:fromRemotePlayer:"u8)));
         public void MatchDidReceiveDataForRecipientFromRemotePlayer(GameKit.GKMatch arg_match, Foundation.NSData arg_data, GameKit.GKPlayer arg_recipient, GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSData, GameKit.GKPlayer, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataForRecipientFromRemotePlayer.Value, Native.Library, "match:didReceiveData:forRecipient:fromRemotePlayer:"u8), arg_match, arg_data, arg_recipient, arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataForRecipientFromRemotePlayer.Value, Native.Library, "match:didReceiveData:forRecipient:fromRemotePlayer:"u8), arg_match.Handle, arg_data.Handle, arg_recipient.Handle, arg_player.Handle);
         private static class Cache_MatchPlayerDidChangeConnectionState { internal static nint Value; }
         public bool CanInvoke_MatchPlayerDidChangeConnectionState() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeConnectionState.Value, Native.Library, "match:player:didChangeConnectionState:"u8)));
         public void MatchPlayerDidChangeConnectionState(GameKit.GKMatch arg_match, GameKit.GKPlayer arg_player, GameKit.GKPlayerConnectionState arg_state) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, GameKit.GKPlayer, GameKit.GKPlayerConnectionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeConnectionState.Value, Native.Library, "match:player:didChangeConnectionState:"u8), arg_match, arg_player, arg_state);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeConnectionState.Value, Native.Library, "match:player:didChangeConnectionState:"u8), arg_match.Handle, arg_player.Handle, (long)arg_state);
         private static class Cache_MatchDidFailWithError { internal static nint Value; }
         public bool CanInvoke_MatchDidFailWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchDidFailWithError.Value, Native.Library, "match:didFailWithError:"u8)));
         public void MatchDidFailWithError(GameKit.GKMatch arg_match, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDidFailWithError.Value, Native.Library, "match:didFailWithError:"u8), arg_match, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchDidFailWithError.Value, Native.Library, "match:didFailWithError:"u8), arg_match.Handle, arg_error.Handle);
         private static class Cache_MatchShouldReinviteDisconnectedPlayer { internal static nint Value; }
         public bool CanInvoke_MatchShouldReinviteDisconnectedPlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchShouldReinviteDisconnectedPlayer.Value, Native.Library, "match:shouldReinviteDisconnectedPlayer:"u8)));
         public bool MatchShouldReinviteDisconnectedPlayer(GameKit.GKMatch arg_match, GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, GameKit.GKPlayer, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchShouldReinviteDisconnectedPlayer.Value, Native.Library, "match:shouldReinviteDisconnectedPlayer:"u8), arg_match, arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MatchShouldReinviteDisconnectedPlayer.Value, Native.Library, "match:shouldReinviteDisconnectedPlayer:"u8), arg_match.Handle, arg_player.Handle);
         private static class Cache_MatchDidReceiveDataFromPlayer { internal static nint Value; }
         public bool CanInvoke_MatchDidReceiveDataFromPlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromPlayer.Value, Native.Library, "match:didReceiveData:fromPlayer:"u8)));
         public void MatchDidReceiveDataFromPlayer(GameKit.GKMatch arg_match, Foundation.NSData arg_data, Foundation.NSString arg_playerID) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSData, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromPlayer.Value, Native.Library, "match:didReceiveData:fromPlayer:"u8), arg_match, arg_data, arg_playerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromPlayer.Value, Native.Library, "match:didReceiveData:fromPlayer:"u8), arg_match.Handle, arg_data.Handle, arg_playerID.Handle);
         private static class Cache_MatchPlayerDidChangeState { internal static nint Value; }
         public bool CanInvoke_MatchPlayerDidChangeState() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeState.Value, Native.Library, "match:player:didChangeState:"u8)));
         public void MatchPlayerDidChangeState(GameKit.GKMatch arg_match, Foundation.NSString arg_playerID, GameKit.GKPlayerConnectionState arg_state) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSString, GameKit.GKPlayerConnectionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeState.Value, Native.Library, "match:player:didChangeState:"u8), arg_match, arg_playerID, arg_state);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeState.Value, Native.Library, "match:player:didChangeState:"u8), arg_match.Handle, arg_playerID.Handle, (long)arg_state);
         private static class Cache_MatchShouldReinvitePlayer { internal static nint Value; }
         public bool CanInvoke_MatchShouldReinvitePlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchShouldReinvitePlayer.Value, Native.Library, "match:shouldReinvitePlayer:"u8)));
         public bool MatchShouldReinvitePlayer(GameKit.GKMatch arg_match, Foundation.NSString arg_playerID) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchShouldReinvitePlayer.Value, Native.Library, "match:shouldReinvitePlayer:"u8), arg_match, arg_playerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MatchShouldReinvitePlayer.Value, Native.Library, "match:shouldReinvitePlayer:"u8), arg_match.Handle, arg_playerID.Handle);
     }
     public readonly partial struct GKVoiceChat(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1341,52 +1341,52 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Start { internal static nint Value; }
         public void Start() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
         private static class Cache_SetPlayerMuted { internal static nint Value; }
         public void SetPlayerMuted(GameKit.GKPlayer arg_player, bool arg_isMuted) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerMuted.Value, Native.Library, "setPlayer:muted:"u8), arg_player, arg_isMuted);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerMuted.Value, Native.Library, "setPlayer:muted:"u8), arg_player.Handle, arg_isMuted);
         private static class Cache_IsVoIPAllowed { internal static nint Value; }
         public static bool IsVoIPAllowed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsVoIPAllowed.Value, Native.Library, "isVoIPAllowed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsVoIPAllowed.Value, Native.Library, "isVoIPAllowed"u8));
         private static class Cache_PlayerVoiceChatStateDidChangeHandler { internal static nint Value; }
         public nint PlayerVoiceChatStateDidChangeHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerVoiceChatStateDidChangeHandler.Value, Native.Library, "playerVoiceChatStateDidChangeHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerVoiceChatStateDidChangeHandler.Value, Native.Library, "playerVoiceChatStateDidChangeHandler"u8));
         private static class Cache_SetPlayerVoiceChatStateDidChangeHandler { internal static nint Value; }
         public void SetPlayerVoiceChatStateDidChangeHandler(nint arg_playerVoiceChatStateDidChangeHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerVoiceChatStateDidChangeHandler.Value, Native.Library, "setPlayerVoiceChatStateDidChangeHandler:"u8), arg_playerVoiceChatStateDidChangeHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerVoiceChatStateDidChangeHandler.Value, Native.Library, "setPlayerVoiceChatStateDidChangeHandler:"u8), arg_playerVoiceChatStateDidChangeHandler);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_IsActive { internal static nint Value; }
         public bool IsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
         private static class Cache_SetActive { internal static nint Value; }
         public void SetActive(bool arg_active) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActive.Value, Native.Library, "setActive:"u8), arg_active);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetActive.Value, Native.Library, "setActive:"u8), arg_active);
         private static class Cache_Volume { internal static nint Value; }
         public float Volume() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Volume.Value, Native.Library, "volume"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Volume.Value, Native.Library, "volume"u8));
         private static class Cache_SetVolume { internal static nint Value; }
         public void SetVolume(float arg_volume) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVolume.Value, Native.Library, "setVolume:"u8), arg_volume);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetVolume.Value, Native.Library, "setVolume:"u8), arg_volume);
         private static class Cache_Players { internal static nint Value; }
         public Foundation.NSArray Players() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8)));
         private static class Cache_PlayerStateUpdateHandler { internal static nint Value; }
         public nint PlayerStateUpdateHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerStateUpdateHandler.Value, Native.Library, "playerStateUpdateHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerStateUpdateHandler.Value, Native.Library, "playerStateUpdateHandler"u8));
         private static class Cache_SetPlayerStateUpdateHandler { internal static nint Value; }
         public void SetPlayerStateUpdateHandler(nint arg_playerStateUpdateHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerStateUpdateHandler.Value, Native.Library, "setPlayerStateUpdateHandler:"u8), arg_playerStateUpdateHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPlayerStateUpdateHandler.Value, Native.Library, "setPlayerStateUpdateHandler:"u8), arg_playerStateUpdateHandler);
         private static class Cache_SetMuteForPlayer { internal static nint Value; }
         public void SetMuteForPlayer(bool arg_isMuted, Foundation.NSString arg_playerID) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMuteForPlayer.Value, Native.Library, "setMute:forPlayer:"u8), arg_isMuted, arg_playerID);
+            PommeFrameworksDispatch.msg_nint_nint_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMuteForPlayer.Value, Native.Library, "setMute:forPlayer:"u8), arg_isMuted, arg_playerID.Handle);
         private static class Cache_PlayerIDs { internal static nint Value; }
         public Foundation.NSArray PlayerIDs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerIDs.Value, Native.Library, "playerIDs"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerIDs.Value, Native.Library, "playerIDs"u8)));
     }
     public readonly partial struct GKGameActivityListenerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1398,7 +1398,7 @@ public static unsafe partial class GameKit
         public bool CanInvoke_PlayerWantsToPlayGameActivityCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayGameActivityCompletionHandler.Value, Native.Library, "player:wantsToPlayGameActivity:completionHandler:"u8)));
         public void PlayerWantsToPlayGameActivityCompletionHandler(GameKit.GKPlayer arg_player, GameKit.GKGameActivity arg_activity, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKGameActivity, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayGameActivityCompletionHandler.Value, Native.Library, "player:wantsToPlayGameActivity:completionHandler:"u8), arg_player, arg_activity, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayGameActivityCompletionHandler.Value, Native.Library, "player:wantsToPlayGameActivity:completionHandler:"u8), arg_player.Handle, arg_activity.Handle, arg_completionHandler);
     }
     public readonly partial struct GKGameSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1409,70 +1409,70 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CreateSessionInContainerWithTitleMaxConnectedPlayersCompletionHandler { internal static nint Value; }
         public static void CreateSessionInContainerWithTitleMaxConnectedPlayersCompletionHandler(Foundation.NSString arg_containerName, Foundation.NSString arg_title, nint arg_maxPlayers, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CreateSessionInContainerWithTitleMaxConnectedPlayersCompletionHandler.Value, Native.Library, "createSessionInContainer:withTitle:maxConnectedPlayers:completionHandler:"u8), arg_containerName, arg_title, arg_maxPlayers, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CreateSessionInContainerWithTitleMaxConnectedPlayersCompletionHandler.Value, Native.Library, "createSessionInContainer:withTitle:maxConnectedPlayers:completionHandler:"u8), arg_containerName.Handle, arg_title.Handle, arg_maxPlayers, arg_completionHandler);
         private static class Cache_LoadSessionsInContainerCompletionHandler { internal static nint Value; }
         public static void LoadSessionsInContainerCompletionHandler(Foundation.NSString arg_containerName, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadSessionsInContainerCompletionHandler.Value, Native.Library, "loadSessionsInContainer:completionHandler:"u8), arg_containerName, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadSessionsInContainerCompletionHandler.Value, Native.Library, "loadSessionsInContainer:completionHandler:"u8), arg_containerName.Handle, arg_completionHandler);
         private static class Cache_LoadSessionWithIdentifierCompletionHandler { internal static nint Value; }
         public static void LoadSessionWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadSessionWithIdentifierCompletionHandler.Value, Native.Library, "loadSessionWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadSessionWithIdentifierCompletionHandler.Value, Native.Library, "loadSessionWithIdentifier:completionHandler:"u8), arg_identifier.Handle, arg_completionHandler);
         private static class Cache_RemoveSessionWithIdentifierCompletionHandler { internal static nint Value; }
         public static void RemoveSessionWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RemoveSessionWithIdentifierCompletionHandler.Value, Native.Library, "removeSessionWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RemoveSessionWithIdentifierCompletionHandler.Value, Native.Library, "removeSessionWithIdentifier:completionHandler:"u8), arg_identifier.Handle, arg_completionHandler);
         private static class Cache_GetShareURLWithCompletionHandler { internal static nint Value; }
         public void GetShareURLWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetShareURLWithCompletionHandler.Value, Native.Library, "getShareURLWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetShareURLWithCompletionHandler.Value, Native.Library, "getShareURLWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadDataWithCompletionHandler { internal static nint Value; }
         public void LoadDataWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadDataWithCompletionHandler.Value, Native.Library, "loadDataWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadDataWithCompletionHandler.Value, Native.Library, "loadDataWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SaveDataCompletionHandler { internal static nint Value; }
         public void SaveDataCompletionHandler(Foundation.NSData arg_data, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveDataCompletionHandler.Value, Native.Library, "saveData:completionHandler:"u8), arg_data, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveDataCompletionHandler.Value, Native.Library, "saveData:completionHandler:"u8), arg_data.Handle, arg_completionHandler);
         private static class Cache_SetConnectionStateCompletionHandler { internal static nint Value; }
         public void SetConnectionStateCompletionHandler(GameKit.GKConnectionState arg_state, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKConnectionState, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionStateCompletionHandler.Value, Native.Library, "setConnectionState:completionHandler:"u8), arg_state, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionStateCompletionHandler.Value, Native.Library, "setConnectionState:completionHandler:"u8), (long)arg_state, arg_completionHandler);
         private static class Cache_PlayersWithConnectionState { internal static nint Value; }
         public Foundation.NSArray PlayersWithConnectionState(GameKit.GKConnectionState arg_state) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKConnectionState, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayersWithConnectionState.Value, Native.Library, "playersWithConnectionState:"u8), arg_state);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayersWithConnectionState.Value, Native.Library, "playersWithConnectionState:"u8), (long)arg_state));
         private static class Cache_SendDataWithTransportTypeCompletionHandler { internal static nint Value; }
         public void SendDataWithTransportTypeCompletionHandler(Foundation.NSData arg_data, GameKit.GKTransportType arg_transport, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, GameKit.GKTransportType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDataWithTransportTypeCompletionHandler.Value, Native.Library, "sendData:withTransportType:completionHandler:"u8), arg_data, arg_transport, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SendDataWithTransportTypeCompletionHandler.Value, Native.Library, "sendData:withTransportType:completionHandler:"u8), arg_data.Handle, (long)arg_transport, arg_completionHandler);
         private static class Cache_SendMessageWithLocalizedFormatKeyArgumentsDataToPlayersBadgePlayersCompletionHandler { internal static nint Value; }
         public void SendMessageWithLocalizedFormatKeyArgumentsDataToPlayersBadgePlayersCompletionHandler(Foundation.NSString arg_key, Foundation.NSArray arg_arguments, Foundation.NSData arg_data, Foundation.NSArray arg_players, bool arg_badgePlayers, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSData, Foundation.NSArray, bool, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMessageWithLocalizedFormatKeyArgumentsDataToPlayersBadgePlayersCompletionHandler.Value, Native.Library, "sendMessageWithLocalizedFormatKey:arguments:data:toPlayers:badgePlayers:completionHandler:"u8), arg_key, arg_arguments, arg_data, arg_players, arg_badgePlayers, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_bool_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SendMessageWithLocalizedFormatKeyArgumentsDataToPlayersBadgePlayersCompletionHandler.Value, Native.Library, "sendMessageWithLocalizedFormatKey:arguments:data:toPlayers:badgePlayers:completionHandler:"u8), arg_key.Handle, arg_arguments.Handle, arg_data.Handle, arg_players.Handle, arg_badgePlayers, arg_completionHandler);
         private static class Cache_ClearBadgeForPlayersCompletionHandler { internal static nint Value; }
         public void ClearBadgeForPlayersCompletionHandler(Foundation.NSArray arg_players, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClearBadgeForPlayersCompletionHandler.Value, Native.Library, "clearBadgeForPlayers:completionHandler:"u8), arg_players, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClearBadgeForPlayersCompletionHandler.Value, Native.Library, "clearBadgeForPlayers:completionHandler:"u8), arg_players.Handle, arg_completionHandler);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_Owner { internal static nint Value; }
         public GameKit.GKCloudPlayer Owner() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKCloudPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Owner.Value, Native.Library, "owner"u8));
+            new GameKit.GKCloudPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Owner.Value, Native.Library, "owner"u8)));
         private static class Cache_Players { internal static nint Value; }
         public Foundation.NSArray Players() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8)));
         private static class Cache_LastModifiedDate { internal static nint Value; }
         public Foundation.NSDate LastModifiedDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastModifiedDate.Value, Native.Library, "lastModifiedDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastModifiedDate.Value, Native.Library, "lastModifiedDate"u8)));
         private static class Cache_LastModifiedPlayer { internal static nint Value; }
         public GameKit.GKCloudPlayer LastModifiedPlayer() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKCloudPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastModifiedPlayer.Value, Native.Library, "lastModifiedPlayer"u8));
+            new GameKit.GKCloudPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastModifiedPlayer.Value, Native.Library, "lastModifiedPlayer"u8)));
         private static class Cache_MaxNumberOfConnectedPlayers { internal static nint Value; }
         public nint MaxNumberOfConnectedPlayers() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxNumberOfConnectedPlayers.Value, Native.Library, "maxNumberOfConnectedPlayers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MaxNumberOfConnectedPlayers.Value, Native.Library, "maxNumberOfConnectedPlayers"u8));
         private static class Cache_BadgedPlayers { internal static nint Value; }
         public Foundation.NSArray BadgedPlayers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BadgedPlayers.Value, Native.Library, "badgedPlayers"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BadgedPlayers.Value, Native.Library, "badgedPlayers"u8)));
         private static class Cache_AddEventListener { internal static nint Value; }
         public static void AddEventListener(ObjCRuntime.NSObject arg_listener) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AddEventListener.Value, Native.Library, "addEventListener:"u8), arg_listener);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AddEventListener.Value, Native.Library, "addEventListener:"u8), arg_listener.Handle);
         private static class Cache_RemoveEventListener { internal static nint Value; }
         public static void RemoveEventListener(ObjCRuntime.NSObject arg_listener) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RemoveEventListener.Value, Native.Library, "removeEventListener:"u8), arg_listener);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RemoveEventListener.Value, Native.Library, "removeEventListener:"u8), arg_listener.Handle);
     }
     public readonly partial struct GKGameSessionEventListenerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1485,32 +1485,32 @@ public static unsafe partial class GameKit
         public bool CanInvoke_SessionDidAddPlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidAddPlayer.Value, Native.Library, "session:didAddPlayer:"u8)));
         public void SessionDidAddPlayer(GameKit.GKGameSession arg_session, GameKit.GKCloudPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, GameKit.GKCloudPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidAddPlayer.Value, Native.Library, "session:didAddPlayer:"u8), arg_session, arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidAddPlayer.Value, Native.Library, "session:didAddPlayer:"u8), arg_session.Handle, arg_player.Handle);
         private static class Cache_SessionDidRemovePlayer { internal static nint Value; }
         public bool CanInvoke_SessionDidRemovePlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidRemovePlayer.Value, Native.Library, "session:didRemovePlayer:"u8)));
         public void SessionDidRemovePlayer(GameKit.GKGameSession arg_session, GameKit.GKCloudPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, GameKit.GKCloudPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidRemovePlayer.Value, Native.Library, "session:didRemovePlayer:"u8), arg_session, arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidRemovePlayer.Value, Native.Library, "session:didRemovePlayer:"u8), arg_session.Handle, arg_player.Handle);
         private static class Cache_SessionPlayerDidChangeConnectionState { internal static nint Value; }
         public bool CanInvoke_SessionPlayerDidChangeConnectionState() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionPlayerDidChangeConnectionState.Value, Native.Library, "session:player:didChangeConnectionState:"u8)));
         public void SessionPlayerDidChangeConnectionState(GameKit.GKGameSession arg_session, GameKit.GKCloudPlayer arg_player, GameKit.GKConnectionState arg_newState) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, GameKit.GKCloudPlayer, GameKit.GKConnectionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPlayerDidChangeConnectionState.Value, Native.Library, "session:player:didChangeConnectionState:"u8), arg_session, arg_player, arg_newState);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SessionPlayerDidChangeConnectionState.Value, Native.Library, "session:player:didChangeConnectionState:"u8), arg_session.Handle, arg_player.Handle, (long)arg_newState);
         private static class Cache_SessionPlayerDidSaveData { internal static nint Value; }
         public bool CanInvoke_SessionPlayerDidSaveData() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionPlayerDidSaveData.Value, Native.Library, "session:player:didSaveData:"u8)));
         public void SessionPlayerDidSaveData(GameKit.GKGameSession arg_session, GameKit.GKCloudPlayer arg_player, Foundation.NSData arg_data) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, GameKit.GKCloudPlayer, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPlayerDidSaveData.Value, Native.Library, "session:player:didSaveData:"u8), arg_session, arg_player, arg_data);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionPlayerDidSaveData.Value, Native.Library, "session:player:didSaveData:"u8), arg_session.Handle, arg_player.Handle, arg_data.Handle);
         private static class Cache_SessionDidReceiveDataFromPlayer { internal static nint Value; }
         public bool CanInvoke_SessionDidReceiveDataFromPlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidReceiveDataFromPlayer.Value, Native.Library, "session:didReceiveData:fromPlayer:"u8)));
         public void SessionDidReceiveDataFromPlayer(GameKit.GKGameSession arg_session, Foundation.NSData arg_data, GameKit.GKCloudPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, Foundation.NSData, GameKit.GKCloudPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveDataFromPlayer.Value, Native.Library, "session:didReceiveData:fromPlayer:"u8), arg_session, arg_data, arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveDataFromPlayer.Value, Native.Library, "session:didReceiveData:fromPlayer:"u8), arg_session.Handle, arg_data.Handle, arg_player.Handle);
         private static class Cache_SessionDidReceiveMessageWithDataFromPlayer { internal static nint Value; }
         public bool CanInvoke_SessionDidReceiveMessageWithDataFromPlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidReceiveMessageWithDataFromPlayer.Value, Native.Library, "session:didReceiveMessage:withData:fromPlayer:"u8)));
         public void SessionDidReceiveMessageWithDataFromPlayer(GameKit.GKGameSession arg_session, Foundation.NSString arg_message, Foundation.NSData arg_data, GameKit.GKCloudPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, Foundation.NSString, Foundation.NSData, GameKit.GKCloudPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveMessageWithDataFromPlayer.Value, Native.Library, "session:didReceiveMessage:withData:fromPlayer:"u8), arg_session, arg_message, arg_data, arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveMessageWithDataFromPlayer.Value, Native.Library, "session:didReceiveMessage:withData:fromPlayer:"u8), arg_session.Handle, arg_message.Handle, arg_data.Handle, arg_player.Handle);
     }
     public readonly partial struct GKLeaderboardSet(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1523,28 +1523,28 @@ public static unsafe partial class GameKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_LoadLeaderboardSetsWithCompletionHandler { internal static nint Value; }
         public static void LoadLeaderboardSetsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardSetsWithCompletionHandler.Value, Native.Library, "loadLeaderboardSetsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardSetsWithCompletionHandler.Value, Native.Library, "loadLeaderboardSetsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadLeaderboardsWithHandler { internal static nint Value; }
         public void LoadLeaderboardsWithHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithHandler.Value, Native.Library, "loadLeaderboardsWithHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithHandler.Value, Native.Library, "loadLeaderboardsWithHandler:"u8), arg_handler);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_GroupIdentifier { internal static nint Value; }
         public Foundation.NSString GroupIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GroupIdentifier.Value, Native.Library, "groupIdentifier"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_SetIdentifier { internal static nint Value; }
         public void SetIdentifier(Foundation.NSString arg_identifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifier.Value, Native.Library, "setIdentifier:"u8), arg_identifier);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetIdentifier.Value, Native.Library, "setIdentifier:"u8), arg_identifier.Handle);
         private static class Cache_LoadLeaderboardsWithCompletionHandler { internal static nint Value; }
         public void LoadLeaderboardsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithCompletionHandler.Value, Native.Library, "loadLeaderboardsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadLeaderboardsWithCompletionHandler.Value, Native.Library, "loadLeaderboardsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadImageWithCompletionHandler { internal static nint Value; }
         public void LoadImageWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadImageWithCompletionHandler.Value, Native.Library, "loadImageWithCompletionHandler:"u8), arg_completionHandler);
     }
     public readonly partial struct GKLeaderboardViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1555,22 +1555,22 @@ public static unsafe partial class GameKit
         public GameKit.GKGameCenterViewController AsGKGameCenterViewController => new(Handle);
         private static class Cache_TimeScope { internal static nint Value; }
         public GameKit.GKLeaderboardTimeScope TimeScope() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardTimeScope>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeScope.Value, Native.Library, "timeScope"u8));
+            (GameKit.GKLeaderboardTimeScope)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_TimeScope.Value, Native.Library, "timeScope"u8));
         private static class Cache_SetTimeScope { internal static nint Value; }
         public void SetTimeScope(GameKit.GKLeaderboardTimeScope arg_timeScope) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardTimeScope, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimeScope.Value, Native.Library, "setTimeScope:"u8), arg_timeScope);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimeScope.Value, Native.Library, "setTimeScope:"u8), (long)arg_timeScope);
         private static class Cache_Category { internal static nint Value; }
         public Foundation.NSString Category() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8)));
         private static class Cache_SetCategory { internal static nint Value; }
         public void SetCategory(Foundation.NSString arg_category) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCategory.Value, Native.Library, "setCategory:"u8), arg_category.Handle);
         private static class Cache_LeaderboardDelegate { internal static nint Value; }
         public GameKit.GKLeaderboardViewControllerDelegateProtocol LeaderboardDelegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardDelegate.Value, Native.Library, "leaderboardDelegate"u8));
+            new GameKit.GKLeaderboardViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardDelegate.Value, Native.Library, "leaderboardDelegate"u8)));
         private static class Cache_SetLeaderboardDelegate { internal static nint Value; }
         public void SetLeaderboardDelegate(GameKit.GKLeaderboardViewControllerDelegateProtocol arg_leaderboardDelegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardDelegate.Value, Native.Library, "setLeaderboardDelegate:"u8), arg_leaderboardDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLeaderboardDelegate.Value, Native.Library, "setLeaderboardDelegate:"u8), arg_leaderboardDelegate.Handle);
     }
     public readonly partial struct GKLeaderboardViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1581,7 +1581,7 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LeaderboardViewControllerDidFinish { internal static nint Value; }
         public void LeaderboardViewControllerDidFinish(GameKit.GKLeaderboardViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLeaderboardViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardViewControllerDidFinish.Value, Native.Library, "leaderboardViewControllerDidFinish:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LeaderboardViewControllerDidFinish.Value, Native.Library, "leaderboardViewControllerDidFinish:"u8), arg_viewController.Handle);
     }
     public readonly partial struct GKTurnBasedParticipant(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1592,25 +1592,25 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Player { internal static nint Value; }
         public GameKit.GKPlayer Player() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8));
+            new GameKit.GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8)));
         private static class Cache_LastTurnDate { internal static nint Value; }
         public Foundation.NSDate LastTurnDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastTurnDate.Value, Native.Library, "lastTurnDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LastTurnDate.Value, Native.Library, "lastTurnDate"u8)));
         private static class Cache_Status { internal static nint Value; }
         public GameKit.GKTurnBasedParticipantStatus Status() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedParticipantStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (GameKit.GKTurnBasedParticipantStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_MatchOutcome { internal static nint Value; }
         public GameKit.GKTurnBasedMatchOutcome MatchOutcome() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchOutcome>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchOutcome.Value, Native.Library, "matchOutcome"u8));
+            (GameKit.GKTurnBasedMatchOutcome)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MatchOutcome.Value, Native.Library, "matchOutcome"u8));
         private static class Cache_SetMatchOutcome { internal static nint Value; }
         public void SetMatchOutcome(GameKit.GKTurnBasedMatchOutcome arg_matchOutcome) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchOutcome, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchOutcome.Value, Native.Library, "setMatchOutcome:"u8), arg_matchOutcome);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchOutcome.Value, Native.Library, "setMatchOutcome:"u8), (long)arg_matchOutcome);
         private static class Cache_TimeoutDate { internal static nint Value; }
         public Foundation.NSDate TimeoutDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeoutDate.Value, Native.Library, "timeoutDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeoutDate.Value, Native.Library, "timeoutDate"u8)));
         private static class Cache_PlayerID { internal static nint Value; }
         public Foundation.NSString PlayerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerID.Value, Native.Library, "playerID"u8)));
     }
     public readonly partial struct GKTurnBasedEventListenerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1622,42 +1622,42 @@ public static unsafe partial class GameKit
         public bool CanInvoke_PlayerDidRequestMatchWithOtherPlayers() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithOtherPlayers.Value, Native.Library, "player:didRequestMatchWithOtherPlayers:"u8)));
         public void PlayerDidRequestMatchWithOtherPlayers(GameKit.GKPlayer arg_player, Foundation.NSArray arg_playersToInvite) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithOtherPlayers.Value, Native.Library, "player:didRequestMatchWithOtherPlayers:"u8), arg_player, arg_playersToInvite);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithOtherPlayers.Value, Native.Library, "player:didRequestMatchWithOtherPlayers:"u8), arg_player.Handle, arg_playersToInvite.Handle);
         private static class Cache_PlayerReceivedTurnEventForMatchDidBecomeActive { internal static nint Value; }
         public bool CanInvoke_PlayerReceivedTurnEventForMatchDidBecomeActive() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerReceivedTurnEventForMatchDidBecomeActive.Value, Native.Library, "player:receivedTurnEventForMatch:didBecomeActive:"u8)));
         public void PlayerReceivedTurnEventForMatchDidBecomeActive(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedMatch arg_match, bool arg_didBecomeActive) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedMatch, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedTurnEventForMatchDidBecomeActive.Value, Native.Library, "player:receivedTurnEventForMatch:didBecomeActive:"u8), arg_player, arg_match, arg_didBecomeActive);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedTurnEventForMatchDidBecomeActive.Value, Native.Library, "player:receivedTurnEventForMatch:didBecomeActive:"u8), arg_player.Handle, arg_match.Handle, arg_didBecomeActive);
         private static class Cache_PlayerMatchEnded { internal static nint Value; }
         public bool CanInvoke_PlayerMatchEnded() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerMatchEnded.Value, Native.Library, "player:matchEnded:"u8)));
         public void PlayerMatchEnded(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerMatchEnded.Value, Native.Library, "player:matchEnded:"u8), arg_player, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerMatchEnded.Value, Native.Library, "player:matchEnded:"u8), arg_player.Handle, arg_match.Handle);
         private static class Cache_PlayerReceivedExchangeRequestForMatch { internal static nint Value; }
         public bool CanInvoke_PlayerReceivedExchangeRequestForMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRequestForMatch.Value, Native.Library, "player:receivedExchangeRequest:forMatch:"u8)));
         public void PlayerReceivedExchangeRequestForMatch(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedExchange arg_exchange, GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedExchange, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRequestForMatch.Value, Native.Library, "player:receivedExchangeRequest:forMatch:"u8), arg_player, arg_exchange, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRequestForMatch.Value, Native.Library, "player:receivedExchangeRequest:forMatch:"u8), arg_player.Handle, arg_exchange.Handle, arg_match.Handle);
         private static class Cache_PlayerReceivedExchangeCancellationForMatch { internal static nint Value; }
         public bool CanInvoke_PlayerReceivedExchangeCancellationForMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeCancellationForMatch.Value, Native.Library, "player:receivedExchangeCancellation:forMatch:"u8)));
         public void PlayerReceivedExchangeCancellationForMatch(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedExchange arg_exchange, GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedExchange, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeCancellationForMatch.Value, Native.Library, "player:receivedExchangeCancellation:forMatch:"u8), arg_player, arg_exchange, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeCancellationForMatch.Value, Native.Library, "player:receivedExchangeCancellation:forMatch:"u8), arg_player.Handle, arg_exchange.Handle, arg_match.Handle);
         private static class Cache_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch { internal static nint Value; }
         public bool CanInvoke_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch.Value, Native.Library, "player:receivedExchangeReplies:forCompletedExchange:forMatch:"u8)));
         public void PlayerReceivedExchangeRepliesForCompletedExchangeForMatch(GameKit.GKPlayer arg_player, Foundation.NSArray arg_replies, GameKit.GKTurnBasedExchange arg_exchange, GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, GameKit.GKTurnBasedExchange, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch.Value, Native.Library, "player:receivedExchangeReplies:forCompletedExchange:forMatch:"u8), arg_player, arg_replies, arg_exchange, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch.Value, Native.Library, "player:receivedExchangeReplies:forCompletedExchange:forMatch:"u8), arg_player.Handle, arg_replies.Handle, arg_exchange.Handle, arg_match.Handle);
         private static class Cache_PlayerWantsToQuitMatch { internal static nint Value; }
         public bool CanInvoke_PlayerWantsToQuitMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerWantsToQuitMatch.Value, Native.Library, "player:wantsToQuitMatch:"u8)));
         public void PlayerWantsToQuitMatch(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToQuitMatch.Value, Native.Library, "player:wantsToQuitMatch:"u8), arg_player, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToQuitMatch.Value, Native.Library, "player:wantsToQuitMatch:"u8), arg_player.Handle, arg_match.Handle);
         private static class Cache_PlayerDidRequestMatchWithPlayers { internal static nint Value; }
         public bool CanInvoke_PlayerDidRequestMatchWithPlayers() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8)));
         public void PlayerDidRequestMatchWithPlayers(GameKit.GKPlayer arg_player, Foundation.NSArray arg_playerIDsToInvite) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8), arg_player, arg_playerIDsToInvite);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8), arg_player.Handle, arg_playerIDsToInvite.Handle);
     }
     public readonly partial struct GKTurnBasedMatch(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1668,109 +1668,109 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetLocalizableMessageWithKeyArguments { internal static nint Value; }
         public void SetLocalizableMessageWithKeyArguments(Foundation.NSString arg_key, Foundation.NSArray arg_arguments) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizableMessageWithKeyArguments.Value, Native.Library, "setLocalizableMessageWithKey:arguments:"u8), arg_key, arg_arguments);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizableMessageWithKeyArguments.Value, Native.Library, "setLocalizableMessageWithKey:arguments:"u8), arg_key.Handle, arg_arguments.Handle);
         private static class Cache_FindMatchForRequestWithCompletionHandler { internal static nint Value; }
         public static void FindMatchForRequestWithCompletionHandler(GameKit.GKMatchRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FindMatchForRequestWithCompletionHandler.Value, Native.Library, "findMatchForRequest:withCompletionHandler:"u8), arg_request, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FindMatchForRequestWithCompletionHandler.Value, Native.Library, "findMatchForRequest:withCompletionHandler:"u8), arg_request.Handle, arg_completionHandler);
         private static class Cache_LoadMatchesWithCompletionHandler { internal static nint Value; }
         public static void LoadMatchesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadMatchesWithCompletionHandler.Value, Native.Library, "loadMatchesWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadMatchesWithCompletionHandler.Value, Native.Library, "loadMatchesWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadMatchWithIDWithCompletionHandler { internal static nint Value; }
         public static void LoadMatchWithIDWithCompletionHandler(Foundation.NSString arg_matchID, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadMatchWithIDWithCompletionHandler.Value, Native.Library, "loadMatchWithID:withCompletionHandler:"u8), arg_matchID, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadMatchWithIDWithCompletionHandler.Value, Native.Library, "loadMatchWithID:withCompletionHandler:"u8), arg_matchID.Handle, arg_completionHandler);
         private static class Cache_RematchWithCompletionHandler { internal static nint Value; }
         public void RematchWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RematchWithCompletionHandler.Value, Native.Library, "rematchWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RematchWithCompletionHandler.Value, Native.Library, "rematchWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_AcceptInviteWithCompletionHandler { internal static nint Value; }
         public void AcceptInviteWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcceptInviteWithCompletionHandler.Value, Native.Library, "acceptInviteWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AcceptInviteWithCompletionHandler.Value, Native.Library, "acceptInviteWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_DeclineInviteWithCompletionHandler { internal static nint Value; }
         public void DeclineInviteWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeclineInviteWithCompletionHandler.Value, Native.Library, "declineInviteWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeclineInviteWithCompletionHandler.Value, Native.Library, "declineInviteWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_RemoveWithCompletionHandler { internal static nint Value; }
         public void RemoveWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveWithCompletionHandler.Value, Native.Library, "removeWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveWithCompletionHandler.Value, Native.Library, "removeWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadMatchDataWithCompletionHandler { internal static nint Value; }
         public void LoadMatchDataWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadMatchDataWithCompletionHandler.Value, Native.Library, "loadMatchDataWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadMatchDataWithCompletionHandler.Value, Native.Library, "loadMatchDataWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_EndTurnWithNextParticipantsTurnTimeoutMatchDataCompletionHandler { internal static nint Value; }
         public void EndTurnWithNextParticipantsTurnTimeoutMatchDataCompletionHandler(Foundation.NSArray arg_nextParticipants, double arg_timeout, Foundation.NSData arg_matchData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, double, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndTurnWithNextParticipantsTurnTimeoutMatchDataCompletionHandler.Value, Native.Library, "endTurnWithNextParticipants:turnTimeout:matchData:completionHandler:"u8), arg_nextParticipants, arg_timeout, arg_matchData, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndTurnWithNextParticipantsTurnTimeoutMatchDataCompletionHandler.Value, Native.Library, "endTurnWithNextParticipants:turnTimeout:matchData:completionHandler:"u8), arg_nextParticipants.Handle, arg_timeout, arg_matchData.Handle, arg_completionHandler);
         private static class Cache_ParticipantQuitInTurnWithOutcomeNextParticipantsTurnTimeoutMatchDataCompletionHandler { internal static nint Value; }
         public void ParticipantQuitInTurnWithOutcomeNextParticipantsTurnTimeoutMatchDataCompletionHandler(GameKit.GKTurnBasedMatchOutcome arg_matchOutcome, Foundation.NSArray arg_nextParticipants, double arg_timeout, Foundation.NSData arg_matchData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchOutcome, Foundation.NSArray, double, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticipantQuitInTurnWithOutcomeNextParticipantsTurnTimeoutMatchDataCompletionHandler.Value, Native.Library, "participantQuitInTurnWithOutcome:nextParticipants:turnTimeout:matchData:completionHandler:"u8), arg_matchOutcome, arg_nextParticipants, arg_timeout, arg_matchData, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_double_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ParticipantQuitInTurnWithOutcomeNextParticipantsTurnTimeoutMatchDataCompletionHandler.Value, Native.Library, "participantQuitInTurnWithOutcome:nextParticipants:turnTimeout:matchData:completionHandler:"u8), (long)arg_matchOutcome, arg_nextParticipants.Handle, arg_timeout, arg_matchData.Handle, arg_completionHandler);
         private static class Cache_ParticipantQuitOutOfTurnWithOutcomeWithCompletionHandler { internal static nint Value; }
         public void ParticipantQuitOutOfTurnWithOutcomeWithCompletionHandler(GameKit.GKTurnBasedMatchOutcome arg_matchOutcome, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchOutcome, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticipantQuitOutOfTurnWithOutcomeWithCompletionHandler.Value, Native.Library, "participantQuitOutOfTurnWithOutcome:withCompletionHandler:"u8), arg_matchOutcome, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ParticipantQuitOutOfTurnWithOutcomeWithCompletionHandler.Value, Native.Library, "participantQuitOutOfTurnWithOutcome:withCompletionHandler:"u8), (long)arg_matchOutcome, arg_completionHandler);
         private static class Cache_EndMatchInTurnWithMatchDataCompletionHandler { internal static nint Value; }
         public void EndMatchInTurnWithMatchDataCompletionHandler(Foundation.NSData arg_matchData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndMatchInTurnWithMatchDataCompletionHandler.Value, Native.Library, "endMatchInTurnWithMatchData:completionHandler:"u8), arg_matchData, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndMatchInTurnWithMatchDataCompletionHandler.Value, Native.Library, "endMatchInTurnWithMatchData:completionHandler:"u8), arg_matchData.Handle, arg_completionHandler);
         private static class Cache_EndMatchInTurnWithMatchDataScoresAchievementsCompletionHandler { internal static nint Value; }
         public void EndMatchInTurnWithMatchDataScoresAchievementsCompletionHandler(Foundation.NSData arg_matchData, Foundation.NSArray arg_scores, Foundation.NSArray arg_achievements, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndMatchInTurnWithMatchDataScoresAchievementsCompletionHandler.Value, Native.Library, "endMatchInTurnWithMatchData:scores:achievements:completionHandler:"u8), arg_matchData, arg_scores, arg_achievements, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndMatchInTurnWithMatchDataScoresAchievementsCompletionHandler.Value, Native.Library, "endMatchInTurnWithMatchData:scores:achievements:completionHandler:"u8), arg_matchData.Handle, arg_scores.Handle, arg_achievements.Handle, arg_completionHandler);
         private static class Cache_EndMatchInTurnWithMatchDataLeaderboardScoresAchievementsCompletionHandler { internal static nint Value; }
         public void EndMatchInTurnWithMatchDataLeaderboardScoresAchievementsCompletionHandler(Foundation.NSData arg_matchData, Foundation.NSArray arg_scores, Foundation.NSArray arg_achievements, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndMatchInTurnWithMatchDataLeaderboardScoresAchievementsCompletionHandler.Value, Native.Library, "endMatchInTurnWithMatchData:leaderboardScores:achievements:completionHandler:"u8), arg_matchData, arg_scores, arg_achievements, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndMatchInTurnWithMatchDataLeaderboardScoresAchievementsCompletionHandler.Value, Native.Library, "endMatchInTurnWithMatchData:leaderboardScores:achievements:completionHandler:"u8), arg_matchData.Handle, arg_scores.Handle, arg_achievements.Handle, arg_completionHandler);
         private static class Cache_SaveCurrentTurnWithMatchDataCompletionHandler { internal static nint Value; }
         public void SaveCurrentTurnWithMatchDataCompletionHandler(Foundation.NSData arg_matchData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveCurrentTurnWithMatchDataCompletionHandler.Value, Native.Library, "saveCurrentTurnWithMatchData:completionHandler:"u8), arg_matchData, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveCurrentTurnWithMatchDataCompletionHandler.Value, Native.Library, "saveCurrentTurnWithMatchData:completionHandler:"u8), arg_matchData.Handle, arg_completionHandler);
         private static class Cache_SaveMergedMatchDataWithResolvedExchangesCompletionHandler { internal static nint Value; }
         public void SaveMergedMatchDataWithResolvedExchangesCompletionHandler(Foundation.NSData arg_matchData, Foundation.NSArray arg_exchanges, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveMergedMatchDataWithResolvedExchangesCompletionHandler.Value, Native.Library, "saveMergedMatchData:withResolvedExchanges:completionHandler:"u8), arg_matchData, arg_exchanges, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveMergedMatchDataWithResolvedExchangesCompletionHandler.Value, Native.Library, "saveMergedMatchData:withResolvedExchanges:completionHandler:"u8), arg_matchData.Handle, arg_exchanges.Handle, arg_completionHandler);
         private static class Cache_SendExchangeToParticipantsDataLocalizableMessageKeyArgumentsTimeoutCompletionHandler { internal static nint Value; }
         public void SendExchangeToParticipantsDataLocalizableMessageKeyArgumentsTimeoutCompletionHandler(Foundation.NSArray arg_participants, Foundation.NSData arg_data, Foundation.NSString arg_key, Foundation.NSArray arg_arguments, double arg_timeout, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSData, Foundation.NSString, Foundation.NSArray, double, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendExchangeToParticipantsDataLocalizableMessageKeyArgumentsTimeoutCompletionHandler.Value, Native.Library, "sendExchangeToParticipants:data:localizableMessageKey:arguments:timeout:completionHandler:"u8), arg_participants, arg_data, arg_key, arg_arguments, arg_timeout, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_double_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SendExchangeToParticipantsDataLocalizableMessageKeyArgumentsTimeoutCompletionHandler.Value, Native.Library, "sendExchangeToParticipants:data:localizableMessageKey:arguments:timeout:completionHandler:"u8), arg_participants.Handle, arg_data.Handle, arg_key.Handle, arg_arguments.Handle, arg_timeout, arg_completionHandler);
         private static class Cache_SendReminderToParticipantsLocalizableMessageKeyArgumentsCompletionHandler { internal static nint Value; }
         public void SendReminderToParticipantsLocalizableMessageKeyArgumentsCompletionHandler(Foundation.NSArray arg_participants, Foundation.NSString arg_key, Foundation.NSArray arg_arguments, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendReminderToParticipantsLocalizableMessageKeyArgumentsCompletionHandler.Value, Native.Library, "sendReminderToParticipants:localizableMessageKey:arguments:completionHandler:"u8), arg_participants, arg_key, arg_arguments, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SendReminderToParticipantsLocalizableMessageKeyArgumentsCompletionHandler.Value, Native.Library, "sendReminderToParticipants:localizableMessageKey:arguments:completionHandler:"u8), arg_participants.Handle, arg_key.Handle, arg_arguments.Handle, arg_completionHandler);
         private static class Cache_EndTurnWithNextParticipantMatchDataCompletionHandler { internal static nint Value; }
         public void EndTurnWithNextParticipantMatchDataCompletionHandler(GameKit.GKTurnBasedParticipant arg_nextParticipant, Foundation.NSData arg_matchData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedParticipant, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndTurnWithNextParticipantMatchDataCompletionHandler.Value, Native.Library, "endTurnWithNextParticipant:matchData:completionHandler:"u8), arg_nextParticipant, arg_matchData, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndTurnWithNextParticipantMatchDataCompletionHandler.Value, Native.Library, "endTurnWithNextParticipant:matchData:completionHandler:"u8), arg_nextParticipant.Handle, arg_matchData.Handle, arg_completionHandler);
         private static class Cache_ParticipantQuitInTurnWithOutcomeNextParticipantMatchDataCompletionHandler { internal static nint Value; }
         public void ParticipantQuitInTurnWithOutcomeNextParticipantMatchDataCompletionHandler(GameKit.GKTurnBasedMatchOutcome arg_matchOutcome, GameKit.GKTurnBasedParticipant arg_nextParticipant, Foundation.NSData arg_matchData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchOutcome, GameKit.GKTurnBasedParticipant, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticipantQuitInTurnWithOutcomeNextParticipantMatchDataCompletionHandler.Value, Native.Library, "participantQuitInTurnWithOutcome:nextParticipant:matchData:completionHandler:"u8), arg_matchOutcome, arg_nextParticipant, arg_matchData, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_long_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ParticipantQuitInTurnWithOutcomeNextParticipantMatchDataCompletionHandler.Value, Native.Library, "participantQuitInTurnWithOutcome:nextParticipant:matchData:completionHandler:"u8), (long)arg_matchOutcome, arg_nextParticipant.Handle, arg_matchData.Handle, arg_completionHandler);
         private static class Cache_MatchID { internal static nint Value; }
         public Foundation.NSString MatchID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchID.Value, Native.Library, "matchID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchID.Value, Native.Library, "matchID"u8)));
         private static class Cache_CreationDate { internal static nint Value; }
         public Foundation.NSDate CreationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8)));
         private static class Cache_Participants { internal static nint Value; }
         public Foundation.NSArray Participants() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Participants.Value, Native.Library, "participants"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Participants.Value, Native.Library, "participants"u8)));
         private static class Cache_Status { internal static nint Value; }
         public GameKit.GKTurnBasedMatchStatus Status() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (GameKit.GKTurnBasedMatchStatus)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_CurrentParticipant { internal static nint Value; }
         public GameKit.GKTurnBasedParticipant CurrentParticipant() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedParticipant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentParticipant.Value, Native.Library, "currentParticipant"u8));
+            new GameKit.GKTurnBasedParticipant(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentParticipant.Value, Native.Library, "currentParticipant"u8)));
         private static class Cache_MatchData { internal static nint Value; }
         public Foundation.NSData MatchData() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchData.Value, Native.Library, "matchData"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchData.Value, Native.Library, "matchData"u8)));
         private static class Cache_Message { internal static nint Value; }
         public Foundation.NSString Message() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8)));
         private static class Cache_SetMessage { internal static nint Value; }
         public void SetMessage(Foundation.NSString arg_message) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMessage.Value, Native.Library, "setMessage:"u8), arg_message);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMessage.Value, Native.Library, "setMessage:"u8), arg_message.Handle);
         private static class Cache_MatchDataMaximumSize { internal static nint Value; }
         public nuint MatchDataMaximumSize() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDataMaximumSize.Value, Native.Library, "matchDataMaximumSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MatchDataMaximumSize.Value, Native.Library, "matchDataMaximumSize"u8));
         private static class Cache_Exchanges { internal static nint Value; }
         public Foundation.NSArray Exchanges() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Exchanges.Value, Native.Library, "exchanges"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Exchanges.Value, Native.Library, "exchanges"u8)));
         private static class Cache_ActiveExchanges { internal static nint Value; }
         public Foundation.NSArray ActiveExchanges() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveExchanges.Value, Native.Library, "activeExchanges"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActiveExchanges.Value, Native.Library, "activeExchanges"u8)));
         private static class Cache_CompletedExchanges { internal static nint Value; }
         public Foundation.NSArray CompletedExchanges() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompletedExchanges.Value, Native.Library, "completedExchanges"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompletedExchanges.Value, Native.Library, "completedExchanges"u8)));
         private static class Cache_ExchangeDataMaximumSize { internal static nint Value; }
         public nuint ExchangeDataMaximumSize() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExchangeDataMaximumSize.Value, Native.Library, "exchangeDataMaximumSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ExchangeDataMaximumSize.Value, Native.Library, "exchangeDataMaximumSize"u8));
         private static class Cache_ExchangeMaxInitiatedExchangesPerPlayer { internal static nint Value; }
         public nuint ExchangeMaxInitiatedExchangesPerPlayer() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExchangeMaxInitiatedExchangesPerPlayer.Value, Native.Library, "exchangeMaxInitiatedExchangesPerPlayer"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_ExchangeMaxInitiatedExchangesPerPlayer.Value, Native.Library, "exchangeMaxInitiatedExchangesPerPlayer"u8));
     }
     public readonly partial struct GKTurnBasedExchange(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1781,40 +1781,40 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CancelWithLocalizableMessageKeyArgumentsCompletionHandler { internal static nint Value; }
         public void CancelWithLocalizableMessageKeyArgumentsCompletionHandler(Foundation.NSString arg_key, Foundation.NSArray arg_arguments, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelWithLocalizableMessageKeyArgumentsCompletionHandler.Value, Native.Library, "cancelWithLocalizableMessageKey:arguments:completionHandler:"u8), arg_key, arg_arguments, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelWithLocalizableMessageKeyArgumentsCompletionHandler.Value, Native.Library, "cancelWithLocalizableMessageKey:arguments:completionHandler:"u8), arg_key.Handle, arg_arguments.Handle, arg_completionHandler);
         private static class Cache_ReplyWithLocalizableMessageKeyArgumentsDataCompletionHandler { internal static nint Value; }
         public void ReplyWithLocalizableMessageKeyArgumentsDataCompletionHandler(Foundation.NSString arg_key, Foundation.NSArray arg_arguments, Foundation.NSData arg_data, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplyWithLocalizableMessageKeyArgumentsDataCompletionHandler.Value, Native.Library, "replyWithLocalizableMessageKey:arguments:data:completionHandler:"u8), arg_key, arg_arguments, arg_data, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReplyWithLocalizableMessageKeyArgumentsDataCompletionHandler.Value, Native.Library, "replyWithLocalizableMessageKey:arguments:data:completionHandler:"u8), arg_key.Handle, arg_arguments.Handle, arg_data.Handle, arg_completionHandler);
         private static class Cache_ExchangeID { internal static nint Value; }
         public Foundation.NSString ExchangeID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExchangeID.Value, Native.Library, "exchangeID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExchangeID.Value, Native.Library, "exchangeID"u8)));
         private static class Cache_Sender { internal static nint Value; }
         public GameKit.GKTurnBasedParticipant Sender() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedParticipant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8));
+            new GameKit.GKTurnBasedParticipant(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8)));
         private static class Cache_Recipients { internal static nint Value; }
         public Foundation.NSArray Recipients() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Recipients.Value, Native.Library, "recipients"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Recipients.Value, Native.Library, "recipients"u8)));
         private static class Cache_Status { internal static nint Value; }
         public GameKit.GKTurnBasedExchangeStatus Status() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedExchangeStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
+            (GameKit.GKTurnBasedExchangeStatus)PommeFrameworksDispatch.msg_nint_nint_sbyte(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
         private static class Cache_Message { internal static nint Value; }
         public Foundation.NSString Message() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8)));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
         private static class Cache_SendDate { internal static nint Value; }
         public Foundation.NSDate SendDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDate.Value, Native.Library, "sendDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SendDate.Value, Native.Library, "sendDate"u8)));
         private static class Cache_TimeoutDate { internal static nint Value; }
         public Foundation.NSDate TimeoutDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeoutDate.Value, Native.Library, "timeoutDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimeoutDate.Value, Native.Library, "timeoutDate"u8)));
         private static class Cache_CompletionDate { internal static nint Value; }
         public Foundation.NSDate CompletionDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompletionDate.Value, Native.Library, "completionDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompletionDate.Value, Native.Library, "completionDate"u8)));
         private static class Cache_Replies { internal static nint Value; }
         public Foundation.NSArray Replies() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Replies.Value, Native.Library, "replies"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Replies.Value, Native.Library, "replies"u8)));
     }
     public readonly partial struct GKTurnBasedExchangeReply(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1825,16 +1825,16 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Recipient { internal static nint Value; }
         public GameKit.GKTurnBasedParticipant Recipient() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedParticipant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Recipient.Value, Native.Library, "recipient"u8));
+            new GameKit.GKTurnBasedParticipant(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Recipient.Value, Native.Library, "recipient"u8)));
         private static class Cache_Message { internal static nint Value; }
         public Foundation.NSString Message() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Message.Value, Native.Library, "message"u8)));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
+            new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
         private static class Cache_ReplyDate { internal static nint Value; }
         public Foundation.NSDate ReplyDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplyDate.Value, Native.Library, "replyDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReplyDate.Value, Native.Library, "replyDate"u8)));
     }
     public readonly partial struct GKTurnBasedEventHandlerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1844,20 +1844,20 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKTurnBasedEventHandlerDelegate"u8);
         private static class Cache_HandleInviteFromGameCenter { internal static nint Value; }
         public void HandleInviteFromGameCenter(Foundation.NSArray arg_playersToInvite) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleInviteFromGameCenter.Value, Native.Library, "handleInviteFromGameCenter:"u8), arg_playersToInvite);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleInviteFromGameCenter.Value, Native.Library, "handleInviteFromGameCenter:"u8), arg_playersToInvite.Handle);
         private static class Cache_HandleTurnEventForMatchDidBecomeActive { internal static nint Value; }
         public void HandleTurnEventForMatchDidBecomeActive(GameKit.GKTurnBasedMatch arg_match, bool arg_didBecomeActive) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatch, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleTurnEventForMatchDidBecomeActive.Value, Native.Library, "handleTurnEventForMatch:didBecomeActive:"u8), arg_match, arg_didBecomeActive);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_HandleTurnEventForMatchDidBecomeActive.Value, Native.Library, "handleTurnEventForMatch:didBecomeActive:"u8), arg_match.Handle, arg_didBecomeActive);
         private static class Cache_HandleTurnEventForMatch { internal static nint Value; }
         public bool CanInvoke_HandleTurnEventForMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleTurnEventForMatch.Value, Native.Library, "handleTurnEventForMatch:"u8)));
         public void HandleTurnEventForMatch(GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleTurnEventForMatch.Value, Native.Library, "handleTurnEventForMatch:"u8), arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleTurnEventForMatch.Value, Native.Library, "handleTurnEventForMatch:"u8), arg_match.Handle);
         private static class Cache_HandleMatchEnded { internal static nint Value; }
         public bool CanInvoke_HandleMatchEnded() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleMatchEnded.Value, Native.Library, "handleMatchEnded:"u8)));
         public void HandleMatchEnded(GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleMatchEnded.Value, Native.Library, "handleMatchEnded:"u8), arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_HandleMatchEnded.Value, Native.Library, "handleMatchEnded:"u8), arg_match.Handle);
     }
     public readonly partial struct GKTurnBasedEventHandler(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1868,13 +1868,13 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedTurnBasedEventHandler { internal static nint Value; }
         public static GameKit.GKTurnBasedEventHandler SharedTurnBasedEventHandler() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedEventHandler>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedTurnBasedEventHandler.Value, Native.Library, "sharedTurnBasedEventHandler"u8));
+            new GameKit.GKTurnBasedEventHandler(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedTurnBasedEventHandler.Value, Native.Library, "sharedTurnBasedEventHandler"u8)));
         private static class Cache_Delegate { internal static nint Value; }
         public ObjCRuntime.NSObject Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new ObjCRuntime.NSObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ObjCRuntime.NSObject arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
     }
     public readonly partial struct GKInvite(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1885,19 +1885,19 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Sender { internal static nint Value; }
         public GameKit.GKPlayer Sender() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8));
+            new GameKit.GKPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sender.Value, Native.Library, "sender"u8)));
         private static class Cache_IsHosted { internal static nint Value; }
         public bool IsHosted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHosted.Value, Native.Library, "isHosted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHosted.Value, Native.Library, "isHosted"u8));
         private static class Cache_PlayerGroup { internal static nint Value; }
         public nuint PlayerGroup() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerGroup.Value, Native.Library, "playerGroup"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_PlayerGroup.Value, Native.Library, "playerGroup"u8));
         private static class Cache_PlayerAttributes { internal static nint Value; }
         public uint PlayerAttributes() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerAttributes.Value, Native.Library, "playerAttributes"u8));
+            PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PlayerAttributes.Value, Native.Library, "playerAttributes"u8));
         private static class Cache_Inviter { internal static nint Value; }
         public Foundation.NSString Inviter() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Inviter.Value, Native.Library, "inviter"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Inviter.Value, Native.Library, "inviter"u8)));
     }
     public readonly partial struct GKInviteEventListenerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1909,17 +1909,17 @@ public static unsafe partial class GameKit
         public bool CanInvoke_PlayerDidAcceptInvite() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidAcceptInvite.Value, Native.Library, "player:didAcceptInvite:"u8)));
         public void PlayerDidAcceptInvite(GameKit.GKPlayer arg_player, GameKit.GKInvite arg_invite) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKInvite, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidAcceptInvite.Value, Native.Library, "player:didAcceptInvite:"u8), arg_player, arg_invite);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidAcceptInvite.Value, Native.Library, "player:didAcceptInvite:"u8), arg_player.Handle, arg_invite.Handle);
         private static class Cache_PlayerDidRequestMatchWithRecipients { internal static nint Value; }
         public bool CanInvoke_PlayerDidRequestMatchWithRecipients() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithRecipients.Value, Native.Library, "player:didRequestMatchWithRecipients:"u8)));
         public void PlayerDidRequestMatchWithRecipients(GameKit.GKPlayer arg_player, Foundation.NSArray arg_recipientPlayers) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithRecipients.Value, Native.Library, "player:didRequestMatchWithRecipients:"u8), arg_player, arg_recipientPlayers);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithRecipients.Value, Native.Library, "player:didRequestMatchWithRecipients:"u8), arg_player.Handle, arg_recipientPlayers.Handle);
         private static class Cache_PlayerDidRequestMatchWithPlayers { internal static nint Value; }
         public bool CanInvoke_PlayerDidRequestMatchWithPlayers() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8)));
         public void PlayerDidRequestMatchWithPlayers(GameKit.GKPlayer arg_player, Foundation.NSArray arg_playerIDsToInvite) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8), arg_player, arg_playerIDsToInvite);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8), arg_player.Handle, arg_playerIDsToInvite.Handle);
     }
     public readonly partial struct GKMatchedPlayers(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1930,13 +1930,13 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Properties { internal static nint Value; }
         public Foundation.NSDictionary Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8)));
         private static class Cache_Players { internal static nint Value; }
         public Foundation.NSArray Players() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8)));
         private static class Cache_PlayerProperties { internal static nint Value; }
         public Foundation.NSDictionary PlayerProperties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerProperties.Value, Native.Library, "playerProperties"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PlayerProperties.Value, Native.Library, "playerProperties"u8)));
     }
     public readonly partial struct GKMatchmaker(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1947,67 +1947,67 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedMatchmaker { internal static nint Value; }
         public static GameKit.GKMatchmaker SharedMatchmaker() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmaker>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedMatchmaker.Value, Native.Library, "sharedMatchmaker"u8));
+            new GameKit.GKMatchmaker(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedMatchmaker.Value, Native.Library, "sharedMatchmaker"u8)));
         private static class Cache_MatchForInviteCompletionHandler { internal static nint Value; }
         public void MatchForInviteCompletionHandler(GameKit.GKInvite arg_invite, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKInvite, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchForInviteCompletionHandler.Value, Native.Library, "matchForInvite:completionHandler:"u8), arg_invite, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchForInviteCompletionHandler.Value, Native.Library, "matchForInvite:completionHandler:"u8), arg_invite.Handle, arg_completionHandler);
         private static class Cache_FindMatchForRequestWithCompletionHandler { internal static nint Value; }
         public void FindMatchForRequestWithCompletionHandler(GameKit.GKMatchRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FindMatchForRequestWithCompletionHandler.Value, Native.Library, "findMatchForRequest:withCompletionHandler:"u8), arg_request, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FindMatchForRequestWithCompletionHandler.Value, Native.Library, "findMatchForRequest:withCompletionHandler:"u8), arg_request.Handle, arg_completionHandler);
         private static class Cache_FindPlayersForHostedRequestWithCompletionHandler { internal static nint Value; }
         public void FindPlayersForHostedRequestWithCompletionHandler(GameKit.GKMatchRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FindPlayersForHostedRequestWithCompletionHandler.Value, Native.Library, "findPlayersForHostedRequest:withCompletionHandler:"u8), arg_request, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FindPlayersForHostedRequestWithCompletionHandler.Value, Native.Library, "findPlayersForHostedRequest:withCompletionHandler:"u8), arg_request.Handle, arg_completionHandler);
         private static class Cache_FindMatchedPlayersWithCompletionHandler { internal static nint Value; }
         public void FindMatchedPlayersWithCompletionHandler(GameKit.GKMatchRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FindMatchedPlayersWithCompletionHandler.Value, Native.Library, "findMatchedPlayers:withCompletionHandler:"u8), arg_request, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FindMatchedPlayersWithCompletionHandler.Value, Native.Library, "findMatchedPlayers:withCompletionHandler:"u8), arg_request.Handle, arg_completionHandler);
         private static class Cache_AddPlayersToMatchMatchRequestCompletionHandler { internal static nint Value; }
         public void AddPlayersToMatchMatchRequestCompletionHandler(GameKit.GKMatch arg_match, GameKit.GKMatchRequest arg_matchRequest, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, GameKit.GKMatchRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddPlayersToMatchMatchRequestCompletionHandler.Value, Native.Library, "addPlayersToMatch:matchRequest:completionHandler:"u8), arg_match, arg_matchRequest, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddPlayersToMatchMatchRequestCompletionHandler.Value, Native.Library, "addPlayersToMatch:matchRequest:completionHandler:"u8), arg_match.Handle, arg_matchRequest.Handle, arg_completionHandler);
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
         private static class Cache_CancelPendingInviteToPlayer { internal static nint Value; }
         public void CancelPendingInviteToPlayer(GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelPendingInviteToPlayer.Value, Native.Library, "cancelPendingInviteToPlayer:"u8), arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelPendingInviteToPlayer.Value, Native.Library, "cancelPendingInviteToPlayer:"u8), arg_player.Handle);
         private static class Cache_FinishMatchmakingForMatch { internal static nint Value; }
         public void FinishMatchmakingForMatch(GameKit.GKMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishMatchmakingForMatch.Value, Native.Library, "finishMatchmakingForMatch:"u8), arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishMatchmakingForMatch.Value, Native.Library, "finishMatchmakingForMatch:"u8), arg_match.Handle);
         private static class Cache_QueryPlayerGroupActivityWithCompletionHandler { internal static nint Value; }
         public void QueryPlayerGroupActivityWithCompletionHandler(nuint arg_playerGroup, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nuint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueryPlayerGroupActivityWithCompletionHandler.Value, Native.Library, "queryPlayerGroupActivity:withCompletionHandler:"u8), arg_playerGroup, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nuint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QueryPlayerGroupActivityWithCompletionHandler.Value, Native.Library, "queryPlayerGroupActivity:withCompletionHandler:"u8), arg_playerGroup, arg_completionHandler);
         private static class Cache_QueryActivityWithCompletionHandler { internal static nint Value; }
         public void QueryActivityWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueryActivityWithCompletionHandler.Value, Native.Library, "queryActivityWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QueryActivityWithCompletionHandler.Value, Native.Library, "queryActivityWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_QueryQueueActivityWithCompletionHandler { internal static nint Value; }
         public void QueryQueueActivityWithCompletionHandler(Foundation.NSString arg_queueName, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_QueryQueueActivityWithCompletionHandler.Value, Native.Library, "queryQueueActivity:withCompletionHandler:"u8), arg_queueName, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_QueryQueueActivityWithCompletionHandler.Value, Native.Library, "queryQueueActivity:withCompletionHandler:"u8), arg_queueName.Handle, arg_completionHandler);
         private static class Cache_StartBrowsingForNearbyPlayersWithHandler { internal static nint Value; }
         public void StartBrowsingForNearbyPlayersWithHandler(nint arg_reachableHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartBrowsingForNearbyPlayersWithHandler.Value, Native.Library, "startBrowsingForNearbyPlayersWithHandler:"u8), arg_reachableHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartBrowsingForNearbyPlayersWithHandler.Value, Native.Library, "startBrowsingForNearbyPlayersWithHandler:"u8), arg_reachableHandler);
         private static class Cache_StopBrowsingForNearbyPlayers { internal static nint Value; }
         public void StopBrowsingForNearbyPlayers() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopBrowsingForNearbyPlayers.Value, Native.Library, "stopBrowsingForNearbyPlayers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopBrowsingForNearbyPlayers.Value, Native.Library, "stopBrowsingForNearbyPlayers"u8));
         private static class Cache_StartGroupActivityWithPlayerHandler { internal static nint Value; }
         public void StartGroupActivityWithPlayerHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartGroupActivityWithPlayerHandler.Value, Native.Library, "startGroupActivityWithPlayerHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartGroupActivityWithPlayerHandler.Value, Native.Library, "startGroupActivityWithPlayerHandler:"u8), arg_handler);
         private static class Cache_StopGroupActivity { internal static nint Value; }
         public void StopGroupActivity() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopGroupActivity.Value, Native.Library, "stopGroupActivity"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopGroupActivity.Value, Native.Library, "stopGroupActivity"u8));
         private static class Cache_InviteHandler { internal static nint Value; }
         public nint InviteHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InviteHandler.Value, Native.Library, "inviteHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InviteHandler.Value, Native.Library, "inviteHandler"u8));
         private static class Cache_SetInviteHandler { internal static nint Value; }
         public void SetInviteHandler(nint arg_inviteHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInviteHandler.Value, Native.Library, "setInviteHandler:"u8), arg_inviteHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInviteHandler.Value, Native.Library, "setInviteHandler:"u8), arg_inviteHandler);
         private static class Cache_StartBrowsingForNearbyPlayersWithReachableHandler { internal static nint Value; }
         public void StartBrowsingForNearbyPlayersWithReachableHandler(nint arg_reachableHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartBrowsingForNearbyPlayersWithReachableHandler.Value, Native.Library, "startBrowsingForNearbyPlayersWithReachableHandler:"u8), arg_reachableHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartBrowsingForNearbyPlayersWithReachableHandler.Value, Native.Library, "startBrowsingForNearbyPlayersWithReachableHandler:"u8), arg_reachableHandler);
         private static class Cache_CancelInviteToPlayer { internal static nint Value; }
         public void CancelInviteToPlayer(Foundation.NSString arg_playerID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelInviteToPlayer.Value, Native.Library, "cancelInviteToPlayer:"u8), arg_playerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelInviteToPlayer.Value, Native.Library, "cancelInviteToPlayer:"u8), arg_playerID.Handle);
         private static class Cache_FindPlayersForHostedMatchRequestWithCompletionHandler { internal static nint Value; }
         public void FindPlayersForHostedMatchRequestWithCompletionHandler(GameKit.GKMatchRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FindPlayersForHostedMatchRequestWithCompletionHandler.Value, Native.Library, "findPlayersForHostedMatchRequest:withCompletionHandler:"u8), arg_request, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FindPlayersForHostedMatchRequestWithCompletionHandler.Value, Native.Library, "findPlayersForHostedMatchRequest:withCompletionHandler:"u8), arg_request.Handle, arg_completionHandler);
     }
     public readonly partial struct GKSavedGameListenerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2020,12 +2020,12 @@ public static unsafe partial class GameKit
         public bool CanInvoke_PlayerDidModifySavedGame() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidModifySavedGame.Value, Native.Library, "player:didModifySavedGame:"u8)));
         public void PlayerDidModifySavedGame(GameKit.GKPlayer arg_player, GameKit.GKSavedGame arg_savedGame) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKSavedGame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidModifySavedGame.Value, Native.Library, "player:didModifySavedGame:"u8), arg_player, arg_savedGame);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidModifySavedGame.Value, Native.Library, "player:didModifySavedGame:"u8), arg_player.Handle, arg_savedGame.Handle);
         private static class Cache_PlayerHasConflictingSavedGames { internal static nint Value; }
         public bool CanInvoke_PlayerHasConflictingSavedGames() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerHasConflictingSavedGames.Value, Native.Library, "player:hasConflictingSavedGames:"u8)));
         public void PlayerHasConflictingSavedGames(GameKit.GKPlayer arg_player, Foundation.NSArray arg_savedGames) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerHasConflictingSavedGames.Value, Native.Library, "player:hasConflictingSavedGames:"u8), arg_player, arg_savedGames);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PlayerHasConflictingSavedGames.Value, Native.Library, "player:hasConflictingSavedGames:"u8), arg_player.Handle, arg_savedGames.Handle);
     }
     public readonly partial struct GKSavedGame(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2037,16 +2037,16 @@ public static unsafe partial class GameKit
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LoadDataWithCompletionHandler { internal static nint Value; }
         public void LoadDataWithCompletionHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadDataWithCompletionHandler.Value, Native.Library, "loadDataWithCompletionHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadDataWithCompletionHandler.Value, Native.Library, "loadDataWithCompletionHandler:"u8), arg_handler);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_DeviceName { internal static nint Value; }
         public Foundation.NSString DeviceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceName.Value, Native.Library, "deviceName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceName.Value, Native.Library, "deviceName"u8)));
         private static class Cache_ModificationDate { internal static nint Value; }
         public Foundation.NSDate ModificationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModificationDate.Value, Native.Library, "modificationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModificationDate.Value, Native.Library, "modificationDate"u8)));
     }
     public readonly partial struct GKLocalPlayer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2058,100 +2058,100 @@ public static unsafe partial class GameKit
         public GameKit.GKSavedGameListenerProtocol AsGKSavedGameListenerProtocol => new(Handle);
         private static class Cache_LoadRecentPlayersWithCompletionHandler { internal static nint Value; }
         public void LoadRecentPlayersWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadRecentPlayersWithCompletionHandler.Value, Native.Library, "loadRecentPlayersWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadRecentPlayersWithCompletionHandler.Value, Native.Library, "loadRecentPlayersWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadChallengableFriendsWithCompletionHandler { internal static nint Value; }
         public void LoadChallengableFriendsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadChallengableFriendsWithCompletionHandler.Value, Native.Library, "loadChallengableFriendsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadChallengableFriendsWithCompletionHandler.Value, Native.Library, "loadChallengableFriendsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_FetchItemsForIdentityVerificationSignature { internal static nint Value; }
         public void FetchItemsForIdentityVerificationSignature(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchItemsForIdentityVerificationSignature.Value, Native.Library, "fetchItemsForIdentityVerificationSignature:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FetchItemsForIdentityVerificationSignature.Value, Native.Library, "fetchItemsForIdentityVerificationSignature:"u8), arg_completionHandler);
         private static class Cache_Local { internal static nint Value; }
         public static GameKit.GKLocalPlayer Local() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLocalPlayer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Local.Value, Native.Library, "local"u8));
+            new GameKit.GKLocalPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Local.Value, Native.Library, "local"u8)));
         private static class Cache_LocalPlayer { internal static nint Value; }
         public static GameKit.GKLocalPlayer LocalPlayer() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLocalPlayer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalPlayer.Value, Native.Library, "localPlayer"u8));
+            new GameKit.GKLocalPlayer(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalPlayer.Value, Native.Library, "localPlayer"u8)));
         private static class Cache_IsAuthenticated { internal static nint Value; }
         public bool IsAuthenticated() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAuthenticated.Value, Native.Library, "isAuthenticated"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAuthenticated.Value, Native.Library, "isAuthenticated"u8));
         private static class Cache_IsUnderage { internal static nint Value; }
         public bool IsUnderage() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUnderage.Value, Native.Library, "isUnderage"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUnderage.Value, Native.Library, "isUnderage"u8));
         private static class Cache_IsMultiplayerGamingRestricted { internal static nint Value; }
         public bool IsMultiplayerGamingRestricted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMultiplayerGamingRestricted.Value, Native.Library, "isMultiplayerGamingRestricted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMultiplayerGamingRestricted.Value, Native.Library, "isMultiplayerGamingRestricted"u8));
         private static class Cache_IsPersonalizedCommunicationRestricted { internal static nint Value; }
         public bool IsPersonalizedCommunicationRestricted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPersonalizedCommunicationRestricted.Value, Native.Library, "isPersonalizedCommunicationRestricted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPersonalizedCommunicationRestricted.Value, Native.Library, "isPersonalizedCommunicationRestricted"u8));
         private static class Cache_RegisterListener { internal static nint Value; }
         public void RegisterListener(GameKit.GKLocalPlayerListenerProtocol arg_listener) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLocalPlayerListenerProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterListener.Value, Native.Library, "registerListener:"u8), arg_listener);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RegisterListener.Value, Native.Library, "registerListener:"u8), arg_listener.Handle);
         private static class Cache_UnregisterListener { internal static nint Value; }
         public void UnregisterListener(GameKit.GKLocalPlayerListenerProtocol arg_listener) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKLocalPlayerListenerProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnregisterListener.Value, Native.Library, "unregisterListener:"u8), arg_listener);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnregisterListener.Value, Native.Library, "unregisterListener:"u8), arg_listener.Handle);
         private static class Cache_UnregisterAllListeners { internal static nint Value; }
         public void UnregisterAllListeners() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnregisterAllListeners.Value, Native.Library, "unregisterAllListeners"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnregisterAllListeners.Value, Native.Library, "unregisterAllListeners"u8));
         private static class Cache_SetDefaultLeaderboardCategoryIDCompletionHandler { internal static nint Value; }
         public void SetDefaultLeaderboardCategoryIDCompletionHandler(Foundation.NSString arg_categoryID, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLeaderboardCategoryIDCompletionHandler.Value, Native.Library, "setDefaultLeaderboardCategoryID:completionHandler:"u8), arg_categoryID, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLeaderboardCategoryIDCompletionHandler.Value, Native.Library, "setDefaultLeaderboardCategoryID:completionHandler:"u8), arg_categoryID.Handle, arg_completionHandler);
         private static class Cache_LoadDefaultLeaderboardCategoryIDWithCompletionHandler { internal static nint Value; }
         public void LoadDefaultLeaderboardCategoryIDWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadDefaultLeaderboardCategoryIDWithCompletionHandler.Value, Native.Library, "loadDefaultLeaderboardCategoryIDWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadDefaultLeaderboardCategoryIDWithCompletionHandler.Value, Native.Library, "loadDefaultLeaderboardCategoryIDWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_AuthenticateWithCompletionHandler { internal static nint Value; }
         public void AuthenticateWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthenticateWithCompletionHandler.Value, Native.Library, "authenticateWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AuthenticateWithCompletionHandler.Value, Native.Library, "authenticateWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadFriendPlayersWithCompletionHandler { internal static nint Value; }
         public void LoadFriendPlayersWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendPlayersWithCompletionHandler.Value, Native.Library, "loadFriendPlayersWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendPlayersWithCompletionHandler.Value, Native.Library, "loadFriendPlayersWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_GenerateIdentityVerificationSignatureWithCompletionHandler { internal static nint Value; }
         public void GenerateIdentityVerificationSignatureWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GenerateIdentityVerificationSignatureWithCompletionHandler.Value, Native.Library, "generateIdentityVerificationSignatureWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GenerateIdentityVerificationSignatureWithCompletionHandler.Value, Native.Library, "generateIdentityVerificationSignatureWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_LoadDefaultLeaderboardIdentifierWithCompletionHandler { internal static nint Value; }
         public void LoadDefaultLeaderboardIdentifierWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadDefaultLeaderboardIdentifierWithCompletionHandler.Value, Native.Library, "loadDefaultLeaderboardIdentifierWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadDefaultLeaderboardIdentifierWithCompletionHandler.Value, Native.Library, "loadDefaultLeaderboardIdentifierWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_SetDefaultLeaderboardIdentifierCompletionHandler { internal static nint Value; }
         public void SetDefaultLeaderboardIdentifierCompletionHandler(Foundation.NSString arg_leaderboardIdentifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLeaderboardIdentifierCompletionHandler.Value, Native.Library, "setDefaultLeaderboardIdentifier:completionHandler:"u8), arg_leaderboardIdentifier, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLeaderboardIdentifierCompletionHandler.Value, Native.Library, "setDefaultLeaderboardIdentifier:completionHandler:"u8), arg_leaderboardIdentifier.Handle, arg_completionHandler);
         private static class Cache_LoadFriendsWithCompletionHandler { internal static nint Value; }
         public void LoadFriendsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendsWithCompletionHandler.Value, Native.Library, "loadFriendsWithCompletionHandler:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendsWithCompletionHandler.Value, Native.Library, "loadFriendsWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_Friends { internal static nint Value; }
         public Foundation.NSArray Friends() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Friends.Value, Native.Library, "friends"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Friends.Value, Native.Library, "friends"u8)));
         private static class Cache_LoadFriendsAuthorizationStatus { internal static nint Value; }
         public void LoadFriendsAuthorizationStatus(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendsAuthorizationStatus.Value, Native.Library, "loadFriendsAuthorizationStatus:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendsAuthorizationStatus.Value, Native.Library, "loadFriendsAuthorizationStatus:"u8), arg_completionHandler);
         private static class Cache_LoadFriends { internal static nint Value; }
         public void LoadFriends(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFriends.Value, Native.Library, "loadFriends:"u8), arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFriends.Value, Native.Library, "loadFriends:"u8), arg_completionHandler);
         private static class Cache_LoadFriendsWithIdentifiersCompletionHandler { internal static nint Value; }
         public void LoadFriendsWithIdentifiersCompletionHandler(Foundation.NSArray arg_identifiers, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendsWithIdentifiersCompletionHandler.Value, Native.Library, "loadFriendsWithIdentifiers:completionHandler:"u8), arg_identifiers, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendsWithIdentifiersCompletionHandler.Value, Native.Library, "loadFriendsWithIdentifiers:completionHandler:"u8), arg_identifiers.Handle, arg_completionHandler);
         private static class Cache_PresentFriendRequestCreatorFromWindowError { internal static nint Value; }
         public bool PresentFriendRequestCreatorFromWindowError(AppKit.NSWindow arg_window, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSWindow, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentFriendRequestCreatorFromWindowError.Value, Native.Library, "presentFriendRequestCreatorFromWindow:error:"u8), arg_window, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_PresentFriendRequestCreatorFromWindowError.Value, Native.Library, "presentFriendRequestCreatorFromWindow:error:"u8), arg_window.Handle, arg_error);
         private static class Cache_AuthenticateHandler { internal static nint Value; }
         public nint AuthenticateHandler() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthenticateHandler.Value, Native.Library, "authenticateHandler"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AuthenticateHandler.Value, Native.Library, "authenticateHandler"u8));
         private static class Cache_SetAuthenticateHandler { internal static nint Value; }
         public void SetAuthenticateHandler(nint arg_authenticateHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAuthenticateHandler.Value, Native.Library, "setAuthenticateHandler:"u8), arg_authenticateHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAuthenticateHandler.Value, Native.Library, "setAuthenticateHandler:"u8), arg_authenticateHandler);
         private static class Cache_IsPresentingFriendRequestViewController { internal static nint Value; }
         public bool IsPresentingFriendRequestViewController() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPresentingFriendRequestViewController.Value, Native.Library, "isPresentingFriendRequestViewController"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPresentingFriendRequestViewController.Value, Native.Library, "isPresentingFriendRequestViewController"u8));
         private static class Cache_FetchSavedGamesWithCompletionHandler { internal static nint Value; }
         public void FetchSavedGamesWithCompletionHandler(nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchSavedGamesWithCompletionHandler.Value, Native.Library, "fetchSavedGamesWithCompletionHandler:"u8), arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FetchSavedGamesWithCompletionHandler.Value, Native.Library, "fetchSavedGamesWithCompletionHandler:"u8), arg_handler);
         private static class Cache_SaveGameDataWithNameCompletionHandler { internal static nint Value; }
         public void SaveGameDataWithNameCompletionHandler(Foundation.NSData arg_data, Foundation.NSString arg_name, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveGameDataWithNameCompletionHandler.Value, Native.Library, "saveGameData:withName:completionHandler:"u8), arg_data, arg_name, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveGameDataWithNameCompletionHandler.Value, Native.Library, "saveGameData:withName:completionHandler:"u8), arg_data.Handle, arg_name.Handle, arg_handler);
         private static class Cache_DeleteSavedGamesWithNameCompletionHandler { internal static nint Value; }
         public void DeleteSavedGamesWithNameCompletionHandler(Foundation.NSString arg_name, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteSavedGamesWithNameCompletionHandler.Value, Native.Library, "deleteSavedGamesWithName:completionHandler:"u8), arg_name, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DeleteSavedGamesWithNameCompletionHandler.Value, Native.Library, "deleteSavedGamesWithName:completionHandler:"u8), arg_name.Handle, arg_handler);
         private static class Cache_ResolveConflictingSavedGamesWithDataCompletionHandler { internal static nint Value; }
         public void ResolveConflictingSavedGamesWithDataCompletionHandler(Foundation.NSArray arg_conflictingSavedGames, Foundation.NSData arg_data, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveConflictingSavedGamesWithDataCompletionHandler.Value, Native.Library, "resolveConflictingSavedGames:withData:completionHandler:"u8), arg_conflictingSavedGames, arg_data, arg_handler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ResolveConflictingSavedGamesWithDataCompletionHandler.Value, Native.Library, "resolveConflictingSavedGames:withData:completionHandler:"u8), arg_conflictingSavedGames.Handle, arg_data.Handle, arg_handler);
     }
     public readonly partial struct GKLocalPlayerListenerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2175,52 +2175,52 @@ public static unsafe partial class GameKit
         public GameKit.GKViewControllerProtocol AsGKViewControllerProtocol => new(Handle);
         private static class Cache_InitWithMatchRequest { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithMatchRequest(GameKit.GKMatchRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMatchRequest.Value, Native.Library, "initWithMatchRequest:"u8), arg_request);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMatchRequest.Value, Native.Library, "initWithMatchRequest:"u8), arg_request.Handle));
         private static class Cache_InitWithInvite { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithInvite(GameKit.GKInvite arg_invite) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKInvite, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInvite.Value, Native.Library, "initWithInvite:"u8), arg_invite);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInvite.Value, Native.Library, "initWithInvite:"u8), arg_invite.Handle));
         private static class Cache_AddPlayersToMatch { internal static nint Value; }
         public void AddPlayersToMatch(GameKit.GKMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddPlayersToMatch.Value, Native.Library, "addPlayersToMatch:"u8), arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddPlayersToMatch.Value, Native.Library, "addPlayersToMatch:"u8), arg_match.Handle);
         private static class Cache_SetHostedPlayerDidConnect { internal static nint Value; }
         public void SetHostedPlayerDidConnect(GameKit.GKPlayer arg_player, bool arg_connected) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHostedPlayerDidConnect.Value, Native.Library, "setHostedPlayer:didConnect:"u8), arg_player, arg_connected);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHostedPlayerDidConnect.Value, Native.Library, "setHostedPlayer:didConnect:"u8), arg_player.Handle, arg_connected);
         private static class Cache_MatchmakerDelegate { internal static nint Value; }
         public GameKit.GKMatchmakerViewControllerDelegateProtocol MatchmakerDelegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerDelegate.Value, Native.Library, "matchmakerDelegate"u8));
+            new GameKit.GKMatchmakerViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerDelegate.Value, Native.Library, "matchmakerDelegate"u8)));
         private static class Cache_SetMatchmakerDelegate { internal static nint Value; }
         public void SetMatchmakerDelegate(GameKit.GKMatchmakerViewControllerDelegateProtocol arg_matchmakerDelegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchmakerDelegate.Value, Native.Library, "setMatchmakerDelegate:"u8), arg_matchmakerDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchmakerDelegate.Value, Native.Library, "setMatchmakerDelegate:"u8), arg_matchmakerDelegate.Handle);
         private static class Cache_MatchRequest { internal static nint Value; }
         public GameKit.GKMatchRequest MatchRequest() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchRequest.Value, Native.Library, "matchRequest"u8));
+            new GameKit.GKMatchRequest(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchRequest.Value, Native.Library, "matchRequest"u8)));
         private static class Cache_IsHosted { internal static nint Value; }
         public bool IsHosted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHosted.Value, Native.Library, "isHosted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHosted.Value, Native.Library, "isHosted"u8));
         private static class Cache_SetHosted { internal static nint Value; }
         public void SetHosted(bool arg_hosted) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHosted.Value, Native.Library, "setHosted:"u8), arg_hosted);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHosted.Value, Native.Library, "setHosted:"u8), arg_hosted);
         private static class Cache_MatchmakingMode { internal static nint Value; }
         public GameKit.GKMatchmakingMode MatchmakingMode() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakingMode.Value, Native.Library, "matchmakingMode"u8));
+            (GameKit.GKMatchmakingMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MatchmakingMode.Value, Native.Library, "matchmakingMode"u8));
         private static class Cache_SetMatchmakingMode { internal static nint Value; }
         public void SetMatchmakingMode(GameKit.GKMatchmakingMode arg_matchmakingMode) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakingMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchmakingMode.Value, Native.Library, "setMatchmakingMode:"u8), arg_matchmakingMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchmakingMode.Value, Native.Library, "setMatchmakingMode:"u8), (long)arg_matchmakingMode);
         private static class Cache_CanStartWithMinimumPlayers { internal static nint Value; }
         public bool CanStartWithMinimumPlayers() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanStartWithMinimumPlayers.Value, Native.Library, "canStartWithMinimumPlayers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanStartWithMinimumPlayers.Value, Native.Library, "canStartWithMinimumPlayers"u8));
         private static class Cache_SetCanStartWithMinimumPlayers { internal static nint Value; }
         public void SetCanStartWithMinimumPlayers(bool arg_canStartWithMinimumPlayers) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCanStartWithMinimumPlayers.Value, Native.Library, "setCanStartWithMinimumPlayers:"u8), arg_canStartWithMinimumPlayers);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCanStartWithMinimumPlayers.Value, Native.Library, "setCanStartWithMinimumPlayers:"u8), arg_canStartWithMinimumPlayers);
         private static class Cache_DefaultInvitationMessage { internal static nint Value; }
         public Foundation.NSString DefaultInvitationMessage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultInvitationMessage.Value, Native.Library, "defaultInvitationMessage"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DefaultInvitationMessage.Value, Native.Library, "defaultInvitationMessage"u8)));
         private static class Cache_SetDefaultInvitationMessage { internal static nint Value; }
         public void SetDefaultInvitationMessage(Foundation.NSString arg_defaultInvitationMessage) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultInvitationMessage.Value, Native.Library, "setDefaultInvitationMessage:"u8), arg_defaultInvitationMessage);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultInvitationMessage.Value, Native.Library, "setDefaultInvitationMessage:"u8), arg_defaultInvitationMessage.Handle);
         private static class Cache_SetHostedPlayerConnected { internal static nint Value; }
         public void SetHostedPlayerConnected(Foundation.NSString arg_playerID, bool arg_connected) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHostedPlayerConnected.Value, Native.Library, "setHostedPlayer:connected:"u8), arg_playerID, arg_connected);
+            PommeFrameworksDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHostedPlayerConnected.Value, Native.Library, "setHostedPlayer:connected:"u8), arg_playerID.Handle, arg_connected);
     }
     public readonly partial struct GKMatchmakerViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2231,40 +2231,40 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MatchmakerViewControllerWasCancelled { internal static nint Value; }
         public void MatchmakerViewControllerWasCancelled(GameKit.GKMatchmakerViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerWasCancelled.Value, Native.Library, "matchmakerViewControllerWasCancelled:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerWasCancelled.Value, Native.Library, "matchmakerViewControllerWasCancelled:"u8), arg_viewController.Handle);
         private static class Cache_MatchmakerViewControllerDidFailWithError { internal static nint Value; }
         public void MatchmakerViewControllerDidFailWithError(GameKit.GKMatchmakerViewController arg_viewController, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFailWithError.Value, Native.Library, "matchmakerViewController:didFailWithError:"u8), arg_viewController, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFailWithError.Value, Native.Library, "matchmakerViewController:didFailWithError:"u8), arg_viewController.Handle, arg_error.Handle);
         private static class Cache_MatchmakerViewControllerDidFindMatch { internal static nint Value; }
         public bool CanInvoke_MatchmakerViewControllerDidFindMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindMatch.Value, Native.Library, "matchmakerViewController:didFindMatch:"u8)));
         public void MatchmakerViewControllerDidFindMatch(GameKit.GKMatchmakerViewController arg_viewController, GameKit.GKMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, GameKit.GKMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindMatch.Value, Native.Library, "matchmakerViewController:didFindMatch:"u8), arg_viewController, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindMatch.Value, Native.Library, "matchmakerViewController:didFindMatch:"u8), arg_viewController.Handle, arg_match.Handle);
         private static class Cache_MatchmakerViewControllerDidFindHostedPlayers { internal static nint Value; }
         public bool CanInvoke_MatchmakerViewControllerDidFindHostedPlayers() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindHostedPlayers.Value, Native.Library, "matchmakerViewController:didFindHostedPlayers:"u8)));
         public void MatchmakerViewControllerDidFindHostedPlayers(GameKit.GKMatchmakerViewController arg_viewController, Foundation.NSArray arg_players) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindHostedPlayers.Value, Native.Library, "matchmakerViewController:didFindHostedPlayers:"u8), arg_viewController, arg_players);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindHostedPlayers.Value, Native.Library, "matchmakerViewController:didFindHostedPlayers:"u8), arg_viewController.Handle, arg_players.Handle);
         private static class Cache_MatchmakerViewControllerHostedPlayerDidAccept { internal static nint Value; }
         public bool CanInvoke_MatchmakerViewControllerHostedPlayerDidAccept() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerHostedPlayerDidAccept.Value, Native.Library, "matchmakerViewController:hostedPlayerDidAccept:"u8)));
         public void MatchmakerViewControllerHostedPlayerDidAccept(GameKit.GKMatchmakerViewController arg_viewController, GameKit.GKPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerHostedPlayerDidAccept.Value, Native.Library, "matchmakerViewController:hostedPlayerDidAccept:"u8), arg_viewController, arg_player);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerHostedPlayerDidAccept.Value, Native.Library, "matchmakerViewController:hostedPlayerDidAccept:"u8), arg_viewController.Handle, arg_player.Handle);
         private static class Cache_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler { internal static nint Value; }
         public bool CanInvoke_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler.Value, Native.Library, "matchmakerViewController:getMatchPropertiesForRecipient:withCompletionHandler:"u8)));
         public void MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler(GameKit.GKMatchmakerViewController arg_viewController, GameKit.GKPlayer arg_recipient, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, GameKit.GKPlayer, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler.Value, Native.Library, "matchmakerViewController:getMatchPropertiesForRecipient:withCompletionHandler:"u8), arg_viewController, arg_recipient, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler.Value, Native.Library, "matchmakerViewController:getMatchPropertiesForRecipient:withCompletionHandler:"u8), arg_viewController.Handle, arg_recipient.Handle, arg_completionHandler);
         private static class Cache_MatchmakerViewControllerDidFindPlayers { internal static nint Value; }
         public bool CanInvoke_MatchmakerViewControllerDidFindPlayers() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindPlayers.Value, Native.Library, "matchmakerViewController:didFindPlayers:"u8)));
         public void MatchmakerViewControllerDidFindPlayers(GameKit.GKMatchmakerViewController arg_viewController, Foundation.NSArray arg_playerIDs) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindPlayers.Value, Native.Library, "matchmakerViewController:didFindPlayers:"u8), arg_viewController, arg_playerIDs);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindPlayers.Value, Native.Library, "matchmakerViewController:didFindPlayers:"u8), arg_viewController.Handle, arg_playerIDs.Handle);
         private static class Cache_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer { internal static nint Value; }
         public bool CanInvoke_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer.Value, Native.Library, "matchmakerViewController:didReceiveAcceptFromHostedPlayer:"u8)));
         public void MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer(GameKit.GKMatchmakerViewController arg_viewController, Foundation.NSString arg_playerID) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer.Value, Native.Library, "matchmakerViewController:didReceiveAcceptFromHostedPlayer:"u8), arg_viewController, arg_playerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer.Value, Native.Library, "matchmakerViewController:didReceiveAcceptFromHostedPlayer:"u8), arg_viewController.Handle, arg_playerID.Handle);
     }
     public readonly partial struct GKNotificationBanner(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2275,10 +2275,10 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ShowBannerWithTitleMessageCompletionHandler { internal static nint Value; }
         public static void ShowBannerWithTitleMessageCompletionHandler(Foundation.NSString arg_title, Foundation.NSString arg_message, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowBannerWithTitleMessageCompletionHandler.Value, Native.Library, "showBannerWithTitle:message:completionHandler:"u8), arg_title, arg_message, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowBannerWithTitleMessageCompletionHandler.Value, Native.Library, "showBannerWithTitle:message:completionHandler:"u8), arg_title.Handle, arg_message.Handle, arg_completionHandler);
         private static class Cache_ShowBannerWithTitleMessageDurationCompletionHandler { internal static nint Value; }
         public static void ShowBannerWithTitleMessageDurationCompletionHandler(Foundation.NSString arg_title, Foundation.NSString arg_message, double arg_duration, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, double, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowBannerWithTitleMessageDurationCompletionHandler.Value, Native.Library, "showBannerWithTitle:message:duration:completionHandler:"u8), arg_title, arg_message, arg_duration, arg_completionHandler);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowBannerWithTitleMessageDurationCompletionHandler.Value, Native.Library, "showBannerWithTitle:message:duration:completionHandler:"u8), arg_title.Handle, arg_message.Handle, arg_duration, arg_completionHandler);
     }
     public readonly partial struct GKSessionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2291,22 +2291,22 @@ public static unsafe partial class GameKit
         public bool CanInvoke_SessionPeerDidChangeState() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionPeerDidChangeState.Value, Native.Library, "session:peer:didChangeState:"u8)));
         public void SessionPeerDidChangeState(GameKit.GKSession arg_session, Foundation.NSString arg_peerID, GameKit.GKPeerConnectionState arg_state) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKSession, Foundation.NSString, GameKit.GKPeerConnectionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPeerDidChangeState.Value, Native.Library, "session:peer:didChangeState:"u8), arg_session, arg_peerID, arg_state);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SessionPeerDidChangeState.Value, Native.Library, "session:peer:didChangeState:"u8), arg_session.Handle, arg_peerID.Handle, (int)arg_state);
         private static class Cache_SessionDidReceiveConnectionRequestFromPeer { internal static nint Value; }
         public bool CanInvoke_SessionDidReceiveConnectionRequestFromPeer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidReceiveConnectionRequestFromPeer.Value, Native.Library, "session:didReceiveConnectionRequestFromPeer:"u8)));
         public void SessionDidReceiveConnectionRequestFromPeer(GameKit.GKSession arg_session, Foundation.NSString arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKSession, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveConnectionRequestFromPeer.Value, Native.Library, "session:didReceiveConnectionRequestFromPeer:"u8), arg_session, arg_peerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveConnectionRequestFromPeer.Value, Native.Library, "session:didReceiveConnectionRequestFromPeer:"u8), arg_session.Handle, arg_peerID.Handle);
         private static class Cache_SessionConnectionWithPeerFailedWithError { internal static nint Value; }
         public bool CanInvoke_SessionConnectionWithPeerFailedWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionConnectionWithPeerFailedWithError.Value, Native.Library, "session:connectionWithPeerFailed:withError:"u8)));
         public void SessionConnectionWithPeerFailedWithError(GameKit.GKSession arg_session, Foundation.NSString arg_peerID, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKSession, Foundation.NSString, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionConnectionWithPeerFailedWithError.Value, Native.Library, "session:connectionWithPeerFailed:withError:"u8), arg_session, arg_peerID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionConnectionWithPeerFailedWithError.Value, Native.Library, "session:connectionWithPeerFailed:withError:"u8), arg_session.Handle, arg_peerID.Handle, arg_error.Handle);
         private static class Cache_SessionDidFailWithError { internal static nint Value; }
         public bool CanInvoke_SessionDidFailWithError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidFailWithError.Value, Native.Library, "session:didFailWithError:"u8)));
         public void SessionDidFailWithError(GameKit.GKSession arg_session, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidFailWithError.Value, Native.Library, "session:didFailWithError:"u8), arg_session, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SessionDidFailWithError.Value, Native.Library, "session:didFailWithError:"u8), arg_session.Handle, arg_error.Handle);
     }
     public readonly partial struct GKSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2317,70 +2317,70 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithSessionIDDisplayNameSessionMode { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithSessionIDDisplayNameSessionMode(Foundation.NSString arg_sessionID, Foundation.NSString arg_name, GameKit.GKSessionMode arg_mode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, GameKit.GKSessionMode, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSessionIDDisplayNameSessionMode.Value, Native.Library, "initWithSessionID:displayName:sessionMode:"u8), arg_sessionID, arg_name, arg_mode);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_int_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSessionIDDisplayNameSessionMode.Value, Native.Library, "initWithSessionID:displayName:sessionMode:"u8), arg_sessionID.Handle, arg_name.Handle, (int)arg_mode));
         private static class Cache_DisplayNameForPeer { internal static nint Value; }
         public Foundation.NSString DisplayNameForPeer(Foundation.NSString arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayNameForPeer.Value, Native.Library, "displayNameForPeer:"u8), arg_peerID);
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayNameForPeer.Value, Native.Library, "displayNameForPeer:"u8), arg_peerID.Handle));
         private static class Cache_SendDataToPeersWithDataModeError { internal static nint Value; }
         public bool SendDataToPeersWithDataModeError(Foundation.NSData arg_data, Foundation.NSArray arg_peers, GameKit.GKSendDataMode arg_mode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray, GameKit.GKSendDataMode, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDataToPeersWithDataModeError.Value, Native.Library, "sendData:toPeers:withDataMode:error:"u8), arg_data, arg_peers, arg_mode, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_int_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDataToPeersWithDataModeError.Value, Native.Library, "sendData:toPeers:withDataMode:error:"u8), arg_data.Handle, arg_peers.Handle, (int)arg_mode, arg_error);
         private static class Cache_SendDataToAllPeersWithDataModeError { internal static nint Value; }
         public bool SendDataToAllPeersWithDataModeError(Foundation.NSData arg_data, GameKit.GKSendDataMode arg_mode, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, GameKit.GKSendDataMode, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendDataToAllPeersWithDataModeError.Value, Native.Library, "sendDataToAllPeers:withDataMode:error:"u8), arg_data, arg_mode, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_int_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SendDataToAllPeersWithDataModeError.Value, Native.Library, "sendDataToAllPeers:withDataMode:error:"u8), arg_data.Handle, (int)arg_mode, arg_error);
         private static class Cache_SetDataReceiveHandlerWithContext { internal static nint Value; }
         public void SetDataReceiveHandlerWithContext(ObjCRuntime.ObjCObject arg_handler, void* arg_context) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDataReceiveHandlerWithContext.Value, Native.Library, "setDataReceiveHandler:withContext:"u8), arg_handler, arg_context);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetDataReceiveHandlerWithContext.Value, Native.Library, "setDataReceiveHandler:withContext:"u8), arg_handler.Handle, arg_context);
         private static class Cache_ConnectToPeerWithTimeout { internal static nint Value; }
         public void ConnectToPeerWithTimeout(Foundation.NSString arg_peerID, double arg_timeout) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectToPeerWithTimeout.Value, Native.Library, "connectToPeer:withTimeout:"u8), arg_peerID, arg_timeout);
+            PommeFrameworksDispatch.msg_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_ConnectToPeerWithTimeout.Value, Native.Library, "connectToPeer:withTimeout:"u8), arg_peerID.Handle, arg_timeout);
         private static class Cache_CancelConnectToPeer { internal static nint Value; }
         public void CancelConnectToPeer(Foundation.NSString arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelConnectToPeer.Value, Native.Library, "cancelConnectToPeer:"u8), arg_peerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CancelConnectToPeer.Value, Native.Library, "cancelConnectToPeer:"u8), arg_peerID.Handle);
         private static class Cache_AcceptConnectionFromPeerError { internal static nint Value; }
         public bool AcceptConnectionFromPeerError(Foundation.NSString arg_peerID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcceptConnectionFromPeerError.Value, Native.Library, "acceptConnectionFromPeer:error:"u8), arg_peerID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AcceptConnectionFromPeerError.Value, Native.Library, "acceptConnectionFromPeer:error:"u8), arg_peerID.Handle, arg_error);
         private static class Cache_DenyConnectionFromPeer { internal static nint Value; }
         public void DenyConnectionFromPeer(Foundation.NSString arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DenyConnectionFromPeer.Value, Native.Library, "denyConnectionFromPeer:"u8), arg_peerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DenyConnectionFromPeer.Value, Native.Library, "denyConnectionFromPeer:"u8), arg_peerID.Handle);
         private static class Cache_DisconnectPeerFromAllPeers { internal static nint Value; }
         public void DisconnectPeerFromAllPeers(Foundation.NSString arg_peerID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectPeerFromAllPeers.Value, Native.Library, "disconnectPeerFromAllPeers:"u8), arg_peerID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectPeerFromAllPeers.Value, Native.Library, "disconnectPeerFromAllPeers:"u8), arg_peerID.Handle);
         private static class Cache_DisconnectFromAllPeers { internal static nint Value; }
         public void DisconnectFromAllPeers() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectFromAllPeers.Value, Native.Library, "disconnectFromAllPeers"u8));
+            PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisconnectFromAllPeers.Value, Native.Library, "disconnectFromAllPeers"u8));
         private static class Cache_PeersWithConnectionState { internal static nint Value; }
         public Foundation.NSArray PeersWithConnectionState(GameKit.GKPeerConnectionState arg_state) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKPeerConnectionState, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeersWithConnectionState.Value, Native.Library, "peersWithConnectionState:"u8), arg_state);
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_int_nint(Handle, ObjCRuntime.Selector(ref Cache_PeersWithConnectionState.Value, Native.Library, "peersWithConnectionState:"u8), (int)arg_state));
         private static class Cache_Delegate { internal static nint Value; }
         public GameKit.GKSessionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKSessionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+            new GameKit.GKSessionDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(GameKit.GKSessionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKSessionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate.Handle);
         private static class Cache_SessionID { internal static nint Value; }
         public Foundation.NSString SessionID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionID.Value, Native.Library, "sessionID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SessionID.Value, Native.Library, "sessionID"u8)));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
         private static class Cache_SessionMode { internal static nint Value; }
         public GameKit.GKSessionMode SessionMode() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKSessionMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionMode.Value, Native.Library, "sessionMode"u8));
+            (GameKit.GKSessionMode)PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_SessionMode.Value, Native.Library, "sessionMode"u8));
         private static class Cache_PeerID { internal static nint Value; }
         public Foundation.NSString PeerID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeerID.Value, Native.Library, "peerID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PeerID.Value, Native.Library, "peerID"u8)));
         private static class Cache_IsAvailable { internal static nint Value; }
         public bool IsAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
         private static class Cache_SetAvailable { internal static nint Value; }
         public void SetAvailable(bool arg_available) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAvailable.Value, Native.Library, "setAvailable:"u8), arg_available);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAvailable.Value, Native.Library, "setAvailable:"u8), arg_available);
         private static class Cache_DisconnectTimeout { internal static nint Value; }
         public double DisconnectTimeout() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisconnectTimeout.Value, Native.Library, "disconnectTimeout"u8));
+            PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_DisconnectTimeout.Value, Native.Library, "disconnectTimeout"u8));
         private static class Cache_SetDisconnectTimeout { internal static nint Value; }
         public void SetDisconnectTimeout(double arg_disconnectTimeout) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDisconnectTimeout.Value, Native.Library, "setDisconnectTimeout:"u8), arg_disconnectTimeout);
+            PommeFrameworksDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisconnectTimeout.Value, Native.Library, "setDisconnectTimeout:"u8), arg_disconnectTimeout);
     }
     public readonly partial struct GKVoiceChatClientProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2391,35 +2391,35 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_VoiceChatServiceSendDataToParticipantID { internal static nint Value; }
         public void VoiceChatServiceSendDataToParticipantID(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSData arg_data, Foundation.NSString arg_participantID) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSData, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceSendDataToParticipantID.Value, Native.Library, "voiceChatService:sendData:toParticipantID:"u8), arg_voiceChatService, arg_data, arg_participantID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceSendDataToParticipantID.Value, Native.Library, "voiceChatService:sendData:toParticipantID:"u8), arg_voiceChatService.Handle, arg_data.Handle, arg_participantID.Handle);
         private static class Cache_ParticipantID { internal static nint Value; }
         public Foundation.NSString ParticipantID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticipantID.Value, Native.Library, "participantID"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ParticipantID.Value, Native.Library, "participantID"u8)));
         private static class Cache_VoiceChatServiceSendRealTimeDataToParticipantID { internal static nint Value; }
         public bool CanInvoke_VoiceChatServiceSendRealTimeDataToParticipantID() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceSendRealTimeDataToParticipantID.Value, Native.Library, "voiceChatService:sendRealTimeData:toParticipantID:"u8)));
         public void VoiceChatServiceSendRealTimeDataToParticipantID(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSData arg_data, Foundation.NSString arg_participantID) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSData, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceSendRealTimeDataToParticipantID.Value, Native.Library, "voiceChatService:sendRealTimeData:toParticipantID:"u8), arg_voiceChatService, arg_data, arg_participantID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceSendRealTimeDataToParticipantID.Value, Native.Library, "voiceChatService:sendRealTimeData:toParticipantID:"u8), arg_voiceChatService.Handle, arg_data.Handle, arg_participantID.Handle);
         private static class Cache_VoiceChatServiceDidStartWithParticipantID { internal static nint Value; }
         public bool CanInvoke_VoiceChatServiceDidStartWithParticipantID() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStartWithParticipantID.Value, Native.Library, "voiceChatService:didStartWithParticipantID:"u8)));
         public void VoiceChatServiceDidStartWithParticipantID(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSString arg_participantID) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStartWithParticipantID.Value, Native.Library, "voiceChatService:didStartWithParticipantID:"u8), arg_voiceChatService, arg_participantID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStartWithParticipantID.Value, Native.Library, "voiceChatService:didStartWithParticipantID:"u8), arg_voiceChatService.Handle, arg_participantID.Handle);
         private static class Cache_VoiceChatServiceDidNotStartWithParticipantIDError { internal static nint Value; }
         public bool CanInvoke_VoiceChatServiceDidNotStartWithParticipantIDError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidNotStartWithParticipantIDError.Value, Native.Library, "voiceChatService:didNotStartWithParticipantID:error:"u8)));
         public void VoiceChatServiceDidNotStartWithParticipantIDError(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSString arg_participantID, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSString, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidNotStartWithParticipantIDError.Value, Native.Library, "voiceChatService:didNotStartWithParticipantID:error:"u8), arg_voiceChatService, arg_participantID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidNotStartWithParticipantIDError.Value, Native.Library, "voiceChatService:didNotStartWithParticipantID:error:"u8), arg_voiceChatService.Handle, arg_participantID.Handle, arg_error.Handle);
         private static class Cache_VoiceChatServiceDidStopWithParticipantIDError { internal static nint Value; }
         public bool CanInvoke_VoiceChatServiceDidStopWithParticipantIDError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStopWithParticipantIDError.Value, Native.Library, "voiceChatService:didStopWithParticipantID:error:"u8)));
         public void VoiceChatServiceDidStopWithParticipantIDError(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSString arg_participantID, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSString, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStopWithParticipantIDError.Value, Native.Library, "voiceChatService:didStopWithParticipantID:error:"u8), arg_voiceChatService, arg_participantID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStopWithParticipantIDError.Value, Native.Library, "voiceChatService:didStopWithParticipantID:error:"u8), arg_voiceChatService.Handle, arg_participantID.Handle, arg_error.Handle);
         private static class Cache_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID { internal static nint Value; }
         public bool CanInvoke_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID.Value, Native.Library, "voiceChatService:didReceiveInvitationFromParticipantID:callID:"u8)));
         public void VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSString arg_participantID, nint arg_callID) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID.Value, Native.Library, "voiceChatService:didReceiveInvitationFromParticipantID:callID:"u8), arg_voiceChatService, arg_participantID, arg_callID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID.Value, Native.Library, "voiceChatService:didReceiveInvitationFromParticipantID:callID:"u8), arg_voiceChatService.Handle, arg_participantID.Handle, arg_callID);
     }
     public readonly partial struct GKVoiceChatService(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2430,58 +2430,58 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultVoiceChatService { internal static nint Value; }
         public static GameKit.GKVoiceChatService DefaultVoiceChatService() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultVoiceChatService.Value, Native.Library, "defaultVoiceChatService"u8));
+            new GameKit.GKVoiceChatService(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultVoiceChatService.Value, Native.Library, "defaultVoiceChatService"u8)));
         private static class Cache_IsVoIPAllowed { internal static nint Value; }
         public static bool IsVoIPAllowed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsVoIPAllowed.Value, Native.Library, "isVoIPAllowed"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsVoIPAllowed.Value, Native.Library, "isVoIPAllowed"u8));
         private static class Cache_StartVoiceChatWithParticipantIDError { internal static nint Value; }
         public bool StartVoiceChatWithParticipantIDError(Foundation.NSString arg_participantID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartVoiceChatWithParticipantIDError.Value, Native.Library, "startVoiceChatWithParticipantID:error:"u8), arg_participantID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartVoiceChatWithParticipantIDError.Value, Native.Library, "startVoiceChatWithParticipantID:error:"u8), arg_participantID.Handle, arg_error);
         private static class Cache_StopVoiceChatWithParticipantID { internal static nint Value; }
         public void StopVoiceChatWithParticipantID(Foundation.NSString arg_participantID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopVoiceChatWithParticipantID.Value, Native.Library, "stopVoiceChatWithParticipantID:"u8), arg_participantID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopVoiceChatWithParticipantID.Value, Native.Library, "stopVoiceChatWithParticipantID:"u8), arg_participantID.Handle);
         private static class Cache_AcceptCallIDError { internal static nint Value; }
         public bool AcceptCallIDError(nint arg_callID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcceptCallIDError.Value, Native.Library, "acceptCallID:error:"u8), arg_callID, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AcceptCallIDError.Value, Native.Library, "acceptCallID:error:"u8), arg_callID, arg_error);
         private static class Cache_DenyCallID { internal static nint Value; }
         public void DenyCallID(nint arg_callID) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DenyCallID.Value, Native.Library, "denyCallID:"u8), arg_callID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DenyCallID.Value, Native.Library, "denyCallID:"u8), arg_callID);
         private static class Cache_ReceivedRealTimeDataFromParticipantID { internal static nint Value; }
         public void ReceivedRealTimeDataFromParticipantID(Foundation.NSData arg_audio, Foundation.NSString arg_participantID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReceivedRealTimeDataFromParticipantID.Value, Native.Library, "receivedRealTimeData:fromParticipantID:"u8), arg_audio, arg_participantID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReceivedRealTimeDataFromParticipantID.Value, Native.Library, "receivedRealTimeData:fromParticipantID:"u8), arg_audio.Handle, arg_participantID.Handle);
         private static class Cache_ReceivedDataFromParticipantID { internal static nint Value; }
         public void ReceivedDataFromParticipantID(Foundation.NSData arg_arbitraryData, Foundation.NSString arg_participantID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReceivedDataFromParticipantID.Value, Native.Library, "receivedData:fromParticipantID:"u8), arg_arbitraryData, arg_participantID);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReceivedDataFromParticipantID.Value, Native.Library, "receivedData:fromParticipantID:"u8), arg_arbitraryData.Handle, arg_participantID.Handle);
         private static class Cache_IsMicrophoneMuted { internal static nint Value; }
         public bool IsMicrophoneMuted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMicrophoneMuted.Value, Native.Library, "isMicrophoneMuted"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsMicrophoneMuted.Value, Native.Library, "isMicrophoneMuted"u8));
         private static class Cache_SetMicrophoneMuted { internal static nint Value; }
         public void SetMicrophoneMuted(bool arg_microphoneMuted) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMicrophoneMuted.Value, Native.Library, "setMicrophoneMuted:"u8), arg_microphoneMuted);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMicrophoneMuted.Value, Native.Library, "setMicrophoneMuted:"u8), arg_microphoneMuted);
         private static class Cache_RemoteParticipantVolume { internal static nint Value; }
         public float RemoteParticipantVolume() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteParticipantVolume.Value, Native.Library, "remoteParticipantVolume"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RemoteParticipantVolume.Value, Native.Library, "remoteParticipantVolume"u8));
         private static class Cache_SetRemoteParticipantVolume { internal static nint Value; }
         public void SetRemoteParticipantVolume(float arg_remoteParticipantVolume) =>
-            ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRemoteParticipantVolume.Value, Native.Library, "setRemoteParticipantVolume:"u8), arg_remoteParticipantVolume);
+            PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRemoteParticipantVolume.Value, Native.Library, "setRemoteParticipantVolume:"u8), arg_remoteParticipantVolume);
         private static class Cache_IsOutputMeteringEnabled { internal static nint Value; }
         public bool IsOutputMeteringEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOutputMeteringEnabled.Value, Native.Library, "isOutputMeteringEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsOutputMeteringEnabled.Value, Native.Library, "isOutputMeteringEnabled"u8));
         private static class Cache_SetOutputMeteringEnabled { internal static nint Value; }
         public void SetOutputMeteringEnabled(bool arg_outputMeteringEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputMeteringEnabled.Value, Native.Library, "setOutputMeteringEnabled:"u8), arg_outputMeteringEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetOutputMeteringEnabled.Value, Native.Library, "setOutputMeteringEnabled:"u8), arg_outputMeteringEnabled);
         private static class Cache_IsInputMeteringEnabled { internal static nint Value; }
         public bool IsInputMeteringEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInputMeteringEnabled.Value, Native.Library, "isInputMeteringEnabled"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsInputMeteringEnabled.Value, Native.Library, "isInputMeteringEnabled"u8));
         private static class Cache_SetInputMeteringEnabled { internal static nint Value; }
         public void SetInputMeteringEnabled(bool arg_inputMeteringEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputMeteringEnabled.Value, Native.Library, "setInputMeteringEnabled:"u8), arg_inputMeteringEnabled);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetInputMeteringEnabled.Value, Native.Library, "setInputMeteringEnabled:"u8), arg_inputMeteringEnabled);
         private static class Cache_OutputMeterLevel { internal static nint Value; }
         public float OutputMeterLevel() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputMeterLevel.Value, Native.Library, "outputMeterLevel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_OutputMeterLevel.Value, Native.Library, "outputMeterLevel"u8));
         private static class Cache_InputMeterLevel { internal static nint Value; }
         public float InputMeterLevel() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputMeterLevel.Value, Native.Library, "inputMeterLevel"u8));
+            PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InputMeterLevel.Value, Native.Library, "inputMeterLevel"u8));
     }
     public readonly partial struct GKTurnBasedMatchmakerViewController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2493,25 +2493,25 @@ public static unsafe partial class GameKit
         public GameKit.GKViewControllerProtocol AsGKViewControllerProtocol => new(Handle);
         private static class Cache_TurnBasedMatchmakerDelegate { internal static nint Value; }
         public GameKit.GKTurnBasedMatchmakerViewControllerDelegateProtocol TurnBasedMatchmakerDelegate() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerDelegate.Value, Native.Library, "turnBasedMatchmakerDelegate"u8));
+            new GameKit.GKTurnBasedMatchmakerViewControllerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerDelegate.Value, Native.Library, "turnBasedMatchmakerDelegate"u8)));
         private static class Cache_SetTurnBasedMatchmakerDelegate { internal static nint Value; }
         public void SetTurnBasedMatchmakerDelegate(GameKit.GKTurnBasedMatchmakerViewControllerDelegateProtocol arg_turnBasedMatchmakerDelegate) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTurnBasedMatchmakerDelegate.Value, Native.Library, "setTurnBasedMatchmakerDelegate:"u8), arg_turnBasedMatchmakerDelegate);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTurnBasedMatchmakerDelegate.Value, Native.Library, "setTurnBasedMatchmakerDelegate:"u8), arg_turnBasedMatchmakerDelegate.Handle);
         private static class Cache_ShowExistingMatches { internal static nint Value; }
         public bool ShowExistingMatches() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowExistingMatches.Value, Native.Library, "showExistingMatches"u8));
+            PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShowExistingMatches.Value, Native.Library, "showExistingMatches"u8));
         private static class Cache_SetShowExistingMatches { internal static nint Value; }
         public void SetShowExistingMatches(bool arg_showExistingMatches) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowExistingMatches.Value, Native.Library, "setShowExistingMatches:"u8), arg_showExistingMatches);
+            PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowExistingMatches.Value, Native.Library, "setShowExistingMatches:"u8), arg_showExistingMatches);
         private static class Cache_MatchmakingMode { internal static nint Value; }
         public GameKit.GKMatchmakingMode MatchmakingMode() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakingMode.Value, Native.Library, "matchmakingMode"u8));
+            (GameKit.GKMatchmakingMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_MatchmakingMode.Value, Native.Library, "matchmakingMode"u8));
         private static class Cache_SetMatchmakingMode { internal static nint Value; }
         public void SetMatchmakingMode(GameKit.GKMatchmakingMode arg_matchmakingMode) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakingMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchmakingMode.Value, Native.Library, "setMatchmakingMode:"u8), arg_matchmakingMode);
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_SetMatchmakingMode.Value, Native.Library, "setMatchmakingMode:"u8), (long)arg_matchmakingMode);
         private static class Cache_InitWithMatchRequest { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithMatchRequest(GameKit.GKMatchRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKMatchRequest, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMatchRequest.Value, Native.Library, "initWithMatchRequest:"u8), arg_request);
+            new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMatchRequest.Value, Native.Library, "initWithMatchRequest:"u8), arg_request.Handle));
     }
     public readonly partial struct GKTurnBasedMatchmakerViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2522,20 +2522,20 @@ public static unsafe partial class GameKit
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TurnBasedMatchmakerViewControllerWasCancelled { internal static nint Value; }
         public void TurnBasedMatchmakerViewControllerWasCancelled(GameKit.GKTurnBasedMatchmakerViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerWasCancelled.Value, Native.Library, "turnBasedMatchmakerViewControllerWasCancelled:"u8), arg_viewController);
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerWasCancelled.Value, Native.Library, "turnBasedMatchmakerViewControllerWasCancelled:"u8), arg_viewController.Handle);
         private static class Cache_TurnBasedMatchmakerViewControllerDidFailWithError { internal static nint Value; }
         public void TurnBasedMatchmakerViewControllerDidFailWithError(GameKit.GKTurnBasedMatchmakerViewController arg_viewController, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerDidFailWithError.Value, Native.Library, "turnBasedMatchmakerViewController:didFailWithError:"u8), arg_viewController, arg_error);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerDidFailWithError.Value, Native.Library, "turnBasedMatchmakerViewController:didFailWithError:"u8), arg_viewController.Handle, arg_error.Handle);
         private static class Cache_TurnBasedMatchmakerViewControllerDidFindMatch { internal static nint Value; }
         public bool CanInvoke_TurnBasedMatchmakerViewControllerDidFindMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerDidFindMatch.Value, Native.Library, "turnBasedMatchmakerViewController:didFindMatch:"u8)));
         public void TurnBasedMatchmakerViewControllerDidFindMatch(GameKit.GKTurnBasedMatchmakerViewController arg_viewController, GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewController, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerDidFindMatch.Value, Native.Library, "turnBasedMatchmakerViewController:didFindMatch:"u8), arg_viewController, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerDidFindMatch.Value, Native.Library, "turnBasedMatchmakerViewController:didFindMatch:"u8), arg_viewController.Handle, arg_match.Handle);
         private static class Cache_TurnBasedMatchmakerViewControllerPlayerQuitForMatch { internal static nint Value; }
         public bool CanInvoke_TurnBasedMatchmakerViewControllerPlayerQuitForMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerPlayerQuitForMatch.Value, Native.Library, "turnBasedMatchmakerViewController:playerQuitForMatch:"u8)));
         public void TurnBasedMatchmakerViewControllerPlayerQuitForMatch(GameKit.GKTurnBasedMatchmakerViewController arg_viewController, GameKit.GKTurnBasedMatch arg_match) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewController, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerPlayerQuitForMatch.Value, Native.Library, "turnBasedMatchmakerViewController:playerQuitForMatch:"u8), arg_viewController, arg_match);
+            PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerPlayerQuitForMatch.Value, Native.Library, "turnBasedMatchmakerViewController:playerQuitForMatch:"u8), arg_viewController.Handle, arg_match.Handle);
     }
     public readonly partial struct UIImage(nint handle) : ObjCRuntime.IObjCObject
     {

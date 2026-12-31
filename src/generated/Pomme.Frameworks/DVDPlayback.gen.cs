@@ -358,344 +358,344 @@ public static unsafe partial class DVDPlayback
     public const uint kDVDUOPPauseOff = unchecked((uint)67108864);
     private static class Cache_DVDInitialize { internal static nint Value; }
     public static int DVDInitialize() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDInitialize.Value, Native.Library, "DVDInitialize"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDInitialize.Value, Native.Library, "DVDInitialize"), "DVDInitialize");
     private static class Cache_DVDDispose { internal static nint Value; }
     public static int DVDDispose() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDDispose.Value, Native.Library, "DVDDispose"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDDispose.Value, Native.Library, "DVDDispose"), "DVDDispose");
     private static class Cache_DVDIsValidMediaRef { internal static nint Value; }
     public static int DVDIsValidMediaRef(CoreServices.FSRef* arg_inRef, byte* arg_outIsValid) =>
-        ((delegate* unmanaged<CoreServices.FSRef*, byte*, int>) ObjCRuntime.Export(ref Cache_DVDIsValidMediaRef.Value, Native.Library, "DVDIsValidMediaRef"))(arg_inRef, arg_outIsValid);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsValidMediaRef.Value, Native.Library, "DVDIsValidMediaRef"), arg_inRef, arg_outIsValid, "DVDIsValidMediaRef");
     private static class Cache_DVDIsValidMediaURL { internal static nint Value; }
     public static int DVDIsValidMediaURL(void* arg_inRef, byte* arg_outIsValid) =>
-        ((delegate* unmanaged<void*, byte*, int>) ObjCRuntime.Export(ref Cache_DVDIsValidMediaURL.Value, Native.Library, "DVDIsValidMediaURL"))(arg_inRef, arg_outIsValid);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsValidMediaURL.Value, Native.Library, "DVDIsValidMediaURL"), arg_inRef, arg_outIsValid, "DVDIsValidMediaURL");
     private static class Cache_DVDHasMedia { internal static nint Value; }
     public static int DVDHasMedia(byte* arg_outHasMedia) =>
-        ((delegate* unmanaged<byte*, int>) ObjCRuntime.Export(ref Cache_DVDHasMedia.Value, Native.Library, "DVDHasMedia"))(arg_outHasMedia);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDHasMedia.Value, Native.Library, "DVDHasMedia"), arg_outHasMedia, "DVDHasMedia");
     private static class Cache_DVDOpenMediaFile { internal static nint Value; }
     public static int DVDOpenMediaFile(CoreServices.FSRef* arg_inFile) =>
-        ((delegate* unmanaged<CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_DVDOpenMediaFile.Value, Native.Library, "DVDOpenMediaFile"))(arg_inFile);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDOpenMediaFile.Value, Native.Library, "DVDOpenMediaFile"), arg_inFile, "DVDOpenMediaFile");
     private static class Cache_DVDOpenMediaFileWithURL { internal static nint Value; }
     public static int DVDOpenMediaFileWithURL(void* arg_inFile) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DVDOpenMediaFileWithURL.Value, Native.Library, "DVDOpenMediaFileWithURL"))(arg_inFile);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDOpenMediaFileWithURL.Value, Native.Library, "DVDOpenMediaFileWithURL"), arg_inFile, "DVDOpenMediaFileWithURL");
     private static class Cache_DVDCloseMediaFile { internal static nint Value; }
     public static int DVDCloseMediaFile() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDCloseMediaFile.Value, Native.Library, "DVDCloseMediaFile"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDCloseMediaFile.Value, Native.Library, "DVDCloseMediaFile"), "DVDCloseMediaFile");
     private static class Cache_DVDOpenMediaVolume { internal static nint Value; }
     public static int DVDOpenMediaVolume(CoreServices.FSRef* arg_inVolume) =>
-        ((delegate* unmanaged<CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_DVDOpenMediaVolume.Value, Native.Library, "DVDOpenMediaVolume"))(arg_inVolume);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDOpenMediaVolume.Value, Native.Library, "DVDOpenMediaVolume"), arg_inVolume, "DVDOpenMediaVolume");
     private static class Cache_DVDOpenMediaVolumeWithURL { internal static nint Value; }
     public static int DVDOpenMediaVolumeWithURL(void* arg_inVolume) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DVDOpenMediaVolumeWithURL.Value, Native.Library, "DVDOpenMediaVolumeWithURL"))(arg_inVolume);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDOpenMediaVolumeWithURL.Value, Native.Library, "DVDOpenMediaVolumeWithURL"), arg_inVolume, "DVDOpenMediaVolumeWithURL");
     private static class Cache_DVDCloseMediaVolume { internal static nint Value; }
     public static int DVDCloseMediaVolume() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDCloseMediaVolume.Value, Native.Library, "DVDCloseMediaVolume"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDCloseMediaVolume.Value, Native.Library, "DVDCloseMediaVolume"), "DVDCloseMediaVolume");
     private static class Cache_DVDIsSupportedDisplay { internal static nint Value; }
     public static int DVDIsSupportedDisplay(uint arg_inDisplay, byte* arg_outSupported) =>
-        ((delegate* unmanaged<uint, byte*, int>) ObjCRuntime.Export(ref Cache_DVDIsSupportedDisplay.Value, Native.Library, "DVDIsSupportedDisplay"))(arg_inDisplay, arg_outSupported);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsSupportedDisplay.Value, Native.Library, "DVDIsSupportedDisplay"), arg_inDisplay, arg_outSupported, "DVDIsSupportedDisplay");
     private static class Cache_DVDSwitchToDisplay { internal static nint Value; }
     public static int DVDSwitchToDisplay(uint arg_newDisplay, byte* arg_outSupported) =>
-        ((delegate* unmanaged<uint, byte*, int>) ObjCRuntime.Export(ref Cache_DVDSwitchToDisplay.Value, Native.Library, "DVDSwitchToDisplay"))(arg_newDisplay, arg_outSupported);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_DVDSwitchToDisplay.Value, Native.Library, "DVDSwitchToDisplay"), arg_newDisplay, arg_outSupported, "DVDSwitchToDisplay");
     private static class Cache_DVDSetVideoDisplay { internal static nint Value; }
     public static int DVDSetVideoDisplay(uint arg_inDisplay) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_DVDSetVideoDisplay.Value, Native.Library, "DVDSetVideoDisplay"))(arg_inDisplay);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DVDSetVideoDisplay.Value, Native.Library, "DVDSetVideoDisplay"), arg_inDisplay, "DVDSetVideoDisplay");
     private static class Cache_DVDGetVideoDisplay { internal static nint Value; }
     public static int DVDGetVideoDisplay(uint* arg_outDisplay) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetVideoDisplay.Value, Native.Library, "DVDGetVideoDisplay"))(arg_outDisplay);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetVideoDisplay.Value, Native.Library, "DVDGetVideoDisplay"), arg_outDisplay, "DVDGetVideoDisplay");
     private static class Cache_DVDSetVideoWindowID { internal static nint Value; }
     public static int DVDSetVideoWindowID(uint arg_inVidWindowID) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_DVDSetVideoWindowID.Value, Native.Library, "DVDSetVideoWindowID"))(arg_inVidWindowID);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DVDSetVideoWindowID.Value, Native.Library, "DVDSetVideoWindowID"), arg_inVidWindowID, "DVDSetVideoWindowID");
     private static class Cache_DVDGetVideoWindowID { internal static nint Value; }
     public static int DVDGetVideoWindowID(uint* arg_outVidWindowID) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetVideoWindowID.Value, Native.Library, "DVDGetVideoWindowID"))(arg_outVidWindowID);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetVideoWindowID.Value, Native.Library, "DVDGetVideoWindowID"), arg_outVidWindowID, "DVDGetVideoWindowID");
     private static class Cache_DVDGetNativeVideoSize { internal static nint Value; }
     public static int DVDGetNativeVideoSize(ushort* arg_outWidth, ushort* arg_outHeight) =>
-        ((delegate* unmanaged<ushort*, ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetNativeVideoSize.Value, Native.Library, "DVDGetNativeVideoSize"))(arg_outWidth, arg_outHeight);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetNativeVideoSize.Value, Native.Library, "DVDGetNativeVideoSize"), arg_outWidth, arg_outHeight, "DVDGetNativeVideoSize");
     private static class Cache_DVDGetAspectRatio { internal static nint Value; }
     public static int DVDGetAspectRatio(DVDPlayback.DVDAspectRatio* arg_outRatio) =>
-        ((delegate* unmanaged<DVDPlayback.DVDAspectRatio*, int>) ObjCRuntime.Export(ref Cache_DVDGetAspectRatio.Value, Native.Library, "DVDGetAspectRatio"))(arg_outRatio);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAspectRatio.Value, Native.Library, "DVDGetAspectRatio"), arg_outRatio, "DVDGetAspectRatio");
     private static class Cache_DVDSetAspectRatio { internal static nint Value; }
     public static int DVDSetAspectRatio(DVDPlayback.DVDAspectRatio arg_inRatio) =>
-        ((delegate* unmanaged<DVDPlayback.DVDAspectRatio, int>) ObjCRuntime.Export(ref Cache_DVDSetAspectRatio.Value, Native.Library, "DVDSetAspectRatio"))(arg_inRatio);
+        PommeFrameworksDispatch.call_short_int(ObjCRuntime.Export(ref Cache_DVDSetAspectRatio.Value, Native.Library, "DVDSetAspectRatio"), (short)arg_inRatio, "DVDSetAspectRatio");
     private static class Cache_DVDGetFormatStandard { internal static nint Value; }
     public static int DVDGetFormatStandard(DVDPlayback.DVDFormat* arg_outFormat) =>
-        ((delegate* unmanaged<DVDPlayback.DVDFormat*, int>) ObjCRuntime.Export(ref Cache_DVDGetFormatStandard.Value, Native.Library, "DVDGetFormatStandard"))(arg_outFormat);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetFormatStandard.Value, Native.Library, "DVDGetFormatStandard"), arg_outFormat, "DVDGetFormatStandard");
     private static class Cache_DVDSetVideoWindowRef { internal static nint Value; }
     public static int DVDSetVideoWindowRef(void* arg_inWindowRef) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DVDSetVideoWindowRef.Value, Native.Library, "DVDSetVideoWindowRef"))(arg_inWindowRef);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDSetVideoWindowRef.Value, Native.Library, "DVDSetVideoWindowRef"), arg_inWindowRef, "DVDSetVideoWindowRef");
     private static class Cache_DVDGetVideoWindowRef { internal static nint Value; }
     public static int DVDGetVideoWindowRef(void** arg_outWindowRef) =>
-        ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_DVDGetVideoWindowRef.Value, Native.Library, "DVDGetVideoWindowRef"))(arg_outWindowRef);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetVideoWindowRef.Value, Native.Library, "DVDGetVideoWindowRef"), arg_outWindowRef, "DVDGetVideoWindowRef");
     private static class Cache_DVDSetVideoCGBounds { internal static nint Value; }
     public static int DVDSetVideoCGBounds(CoreFoundation.CGRect* arg_inRect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect*, int>) ObjCRuntime.Export(ref Cache_DVDSetVideoCGBounds.Value, Native.Library, "DVDSetVideoCGBounds"))(arg_inRect);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDSetVideoCGBounds.Value, Native.Library, "DVDSetVideoCGBounds"), arg_inRect, "DVDSetVideoCGBounds");
     private static class Cache_DVDGetVideoCGBounds { internal static nint Value; }
     public static int DVDGetVideoCGBounds(CoreFoundation.CGRect* arg_outRect) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect*, int>) ObjCRuntime.Export(ref Cache_DVDGetVideoCGBounds.Value, Native.Library, "DVDGetVideoCGBounds"))(arg_outRect);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetVideoCGBounds.Value, Native.Library, "DVDGetVideoCGBounds"), arg_outRect, "DVDGetVideoCGBounds");
     private static class Cache_DVDGetAudioStreamFormat { internal static nint Value; }
     public static int DVDGetAudioStreamFormat(DVDPlayback.DVDAudioFormat* arg_outFormat, uint* arg_outBitsPerSample, uint* arg_outSamplesPerSecond, uint* arg_outChannels) =>
-        ((delegate* unmanaged<DVDPlayback.DVDAudioFormat*, uint*, uint*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioStreamFormat.Value, Native.Library, "DVDGetAudioStreamFormat"))(arg_outFormat, arg_outBitsPerSample, arg_outSamplesPerSecond, arg_outChannels);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioStreamFormat.Value, Native.Library, "DVDGetAudioStreamFormat"), arg_outFormat, arg_outBitsPerSample, arg_outSamplesPerSecond, arg_outChannels, "DVDGetAudioStreamFormat");
     private static class Cache_DVDGetAudioStreamFormatByStream { internal static nint Value; }
     public static int DVDGetAudioStreamFormatByStream(uint arg_inStreamNum, DVDPlayback.DVDAudioFormat* arg_outFormat, uint* arg_outBitsPerSample, uint* arg_outSamplesPerSecond, uint* arg_outChannels) =>
-        ((delegate* unmanaged<uint, DVDPlayback.DVDAudioFormat*, uint*, uint*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioStreamFormatByStream.Value, Native.Library, "DVDGetAudioStreamFormatByStream"))(arg_inStreamNum, arg_outFormat, arg_outBitsPerSample, arg_outSamplesPerSecond, arg_outChannels);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioStreamFormatByStream.Value, Native.Library, "DVDGetAudioStreamFormatByStream"), arg_inStreamNum, arg_outFormat, arg_outBitsPerSample, arg_outSamplesPerSecond, arg_outChannels, "DVDGetAudioStreamFormatByStream");
     private static class Cache_DVDGetAudioOutputModeCapabilities { internal static nint Value; }
     public static int DVDGetAudioOutputModeCapabilities(int* arg_outModes) =>
-        ((delegate* unmanaged<int*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioOutputModeCapabilities.Value, Native.Library, "DVDGetAudioOutputModeCapabilities"))(arg_outModes);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioOutputModeCapabilities.Value, Native.Library, "DVDGetAudioOutputModeCapabilities"), arg_outModes, "DVDGetAudioOutputModeCapabilities");
     private static class Cache_DVDSetAudioOutputMode { internal static nint Value; }
     public static int DVDSetAudioOutputMode(int arg_inMode) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_DVDSetAudioOutputMode.Value, Native.Library, "DVDSetAudioOutputMode"))(arg_inMode);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_DVDSetAudioOutputMode.Value, Native.Library, "DVDSetAudioOutputMode"), arg_inMode, "DVDSetAudioOutputMode");
     private static class Cache_DVDGetAudioOutputMode { internal static nint Value; }
     public static int DVDGetAudioOutputMode(int* arg_outMode) =>
-        ((delegate* unmanaged<int*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioOutputMode.Value, Native.Library, "DVDGetAudioOutputMode"))(arg_outMode);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioOutputMode.Value, Native.Library, "DVDGetAudioOutputMode"), arg_outMode, "DVDGetAudioOutputMode");
     private static class Cache_DVDGetSPDIFDataOutDeviceCount { internal static nint Value; }
     public static int DVDGetSPDIFDataOutDeviceCount(uint* arg_outCount) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetSPDIFDataOutDeviceCount.Value, Native.Library, "DVDGetSPDIFDataOutDeviceCount"))(arg_outCount);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetSPDIFDataOutDeviceCount.Value, Native.Library, "DVDGetSPDIFDataOutDeviceCount"), arg_outCount, "DVDGetSPDIFDataOutDeviceCount");
     private static class Cache_DVDGetSPDIFDataOutDeviceCFName { internal static nint Value; }
     public static int DVDGetSPDIFDataOutDeviceCFName(uint arg_inIndex, void** arg_outName) =>
-        ((delegate* unmanaged<uint, void**, int>) ObjCRuntime.Export(ref Cache_DVDGetSPDIFDataOutDeviceCFName.Value, Native.Library, "DVDGetSPDIFDataOutDeviceCFName"))(arg_inIndex, arg_outName);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetSPDIFDataOutDeviceCFName.Value, Native.Library, "DVDGetSPDIFDataOutDeviceCFName"), arg_inIndex, arg_outName, "DVDGetSPDIFDataOutDeviceCFName");
     private static class Cache_DVDSetSPDIFDataOutDevice { internal static nint Value; }
     public static int DVDSetSPDIFDataOutDevice(uint arg_inIndex) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_DVDSetSPDIFDataOutDevice.Value, Native.Library, "DVDSetSPDIFDataOutDevice"))(arg_inIndex);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DVDSetSPDIFDataOutDevice.Value, Native.Library, "DVDSetSPDIFDataOutDevice"), arg_inIndex, "DVDSetSPDIFDataOutDevice");
     private static class Cache_DVDGetSPDIFDataOutDevice { internal static nint Value; }
     public static int DVDGetSPDIFDataOutDevice(uint* arg_outIndex) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetSPDIFDataOutDevice.Value, Native.Library, "DVDGetSPDIFDataOutDevice"))(arg_outIndex);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetSPDIFDataOutDevice.Value, Native.Library, "DVDGetSPDIFDataOutDevice"), arg_outIndex, "DVDGetSPDIFDataOutDevice");
     private static class Cache_DVDSetTime { internal static nint Value; }
     public static int DVDSetTime(short arg_inTimeCode, uint arg_inTime, ushort arg_inFrames) =>
-        ((delegate* unmanaged<short, uint, ushort, int>) ObjCRuntime.Export(ref Cache_DVDSetTime.Value, Native.Library, "DVDSetTime"))(arg_inTimeCode, arg_inTime, arg_inFrames);
+        PommeFrameworksDispatch.call_short_uint_ushort_int(ObjCRuntime.Export(ref Cache_DVDSetTime.Value, Native.Library, "DVDSetTime"), arg_inTimeCode, arg_inTime, arg_inFrames, "DVDSetTime");
     private static class Cache_DVDGetTime { internal static nint Value; }
     public static int DVDGetTime(short arg_inTimeCode, uint* arg_outTime, ushort* arg_outFrames) =>
-        ((delegate* unmanaged<short, uint*, ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetTime.Value, Native.Library, "DVDGetTime"))(arg_inTimeCode, arg_outTime, arg_outFrames);
+        PommeFrameworksDispatch.call_short_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetTime.Value, Native.Library, "DVDGetTime"), arg_inTimeCode, arg_outTime, arg_outFrames, "DVDGetTime");
     private static class Cache_DVDGetState { internal static nint Value; }
     public static int DVDGetState(DVDPlayback.DVDState* arg_outState) =>
-        ((delegate* unmanaged<DVDPlayback.DVDState*, int>) ObjCRuntime.Export(ref Cache_DVDGetState.Value, Native.Library, "DVDGetState"))(arg_outState);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetState.Value, Native.Library, "DVDGetState"), arg_outState, "DVDGetState");
     private static class Cache_DVDIdle { internal static nint Value; }
     public static int DVDIdle() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDIdle.Value, Native.Library, "DVDIdle"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDIdle.Value, Native.Library, "DVDIdle"), "DVDIdle");
     private static class Cache_DVDUpdateVideo { internal static nint Value; }
     public static int DVDUpdateVideo() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDUpdateVideo.Value, Native.Library, "DVDUpdateVideo"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDUpdateVideo.Value, Native.Library, "DVDUpdateVideo"), "DVDUpdateVideo");
     private static class Cache_DVDIsPlaying { internal static nint Value; }
     public static int DVDIsPlaying(byte* arg_outIsPlaying) =>
-        ((delegate* unmanaged<byte*, int>) ObjCRuntime.Export(ref Cache_DVDIsPlaying.Value, Native.Library, "DVDIsPlaying"))(arg_outIsPlaying);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsPlaying.Value, Native.Library, "DVDIsPlaying"), arg_outIsPlaying, "DVDIsPlaying");
     private static class Cache_DVDIsPaused { internal static nint Value; }
     public static int DVDIsPaused(byte* arg_outIsPaused) =>
-        ((delegate* unmanaged<byte*, int>) ObjCRuntime.Export(ref Cache_DVDIsPaused.Value, Native.Library, "DVDIsPaused"))(arg_outIsPaused);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsPaused.Value, Native.Library, "DVDIsPaused"), arg_outIsPaused, "DVDIsPaused");
     private static class Cache_DVDPlay { internal static nint Value; }
     public static int DVDPlay() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDPlay.Value, Native.Library, "DVDPlay"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDPlay.Value, Native.Library, "DVDPlay"), "DVDPlay");
     private static class Cache_DVDPause { internal static nint Value; }
     public static int DVDPause() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDPause.Value, Native.Library, "DVDPause"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDPause.Value, Native.Library, "DVDPause"), "DVDPause");
     private static class Cache_DVDResume { internal static nint Value; }
     public static int DVDResume() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDResume.Value, Native.Library, "DVDResume"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDResume.Value, Native.Library, "DVDResume"), "DVDResume");
     private static class Cache_DVDStop { internal static nint Value; }
     public static int DVDStop() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDStop.Value, Native.Library, "DVDStop"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDStop.Value, Native.Library, "DVDStop"), "DVDStop");
     private static class Cache_DVDScan { internal static nint Value; }
     public static int DVDScan(DVDPlayback.DVDScanRate arg_inRate, DVDPlayback.DVDScanDirection arg_inDirection) =>
-        ((delegate* unmanaged<DVDPlayback.DVDScanRate, DVDPlayback.DVDScanDirection, int>) ObjCRuntime.Export(ref Cache_DVDScan.Value, Native.Library, "DVDScan"))(arg_inRate, arg_inDirection);
+        PommeFrameworksDispatch.call_short_sbyte_int(ObjCRuntime.Export(ref Cache_DVDScan.Value, Native.Library, "DVDScan"), (short)arg_inRate, (sbyte)arg_inDirection, "DVDScan");
     private static class Cache_DVDGetScanRate { internal static nint Value; }
     public static int DVDGetScanRate(DVDPlayback.DVDScanRate* arg_outRate, DVDPlayback.DVDScanDirection* arg_outDirection) =>
-        ((delegate* unmanaged<DVDPlayback.DVDScanRate*, DVDPlayback.DVDScanDirection*, int>) ObjCRuntime.Export(ref Cache_DVDGetScanRate.Value, Native.Library, "DVDGetScanRate"))(arg_outRate, arg_outDirection);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetScanRate.Value, Native.Library, "DVDGetScanRate"), arg_outRate, arg_outDirection, "DVDGetScanRate");
     private static class Cache_DVDStepFrame { internal static nint Value; }
     public static int DVDStepFrame(DVDPlayback.DVDScanDirection arg_inDirection) =>
-        ((delegate* unmanaged<DVDPlayback.DVDScanDirection, int>) ObjCRuntime.Export(ref Cache_DVDStepFrame.Value, Native.Library, "DVDStepFrame"))(arg_inDirection);
+        PommeFrameworksDispatch.call_sbyte_int(ObjCRuntime.Export(ref Cache_DVDStepFrame.Value, Native.Library, "DVDStepFrame"), (sbyte)arg_inDirection, "DVDStepFrame");
     private static class Cache_DVDIsMuted { internal static nint Value; }
     public static int DVDIsMuted(byte* arg_outIsMuted) =>
-        ((delegate* unmanaged<byte*, int>) ObjCRuntime.Export(ref Cache_DVDIsMuted.Value, Native.Library, "DVDIsMuted"))(arg_outIsMuted);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsMuted.Value, Native.Library, "DVDIsMuted"), arg_outIsMuted, "DVDIsMuted");
     private static class Cache_DVDMute { internal static nint Value; }
     public static int DVDMute(byte arg_inMute) =>
-        ((delegate* unmanaged<byte, int>) ObjCRuntime.Export(ref Cache_DVDMute.Value, Native.Library, "DVDMute"))(arg_inMute);
+        PommeFrameworksDispatch.call_byte_int(ObjCRuntime.Export(ref Cache_DVDMute.Value, Native.Library, "DVDMute"), arg_inMute, "DVDMute");
     private static class Cache_DVDSetAudioVolume { internal static nint Value; }
     public static int DVDSetAudioVolume(ushort arg_inVolume) =>
-        ((delegate* unmanaged<ushort, int>) ObjCRuntime.Export(ref Cache_DVDSetAudioVolume.Value, Native.Library, "DVDSetAudioVolume"))(arg_inVolume);
+        PommeFrameworksDispatch.call_ushort_int(ObjCRuntime.Export(ref Cache_DVDSetAudioVolume.Value, Native.Library, "DVDSetAudioVolume"), arg_inVolume, "DVDSetAudioVolume");
     private static class Cache_DVDGetAudioVolume { internal static nint Value; }
     public static int DVDGetAudioVolume(ushort* arg_outVolume) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioVolume.Value, Native.Library, "DVDGetAudioVolume"))(arg_outVolume);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioVolume.Value, Native.Library, "DVDGetAudioVolume"), arg_outVolume, "DVDGetAudioVolume");
     private static class Cache_DVDGetAudioVolumeInfo { internal static nint Value; }
     public static int DVDGetAudioVolumeInfo(ushort* arg_outMinVolume, ushort* arg_outCurVolume, ushort* arg_outMaxVolume) =>
-        ((delegate* unmanaged<ushort*, ushort*, ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioVolumeInfo.Value, Native.Library, "DVDGetAudioVolumeInfo"))(arg_outMinVolume, arg_outCurVolume, arg_outMaxVolume);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioVolumeInfo.Value, Native.Library, "DVDGetAudioVolumeInfo"), arg_outMinVolume, arg_outCurVolume, arg_outMaxVolume, "DVDGetAudioVolumeInfo");
     private static class Cache_DVDHasMenu { internal static nint Value; }
     public static int DVDHasMenu(DVDPlayback.DVDMenu arg_inMenu, byte* arg_outHasMenu) =>
-        ((delegate* unmanaged<DVDPlayback.DVDMenu, byte*, int>) ObjCRuntime.Export(ref Cache_DVDHasMenu.Value, Native.Library, "DVDHasMenu"))(arg_inMenu, arg_outHasMenu);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_DVDHasMenu.Value, Native.Library, "DVDHasMenu"), (uint)arg_inMenu, arg_outHasMenu, "DVDHasMenu");
     private static class Cache_DVDIsOnMenu { internal static nint Value; }
     public static int DVDIsOnMenu(byte* arg_outOnMenu, DVDPlayback.DVDMenu* arg_outMenu) =>
-        ((delegate* unmanaged<byte*, DVDPlayback.DVDMenu*, int>) ObjCRuntime.Export(ref Cache_DVDIsOnMenu.Value, Native.Library, "DVDIsOnMenu"))(arg_outOnMenu, arg_outMenu);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsOnMenu.Value, Native.Library, "DVDIsOnMenu"), arg_outOnMenu, arg_outMenu, "DVDIsOnMenu");
     private static class Cache_DVDGoToMenu { internal static nint Value; }
     public static int DVDGoToMenu(DVDPlayback.DVDMenu arg_inMenu) =>
-        ((delegate* unmanaged<DVDPlayback.DVDMenu, int>) ObjCRuntime.Export(ref Cache_DVDGoToMenu.Value, Native.Library, "DVDGoToMenu"))(arg_inMenu);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DVDGoToMenu.Value, Native.Library, "DVDGoToMenu"), (uint)arg_inMenu, "DVDGoToMenu");
     private static class Cache_DVDReturnToTitle { internal static nint Value; }
     public static int DVDReturnToTitle() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDReturnToTitle.Value, Native.Library, "DVDReturnToTitle"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDReturnToTitle.Value, Native.Library, "DVDReturnToTitle"), "DVDReturnToTitle");
     private static class Cache_DVDGoBackOneLevel { internal static nint Value; }
     public static int DVDGoBackOneLevel() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDGoBackOneLevel.Value, Native.Library, "DVDGoBackOneLevel"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDGoBackOneLevel.Value, Native.Library, "DVDGoBackOneLevel"), "DVDGoBackOneLevel");
     private static class Cache_DVDDoUserNavigation { internal static nint Value; }
     public static int DVDDoUserNavigation(DVDPlayback.DVDUserNavigation arg_inNavigation) =>
-        ((delegate* unmanaged<DVDPlayback.DVDUserNavigation, int>) ObjCRuntime.Export(ref Cache_DVDDoUserNavigation.Value, Native.Library, "DVDDoUserNavigation"))(arg_inNavigation);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DVDDoUserNavigation.Value, Native.Library, "DVDDoUserNavigation"), (uint)arg_inNavigation, "DVDDoUserNavigation");
     private static class Cache_DVDDoButtonActivate { internal static nint Value; }
     public static int DVDDoButtonActivate(int arg_inIndex) =>
-        ((delegate* unmanaged<int, int>) ObjCRuntime.Export(ref Cache_DVDDoButtonActivate.Value, Native.Library, "DVDDoButtonActivate"))(arg_inIndex);
+        PommeFrameworksDispatch.call_int_int(ObjCRuntime.Export(ref Cache_DVDDoButtonActivate.Value, Native.Library, "DVDDoButtonActivate"), arg_inIndex, "DVDDoButtonActivate");
     private static class Cache_DVDGetButtoninfo { internal static nint Value; }
     public static int DVDGetButtoninfo(uint* arg_numberOfButtons, uint* arg_selectedButton, uint* arg_forcedActivateButton, uint* arg_userButtonOffset, uint* arg_numberOfUserButtons) =>
-        ((delegate* unmanaged<uint*, uint*, uint*, uint*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetButtoninfo.Value, Native.Library, "DVDGetButtoninfo"))(arg_numberOfButtons, arg_selectedButton, arg_forcedActivateButton, arg_userButtonOffset, arg_numberOfUserButtons);
+        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetButtoninfo.Value, Native.Library, "DVDGetButtoninfo"), arg_numberOfButtons, arg_selectedButton, arg_forcedActivateButton, arg_userButtonOffset, arg_numberOfUserButtons, "DVDGetButtoninfo");
     private static class Cache_DVDGetButtonPosition { internal static nint Value; }
     public static int DVDGetButtonPosition(uint arg_index, CoreFoundation.CGRect* arg_outRect, uint* arg_autoAction) =>
-        ((delegate* unmanaged<uint, CoreFoundation.CGRect*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetButtonPosition.Value, Native.Library, "DVDGetButtonPosition"))(arg_index, arg_outRect, arg_autoAction);
+        PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetButtonPosition.Value, Native.Library, "DVDGetButtonPosition"), arg_index, arg_outRect, arg_autoAction, "DVDGetButtonPosition");
     private static class Cache_DVDDoMenuCGClick { internal static nint Value; }
     public static int DVDDoMenuCGClick(CoreFoundation.CGPoint* arg_inPt, int* arg_outIndex) =>
-        ((delegate* unmanaged<CoreFoundation.CGPoint*, int*, int>) ObjCRuntime.Export(ref Cache_DVDDoMenuCGClick.Value, Native.Library, "DVDDoMenuCGClick"))(arg_inPt, arg_outIndex);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDDoMenuCGClick.Value, Native.Library, "DVDDoMenuCGClick"), arg_inPt, arg_outIndex, "DVDDoMenuCGClick");
     private static class Cache_DVDDoMenuCGMouseOver { internal static nint Value; }
     public static int DVDDoMenuCGMouseOver(CoreFoundation.CGPoint* arg_inPt, int* arg_outIndex) =>
-        ((delegate* unmanaged<CoreFoundation.CGPoint*, int*, int>) ObjCRuntime.Export(ref Cache_DVDDoMenuCGMouseOver.Value, Native.Library, "DVDDoMenuCGMouseOver"))(arg_inPt, arg_outIndex);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDDoMenuCGMouseOver.Value, Native.Library, "DVDDoMenuCGMouseOver"), arg_inPt, arg_outIndex, "DVDDoMenuCGMouseOver");
     private static class Cache_DVDGetMediaUniqueID { internal static nint Value; }
     public static int DVDGetMediaUniqueID(byte* arg_outDiscID) =>
-        ((delegate* unmanaged<byte*, int>) ObjCRuntime.Export(ref Cache_DVDGetMediaUniqueID.Value, Native.Library, "DVDGetMediaUniqueID"))(arg_outDiscID);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetMediaUniqueID.Value, Native.Library, "DVDGetMediaUniqueID"), arg_outDiscID, "DVDGetMediaUniqueID");
     private static class Cache_DVDGetMediaVolumeName { internal static nint Value; }
     public static int DVDGetMediaVolumeName(sbyte** arg_outDiscVolumeName) =>
-        ((delegate* unmanaged<sbyte**, int>) ObjCRuntime.Export(ref Cache_DVDGetMediaVolumeName.Value, Native.Library, "DVDGetMediaVolumeName"))(arg_outDiscVolumeName);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetMediaVolumeName.Value, Native.Library, "DVDGetMediaVolumeName"), arg_outDiscVolumeName, "DVDGetMediaVolumeName");
     private static class Cache_DVDGetMediaVolumeCFName { internal static nint Value; }
     public static int DVDGetMediaVolumeCFName(void** arg_outDiscVolumeCFName) =>
-        ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_DVDGetMediaVolumeCFName.Value, Native.Library, "DVDGetMediaVolumeCFName"))(arg_outDiscVolumeCFName);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetMediaVolumeCFName.Value, Native.Library, "DVDGetMediaVolumeCFName"), arg_outDiscVolumeCFName, "DVDGetMediaVolumeCFName");
     private static class Cache_DVDSetTitle { internal static nint Value; }
     public static int DVDSetTitle(ushort arg_inTitleNum) =>
-        ((delegate* unmanaged<ushort, int>) ObjCRuntime.Export(ref Cache_DVDSetTitle.Value, Native.Library, "DVDSetTitle"))(arg_inTitleNum);
+        PommeFrameworksDispatch.call_ushort_int(ObjCRuntime.Export(ref Cache_DVDSetTitle.Value, Native.Library, "DVDSetTitle"), arg_inTitleNum, "DVDSetTitle");
     private static class Cache_DVDGetTitle { internal static nint Value; }
     public static int DVDGetTitle(ushort* arg_outTitleNum) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetTitle.Value, Native.Library, "DVDGetTitle"))(arg_outTitleNum);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetTitle.Value, Native.Library, "DVDGetTitle"), arg_outTitleNum, "DVDGetTitle");
     private static class Cache_DVDGetNumTitles { internal static nint Value; }
     public static int DVDGetNumTitles(ushort* arg_outNumTitles) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetNumTitles.Value, Native.Library, "DVDGetNumTitles"))(arg_outNumTitles);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetNumTitles.Value, Native.Library, "DVDGetNumTitles"), arg_outNumTitles, "DVDGetNumTitles");
     private static class Cache_DVDHasPreviousChapter { internal static nint Value; }
     public static int DVDHasPreviousChapter(byte* arg_outHasChapter) =>
-        ((delegate* unmanaged<byte*, int>) ObjCRuntime.Export(ref Cache_DVDHasPreviousChapter.Value, Native.Library, "DVDHasPreviousChapter"))(arg_outHasChapter);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDHasPreviousChapter.Value, Native.Library, "DVDHasPreviousChapter"), arg_outHasChapter, "DVDHasPreviousChapter");
     private static class Cache_DVDHasNextChapter { internal static nint Value; }
     public static int DVDHasNextChapter(byte* arg_outHasChapter) =>
-        ((delegate* unmanaged<byte*, int>) ObjCRuntime.Export(ref Cache_DVDHasNextChapter.Value, Native.Library, "DVDHasNextChapter"))(arg_outHasChapter);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDHasNextChapter.Value, Native.Library, "DVDHasNextChapter"), arg_outHasChapter, "DVDHasNextChapter");
     private static class Cache_DVDSetChapter { internal static nint Value; }
     public static int DVDSetChapter(ushort arg_inChapterNum) =>
-        ((delegate* unmanaged<ushort, int>) ObjCRuntime.Export(ref Cache_DVDSetChapter.Value, Native.Library, "DVDSetChapter"))(arg_inChapterNum);
+        PommeFrameworksDispatch.call_ushort_int(ObjCRuntime.Export(ref Cache_DVDSetChapter.Value, Native.Library, "DVDSetChapter"), arg_inChapterNum, "DVDSetChapter");
     private static class Cache_DVDGetChapter { internal static nint Value; }
     public static int DVDGetChapter(ushort* arg_outChapterNum) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetChapter.Value, Native.Library, "DVDGetChapter"))(arg_outChapterNum);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetChapter.Value, Native.Library, "DVDGetChapter"), arg_outChapterNum, "DVDGetChapter");
     private static class Cache_DVDGetNumChapters { internal static nint Value; }
     public static int DVDGetNumChapters(ushort arg_inTitleNum, ushort* arg_outNumChapters) =>
-        ((delegate* unmanaged<ushort, ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetNumChapters.Value, Native.Library, "DVDGetNumChapters"))(arg_inTitleNum, arg_outNumChapters);
+        PommeFrameworksDispatch.call_ushort_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetNumChapters.Value, Native.Library, "DVDGetNumChapters"), arg_inTitleNum, arg_outNumChapters, "DVDGetNumChapters");
     private static class Cache_DVDPreviousChapter { internal static nint Value; }
     public static int DVDPreviousChapter() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDPreviousChapter.Value, Native.Library, "DVDPreviousChapter"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDPreviousChapter.Value, Native.Library, "DVDPreviousChapter"), "DVDPreviousChapter");
     private static class Cache_DVDNextChapter { internal static nint Value; }
     public static int DVDNextChapter() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDNextChapter.Value, Native.Library, "DVDNextChapter"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDNextChapter.Value, Native.Library, "DVDNextChapter"), "DVDNextChapter");
     private static class Cache_DVDSetAngle { internal static nint Value; }
     public static int DVDSetAngle(ushort arg_inAngleNum) =>
-        ((delegate* unmanaged<ushort, int>) ObjCRuntime.Export(ref Cache_DVDSetAngle.Value, Native.Library, "DVDSetAngle"))(arg_inAngleNum);
+        PommeFrameworksDispatch.call_ushort_int(ObjCRuntime.Export(ref Cache_DVDSetAngle.Value, Native.Library, "DVDSetAngle"), arg_inAngleNum, "DVDSetAngle");
     private static class Cache_DVDGetAngle { internal static nint Value; }
     public static int DVDGetAngle(ushort* arg_outAngleNum) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetAngle.Value, Native.Library, "DVDGetAngle"))(arg_outAngleNum);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAngle.Value, Native.Library, "DVDGetAngle"), arg_outAngleNum, "DVDGetAngle");
     private static class Cache_DVDGetNumAngles { internal static nint Value; }
     public static int DVDGetNumAngles(ushort* arg_outNumAngles) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetNumAngles.Value, Native.Library, "DVDGetNumAngles"))(arg_outNumAngles);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetNumAngles.Value, Native.Library, "DVDGetNumAngles"), arg_outNumAngles, "DVDGetNumAngles");
     private static class Cache_DVDDisplaySubPicture { internal static nint Value; }
     public static int DVDDisplaySubPicture(byte arg_inDisplay) =>
-        ((delegate* unmanaged<byte, int>) ObjCRuntime.Export(ref Cache_DVDDisplaySubPicture.Value, Native.Library, "DVDDisplaySubPicture"))(arg_inDisplay);
+        PommeFrameworksDispatch.call_byte_int(ObjCRuntime.Export(ref Cache_DVDDisplaySubPicture.Value, Native.Library, "DVDDisplaySubPicture"), arg_inDisplay, "DVDDisplaySubPicture");
     private static class Cache_DVDIsDisplayingSubPicture { internal static nint Value; }
     public static int DVDIsDisplayingSubPicture(byte* arg_outDisplayingSubPicture) =>
-        ((delegate* unmanaged<byte*, int>) ObjCRuntime.Export(ref Cache_DVDIsDisplayingSubPicture.Value, Native.Library, "DVDIsDisplayingSubPicture"))(arg_outDisplayingSubPicture);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsDisplayingSubPicture.Value, Native.Library, "DVDIsDisplayingSubPicture"), arg_outDisplayingSubPicture, "DVDIsDisplayingSubPicture");
     private static class Cache_DVDSetSubPictureStream { internal static nint Value; }
     public static int DVDSetSubPictureStream(ushort arg_inStreamNum) =>
-        ((delegate* unmanaged<ushort, int>) ObjCRuntime.Export(ref Cache_DVDSetSubPictureStream.Value, Native.Library, "DVDSetSubPictureStream"))(arg_inStreamNum);
+        PommeFrameworksDispatch.call_ushort_int(ObjCRuntime.Export(ref Cache_DVDSetSubPictureStream.Value, Native.Library, "DVDSetSubPictureStream"), arg_inStreamNum, "DVDSetSubPictureStream");
     private static class Cache_DVDGetSubPictureStream { internal static nint Value; }
     public static int DVDGetSubPictureStream(ushort* arg_outStreamNum) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetSubPictureStream.Value, Native.Library, "DVDGetSubPictureStream"))(arg_outStreamNum);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetSubPictureStream.Value, Native.Library, "DVDGetSubPictureStream"), arg_outStreamNum, "DVDGetSubPictureStream");
     private static class Cache_DVDGetNumSubPictureStreams { internal static nint Value; }
     public static int DVDGetNumSubPictureStreams(ushort* arg_outNumStreams) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetNumSubPictureStreams.Value, Native.Library, "DVDGetNumSubPictureStreams"))(arg_outNumStreams);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetNumSubPictureStreams.Value, Native.Library, "DVDGetNumSubPictureStreams"), arg_outNumStreams, "DVDGetNumSubPictureStreams");
     private static class Cache_DVDSetAudioStream { internal static nint Value; }
     public static int DVDSetAudioStream(ushort arg_inStreamNum) =>
-        ((delegate* unmanaged<ushort, int>) ObjCRuntime.Export(ref Cache_DVDSetAudioStream.Value, Native.Library, "DVDSetAudioStream"))(arg_inStreamNum);
+        PommeFrameworksDispatch.call_ushort_int(ObjCRuntime.Export(ref Cache_DVDSetAudioStream.Value, Native.Library, "DVDSetAudioStream"), arg_inStreamNum, "DVDSetAudioStream");
     private static class Cache_DVDGetAudioStream { internal static nint Value; }
     public static int DVDGetAudioStream(ushort* arg_outStreamNum) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioStream.Value, Native.Library, "DVDGetAudioStream"))(arg_outStreamNum);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioStream.Value, Native.Library, "DVDGetAudioStream"), arg_outStreamNum, "DVDGetAudioStream");
     private static class Cache_DVDGetNumAudioStreams { internal static nint Value; }
     public static int DVDGetNumAudioStreams(ushort* arg_outNumStreams) =>
-        ((delegate* unmanaged<ushort*, int>) ObjCRuntime.Export(ref Cache_DVDGetNumAudioStreams.Value, Native.Library, "DVDGetNumAudioStreams"))(arg_outNumStreams);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetNumAudioStreams.Value, Native.Library, "DVDGetNumAudioStreams"), arg_outNumStreams, "DVDGetNumAudioStreams");
     private static class Cache_DVDSetDefaultSubPictureLanguageCode { internal static nint Value; }
     public static int DVDSetDefaultSubPictureLanguageCode(uint arg_inCode, uint arg_inExtension) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_DVDSetDefaultSubPictureLanguageCode.Value, Native.Library, "DVDSetDefaultSubPictureLanguageCode"))(arg_inCode, arg_inExtension);
+        PommeFrameworksDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_DVDSetDefaultSubPictureLanguageCode.Value, Native.Library, "DVDSetDefaultSubPictureLanguageCode"), arg_inCode, arg_inExtension, "DVDSetDefaultSubPictureLanguageCode");
     private static class Cache_DVDGetSubPictureLanguageCode { internal static nint Value; }
     public static int DVDGetSubPictureLanguageCode(uint* arg_outCode, uint* arg_outExtension) =>
-        ((delegate* unmanaged<uint*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetSubPictureLanguageCode.Value, Native.Library, "DVDGetSubPictureLanguageCode"))(arg_outCode, arg_outExtension);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetSubPictureLanguageCode.Value, Native.Library, "DVDGetSubPictureLanguageCode"), arg_outCode, arg_outExtension, "DVDGetSubPictureLanguageCode");
     private static class Cache_DVDGetSubPictureLanguageCodeByStream { internal static nint Value; }
     public static int DVDGetSubPictureLanguageCodeByStream(ushort arg_inStreamNum, uint* arg_outCode, uint* arg_outExtension) =>
-        ((delegate* unmanaged<ushort, uint*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetSubPictureLanguageCodeByStream.Value, Native.Library, "DVDGetSubPictureLanguageCodeByStream"))(arg_inStreamNum, arg_outCode, arg_outExtension);
+        PommeFrameworksDispatch.call_ushort_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetSubPictureLanguageCodeByStream.Value, Native.Library, "DVDGetSubPictureLanguageCodeByStream"), arg_inStreamNum, arg_outCode, arg_outExtension, "DVDGetSubPictureLanguageCodeByStream");
     private static class Cache_DVDSetDefaultAudioLanguageCode { internal static nint Value; }
     public static int DVDSetDefaultAudioLanguageCode(uint arg_inCode, uint arg_inExtension) =>
-        ((delegate* unmanaged<uint, uint, int>) ObjCRuntime.Export(ref Cache_DVDSetDefaultAudioLanguageCode.Value, Native.Library, "DVDSetDefaultAudioLanguageCode"))(arg_inCode, arg_inExtension);
+        PommeFrameworksDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_DVDSetDefaultAudioLanguageCode.Value, Native.Library, "DVDSetDefaultAudioLanguageCode"), arg_inCode, arg_inExtension, "DVDSetDefaultAudioLanguageCode");
     private static class Cache_DVDGetAudioLanguageCode { internal static nint Value; }
     public static int DVDGetAudioLanguageCode(uint* arg_outCode, uint* arg_outExtension) =>
-        ((delegate* unmanaged<uint*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioLanguageCode.Value, Native.Library, "DVDGetAudioLanguageCode"))(arg_outCode, arg_outExtension);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioLanguageCode.Value, Native.Library, "DVDGetAudioLanguageCode"), arg_outCode, arg_outExtension, "DVDGetAudioLanguageCode");
     private static class Cache_DVDGetAudioLanguageCodeByStream { internal static nint Value; }
     public static int DVDGetAudioLanguageCodeByStream(ushort arg_inStreamNum, uint* arg_outCode, uint* arg_outExtension) =>
-        ((delegate* unmanaged<ushort, uint*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetAudioLanguageCodeByStream.Value, Native.Library, "DVDGetAudioLanguageCodeByStream"))(arg_inStreamNum, arg_outCode, arg_outExtension);
+        PommeFrameworksDispatch.call_ushort_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetAudioLanguageCodeByStream.Value, Native.Library, "DVDGetAudioLanguageCodeByStream"), arg_inStreamNum, arg_outCode, arg_outExtension, "DVDGetAudioLanguageCodeByStream");
     private static class Cache_DVDSetDefaultMenuLanguageCode { internal static nint Value; }
     public static int DVDSetDefaultMenuLanguageCode(uint arg_inCode) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_DVDSetDefaultMenuLanguageCode.Value, Native.Library, "DVDSetDefaultMenuLanguageCode"))(arg_inCode);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DVDSetDefaultMenuLanguageCode.Value, Native.Library, "DVDSetDefaultMenuLanguageCode"), arg_inCode, "DVDSetDefaultMenuLanguageCode");
     private static class Cache_DVDGetMenuLanguageCode { internal static nint Value; }
     public static int DVDGetMenuLanguageCode(uint* arg_outCode) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetMenuLanguageCode.Value, Native.Library, "DVDGetMenuLanguageCode"))(arg_outCode);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetMenuLanguageCode.Value, Native.Library, "DVDGetMenuLanguageCode"), arg_outCode, "DVDGetMenuLanguageCode");
     private static class Cache_DVDGetBookmark { internal static nint Value; }
     public static int DVDGetBookmark(void* arg_outBookMarkData, uint* arg_ioBookMarkDataSize) =>
-        ((delegate* unmanaged<void*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetBookmark.Value, Native.Library, "DVDGetBookmark"))(arg_outBookMarkData, arg_ioBookMarkDataSize);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetBookmark.Value, Native.Library, "DVDGetBookmark"), arg_outBookMarkData, arg_ioBookMarkDataSize, "DVDGetBookmark");
     private static class Cache_DVDGotoBookmark { internal static nint Value; }
     public static int DVDGotoBookmark(void* arg_inBookMarkData, uint arg_inBookMarkDataSize) =>
-        ((delegate* unmanaged<void*, uint, int>) ObjCRuntime.Export(ref Cache_DVDGotoBookmark.Value, Native.Library, "DVDGotoBookmark"))(arg_inBookMarkData, arg_inBookMarkDataSize);
+        PommeFrameworksDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_DVDGotoBookmark.Value, Native.Library, "DVDGotoBookmark"), arg_inBookMarkData, arg_inBookMarkDataSize, "DVDGotoBookmark");
     private static class Cache_DVDGetLastPlayBookmark { internal static nint Value; }
     public static int DVDGetLastPlayBookmark(void* arg_outBookMarkData, uint* arg_ioBookMarkDataSize) =>
-        ((delegate* unmanaged<void*, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetLastPlayBookmark.Value, Native.Library, "DVDGetLastPlayBookmark"))(arg_outBookMarkData, arg_ioBookMarkDataSize);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetLastPlayBookmark.Value, Native.Library, "DVDGetLastPlayBookmark"), arg_outBookMarkData, arg_ioBookMarkDataSize, "DVDGetLastPlayBookmark");
     private static class Cache_DVDSetLastPlayBookmark { internal static nint Value; }
     public static int DVDSetLastPlayBookmark(void* arg_inBookMarkData, uint arg_inBookMarkDataSize) =>
-        ((delegate* unmanaged<void*, uint, int>) ObjCRuntime.Export(ref Cache_DVDSetLastPlayBookmark.Value, Native.Library, "DVDSetLastPlayBookmark"))(arg_inBookMarkData, arg_inBookMarkDataSize);
+        PommeFrameworksDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_DVDSetLastPlayBookmark.Value, Native.Library, "DVDSetLastPlayBookmark"), arg_inBookMarkData, arg_inBookMarkDataSize, "DVDSetLastPlayBookmark");
     private static class Cache_DVDClearLastPlayBookmark { internal static nint Value; }
     public static int DVDClearLastPlayBookmark() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDClearLastPlayBookmark.Value, Native.Library, "DVDClearLastPlayBookmark"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDClearLastPlayBookmark.Value, Native.Library, "DVDClearLastPlayBookmark"), "DVDClearLastPlayBookmark");
     private static class Cache_DVDGetDiscRegionCode { internal static nint Value; }
     public static int DVDGetDiscRegionCode(uint* arg_outCode) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetDiscRegionCode.Value, Native.Library, "DVDGetDiscRegionCode"))(arg_outCode);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetDiscRegionCode.Value, Native.Library, "DVDGetDiscRegionCode"), arg_outCode, "DVDGetDiscRegionCode");
     private static class Cache_DVDGetDriveRegionCode { internal static nint Value; }
     public static int DVDGetDriveRegionCode(uint* arg_outCode, short* arg_outNumberChangesLeft) =>
-        ((delegate* unmanaged<uint*, short*, int>) ObjCRuntime.Export(ref Cache_DVDGetDriveRegionCode.Value, Native.Library, "DVDGetDriveRegionCode"))(arg_outCode, arg_outNumberChangesLeft);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetDriveRegionCode.Value, Native.Library, "DVDGetDriveRegionCode"), arg_outCode, arg_outNumberChangesLeft, "DVDGetDriveRegionCode");
     private static class Cache_DVDSetDriveRegionCode { internal static nint Value; }
     public static int DVDSetDriveRegionCode(uint arg_inCode, void* arg_inAuthorization) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_DVDSetDriveRegionCode.Value, Native.Library, "DVDSetDriveRegionCode"))(arg_inCode, arg_inAuthorization);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_DVDSetDriveRegionCode.Value, Native.Library, "DVDSetDriveRegionCode"), arg_inCode, arg_inAuthorization, "DVDSetDriveRegionCode");
     private static class Cache_DVDEnableWebAccess { internal static nint Value; }
     public static int DVDEnableWebAccess(byte arg_inEnable) =>
-        ((delegate* unmanaged<byte, int>) ObjCRuntime.Export(ref Cache_DVDEnableWebAccess.Value, Native.Library, "DVDEnableWebAccess"))(arg_inEnable);
+        PommeFrameworksDispatch.call_byte_int(ObjCRuntime.Export(ref Cache_DVDEnableWebAccess.Value, Native.Library, "DVDEnableWebAccess"), arg_inEnable, "DVDEnableWebAccess");
     private static class Cache_DVDGetGPRMValue { internal static nint Value; }
     public static int DVDGetGPRMValue(uint arg_index, uint* arg_value) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetGPRMValue.Value, Native.Library, "DVDGetGPRMValue"))(arg_index, arg_value);
+        PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetGPRMValue.Value, Native.Library, "DVDGetGPRMValue"), arg_index, arg_value, "DVDGetGPRMValue");
     private static class Cache_DVDSetFatalErrorCallBack { internal static nint Value; }
     public static int DVDSetFatalErrorCallBack(void* arg_inCallBackProc, void* arg_inRefCon) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_DVDSetFatalErrorCallBack.Value, Native.Library, "DVDSetFatalErrorCallBack"))(arg_inCallBackProc, arg_inRefCon);
+        PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDSetFatalErrorCallBack.Value, Native.Library, "DVDSetFatalErrorCallBack"), arg_inCallBackProc, arg_inRefCon, "DVDSetFatalErrorCallBack");
     private static class Cache_DVDRegisterEventCallBack { internal static nint Value; }
     public static int DVDRegisterEventCallBack(void* arg_inCallBackProc, DVDPlayback.DVDEventCode* arg_inCode, uint arg_inCodeCount, void* arg_inRefCon, void** arg_outCallBackID) =>
-        ((delegate* unmanaged<void*, DVDPlayback.DVDEventCode*, uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_DVDRegisterEventCallBack.Value, Native.Library, "DVDRegisterEventCallBack"))(arg_inCallBackProc, arg_inCode, arg_inCodeCount, arg_inRefCon, arg_outCallBackID);
+        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDRegisterEventCallBack.Value, Native.Library, "DVDRegisterEventCallBack"), arg_inCallBackProc, arg_inCode, arg_inCodeCount, arg_inRefCon, arg_outCallBackID, "DVDRegisterEventCallBack");
     private static class Cache_DVDUnregisterEventCallBack { internal static nint Value; }
     public static int DVDUnregisterEventCallBack(void* arg_inCallBackID) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_DVDUnregisterEventCallBack.Value, Native.Library, "DVDUnregisterEventCallBack"))(arg_inCallBackID);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDUnregisterEventCallBack.Value, Native.Library, "DVDUnregisterEventCallBack"), arg_inCallBackID, "DVDUnregisterEventCallBack");
     private static class Cache_DVDIsRegisteredEventCallBack { internal static nint Value; }
     public static byte DVDIsRegisteredEventCallBack(void* arg_inCallBackID) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_DVDIsRegisteredEventCallBack.Value, Native.Library, "DVDIsRegisteredEventCallBack"))(arg_inCallBackID);
+        PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_DVDIsRegisteredEventCallBack.Value, Native.Library, "DVDIsRegisteredEventCallBack"), arg_inCallBackID, "DVDIsRegisteredEventCallBack");
     private static class Cache_DVDSetTimeEventRate { internal static nint Value; }
     public static int DVDSetTimeEventRate(uint arg_inMilliseconds) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_DVDSetTimeEventRate.Value, Native.Library, "DVDSetTimeEventRate"))(arg_inMilliseconds);
+        PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DVDSetTimeEventRate.Value, Native.Library, "DVDSetTimeEventRate"), arg_inMilliseconds, "DVDSetTimeEventRate");
     private static class Cache_DVDGetTimeEventRate { internal static nint Value; }
     public static int DVDGetTimeEventRate(uint* arg_outMilliseconds) =>
-        ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_DVDGetTimeEventRate.Value, Native.Library, "DVDGetTimeEventRate"))(arg_outMilliseconds);
+        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetTimeEventRate.Value, Native.Library, "DVDGetTimeEventRate"), arg_outMilliseconds, "DVDGetTimeEventRate");
     private static class Cache_DVDSleep { internal static nint Value; }
     public static int DVDSleep() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDSleep.Value, Native.Library, "DVDSleep"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDSleep.Value, Native.Library, "DVDSleep"), "DVDSleep");
     private static class Cache_DVDWakeUp { internal static nint Value; }
     public static int DVDWakeUp() =>
-        ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_DVDWakeUp.Value, Native.Library, "DVDWakeUp"))();
+        PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_DVDWakeUp.Value, Native.Library, "DVDWakeUp"), "DVDWakeUp");
 }

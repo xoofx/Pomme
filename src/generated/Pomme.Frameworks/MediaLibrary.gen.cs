@@ -15,10 +15,10 @@ public static unsafe partial class MediaLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithOptions { internal static nint Value; }
         public MLMediaLibrary InitWithOptions(Foundation.NSDictionary arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, MLMediaLibrary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOptions.Value, Native.Library, "initWithOptions:"u8), arg_options);
+            new MLMediaLibrary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOptions.Value, Native.Library, "initWithOptions:"u8), arg_options.Handle));
         private static class Cache_MediaSources { internal static nint Value; }
         public Foundation.NSDictionary MediaSources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaSources.Value, Native.Library, "mediaSources"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaSources.Value, Native.Library, "mediaSources"u8)));
     }
     public readonly partial struct MLMediaSource(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -29,28 +29,28 @@ public static unsafe partial class MediaLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MediaGroupForIdentifier { internal static nint Value; }
         public MediaLibrary.MLMediaGroup MediaGroupForIdentifier(Foundation.NSString arg_mediaGroupIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, MediaLibrary.MLMediaGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaGroupForIdentifier.Value, Native.Library, "mediaGroupForIdentifier:"u8), arg_mediaGroupIdentifier);
+            new MediaLibrary.MLMediaGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaGroupForIdentifier.Value, Native.Library, "mediaGroupForIdentifier:"u8), arg_mediaGroupIdentifier.Handle));
         private static class Cache_MediaGroupsForIdentifiers { internal static nint Value; }
         public Foundation.NSDictionary MediaGroupsForIdentifiers(Foundation.NSArray arg_mediaGroupIdentifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaGroupsForIdentifiers.Value, Native.Library, "mediaGroupsForIdentifiers:"u8), arg_mediaGroupIdentifiers);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaGroupsForIdentifiers.Value, Native.Library, "mediaGroupsForIdentifiers:"u8), arg_mediaGroupIdentifiers.Handle));
         private static class Cache_MediaObjectForIdentifier { internal static nint Value; }
         public MediaLibrary.MLMediaObject MediaObjectForIdentifier(Foundation.NSString arg_mediaObjectIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, MediaLibrary.MLMediaObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaObjectForIdentifier.Value, Native.Library, "mediaObjectForIdentifier:"u8), arg_mediaObjectIdentifier);
+            new MediaLibrary.MLMediaObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaObjectForIdentifier.Value, Native.Library, "mediaObjectForIdentifier:"u8), arg_mediaObjectIdentifier.Handle));
         private static class Cache_MediaObjectsForIdentifiers { internal static nint Value; }
         public Foundation.NSDictionary MediaObjectsForIdentifiers(Foundation.NSArray arg_mediaObjectIdentifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaObjectsForIdentifiers.Value, Native.Library, "mediaObjectsForIdentifiers:"u8), arg_mediaObjectIdentifiers);
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaObjectsForIdentifiers.Value, Native.Library, "mediaObjectsForIdentifiers:"u8), arg_mediaObjectIdentifiers.Handle));
         private static class Cache_MediaLibrary { internal static nint Value; }
         public MediaLibrary.MLMediaLibrary MediaLibrary() =>
-            ((delegate* unmanaged<nint, nint, MediaLibrary.MLMediaLibrary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaLibrary.Value, Native.Library, "mediaLibrary"u8));
+            new MediaLibrary.MLMediaLibrary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaLibrary.Value, Native.Library, "mediaLibrary"u8)));
         private static class Cache_MediaSourceIdentifier { internal static nint Value; }
         public Foundation.NSString MediaSourceIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaSourceIdentifier.Value, Native.Library, "mediaSourceIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaSourceIdentifier.Value, Native.Library, "mediaSourceIdentifier"u8)));
         private static class Cache_Attributes { internal static nint Value; }
         public Foundation.NSDictionary Attributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8)));
         private static class Cache_RootMediaGroup { internal static nint Value; }
         public MediaLibrary.MLMediaGroup RootMediaGroup() =>
-            ((delegate* unmanaged<nint, nint, MediaLibrary.MLMediaGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RootMediaGroup.Value, Native.Library, "rootMediaGroup"u8));
+            new MediaLibrary.MLMediaGroup(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RootMediaGroup.Value, Native.Library, "rootMediaGroup"u8)));
     }
     public readonly partial struct MLMediaGroup(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -61,40 +61,40 @@ public static unsafe partial class MediaLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MediaLibrary { internal static nint Value; }
         public MediaLibrary.MLMediaLibrary MediaLibrary() =>
-            ((delegate* unmanaged<nint, nint, MediaLibrary.MLMediaLibrary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaLibrary.Value, Native.Library, "mediaLibrary"u8));
+            new MediaLibrary.MLMediaLibrary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaLibrary.Value, Native.Library, "mediaLibrary"u8)));
         private static class Cache_Parent { internal static nint Value; }
         public MediaLibrary.MLMediaGroup Parent() =>
-            ((delegate* unmanaged<nint, nint, MediaLibrary.MLMediaGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8));
+            new MediaLibrary.MLMediaGroup(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8)));
         private static class Cache_MediaSourceIdentifier { internal static nint Value; }
         public Foundation.NSString MediaSourceIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaSourceIdentifier.Value, Native.Library, "mediaSourceIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaSourceIdentifier.Value, Native.Library, "mediaSourceIdentifier"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_TypeIdentifier { internal static nint Value; }
         public Foundation.NSString TypeIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TypeIdentifier.Value, Native.Library, "typeIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TypeIdentifier.Value, Native.Library, "typeIdentifier"u8)));
         private static class Cache_Attributes { internal static nint Value; }
         public Foundation.NSDictionary Attributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8)));
         private static class Cache_ChildGroups { internal static nint Value; }
         public Foundation.NSArray ChildGroups() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChildGroups.Value, Native.Library, "childGroups"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChildGroups.Value, Native.Library, "childGroups"u8)));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_ModificationDate { internal static nint Value; }
         public Foundation.NSDate ModificationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModificationDate.Value, Native.Library, "modificationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModificationDate.Value, Native.Library, "modificationDate"u8)));
         private static class Cache_IconImage { internal static nint Value; }
         public AppKit.NSImage IconImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IconImage.Value, Native.Library, "iconImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IconImage.Value, Native.Library, "iconImage"u8)));
         private static class Cache_MediaObjects { internal static nint Value; }
         public Foundation.NSArray MediaObjects() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaObjects.Value, Native.Library, "mediaObjects"u8));
+            new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaObjects.Value, Native.Library, "mediaObjects"u8)));
     }
     public readonly partial struct MLMediaObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -105,43 +105,43 @@ public static unsafe partial class MediaLibrary
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MediaLibrary { internal static nint Value; }
         public MediaLibrary.MLMediaLibrary MediaLibrary() =>
-            ((delegate* unmanaged<nint, nint, MediaLibrary.MLMediaLibrary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaLibrary.Value, Native.Library, "mediaLibrary"u8));
+            new MediaLibrary.MLMediaLibrary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaLibrary.Value, Native.Library, "mediaLibrary"u8)));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         private static class Cache_MediaSourceIdentifier { internal static nint Value; }
         public Foundation.NSString MediaSourceIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaSourceIdentifier.Value, Native.Library, "mediaSourceIdentifier"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaSourceIdentifier.Value, Native.Library, "mediaSourceIdentifier"u8)));
         private static class Cache_Attributes { internal static nint Value; }
         public Foundation.NSDictionary Attributes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8));
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8)));
         private static class Cache_MediaType { internal static nint Value; }
         public MediaLibrary.MLMediaType MediaType() =>
-            ((delegate* unmanaged<nint, nint, MediaLibrary.MLMediaType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaType.Value, Native.Library, "mediaType"u8));
+            (MediaLibrary.MLMediaType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MediaType.Value, Native.Library, "mediaType"u8));
         private static class Cache_ContentType { internal static nint Value; }
         public Foundation.NSString ContentType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8)));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
+            new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
         private static class Cache_OriginalURL { internal static nint Value; }
         public Foundation.NSURL OriginalURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginalURL.Value, Native.Library, "originalURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OriginalURL.Value, Native.Library, "originalURL"u8)));
         private static class Cache_FileSize { internal static nint Value; }
         public nuint FileSize() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileSize.Value, Native.Library, "fileSize"u8));
+            PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_FileSize.Value, Native.Library, "fileSize"u8));
         private static class Cache_ModificationDate { internal static nint Value; }
         public Foundation.NSDate ModificationDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModificationDate.Value, Native.Library, "modificationDate"u8));
+            new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModificationDate.Value, Native.Library, "modificationDate"u8)));
         private static class Cache_ThumbnailURL { internal static nint Value; }
         public Foundation.NSURL ThumbnailURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailURL.Value, Native.Library, "thumbnailURL"u8));
+            new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailURL.Value, Native.Library, "thumbnailURL"u8)));
         private static class Cache_ArtworkImage { internal static nint Value; }
         public AppKit.NSImage ArtworkImage() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ArtworkImage.Value, Native.Library, "artworkImage"u8));
+            new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ArtworkImage.Value, Native.Library, "artworkImage"u8)));
     }
     public enum MLMediaSourceType : ulong
     {
