@@ -1545,8 +1545,6 @@ public static unsafe partial class OpenDirectory
     public static Foundation.NSString kODAuthenticationTypeChangePasswd => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODAuthenticationTypeChangePasswd.Value, Native.Library, "kODAuthenticationTypeChangePasswd");
     private static class Cache_kODAuthenticationTypeClearText { internal static nint Value; }
     public static Foundation.NSString kODAuthenticationTypeClearText => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODAuthenticationTypeClearText.Value, Native.Library, "kODAuthenticationTypeClearText");
-    private static class Cache_kODAuthenticationTypeClearTextReadOnly { internal static nint Value; }
-    public static Foundation.NSString kODAuthenticationTypeClearTextReadOnly => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODAuthenticationTypeClearTextReadOnly.Value, Native.Library, "kODAuthenticationTypeClearTextReadOnly");
     private static class Cache_kODAuthenticationTypeCrypt { internal static nint Value; }
     public static Foundation.NSString kODAuthenticationTypeCrypt => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODAuthenticationTypeCrypt.Value, Native.Library, "kODAuthenticationTypeCrypt");
     private static class Cache_kODAuthenticationTypeDIGEST_MD5 { internal static nint Value; }
@@ -1601,8 +1599,6 @@ public static unsafe partial class OpenDirectory
     public static Foundation.NSString kODAuthenticationTypeSMB_NT_WithUserSessionKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODAuthenticationTypeSMB_NT_WithUserSessionKey.Value, Native.Library, "kODAuthenticationTypeSMB_NT_WithUserSessionKey");
     private static class Cache_kODAuthenticationTypeSecureHash { internal static nint Value; }
     public static Foundation.NSString kODAuthenticationTypeSecureHash => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODAuthenticationTypeSecureHash.Value, Native.Library, "kODAuthenticationTypeSecureHash");
-    private static class Cache_kODAuthenticationTypeSetCertificateHashAsCurrent { internal static nint Value; }
-    public static Foundation.NSString kODAuthenticationTypeSetCertificateHashAsCurrent => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODAuthenticationTypeSetCertificateHashAsCurrent.Value, Native.Library, "kODAuthenticationTypeSetCertificateHashAsCurrent");
     private static class Cache_kODAuthenticationTypeSetGlobalPolicy { internal static nint Value; }
     public static Foundation.NSString kODAuthenticationTypeSetGlobalPolicy => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODAuthenticationTypeSetGlobalPolicy.Value, Native.Library, "kODAuthenticationTypeSetGlobalPolicy");
     private static class Cache_kODAuthenticationTypeSetLMHash { internal static nint Value; }

@@ -1960,10 +1960,6 @@ public static unsafe partial class Quartz
     public static Foundation.NSString QCCompositionInputSourceImageKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionInputSourceImageKey.Value, Native.Library, "QCCompositionInputSourceImageKey");
     private static class Cache_QCCompositionInputDestinationImageKey { internal static nint Value; }
     public static Foundation.NSString QCCompositionInputDestinationImageKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionInputDestinationImageKey.Value, Native.Library, "QCCompositionInputDestinationImageKey");
-    private static class Cache_QCCompositionInputRSSFeedURLKey { internal static nint Value; }
-    public static Foundation.NSString QCCompositionInputRSSFeedURLKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionInputRSSFeedURLKey.Value, Native.Library, "QCCompositionInputRSSFeedURLKey");
-    private static class Cache_QCCompositionInputRSSArticleDurationKey { internal static nint Value; }
-    public static Foundation.NSString QCCompositionInputRSSArticleDurationKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionInputRSSArticleDurationKey.Value, Native.Library, "QCCompositionInputRSSArticleDurationKey");
     private static class Cache_QCCompositionInputPreviewModeKey { internal static nint Value; }
     public static Foundation.NSString QCCompositionInputPreviewModeKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionInputPreviewModeKey.Value, Native.Library, "QCCompositionInputPreviewModeKey");
     private static class Cache_QCCompositionInputXKey { internal static nint Value; }
@@ -2000,8 +1996,6 @@ public static unsafe partial class Quartz
     public static Foundation.NSString QCCompositionProtocolImageFilter => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionProtocolImageFilter.Value, Native.Library, "QCCompositionProtocolImageFilter");
     private static class Cache_QCCompositionProtocolScreenSaver { internal static nint Value; }
     public static Foundation.NSString QCCompositionProtocolScreenSaver => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionProtocolScreenSaver.Value, Native.Library, "QCCompositionProtocolScreenSaver");
-    private static class Cache_QCCompositionProtocolRSSVisualizer { internal static nint Value; }
-    public static Foundation.NSString QCCompositionProtocolRSSVisualizer => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionProtocolRSSVisualizer.Value, Native.Library, "QCCompositionProtocolRSSVisualizer");
     private static class Cache_QCCompositionProtocolMusicVisualizer { internal static nint Value; }
     public static Foundation.NSString QCCompositionProtocolMusicVisualizer => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCCompositionProtocolMusicVisualizer.Value, Native.Library, "QCCompositionProtocolMusicVisualizer");
     private static class Cache_QCCompositionRepositoryDidUpdateNotification { internal static nint Value; }

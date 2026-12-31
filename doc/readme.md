@@ -108,7 +108,7 @@ The ABI file is a compile-only reference, not a runtime dependency. [Exception p
 
 ## Generation and coverage
 
-The checked-in output uses local changes in the sibling repositories `../CppAst.NET` and `../CppAst.CodeGen` (ClangSharp 23.1.5, .NET 10). The solution builds from an ordinary checkout using published generator dependencies. Until those dependencies ship declaration metadata, the NuGet-only generator is preview-only: it cannot reproduce availability filtering or export symbol identities. **Regenerate in a clean temporary directory** and compare before replacing files.
+The checked-in output uses local changes in the sibling repositories `../CppAst.NET` and `../CppAst.CodeGen` (ClangSharp 23.1.5, .NET 10). The solution builds from an ordinary checkout using published generator dependencies. Until those dependencies ship declaration metadata and linker names, the NuGet-only build cannot regenerate bindings. Regeneration uses Ruby's standard YAML library to read the SDK's text stubs. Neither CppAst nor Ruby is a runtime dependency. **Regenerate in a clean temporary directory** and compare before replacing files.
 
 ```sh
 export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk

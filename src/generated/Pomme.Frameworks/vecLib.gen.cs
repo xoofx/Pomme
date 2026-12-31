@@ -8843,7 +8843,7 @@ public static unsafe partial class vecLib
         PommeFrameworksDispatch.call_vecLib_bnns_graph_compile_options_t_int(ObjCRuntime.Export(ref Cache_BNNSGraphCompileOptionsGetOutputFD.Value, Native.Library, "BNNSGraphCompileOptionsGetOutputFD"), arg_options, "BNNSGraphCompileOptionsGetOutputFD");
     private static class Cache_BNNSGraphCompileFromFile { internal static nint Value; }
     public static vecLib.bnns_graph_t BNNSGraphCompileFromFile(sbyte* arg_filename, sbyte* arg_function, vecLib.bnns_graph_compile_options_t arg_options) =>
-        PommeFrameworksDispatch.call_ptr_ptr_vecLib_bnns_graph_compile_options_t_vecLib_bnns_graph_t(ObjCRuntime.Export(ref Cache_BNNSGraphCompileFromFile.Value, Native.Library, "BNNSGraphCompileFromFile"), arg_filename, arg_function, arg_options, "BNNSGraphCompileFromFile");
+        PommeFrameworksDispatch.call_ptr_ptr_vecLib_bnns_graph_compile_options_t_vecLib_bnns_graph_t(ObjCRuntime.Export(ref Cache_BNNSGraphCompileFromFile.Value, Native.Library, "BNNSGraphCompileFromFile_v2"), arg_filename, arg_function, arg_options, "BNNSGraphCompileFromFile");
     private static class Cache_BNNSGraphGetInputCount { internal static nint Value; }
     public static nuint BNNSGraphGetInputCount(vecLib.bnns_graph_t arg_graph, sbyte* arg_function) =>
         PommeFrameworksDispatch.call_vecLib_bnns_graph_t_ptr_nuint(ObjCRuntime.Export(ref Cache_BNNSGraphGetInputCount.Value, Native.Library, "BNNSGraphGetInputCount"), arg_graph, arg_function, "BNNSGraphGetInputCount");
@@ -8858,10 +8858,10 @@ public static unsafe partial class vecLib
         PommeFrameworksDispatch.call_vecLib_bnns_graph_t_nuint(ObjCRuntime.Export(ref Cache_BNNSGraphGetFunctionCount.Value, Native.Library, "BNNSGraphGetFunctionCount"), arg_graph, "BNNSGraphGetFunctionCount");
     private static class Cache_BNNSGraphGetInputNames { internal static nint Value; }
     public static int BNNSGraphGetInputNames(vecLib.bnns_graph_t arg_graph, sbyte* arg_function, nuint arg_input_names_count, sbyte** arg_input_names) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_t_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphGetInputNames.Value, Native.Library, "BNNSGraphGetInputNames"), arg_graph, arg_function, arg_input_names_count, arg_input_names, "BNNSGraphGetInputNames");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_t_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphGetInputNames.Value, Native.Library, "BNNSGraphGetInputNames_v2"), arg_graph, arg_function, arg_input_names_count, arg_input_names, "BNNSGraphGetInputNames");
     private static class Cache_BNNSGraphGetOutputNames { internal static nint Value; }
     public static int BNNSGraphGetOutputNames(vecLib.bnns_graph_t arg_graph, sbyte* arg_function, nuint arg_output_names_count, sbyte** arg_output_names) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_t_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphGetOutputNames.Value, Native.Library, "BNNSGraphGetOutputNames"), arg_graph, arg_function, arg_output_names_count, arg_output_names, "BNNSGraphGetOutputNames");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_t_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphGetOutputNames.Value, Native.Library, "BNNSGraphGetOutputNames_v2"), arg_graph, arg_function, arg_output_names_count, arg_output_names, "BNNSGraphGetOutputNames");
     private static class Cache_BNNSGraphGetArgumentNames { internal static nint Value; }
     public static int BNNSGraphGetArgumentNames(vecLib.bnns_graph_t arg_graph, sbyte* arg_function, nuint arg_argument_names_count, sbyte** arg_argument_names) =>
         PommeFrameworksDispatch.call_vecLib_bnns_graph_t_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphGetArgumentNames.Value, Native.Library, "BNNSGraphGetArgumentNames"), arg_graph, arg_function, arg_argument_names_count, arg_argument_names, "BNNSGraphGetArgumentNames");
@@ -8885,13 +8885,13 @@ public static unsafe partial class vecLib
         PommeFrameworksDispatch.call_vecLib_bnns_graph_t_ptr_nuint_ptr_vecLib_bnns_graph_context_t(ObjCRuntime.Export(ref Cache_BNNSGraphContextMakeStreaming.Value, Native.Library, "BNNSGraphContextMakeStreaming"), arg_graph, arg_function, arg_initial_states_count, arg_initial_states, "BNNSGraphContextMakeStreaming");
     private static class Cache_BNNSGraphContextDestroy { internal static nint Value; }
     public static void BNNSGraphContextDestroy(vecLib.bnns_graph_context_t arg_context) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_void(ObjCRuntime.Export(ref Cache_BNNSGraphContextDestroy.Value, Native.Library, "BNNSGraphContextDestroy"), arg_context, "BNNSGraphContextDestroy");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_void(ObjCRuntime.Export(ref Cache_BNNSGraphContextDestroy.Value, Native.Library, "BNNSGraphContextDestroy_v2"), arg_context, "BNNSGraphContextDestroy");
     private static class Cache_BNNSGraphContextSetDynamicShapes { internal static nint Value; }
     public static int BNNSGraphContextSetDynamicShapes(vecLib.bnns_graph_context_t arg_context, sbyte* arg_function, nuint arg_shapes_count, vecLib.bnns_graph_shape_t* arg_shapes) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetDynamicShapes.Value, Native.Library, "BNNSGraphContextSetDynamicShapes"), arg_context, arg_function, arg_shapes_count, arg_shapes, "BNNSGraphContextSetDynamicShapes");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetDynamicShapes.Value, Native.Library, "BNNSGraphContextSetDynamicShapes_v2"), arg_context, arg_function, arg_shapes_count, arg_shapes, "BNNSGraphContextSetDynamicShapes");
     private static class Cache_BNNSGraphContextSetBatchSize { internal static nint Value; }
     public static int BNNSGraphContextSetBatchSize(vecLib.bnns_graph_context_t arg_context, sbyte* arg_function, ulong arg_batch_size) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_ulong_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetBatchSize.Value, Native.Library, "BNNSGraphContextSetBatchSize"), arg_context, arg_function, arg_batch_size, "BNNSGraphContextSetBatchSize");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_ulong_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetBatchSize.Value, Native.Library, "BNNSGraphContextSetBatchSize_v2"), arg_context, arg_function, arg_batch_size, "BNNSGraphContextSetBatchSize");
     private static class Cache_BNNSGraphContextSetArgumentType { internal static nint Value; }
     public static int BNNSGraphContextSetArgumentType(vecLib.bnns_graph_context_t arg_context, vecLib.BNNSGraphArgumentType arg_argument_type) =>
         PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_uint_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetArgumentType.Value, Native.Library, "BNNSGraphContextSetArgumentType"), arg_context, (uint)arg_argument_type, "BNNSGraphContextSetArgumentType");
@@ -8903,10 +8903,10 @@ public static unsafe partial class vecLib
         PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_nuint_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetStreamingAdvanceCount.Value, Native.Library, "BNNSGraphContextSetStreamingAdvanceCount"), arg_context, arg_advance_count, "BNNSGraphContextSetStreamingAdvanceCount");
     private static class Cache_BNNSGraphContextExecute { internal static nint Value; }
     public static int BNNSGraphContextExecute(vecLib.bnns_graph_context_t arg_context, sbyte* arg_function, nuint arg_argument_count, void* arg_arguments, nuint arg_workspace_size, sbyte* arg_workspace) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_nuint_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextExecute.Value, Native.Library, "BNNSGraphContextExecute"), arg_context, arg_function, arg_argument_count, arg_arguments, arg_workspace_size, arg_workspace, "BNNSGraphContextExecute");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_nuint_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextExecute.Value, Native.Library, "BNNSGraphContextExecute_v2"), arg_context, arg_function, arg_argument_count, arg_arguments, arg_workspace_size, arg_workspace, "BNNSGraphContextExecute");
     private static class Cache_BNNSGraphContextGetWorkspaceSize { internal static nint Value; }
     public static nuint BNNSGraphContextGetWorkspaceSize(vecLib.bnns_graph_context_t arg_context, sbyte* arg_function) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_nuint(ObjCRuntime.Export(ref Cache_BNNSGraphContextGetWorkspaceSize.Value, Native.Library, "BNNSGraphContextGetWorkspaceSize"), arg_context, arg_function, "BNNSGraphContextGetWorkspaceSize");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_nuint(ObjCRuntime.Export(ref Cache_BNNSGraphContextGetWorkspaceSize.Value, Native.Library, "BNNSGraphContextGetWorkspaceSize_v2"), arg_context, arg_function, "BNNSGraphContextGetWorkspaceSize");
     private static class Cache_BNNSGraphContextGetTensor { internal static nint Value; }
     public static int BNNSGraphContextGetTensor(vecLib.bnns_graph_context_t arg_context, sbyte* arg_function, sbyte* arg_argument, bool arg_fill_known_dynamic_shapes, vecLib.BNNSTensor* arg_tensor) =>
         PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_ptr_bool_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextGetTensor.Value, Native.Library, "BNNSGraphContextGetTensor"), arg_context, arg_function, arg_argument, arg_fill_known_dynamic_shapes, arg_tensor, "BNNSGraphContextGetTensor");
@@ -8915,10 +8915,10 @@ public static unsafe partial class vecLib
         PommeFrameworksDispatch.call_vecLib_bnns_graph_t_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphTensorFillStrides.Value, Native.Library, "BNNSGraphTensorFillStrides"), arg_graph, arg_function, arg_argument, arg_tensor, "BNNSGraphTensorFillStrides");
     private static class Cache_BNNSGraphContextSetWorkspaceAllocationCallback { internal static nint Value; }
     public static int BNNSGraphContextSetWorkspaceAllocationCallback(vecLib.bnns_graph_context_t arg_context, void* arg_realloc, void* arg_free, nuint arg_user_memory_context_size, void* arg_user_memory_context) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetWorkspaceAllocationCallback.Value, Native.Library, "BNNSGraphContextSetWorkspaceAllocationCallback"), arg_context, arg_realloc, arg_free, arg_user_memory_context_size, arg_user_memory_context, "BNNSGraphContextSetWorkspaceAllocationCallback");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetWorkspaceAllocationCallback.Value, Native.Library, "BNNSGraphContextSetWorkspaceAllocationCallback_v2"), arg_context, arg_realloc, arg_free, arg_user_memory_context_size, arg_user_memory_context, "BNNSGraphContextSetWorkspaceAllocationCallback");
     private static class Cache_BNNSGraphContextSetOutputAllocationCallback { internal static nint Value; }
     public static int BNNSGraphContextSetOutputAllocationCallback(vecLib.bnns_graph_context_t arg_context, void* arg_realloc, void* arg_free, nuint arg_user_memory_context_size, void* arg_user_memory_context) =>
-        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetOutputAllocationCallback.Value, Native.Library, "BNNSGraphContextSetOutputAllocationCallback"), arg_context, arg_realloc, arg_free, arg_user_memory_context_size, arg_user_memory_context, "BNNSGraphContextSetOutputAllocationCallback");
+        PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetOutputAllocationCallback.Value, Native.Library, "BNNSGraphContextSetOutputAllocationCallback_v2"), arg_context, arg_realloc, arg_free, arg_user_memory_context_size, arg_user_memory_context, "BNNSGraphContextSetOutputAllocationCallback");
     private static class Cache_BNNSGraphContextSetMessageLogCallback { internal static nint Value; }
     public static int BNNSGraphContextSetMessageLogCallback(vecLib.bnns_graph_context_t arg_context, void* arg_log_callback_fn, vecLib.bnns_user_message_data_t* arg_additional_logging_arguments) =>
         PommeFrameworksDispatch.call_vecLib_bnns_graph_context_t_ptr_ptr_int(ObjCRuntime.Export(ref Cache_BNNSGraphContextSetMessageLogCallback.Value, Native.Library, "BNNSGraphContextSetMessageLogCallback"), arg_context, arg_log_callback_fn, arg_additional_logging_arguments, "BNNSGraphContextSetMessageLogCallback");

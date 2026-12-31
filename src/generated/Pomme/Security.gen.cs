@@ -4572,7 +4572,7 @@ public static unsafe partial class Security
         PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopyKey.Value, Native.Library, "SecCertificateCopyKey"), arg_certificate, "SecCertificateCopyKey");
     private static class Cache_SecCertificateCopyPublicKey { internal static nint Value; }
     public static int SecCertificateCopyPublicKey(void* arg_certificate, void** arg_key) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateCopyPublicKey.Value, Native.Library, "SecCertificateCopyPublicKey"), arg_certificate, arg_key, "SecCertificateCopyPublicKey");
+        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateCopyPublicKey.Value, Native.Library, "SecCertificateCopyPublicKey$LEGACYMAC"), arg_certificate, arg_key, "SecCertificateCopyPublicKey");
     private static class Cache_SecCertificateCopySerialNumberData { internal static nint Value; }
     public static void* SecCertificateCopySerialNumberData(void* arg_certificate, void** arg_error) =>
         PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopySerialNumberData.Value, Native.Library, "SecCertificateCopySerialNumberData"), arg_certificate, arg_error, "SecCertificateCopySerialNumberData");
@@ -4584,7 +4584,7 @@ public static unsafe partial class Security
         PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopyNotValidAfterDate.Value, Native.Library, "SecCertificateCopyNotValidAfterDate"), arg_certificate, "SecCertificateCopyNotValidAfterDate");
     private static class Cache_SecCertificateCopySerialNumber { internal static nint Value; }
     public static void* SecCertificateCopySerialNumber(void* arg_certificate, void** arg_error) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopySerialNumber.Value, Native.Library, "SecCertificateCopySerialNumber"), arg_certificate, arg_error, "SecCertificateCopySerialNumber");
+        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopySerialNumber.Value, Native.Library, "SecCertificateCopySerialNumber$LEGACYMAC"), arg_certificate, arg_error, "SecCertificateCopySerialNumber");
     private static class Cache_SecCertificateCreateFromData { internal static nint Value; }
     public static int SecCertificateCreateFromData(Security.cssm_data* arg_data, uint arg_type, uint arg_encoding, void** arg_certificate) =>
         PommeDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateCreateFromData.Value, Native.Library, "SecCertificateCreateFromData"), arg_data, arg_type, arg_encoding, arg_certificate, "SecCertificateCreateFromData");
@@ -6498,7 +6498,7 @@ public static unsafe partial class Security
         PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SecTranformCustomGetAttribute.Value, Native.Library, "SecTranformCustomGetAttribute"), arg_ref, arg_attribute, (long)arg_type, "SecTranformCustomGetAttribute");
     private static class Cache_SecTransformCustomGetAttribute { internal static nint Value; }
     public static void* SecTransformCustomGetAttribute(void* arg_ref, void* arg_attribute, Security.SecTransformMetaAttributeType arg_type) =>
-        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SecTransformCustomGetAttribute.Value, Native.Library, "SecTransformCustomGetAttribute"), arg_ref, arg_attribute, (long)arg_type, "SecTransformCustomGetAttribute");
+        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SecTransformCustomGetAttribute.Value, Native.Library, "SecTranformCustomGetAttribute"), arg_ref, arg_attribute, (long)arg_type, "SecTransformCustomGetAttribute");
     private static class Cache_SecTransformCustomSetAttribute { internal static nint Value; }
     public static void* SecTransformCustomSetAttribute(void* arg_ref, void* arg_attribute, Security.SecTransformMetaAttributeType arg_type, void* arg_value) =>
         PommeDispatch.call_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_SecTransformCustomSetAttribute.Value, Native.Library, "SecTransformCustomSetAttribute"), arg_ref, arg_attribute, (long)arg_type, arg_value, "SecTransformCustomSetAttribute");
@@ -6547,9 +6547,6 @@ public static unsafe partial class Security
     private static class Cache_SecTransformCreateReadTransformWithReadStream { internal static nint Value; }
     public static void* SecTransformCreateReadTransformWithReadStream(void* arg_inputStream) =>
         PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecTransformCreateReadTransformWithReadStream.Value, Native.Library, "SecTransformCreateReadTransformWithReadStream"), arg_inputStream, "SecTransformCreateReadTransformWithReadStream");
-    private static class Cache_AuthorizationPluginCreate { internal static nint Value; }
-    public static int AuthorizationPluginCreate(Security.AuthorizationCallbacks* arg_callbacks, void** arg_outPlugin, Security.AuthorizationPluginInterface** arg_outPluginInterface) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AuthorizationPluginCreate.Value, Native.Library, "AuthorizationPluginCreate"), arg_callbacks, arg_outPlugin, arg_outPluginInterface, "AuthorizationPluginCreate");
     private static class Cache_kSecPropertyKeyType { internal static nint Value; }
     public static void* kSecPropertyKeyType => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyKeyType.Value, Native.Library, "kSecPropertyKeyType");
     private static class Cache_kSecPropertyKeyLabel { internal static nint Value; }

@@ -883,15 +883,6 @@ public static unsafe partial class Tcl
         TCL_PATH_RELATIVE = unchecked((uint)1),
         TCL_PATH_VOLUME_RELATIVE = unchecked((uint)2),
     }
-    private static class Cache_Tcl_IncrRefCount { internal static nint Value; }
-    public static void Tcl_IncrRefCount(void* arg_objPtr) =>
-        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_IncrRefCount.Value, Native.Library, "Tcl_IncrRefCount"), arg_objPtr, "Tcl_IncrRefCount");
-    private static class Cache_Tcl_DecrRefCount { internal static nint Value; }
-    public static void Tcl_DecrRefCount(void* arg_objPtr) =>
-        PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Tcl_DecrRefCount.Value, Native.Library, "Tcl_DecrRefCount"), arg_objPtr, "Tcl_DecrRefCount");
-    private static class Cache_Tcl_IsShared { internal static nint Value; }
-    public static int Tcl_IsShared(void* arg_objPtr) =>
-        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_IsShared.Value, Native.Library, "Tcl_IsShared"), arg_objPtr, "Tcl_IsShared");
     private static class Cache_Tcl_InitStubs { internal static nint Value; }
     public static sbyte* Tcl_InitStubs(Tcl.Tcl_Interp* arg_interp, sbyte* arg_version, int arg_exact) =>
         (sbyte*)PommeFrameworksDispatch.call_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_Tcl_InitStubs.Value, Native.Library, "Tcl_InitStubs"), arg_interp, arg_version, arg_exact, "Tcl_InitStubs");
@@ -2623,9 +2614,6 @@ public static unsafe partial class Tcl
     private static class Cache_Tcl_MacOSXOpenVersionedBundleResources { internal static nint Value; }
     public static int Tcl_MacOSXOpenVersionedBundleResources(Tcl.Tcl_Interp* arg_interp, sbyte* arg_bundleName, sbyte* arg_bundleVersion, int arg_hasResourceFile, int arg_maxPathLen, sbyte* arg_libraryPath) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int_int_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_MacOSXOpenVersionedBundleResources.Value, Native.Library, "Tcl_MacOSXOpenVersionedBundleResources"), arg_interp, arg_bundleName, arg_bundleVersion, arg_hasResourceFile, arg_maxPathLen, arg_libraryPath, "Tcl_MacOSXOpenVersionedBundleResources");
-    private static class Cache_Tcl_AppInit { internal static nint Value; }
-    public static int Tcl_AppInit(Tcl.Tcl_Interp* arg_interp) =>
-        PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_Tcl_AppInit.Value, Native.Library, "Tcl_AppInit"), arg_interp, "Tcl_AppInit");
     private static class Cache_tclStubsPtr { internal static nint Value; }
     public static Tcl.TclStubs* tclStubsPtr => *(Tcl.TclStubs**)ObjCRuntime.Export(ref Cache_tclStubsPtr.Value, Native.Library, "tclStubsPtr");
     private static class Cache_tclPlatStubsPtr { internal static nint Value; }

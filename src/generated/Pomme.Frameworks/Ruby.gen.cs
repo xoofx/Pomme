@@ -563,9 +563,6 @@ public static unsafe partial class Ruby
     private static class Cache_rb_check_symbol { internal static nint Value; }
     public static ulong rb_check_symbol(ulong* arg_namep) =>
         PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_rb_check_symbol.Value, Native.Library, "rb_check_symbol"), arg_namep, "rb_check_symbol");
-    private static class Cache_rb_varargs_bad_length { internal static nint Value; }
-    public static int rb_varargs_bad_length(int arg0, int arg1) =>
-        PommeFrameworksDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_rb_varargs_bad_length.Value, Native.Library, "rb_varargs_bad_length"), arg0, arg1, "rb_varargs_bad_length");
     private static class Cache_rb_class2name { internal static nint Value; }
     public static sbyte* rb_class2name(ulong arg0) =>
         (sbyte*)PommeFrameworksDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_rb_class2name.Value, Native.Library, "rb_class2name"), arg0, "rb_class2name");
@@ -1748,9 +1745,6 @@ public static unsafe partial class Ruby
     private static class Cache_rb_hash_size { internal static nint Value; }
     public static ulong rb_hash_size(ulong arg0) =>
         PommeFrameworksDispatch.call_ulong_ulong(ObjCRuntime.Export(ref Cache_rb_hash_size.Value, Native.Library, "rb_hash_size"), arg0, "rb_hash_size");
-    private static class Cache_rb_hash_free { internal static nint Value; }
-    public static void rb_hash_free(ulong arg0) =>
-        PommeFrameworksDispatch.call_ulong_void(ObjCRuntime.Export(ref Cache_rb_hash_free.Value, Native.Library, "rb_hash_free"), arg0, "rb_hash_free");
     private static class Cache_rb_io_write { internal static nint Value; }
     public static ulong rb_io_write(ulong arg0, ulong arg1) =>
         PommeFrameworksDispatch.call_ulong_ulong_ulong(ObjCRuntime.Export(ref Cache_rb_io_write.Value, Native.Library, "rb_io_write"), arg0, arg1, "rb_io_write");
@@ -2015,9 +2009,6 @@ public static unsafe partial class Ruby
     private static class Cache_rb_symname_p { internal static nint Value; }
     public static int rb_symname_p(sbyte* arg0) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_rb_symname_p.Value, Native.Library, "rb_symname_p"), arg0, "rb_symname_p");
-    private static class Cache_rb_sym_interned_p { internal static nint Value; }
-    public static int rb_sym_interned_p(ulong arg0) =>
-        PommeFrameworksDispatch.call_ulong_int(ObjCRuntime.Export(ref Cache_rb_sym_interned_p.Value, Native.Library, "rb_sym_interned_p"), arg0, "rb_sym_interned_p");
     private static class Cache_rb_backref_get { internal static nint Value; }
     public static ulong rb_backref_get() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_rb_backref_get.Value, Native.Library, "rb_backref_get"), "rb_backref_get");
@@ -2081,9 +2072,6 @@ public static unsafe partial class Ruby
     private static class Cache_rb_random_bytes { internal static nint Value; }
     public static ulong rb_random_bytes(ulong arg_rnd, long arg_n) =>
         PommeFrameworksDispatch.call_ulong_long_ulong(ObjCRuntime.Export(ref Cache_rb_random_bytes.Value, Native.Library, "rb_random_bytes"), arg_rnd, arg_n, "rb_random_bytes");
-    private static class Cache_rb_random_int { internal static nint Value; }
-    public static ulong rb_random_int(ulong arg_rnd, ulong arg_max) =>
-        PommeFrameworksDispatch.call_ulong_ulong_ulong(ObjCRuntime.Export(ref Cache_rb_random_int.Value, Native.Library, "rb_random_int"), arg_rnd, arg_max, "rb_random_int");
     private static class Cache_rb_random_int32 { internal static nint Value; }
     public static uint rb_random_int32(ulong arg_rnd) =>
         PommeFrameworksDispatch.call_ulong_uint(ObjCRuntime.Export(ref Cache_rb_random_int32.Value, Native.Library, "rb_random_int32"), arg_rnd, "rb_random_int32");
@@ -2162,9 +2150,6 @@ public static unsafe partial class Ruby
     private static class Cache_rb_trap_exit { internal static nint Value; }
     public static void rb_trap_exit() =>
         PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_trap_exit.Value, Native.Library, "rb_trap_exit"), "rb_trap_exit");
-    private static class Cache_rb_trap_exec { internal static nint Value; }
-    public static void rb_trap_exec() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_trap_exec.Value, Native.Library, "rb_trap_exec"), "rb_trap_exec");
     private static class Cache_ruby_signal_name { internal static nint Value; }
     public static sbyte* ruby_signal_name(int arg0) =>
         (sbyte*)PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_ruby_signal_name.Value, Native.Library, "ruby_signal_name"), arg0, "ruby_signal_name");
@@ -2228,9 +2213,6 @@ public static unsafe partial class Ruby
     private static class Cache_rb_str_buf_new_cstr { internal static nint Value; }
     public static ulong rb_str_buf_new_cstr(sbyte* arg0) =>
         PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_rb_str_buf_new_cstr.Value, Native.Library, "rb_str_buf_new_cstr"), arg0, "rb_str_buf_new_cstr");
-    private static class Cache_rb_str_buf_new2 { internal static nint Value; }
-    public static ulong rb_str_buf_new2(sbyte* arg0) =>
-        PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_rb_str_buf_new2.Value, Native.Library, "rb_str_buf_new2"), arg0, "rb_str_buf_new2");
     private static class Cache_rb_str_tmp_new { internal static nint Value; }
     public static ulong rb_str_tmp_new(long arg0) =>
         PommeFrameworksDispatch.call_long_ulong(ObjCRuntime.Export(ref Cache_rb_str_tmp_new.Value, Native.Library, "rb_str_tmp_new"), arg0, "rb_str_tmp_new");
@@ -2351,15 +2333,6 @@ public static unsafe partial class Ruby
     private static class Cache_rb_hash_start { internal static nint Value; }
     public static ulong rb_hash_start(ulong arg0) =>
         PommeFrameworksDispatch.call_ulong_ulong(ObjCRuntime.Export(ref Cache_rb_hash_start.Value, Native.Library, "rb_hash_start"), arg0, "rb_hash_start");
-    private static class Cache_rb_hash_uint32 { internal static nint Value; }
-    public static ulong rb_hash_uint32(ulong arg0, uint arg1) =>
-        PommeFrameworksDispatch.call_ulong_uint_ulong(ObjCRuntime.Export(ref Cache_rb_hash_uint32.Value, Native.Library, "rb_hash_uint32"), arg0, arg1, "rb_hash_uint32");
-    private static class Cache_rb_hash_uint { internal static nint Value; }
-    public static ulong rb_hash_uint(ulong arg0, ulong arg1) =>
-        PommeFrameworksDispatch.call_ulong_ulong_ulong(ObjCRuntime.Export(ref Cache_rb_hash_uint.Value, Native.Library, "rb_hash_uint"), arg0, arg1, "rb_hash_uint");
-    private static class Cache_rb_hash_end { internal static nint Value; }
-    public static ulong rb_hash_end(ulong arg0) =>
-        PommeFrameworksDispatch.call_ulong_ulong(ObjCRuntime.Export(ref Cache_rb_hash_end.Value, Native.Library, "rb_hash_end"), arg0, "rb_hash_end");
     private static class Cache_rb_str_hash { internal static nint Value; }
     public static ulong rb_str_hash(ulong arg0) =>
         PommeFrameworksDispatch.call_ulong_ulong(ObjCRuntime.Export(ref Cache_rb_str_hash.Value, Native.Library, "rb_str_hash"), arg0, "rb_str_hash");
@@ -2702,9 +2675,6 @@ public static unsafe partial class Ruby
     private static class Cache_ruby_stop { internal static nint Value; }
     public static void ruby_stop(int arg0) =>
         PommeFrameworksDispatch.call_int_void(ObjCRuntime.Export(ref Cache_ruby_stop.Value, Native.Library, "ruby_stop"), arg0, "ruby_stop");
-    private static class Cache_ruby_set_stack_size { internal static nint Value; }
-    public static void ruby_set_stack_size(nuint arg0) =>
-        PommeFrameworksDispatch.call_nuint_void(ObjCRuntime.Export(ref Cache_ruby_set_stack_size.Value, Native.Library, "ruby_set_stack_size"), arg0, "ruby_set_stack_size");
     private static class Cache_ruby_stack_check { internal static nint Value; }
     public static int ruby_stack_check() =>
         PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_ruby_stack_check.Value, Native.Library, "ruby_stack_check"), "ruby_stack_check");
@@ -2738,51 +2708,9 @@ public static unsafe partial class Ruby
     private static class Cache_ruby_sig_finalize { internal static nint Value; }
     public static void ruby_sig_finalize() =>
         PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_ruby_sig_finalize.Value, Native.Library, "ruby_sig_finalize"), "ruby_sig_finalize");
-    private static class Cache_rb_disable_super { internal static nint Value; }
-    public static void rb_disable_super() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_disable_super.Value, Native.Library, "rb_disable_super"), "rb_disable_super");
-    private static class Cache_rb_enable_super { internal static nint Value; }
-    public static void rb_enable_super() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_enable_super.Value, Native.Library, "rb_enable_super"), "rb_enable_super");
-    private static class Cache_rb_hash_iter_lev { internal static nint Value; }
-    public static void rb_hash_iter_lev() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_hash_iter_lev.Value, Native.Library, "rb_hash_iter_lev"), "rb_hash_iter_lev");
-    private static class Cache_rb_hash_ifnone { internal static nint Value; }
-    public static void rb_hash_ifnone() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_hash_ifnone.Value, Native.Library, "rb_hash_ifnone"), "rb_hash_ifnone");
-    private static class Cache_rb_str_associate { internal static nint Value; }
-    public static void rb_str_associate() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_str_associate.Value, Native.Library, "rb_str_associate"), "rb_str_associate");
-    private static class Cache_rb_str_associated { internal static nint Value; }
-    public static void rb_str_associated() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_str_associated.Value, Native.Library, "rb_str_associated"), "rb_str_associated");
     private static class Cache_rb_autoload { internal static nint Value; }
     public static void rb_autoload(ulong arg0, ulong arg1, sbyte* arg2) =>
         PommeFrameworksDispatch.call_ulong_ulong_ptr_void(ObjCRuntime.Export(ref Cache_rb_autoload.Value, Native.Library, "rb_autoload"), arg0, arg1, arg2, "rb_autoload");
-    private static class Cache_rb_clear_cache { internal static nint Value; }
-    public static void rb_clear_cache() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_clear_cache.Value, Native.Library, "rb_clear_cache"), "rb_clear_cache");
-    private static class Cache_rb_frame_pop { internal static nint Value; }
-    public static void rb_frame_pop() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_frame_pop.Value, Native.Library, "rb_frame_pop"), "rb_frame_pop");
-    private static class Cache_rb_frozen_class_p { internal static nint Value; }
-    public static void rb_frozen_class_p(ulong arg0) =>
-        PommeFrameworksDispatch.call_ulong_void(ObjCRuntime.Export(ref Cache_rb_frozen_class_p.Value, Native.Library, "rb_frozen_class_p"), arg0, "rb_frozen_class_p");
-    private static class Cache_rb_compile_error { internal static nint Value; }
-    public static void rb_compile_error() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_compile_error.Value, Native.Library, "rb_compile_error"), "rb_compile_error");
-    private static class Cache_rb_compile_error_with_enc { internal static nint Value; }
-    public static void rb_compile_error_with_enc() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_compile_error_with_enc.Value, Native.Library, "rb_compile_error_with_enc"), "rb_compile_error_with_enc");
-    private static class Cache_rb_compile_error_append { internal static nint Value; }
-    public static void rb_compile_error_append() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_compile_error_append.Value, Native.Library, "rb_compile_error_append"), "rb_compile_error_append");
-    private static class Cache_rb_struct_ptr { internal static nint Value; }
-    public static void rb_struct_ptr() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_struct_ptr.Value, Native.Library, "rb_struct_ptr"), "rb_struct_ptr");
-    private static class Cache_rb_generic_ivar_table { internal static nint Value; }
-    public static void rb_generic_ivar_table() =>
-        PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_generic_ivar_table.Value, Native.Library, "rb_generic_ivar_table"), "rb_generic_ivar_table");
     private static class Cache_rb_mod_const_missing { internal static nint Value; }
     public static ulong rb_mod_const_missing(ulong arg0, ulong arg1) =>
         PommeFrameworksDispatch.call_ulong_ulong_ulong(ObjCRuntime.Export(ref Cache_rb_mod_const_missing.Value, Native.Library, "rb_mod_const_missing"), arg0, arg1, "rb_mod_const_missing");
@@ -2816,8 +2744,6 @@ public static unsafe partial class Ruby
     public static ulong rb_cBinding => *(ulong*)ObjCRuntime.Export(ref Cache_rb_cBinding.Value, Native.Library, "rb_cBinding");
     private static class Cache_rb_cClass { internal static nint Value; }
     public static ulong rb_cClass => *(ulong*)ObjCRuntime.Export(ref Cache_rb_cClass.Value, Native.Library, "rb_cClass");
-    private static class Cache_rb_cCont { internal static nint Value; }
-    public static ulong rb_cCont => *(ulong*)ObjCRuntime.Export(ref Cache_rb_cCont.Value, Native.Library, "rb_cCont");
     private static class Cache_rb_cData { internal static nint Value; }
     public static ulong rb_cData => *(ulong*)ObjCRuntime.Export(ref Cache_rb_cData.Value, Native.Library, "rb_cData");
     private static class Cache_rb_cDir { internal static nint Value; }

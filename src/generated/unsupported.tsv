@@ -1749,12 +1749,51 @@ CallKit	CXSetGroupCallAction.h	CXSetGroupCallAction.initWithCallUUID:	unavailabl
 CallKit	CXSetHeldCallAction.h	CXSetHeldCallAction.initWithCallUUID:	unavailable on target
 CallKit	CXSetMutedCallAction.h	CXSetMutedCallAction.initWithCallUUID:	unavailable on target
 CallKit	CXStartCallAction.h	CXStartCallAction.initWithCallUUID:	unavailable on target
+Carbon	AEInteraction.h	DisposeAEFilterUPP	not exported by arm64 macOS SDK stub
+Carbon	AEInteraction.h	DisposeAEIdleUPP	not exported by arm64 macOS SDK stub
+Carbon	AEInteraction.h	InvokeAEFilterUPP	not exported by arm64 macOS SDK stub
+Carbon	AEInteraction.h	InvokeAEIdleUPP	not exported by arm64 macOS SDK stub
+Carbon	AEInteraction.h	NewAEFilterUPP	not exported by arm64 macOS SDK stub
+Carbon	AEInteraction.h	NewAEIdleUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	DisposeMenuItemDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	DisposeMenuTitleDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	DisposeThemeButtonDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	DisposeThemeEraseUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	DisposeThemeIteratorUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	DisposeThemeTabTitleDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	DisposeWindowTitleDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	InvokeMenuItemDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	InvokeMenuTitleDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	InvokeThemeButtonDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	InvokeThemeEraseUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	InvokeThemeIteratorUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	InvokeThemeTabTitleDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	InvokeWindowTitleDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	NewMenuItemDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	NewMenuTitleDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	NewThemeButtonDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	NewThemeEraseUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	NewThemeIteratorUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	NewThemeTabTitleDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	Appearance.h	NewWindowTitleDrawingUPP	not exported by arm64 macOS SDK stub
 Carbon	Appearance.h	OpaqueThemeDrawingState	unsupported record layout
 Carbon	Appearance.h	ThemeTrackDrawInfo	unsupported record layout
 Carbon	CarbonEvents.h	HICommand	unsupported record layout
 Carbon	CarbonEvents.h	HICommandExtended	unsupported record layout
 Carbon	CarbonEvents.h	OpaqueEventHotKeyRef	unsupported record layout
 Carbon	CarbonEvents.h	OpaqueToolboxObjectClassRef	unsupported record layout
+Carbon	CarbonEventsCore.h	DisposeEventComparatorUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	DisposeEventHandlerUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	DisposeEventLoopIdleTimerUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	DisposeEventLoopTimerUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	InvokeEventComparatorUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	InvokeEventHandlerUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	InvokeEventLoopIdleTimerUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	InvokeEventLoopTimerUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	NewEventComparatorUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	NewEventHandlerUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	NewEventLoopIdleTimerUPP	not exported by arm64 macOS SDK stub
+Carbon	CarbonEventsCore.h	NewEventLoopTimerUPP	not exported by arm64 macOS SDK stub
 Carbon	CarbonEventsCore.h	OpaqueEventHandlerCallRef	unsupported record layout
 Carbon	CarbonEventsCore.h	OpaqueEventHandlerRef	unsupported record layout
 Carbon	CarbonEventsCore.h	OpaqueEventLoopRef	unsupported record layout
@@ -1768,58 +1807,303 @@ Carbon	ColorPicker.h	NPMColor	unsupported record layout
 Carbon	ColorPicker.h	OpaquePicker	unsupported record layout
 Carbon	Controls.h	ControlImageContentInfo	unsupported record layout
 Carbon	Controls.h	ControlTemplate	unsupported record layout
+Carbon	Controls.h	DisposeControlActionUPP	not exported by arm64 macOS SDK stub
+Carbon	Controls.h	DisposeControlKeyFilterUPP	not exported by arm64 macOS SDK stub
 Carbon	Controls.h	IndicatorDragConstraint	unsupported record layout
+Carbon	Controls.h	InvokeControlActionUPP	not exported by arm64 macOS SDK stub
+Carbon	Controls.h	InvokeControlKeyFilterUPP	not exported by arm64 macOS SDK stub
+Carbon	Controls.h	NewControlActionUPP	not exported by arm64 macOS SDK stub
+Carbon	Controls.h	NewControlKeyFilterUPP	not exported by arm64 macOS SDK stub
 Carbon	Dialogs.h	AlertTemplate	unsupported record layout
 Carbon	Dialogs.h	DialogTemplate	unsupported record layout
+Carbon	Dialogs.h	DisposeModalFilterUPP	not exported by arm64 macOS SDK stub
+Carbon	Dialogs.h	DisposeModalFilterYDUPP	not exported by arm64 macOS SDK stub
+Carbon	Dialogs.h	DisposeUserItemUPP	not exported by arm64 macOS SDK stub
+Carbon	Dialogs.h	InvokeModalFilterUPP	not exported by arm64 macOS SDK stub
+Carbon	Dialogs.h	InvokeModalFilterYDUPP	not exported by arm64 macOS SDK stub
+Carbon	Dialogs.h	InvokeUserItemUPP	not exported by arm64 macOS SDK stub
+Carbon	Dialogs.h	NewModalFilterUPP	not exported by arm64 macOS SDK stub
+Carbon	Dialogs.h	NewModalFilterYDUPP	not exported by arm64 macOS SDK stub
+Carbon	Dialogs.h	NewUserItemUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	DisposeDragDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	DisposeDragInputUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	DisposeDragReceiveHandlerUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	DisposeDragSendDataUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	DisposeDragTrackingHandlerUPP	not exported by arm64 macOS SDK stub
 Carbon	Drag.h	InvokeDragDrawingUPP	unsupported signature
+Carbon	Drag.h	InvokeDragInputUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	InvokeDragReceiveHandlerUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	InvokeDragSendDataUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	InvokeDragTrackingHandlerUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	NewDragDrawingUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	NewDragInputUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	NewDragReceiveHandlerUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	NewDragSendDataUPP	not exported by arm64 macOS SDK stub
+Carbon	Drag.h	NewDragTrackingHandlerUPP	not exported by arm64 macOS SDK stub
 Carbon	Drag.h	OpaqueDragRef	unsupported record layout
 Carbon	Events.h	EvQEl	unsupported record layout
 Carbon	Events.h	EventRecord	unsupported record layout
 Carbon	FontPanel.h	OpaqueFCFontDescriptorRef	unsupported record layout
 Carbon	HIArchive.h	OpaqueHIArchiveRef	unsupported record layout
+Carbon	HIContainerViews.h	DisposeControlUserPaneActivateUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	DisposeControlUserPaneDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	DisposeControlUserPaneFocusUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	DisposeControlUserPaneHitTestUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	DisposeControlUserPaneIdleUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	DisposeControlUserPaneKeyDownUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	DisposeControlUserPaneTrackingUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	InvokeControlUserPaneActivateUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	InvokeControlUserPaneDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	InvokeControlUserPaneFocusUPP	not exported by arm64 macOS SDK stub
 Carbon	HIContainerViews.h	InvokeControlUserPaneHitTestUPP	unsupported signature
+Carbon	HIContainerViews.h	InvokeControlUserPaneIdleUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	InvokeControlUserPaneKeyDownUPP	not exported by arm64 macOS SDK stub
 Carbon	HIContainerViews.h	InvokeControlUserPaneTrackingUPP	unsupported signature
+Carbon	HIContainerViews.h	NewControlUserPaneActivateUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	NewControlUserPaneDrawUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	NewControlUserPaneFocusUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	NewControlUserPaneHitTestUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	NewControlUserPaneIdleUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	NewControlUserPaneKeyDownUPP	not exported by arm64 macOS SDK stub
+Carbon	HIContainerViews.h	NewControlUserPaneTrackingUPP	not exported by arm64 macOS SDK stub
 Carbon	HIDataBrowser.h	DataBrowserAccessibilityItemInfo	unsupported record layout
 Carbon	HIDataBrowser.h	DataBrowserCallbacks	unsupported record layout
 Carbon	HIDataBrowser.h	DataBrowserCustomCallbacks	unsupported record layout
 Carbon	HIDataBrowser.h	DataBrowserListViewColumnDesc	unsupported record layout
 Carbon	HIDataBrowser.h	DataBrowserListViewHeaderDesc	unsupported record layout
+Carbon	HIDataBrowser.h	DisposeDataBrowserAcceptDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserAddDragItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserDrawItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserEditItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserGetContextualMenuUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserHitTestUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemAcceptDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemCompareUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemDataUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemDragRgnUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemHelpContentUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemNotificationUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemNotificationWithItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemReceiveDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserPostProcessDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserReceiveDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserSelectContextualMenuUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	DisposeDataBrowserTrackingUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserAcceptDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserAddDragItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserDrawItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserEditItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserGetContextualMenuUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserHitTestUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemAcceptDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemCompareUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemDataUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemDragRgnUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemHelpContentUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemNotificationUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemNotificationWithItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemReceiveDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserPostProcessDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserReceiveDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	InvokeDataBrowserSelectContextualMenuUPP	not exported by arm64 macOS SDK stub
 Carbon	HIDataBrowser.h	InvokeDataBrowserTrackingUPP	unsupported signature
+Carbon	HIDataBrowser.h	NewDataBrowserAcceptDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserAddDragItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserDrawItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserEditItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserGetContextualMenuUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserHitTestUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemAcceptDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemCompareUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemDataUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemDragRgnUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemHelpContentUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemNotificationUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemNotificationWithItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemReceiveDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserItemUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserPostProcessDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserReceiveDragUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserSelectContextualMenuUPP	not exported by arm64 macOS SDK stub
+Carbon	HIDataBrowser.h	NewDataBrowserTrackingUPP	not exported by arm64 macOS SDK stub
 Carbon	HIObject.h	OpaqueControlRef	unsupported record layout
 Carbon	HIObject.h	OpaqueHIObjectClassRef	unsupported record layout
 Carbon	HIObject.h	OpaqueHIObjectRef	unsupported record layout
+Carbon	HIObject.h	kHIObjectCustomDataCDEFProcIDKey	not exported by arm64 macOS SDK stub
+Carbon	HITextViews.h	DisposeControlEditTextValidationUPP	not exported by arm64 macOS SDK stub
+Carbon	HITextViews.h	DisposeEditUnicodePostUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	HITextViews.h	InvokeControlEditTextValidationUPP	not exported by arm64 macOS SDK stub
+Carbon	HITextViews.h	InvokeEditUnicodePostUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	HITextViews.h	NewControlEditTextValidationUPP	not exported by arm64 macOS SDK stub
+Carbon	HITextViews.h	NewEditUnicodePostUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	HITextViews.h	kHITextViewClassID	not exported by arm64 macOS SDK stub
 Carbon	HITheme.h	HIThemeButtonDrawInfo	unsupported record layout
 Carbon	HITheme.h	HIThemeTrackDrawInfo	unsupported record layout
 Carbon	HIView.h	HIViewContentInfo	unsupported record layout
 Carbon	HIView.h	OpaqueHIViewTrackingAreaRef	unsupported record layout
+Carbon	HIWindowViews.h	kHIViewWindowCloseBoxID	not exported by arm64 macOS SDK stub
+Carbon	HIWindowViews.h	kHIViewWindowCollapseBoxID	not exported by arm64 macOS SDK stub
+Carbon	HIWindowViews.h	kHIViewWindowTitleID	not exported by arm64 macOS SDK stub
+Carbon	HIWindowViews.h	kHIViewWindowToolbarButtonID	not exported by arm64 macOS SDK stub
+Carbon	HIWindowViews.h	kHIViewWindowToolbarID	not exported by arm64 macOS SDK stub
+Carbon	HIWindowViews.h	kHIViewWindowZoomBoxID	not exported by arm64 macOS SDK stub
 Carbon	IBCarbonRuntime.h	OpaqueIBNibRef	unsupported record layout
 Carbon	Keyboards.h	OpaqueKeyboardLayoutRef	unsupported record layout
+Carbon	Lists.h	DisposeListClickLoopUPP	not exported by arm64 macOS SDK stub
+Carbon	Lists.h	DisposeListDefUPP	not exported by arm64 macOS SDK stub
+Carbon	Lists.h	DisposeListSearchUPP	not exported by arm64 macOS SDK stub
+Carbon	Lists.h	InvokeListClickLoopUPP	not exported by arm64 macOS SDK stub
 Carbon	Lists.h	InvokeListDefUPP	unsupported signature
+Carbon	Lists.h	InvokeListSearchUPP	not exported by arm64 macOS SDK stub
 Carbon	Lists.h	ListDefSpec	unsupported record layout
 Carbon	Lists.h	ListRec	unsupported record layout
+Carbon	Lists.h	NewListClickLoopUPP	not exported by arm64 macOS SDK stub
+Carbon	Lists.h	NewListDefUPP	not exported by arm64 macOS SDK stub
+Carbon	Lists.h	NewListSearchUPP	not exported by arm64 macOS SDK stub
+Carbon	MacHelp.h	DisposeHMControlContentUPP	not exported by arm64 macOS SDK stub
+Carbon	MacHelp.h	DisposeHMMenuItemContentUPP	not exported by arm64 macOS SDK stub
+Carbon	MacHelp.h	DisposeHMMenuTitleContentUPP	not exported by arm64 macOS SDK stub
+Carbon	MacHelp.h	DisposeHMWindowContentUPP	not exported by arm64 macOS SDK stub
 Carbon	MacHelp.h	HMHelpContent	unsupported record layout
 Carbon	MacHelp.h	HMHelpContentRec	unsupported record layout
 Carbon	MacHelp.h	InvokeHMControlContentUPP	unsupported signature
+Carbon	MacHelp.h	InvokeHMMenuItemContentUPP	not exported by arm64 macOS SDK stub
+Carbon	MacHelp.h	InvokeHMMenuTitleContentUPP	not exported by arm64 macOS SDK stub
 Carbon	MacHelp.h	InvokeHMWindowContentUPP	unsupported signature
+Carbon	MacHelp.h	NewHMControlContentUPP	not exported by arm64 macOS SDK stub
+Carbon	MacHelp.h	NewHMMenuItemContentUPP	not exported by arm64 macOS SDK stub
+Carbon	MacHelp.h	NewHMMenuTitleContentUPP	not exported by arm64 macOS SDK stub
+Carbon	MacHelp.h	NewHMWindowContentUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	DisposeTXNActionKeyMapperUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	DisposeTXNActionNameMapperUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	DisposeTXNContextualMenuSetupUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	DisposeTXNFindUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	DisposeTXNScrollInfoUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	InvokeTXNActionKeyMapperUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	InvokeTXNActionNameMapperUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	InvokeTXNContextualMenuSetupUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	InvokeTXNFindUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	InvokeTXNScrollInfoUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	NewTXNActionKeyMapperUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	NewTXNActionNameMapperUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	NewTXNContextualMenuSetupUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	NewTXNFindUPP	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	NewTXNScrollInfoUPP	not exported by arm64 macOS SDK stub
 Carbon	MacTextEditor.h	OpaqueTXNObject	unsupported record layout
 Carbon	MacTextEditor.h	TXNAttributeData	unsupported record layout
 Carbon	MacTextEditor.h	TXNControlData	unsupported record layout
 Carbon	MacTextEditor.h	TXNTypeAttributes	unsupported record layout
+Carbon	MacTextEditor.h	kTXNActionAlignCenter	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionAlignLeft	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionAlignRight	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionChangeColor	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionChangeFont	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionChangeFontFeature	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionChangeFontVariation	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionChangeGlyphVariation	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionChangeSize	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionChangeStyle	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionChangeTextPosition	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionClear	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionCountOfAllChanges	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionCountOfStyleChanges	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionCountOfTextChanges	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionCut	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionDrop	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionMove	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionPaste	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionTyping	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNActionUndoLast	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDataOptionCharacterEncodingKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDataOptionDocumentTypeKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeAuthorKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeCommentKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeCompanyNameKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeCopyrightKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeCreationTimeKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeEditorKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeKeywordsKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeModificationTimeKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeSubjectKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNDocumentAttributeTitleKey	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNMLTEDocumentType	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNPlainTextDocumentType	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNQuickTimeDocumentType	not exported by arm64 macOS SDK stub
+Carbon	MacTextEditor.h	kTXNRTFDocumentType	not exported by arm64 macOS SDK stub
 Carbon	MacWindows.h	BasicWindowDescription	unsupported record layout
+Carbon	MacWindows.h	DisposeWindowPaintUPP	not exported by arm64 macOS SDK stub
 Carbon	MacWindows.h	GetGrowImageRegionRec	unsupported record layout
+Carbon	MacWindows.h	InvokeWindowPaintUPP	not exported by arm64 macOS SDK stub
+Carbon	MacWindows.h	NewWindowPaintUPP	not exported by arm64 macOS SDK stub
 Carbon	MacWindows.h	OpaqueWindowGroupRef	unsupported record layout
 Carbon	MacWindows.h	WStateData	unsupported record layout
 Carbon	MacWindows.h	WindowDefSpec	unsupported record layout
+Carbon	Menus.h	CMPluginExamineContext	not exported by arm64 macOS SDK stub
+Carbon	Menus.h	CMPluginHandleSelection	not exported by arm64 macOS SDK stub
+Carbon	Menus.h	CMPluginPostMenuCleanup	not exported by arm64 macOS SDK stub
 Carbon	Menus.h	MDEFDrawData	unsupported record layout
 Carbon	Menus.h	MDEFFindItemData	unsupported record layout
 Carbon	Menus.h	MenuDefSpec	unsupported record layout
 Carbon	Menus.h	MenuTrackingData	unsupported record layout
 Carbon	Menus.h	OpaqueMenuRef	unsupported record layout
+Carbon	Notification.h	DisposeNMUPP	not exported by arm64 macOS SDK stub
+Carbon	Notification.h	InvokeNMUPP	not exported by arm64 macOS SDK stub
+Carbon	Notification.h	NewNMUPP	not exported by arm64 macOS SDK stub
+Carbon	Scrap.h	DisposeScrapPromiseKeeperUPP	not exported by arm64 macOS SDK stub
+Carbon	Scrap.h	InvokeScrapPromiseKeeperUPP	not exported by arm64 macOS SDK stub
+Carbon	Scrap.h	NewScrapPromiseKeeperUPP	not exported by arm64 macOS SDK stub
 Carbon	Scrap.h	OpaqueScrapRef	unsupported record layout
 Carbon	SpeechRecognition.h	OpaqueSRSpeechObject	unsupported record layout
+Carbon	TSMTE.h	DisposeTSMTEPostUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	TSMTE.h	DisposeTSMTEPreUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	TSMTE.h	InvokeTSMTEPostUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	TSMTE.h	InvokeTSMTEPreUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	TSMTE.h	NewTSMTEPostUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	TSMTE.h	NewTSMTEPreUpdateUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeCaretHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeDrawHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeEOLHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeHighHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeHitTestHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeNWidthHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeTEClickLoopUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeTEDoTextUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeTEFindWordUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeTERecalcUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeTextWidthHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	DisposeWidthHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeCaretHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeDrawHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeEOLHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeHighHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeHitTestHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeNWidthHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeTEClickLoopUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeTEDoTextUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeTEFindWordUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeTERecalcUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeTextWidthHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	InvokeWidthHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewCaretHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewDrawHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewEOLHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewHighHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewHitTestHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewNWidthHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewTEClickLoopUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewTEDoTextUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewTEFindWordUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewTERecalcUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewTextWidthHookUPP	not exported by arm64 macOS SDK stub
+Carbon	TextEdit.h	NewWidthHookUPP	not exported by arm64 macOS SDK stub
 Carbon	TextEdit.h	TERec	unsupported record layout
 Carbon	TextInputSources.h	__TISInputSource	unsupported record layout
 Carbon	TextServices.h	OpaqueTSMDocumentID	unsupported record layout
+Carbon	Translation.h	DisposeGetScrapDataUPP	not exported by arm64 macOS SDK stub
+Carbon	Translation.h	InvokeGetScrapDataUPP	not exported by arm64 macOS SDK stub
+Carbon	Translation.h	NewGetScrapDataUPP	not exported by arm64 macOS SDK stub
 Carbon	URLAccess.h	OpaqueURLReference	unsupported record layout
 Cinematic	CNAssetInfo.h	CNAssetInfo.init	unavailable on target
 Cinematic	CNAssetInfo.h	CNAssetInfo.new	unavailable on target
@@ -2487,6 +2771,7 @@ CoreServices	LSSharedFileList.h	OpaqueLSSharedFileListRef	unsupported record lay
 CoreServices	MDItem.h	MDItemCopyAttributeList	variadic or unsupported name
 CoreServices	MDItem.h	__MDItem	unsupported record layout
 CoreServices	MDLabel.h	__MDLabel	unsupported record layout
+CoreServices	MDQuery.h	MDQueryGetSortOptionFlagsForAttribute	not exported by arm64 macOS SDK stub
 CoreServices	MDQuery.h	__MDQuery	unsupported record layout
 CoreServices	MacLocales.h	OpaqueLocaleRef	unsupported record layout
 CoreServices	MachineExceptions.h	ExceptionInfo	unsupported record layout
@@ -2675,6 +2960,8 @@ CryptoTokenKit	TKTokenWatcher.h	TKTokenWatcherTokenInfo.init	unavailable on targ
 CryptoTokenKit	TKTokenWatcher.h	TKTokenWatcherTokenInfo.new	unavailable on target
 DataDetection	DDMatch.h	DDMatch.init	unavailable on target
 DeviceDiscoveryExtension	DDDevice.h	DDDevice.init	unavailable on target
+DirectoryService	DirServices.h	dsIsDirServiceLocalRunning	not exported by arm64 macOS SDK stub
+DirectoryService	DirServices.h	dsIsDirServiceRunning	not exported by arm64 macOS SDK stub
 DirectoryService	DirServicesUtils.h	dsAppendAuthBuffer	variadic or unsupported name
 DirectoryService	DirServicesUtils.h	dsBuildListFromNodes	variadic or unsupported name
 DirectoryService	DirServicesUtils.h	dsBuildListFromNodesAlloc	variadic or unsupported name
@@ -9085,6 +9372,8 @@ OpenDirectory	CFOpenDirectory.h	__ODNode	unsupported record layout
 OpenDirectory	CFOpenDirectory.h	__ODQuery	unsupported record layout
 OpenDirectory	CFOpenDirectory.h	__ODRecord	unsupported record layout
 OpenDirectory	CFOpenDirectory.h	__ODSession	unsupported record layout
+OpenDirectory	CFOpenDirectoryConstants.h	kODAuthenticationTypeClearTextReadOnly	not exported by arm64 macOS SDK stub
+OpenDirectory	CFOpenDirectoryConstants.h	kODAuthenticationTypeSetCertificateHashAsCurrent	not exported by arm64 macOS SDK stub
 OpenGL	CGLDevice.h	CGLShareGroupRec	unsupported record layout
 OpenGL	CGLDevice.h	_cl_device_id	unsupported record layout
 OpenGL	CGLTypes.h	_CGLContextObject	unsupported record layout
@@ -9216,6 +9505,7 @@ PHASE	PHASESpatialPipeline.h	PHASESpatialPipeline.init	unavailable on target
 PHASE	PHASESpatialPipeline.h	PHASESpatialPipeline.new	unavailable on target
 ParavirtualizedGraphics	PGDevice.h	PGTask_s	unsupported record layout
 ParavirtualizedGraphics	PGDevice.h	PGTraceRange_s	unsupported record layout
+ParavirtualizedGraphics	ParavirtualizedGraphics.h	ParavirtualizedGraphicsVersionNumber	absent at runtime on macOS 27.3
 ParavirtualizedGraphics	ParavirtualizedGraphics.h	ParavirtualizedGraphicsVersionString	unsupported global
 PassKit	PKAddIdentityDocumentConfiguration.h	PKIdentityDocumentMetadata.init	unavailable on target
 PassKit	PKAddIdentityDocumentConfiguration.h	PKIdentityDocumentMetadata.new	unavailable on target
@@ -9293,6 +9583,9 @@ PushKit	PKPushRegistry.h	PKPushRegistry.init	unavailable on target
 PushKit	PKPushRegistry.h	PKPushRegistryDelegateProtocol.pushRegistry:didReceiveIncomingPushWithPayload:forType:	unavailable on target
 PushKit	PKPushRegistry.h	PKPushTypeComplication	unavailable on target
 PushKit	PKPushRegistry.h	PKPushTypeVoIP	unavailable on target
+Quartz	QCComposition.h	QCCompositionInputRSSArticleDurationKey	not exported by arm64 macOS SDK stub
+Quartz	QCComposition.h	QCCompositionInputRSSFeedURLKey	not exported by arm64 macOS SDK stub
+Quartz	QCComposition.h	QCCompositionProtocolRSSVisualizer	not exported by arm64 macOS SDK stub
 Quartz	QCPlugIn.h	QCPlugInContextProtocol.logMessage:	variadic or unsupported name
 QuartzCore	CADisplayLink.h	CADisplayLink.displayLinkWithTarget:selector:	unavailable on target
 QuartzCore	CADisplayLink.h	CADisplayLink.frameInterval	unavailable on target
@@ -9320,25 +9613,47 @@ ReplayKit	RPBroadcast.h	RPBroadcastController.broadcastExtensionBundleID	unavail
 ReplayKit	RPScreenRecorder.h	RPScreenRecorder.init	unavailable on target
 ReplayKit	RPScreenRecorder.h	RPScreenRecorder.startRecordingWithMicrophoneEnabled:handler:	unavailable on target
 ReplayKit	RPScreenRecorder.h	RPScreenRecorderDelegateProtocol.screenRecorder:didStopRecordingWithError:previewViewController:	unavailable on target
+Ruby	backward.h	rb_clear_cache	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_compile_error	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_compile_error_append	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_compile_error_with_enc	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_disable_super	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_enable_super	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_frame_pop	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_frozen_class_p	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_generic_ivar_table	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_hash_ifnone	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_hash_iter_lev	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_str_associate	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_str_associated	not exported by arm64 macOS SDK stub
+Ruby	backward.h	rb_struct_ptr	not exported by arm64 macOS SDK stub
 Ruby	backward.h	ruby_show_copyright_to_die	no external entry point
 Ruby	backward.h	ruby_show_copyright_to_die	no external entry point
 Ruby	intern.h	rb_ary_new_from_args	variadic or unsupported name
 Ruby	intern.h	rb_check_arity	no external entry point
+Ruby	intern.h	rb_hash_end	not exported by arm64 macOS SDK stub
+Ruby	intern.h	rb_hash_free	not exported by arm64 macOS SDK stub
+Ruby	intern.h	rb_hash_uint	not exported by arm64 macOS SDK stub
+Ruby	intern.h	rb_hash_uint32	not exported by arm64 macOS SDK stub
 Ruby	intern.h	rb_loaderror	variadic or unsupported name
 Ruby	intern.h	rb_loaderror_with_path	variadic or unsupported name
 Ruby	intern.h	rb_name_error	variadic or unsupported name
 Ruby	intern.h	rb_name_error_str	variadic or unsupported name
+Ruby	intern.h	rb_random_int	not exported by arm64 macOS SDK stub
 Ruby	intern.h	rb_sprintf	variadic or unsupported name
+Ruby	intern.h	rb_str_buf_new2	not exported by arm64 macOS SDK stub
 Ruby	intern.h	rb_str_catf	variadic or unsupported name
 Ruby	intern.h	rb_struct_define	variadic or unsupported name
 Ruby	intern.h	rb_struct_define_under	variadic or unsupported name
 Ruby	intern.h	rb_struct_define_without_accessor	variadic or unsupported name
 Ruby	intern.h	rb_struct_define_without_accessor_under	variadic or unsupported name
 Ruby	intern.h	rb_struct_new	variadic or unsupported name
+Ruby	intern.h	rb_sym_interned_p	not exported by arm64 macOS SDK stub
 Ruby	intern.h	rb_thread_wait_for	unsupported signature
 Ruby	intern.h	rb_time_interval	unsupported signature
 Ruby	intern.h	rb_time_timespec	unsupported signature
 Ruby	intern.h	rb_time_timeval	unsupported signature
+Ruby	intern.h	rb_trap_exec	not exported by arm64 macOS SDK stub
 Ruby	missing.h	setproctitle	variadic or unsupported name
 Ruby	ruby.h	RArray	unsupported record layout
 Ruby	ruby.h	RObject	unsupported record layout
@@ -9350,6 +9665,7 @@ Ruby	ruby.h	rb_array_len	no external entry point
 Ruby	ruby.h	rb_array_ptr_use_end	no external entry point
 Ruby	ruby.h	rb_array_ptr_use_start	no external entry point
 Ruby	ruby.h	rb_bug	variadic or unsupported name
+Ruby	ruby.h	rb_cCont	not exported by arm64 macOS SDK stub
 Ruby	ruby.h	rb_class_of	no external entry point
 Ruby	ruby.h	rb_clone_setup	no external entry point
 Ruby	ruby.h	rb_compile_warn	variadic or unsupported name
@@ -9404,10 +9720,12 @@ Ruby	ruby.h	rb_toupper	no external entry point
 Ruby	ruby.h	rb_type	no external entry point
 Ruby	ruby.h	rb_type	no external entry point
 Ruby	ruby.h	rb_ulong2num_inline	no external entry point
+Ruby	ruby.h	rb_varargs_bad_length	not exported by arm64 macOS SDK stub
 Ruby	ruby.h	rb_warn	variadic or unsupported name
 Ruby	ruby.h	rb_warning	variadic or unsupported name
 Ruby	ruby.h	rb_yield_values	variadic or unsupported name
 Ruby	ruby.h	re_pattern_buffer	unsupported record layout
+Ruby	ruby.h	ruby_set_stack_size	not exported by arm64 macOS SDK stub
 Ruby	ruby.h	ruby_snprintf	variadic or unsupported name
 Ruby	st.h	st_table_entry	unsupported record layout
 SafariServices	SFSafariApplication.h	SFSafariApplication.init	unavailable on target
@@ -9521,6 +9839,7 @@ ScreenTime	STWebpageController.h	STWebpageController.initWithCoder:	unavailable 
 ScreenTime	STWebpageController.h	STWebpageController.initWithNibName:bundle:	unavailable on target
 ScriptingBridge	SBObject.h	SBObject.sendEvent:id:parameters:	variadic or unsupported name
 Security	Authorization.h	AuthorizationOpaqueRef	unsupported record layout
+Security	AuthorizationPlugin.h	AuthorizationPluginCreate	not exported by arm64 macOS SDK stub
 Security	AuthorizationPlugin.h	__OpaqueAuthorizationEngine	unsupported record layout
 Security	CMSDecoder.h	_CMSDecoder	unsupported record layout
 Security	CMSEncoder.h	_CMSEncoder	unsupported record layout
@@ -9978,21 +10297,26 @@ SystemConfiguration	SCPreferences.h	__SCPreferences	unsupported record layout
 SystemExtensions	SystemExtensions.h	OSSystemExtensionManager.init	unavailable on target
 SystemExtensions	SystemExtensions.h	OSSystemExtensionManager.new	unavailable on target
 SystemExtensions	SystemExtensions.h	OSSystemExtensionsWorkspace.systemExtensionsForApplicationWithBundleID:error:	unavailable on target
+TWAIN	TWAIN.h	DS_Entry	not exported by arm64 macOS SDK stub
 TWAIN	TWAIN.h	TW_CIECOLOR	unsupported record layout
 TWAIN	TWAIN.h	TW_PENDINGXFERS	unsupported record layout
 TWAIN	TWAIN.h	TW_TRANSFORMSTAGE	unsupported record layout
+Tcl	Tcl.h	Tcl_AppInit	not exported by arm64 macOS SDK stub
 Tcl	Tcl.h	Tcl_AsyncHandler_	unsupported record layout
 Tcl	Tcl.h	Tcl_ChannelTypeVersion_	unsupported record layout
 Tcl	Tcl.h	Tcl_Channel_	unsupported record layout
 Tcl	Tcl.h	Tcl_Command_	unsupported record layout
 Tcl	Tcl.h	Tcl_Condition_	unsupported record layout
+Tcl	Tcl.h	Tcl_DecrRefCount	not exported by arm64 macOS SDK stub
 Tcl	Tcl.h	Tcl_Dict_	unsupported record layout
 Tcl	Tcl.h	Tcl_EncodingState_	unsupported record layout
 Tcl	Tcl.h	Tcl_Encoding_	unsupported record layout
 Tcl	Tcl.h	Tcl_FSVersion_	unsupported record layout
 Tcl	Tcl.h	Tcl_HashEntry	unsupported record layout
 Tcl	Tcl.h	Tcl_HashTable	unsupported record layout
+Tcl	Tcl.h	Tcl_IncrRefCount	not exported by arm64 macOS SDK stub
 Tcl	Tcl.h	Tcl_InterpState_	unsupported record layout
+Tcl	Tcl.h	Tcl_IsShared	not exported by arm64 macOS SDK stub
 Tcl	Tcl.h	Tcl_LoadHandle_	unsupported record layout
 Tcl	Tcl.h	Tcl_Mutex_	unsupported record layout
 Tcl	Tcl.h	Tcl_Obj	unsupported record layout

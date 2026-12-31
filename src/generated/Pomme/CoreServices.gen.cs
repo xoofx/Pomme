@@ -12916,9 +12916,6 @@ public static unsafe partial class CoreServices
     private static class Cache_MDQuerySetSortOptionFlagsForAttribute { internal static nint Value; }
     public static byte MDQuerySetSortOptionFlagsForAttribute(void* arg_query, void* arg_fieldName, uint arg_flags) =>
         PommeDispatch.call_ptr_ptr_uint_byte(ObjCRuntime.Export(ref Cache_MDQuerySetSortOptionFlagsForAttribute.Value, Native.Library, "MDQuerySetSortOptionFlagsForAttribute"), arg_query, arg_fieldName, arg_flags, "MDQuerySetSortOptionFlagsForAttribute");
-    private static class Cache_MDQueryGetSortOptionFlagsForAttribute { internal static nint Value; }
-    public static uint MDQueryGetSortOptionFlagsForAttribute(void* arg_query, void* arg_fieldName) =>
-        PommeDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_MDQueryGetSortOptionFlagsForAttribute.Value, Native.Library, "MDQueryGetSortOptionFlagsForAttribute"), arg_query, arg_fieldName, "MDQueryGetSortOptionFlagsForAttribute");
     private static class Cache_MDQuerySetSortComparator { internal static nint Value; }
     public static void MDQuerySetSortComparator(void* arg_query, void* arg_comparator, void* arg_context) =>
         PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_MDQuerySetSortComparator.Value, Native.Library, "MDQuerySetSortComparator"), arg_query, arg_comparator, arg_context, "MDQuerySetSortComparator");

@@ -30,7 +30,7 @@ A catch covers only synchronous Objective-C throws within that native frame. It 
 
 ## Cost and deployment
 
-The 26.5 output shares 4,555 native signatures across generated Objective-C and C calls. The dylib contains the complete surface but does not eagerly load the target frameworks. The NuGet `buildTransitive` target links the archive with `DirectPInvoke` and dead stripping for macOS arm64 NativeAOT publication. `eng/check-aot.sh` inspects the actual executable's symbols in addition to the compiler map. `eng/check-package.sh` exercises both deployments and fails if a missing native bridge silently disables protection.
+The 26.5 output shares 4,514 native signatures across generated Objective-C and C calls. The dylib contains the complete surface but does not eagerly load the target frameworks. The NuGet `buildTransitive` target links the archive with `DirectPInvoke` and dead stripping for macOS arm64 NativeAOT publication. `eng/check-aot.sh` inspects the actual executable's symbols in addition to the compiler map. `eng/check-package.sh` exercises both deployments and fails if a missing native bridge silently disables protection.
 
 Use `sh eng/measure-dispatch.sh` for a local comparison. It alternates warmed `NSString.Length()` batches and a best-case raw function-pointer baseline with a pre-resolved selector, reporting the median of nine million-call samples per path. The guarded number includes the generated selector-cache lookup. This is a microbenchmark, not a latency guarantee. Only the benchmark calls the raw dispatcher; the packages do not expose an unchecked mode.
 

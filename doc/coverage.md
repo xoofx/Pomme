@@ -4,7 +4,7 @@ This is a development snapshot, **not a release certification**. The target is `
 
 ## What was measured
 
-The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,982 C function bindings and 13,383 data symbol accessors into five assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 2,898 other skips. Those include 1,318 declarations without an external entry point, 728 record layouts, 636 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
+The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,710 C function bindings and 13,331 data symbol accessors into five assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 3,222 other skips. Those include 324 export exclusions, 1,318 declarations without an external entry point, 728 record layouts, 636 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
 
 The independent scan found 340 public framework bundles (including nested bundles) and 9,865 header candidates. Of those files, 3,335 under `usr/include` were counted but not symbol-extracted.
 
@@ -17,7 +17,7 @@ The independent scan found 340 public framework bundles (including nested bundle
 
 Among those 81 bundles, 66 contained Swift modules. Neither an empty graph nor missing public headers means that a framework has no API. Failures included frameworks requiring module imports or particular include order, incompatible header variants and C++ headers.
 
-For the 219 successful extractions, 133,385 of 171,960 per-framework symbol identities matched a managed projection. These counts deduplicate within a framework, not across the whole SDK. The remaining 38,575 entries include macros, fields, aliases, unavailable APIs and real gaps. The skip log and the unmatched list overlap and must not be added together.
+For the 219 successful extractions, 133,091 of 171,960 per-framework symbol identities matched a managed projection. These counts deduplicate within a framework, not across the whole SDK. The remaining 38,869 entries include macros, fields, aliases, unavailable APIs and real gaps. The skip log and the unmatched list overlap and must not be added together.
 
 | Framework | USRs matched | USRs extracted | Unmatched |
 | --- | ---: | ---: | ---: |
@@ -26,6 +26,19 @@ For the 219 successful extractions, 133,385 of 171,960 per-framework symbol iden
 | AppKit | 11,381 | 11,971 | 590 |
 
 For example, the Metal differences include type aliases, preprocessor macros, platform-specific enum values, unavailable initializers and manually represented packed vector components. The manifest does not infer a match for a macro just because a similar constant exists. Conversely a matching selector says nothing about ABI, availability at runtime or memory ownership.
+
+## C and data exports
+
+```sh
+mkdir -p tmp
+ruby eng/check-exports.rb "$SDKROOT" src/generated tmp/exports.tsv
+```
+
+Set `SDKROOT` to the 26.5 SDK as described below. The check compares the actual linker names in generated calls with arm64 macOS text stubs, follows re-exported libraries and looks up each name in the running OS. The TSV records the original declaration, linker spelling, SDK classification, live result and provider. A lookup never invokes the symbol.
+
+On macOS 27.3 all 28,041 emitted exports resolved: 18,182 direct and 9,859 through re-exports. Of 333 previously unresolved names, 11 had explicit assembly labels and 322 were excluded. We also excluded two OpenDirectory globals that resolved locally but were absent from the SDK stubs. The skip log distinguishes missing stub exports from the ParavirtualizedGraphics version global that the SDK advertises but this host lacks.
+
+A successful lookup does not prove a signature. The two macOS Security certificate functions use `$LEGACYMAC` labels; the undecorated names also exist with different prototypes. [ExportTests](../src/Pomme.Tests/ExportTests.cs) calls the labeled functions and verifies their output with an ephemeral certificate.
 
 ## Reproduce
 
@@ -44,4 +57,4 @@ The current all-framework check exits 1 because some bundles are unmeasurable. T
 - Resolve extraction failures, inventory omitted public headers, Swift APIs and Darwin declarations, and account for every unmatched symbol. Distinguish aliases and unavailable declarations from missing bindings.
 - Verify export locations, optional protocols, ownership attributes, callback signatures, ABI layouts and exception boundaries beyond the tested subset. Do not treat compile success as native execution.
 - Test supported OS versions and actual hardware; do not enable Intel dispatch until its ABI is implemented and verified.
-- Validate other C generators and their regenerated bindings. Release CppAst first, then update and release CppAst.CodeGen. Update Pomme and XenoAtom.Interop to those published versions and reproduce the generation and package checks before pushing Pomme.
+- Validate other C generators and their regenerated bindings. Release CppAst first, then update and release CppAst.CodeGen. Update Pomme and XenoAtom.Interop to those published versions and reproduce the generation and package checks before releasing Pomme. Validate the package in an independent application first.

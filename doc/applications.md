@@ -17,7 +17,7 @@ The NativeAOT bridge already uses [direct P/Invoke](../src/native/Pomme.targets#
 - **UI lifecycle.** Test native delegates, multiwindow lifetimes, menus and commands, text editing, accessibility, resizing, high-DPI changes and application bundles. Solstice uses a single main-thread target and an explicit event pump, not a reusable app framework.
 - **Rendering.** Test a MetalKit or CAMetalLayer presentation path, drawable lifetimes, resize, frame pacing, pipeline compilation and synchronization under sustained load. A compute shader and an image view do not validate presentation.
 - **API safety.** Raw C pointers, erased generic arguments and untyped block parameters put lifetime and signature decisions on callers. Copying an owned Metal value handle aliases its reference; disposing two copies is unsafe. The protected bridge cannot repair an invalid pointer.
-- **Coverage and distribution.** A separate readiness audit reported 333 unresolved export lookups on this Mac, primarily legacy APIs. This needs a reproducible SDK/runtime check. Generated IntelliSense, inter-package version compatibility, and regeneration from released CppAst packages also remain open. See [SDK audit](coverage.md).
+- **Coverage and distribution.** The [export audit](coverage.md#c-and-data-exports) checks all generated C symbols. It does not validate Objective-C selector availability or ownership. Reproduce generation from released CppAst packages and test an independent application before publishing. See [SDK audit](coverage.md).
 
 ## iOS: port the binding system, not the macOS assemblies
 

@@ -3054,12 +3054,6 @@ POMME_EXPORT PommeError *pomme_v1_call_int_int_uint_ptr_ptr_ptr_int(void *target
         *result = ((int32_t (*)(int32_t, int32_t, uint32_t, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_int_int_uint_ptr_ptr_void(void *target, int32_t a0, int32_t a1, uint32_t a2, void * a3, void * a4)
-{
-    POMME_PROTECT(
-        ((void (*)(int32_t, int32_t, uint32_t, void *, void *))target)(a0, a1, a2, a3, a4);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_int_int_uint_uint_int_ptr_uint(void *target, int32_t a0, int32_t a1, uint32_t a2, uint32_t a3, int32_t a4, void * a5, uint32_t *result)
 {
     POMME_PROTECT(
@@ -4824,12 +4818,6 @@ POMME_EXPORT PommeError *pomme_v1_call_nuint_uint_ptr_ptr_ptr_ptr_int(void *targ
         *result = ((int32_t (*)(uintptr_t, uint32_t, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_nuint_void(void *target, uintptr_t a0)
-{
-    POMME_PROTECT(
-        ((void (*)(uintptr_t))target)(a0);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr(void *target, void * *result)
 {
     POMME_PROTECT(
@@ -5514,12 +5502,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_byte_ptr_uint_uint(void *target, void
         *result = ((uint32_t (*)(void *, uint8_t, void *, uint32_t))target)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_byte_ptr_void(void *target, void * a0, uint8_t a1, void * a2)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint8_t, void *))target)(a0, a1, a2);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_byte_short(void *target, void * a0, uint8_t a1, int16_t *result)
 {
     POMME_PROTECT(
@@ -6060,12 +6042,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_int_int_ptr_int(void *target, void * 
         *result = ((int32_t (*)(void *, int32_t, int32_t, void *))target)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_int_int_ptr_ptr_byte(void *target, void * a0, int32_t a1, int32_t a2, void * a3, void * a4, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(void *, int32_t, int32_t, void *, void *))target)(a0, a1, a2, a3, a4);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_int_int_ptr_ptr_ptr_ptr(void *target, void * a0, int32_t a1, int32_t a2, void * a3, void * a4, void * a5, void * *result)
 {
     POMME_PROTECT(
@@ -6436,12 +6412,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_long_long_long(void *target, void * a
 {
     POMME_PROTECT(
         *result = ((int64_t (*)(void *, int64_t, int64_t))target)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_long_long_long_long_long_long_ptr_void(void *target, void * a0, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a5, int64_t a6, void * a7)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, void *))target)(a0, a1, a2, a3, a4, a5, a6, a7);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_long_long_ptr_ulong_ptr_ptr_int(void *target, void * a0, int64_t a1, int64_t a2, void * a3, uint64_t a4, void * a5, void * a6, int32_t *result)
@@ -7942,12 +7912,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_int_ptr_uint_long(void *target, v
 {
     POMME_PROTECT(
         *result = ((int64_t (*)(void *, void *, int32_t, void *, uint32_t))target)(a0, a1, a2, a3, a4);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_int_ptr_void(void *target, void * a0, void * a1, int32_t a2, void * a3)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, void *, int32_t, void *))target)(a0, a1, a2, a3);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_int_short(void *target, void * a0, void * a1, int32_t a2, int16_t *result)
@@ -10098,12 +10062,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_short(void *target, void * a0, vo
         *result = ((int16_t (*)(void *, void *))target)(a0, a1);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_short_byte_ptr_void(void *target, void * a0, void * a1, int16_t a2, uint8_t a3, void * a4)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, void *, int16_t, uint8_t, void *))target)(a0, a1, a2, a3, a4);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_short_int(void *target, void * a0, void * a1, int16_t a2, int32_t *result)
 {
     POMME_PROTECT(
@@ -10138,12 +10096,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_short_short(void *target, void * 
 {
     POMME_PROTECT(
         *result = ((int16_t (*)(void *, void *, int16_t))target)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_short_short_ptr_short(void *target, void * a0, void * a1, int16_t a2, int16_t a3, void * a4, int16_t *result)
-{
-    POMME_PROTECT(
-        *result = ((int16_t (*)(void *, void *, int16_t, int16_t, void *))target)(a0, a1, a2, a3, a4);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_short_short_ptr_uint_ptr_int(void *target, void * a0, void * a1, int16_t a2, int16_t a3, void * a4, uint32_t a5, void * a6, int32_t *result)
@@ -10434,12 +10386,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_uint_short(void *target, void * a
         *result = ((int16_t (*)(void *, void *, uint32_t))target)(a0, a1, a2);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_uint_short_ushort_ptr_void(void *target, void * a0, void * a1, uint32_t a2, int16_t a3, uint16_t a4, void * a5)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, void *, uint32_t, int16_t, uint16_t, void *))target)(a0, a1, a2, a3, a4, a5);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_uint_uint(void *target, void * a0, void * a1, uint32_t a2, uint32_t *result)
 {
     POMME_PROTECT(
@@ -10588,12 +10534,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_ulong_ptr_ptr(void *target, void 
 {
     POMME_PROTECT(
         *result = ((void * (*)(void *, void *, uint64_t, void *))target)(a0, a1, a2, a3);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_ulong_ptr_ptr_byte(void *target, void * a0, void * a1, uint64_t a2, void * a3, void * a4, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(void *, void *, uint64_t, void *, void *))target)(a0, a1, a2, a3, a4);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ptr_ulong_ptr_ptr_double_ptr(void *target, void * a0, void * a1, uint64_t a2, void * a3, void * a4, double a5, void * *result)
@@ -10944,12 +10884,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_short_byte_double_ptr(void *target, v
         *result = ((void * (*)(void *, int16_t, uint8_t, double))target)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_short_byte_ptr_ptr_void(void *target, void * a0, int16_t a1, uint8_t a2, void * a3, void * a4)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, int16_t, uint8_t, void *, void *))target)(a0, a1, a2, a3, a4);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_short_int(void *target, void * a0, int16_t a1, int32_t *result)
 {
     POMME_PROTECT(
@@ -10972,18 +10906,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_short_ptr_int_int_ptr_uint_long(void 
 {
     POMME_PROTECT(
         *result = ((int64_t (*)(void *, int16_t, void *, int32_t, int32_t, void *, uint32_t))target)(a0, a1, a2, a3, a4, a5, a6);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_short_ptr_ptr_ptr_byte(void *target, void * a0, int16_t a1, void * a2, void * a3, void * a4, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(void *, int16_t, void *, void *, void *))target)(a0, a1, a2, a3, a4);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_short_ptr_ptr_ptr_int(void *target, void * a0, int16_t a1, void * a2, void * a3, void * a4, int32_t *result)
-{
-    POMME_PROTECT(
-        *result = ((int32_t (*)(void *, int16_t, void *, void *, void *))target)(a0, a1, a2, a3, a4);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_short_ptr_short(void *target, void * a0, int16_t a1, void * a2, int16_t *result)
@@ -11014,12 +10936,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_short_short_ptr(void *target, void * 
 {
     POMME_PROTECT(
         *result = ((void * (*)(void *, int16_t, int16_t))target)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_short_short_short_ptr_short(void *target, void * a0, int16_t a1, int16_t a2, int16_t a3, void * a4, int16_t *result)
-{
-    POMME_PROTECT(
-        *result = ((int16_t (*)(void *, int16_t, int16_t, int16_t, void *))target)(a0, a1, a2, a3, a4);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_short_uint_ptr_int(void *target, void * a0, int16_t a1, uint32_t a2, void * a3, int32_t *result)
@@ -11796,12 +11712,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_uint_uint_ptr_uint_uint_ptr_ptr(void 
         *result = ((void * (*)(void *, uint32_t, uint32_t, void *, uint32_t, uint32_t, void *))target)(a0, a1, a2, a3, a4, a5, a6);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_uint_uint_ptr_uint_uint_ulong_ptr_ptr_ptr_ptr_ptr_int(void *target, void * a0, uint32_t a1, uint32_t a2, void * a3, uint32_t a4, uint32_t a5, uint64_t a6, void * a7, void * a8, void * a9, void * a10, void * a11, int32_t *result)
-{
-    POMME_PROTECT(
-        *result = ((int32_t (*)(void *, uint32_t, uint32_t, void *, uint32_t, uint32_t, uint64_t, void *, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_uint_uint_ptr_ulong_ptr_ptr_int(void *target, void * a0, uint32_t a1, uint32_t a2, void * a3, uint64_t a4, void * a5, void * a6, int32_t *result)
 {
     POMME_PROTECT(
@@ -11938,12 +11848,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_uint_ulong_void(void *target, void * 
 {
     POMME_PROTECT(
         ((void (*)(void *, uint32_t, uint64_t))target)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_uint_ushort_ushort_ptr_ushort(void *target, void * a0, uint32_t a1, uint16_t a2, uint16_t a3, void * a4, uint16_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint16_t (*)(void *, uint32_t, uint16_t, uint16_t, void *))target)(a0, a1, a2, a3, a4);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_uint_vecLib_BNNSNDArrayDescriptor(void *target, void * a0, uint32_t a1, Pomme_vecLib_BNNSNDArrayDescriptor *result)
@@ -12336,18 +12240,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_uint_ptr_ptr_ptr(void *target, 
         *result = ((void * (*)(void *, uint64_t, uint32_t, void *, void *))target)(a0, a1, a2, a3, a4);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_uint_ptr_ptr_void(void *target, void * a0, uint64_t a1, uint32_t a2, void * a3, void * a4)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint64_t, uint32_t, void *, void *))target)(a0, a1, a2, a3, a4);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_uint_ptr_void(void *target, void * a0, uint64_t a1, uint32_t a2, void * a3)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint64_t, uint32_t, void *))target)(a0, a1, a2, a3);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_uint_uint_ptr_ptr_int(void *target, void * a0, uint64_t a1, uint32_t a2, uint32_t a3, void * a4, void * a5, int32_t *result)
 {
     POMME_PROTECT(
@@ -12384,40 +12276,10 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr(void *target, void * 
         *result = ((void * (*)(void *, uint64_t, uint64_t))target)(a0, a1, a2);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr_byte_ptr_int(void *target, void * a0, uint64_t a1, uint64_t a2, void * a3, uint8_t a4, void * a5, int32_t *result)
-{
-    POMME_PROTECT(
-        *result = ((int32_t (*)(void *, uint64_t, uint64_t, void *, uint8_t, void *))target)(a0, a1, a2, a3, a4, a5);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr_int(void *target, void * a0, uint64_t a1, uint64_t a2, void * a3, int32_t *result)
 {
     POMME_PROTECT(
         *result = ((int32_t (*)(void *, uint64_t, uint64_t, void *))target)(a0, a1, a2, a3);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr_ptr_ptr_byte(void *target, void * a0, uint64_t a1, uint64_t a2, void * a3, void * a4, void * a5, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(void *, uint64_t, uint64_t, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr_ptr_ptr_ptr_byte(void *target, void * a0, uint64_t a1, uint64_t a2, void * a3, void * a4, void * a5, void * a6, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(void *, uint64_t, uint64_t, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5, a6);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr_ptr_ptr_uint(void *target, void * a0, uint64_t a1, uint64_t a2, void * a3, void * a4, void * a5, uint32_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint32_t (*)(void *, uint64_t, uint64_t, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr_ptr_ptr_void(void *target, void * a0, uint64_t a1, uint64_t a2, void * a3, void * a4, void * a5)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint64_t, uint64_t, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr_ptr_ulong_ulong_void(void *target, void * a0, uint64_t a1, uint64_t a2, void * a3, void * a4, uint64_t a5, uint64_t a6)
@@ -12430,24 +12292,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ptr_ptr_void(void *target
 {
     POMME_PROTECT(
         ((void (*)(void *, uint64_t, uint64_t, void *, void *))target)(a0, a1, a2, a3, a4);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_short_ptr_ptr_ptr_void(void *target, void * a0, uint64_t a1, uint64_t a2, int16_t a3, void * a4, void * a5, void * a6)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint64_t, uint64_t, int16_t, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5, a6);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_uint_ptr_ptr_byte(void *target, void * a0, uint64_t a1, uint64_t a2, uint32_t a3, void * a4, void * a5, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(void *, uint64_t, uint64_t, uint32_t, void *, void *))target)(a0, a1, a2, a3, a4, a5);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_uint_ptr_short_byte_ptr_void(void *target, void * a0, uint64_t a1, uint64_t a2, uint32_t a3, void * a4, int16_t a5, uint8_t a6, void * a7)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint64_t, uint64_t, uint32_t, void *, int16_t, uint8_t, void *))target)(a0, a1, a2, a3, a4, a5, a6, a7);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_uint_uint_long(void *target, void * a0, uint64_t a1, uint64_t a2, uint32_t a3, uint32_t a4, int64_t *result)
@@ -12466,18 +12310,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ulong(void *target, void 
 {
     POMME_PROTECT(
         *result = ((uint64_t (*)(void *, uint64_t, uint64_t))target)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ulong_ptr_byte(void *target, void * a0, uint64_t a1, uint64_t a2, uint64_t a3, void * a4, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(void *, uint64_t, uint64_t, uint64_t, void *))target)(a0, a1, a2, a3, a4);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ulong_ptr_ptr_byte(void *target, void * a0, uint64_t a1, uint64_t a2, uint64_t a3, void * a4, void * a5, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(void *, uint64_t, uint64_t, uint64_t, void *, void *))target)(a0, a1, a2, a3, a4, a5);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ulong_ulong_ulong_ulong(void *target, void * a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t *result)
@@ -12570,24 +12402,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_ptr_ptr(void *target, void * a
         *result = ((void * (*)(void *, uint16_t, void *))target)(a0, a1, a2);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_ptr_ptr_ptr_ptr_void(void *target, void * a0, uint16_t a1, void * a2, void * a3, void * a4, void * a5)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint16_t, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_ptr_ptr_short_byte_ptr_void(void *target, void * a0, uint16_t a1, void * a2, void * a3, int16_t a4, uint8_t a5, void * a6)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint16_t, void *, void *, int16_t, uint8_t, void *))target)(a0, a1, a2, a3, a4, a5, a6);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_ptr_ptr_void(void *target, void * a0, uint16_t a1, void * a2, void * a3)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint16_t, void *, void *))target)(a0, a1, a2, a3);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_uint_ptr_int(void *target, void * a0, uint16_t a1, uint32_t a2, void * a3, int32_t *result)
 {
     POMME_PROTECT(
@@ -12598,18 +12412,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_ushort_byte_int(void *target, 
 {
     POMME_PROTECT(
         *result = ((int32_t (*)(void *, uint16_t, uint16_t, uint8_t))target)(a0, a1, a2, a3);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_ushort_short_byte_ptr_ptr_void(void *target, void * a0, uint16_t a1, uint16_t a2, int16_t a3, uint8_t a4, void * a5, void * a6)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint16_t, uint16_t, int16_t, uint8_t, void *, void *))target)(a0, a1, a2, a3, a4, a5, a6);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_ushort_short_ptr_ptr_ptr_void(void *target, void * a0, uint16_t a1, uint16_t a2, int16_t a3, void * a4, void * a5, void * a6)
-{
-    POMME_PROTECT(
-        ((void (*)(void *, uint16_t, uint16_t, int16_t, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5, a6);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_ushort_ushort_uint_uint_uint_ptr_ulong_ptr_ptr_int(void *target, void * a0, uint16_t a1, uint16_t a2, uint32_t a3, uint32_t a4, uint32_t a5, void * a6, uint64_t a7, void * a8, void * a9, int32_t *result)
@@ -12640,12 +12442,6 @@ POMME_EXPORT PommeError *pomme_v1_call_sbyte_ptr_nuint_nuint_int(void *target, i
 {
     POMME_PROTECT(
         *result = ((int32_t (*)(int8_t, void *, uintptr_t, uintptr_t))target)(a0, a1, a2, a3);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_sbyte_ptr_ptr_ptr_byte(void *target, int8_t a0, void * a1, void * a2, void * a3, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(int8_t, void *, void *, void *))target)(a0, a1, a2, a3);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_sbyte_sbyte_sbyte_sbyte_void(void *target, int8_t a0, int8_t a1, int8_t a2, int8_t a3)
@@ -12736,12 +12532,6 @@ POMME_EXPORT PommeError *pomme_v1_call_short_ptr_ptr_int(void *target, int16_t a
 {
     POMME_PROTECT(
         *result = ((int32_t (*)(int16_t, void *, void *))target)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_short_ptr_ptr_ptr_ptr_short(void *target, int16_t a0, void * a1, void * a2, void * a3, void * a4, int16_t *result)
-{
-    POMME_PROTECT(
-        *result = ((int16_t (*)(int16_t, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_short_ptr_ptr_uint_int(void *target, int16_t a0, void * a1, void * a2, uint32_t a3, int32_t *result)
@@ -15612,12 +15402,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ulong_uint_ptr_ptr_int(void *target, uint
         *result = ((int32_t (*)(uint64_t, uint32_t, void *, void *))target)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ulong_uint_ptr_ptr_void(void *target, uint64_t a0, uint32_t a1, void * a2, void * a3)
-{
-    POMME_PROTECT(
-        ((void (*)(uint64_t, uint32_t, void *, void *))target)(a0, a1, a2, a3);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ulong_uint_uint_ptr_ptr_ptr_int(void *target, uint64_t a0, uint32_t a1, uint32_t a2, void * a3, void * a4, void * a5, int32_t *result)
 {
     POMME_PROTECT(
@@ -15924,12 +15708,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ushort_ptr_uint_long(void *target, uint16
         *result = ((int64_t (*)(uint16_t, void *, uint32_t))target)(a0, a1, a2);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ushort_short_ptr_ptr_ptr_ptr_ptr_void(void *target, uint16_t a0, int16_t a1, void * a2, void * a3, void * a4, void * a5, void * a6)
-{
-    POMME_PROTECT(
-        ((void (*)(uint16_t, int16_t, void *, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5, a6);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_ushort_uint(void *target, uint16_t a0, uint32_t *result)
 {
     POMME_PROTECT(
@@ -15952,30 +15730,6 @@ POMME_EXPORT PommeError *pomme_v1_call_ushort_ushort_ptr_ptr(void *target, uint1
 {
     POMME_PROTECT(
         *result = ((void * (*)(uint16_t, uint16_t, void *))target)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ushort_ushort_ptr_ptr_ptr_ptr_ushort(void *target, uint16_t a0, uint16_t a1, void * a2, void * a3, void * a4, void * a5, uint16_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint16_t (*)(uint16_t, uint16_t, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ushort_ushort_ptr_ptr_ptr_ptr_void(void *target, uint16_t a0, uint16_t a1, void * a2, void * a3, void * a4, void * a5)
-{
-    POMME_PROTECT(
-        ((void (*)(uint16_t, uint16_t, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ushort_ushort_short_short_ptr_ptr_ptr_ptr_ptr_ushort(void *target, uint16_t a0, uint16_t a1, int16_t a2, int16_t a3, void * a4, void * a5, void * a6, void * a7, void * a8, uint16_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint16_t (*)(uint16_t, uint16_t, int16_t, int16_t, void *, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5, a6, a7, a8);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_ushort_ushort_ushort_ptr_ptr_ptr_ptr_ptr_ptr_ptr_byte(void *target, uint16_t a0, uint16_t a1, uint16_t a2, void * a3, void * a4, void * a5, void * a6, void * a7, void * a8, void * a9, uint8_t *result)
-{
-    POMME_PROTECT(
-        *result = ((uint8_t (*)(uint16_t, uint16_t, uint16_t, void *, void *, void *, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ushort_ushort_ushort_ushort_void(void *target, uint16_t a0, uint16_t a1, uint16_t a2, uint16_t a3)

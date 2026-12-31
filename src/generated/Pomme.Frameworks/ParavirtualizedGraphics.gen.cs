@@ -286,8 +286,6 @@ public static unsafe partial class ParavirtualizedGraphics
     private static class Cache_PGCopyOptionROMURL { internal static nint Value; }
     public static Foundation.NSURL PGCopyOptionROMURL() =>
         new Foundation.NSURL(PommeFrameworksDispatch.call_nint(ObjCRuntime.Export(ref Cache_PGCopyOptionROMURL.Value, Native.Library, "PGCopyOptionROMURL"), "PGCopyOptionROMURL"));
-    private static class Cache_ParavirtualizedGraphicsVersionNumber { internal static nint Value; }
-    public static double ParavirtualizedGraphicsVersionNumber => *(double*)ObjCRuntime.Export(ref Cache_ParavirtualizedGraphicsVersionNumber.Value, Native.Library, "ParavirtualizedGraphicsVersionNumber");
     private static class Cache_PGResumeErrorDomain { internal static nint Value; }
     public static Foundation.NSString PGResumeErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_PGResumeErrorDomain.Value, Native.Library, "PGResumeErrorDomain");
 }

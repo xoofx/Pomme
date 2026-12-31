@@ -3,26 +3,29 @@
 // See license.txt file in the project root for full license information.
 
 using System.Diagnostics;
+using System.Globalization;
 using System.Text.Json;
 using CppAst;
 using Pomme.CodeGen;
 
 if (args.Length is < 1 or > 2)
 {
-    Console.Error.WriteLine("Usage: Pomme.CodeGen <output directory> [symbol manifest.tsv] (SDKROOT overrides xcrun)");
+    Console.Error.WriteLine("Usage: Pomme.CodeGen <output directory> [symbol manifest.tsv] (SDKROOT required)");
     return 2;
 }
 
-#if !CPPAST_DECLARATION_INFO
-if (args.Length == 2)
+if (!GeneratorApp.HasDeclarationInfo)
 {
-    Console.Error.WriteLine("Symbol export requires -p:UseLocalCppAst=true until CppAst ships declaration metadata.");
+    Console.Error.WriteLine("Regeneration requires -p:UseLocalCppAst=true until CppAst ships declaration metadata and linker names.");
     return 2;
 }
-Console.Error.WriteLine("Preview only: the published parser lacks availability metadata. Use -p:UseLocalCppAst=true for release bindings.");
-#endif
 
-var sdk = Environment.GetEnvironmentVariable("SDKROOT") ?? Xcrun("--sdk", "macosx", "--show-sdk-path");
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+foreach (var variable in new[] { "CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "OBJC_INCLUDE_PATH", "MACOSX_DEPLOYMENT_TARGET" })
+    Environment.SetEnvironmentVariable(variable, null);
+var sdk = Environment.GetEnvironmentVariable("SDKROOT") ?? throw new ArgumentException("Set SDKROOT to the macOS SDK directory.");
+if (Directory.Exists(args[0]) && Directory.EnumerateFileSystemEntries(args[0]).Any())
+    throw new ArgumentException("Generate into a new or empty directory and compare before replacing the bindings.");
 const string target = "arm64-apple-macos26.0";
 var clang = Xcrun("clang", "-print-resource-dir");
 var options = new CppParserOptions
@@ -61,7 +64,7 @@ if (compilation.HasErrors)
     return 1;
 }
 
-var generator = new GeneratorApp(compilation);
+var generator = new GeneratorApp(compilation, sdk);
 generator.Run(args[0]);
 if (args.Length == 2)
 {

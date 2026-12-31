@@ -13,6 +13,8 @@ internal sealed partial class GeneratorApp
     private void Record(ICppDeclaration declaration, string managedName) => _bound[declaration] = managedName;
 
 #if CPPAST_DECLARATION_INFO
+    internal static bool HasDeclarationInfo => true;
+
     private bool Unavailable(ICppDeclaration declaration) =>
         compilation.DeclarationInfo.GetValueOrDefault(declaration).IsUnavailable;
 
@@ -29,6 +31,8 @@ internal sealed partial class GeneratorApp
         File.WriteAllLines(path, entries.Prepend($"#pomme-bindings-v1\t{sdk}\t{target}"));
     }
 #else
+    internal static bool HasDeclarationInfo => false;
+
     // Compatibility with CppAst 0.26.0 for building the solution without sibling checkouts.
     private static bool Unavailable(ICppDeclaration declaration) => false;
     private static bool Optional(CppFunction function) => false;

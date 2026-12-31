@@ -348,12 +348,6 @@ public static unsafe partial class DirectoryService
     private static class Cache_dsAddChildPIDToReference { internal static nint Value; }
     public static DirectoryService.tDirStatus dsAddChildPIDToReference(uint arg_inDirRef, int arg_inValidChildPID, uint arg_inValidAPIReferenceToGrantChild) =>
         (DirectoryService.tDirStatus)PommeFrameworksDispatch.call_uint_int_uint_int(ObjCRuntime.Export(ref Cache_dsAddChildPIDToReference.Value, Native.Library, "dsAddChildPIDToReference"), arg_inDirRef, arg_inValidChildPID, arg_inValidAPIReferenceToGrantChild, "dsAddChildPIDToReference");
-    private static class Cache_dsIsDirServiceRunning { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsIsDirServiceRunning() =>
-        (DirectoryService.tDirStatus)PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_dsIsDirServiceRunning.Value, Native.Library, "dsIsDirServiceRunning"), "dsIsDirServiceRunning");
-    private static class Cache_dsIsDirServiceLocalRunning { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsIsDirServiceLocalRunning() =>
-        (DirectoryService.tDirStatus)PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_dsIsDirServiceLocalRunning.Value, Native.Library, "dsIsDirServiceLocalRunning"), "dsIsDirServiceLocalRunning");
     private static class Cache_dsGetDirNodeCount { internal static nint Value; }
     public static DirectoryService.tDirStatus dsGetDirNodeCount(uint arg_inDirReference, uint* arg_outDirectoryNodeCount) =>
         (DirectoryService.tDirStatus)PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_dsGetDirNodeCount.Value, Native.Library, "dsGetDirNodeCount"), arg_inDirReference, arg_outDirectoryNodeCount, "dsGetDirNodeCount");

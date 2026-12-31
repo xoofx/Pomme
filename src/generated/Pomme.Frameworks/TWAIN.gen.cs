@@ -388,7 +388,4 @@ public static unsafe partial class TWAIN
     private static class Cache_DSM_Entry { internal static nint Value; }
     public static ushort DSM_Entry(TWAIN.TW_IDENTITY* arg_pOrigin, TWAIN.TW_IDENTITY* arg_pDest, uint arg_DG, ushort arg_DAT, ushort arg_MSG, sbyte* arg_pData) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ushort_ushort_ptr_ushort(ObjCRuntime.Export(ref Cache_DSM_Entry.Value, Native.Library, "DSM_Entry"), arg_pOrigin, arg_pDest, arg_DG, arg_DAT, arg_MSG, arg_pData, "DSM_Entry");
-    private static class Cache_DS_Entry { internal static nint Value; }
-    public static ushort DS_Entry(TWAIN.TW_IDENTITY* arg_pOrigin, uint arg_DG, ushort arg_DAT, ushort arg_MSG, sbyte* arg_pData) =>
-        PommeFrameworksDispatch.call_ptr_uint_ushort_ushort_ptr_ushort(ObjCRuntime.Export(ref Cache_DS_Entry.Value, Native.Library, "DS_Entry"), arg_pOrigin, arg_DG, arg_DAT, arg_MSG, arg_pData, "DS_Entry");
 }
